@@ -30,8 +30,9 @@
 
 | 前置 | 核验方式 | 实测结果 |
 |---|---|---|
-| T001 完成：`engine/prebuilts/` 有 arm64-v8a `libnode.so` + headers | 产物清单、sha256、T001 证据状态 | （待填） |
-| hello-addon 已通过（构建机静态编译验证） | T001 证据摘录 | （待填） |
+| T001 状态（按任务看板）：🚧 进行中——手工驱动 Release 编译已到 v8 阶段；最终交付 `engine/prebuilts/` 的 arm64-v8a `libnode.so` + headers 是否就位以执行当日为准 | 产物清单、sha256、T001 evidence 与任务看板 | （待填：产物是否就位/证据） |
+| hello-addon 构建机侧记录：arm64 addon 编译 + N-API 符号在 `libnode.so` 导出表逐一对齐（静态/链接期证据，**不是运行时通过**；状态以 T001 evidence/看板为准） | T001 evidence 摘录 | （待填：已见记录/未就绪） |
+| hello-addon 设备 dlopen / N-API 运行期解析：按 S-1 设备用例实测，未跑通前不得写“已通过” | [`evidence/S-1/README.md`](../S-1/README.md) 的 H1–H6 与原始日志 | （待填：未测/Go/No-Go） |
 | 壳可安装运行；`:engine` 前台服务 harness 可启动 | APK 路径/包名/commit | （待填） |
 | Android 真机或模拟器可用（arm64-v8a 为首发必测 ABI；x86_64 模拟器可选，不替代 arm64 结论） | `adb devices -l` | （待填） |
 | NDK r27+、JDK 17+、SDK platform（构建机） | 见 2.3 | （待填） |
@@ -113,6 +114,8 @@ adb bugreport spike/evidence/S-2/bugreport-hello 2>$null   # 可选，体积大�
 ```
 
 记录点：JNI 返回/输出 hello 文本、进程是否存活、有无 `UnsatisfiedLinkError` / `SIGSEGV` / `SIGILL`。**判据**：目标 ABI 上 hello 输出可见且无原生崩溃。若失败：保存 tombstone/backtrace，回 T001，不要带病进入步骤 3。
+
+> 设备侧最小运行时用例「hello-addon dlopen / N-API 解析用例」见 [`evidence/S-1/README.md`](../S-1/README.md)：它可先于壳集成执行，用于隔离 addon 加载与 N-API 符号解析问题；**其结论单独记录，不替代本步骤壳内 hello-node 的验收**。
 
 ### 3.3 步骤 2 · profile 模板落盘
 
