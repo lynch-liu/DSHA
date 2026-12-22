@@ -79,15 +79,75 @@
 - **推导**：L43/L55 的 `disabled` 条件只在 profile 名为 `desktop`/`web` 时启用——自写 profile 名 `dsh-mobile` 下这两行**推导为自动禁用**（依赖 `profileContext.name`，须真机 `--dump-config` 复核）。`session-telemetry-otel` 为 `FEEDBACK_ONLY`（:236），移动端 M1 无反馈链路语义，且遥测出端与「私有部署/按量网络」取向冲突，显式钉死更安全。
 - **处置草案**：显式 `disabled: true` 覆盖 `otel`、`session-telemetry-otel`、`desktop-product-telemetry`、`product-analytics` 四行；环境变量 `DSH_TELEMETRY_DISABLED=1` 作为壳层启动双保险（语义见 base:221-224，注意「任意非空值含 '0' 都算禁用」）。
 
+### 2.8 清单外同类风险行（扫描结果）
+
+扫描口径：base 全表（`packages/bundle/base/cordis.patch.yml`，570 行）× web-app 全表（`packages/bundle/web-app/cordis.patch.yml`，703 行）× presets × `cua.patch.yml`，按四类特征逐行核对机制。行坐标前缀：wa=web-app/cordis.patch.yml，base=base/cordis.patch.yml，std=presets/standard.patch.yml。
+
+**A. 外部进程依赖（同 ripgrep/sharp 类，但补丁池未覆盖）**
+
+- `office-kit`（wa:345-349）— `packages/document/office-kit/src/poppler.ts:288` `tools.subprocess.spawn` 调外部 poppler 二进制；安卓无外部二进制生态，M1 无 office 需求 → 禁用候选。行 config 的 `outputDirectory: dshHomePath('office-kit','outputs')`（wa:347-349）是文件系统路径语义旁证。
+- `skill-office`（wa:362）— wa:350-354 头注：Office skills 的 Python 环境由 **Desktop** 经 `DSH_PRIMARY_RUNTIME`/`workspace-dependencies` 提供；安卓无 bundled Python。随 office-kit 禁用。`workspace-dependencies` 本身已有门（wa:355 非 desktop disabled；base 侧对应扫描）——列 §5-10 复核门联动。
+- `ui-sidebar-documentpreview`（wa:369）— 文档预览消费 office 转换链，随禁。
+- `mcp-manager`（wa:171-175，**无平台门**，仅 `inject:[credentials]`）、`mcp-account`（wa:177-178）、`mcp-resources`（base:528-529）— `packages/mcp/mcp-client/src/transport.ts:3` 「Stdio spawns a child process」；`mcp-manager/src/index.ts:2-3` 变更条目即 restart 子进程。安卓无本地 spawn 生态 → 禁用候选；远程 HTTP MCP 若 M2 要留再开 http-only 变体。
+- `tool-document`（std:119-120）— preset 内 office/document 工具行，随 office 链从 preset 剔除（preset 覆盖语义见 §5-4）。
+- `cli-account`（base:252-255）— 注释「CLI app plugins register their vendor CLI」；行本身「adds nothing until one registers」→ 保留（无注册者即空载），列 §5 观察项。
+
+**B. 桌面专属宿主语义**
+
+- `bash-sandbox`（base:269-273）— **主要发现**：base 门 `disabled: !!js process.platform === 'win32'` 只排除 win32，安卓（推导 `linux`）下该行**启用**。机制：runner 为 bwrap/Landlock/Seatbelt（`packages/shell/bash-sandbox/README.md:86,112`；`tests/bwrap.e2e.ts:38` `spawnSync('bwrap', ...)`；`tests/seatbelt.e2e.ts:36` `sandbox-exec`）。安卓无 bwrap、非特权 user namespace 受 SELinux 限制；失败模式 fail-closed `SANDBOX_UNAVAILABLE`（`pwsh-sandbox/README.md:32`）而非裸跑——但行失去意义（其消费者 tool-bash 已被 wa:607-608 禁用，preset 侧见 C 类）。→ 禁用候选。`pwsh-sandbox`（base:275-277）非 win32 本已禁用，显式钉死防门联动错误。
+- `harness-dev-context`（wa:233）— `packages/context/harness-dev-context/src/index.ts:2-4`：为「能检查并扩展服务其 Web GUI 的 DeepSeek Harness」的 agent 注入 checkout/GUI 事实；安卓设备上没有该 checkout 语义 → 禁用候选。
+- `client-hmr`（wa:241）— wa:236-240 头注：rebuilt bundles 仅在 `pnpm run dev:web` watcher 重写 bundle 时发生；发布壳无 watcher → 空载 dev 流，禁用候选（低风险）。
+- `ui-directory-picker-native`（wa:480）— OS chooser 的浏览器侧按钮行 → 禁用候选。host `directory-picker` 行（wa:121-122 `@deepseek-ai/dsh-host-directory-picker-auto`）**不禁**：auto 变体启动时探测（`packages/host/directory-picker-auto/src/index.ts:16` `canExecute/hasLinuxChooserBinary`），browse 后端「works everywhere」（`packages/host/directory-picker/README.md:32`）。回退是否干净列 §5-7。
+- `device-hub`（wa:389-390）/`ui-device-info`（wa:392）/`remote-connection`（wa:395）— `packages/host/device-hub/src/index.ts:1` 「Host-owned device directory and connection presence for authenticated Peers」：进程内多端配对目录，无 spawn/外联特征 → **无禁用证据**，保守保留，§5-10 实测挂载副作用。
+
+**C. preset 层的平台门反转（最易漏）**
+
+- std:23-25 `tool-bash` `disabled: !!js process.platform === 'win32'` — 与 base:301-303 同门：安卓推导为**启用**。wa 尾层（wa:607-608）禁的只是宿主面行（wa:589-596 头注：Web surface 禁宿主行、由 **preset 每会话挂载**）。→ mobile 必须在 preset 层剔除 `tool-bash`/`tool-schedule`/`tool-document`，覆盖机制见 §5-4。
+- std:37-38 `tool-schedule` 无门（§2.6 已列）；ptc.patch.yml:35-36、cordis.patch.yml:38-39 同。
+
+**D. 遥测同类补充（出端信息，非 OTLP）**
+
+- `session-log-deepseek`（base:43-44）— `packages/session/session-log-deepseek/src/index.ts:2-6`「Incremental session-log contribution for official DeepSeek LLM API requests … restart recovery can conservatively resend uncertain tails … Subagent attribution headers are registered independently of **log upload**」；`src/environment.ts` 的 `HostFactsOptions` 随带宿主环境事实。→ 会话日志内容随官方请求出端，与 M1「不出端」取向冲突 → 禁用候选；**风险**：若属 API 契约件（禁用后 llm 请求链断裂）则回退保留（§5-3）。
+- `plugin-package-inventory-deepseek`（base:85-86）— `packages/llm/plugin-package-inventory-deepseek/src/index.ts:2-4`「plugin package inventory for official DeepSeek requests」，请求时解析安装依赖清单 → 设备特征出端，同类禁用候选。
+- 保留不禁：`web-search-deepseek`（base:511-514，`apiKeyEnv: DEEPSEEK_API_KEY` 是用户主动功能）、`web-deepseek-api`/`web-fetch-http`（base:516-520）。
+
+**E. 文件系统越界候选（均不禁，列实测）**
+
+- `fs-sandbox`（base:558-559）/`sandbox`（base:260-261）/`sandbox-policy`（base:263-267）— 安全层，runner 可用性属 S-2/T102 移植命题（§5-9）；禁掉等于去掉隔离，方向错误。
+- `session-query-sqlite`（base:166；wa:27 重述）— sqlite 原生 addon 需 bionic 配套构建：移植项（S-2），非禁用项。
+- `subprocess`（base:249-250）、`ptc-runtime`（base:428-429）— PTC `packages/ptc-runtime/ptc-runtime-node/src/worker.ts:324` `ctx.subprocess.spawn(...)` 是 run_code 执行体；去留由 S-2 实测裁决，**不进禁用清单**。
+
 ## 3. 覆盖层草案（可直接抄用）
 
-见本目录 `mobile-overlay.cordis.patch.yml`（第二段提交落盘）。要点：**改 config 键必须整段重述**（补丁语义 base:6-7）；`disabled: true` 是行级开关（config 关不掉行，base:223-224）。
+见本目录 [`mobile-overlay.cordis.patch.yml`](mobile-overlay.cordis.patch.yml)。要点：**改 config 键必须整段重述**（补丁语义 base:6-7）；`disabled: true` 是行级开关（config 关不掉行，base:223-224）。preset 组内嵌行（§2.6 `tool-schedule`、§2.8-C `tool-bash`/`tool-document`）的覆盖语义未证实——草案给出「改挂 minimal / 整段重述 preset-standard」两条退路，真机定夺（§5-4）。
 
-## 4. 与补丁池/台账的重叠（第二段提交补全）
+## 4. 与补丁池/台账的重叠
 
-- 06-ripgrep-from-path、09-sharp-wasm-android、12-spill-sweep、01-flock、13-attachment-dir-sync 已覆盖的项**不再进禁用清单**（属 patched，不是 disabled）。
-- 04（shell）/05（hardlink）disposed：`subprocess`（base:249-250）、`tool-bash/pwsh`（base:301-305，web-app:607-611 已禁用）等行的最终去留要按 04 的口径「profile 配置 + 实测方言」裁决，见 §5。
+补丁池（`repo/js/patches`，README 判定 16 applies / 7 retired）中**已修复的行不进禁用清单**（patched ≠ disabled，禁用反而废掉已移植能力）：
 
-## 5. 需真机复核的推导项（第二段提交补全清单）
+- `06-ripgrep-from-path` → `tool-fs-search`（base:319）保留行（补丁改 ripgrep 解析路径）。
+- `09-sharp-wasm-android` → sharp 依赖方（`image-offload` base:457、attachment 链）保留。
+- `12-spill-sweep-android` → `spill-local`（base:434-435）保留。
+- `01-flock-android` → fs 锁回退，不涉行禁用。
+- `13-attachment-dir-sync-android` → `attachment-local`（base:155）保留。
+- `07-android-profile-template` **retired**：本覆盖层走「自写 profile」路线（`files/dsh-home/profiles/dsh-mobile`，T101 建目录）；`packages/util/official-bundles/src/bundles.ts:10-31` 的 7 个官方模板均无安卓语义。
+- `04`（shell）/`05`（hardlink）disposed：本清单对 shell 面的处置（§2.8-B/C 禁 `bash-sandbox` 与 preset 层 `tool-bash`）与 04「profile 配置优先」口径一致；`subprocess`（base:249-250）**不禁**——它属 S-2/T102 移植命题（§2.8-E）。
 
-（占位：process.platform 实际值、cuaEnabled 悬空传递、profileContext.name 对遥测门的影响、`--dump-config` 行状态核对、node-pty/IOSurface 缺失时的错误形态。）
+台账（`repo/js/ledger/dsh-ledger.config.json`，83 条：needs-work 37 / not-applicable 34 / adopted 11 / blocked 1）与本清单按不同轴判定：台账按指南条目、本清单按 profile 行。T101 落地时逐行回链台账 id，`not-applicable` 类应能与本清单的禁用行对上，对不上的差额即台账欠账。
+
+## 5. 需真机复核的推导项
+
+1. `process.platform` 在安卓 libnode 上的实际值（推导 `linux`）——牵动 base:271/303/307、std:25/28、cua.patch.yml:3 所有平台门的联动结果。
+2. `dsh --dump-config` 下四个遥测行的最终 enabled/disabled 与 §2.7 门推导是否一致（依赖 `profileContext.name`）。
+3. 禁 `session-log-deepseek` 后 `llm-deepseek` 请求链是否完好（§2.8-D 契约件风险）。
+4. profile 补丁对 **preset 组内嵌行**能否按 id 直接覆盖 `disabled`；不能则整段重述 `preset-standard` 或经 `agent-preset-registry`（wa:700-703）改挂 `minimal`。
+5. `cuaEnabled` 悬空时 cua 组内无门行是否确不挂载（runtime-group.ts:13,30 推导）；不成立则启用 overlay 文件中注释掉的 5 条显式禁用。
+6. node-pty / IOSurface sink / bwrap 缺失时各路径的实际错误形态——S-3 手册验收「被拦插件有语义化错误码」逐条对照。
+7. `directory-picker-auto` 探测失败后是否干净回退 browse（§2.8-B）。
+8. WebView 下载/上传语义：`session-log-download`（wa:72）、`file-upload`（wa:279-280）未列禁用，待壳层桥接（T104）后实测。
+9. `subprocess`/`ptc-runtime` 在 bionic exec 语义下能否起子 node（S-2 耦合）；`sandbox`/`fs-sandbox` runner（Landlock 内核配置、SELinux policy）在目标 ROM 的可用性——全不可用时的降级（受限模式 fail-closed vs `DSH_PERMISSION_MODE`）是产品决策，不是本清单擅自项。
+10. `device-hub`/`remote-connection`/`deepseek-chat-import`（wa:389-396,557-560）、`workspace-dependencies` 门联动：M1 无消费者但无桌面依赖硬证据——保守保留，实测挂载副作用（空壳 UI/无效路由）再定。
+
+---
+
+**结论口径**：§2/§2.8 全部为「静态推导候选清单」，等待 S-3 真机步骤逐条证实/推翻；本目录不含任何实测值。

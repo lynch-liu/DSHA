@@ -1,0 +1,125 @@
+# ══════════════════════════════════════════════════════════════════════════
+# dsh-mobile 宿主行禁用覆盖层 · 草案（S-3-PREP 静态推导产物）
+# ══════════════════════════════════════════════════════════════════════════
+# 定位：T101 时作为自写 profile 的 `cordis.patch.yml`（profile 补丁是最后应用的
+#   层，见 web-app/cordis.patch.yml:1-6 头注）。行按 id 寻址、后写覆盖；补丁替换
+#   目标行的整个 config，不做键级合并（base/cordis.patch.yml:1-13）。因此只有
+#   `disabled: true` 是行级安全操作；改一个 config 键必须整段重述该行（见
+#   web-runtime）。
+# 依据：本目录 README.md 的逐条 `文件:行` 推导。基线 dsh-src@0.3.0-rc.4。
+# ⚠ 本文件全部为静态推导，未经安卓真机/模拟器实测；行号随上游版本漂移，T101
+#   落地时须按当时树重新对点。
+# 行坐标注释格式：wa:=packages/bundle/web-app/cordis.patch.yml，
+#   base:=packages/bundle/base/cordis.patch.yml，cua:=packages/bundle/web-app/cua.patch.yml。
+
+# ── 1. plan.html T101 点名（README §2.1–2.7）──────────────────────────────
+
+# openBrowser:false —— 保留行、重述 config（README §2.1；机制 web-app/src/index.ts:127-128,139-141 spawn 外部浏览器启动器；安卓壳内 WebView 即 UI）
+- id: web-runtime
+  name: '@deepseek-ai/dsh-web-app'
+  inject: [webStartup]
+  config:
+    publicUrl: !!js ctx.webStartup.publicUrl
+    surfaceContext: true
+    openBrowser: false
+    printUrl: true
+
+# 桌面应用启动器（README §2.2；resolver.ts:7,73 detached spawn GUI 应用；安卓无桌面应用目录/无 exec 自由）
+- id: open-in-app
+  disabled: true
+- id: ui-open-in-app
+  disabled: true
+- id: ui-file-actions
+  disabled: true # reveal/打开类动作失效；download 语义 S-3 实测后决定整行去留
+
+# Electron Desktop GPU 帧桥（README §2.3；shared-texture/src/index.ts:15-21 IOSurfaceRef/NT handle；WebView 无 sink）
+- id: shared-texture
+  disabled: true
+
+# 用户终端：node-pty 无 bionic 移植（README §2.4；subprocess-local/package.json:58；terminal-bash/session.ts:237）
+- id: terminal-controller
+  disabled: true
+- id: ui-sidebar-terminal
+  disabled: true
+
+# schedule：进程内定时器投递，OS 杀进程即失效，无系统闹钟接管（README §2.6；schedule/src/index.ts:121,228-235）
+- id: schedule
+  disabled: true
+- id: ui-schedule
+  disabled: true
+# preset 侧工具行（presets/standard.patch.yml:37-38、ptc:35-36、cordis:38-39）：
+# preset 组内嵌行的覆盖语义未经证实 → 见 README §5 真机复核项；先行方案是
+# agent-preset-registry 改挂 minimal 或在 T101 整段重述 preset-standard。
+
+# 遥测/出端（README §2.7 + §2.8-D）
+- id: otel
+  disabled: true # base:216-217
+- id: session-telemetry-otel
+  disabled: true # base:232-247，endpoint deepseeksvc L240；FEEDBACK_ONLY L236
+- id: desktop-product-telemetry
+  disabled: true # wa:41-51；L43 门条件在 profile 名非 desktop/web 时已推导禁用，显式钉死不赌门
+- id: product-analytics
+  disabled: true # wa:53-58；同上
+- id: session-log-deepseek
+  disabled: true # base:43-44；src/index.ts:2-6「log upload」+ environment.ts 宿主事实随官方请求出端。⚠若禁用后 llm-deepseek 请求链报错说明是 API 契约件，回退为保留并单列（README §5）
+- id: plugin-package-inventory-deepseek
+  disabled: true # base:85-86；src/index.ts:2-4 插件包清单随官方 DeepSeek 请求发送
+
+# cua*（README §2.5；自写 profile 不列 ./cua.patch.yml 即天然剥离；若沿用 web-app
+#   补丁清单则显式钉死无平台门的行）：
+# - id: cua-runtime
+#   disabled: true
+# - id: cua-provider-registry
+#   disabled: true
+# - id: frame-forwarding
+#   disabled: true
+# - id: app-cast
+#   disabled: true
+# - id: cua-animations
+#   disabled: true
+
+# ── 2. 清单外同类风险行（README §2.8 扫描）────────────────────────────────
+
+# 外部进程依赖（office 渲染链：office-kit/src/poppler.ts:288 subprocess.spawn 外部 poppler；
+# skill-office 依赖 Desktop bundled python 环境 wa:350-354 头注；预览依赖 office 转换）
+- id: office-kit
+  disabled: true # wa:345-349
+- id: skill-office
+  disabled: true # wa:362
+- id: ui-sidebar-documentpreview
+  disabled: true # wa:369
+# preset standard:119-120 的 tool-document 随 office 链一并从 preset 剔除（见上 note）
+
+# MCP：stdio 传输 spawn 子进程（mcp-client/src/transport.ts:3「Stdio spawns a child
+#   process」；mcp-manager/src/index.ts:2-3 变更即 restart）。安卓无本地 spawn 生态；
+# 远程 HTTP MCP 若 M2 要留，改 http-only 变体再开。
+- id: mcp-manager
+  disabled: true # wa:171-175
+- id: mcp-account
+  disabled: true # wa:177-178
+- id: mcp-resources
+  disabled: true # base:528-529
+
+# 开发者面向与外壳语义
+- id: harness-dev-context
+  disabled: true # wa:233；描述 DSH 实现 checkout 的 prompt（context/harness-dev-context/src/index.ts:2-4），安卓无 checkout
+- id: client-hmr
+  disabled: true # wa:241；dev 重建流（wa:236-240 头注仅在 dev watcher 下有义）
+- id: ui-directory-picker-native
+  disabled: true # wa:480；OS chooser 按钮。host `directory-picker` 行（wa:121-122）保留：auto 变体启动时探测 chooser binary（directory-picker-auto/src/index.ts:16 canExecute/hasLinuxChooserBinary），无则 browse 后端「works everywhere」（host/directory-picker/README.md:32）
+
+# 沙箱执行器（README §2.8-C）：bwrap/Landlock/Seatbelt runner（bash-sandbox/README.md:86,112；
+# bwrap.e2e.ts:38 spawnSync('bwrap')）。安卓无 bwrap、非特权 user namespace 受 SELinux 限制；
+# 失败模式虽 fail-closed（SANDBOX_UNAVAILABLE，pwsh-sandbox/README.md:32），但 tool-bash 已被
+# web-app 尾层禁用（wa:607-608）、preset 侧须同步（standard:23-25 在 linux 下是启用的！），
+# bash-sandbox 行失去消费者 → 一并禁用，避免装载死路径。
+- id: bash-sandbox
+  disabled: true # base:269-273（base 门只排 win32，安卓默认启用——清单外主要发现）
+- id: pwsh-sandbox
+  disabled: true # base:275-277（非 win32 本已禁用，显式钉死）
+- id: tool-bash
+  disabled: true # preset 层镜像（standard:23-25 的平台门在安卓 linux 下=启用，必须覆盖）
+# ⚠ 不动的行：subprocess（base:249-250，PTC worker.ts:324 直接依赖）、ptc-runtime
+#   （base:428-429）、sandbox/sandbox-policy/fs-sandbox（base:260-267,558-559——
+#   安全层保留，安卓 runner 可用性列真机复核）；06/09/12/01/13 补丁已覆盖项
+#   （tool-fs-search/sharp/spill/flock/attachment）不重复禁用。
