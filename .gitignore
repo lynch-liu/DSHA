@@ -72,4 +72,5 @@ out/
 node_modules/
 spike/evidence/*.mp4
 spike/evidence/*.log
+spike/evidence/T101-prep/test-home/
 toolchains/

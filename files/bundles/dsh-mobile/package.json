@@ -1,0 +1,10 @@
+{
+  "name": "@deepseek-ai/dsh-mobile",
+  "version": "0.3.0-rc.4-prep.1",
+  "description": "DSH-Android bundle-mobile layer: disables desktop-only / telemetry / external-process host rows over dsh-base + dsh-web-app for the dsh-mobile profile (T101-PREP draft, static derivation, no on-device verification yet).",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

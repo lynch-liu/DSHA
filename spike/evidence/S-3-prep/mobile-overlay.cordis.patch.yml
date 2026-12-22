@@ -9,6 +9,9 @@
 # 依据：本目录 README.md 的逐条 `文件:行` 推导。基线 dsh-src@0.3.0-rc.4。
 # ⚠ 本文件全部为静态推导，未经安卓真机/模拟器实测；行号随上游版本漂移，T101
 #   落地时须按当时树重新对点。
+# ➡ 已迁出正式落位（T101-PREP）：本推导稿由 repo/files/bundles/dsh-mobile/
+#   cordis.patch.yml 取代（bundle 化 + cua 行显式钉死 + 主机 --dump-config 验证），
+#   见 repo/spike/evidence/T101-prep/README.md。本文件保留作推导记录，不再更新。
 # 行坐标注释格式：wa:=packages/bundle/web-app/cordis.patch.yml，
 #   base:=packages/bundle/base/cordis.patch.yml，cua:=packages/bundle/web-app/cua.patch.yml。
 

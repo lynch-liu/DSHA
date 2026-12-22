@@ -3,6 +3,8 @@
 > **状态（2026-12-23 同步）**：🧾 **待执行（真机实测仍未开始）** · 前置：S-2 判 Go（引擎能裸跑上游 0.3.0-rc.4） · 设备就绪后按本手册执行，并在 [`evidence/S-3/README.md`](evidence/S-3/README.md) 逐项回填。
 >
 > ⚠️ 2026-12-23 进展口径：本轮仅完成了**设备无关的静态推导**（宿主禁用候选行 + `文件:行` 机制证据，见 [`evidence/S-3-prep/README.md`](evidence/S-3-prep/README.md)）。推导≠实测：本手册「通过标准」三条**全部未勾**，任何行「在安卓上确实报错/确实被禁且引擎正常启动」仍以真机 `--dump-config` + 启动日志为准。
+>
+> 🧪 2026-12-23 T101-PREP：推导已落位为 bundle 草案（[`files/bundles/dsh-mobile/`](../files/bundles/dsh-mobile/) + [`files/dsh-home/profiles/dsh-mobile/`](../files/dsh-home/)），并通过**主机侧** `dsh --profile dsh-mobile --dump-config` 验证 35 目标行组合终态（证据与真机复核清单见 [`evidence/T101-prep/README.md`](evidence/T101-prep/README.md)）。仍属主机静态组合验证，本手册实测口径不变。
 
 **问题**：dsh-official-bundles / profile 里哪些插件行假设桌面宿主（pty、sqlite native、sharp native 等），在手机上必须禁用？
 **Go/No-Go**：清单可枚举、禁用后引擎正常启动、每个被拦插件有语义化错误码 → Go。
