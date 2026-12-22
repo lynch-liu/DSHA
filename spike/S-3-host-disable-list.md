@@ -1,0 +1,28 @@
+# S-3 · 宿主行禁用清单
+
+**问题**：dsh-official-bundles / profile 里哪些插件行假设桌面宿主（pty、sqlite native、sharp native 等），在手机上必须禁用？
+**Go/No-Go**：清单可枚举、禁用后引擎正常启动、每个被拦插件有语义化错误码 → Go。
+
+## 前置
+
+S-2 通过（引擎裸跑上游 0.3.0-rc.4）。
+
+## 步骤
+
+1. **枚举**：在 profile 里全量启用 bundle，逐个启动记录崩溃/告警 → 产出候选禁用清单。
+2. **分类**：
+   - 桌面专属（pty 终端、桌面文件、Computer Use macOS/Windows）→ `disabled` + 错误码（如 `HOST-UNSUPPORTED`）
+   - 可用但需适配（sharp → wasm 补丁 09 已 covers）→ `patched`
+   - 手机可用 → 保持启用
+3. **错误语义化**：被拦插件的调用方（Web 前端）拿到可读错误而非白屏。
+4. **回归**：禁用清单落进 profile 模板后，S-2 全流程复跑。
+
+## 通过标准
+
+- [ ] 禁用清单成表（插件名 → 原因 → 错误码 → 补丁/适配状态）
+- [ ] 引擎带清单启动正常；pty/sqlite/sharp 三类宿主行各有结论
+- [ ] 清单写入 `docs/host-disable-list.md`（M1 T103 的输入）
+
+## 证据
+
+`spike/evidence/S-3/`：逐插件启动日志、禁用清单初稿。

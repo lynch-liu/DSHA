@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH Mobile · 壳层交互原型（WebUI 容器 / 设置 Tab / 引擎升级 / 权限页）</title>
+<style>
+/* ============ 1. DSH design tokens（取值来自 DSH-Android docs/design-tokens.md，即 dsh ui-theme 的解析结果）=========== */
+:root{
+  /* deepseek brand ramp */
+  --deepseek-100:#E4EDFD; --deepseek-400:#7AAAFF; --deepseek-500:#4176E6; --deepseek-600:#4868B2;
+  /* neutrals */
+  --n-white:#FFFFFF; --n-black:#000000;
+  /* blueish ramp */
+  --bl50:#F9FAFB; --bl55:#F5F7FA; --bl60:#F5F6F7; --bl75:#F1F3F5; --bl100:#EBEEF2; --bl150:#E9ECF2;
+  --bl200:#E1E5EE; --bl300:#CFD3D6; --bl400:#ADB2B8; --bl500:#979DA6; --bl600:#81858C;
+  --bl700:#61666B; --bl750:#43454A; --bl800:#353638; --bl850:#2C2C2E; --bl875:#232324;
+  --bl900:#1B1B1C; --bl950:#151517; --bl1000:#0F1115;
+  /* status */
+  --red-100:#FEE2E2; --red-400:#F25A5A; --red-500:#EF4444; --red-600:#EC1313; --red-900:#570C0C;
+  --green-100:#E6FAED; --green-400:#4ED17E; --green-500:#22C55E; --green-900:#233C2C;
+  --amber-100:#FEF5E7; --amber-400:#F7AD31; --amber-500:#F59E0B; --amber-600:#DD8629; --amber-900:#27241F;
+  /* type scale (fixed px, per §2) */
+  --font-stack:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --font-mono:'SF Mono','JetBrains Mono','Fira Code',Consolas,'Liberation Mono',Menlo,Courier,'PingFang SC','Microsoft YaHei',monospace;
+  /* radius (§3) */
+  --r-xs:4px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-panel:28px; --r-pill:999px;
+  /* section 2 fills in body */
+}
+html[data-theme="light"]{
+  --label-primary:var(--bl1000); --label-secondary:var(--bl700); --label-tertiary:var(--bl600);
+  --label-caption:var(--bl400); --label-dimmed:var(--bl200); --label-on-primary:var(--n-white);
+  --bg-base:var(--n-white); --bg-l1:var(--n-white); --bg-l2:var(--n-white); --bg-l3:var(--n-white);
+  --bg-module:var(--bl60); --bg-tip:var(--bl60); --bg-skeleton:rgba(0,0,0,.04);
+  --sidebar-fill:var(--bl50); --sidebar-active:var(--bl100); --sidebar-active-accent:var(--deepseek-100);
+  --bubble-user:var(--deepseek-500-bg,#EDF3FE); --code-block:var(--bl50);
+  --border-l1:rgba(0,0,0,.04); --border-l2:rgba(0,0,0,.10); --border-l3:rgba(0,0,0,.12); --border-l4:rgba(0,0,0,.16);
+  --primary-fill:var(--bl1000); --primary-hover:var(--bl750); --on-primary:var(--n-white);
+  --info-fill:var(--deepseek-500); --info-hover:var(--deepseek-400);
+  --link:var(--deepseek-500);
+  --hover:rgba(38,49,72,.06); --active:rgba(38,49,72,.10); --hover-strong:rgba(38,49,72,.14);
+  --danger-hover:rgba(236,19,19,.05);
+  --state-idle:#D4D4D4; --success:var(--green-500); --success-bg:var(--green-100);
+  --warn:var(--amber-500); --warn-label:var(--amber-600); --warn-bg:var(--amber-100);
+  --error:var(--red-600); --error-bg:var(--red-100);
+  --toast-bg:var(--bl800); --toast-label:var(--n-white); --tooltip-bg:var(--bl850);
+  --mask:rgba(0,0,0,.24);
+  --glow1:rgba(0,0,0,.03); --glow2:rgba(0,0,0,.02);
+}
+html[data-theme="dark"]{
+  --label-primary:var(--bl50); --label-secondary:var(--bl300); --label-tertiary:var(--bl400);
+  --label-caption:var(--bl600); --label-dimmed:var(--bl750); --label-on-primary:var(--bl1000);
+  --bg-base:var(--bl950); --bg-l1:var(--bl875); --bg-l2:var(--bl850); --bg-l3:var(--bl800);
+  --bg-module:var(--bl800); --bg-tip:var(--bl800); --bg-skeleton:rgba(255,255,255,.08);
+  --sidebar-fill:var(--bl900); --sidebar-active:var(--bl750); --sidebar-active-accent:var(--bl800);
+  --bubble-user:var(--bl850); --code-block:var(--bl900);
+  --border-l1:rgba(255,255,255,.06); --border-l2:rgba(255,255,255,.12); --border-l3:rgba(255,255,255,.16); --border-l4:rgba(255,255,255,.20);
+  --primary-fill:var(--bl50); --primary-hover:var(--bl100); --on-primary:var(--bl1000);
+  --info-fill:var(--deepseek-400); --info-hover:var(--deepseek-500);
+  --link:var(--deepseek-400);
+  --hover:rgba(255,255,255,.08); --active:rgba(255,255,255,.14); --hover-strong:rgba(255,255,255,.24);
+  --danger-hover:rgba(242,90,90,.15);
+  --state-idle:var(--bl800); --success:var(--green-500); --success-bg:var(--green-900);
+  --warn:var(--amber-500); --warn-label:var(--amber-400); --warn-bg:var(--amber-900);
+  --error:var(--red-400); --error-bg:var(--red-900);
+  --toast-bg:var(--bl750); --toast-label:var(--bl50); --tooltip-bg:var(--bl750);
+  --mask:rgba(0,0,0,.5);
+  --glow1:rgba(0,0,0,.06); --glow2:rgba(0,0,0,.04);
+}
+/* elevation：第一层是 0.5px 描边（§4）*/
+.elev-panel{box-shadow:0 0 0 .5px var(--border-l4),0 3px 8px var(--glow1),0 0 16px var(--glow2)}
+.elev-prominent{box-shadow:0 0 0 .5px var(--border-l4),0 3px 8px rgba(0,0,0,.07),0 0 20px var(--glow2)}
+
+/* ============ 2. 页面骨架 ============ */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-base);color:var(--label-primary);font-family:var(--font-stack);
+  font-size:13px;line-height:20px;-webkit-font-smoothing:antialiased}
+.page{display:grid;grid-template-columns:392px minmax(300px,1fr) 340px;gap:20px;padding:20px;align-items:start;max-width:1500px;margin:0 auto}
+@media (max-width:1180px){.page{grid-template-columns:1fr;justify-items:center}}
+h1,h2,h3,h4{margin:0;font-weight:500}
+.mono{font-family:var(--font-mono)}
+.t-xs{font-size:11px;line-height:14px}
+.t-2{color:var(--label-secondary)} .t-3{color:var(--label-tertiary)}
+.link{color:var(--link);cursor:pointer}
+
+/* 说明条 */
+.doc-head{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:baseline}
+.doc-head .wm{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.2px}
+.doc-head .sub{font-size:12px;line-height:18px;color:var(--label-tertiary)}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--label-tertiary);margin-left:auto}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:middle}
+
+/* 手机外框 */
+.phone{width:392px;border-radius:44px;background:var(--bl1000);padding:10px;position:sticky;top:20px}
+html[data-theme="light"] .phone{background:var(--bl850)}
+.screen{position:relative;border-radius:36px;overflow:hidden;background:var(--bg-base);height:760px;display:flex;flex-direction:column}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:8px 18px 4px;font-size:11px;font-weight:500;color:var(--label-secondary)}
+.statusbar .bar{display:flex;gap:4px;align-items:center}
+.home-ind{height:5px;width:120px;border-radius:var(--r-pill);background:var(--label-dimmed);margin:6px auto 6px}
+
+/* 顶栏 / 底栏（原生壳） */
+.shell-bar{display:flex;align-items:center;gap:8px;padding:6px 12px;min-height:44px;
+  background:var(--bg-l1);border-bottom:.5px solid var(--border-l2)}
+.shell-bar.bottom{border-bottom:0;border-top:.5px solid var(--border-l2)}
+.shell-tag{font-size:10px;line-height:14px;padding:1px 6px;border-radius:var(--r-pill);
+  background:var(--bg-module);color:var(--label-tertiary);border:.5px solid var(--border-l2)}
+.tabs{display:flex;gap:2px;padding:3px;background:var(--bg-module);border-radius:var(--r-lg)}
+.tabs button{flex:1;border:0;background:transparent;color:var(--label-secondary);font:inherit;font-size:12px;
+  line-height:18px;padding:7px 6px;border-radius:var(--r-md);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--bg-l2);color:var(--label-primary);font-weight:500;box-shadow:0 0 0 .5px var(--border-l1)}
+.tabs.sm button{padding:5px 6px;font-size:11px}
+
+/* 通用控件（对齐 ui-primitives 尺寸：按钮 md H36/R12、sm H28/R8）*/
+.btn{font:inherit;border:0;cursor:pointer;border-radius:var(--r-md);padding:0 14px;height:36px;
+  display:inline-flex;align-items:center;gap:6px;justify-content:center;white-space:nowrap}
+.btn.sm{height:28px;border-radius:var(--r-sm);padding:0 10px;font-size:12px;line-height:18px}
+.btn.xs{height:24px;border-radius:var(--r-sm);padding:0 8px;font-size:11px}
+.btn.primary{background:var(--primary-fill);color:var(--on-primary)}
+.btn.primary:hover{background:var(--primary-hover)}
+.btn.info{background:var(--info-fill);color:#fff}
+.btn.outline{background:transparent;color:var(--label-primary);box-shadow:inset 0 0 0 .5px var(--border-l3)}
+.btn.outline:hover{background:var(--hover)}
+.btn.ghost{background:transparent;color:var(--label-secondary)}
+.btn.ghost:hover{background:var(--hover);color:var(--label-primary)}
+.btn.danger{background:transparent;color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.wide{width:100%}
+.sw{width:42px;height:24px;border-radius:var(--r-pill);background:var(--state-idle);position:relative;cursor:pointer;flex:none;transition:background .16s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .16s}
+.sw[data-on=true]{background:var(--success)}
+.sw[data-on=true]::after{transform:translateX(18px)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.done{background:var(--success)} .dot.idle{background:var(--state-idle)} .dot.err{background:var(--error)} .dot.warn{background:var(--warn)}
+.tag{font-size:10px;line-height:14px;padding:1px 7px;border-radius:var(--r-pill);border:.5px solid var(--border-l2);color:var(--label-secondary);background:var(--bg-module);white-space:nowrap}
+.tag.success{color:var(--success);background:var(--success-bg);border-color:transparent}
+.tag.warn{color:var(--warn-label);background:var(--warn-bg);border-color:transparent}
+.tag.err{color:var(--error);background:var(--error-bg);border-color:transparent}
+.tag.info{color:var(--link);background:var(--sidebar-active-accent);border-color:transparent}
+.progress{height:6px;border-radius:var(--r-pill);background:var(--bg-skeleton);overflow:hidden}
+.progress>i{display:block;height:100%;background:var(--primary-fill);border-radius:var(--r-pill);transition:width .2s}
+
+/* 内容区与卡片（设置卡 = R20 + 0.5px l4 + bg-layer-2）*/
+.scroll{flex:1;overflow-y:auto;padding:12px 14px 20px;scrollbar-width:thin}
+.group-title{font-size:11px;line-height:14px;font-weight:500;color:var(--label-tertiary);margin:14px 4px 6px}
+.card{background:var(--bg-l2);border:.5px solid var(--border-l4);border-radius:var(--r-xl);overflow:hidden;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:.5px solid var(--border-l1)}
+.row:last-child{border-bottom:0}
+.row.tap:hover{background:var(--hover)}
+.row .txt{flex:1;min-width:0}
+.row .title{font-size:13px;line-height:20px;color:var(--label-primary)}
+.row .why{font-size:11px;line-height:15px;color:var(--label-tertiary)}
+.row.col{display:block}
+.hint{font-size:11px;line-height:16px;color:var(--label-tertiary);padding:0 4px 8px}
+.banner{display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:var(--r-lg);
+  background:var(--bg-module);border:.5px solid var(--border-l2);font-size:12px;line-height:18px;margin-bottom:10px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:12px;line-height:18px;padding:7px 14px;border-bottom:.5px solid var(--border-l1)}
+.kv:last-child{border-bottom:0}
+.kv b{font-weight:500}
+
+/* Web 内容 vs 原生壳的可视化区分 */
+.zone{position:relative}
+.zone[data-zone=web]::before,.zone[data-zone=native]::before{position:absolute;top:4px;right:6px;font-size:9px;
+  letter-spacing:.3px;padding:1px 5px;border-radius:var(--r-xs);z-index:3;pointer-events:none;opacity:.85}
+.zone[data-zone=web]::before{content:"Web · dsh 前端";background:rgba(65,118,230,.18);color:var(--deepseek-400)}
+.zone[data-zone=native]::before{content:"Native · 壳";background:rgba(245,158,11,.18);color:var(--amber-400)}
+
+/* 假装的 dsh Web 设置页（仅示意，不复刻内容） */
+.web-sim{display:flex;height:100%}
+.web-side{width:96px;flex:none;background:var(--sidebar-fill);padding:8px 6px;display:flex;flex-direction:column;gap:2px}
+.web-side .it{font-size:12px;line-height:18px;padding:6px 8px;border-radius:var(--r-md);color:var(--label-secondary);cursor:pointer}
+.web-side .it[aria-selected=true]{background:var(--sidebar-active);color:var(--label-primary);font-weight:500}
+.web-main{flex:1;overflow-y:auto;padding:10px 12px}
+.swatch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.swatch{border:.5px solid var(--border-l4);border-radius:var(--r-lg);overflow:hidden;background:var(--bg-l1);cursor:pointer}
+.swatch .art{height:52px}
+.swatch .cap{padding:5px 7px;font-size:10px;line-height:13px}
+.swatch[aria-selected=true]{box-shadow:0 0 0 1.5px var(--info-fill)}
+
+/* 日志 / 右侧控制台 */
+.panel{background:var(--bg-l1);border:.5px solid var(--border-l4);border-radius:var(--r-xl);padding:14px;margin-bottom:14px}
+.panel h3{font-size:13px;line-height:20px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.panel h3 .n{font-size:10px;color:var(--label-tertiary);font-weight:400}
+.log{background:var(--code-block);border:.5px solid var(--border-l2);border-radius:var(--r-lg);padding:8px 10px;
+  font-family:var(--font-mono);font-size:10.5px;line-height:16px;max-height:210px;overflow-y:auto;color:var(--label-secondary)}
+.log div{white-space:pre-wrap;word-break:break-all}
+.log .ok{color:var(--success)} .log .bad{color:var(--error)} .log .wr{color:var(--warn-label)} .log .mut{color:var(--label-tertiary)}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ctrl-t{font-size:11px;font-weight:500;color:var(--label-tertiary);margin:12px 0 6px}
+.fsm{display:flex;flex-wrap:wrap;gap:5px}
+.fsm span{font-size:10.5px;padding:3px 8px;border-radius:var(--r-pill);border:.5px solid var(--border-l2);color:var(--label-tertiary)}
+.fsm span.cur{background:var(--primary-fill);color:var(--on-primary);border-color:transparent;font-weight:500}
+.fsm span.bad{background:var(--error-bg);color:var(--error);border-color:transparent}
+.acc{font-size:12px;line-height:18px;color:var(--label-secondary);border-top:.5px solid var(--border-l1);padding-top:8px;margin-top:8px}
+.acc code{font-family:var(--font-mono);font-size:11px;background:var(--bg-module);padding:1px 4px;border-radius:var(--r-xs)}
+.toast{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;background:var(--toast-bg);color:var(--toast-label);
+  font-size:12px;line-height:18px;padding:8px 14px;border-radius:var(--r-md);z-index:9;max-width:88%;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.sheet{position:absolute;inset:0;background:var(--mask);display:flex;align-items:flex-end;z-index:8}
+.sheet .body{background:var(--bg-l2);border-radius:var(--r-panel) var(--r-panel) 0 0;width:100%;padding:16px;box-shadow:0 0 0 .5px var(--border-l4)}
+.sheet h4{font-size:16px;line-height:24px;margin-bottom:8px}
+.inputh{height:32px;border-radius:var(--r-md);background:var(--bg-l1);border:.5px solid var(--border-l2);
+  padding:0 10px;font:inherit;font-size:12px;color:var(--label-primary);width:100%}
+.seg{display:flex;gap:2px;padding:3px;background:var(--bg-module);border-radius:var(--r-md)}
+.seg button{flex:1;border:0;background:transparent;color:var(--label-secondary);font:inherit;font-size:11px;padding:5px;border-radius:var(--r-sm);cursor:pointer}
+.seg button[aria-selected=true]{background:var(--bg-l2);color:var(--label-primary);box-shadow:0 0 0 .5px var(--border-l1)}
+.skel{background:var(--bg-skeleton);border-radius:var(--r-md)}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:var(--border-l3);border-radius:99px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="doc-head">
+    <div>
+      <div class="wm">DSH Mobile · 壳层交互原型</div>
+      <div class="sub">WebUI 容器（FR-UI）· 设置 Tab 容器（FR-SET）· 引擎升级（FR-UPG / PRD §7）· 手机权限页（FR-PERM）· 引导（FR-ONB）—— 配色/圆角/描边取自 <span class="mono">DSH-Android docs/design-tokens.md</span></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:rgba(65,118,230,.5)"></i>蓝＝dsh Web 前端渲染</span>
+      <span><i style="background:rgba(245,158,11,.5)"></i>橙＝原生壳（Compose）</span>
+    </div>
+  </div>
+
+  <!-- PHONE -->
+  <div class="phone"><div class="screen" id="screen">
+    <div class="statusbar"><span id="clock">14:32</span><span class="bar">
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 11 0 4.5 1.6 2.9 7.5 8l5.9-5.1L15 4.5z"/><path d="M7.5 6.1 3.4 2.1 7.5-1.9l4.1 4z" opacity=".45"/></svg>
+      <span class="mono" style="font-size:10px">87%</span></span></div>
+    <div id="app" class="zone" style="flex:1;display:flex;flex-direction:column;min-height:0"></div>
+    <div class="home-ind"></div>
+  </div></div>
+
+  <!-- STATE MACHINE + LOG -->
+  <div>
+    <div class="panel">
+      <h3>引擎升级状态机 <span class="n">PRD §7.2 · 当前状态实时高亮</span></h3>
+      <div class="fsm" id="fsm"></div>
+      <div class="acc" id="fsmNote"></div>
+    </div>
+    <div class="panel">
+      <h3>引擎 / 壳 事件日志 <span class="n">等价 engine.log 尾部</span></h3>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="panel">
+      <h3>当前屏对应的验收项 <span class="n">PRD DoD 对照</span></h3>
+      <div class="acc" id="accList"></div>
+    </div>
+  </div>
+
+  <!-- CONSOLE -->
+  <div>
+    <div class="panel">
+      <h3>场景控制台</h3>
+      <div class="ctrl-t">画面</div>
+      <div class="ctrl" id="ctrlNav"></div>
+      <div class="ctrl-t">引擎生命周期</div>
+      <div class="ctrl" id="ctrlEngine"></div>
+      <div class="ctrl-t">升级链路（注入异常）</div>
+      <div class="ctrl" id="ctrlUpgrade"></div>
+      <div class="ctrl-t">外观 / 视口</div>
+      <div class="ctrl" id="ctrlView"></div>
+    </div>
+    <div class="panel">
+      <h3>版本矩阵 <span class="n">PRD 开发计划 §3.3</span></h3>
+      <div class="card" id="matrix" style="margin:0"></div>
+    </div>
+  </div>
+</div>
+<script>
+/* ================= 数据 ================= */
+// 14 项权限：逐项对齐 DSH-Android feature/settings/PermissionCatalog.kt
+const PERMS = [
+  {id:'notifications', t:'通知',            why:'任务完成、需要确认时提醒你',           g:'全部能力组', way:'运行时权限（33+）',      ok:true},
+  {id:'battery',       t:'不受电池优化限制', why:'锁屏和后台时也能执行任务、调用模型',   g:'全部能力组', way:'系统设置页',            ok:true},
+  {id:'files',         t:'所有文件访问',     why:'查找、整理、清理你的文件',             g:'files',      way:'系统设置页（30+）',      ok:false},
+  {id:'accessibility', t:'无障碍（屏幕操作）',why:'读取屏幕、替你点按和输入',             g:'screen · apps', way:'受限设置',           ok:false, restricted:true},
+  {id:'notif_access',  t:'通知使用权',       why:'读取通知、通知触发自动化、控制媒体播放', g:'notifications · media · rules', way:'受限设置', ok:false, restricted:true},
+  {id:'exact_alarm',   t:'闹钟和提醒',       why:'定时自动化准点执行',                   g:'rules',      way:'系统设置页',            ok:true},
+  {id:'dnd',           t:'勿扰模式权限',     why:'切换静音和勿扰',                       g:'system',     way:'系统设置页',            ok:false},
+  {id:'write_settings',t:'修改系统设置',     why:'调节亮度',                             g:'system',     way:'系统设置页',            ok:false},
+  {id:'location',      t:'位置',             why:'按 Wi-Fi 名称或地点触发自动化',        g:'rules',      way:'运行时权限',            ok:true},
+  {id:'bg_location',   t:'后台位置',         why:'离开 App 时也能按地点触发',            g:'rules',      way:'应用详情页',            ok:false},
+  {id:'bluetooth',     t:'附近设备（蓝牙）', why:'按蓝牙设备名称触发自动化',             g:'rules',      way:'运行时权限（31+）',     ok:true},
+  {id:'comms',         t:'联系人、短信、通话记录、日历', why:'查联系人、读短信、记日程、发短信', g:'comms', way:'运行时权限（受限）',  ok:false, restricted:true},
+  {id:'termux',        t:'Termux 命令',      why:'在你自己的 Termux 里运行命令（termux_run）', g:'system', way:'Termux 运行时权限', ok:false, onlyIfTermux:true},
+  {id:'overlay',       t:'悬浮窗',           why:'显示悬浮球',                           g:'—',          way:'系统设置页',            ok:true},
+];
+// 升级：stable / beta 两个通道的可用版本
+const RELEASES = {
+  stable:{v:'0.3.1', dsh:'0.3.0-rc.4', node:'24.22.3', fe:'0.3.0-rc.4', size:29.4, sha:'9f2c…41ab', bridge:2, minShell:30, keyId:'8f2c', breaking:[]},
+  beta:  {v:'0.3.2-beta.1', dsh:'0.3.0-rc.4', node:'24.22.3', fe:'0.3.0-rc.4', size:31.1, sha:'1a7e…c0fd', bridge:3, minShell:31, keyId:'8f2c',
+          breaking:['0.3 起 ctx.sessionData 接管会话创建/恢复（上游指南 session-data-package）','Web 客户端切到 React 19 运行时','dsh web 默认 openBrowser=true，需显式 --no-open']},
+};
+const CUR = {v:'0.3.0', dsh:'0.3.0-rc.3', node:'24.22.3', fe:'0.3.0-rc.3', bridge:2, size:28.9};
+const SHELL = {code:30, name:'1.0.0-rc.1', bridge:[2,3], keyIds:['8f2c'], free:1.8e9, battery:63};
+const FSM = ['Unknown','Checking','UpToDate','Available','Downloading','Verifying','Staged','Probe','Committed','RolledBack','Failed'];
+// 插件面板示意（皮肤市场 = dsh Web 设置内的真实形态）
+const SKINS = [
+  {n:'官方默认', a:'linear', c:['--bg-base','--bg-l2']},
+  {n:'Dream · iOS 冷调', a:'ios', c:['#EDF3FE','#D3E2FF']},
+  {n:'Bloom 玻璃莫兰迪', a:'glass', c:['#E7E3DA','#CFD8CE']},
+  {n:'550C 磷光终端', a:'crt', c:['#0C1A12','#1E4B32']},
+  {n:'Cyrene 毛玻璃', a:'cyrene', c:['#FBE9F1','#D9C7F5']},
+  {n:'OpenCode 38 色', a:'pal', c:['#1B1D24','#3B4252']},
+];
+const DOCS = {
+  home:'FR-UI-1/2/4/5 · 主界面＝WebView 宿主；顶栏仅在异常态出现；IME inset；深色随系统',
+  engine:'FR-UPG-1…6 · PRD §7.2 状态机、§7.3 清单校验顺序、§7.4 UI 四段',
+  perms:'FR-PERM-1…5 · 14 项与 DSH-Android PermissionCatalog 1:1；onResume 重算；永久拒绝改「打开系统设置」',
+  websettings:'FR-SET-1 · 沿用 dsh 原生设置页，插件（皮肤市场等）UI 在其原位置渲染；我们不覆写其布局',
+  data:'FR-SET-6 · 只放 Android 侧独有项',
+  about:'FR-DIAG-1/3 · 版本矩阵、诊断导出、后台保活、开源许可与声明',
+  onb:'FR-ONB-1…4 · 三步引导，任一步可跳过',
+};
+</script>
+<script>
+/* ================= 状态 ================= */
+const S = {
+  screen:'home', engine:'ready', theme:'dark', wide:false,
+  state:'UpToDate', channel:'stable', autoCheck:true, keepAlive:false, bgScreen:true,
+  prog:0, failAt:null, lastError:null, banner:true, skin:0, timers:[],
+};
+const $ = s => document.querySelector(s);
+const el = (tag, cls, html) => { const n=document.createElement(tag); if(cls)n.className=cls; if(html!=null)n.innerHTML=html; return n; };
+function log(msg, kind='mut'){
+  const ts = new Date().toTimeString().slice(0,8);
+  const cls = kind==='ok'?'ok':kind==='bad'?'bad':kind==='wr'?'wr':'mut';
+  $('#log').insertAdjacentHTML('afterbegin', `<div class="${cls}">${ts}  ${msg}</div>`);
+  $('#log').scrollTop = 0;
+  const kids=$('#log').children; if(kids.length>140) kids[kids.length-1].remove();
+}
+function toast(text, ms=2800){ const t=el('div','toast',text); $('#screen').appendChild(t); setTimeout(()=>t.remove(), ms); }
+function sheet(title, bodyHtml, actions){
+  const s = el('div','sheet');
+  s.innerHTML = `<div class="body"><h4>${title}</h4><div style="font-size:12px;line-height:19px;color:var(--label-secondary)">${bodyHtml}</div>
+   <div style="display:flex;gap:8px;margin-top:14px">${actions.map((a,i)=>`<button class="btn ${a.k||'outline'}" data-i="${i}" style="flex:1">${a.t}</button>`).join('')}</div></div>`;
+  s.addEventListener('click', e=>{ if(e.target===s){s.remove();return;}
+    const b=e.target.closest('button[data-i]'); if(b){ const a=actions[+b.dataset.i]; s.remove(); a.fn&&a.fn(); }});
+  $('#screen').appendChild(s); return s;
+}
+function clearTimers(){ S.timers.forEach(clearInterval); S.timers=[]; }
+
+/* ---------- 壳层顶/底栏 ---------- */
+const ENG_MARK={stopped:['未运行','idle'],starting:['启动中','warn'],ready:['就绪','done'],crashed:['已熔断','err']};
+function shellTop(title, zone){
+  const e=ENG_MARK[S.engine];
+  return `<div class="shell-bar" data-zone="native"><div style="flex:1;min-width:0">
+      <div style="font-size:13px;line-height:18px;font-weight:500">${title}</div>
+      <div class="t-xs t-3">DeepSeek Harness ${CUR.dsh} · <span class="mono">127.0.0.1:312${S.prog%100}</span> · 启动 token 会话内有效</div></div>
+    <span class="dot ${e[1]}"></span><span class="t-xs t-2" style="width:42px">${e[0]}</span>
+    ${zone==='web'?'<span class="shell-tag" style="margin-left:6px">WebUI</span>':''}</div>`;
+}
+function shellBottom(active){
+  return `<div class="shell-bar bottom" data-zone="native" style="gap:4px">
+    ${[['home','对话'],['engine','设置'],['perms','权限']].map(([k,t])=>
+      `<button class="btn ghost sm" data-nav="${k}" style="flex:1;${active===k?'color:var(--label-primary);font-weight:500':''}">${t}</button>`).join('')}</div>`;
+}
+function tabBar(active){
+  return `<div style="padding:10px 14px 2px"><div class="tabs">${[['engine','引擎'],['perms','手机权限'],['websettings','DSH 设置'],['data','数据'],['about','关于']]
+    .map(([k,t])=>`<button data-nav="${k}" aria-selected="${active===k}">${t}</button>`).join('')}</div></div>`;
+}
+
+/* ---------- 屏 1：主界面 = WebView 容器 ---------- */
+function screenHome(){
+  if(S.engine==='stopped') return shellTop('DSH')+`<div class="zone" data-zone="web" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:30px;text-align:center">
+      <div class="skel" style="width:56px;height:56px;border-radius:18px"></div>
+      <div style="font-size:16px;line-height:24px;font-weight:500">引擎未运行</div>
+      <div class="t-2" style="font-size:12px;line-height:18px">空闲 5 分钟后停止引擎以省电；发下一条消息会自动拉起。也可现在启动。</div>
+      <button class="btn primary" data-act="engine-start">启动引擎</button>
+      <button class="btn ghost sm" data-nav="engine">查看引擎状态</button></div>`+shellBottom('home');
+  if(S.engine==='starting') return shellTop('DSH')+`<div class="zone" data-zone="web" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px">
+      <div class="skel" style="width:220px;height:8px;border-radius:99px"></div>
+      <div style="font-size:14px;line-height:22px;font-weight:500" id="bootStage">正在解压引擎包…</div>
+      <div class="t-xs t-3 mono">dsh --profile dsh-mobile --host 127.0.0.1 --port 0 --no-open</div>
+      <button class="btn outline sm" data-act="boot-fail">模拟启动失败</button></div>`+shellBottom('home');
+  if(S.engine==='crashed') return shellTop('DSH')+`<div class="zone" data-zone="web" style="flex:1;display:flex;flex-direction:column;gap:12px;padding:18px">
+      <div style="font-size:16px;line-height:24px;font-weight:500">引擎已熔断</div>
+      <div class="t-2" style="font-size:12px;line-height:19px">10 分钟内 3 次启动失败，已停止自动重启。<b>会话与工作区文件未受影响</b>（都在 DSH_HOME 里）。</div>
+      <div class="card"><div class="kv"><span>上次退出记录</span><b class="mono t-2">exit-20261221-1431.txt</b></div>
+        <div class="kv"><span>原生崩溃</span><b class="mono t-2">tombstone-04.pb</b></div>
+        <div class="kv"><span>崩溃归因（可疑插件）</span><b class="t-2">dsh-theme-whalegirl · row 1</b></div></div>
+      <button class="btn primary" data-act="safe-start">安全模式启动（暂停三方插件）</button>
+      <button class="btn outline" data-nav="about">打开自检 · 导出诊断包</button></div>`+shellBottom('home');
+  return shellTop('DeepSeek Harness','web')+`
+  <div class="zone" data-zone="web" style="flex:1;display:flex;min-height:0">
+    <div class="web-side"><div style="font-size:11px;color:var(--label-tertiary);padding:2px 8px 6px">会话</div>
+      <div class="it" aria-selected="true">整理下载目录</div><div class="it">12306 明早的票</div><div class="it">总结今天的群聊</div>
+      <div class="t-xs t-3" style="padding:10px 8px;line-height:17px">插件面板<br>· 记忆系统<br>· 皮肤中心<br>· 维护中心</div></div>
+    <div class="web-main">
+      <div class="banner" style="background:var(--success-bg);border-color:transparent;color:var(--success)">
+        <span class="dot done"></span><div style="flex:1">Agent 正在<b>后台屏（虚拟屏）</b>操作，你可以照常用手机</div>
+        <button class="btn xs ghost" data-act="toast::已交回前台：hand_to_user（登录/验证码/付款由你接手）">接管</button></div>
+      <div class="card" style="padding:10px 12px"><div style="font-weight:500">列出下载目录里最大的 5 个文件，并把超过 50MB 的挪到「待清理」</div></div>
+      <div class="card" style="padding:10px 12px"><div class="t-xs t-3" style="margin-bottom:6px">tool · file_search <span class="tag">read</span> <span class="tag">via ADB</span></div>
+        <div class="mono t-2" style="font-size:11px;line-height:18px">1 录音会议纪要.docx &nbsp;84.2 MB<br>2 Camera/XHS-2026-12-19.mp4 &nbsp;61.7 MB<br>3 install-shizuku.apk &nbsp;3.1 MB</div></div>
+      <div class="card" style="padding:10px 12px;box-shadow:0 0 0 1px var(--warn)">
+        <div style="display:flex;gap:8px;align-items:flex-start"><span class="dot warn"></span><div style="flex:1">
+          <div style="font-weight:500">需要授权：所有文件访问</div>
+          <div class="t-xs t-2" style="line-height:16px;margin-top:2px">工具 <span class="mono">file_move</span> 需要它。这是 Web 侧渲染的授权卡（由我们桥返回的 <span class="mono">permission_missing</span> 转换而来），授权后自动重试这次调用。</div></div></div>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm primary" data-act="grant-deeplink">去开启</button>
+          <button class="btn sm ghost" data-act="deny">拒绝</button></div></div>
+      <div class="card" style="padding:10px 12px"><div class="t-xs t-3" style="margin-bottom:6px">tool · file_move <span class="tag warn">write</span> 审批模式＝询问</div>
+        <div style="display:flex;gap:8px"><button class="btn sm primary" data-act="toast::允许一次（本会话可改「始终允许」）">允许</button>
+          <button class="btn sm ghost" data-act="toast::已拒绝，Agent 会继续但不会移动文件">拒绝</button></div></div>
+    </div></div>`+shellBottom('home');
+}
+
+/* ---------- 屏 2：设置 · 引擎（升级） ---------- */
+function screenEngine(){
+  const r=RELEASES[S.channel];
+  const st={UpToDate:['已是最新（'+CUR.v+'）','idle'],Checking:['检查更新中…','warn'],Available:['可升级到 '+r.v,'done'],
+    Downloading:['下载中 '+S.prog+'%','warn'],Verifying:['校验 SHA-256 与清单签名…','warn'],
+    Staged:['已暂存，等待空闲重启生效','info'],Probe:['探针：以新引擎启动一次…','warn'],
+    Committed:['已提交 → '+r.v,'done'],RolledBack:['已自动回滚 → '+CUR.v,'err'],Failed:[S.lastError?S.lastError.slice(0,42):'失败','err']}[S.state];
+  const busy=['Downloading','Verifying','Staged','Probe'].includes(S.state);
+  const brk=(r.breaking&&r.breaking.length)?`<div class="banner" style="background:var(--warn-bg);border-color:transparent;color:var(--warn-label)">
+      <span class="tag err">Breaking ×${r.breaking.length}</span><div style="flex:1">${r.breaking.join('　·　')}</div>
+      <button class="btn xs ghost" data-act="toast::已复制上游 upgrade-guide 链接">查看指南</button></div>`:'';
+  return `<div class="zone" data-zone="native" style="flex:1;display:flex;flex-direction:column;min-height:0">
+    <div style="padding:12px 14px 0"><div style="font-size:16px;line-height:24px;font-weight:500">设置 · 引擎</div>
+      <div class="t-xs t-3">纯 JS 引擎包可 OTA；Node 与原生库只能随 APK 更新（PRD AD-7）</div></div>
+    ${tabBar('engine')}
+    <div class="scroll">${brk}
+      <div class="group-title">当前状态</div>
+      <div class="card">
+        <div class="kv"><span>dsh（引擎）</span><b class="mono">${CUR.dsh}</b></div>
+        <div class="kv"><span>引擎包 / 前端 dist</span><b class="mono">${CUR.v} · ${CUR.fe}</b></div>
+        <div class="kv"><span>Node 运行时（bionic）</span><b class="mono">${CUR.node}</b><span class="tag">随 APK</span></div>
+        <div class="kv"><span>能力桥协议</span><b class="mono">v${CUR.bridge}</b></div>
+        <div class="kv"><span>引擎进程 / 占用</span><b>${S.engine==='crashed'?'已熔断':'运行中'} · ${CUR.size} MB</b></div>
+        <div class="row"><div class="txt"><div class="title">引擎常驻（后台保活）</div>
+          <div class="why">关闭空闲停止；有一条常驻通知；插件的心跳/机器人连接才会一直在线</div></div>
+          <div class="sw" data-toggle="keepAlive" data-on="${S.keepAlive}"></div></div>
+        <div class="row"><div class="txt"><div class="title">后台屏（虚拟屏，Android 14+）</div>
+          <div class="why">Agent 在虚拟屏操作，不占用你的屏幕；需要 Shizuku 或自连 ADB（via ${S.bgScreen?'Shizuku':'—'}）</div></div>
+          <div class="sw" data-toggle="bgScreen" data-on="${S.bgScreen}"></div></div>
+      </div>
+      <div class="group-title">更新</div>
+      <div class="card">
+        <div class="row"><div class="txt"><div class="title">通道</div>
+          <div class="why">beta 先吃上游 rc 的破坏性变更；stable 必须通过「升级台账 + 契约测试 + 冒烟」门禁</div></div>
+          <div style="width:126px"><div class="seg"><button data-act="ch-stable" aria-selected="${S.channel==='stable'}">stable</button><button data-act="ch-beta" aria-selected="${S.channel==='beta'}">beta</button></div></div></div>
+        <div class="row"><div class="txt"><div class="title">自动检查更新</div><div class="why">启动时后台检查，每天最多一次；发现新版且 App 在后台时发通知</div></div>
+          <div class="sw" data-toggle="autoCheck" data-on="${S.autoCheck}"></div></div>
+        ${busy?`<div style="padding:11px 14px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
+            <span>${st[0]}</span><span class="mono t-3">${(r.size*S.prog/100).toFixed(1)} / ${r.size} MB</span></div>
+          <div class="progress"><i style="width:${S.prog}%"></i></div>
+          <div class="t-xs t-3" style="margin-top:6px">${{Downloading:'多源竞速：github releases → raw → jsDelivr×4（3s 轮询下一个，≤60s）· Range 断点续传',
+            Verifying:'流式 SHA-256 → ed25519 清单验签（keyId 8f2c）→ zip 条目越界/符号链接检查',
+            Staged:'解压到 engine-staging/ → fsync → 同分区 rename → 写 .installed（App 被杀后凭三态幂等恢复）',
+            Probe:'无会话启动一次，等 webserver ready + bridge hello + android/host/state，超时 45s'}[S.state]}</div>
+          ${S.state==='Downloading'?'<button class="btn sm ghost" data-act="cancel-dl" style="margin-top:8px">取消下载</button>':''}</div>`:''}
+        <div class="row"><span class="dot ${st[1]}"></span><div class="txt"><div class="title">${st[0]}</div>
+          ${S.state==='Available'?`<div class="why">${r.size} MB · 引擎包（含 Web 平面与前端 dist）· SHA-256 <span class="mono">${r.sha}</span> · 需要桥协议 v${r.bridge}</div>`:''}</div></div>
+        <div class="row" style="gap:8px">
+          <button class="btn sm outline" data-act="check">检查更新</button>
+          ${S.state==='Available'?'<button class="btn sm primary" data-act="upgrade">立即升级</button><button class="btn sm ghost" data-act="skip">稍后</button>':''}
+          ${(S.state==='Staged'||S.state==='Committed')?'<button class="btn sm info" data-act="restart-now">立即重启引擎</button>':''}
+          ${(S.state==='Failed'||S.state==='RolledBack')?'<button class="btn sm ghost" data-act="retry">重试</button>':''}
+        </div>
+        ${(S.state==='Failed'||S.state==='RolledBack')&&S.lastError?`<div class="hint" style="color:var(--error)">${S.lastError}</div>`:''}
+        ${S.state==='Available'&&(SHELL.battery<15||SHELL.free<r.size*3e6)?`<div class="hint" style="color:var(--warn-label)">已阻断下载：需要电量 ≥15% 且可用空间 ≥ ${Math.round(r.size*3)} MB（引擎双份 + 暂存）</div>`:''}
+      </div>
+      <div class="group-title">高级</div>
+      <div class="card">
+        <div class="row tap" data-act="rollback"><div class="txt"><div class="title">回滚到上一版本</div>
+          <div class="why">保留最近 1 份旧引擎目录；出厂内置引擎永不删除（保证最坏情况仍可启动）</div></div><span class="t-3">›</span></div>
+        <div class="row tap" data-act="import"><div class="txt"><div class="title">本地导入 engine.zip</div>
+          <div class="why">离线机器 / 自建镜像；同样跑完验签 + 校验 + 探针，不绕过任何一步</div></div><span class="t-3">›</span></div>
+        <div class="row tap" data-act="mirror"><div class="txt"><div class="title">自定义下载源</div>
+          <div class="why mono">https://gh-proxy.example.com/…/engine-latest.json</div></div><span class="t-3">›</span></div>
+        <div class="row tap" data-act="toast::已清除 cache/dl/（不影响已提交版本）"><div class="txt"><div class="title">清除下载缓存</div><div class="why">释放 186 MB</div></div><span class="t-3">›</span></div>
+        <div class="row"><div class="txt"><div class="title">引擎启动参数</div>
+          <div class="why">--expose-internals 与 NODE_OPTIONS 由壳注入；自定义项逐条校验，非法项会被点名拒绝</div></div>
+          <button class="btn sm outline">编辑</button></div>
+        <div class="row"><div class="txt"><div class="title">兼容模式（禁用 JS JIT 代码）</div>
+          <div class="why">连续原生崩溃后会自动开启；本次未触发</div></div><div class="sw" data-on="false"></div></div>
+      </div>
+      <div class="hint">为什么引擎能热更、Node 不能：Android 14+ 禁止加载未随 APK 分发的 <span class="mono">.so</span>；新引擎若要求更高的 Node / 桥协议，<b>会阻断而不是半启动</b>，并在同一屏给出「先升级 App」的入口。</div>
+    </div></div>`;
+}
+
+/* ---------- 屏 3：手机权限（对齐 DSH-Android） ---------- */
+function screenPerms(){
+  const okN=PERMS.filter(p=>p.ok).length;
+  return `<div class="zone" data-zone="native" style="flex:1;display:flex;flex-direction:column;min-height:0">
+    <div style="padding:12px 14px 0"><div style="font-size:16px;line-height:24px;font-weight:500">设置 · 手机权限</div>
+      <div class="t-xs t-3">与 DSH-Android 同一份目录、文案与顺序（FR-PERM-1）· 每项写清「谁需要它」</div></div>
+    ${tabBar('perms')}
+    <div class="scroll">
+      <div class="banner" style="background:var(--bg-module)"><span class="dot ${okN===PERMS.length?'done':'warn'}"></span>
+        <div style="flex:1">已授予 ${okN}/${PERMS.length}。用到某项时也会即时引导，不必一次开完，<b>不需要 root</b>。</div>
+        ${okN<PERMS.length?'<button class="btn xs outline" data-act="view:grantall">全部授予（演示）</button>':''}</div>
+      <div class="card">${PERMS.map(p=>`<div class="row" data-perm="${p.id}">
+        <span class="dot ${p.ok?'done':'idle'}"></span>
+        <div class="txt"><div class="title">${p.t}${p.restricted?' <span class="tag warn">受限设置</span>':''}</div><div class="why">${p.why} · 需要：<span class="mono">${p.g}</span></div></div>
+        ${p.ok?'<span class="t-xs t-3">已授权</span>':`<button class="btn sm outline" data-act="grant">${p.blocked?'打开系统设置':'去授权'}</button>`}</div>`).join('')}</div>
+      <div class="hint">被拒两次（或勾选「不再询问」）后按钮自动变为「打开系统设置」；从系统页返回时本页重算状态，并<b>自动重试</b>挂起中的那次工具调用。</div>
+      <div class="group-title">更多</div>
+      <div class="card">
+        <div class="row tap" data-act="toast::打开「通知读取范围」：可选所有应用，或只勾几个"><div class="txt"><div class="title">通知读取范围</div><div class="why">限定 Agent 能读哪些 App 的通知</div></div><span class="t-3">›</span></div>
+        <div class="row tap" data-act="toast::已跳厂商页：自启动 / 后台弹出界面（RomKeepAlive 分支：小米）"><div class="txt"><div class="title">自启动与后台弹出界面</div><div class="why">已识别 HyperOS——悬浮球与后台自动化的常见拦点</div></div><span class="t-3">›</span></div>
+      </div>
+      <div class="group-title">Shell 身份（Shizuku / 无线调试）</div>
+      <div class="card">
+        <div class="row"><span class="dot ${S.bgScreen?'done':'warn'}"></span><div class="txt"><div class="title">Shizuku</div>
+          <div class="why">${S.bgScreen?'用户服务在线（uid 2000）':'未检测到运行中的服务'} · 内置官方安装包 v13.6（构建期校验哈希与签名）</div></div>
+          <button class="btn sm ${S.bgScreen?'ghost':'primary'}" data-act="shizuku">${S.bgScreen?'重新连接':'安装并启动'}</button></div>
+        <div class="row"><span class="dot done"></span><div class="txt"><div class="title">直接 ADB 授权（自连无线调试）</div>
+          <div class="why">不装 Shizuku 也可拿到 shell 身份：SPAKE2 配对一次 + mDNS 发现端口；空闲 3 分钟自动断开，避免一直显示「已连接无线调试」</div></div>
+          <span class="tag success">就绪 · via ADB</span></div>
+        <div class="row"><div class="txt"><div class="title">需要 shell 身份的能力</div>
+          <div class="why">必需：<span class="mono">setting_put · adb_shell · 后台屏 · Android/data</span>；可选：Wi-Fi/蓝牙/移动数据开关、剪贴板、<span class="mono">setting_get</span> 列表与隐藏键</div></div></div>
+        <div class="row"><div class="txt"><div class="title">Termux（已检测到）</div>
+          <div class="why"><span class="mono">termux_run</span> 可把命令交给用户自己的 Termux；首次使用申请 <span class="mono">com.termux.permission.RUN_COMMAND</span></div></div>
+          <div class="sw" data-on="true"></div></div>
+      </div>
+    </div></div>`;
+}
+
+/* ---------- 屏 4：DSH 设置（dsh 原生页 + 插件 UI） ---------- */
+function screenWebSettings(){
+  return `<div class="zone" data-zone="native" style="flex:1;display:flex;flex-direction:column;min-height:0">
+    <div style="padding:12px 14px 0"><div style="font-size:16px;line-height:24px;font-weight:500">设置 · DSH 设置（dsh 原生页）</div>
+      <div class="t-xs t-3">同一个 WebView 实例深链 <span class="mono">/settings</span>；内容由 dsh 前端渲染，我们不复制也不覆写（FR-SET-1）</div></div>
+    ${tabBar('websettings')}
+    <div class="zone" data-zone="web" style="flex:1;display:flex;min-height:0">
+      <div class="web-side"><div class="it">通用</div><div class="it" aria-selected="true">插件</div><div class="it">模型</div>
+        <div class="it">权限预设</div><div class="it">快捷键</div><div class="it">导入 DeepSeek 会话</div><div class="it">Web 搜索</div></div>
+      <div class="web-main">
+        ${S.banner?`<div class="banner"><span class="dot warn"></span><div style="flex:1">Android 侧设置（系统权限、Shizuku、引擎升级）在<b>原生 Tab</b></div>
+          <button class="btn xs outline" data-nav="perms">打开</button><button class="btn xs ghost" data-act="banner-off">关闭</button></div>`:''}
+        <div class="card" style="padding:12px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px"><b style="font-size:14px">皮肤市场 · 控制面板</b>
+            <span class="tag info">插件自带 UI</span><span class="t-xs t-3 mono" style="margin-left:auto">settings.section</span></div>
+          <div class="swatch-grid">${SKINS.map((s,i)=>`<div class="swatch" data-skin="${i}" aria-selected="${S.skin===i}">
+            <div class="art" style="background:linear-gradient(135deg,${s.c[0]},${s.c[1]})"></div><div class="cap">${s.n}${S.skin===i?' · 使用中':''}</div></div>`).join('')}</div>
+          <div class="row" style="border-top:.5px solid var(--border-l1);margin-top:9px"><div class="txt"><div class="title">动效强度</div>
+            <div class="why">写入插件自己的 Config（volatile 字段）→ Host 校验完整 Config → 落 profile patch → HMR 即时生效</div></div>
+            <div style="width:108px"><div class="seg"><button aria-selected="true">关</button><button>柔</button><button>全</button></div></div></div>
+        </div>
+        <div class="card">
+          <div class="row"><div class="txt"><div class="title">已安装插件 · 4</div>
+            <div class="why mono">dsh-dream-skin 0.4.2 · dsh-ui-tweaks 1.9.0 · dsh-concierge 2.1.0 · @smalltailqwq/…-skin-center</div></div>
+            <span class="tag success">Web 服务齐备</span></div>
+          <div class="row"><div class="txt"><div class="title">安装门禁</div>
+            <div class="why">只拦<b>原生模块</b>与不匹配的 <span class="mono">engines.dsh</span>；<span class="mono">ANDROID_UNAVAILABLE_SERVICES</span> 预检已移除（FR-SET-7）</div></div>
+            <span class="tag success">webOnly 已放开</span></div>
+          <div class="row tap" data-act="toast::dsh-redline 声明依赖 pty 终端：警示「部分功能在本机不可用」，不拒装（FR-SET-7）"><div class="txt"><div class="title">桌面专属能力的处理</div>
+            <div class="why"><span class="mono">open-in-app · shared-texture · terminal-controller · cua</span> 在 bundle-mobile 里 disabled → 插件装得上、点到才降级并说明</div></div><span class="t-3">›</span></div>
+        </div>
+        <div class="card"><div class="row"><div class="txt"><div class="title">模型服务 / 提示词 / 技能 / 会话模式</div>
+          <div class="why">一律留在 dsh 原生设置页——我们的 Tab 内不复制第二份实现（FR-SET-6），避免双份漂移</div></div></div></div>
+      </div></div></div>`;
+}
+
+/* ---------- 屏 5/6 ---------- */
+function screenData(){
+  return `<div class="zone" data-zone="native" style="flex:1;display:flex;flex-direction:column;min-height:0">
+    <div style="padding:12px 14px 0"><div style="font-size:16px;line-height:24px;font-weight:500">设置 · 数据与存储</div></div>${tabBar('data')}
+    <div class="scroll"><div class="card">
+      <div class="kv"><span>工作目录 <span class="mono t-3">files/home</span></span><b>2.41 GB</b></div>
+      <div class="kv"><span>会话与配置 <span class="mono t-3">files/dsh-home</span></span><b>318 MB</b></div>
+      <div class="kv"><span>引擎（当前 + 上一份 + 出厂）</span><b>86.7 MB</b></div>
+      <div class="kv"><span>三方插件（pnpm 安装，独立于引擎目录）</span><b>214 MB</b></div>
+      <div class="kv"><span>缓存 / 日志 / 下载暂存</span><b>186 MB</b></div>
+      <div class="kv"><span>可用空间</span><b>${(SHELL.free/1e9).toFixed(1)} GB</b></div></div>
+    <div class="card">
+      <div class="row tap" data-act="toast::ACTION_VIEW 打开 DocumentsProvider 根「DSH」——系统文件 App 可直接浏览/编辑，无需存储权限"><div class="txt"><div class="title">在文件中打开工作目录</div><div class="why">DocumentsProvider（别的 App 只能拿到用户选给它的文件）</div></div><span class="t-3">›</span></div>
+      <div class="row tap" data-act="toast::诊断包已生成：日志 + 版本矩阵 + 设备信息（已剔除凭据与用户路径），发送前可完整预览"><div class="txt"><div class="title">导出诊断包</div><div class="why">FR-DIAG-3 · 脱敏后本地保存，不外发</div></div><span class="t-3">›</span></div>
+      <div class="row tap" data-act="wipe"><div class="txt"><div class="title" style="color:var(--error)">删除全部会话与工作区数据</div><div class="why">不影响引擎版本、已装插件与 API key（后者在 Keystore）</div></div><span class="t-3">›</span></div></div>
+    <div class="hint">共享存储（SD 卡 / <span class="mono">/storage/emulated/0</span>）没有硬链接、符号链接与可执行位（noexec）：脚本要经解释器运行 <span class="mono">sh x.sh</span>。这些差异已写进插件的 system prompt。</div>
+    </div></div>`;
+}
+function screenAbout(){
+  const rows=[['引擎进程',S.engine==='crashed'?'已熔断':'就绪 · 无熔断',S.engine==='crashed'?'err':'done'],
+    ['回环绑定与 token','127.0.0.1:<随机> · 无外部绑定','done'],
+    ['同机 App 连接尝试','今日被拒 0 次 · 限流 5/min','done'],
+    ['WebView 内核','Chromium 138（≥120 达标）','done'],
+    ['无障碍服务','未开启','idle'],['通知使用权','未开启','idle'],['精确闹钟','已授予','done'],
+    ['后台弹出界面（ROM）','小米需手动允许','warn'],['Shizuku',S.bgScreen?'在线':'未运行',S.bgScreen?'done':'warn'],
+    ['系统代理','未检测到（直连）','done'],['存储余量',(SHELL.free/1e9).toFixed(1)+' GB','done']];
+  return `<div class="zone" data-zone="native" style="flex:1;display:flex;flex-direction:column;min-height:0">
+    <div style="padding:12px 14px 0"><div style="font-size:16px;line-height:24px;font-weight:500">设置 · 关于</div></div>${tabBar('about')}
+    <div class="scroll"><div class="card">
+      <div class="kv"><span>DSH Mobile</span><b class="mono">${SHELL.name} · ${SHELL.code}</b></div>
+      <div class="kv"><span>引擎 / 前端 / Node / 桥</span><b class="mono">${CUR.v} · ${CUR.fe} · ${CUR.node} · v${CUR.bridge}</b></div>
+      <div class="kv"><span>安装包签名</span><b class="mono">v1+v2+v3</b><span class="tag success">厂商安装器可识别</span></div>
+      <div class="row"><div class="txt"><div class="title">允许其他 App 调用（RUN_TASK）</div><div class="why">默认关闭；关闭时提示并拒绝，且<b>不附带</b>屏幕内容</div></div><div class="sw" data-on="false"></div></div></div>
+    <div class="group-title">自检（ReliabilityDoctor）</div>
+    <div class="card">${rows.map(([k,v,d])=>`<div class="row"><span class="dot ${d}"></span><div class="txt"><div class="title">${k}</div></div><span class="t-xs t-2">${v}</span></div>`).join('')}
+      <div class="row"><button class="btn sm outline wide" data-act="toast::已重新运行自检（11 项）">重新运行自检</button></div></div>
+    <div class="group-title">日志与说明</div>
+    <div class="card" style="padding:10px 12px"><pre class="mono t-2" style="margin:0;font-size:10.5px;line-height:16px;white-space:pre-wrap">[engine] webserver listening http://127.0.0.1:31204
+[engine] android-device  capability/list → 62 tools (files/apps/screen/…)
+[guard]   hardline floor loaded: 28 patterns
+[market]  webOnly precheck removed → 皮肤市场 installable
+[updater] bridgeProtocol check shell=[2] engine=[3] → BLOCK (upgrade App first)</pre></div>
+    <div class="hint">本项目是社区项目，与 DeepSeek 官方无关联、也未获其背书。内置组件许可：dsh（MIT）、Node.js、Shizuku（Apache-2.0）、ripgrep（MIT）、dsh-llm-service-lite（MIT）；能力层与权限层移植自 DSH-Android（Apache-2.0），来源提交记录在仓库 NOTICE。</div>
+    </div></div>`;
+}
+function screenOnb(){
+  return `<div class="zone" data-zone="native" style="flex:1;display:flex;flex-direction:column;min-height:0">
+    <div style="padding:14px"><div class="t-xs t-3">首次设置 · 2/3</div>
+      <div style="display:flex;gap:6px;margin-top:8px">${[100,60,0].map(w=>`<div class="progress" style="flex:1"><i style="width:${w}%"></i></div>`).join('')}</div></div>
+    <div class="scroll"><div style="font-size:20px;line-height:28px;font-weight:600;margin:6px 4px">让 Agent 能操作手机</div>
+      <div class="t-2" style="font-size:13px;line-height:20px;margin:0 4px 14px">装 Shizuku 或用无线调试配对一次，就能改系统设置、开后台屏；不装也能靠无障碍完成大部分操作。</div>
+      <div class="card">
+        <div class="row"><span class="dot idle"></span><div class="txt"><div class="title">安装 Shizuku（内置官方安装包）</div>
+          <div class="why">App 内安装/升级，校验哈希与签名；装好请在 Shizuku 里开「开机启动（无线调试）」</div></div>
+          <button class="btn sm primary" data-act="shizuku">安装</button></div>
+        <div class="row"><span class="dot done"></span><div class="txt"><div class="title">直接 ADB 授权</div><div class="why">已配对 · 不需要电脑、adb 二进制或 Termux</div></div><span class="tag success">就绪</span></div></div>
+      <div class="card"><div class="row"><div class="txt"><div class="title">下一步会问要不要开无障碍</div>
+        <div class="why">这是读屏与点按/输入必需的能力，属于受限设置；这一步随时可跳过，之后在用得着的时候再开</div></div></div></div>
+      <div style="display:flex;gap:8px;margin-top:14px"><button class="btn outline" data-act="onb-skip" style="flex:1">跳过</button>
+        <button class="btn primary" data-nav="perms" style="flex:2">继续</button></div></div></div>`;
+}
+
+/* ================= 渲染 & 控制 ================= */
+const RENDER={home:screenHome,engine:screenEngine,perms:screenPerms,websettings:screenWebSettings,data:screenData,about:screenAbout,onb:screenOnb};
+function render(){
+  document.documentElement.dataset.theme=S.theme;
+  $('#app').innerHTML=RENDER[S.screen]();
+  $('#accList').innerHTML=`<div>当前屏：<b>${S.screen}</b></div>`+(DOCS[S.screen]||'').split('·').map(x=>`<div>· ${x.trim()}</div>`).join('');
+  drawFsm();
+}
+function drawFsm(){
+  const bad=['RolledBack','Failed'].includes(S.state);
+  $('#fsm').innerHTML=FSM.map(x=>`<span class="${x===S.state?(bad?'bad':'cur'):''}">${x}</span>`).join('<span style="opacity:.3">›</span> ');
+  const n={UpToDate:'校验顺序：<code>format → abi/minSdk → minShellVersionCode → keyId 未撤销 → ed25519 → SHA-256 → zip 条目越界 → 探针</code>。任一失败都<b>不切 current</b>。',
+    Staged:'staging 目录 fsync 后同分区 rename；App 被杀时凭 <code>current + .installed + staging</code> 三态幂等恢复。',
+    Probe:'探针=无会话启动一次新引擎（等 webserver ready + bridge hello），超时 45s。失败即 current 回旧值、杀新引擎、记日志尾部 200 行。',
+    Failed:'本例是 <code>bridgeProtocol</code> 不匹配：引擎要 v3、壳支持 v2 → <b>直接阻断，不启动探针</b>，旧引擎继续可用。',
+    RolledBack:'回滚后出厂 assets 引擎仍在（不可删），因此最坏情况也保证可启动。'};
+  $('#fsmNote').innerHTML=n[S.state]||'有任务在跑时不切 current：提示「任务结束后自动生效」，或让用户二次确认「立即重启引擎」。';
+}
+function step(to,note){ S.state=to; log(note||('state → '+to),(to==='Failed'||to==='RolledBack')?'bad':to==='Committed'?'ok':'mut'); if(S.screen!=='engine')S.screen='engine'; render(); }
+function startUpgrade(){ clearTimers(); S.prog=0; step('Downloading','开始下载 engine-'+RELEASES[S.channel].v+'.zip（Range 断点续传）');
+  const t=setInterval(()=>{ S.prog+=3;
+    if(S.failAt==='cutdl'&&S.prog>=42){ clearInterval(t); S.prog=42; log('连接中断于 42% —— 已保留分片，恢复网络后自动续传','wr'); S.state='Available'; render(); toast('下载中断：已保留 42% 分片，下次继续'); return; }
+    if(S.prog>=100){ S.prog=100; clearInterval(t); verify(); } else render(); },150); S.timers.push(t); }
+function verify(){ step('Verifying','流式 SHA-256 → ed25519 清单验签（keyId 8f2c）→ zip 条目检查');
+  setTimeout(()=>{
+    if(S.failAt==='sha'){ S.lastError='SHA-256 与清单不一致：产物可能被篡改或下载不完整。已删除下载文件，current 未变动。'; step('Failed','校验失败：SHA-256 不符 → 拒绝安装并删除文件'); return; }
+    if(S.failAt==='key'){ S.lastError='清单签名的 keyId 9b31 在吊销列表内（私钥疑似泄露）。旧引擎继续可用。'; step('Failed','验签失败：keyId 已吊销'); return; }
+    if(S.failAt==='protocol'){ S.lastError='此引擎需要桥协议 v3，当前壳支持 v2 → 需要先把 App 升到 1.0.1。引擎已暂存但未启动探针，旧引擎继续可用。'; step('Failed','compat 校验：bridgeProtocol 超出壳支持范围 → 阻断'); return; }
+    if(S.failAt==='space'){ S.lastError='可用空间不足：需要 ≥200 MB（引擎多份 + 暂存）。'; step('Failed','空间校验失败'); return; }
+    step('Staged','解压 → fsync → rename 进 files/engine/'+(S.channel==='beta'?'1a7ec0fd':'9f2c41ab')+'/，写 .installed');
+    setTimeout(probe,800); },900); }
+function probe(){ step('Probe','探针：无会话启动新引擎，等 webserver ready + bridge hello（45s 超时）');
+  setTimeout(()=>{
+    if(S.failAt==='probe'){ S.lastError='新引擎启动失败（原生崩溃于 libdsh_flock 加载，已存 tombstone-04.pb）。current 已回滚 → '+CUR.v+'，会话与插件未受影响。'; step('RolledBack','探针超时 → 自动回滚 current → '+CUR.v); return; }
+    CUR.v=RELEASES[S.channel].v; CUR.dsh=RELEASES[S.channel].dsh; CUR.fe=RELEASES[S.channel].fe; CUR.size=RELEASES[S.channel].size; CUR.bridge=RELEASES[S.channel].bridge;
+    step('Committed','提交成功：current → '+CUR.v+'；gc 保留 1 份旧引擎 + 出厂引擎'); toast('引擎已升级到 '+CUR.v); },1500); }
+
+const CTLS={
+  ctrlNav:[['主界面·就绪','nav:home'],['引擎未运行','nav:stopped'],['启动中','nav:starting'],['引导第 2 步','nav:onb'],['熔断态','nav:crashed']],
+  ctrlEngine:[['启动引擎','eng:start'],['kill -9 :engine','eng:kill'],['崩溃后自动续跑','eng:resume'],['空闲 5 分钟停止','eng:idle']],
+  ctrlUpgrade:[['检查更新','up:check'],['走完整升级（stable）','up:run'],['注入：下载中断','up:cutdl'],['注入：SHA 不符','up:sha'],
+    ['注入：keyId 吊销','up:key'],['注入：桥协议不匹配','up:protocol'],['注入：探针失败→回滚','up:probe'],['通道切 beta','up:beta'],['重置','up:reset']],
+  ctrlView:[['切深/浅色','view:theme'],['切窄屏/平板','view:wide'],['深链弹原生权限页','view:deeplink'],['全部授予权限','view:grantall']],
+};
+function buildConsole(){
+  for(const [id,list] of Object.entries(CTLS)){ const box=$('#'+id); box.innerHTML='';
+    list.forEach(([label,act])=>{ const n=el('button','btn sm '+(id==='ctrlUpgrade'&&act!=='up:check'&&act!=='up:run'&&act!=='up:reset'?'ghost':'outline'),label); n.dataset.act=act; box.appendChild(n); }); }
+  $('#matrix').innerHTML=Object.entries(RELEASES).map(([ch,r])=>`<div class="kv"><span>${ch} · 引擎 ${r.v}</span>
+      <b class="mono t-3" style="font-weight:400">dsh ${r.dsh} · node ${r.node} · 桥 v${r.bridge} · minShell ${r.minShell}</b></div>`).join('')
+    +`<div class="kv"><span>壳支持桥协议 / keyId</span><b class="mono">v${SHELL.bridge.join(' v')} · ${SHELL.keyIds.join(', ')}</b></div>`;
+}
+function bootSteps(){
+  const st=['正在解压引擎包 → files/engine/<sha16>/','libdshengine.so 起 Node 24.22.3（bionic，16MB 栈线程）',
+    'dsh boot：叠 dsh-base + dsh-web-app + bundle-mobile','disabled: open-in-app / shared-texture / terminal-controller / cua / schedule / otel',
+    'webserver 绑定 127.0.0.1:0 → 实际端口 31204','bridge hello：bridgeProtocol v2 协商通过',
+    'android-device：capability/list → 62 tools 注册为 dsh 工具','前端 dist 就绪 → 取签名入口 URL → WebView 加载'];
+  let i=0; clearTimers();
+  const t=setInterval(()=>{ if(i>=st.length){ clearInterval(t); S.engine='ready'; log('引擎就绪：entryUrl 已取得（token 与进程同生命周期，不写日志）','ok'); render(); return; }
+    const n=$('#bootStage'); if(n)n.textContent=st[i]; log('boot › '+st[i]); i++; },420); S.timers.push(t);
+}
+document.addEventListener('click',e=>{
+  const nav=e.target.closest('[data-nav]');
+  if(nav){ const k=nav.dataset.nav; S.screen=k; if(k==='home')S.engine=S.engine==='crashed'?'crashed':'ready'; render(); return; }
+  const tg=e.target.closest('[data-toggle]');
+  if(tg){ const k=tg.dataset.toggle; S[k]=!S[k];
+    if(k==='keepAlive') log('引擎常驻 → '+(S.keepAlive?'开：不做空闲停止 + 常驻通知 + START_STICKY 重建':'关：空闲 5 分钟停止'), S.keepAlive?'wr':'mut');
+    if(k==='bgScreen') log('后台屏 → '+(S.bgScreen?'开（Shizuku 就绪时由 app_launch 自动建虚拟屏）':'关：全部操作回到主屏，会占用你的手机'), S.bgScreen?'ok':'wr');
+    render(); return; }
+  const sw=e.target.closest('[data-skin]');
+  if(sw){ S.skin=+sw.dataset.skin; log('插件面板动作 → settings.update(dream-skin, {theme:"'+SKINS[S.skin].n+'"}) → Host 校验完整 Config → 落 profile patch → volatile HMR 生效','ok'); render(); return; }
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const a=b.dataset.act;
+  if(a.startsWith('toast::')) return toast(a.slice(7));
+  if(a.startsWith('ch-')){ S.channel=a.slice(3); S.failAt=null; S.state = S.channel==='beta'?'Available':'UpToDate';
+    log('通道 → '+S.channel+(a==='ch-beta'?'（beta 含 3 条 breaking 摘要与更高桥协议要求；需二次确认）':''),'wr'); render(); return; }
+  const M={
+    'engine-start':()=>{S.engine='starting';render();bootSteps();}, 'eng:start':()=>{S.engine='starting';render();bootSteps();},
+    'nav:starting':()=>{S.engine='starting';S.screen='home';render();bootSteps();},
+    'nav:stopped':()=>{S.engine='stopped';S.screen='home';render();},
+    'nav:crashed':()=>{S.engine='crashed';S.screen='home';render();},
+    'nav:home':()=>{S.engine='ready';S.screen='home';render();}, 'nav:onb':()=>{S.screen='onb';render();},
+    'eng:kill':()=>{log('binder died + SDK EOF + onServiceDisconnected 合并计为一次 → RestartPolicy 退避 1s/2s/4s','wr');S.engine='starting';render();bootSteps();},
+    'eng:resume':()=>{log('引擎回来 → 对每个中断的根会话 session/resume + 一条续跑提示（告知已有结果的工具调用不要重做）；每任务最多自动续一次','ok');toast('已自动续跑被打断的任务');},
+    'eng:idle':()=>{S.engine='stopped';log('无运行会话且登录不在进行 → shutdown → 进程 stopSelf（有意的省电设计）','mut');S.screen='home';render();toast('为省电已停止引擎；发消息会自动拉起');},
+    'boot-fail':()=>{S.engine='crashed';log('启动失败：宿主行 dsh-terminal 需要 pty 原生模块 → ENOENT；已在 bundle-mobile disabled','bad');render();toast('启动失败：自检页里有原因，可安全模式启动');},
+    'safe-start':()=>{S.engine='starting';S.screen='home';render();log('安全模式：本轮暂停全部三方插件启动一次，用于隔离坏插件','wr');bootSteps();},
+    'grant-deeplink':()=>sheet('需要系统权限：所有文件访问','Web 侧授权卡 → <span class="mono">/android/host/rpc</span> → 桥 → 原生跳系统页。<b>不注入 @JavascriptInterface</b>，避免 Web-only 插件的 XSS 直接触达原生能力。<br>返回后本页自动重算，并自动重试那次 <span class="mono">file_move</span> 调用。',
+      [{t:'去开启（dshdroid://permissions#files）',k:'primary',fn:()=>{S.screen='perms';render();log('深链被壳消费：不离开 App 的任务栈语义（singleTask + 返回即回原会话）','ok');}},
+       {t:'本次拒绝',fn:()=>{log('capability/invoke → {code:permission_missing}，未执行任何动作','bad');}}]),
+    'deny':()=>{log('capability/invoke → {ok:false, code:permission_missing}；模型收到"仍在等待用户授权，什么都没做，可稍后再试"','bad');toast('已拒绝：该步骤未执行');},
+    'grant':()=>{ const p=PERMS.find(x=>x.id===b.closest('[data-perm]').dataset.perm);
+      sheet('授权：'+p.t,`<b>${p.why}</b><br>用到的能力：<span class="mono">${p.g}</span><br>授予方式：${p.way}`+
+        (p.restricted?'<br><span style="color:var(--warn-label)">受限设置：系统会显示警告页或要求二次确认；被拒两次后只能从应用详情页授予。</span>':''),
+        [{t:'跳系统页并授予（演示）',k:'primary',fn:()=>{p.ok=true;p.blocked=false;log('onResume → PermissionItem.check() 重算 → 挂起中的调用自动重试（'+p.t+'）','ok');render();toast(p.t+'：已授予，刚才的调用已自动继续');}},
+         {t:'模拟拒绝两次',fn:()=>{p.blocked=true;log(p.t+'：permanentlyDenied() 判定为真（勾选「不再询问」或 11+ 二次拒绝）→ 按钮改为「打开系统设置」，只能走应用详情页','wr');render();}},
+         {t:'取消'}]); },
+    'view:grantall':()=>{PERMS.forEach(p=>p.ok=true);log('14 项全部授予（演示）：缺权限横幅消失，工具不再返回 permission_missing','ok');render();toast('已全部授予');},
+    'view:deeplink':()=>sheet('dshdroid://permissions','深链入口有三处：Web 授权卡、Web 设置页顶部横幅、通知（待审批/等待解锁）。<br>白名单：<span class="mono">permissions · engine · diagnostics · web/settings · web/session/&lt;id&gt;</span>；其余 http(s) 外链需用户确认后交给系统。',
+      [{t:'打开原生权限页',k:'primary',fn:()=>{S.screen='perms';render();}},{t:'取消'}]),
+    'shizuku':()=>sheet('安装 Shizuku','内置官方 APK（构建期校验 SHA-256 与签名）→ PackageInstaller 会话；缺「安装未知应用」时先跳系统页，返回自动继续。<br>装好后需在 Shizuku 内启动服务，并建议打开「开机启动（无线调试）」（13.6+ / Android 11+）。',
+      [{t:'安装并连接（演示）',k:'primary',fn:()=>{S.bgScreen=true;log('Shizuku 用户服务在线（uid 2000, ShellContext）：setting_put / adb_shell / 后台屏 / Android/data 解锁','ok');render();toast('Shizuku 已就绪 · via Shizuku');}},{t:'稍后'}]),
+    'check':()=>{ clearTimers(); step('Checking','GET engine-latest.json：多源竞速 3s/个，≤60s；命中缓存则直接判定');
+      setTimeout(()=>{ S.state='Available'; render(); const r=RELEASES[S.channel];
+        log('清单可用：'+S.channel+' '+r.v+' · '+r.size+' MB · 需桥协议 v'+r.bridge+(r.bridge>Math.max(...SHELL.bridge)?'（超出壳支持 → 升级时会被阻断）':''),'ok'); },700); },
+    'upgrade':()=>{ const r=RELEASES[S.channel];
+      if(r.bridge>Math.max(...SHELL.bridge)){ S.failAt='protocol'; S.state='Available'; render();
+        return startUpgrade(); }  // 走正常链，在 Verifying 阶段被 compat 判定阻断
+      if(SHELL.battery<15||SHELL.free<r.size*3e6){ S.failAt='space'; S.state='Available'; render(); toast('已阻断：电量或空间不足'); log('download blocked: battery='+SHELL.battery+'% free='+(SHELL.free/1e9).toFixed(1)+'GB','wr'); return; }
+      S.failAt=null; startUpgrade(); },
+    'verify0':()=>{ S.state='Available'; render(); startUpgrade(); }, 
+    'up:check':()=>{S.failAt=null;S.state='Checking';render();setTimeout(()=>{S.state='Available';log('发现 '+S.channel+' '+RELEASES[S.channel].v+'（'+RELEASES[S.channel].size+' MB）','ok');render();},650);},
+    'up:run':()=>{S.failAt=null;S.channel='stable';S.state='Available';startUpgrade();},
+    'up:cutdl':()=>{S.failAt='cutdl';S.state='Available';render();startUpgrade();},
+    'up:sha':()=>{S.failAt='sha';S.state='Available';render();startUpgrade();},
+    'up:key':()=>{S.failAt='key';S.state='Available';render();startUpgrade();},
+    'up:protocol':()=>{S.failAt='protocol';S.channel='beta';S.state='Available';render();startUpgrade();},
+    'up:probe':()=>{S.failAt='probe';S.state='Available';render();startUpgrade();},
+    'up:beta':()=>{S.channel='beta';S.failAt=null;S.state='Available';log('通道 → beta：升级说明含 3 条 breaking，UI 以 Danger 标签展示并要求二次确认；无升级台账记录的版本不得进 stable','wr');render();},
+    'up:reset':()=>{clearTimers();S.failAt=null;S.prog=0;S.state='UpToDate';S.lastError=null;S.channel='stable';render();log('演示状态已重置','mut');},
+    'cancel-dl':()=>{clearTimers();S.state='Available';log('用户取消下载：已下 42%→0 分片保留（cache/dl/），下次从 Range 继续','wr');render();},
+    'skip':()=>{S.state='UpToDate';toast('已跳过该版本：不再自动提示；手动检查仍会显示');render();},
+    'retry':()=>{S.failAt=null;S.lastError=null;S.state='Available';render();},
+    'restart-now':()=>{sheet('立即重启引擎','有 1 个会话正在跑：<b>整理下载目录</b>。重启会中断当前轮次——引擎回来后会自动 resume 并续跑一次（不重做已完成的工具调用）。',
+      [{t:'确认重启',k:'danger',fn:()=>{S.engine='starting';S.screen='home';render();log('空闲重启提前执行：shutdown → 以 current（新引擎）重起 → session/resume','wr');bootSteps();}},{t:'等任务结束再说'}]);},
+    'rollback':()=>sheet('回滚到上一版本','把 <span class="mono">current</span> 从 <b class="mono">'+CUR.v+'</b> 切回 <b class="mono">0.2.9</b> 并重启引擎。不动 DSH_HOME、profile 与三方插件；出厂引擎（不可删除）作为最坏情况的兜底。',
+      [{t:'确认回滚并重启',k:'danger',fn:()=>{step('RolledBack','用户手动回滚：current → 0.2.9');CUR.v='0.2.9';CUR.bridge=2;}},{t:'取消'}]),
+    'import':()=>sheet('本地导入 engine.zip','用于离线机器 / 自建镜像。仍<b>完整执行</b>校验链：清单验签（或同名 .sig）→ SHA-256 → 条目越界与符号链接检查 → 暂存 → 探针 → 提交。',
+      [{t:'选择文件…',k:'primary',fn:()=>toast('已打开系统文件选择器（SAF）')},{t:'取消'}]),
+    'mirror':()=>sheet('自定义下载源','<div class="inputh mono" style="line-height:32px">https://gh-proxy.example.com/OWNER/REPO@main/engine-latest.json</div><div class="hint" style="padding-top:8px">追加到竞速列表末尾即可；镜像只改变取产物位置，<b>不降低校验强度</b>。</div>',[{t:'保存',k:'primary',fn:()=>log('镜像源已追加；下次检查按 4 个地址竞速','ok')},{t:'取消'}]),
+    'wipe':()=>sheet('删除全部会话与工作区数据','将移除 <span class="mono">files/home</span> 与 <span class="mono">files/dsh-home</span> 下的会话与配置。不影响引擎版本、已装插件与 API key（后者在 Android Keystore）。此操作不可撤销。',
+      [{t:'我已了解，继续',k:'danger',fn:()=>toast('已清空（演示）：会话列表为空，工作区文件已删除')},{t:'取消'}]),
+    'banner-off':()=>{S.banner=false;log('Web 设置页横幅关闭：7 天内不再提示（FR-SET-3）','mut');render();},
+    'onb-skip':()=>{S.engine='ready';S.screen='home';render();toast('已跳过：能力随时可在「设置 · 手机权限」开启');},
+    'view:theme':()=>{S.theme=S.theme==='dark'?'light':'dark';render();},
+    'view:wide':()=>{S.wide=!S.wide;$('.phone').style.width=S.wide?'540px':'392px';$('.screen').style.height=S.wide?'600px':'760px';
+      log('视口 → '+(S.wide?'540×600 平板/折叠展开：dsh 侧栏常驻，我们的 Tab 变分栏':'392×760 窄屏：依赖上游 responsive 断点，侧栏收起为抽屉'),'mut');},
+  };
+  (M[a]||(()=>toast('原型未覆盖该项')))(  );
+});
+buildConsole(); render();
+log('原型装载：数据取自 PRD §6.4/§6.5/§6.7/§7 与 DSH-Android 的 PermissionCatalog.kt、design-tokens.md','ok');
+log('提示：右侧「场景控制台」可注入失败——SHA 不符 / keyId 吊销 / 桥协议不匹配 / 探针失败自动回滚','mut');
+</script>
+</body>
+</html>

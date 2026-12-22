@@ -1,0 +1,121 @@
+name: engine-ledger
+# 存放路径：<repo>/.github/workflows/engine-ledger.yml（此处以平铺名交付，落地时移入 .github/workflows/）
+# 引擎包发布前与 dsh 版本变更时的门禁（PRD §4.4 / 开发计划 §3.2 第 6 步）。
+# 目的：把"上游一个 rc"变成可控事件 —— 补丁能打上 + 每条升级指南都有判定，否则不许进 stable 引擎通道。
+run-name: dsh 升级台账 · candidate ${{ inputs.candidate }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: 候选 @deepseek-ai/dsh 版本
+        required: true
+        default: 0.3.0-rc.4
+      base:
+        description: 当前基线版本
+        required: true
+        default: 0.2.2-rc.5
+      allow_known:
+        description: 放行已登记的待修补丁（仅 beta 通道演练用）
+        type: boolean
+        default: true
+  schedule:
+    - cron: '17 3 * * 2'          # 每周二看一次上游有没有新 rc（发现即在 issue 里挂号）
+  pull_request:
+    paths:
+      - 'js/patches/**'
+      - 'js/ledger/**'
+      - 'js/engine/package.json'
+      - 'js/engine/package-lock.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engine-ledger-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ledger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CANDIDATE: ${{ inputs.candidate || '0.3.0-rc.4' }}
+      BASE: ${{ inputs.base || '0.2.2-rc.5' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'          # 与引擎运行时同代，避免台账与被测环境不一致
+
+      - name: 工具自检（无网络依赖的语法与用例）
+        run: |
+          node --check tools/dsh-upgrade-ledger.mjs
+          node tools/dsh-upgrade-ledger.mjs --help >/dev/null
+
+      # 缓存两处：npm tarball 与已解析的指南索引；key 含候选版本，跨版本不串味
+      - name: 缓存取样目录
+        uses: actions/cache@v4
+        with:
+          path: |
+            toolchains/out/ledger-cache
+            toolchains/out/ledger-stage
+          key: ledger-${{ env.CANDIDATE }}-${{ hashFiles('js/patches/*.patch', 'js/ledger/dsh-ledger.config.json') }}
+          restore-keys: ledger-${{ env.CANDIDATE }}-
+
+      - name: 跑台账（补丁串行重放 + 指南判定）
+        id: run
+        run: |
+          args="--candidate $CANDIDATE --base $BASE --write-report --scaffold js/ledger/guides-scaffold.json"
+          [ "${{ inputs.allow_known }}" = "true" ] && args="$args --allow-known"
+          set +e
+          node tools/dsh-upgrade-ledger.mjs $args | tee out/ledger.txt
+          echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          set -e
+
+      - name: 上传报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: engine-upgrade-report-${{ env.CANDIDATE }}
+          path: |
+            out/engine-upgrade-report.md
+            out/engine-upgrade-report.json
+            js/ledger/guides-scaffold.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      # 门禁语义：FAIL 时不让 stable 通道发布。
+      # PR / schedule 触发 → 直接红；手工触发 → 留 issue 草稿，由人判定后再改台账
+      - name: 结论
+        if: steps.run.outputs.rc != '0'
+        run: |
+          echo "::error title=dsh 升级台账未通过::candidate=$CANDIDATE 存在未重锚的补丁或未判定的上游指南，stable 引擎通道禁止发布"
+          {
+            echo "## dsh $CANDIDATE 升级台账未通过"
+            echo
+            echo '```'
+            tail -40 out/ledger.txt
+            echo '```'
+            echo
+            echo "处置：把 \`js/ledger/guides-scaffold.json\` 的条目并入 config 的 guides（写 disposition + note），"
+            echo "对 BROKEN 补丁做重锚（或明确 keep:false 并说明理由），然后重跑本 workflow。"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then exit 0; fi   # 手工触发允许留待人工
+          exit 1
+
+  # 台账通过之后才允许真正出包；本 job 只负责证明"能出"，发布动作在 release-engine.yml
+  engine-dryrun:
+    needs: ledger
+    if: ${{ false }}        # 先在 ledger 通过后手工开启：引擎包构建耗时且要签名私钥
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: 构建 engine.zip（不发布）
+        run: |
+          npm ci --prefix js/engine --omit=dev --ignore-scripts
+          OUT_DIR="$PWD/out/engine" bash js/build-engine.sh
+          ls -la out/engine
+      - uses: actions/upload-artifact@v4
+        with: { name: engine-dryrun, path: out/engine/engine.zip, retention-days: 7 }

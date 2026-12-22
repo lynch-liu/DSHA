@@ -63,3 +63,11 @@ fastlane/Preview.html
 fastlane/screenshots
 fastlane/test_output
 fastlane/readme.md
+
+# DSH Mobile
+engine/prebuilts/
+engine/stage/
+out/
+node_modules/
+spike/evidence/*.mp4
+spike/evidence/*.log

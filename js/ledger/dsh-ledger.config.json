@@ -1,0 +1,288 @@
+{
+  "//": "DSH-Mobile 引擎升级台账配置。配合 tools/dsh-upgrade-ledger.mjs 使用：每次要换 dsh 基线或发引擎包前必须跑一次，PASS 才允许进 stable 引擎通道（PRD §4.4 / 开发计划 §3.2 第 6 步）。",
+  "baseDshVersion": "0.2.2-rc.5",
+  "patchesDir": "js/patches",
+  "guideSeen": "js/ledger/guides-seen.json",
+  "registry": "https://registry.npmjs.org",
+  "//pin": "版本线不跟随 dsh 的包：原生 addon、vendored LLM 适配器、sharp。未列出的 @deepseek-ai/* 一律按候选 dsh 版本号取样。",
+  "pin": {
+    "@deepseek-ai/node-addon-system": "0.1.2",
+    "node-addon-require-builtin": "0.1.10",
+    "@snnh/dsh-llm-service-lite": "0.2.1",
+    "sharp": "0.35.6"
+  },
+  "//patches": "keep=false = 本项目主动弃用（不计入失败）。04/05/13 是在 0.3.0-rc.4 上确认需要重锚的三个。",
+  "patches": [
+    {
+      "file": "01-flock-android.patch",
+      "keep": true,
+      "why": "flock addon 以 libdsh_flock.so 形式从 nativeLibraryDir dlopen；目标包版本线独立，改 pin 时要复核"
+    },
+    {
+      "file": "02-require-builtin-expose-internals.patch",
+      "keep": true,
+      "why": "require 内置模块，配合 --expose-internals"
+    },
+    {
+      "file": "04-shell-system-bin-sh.patch",
+      "keep": true,
+      "why": "安卓没有 bash，回退 /system/bin/sh。0.3 上下文漂移，待重锚"
+    },
+    {
+      "file": "05-hardlink-copy-fallback.patch",
+      "keep": true,
+      "why": "共享存储 FUSE 无硬链接 → 复制回退。0.3 上下文漂移，待重锚"
+    },
+    {
+      "file": "06-ripgrep-from-path.patch",
+      "keep": true,
+      "why": "rg 以 librg.so + files/bin 符号链接提供"
+    },
+    {
+      "file": "07-android-profile-template.patch",
+      "keep": false,
+      "why": "本项目自带 profile 模板（首次启动写 files/dsh-home/profiles/dsh-mobile），不再往 dsh-official-bundles 塞模板"
+    },
+    {
+      "file": "09-sharp-wasm-android.patch",
+      "keep": true,
+      "why": "sharp 走 wasm 构建，避免原生 addon"
+    },
+    {
+      "file": "10-sdk-extension-methods.patch",
+      "keep": false,
+      "why": "SDK stdio 通道相关：AD-3 之下壳不再是 SDK 客户端"
+    },
+    {
+      "file": "11-sdk-prompt-time-zone.patch",
+      "keep": false,
+      "why": "同上；时区注入改由 plugin-guard 的 prompt section 承担（对齐 0.3 time-context）"
+    },
+    {
+      "file": "12-spill-sweep-android.patch",
+      "keep": true,
+      "why": "spill 清扫适配应用私有目录"
+    },
+    {
+      "file": "13-attachment-dir-sync-android.patch",
+      "keep": true,
+      "why": "附件目录 fsync 只碰应用拥有的目录。0.3 上下文漂移，待重锚"
+    },
+    {
+      "file": "14-llm-lite-transport-cause.patch",
+      "keep": true,
+      "why": "第三方模型适配器：代理拒绝时回退直连并写明原因"
+    },
+    {
+      "file": "15-http-proxy-exclusion-globs.patch",
+      "keep": true,
+      "why": "NO_PROXY 通配语义照搬 Android；回环恒直连"
+    },
+    {
+      "file": "16-llm-lite-usage-null-parse-errors.patch",
+      "keep": true,
+      "why": "usage:null 帧与畸形 JSON 容错"
+    },
+    {
+      "file": "17-llm-lite-reasoning-echo-gateway-compat.patch",
+      "keep": true,
+      "why": "推理内容回显的网关兼容"
+    },
+    {
+      "file": "18-llm-lite-route-headers-model-access.patch",
+      "keep": true,
+      "why": "路由头与模型访问"
+    },
+    {
+      "file": "19-tool-command-owners.patch",
+      "keep": true,
+      "why": "插件 / 命令归属；0.3 上 hunk#2（dsh-tools）漂移待重锚"
+    },
+    {
+      "file": "20-plugin-market-fetch-hook.patch",
+      "keep": true,
+      "why": "市场抓取镜像兜底"
+    },
+    {
+      "file": "21-sdk-prompt-steer.patch",
+      "keep": false,
+      "why": "SDK 插话：Web 前端自己管运行中插话"
+    },
+    {
+      "file": "22-llm-lite-declared-reasoning.patch",
+      "keep": true,
+      "why": "自定义模型声明推理档位"
+    },
+    {
+      "file": "23-llm-lite-responses-encrypted-reasoning.patch",
+      "keep": true,
+      "why": "openai-responses 加密推理项原样回传"
+    },
+    {
+      "file": "24-proxy-direct-fallback.patch",
+      "keep": true,
+      "why": "代理失败回退直连"
+    },
+    {
+      "file": "25-sdk-query-plugin-commands.patch",
+      "keep": false,
+      "why": "SDK session/query：不走 SDK 通道"
+    }
+  ],
+  "//expectedFailures": "已登记、尚未重锚的补丁：默认仍 FAIL，只有显式 --allow-known 才放行（用于 beta 通道演练）。禁止把这个列表长期留着。",
+  "expectedFailures": [
+    "04-shell-system-bin-sh.patch",
+    "05-hardlink-copy-fallback.patch",
+    "13-attachment-dir-sync-android.patch",
+    "19-tool-command-owners.patch"
+  ],
+  "//guides": "每条 = {since, id, disposition: adopted|not-applicable|needs-work|blocked, note}。not-applicable 也必须写 note，否则算 vague 判失败。区间内新增而未登记的条目一律 FAIL。",
+  "guides": [
+    {
+      "since": "v0.2.3-alpha.1",
+      "id": "node-24-22-3",
+      "disposition": "needs-work",
+      "note": "dsh 0.3 要求 Node ≥24.22.3；本项目必须自建 libnode 产物线（T001）。stable 引擎通道要校验清单里的 minNodeVersion"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "session-data-package",
+      "disposition": "adopted",
+      "note": "plugin-guard 的 fork/continuation/title 改用 ctx.sessionData（T106）"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "session-store-package",
+      "disposition": "adopted",
+      "note": "组合层改挂 dsh-session-store；移植的插件不再 import dsh-session 插件面"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "session-construction-data",
+      "disposition": "adopted",
+      "note": "会话构造消费 sessionData；移除旧静态工厂调用"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "session-state-map",
+      "disposition": "adopted",
+      "note": "注册的 Session 状态改走 ctx.sessionData；删除 evaluateState/checkpoint 调用"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "agent-creation-registry",
+      "disposition": "adopted",
+      "note": "agent 创建与标识改 ctx.agents（plugin-mode / guard 的 per-root-agent 记账依赖它）"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "tool-call-parent",
+      "disposition": "needs-work",
+      "note": "ToolExecutionInput.parent 变对象 {token,target}：能力桥的调用归属与取消传播要改（T104）"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "tool-registry-roots",
+      "disposition": "needs-work",
+      "note": "工具执行包成为 root registry：plugin-mode 的会话级工具裁剪与 guard 兜底需重写（T104/T106）"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "unrecorded-session-preset",
+      "disposition": "needs-work",
+      "note": "Web 首轮会记录 agent preset：本项目弃用 SDK 通道，会话模式改为在 preset 层表达（S-4 出口需确认）"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "react-19-client-runtime",
+      "disposition": "adopted",
+      "note": "客户端插件（T403）必须按 React 19 构建；S-1 需验证 WebView 内核基线（决定 D-4）"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "client-packages-dynamic-plugins",
+      "disposition": "adopted",
+      "note": "ui-slots/ui-primitives/ui-dockkit 变动态插件包：半侧仍只挂裸包名 → T403 的包结构约束"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "general-settings-group-slots",
+      "disposition": "not-applicable",
+      "note": "我们不覆写 dsh 内置「通用」行，只新增 settings.section 区块（FR-SET-1/FR-SET-4）"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "responsive-standard-props",
+      "disposition": "adopted",
+      "note": "手写 slot props 要补 responsive/document hooks → 写进 T403 的 DoD"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "directory-picker-composition",
+      "disposition": "needs-work",
+      "note": "Android 无原生目录选择器：改 pin browse 或桥到 SAF（影响 FR-CAP-5 工作目录选择）"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "sqlite-event-rows",
+      "disposition": "not-applicable",
+      "note": "本项目继续使用默认 JSONL 会话存储；bundle-mobile 不挂 sqlite 行（须在禁用集里写死）"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "invalid-tool-arguments-code",
+      "disposition": "adopted",
+      "note": "能力桥错误码表与契约测试补 INVALID_TOOL_ARGUMENTS（PRD §6.3）"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "time-context-reminder",
+      "disposition": "adopted",
+      "note": "时区/时间提示改由 time-context 承担：我们弃用的 SDK 时区补丁由此替代"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "working-directory-context-plugin",
+      "disposition": "adopted",
+      "note": "会话工作目录提示行要在 bundle-mobile 显式挂载（FR-CAP-5 依赖）"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "deepseek-chat-import-bundle-retired",
+      "disposition": "not-applicable",
+      "note": "导入入口落在 dsh Web 设置页内，本项目不移植该入口"
+    },
+    {
+      "since": "v0.3.0-rc.1",
+      "id": "cua-bundle-retired",
+      "disposition": "not-applicable",
+      "note": "Android 无 Computer Use 提供方；bundle-mobile 必须显式关闭 cua 行"
+    },
+    {
+      "since": "v0.3.0-rc.2",
+      "id": "cua-default-enabled",
+      "disposition": "blocked",
+      "note": "0.3 起 cua 默认开启 → 未显式 disabled 的 profile 会在手机上加载无效工具集；S-3 的必需禁用集包含 cua*（不关就是缺陷）"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "exec-host-rename",
+      "disposition": "not-applicable",
+      "note": "远程执行主机属 P2（Q-5），本版本不实现"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "ptc-bootstrap-protocol",
+      "disposition": "not-applicable",
+      "note": "bundle-mobile 关闭 workflow-ptc / ptc-runtime"
+    }
+  ],
+  "vendored": {
+    "@snnh/dsh-llm-service-lite": {
+      "package.json": "js/packages/llm-service-lite/package.json",
+      "lib/index.js": "js/packages/llm-service-lite/lib/index.js",
+      "locale/en.json": "js/packages/llm-service-lite/locale/en.json"
+    }
+  },
+  "//vendored": "vendored 条目必须指向仓库内那份构建期原样复制的副本：npm 上同号包（@snnh/dsh-llm-service-lite@0.2.1）的 tarball 内容与当初 DSH-Android 复制的已不一致，用现取副本打补丁会得出假失败。"
+}
