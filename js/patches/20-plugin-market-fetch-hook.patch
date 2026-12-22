@@ -1,0 +1,33 @@
+From 00c4649eb6b08592adfceeeda71753aad4146766 Mon Sep 17 00:00:00 2001
+From: DSH-Mobile port bot <port@dsh-mobile.invalid>
+Date: Tue, 22 Dec 2026 19:43:17 +0800
+Subject: [PATCH] port(android): reanchor 20-plugin-market-fetch-hook.patch for
+ dsh 0.3.0-rc.4
+
+Ported from jackwener/DSH-Android (Apache-2.0). The upstream built-package hunks were applied to pristine 0.3.0-rc.4 artifacts; this commit was regenerated as a git format-patch against those artifacts. No upstream hunk was fabricated.
+
+Upstream-Commit: f826020a4c927929e5b93594d925d886f879c418
+Upstream-Path: js/patches/20-plugin-market-fetch-hook.patch
+Port-Note: adapted from built-package diff to rc4 artifacts; attribution and upstream hunk source retained.
+---
+ node_modules/@deepseek-ai/dsh-plugin-market/lib/index.js | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/node_modules/@deepseek-ai/dsh-plugin-market/lib/index.js b/node_modules/@deepseek-ai/dsh-plugin-market/lib/index.js
+index cb30366..5eb8ea9 100644
+--- a/node_modules/@deepseek-ai/dsh-plugin-market/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-plugin-market/lib/index.js
+@@ -1617,7 +1617,9 @@ let PluginMarket = (() => {
+ 		async fetchIndexBody(url, signal, failed) {
+ 			let response;
+ 			try {
+-				response = await fetch(url, {
++				// DSH-Android (js patch 20): `PluginMarket.fetchResponse`, when set, replaces the global fetch
++				// for index documents; the app tries equivalent mirrors of a GitHub-hosted index through it.
++				response = await (PluginMarket.fetchResponse ?? fetch)(url, {
+ 					signal,
+ 					redirect: "error",
+ 					headers: { accept: "application/json" }
+-- 
+2.56.1.windows.2
+

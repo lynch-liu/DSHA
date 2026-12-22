@@ -1,0 +1,70 @@
+From 815a0fd01772c26e2f2631c81f234a180886878f Mon Sep 17 00:00:00 2001
+From: DSH-Mobile port bot <port@dsh-mobile.invalid>
+Date: Tue, 22 Dec 2026 19:43:15 +0800
+Subject: [PATCH] port(android): reanchor
+ 02-require-builtin-expose-internals.patch for dsh 0.3.0-rc.4
+
+Ported from jackwener/DSH-Android (Apache-2.0). The upstream built-package hunks were applied to pristine 0.3.0-rc.4 artifacts; this commit was regenerated as a git format-patch against those artifacts. No upstream hunk was fabricated.
+
+Upstream-Commit: f826020a4c927929e5b93594d925d886f879c418
+Upstream-Path: js/patches/02-require-builtin-expose-internals.patch
+Port-Note: adapted from built-package diff to rc4 artifacts; attribution and upstream hunk source retained.
+---
+ .../node-addon-require-builtin/lib/index.js   | 36 ++++++++++++++++---
+ 1 file changed, 31 insertions(+), 5 deletions(-)
+
+diff --git a/node_modules/node-addon-require-builtin/lib/index.js b/node_modules/node-addon-require-builtin/lib/index.js
+index 06df043..129baf2 100644
+--- a/node_modules/node-addon-require-builtin/lib/index.js
++++ b/node_modules/node-addon-require-builtin/lib/index.js
+@@ -7,16 +7,42 @@ exports.requireBuiltin = requireBuiltin;
+ exports.isAllowedInternalId = isAllowedInternalId;
+ exports.getBindingInfo = getBindingInfo;
+ const node_path_1 = __importDefault(require("node:path"));
+-const { createEntryApi } = require('node-addon-native-custom-loader');
+-const api = createEntryApi(node_path_1.default.resolve(__dirname, '..'));
++// DSH-Android: the embedder starts Node with --expose-internals, which makes every
++// internal module (internal/modules/esm/loader, ...) loadable through plain
++// require(). That is all dsh needs this addon for, so no native binding (and no
++// runtime machine-code probing of Node getters) is loaded. Without the flag the
++// upstream native path is used unchanged.
++const exposeInternals = process.execArgv.includes('--expose-internals') || process.execArgv.includes('--expose_internals');
++let api;
++function nativeApi() {
++    if (api === undefined) {
++        if (process.env.DSH_NATIVE_DIR || process.platform === 'android')
++            throw new Error('node-addon-require-builtin: DSH-Android ships no native binding; start Node with --expose-internals');
++        const { createEntryApi } = require('node-addon-native-custom-loader');
++        api = createEntryApi(node_path_1.default.resolve(__dirname, '..'));
++    }
++    return api;
++}
+ function requireBuiltin(moduleId) {
+-    return api.requireBuiltin(moduleId);
++    if (exposeInternals)
++        return require(String(moduleId).replace(/^node:/, ''));
++    return nativeApi().requireBuiltin(moduleId);
+ }
+ function isAllowedInternalId(moduleId) {
+-    return api.isAllowedInternalId(moduleId);
++    if (exposeInternals) {
++        try {
++            return require('internal/bootstrap/realm').BuiltinModule.exists(String(moduleId));
++        }
++        catch {
++            return false;
++        }
++    }
++    return nativeApi().isAllowedInternalId(moduleId);
+ }
+ function getBindingInfo() {
+-    return api.getBindingInfo();
++    if (exposeInternals)
++        return { product: 'require-builtin', backend: 'expose-internals', abi: `node-v${process.versions.modules}`, path: null, source: 'expose-internals' };
++    return nativeApi().getBindingInfo();
+ }
+ exports.default = {
+     requireBuiltin,
+-- 
+2.56.1.windows.2
+

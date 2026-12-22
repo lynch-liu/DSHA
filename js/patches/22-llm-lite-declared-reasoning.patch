@@ -1,0 +1,49 @@
+From 23bbc3817335859beab9877ad2b61dc56dee4f3c Mon Sep 17 00:00:00 2001
+From: DSH-Mobile port bot <port@dsh-mobile.invalid>
+Date: Tue, 22 Dec 2026 19:43:17 +0800
+Subject: [PATCH] port(android): reanchor 22-llm-lite-declared-reasoning.patch
+ for dsh 0.3.0-rc.4
+
+Ported from jackwener/DSH-Android (Apache-2.0). The upstream built-package hunks were applied to pristine 0.3.0-rc.4 artifacts; this commit was regenerated as a git format-patch against those artifacts. No upstream hunk was fabricated.
+
+Upstream-Commit: f826020a4c927929e5b93594d925d886f879c418
+Upstream-Path: js/patches/22-llm-lite-declared-reasoning.patch
+Port-Note: adapted from built-package diff to rc4 artifacts; attribution and upstream hunk source retained.
+---
+ .../@snnh/dsh-llm-service-lite/lib/index.js         | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/node_modules/@snnh/dsh-llm-service-lite/lib/index.js b/node_modules/@snnh/dsh-llm-service-lite/lib/index.js
+index 69fe988..293cdd8 100644
+--- a/node_modules/@snnh/dsh-llm-service-lite/lib/index.js
++++ b/node_modules/@snnh/dsh-llm-service-lite/lib/index.js
+@@ -1545,8 +1545,15 @@ function resolveModel(provider, model, interfaceType, fallbackContextWindow, fal
+ 	const family = familyFactsOf(model.id);
+ 	if (family.replayRequired && capabilities.replayReasoning === false) throw new Error(`llm-service-lite: provider "${provider}" model "${model.id}" turns off reasoning replay, but family "${family.family}" requires it on every follow-up turn`);
+ 	const replayReasoning = family.replayRequired ? true : capabilities.replayReasoning ?? capabilities.reasoningContent ?? family.replayReasoning;
+-	const effort = capabilities.effort === void 0 || capabilities.effort.length === 0 ? [...family.effort] : [...capabilities.effort];
+-	const thinking = capabilities.thinking === void 0 || capabilities.thinking.length === 0 ? [...family.thinking] : [...capabilities.thinking];
++	// DSH-Android (patch 22): a profile that declares effort levels, thinking modes or a thinking style
++	// states the model's whole reasoning control, so an id the family table misreads or does not know
++	// can be given its real levels, a thinking switch, or none (a style with no levels); the family's
++	// levels and default level apply only when it declares none of the three. Upstream each list fell
++	// back to the family's on its own (the schema materializes an absent list as []), and the family's
++	// effort levels win over declared modes, so neither a switch nor "no control" could be declared.
++	const declaresReasoning = (capabilities.effort?.length ?? 0) > 0 || (capabilities.thinking?.length ?? 0) > 0 || capabilities.thinkingStyle !== void 0;
++	const effort = declaresReasoning ? [...capabilities.effort ?? []] : [...family.effort];
++	const thinking = declaresReasoning ? [...capabilities.thinking ?? []] : [...family.thinking];
+ 	return {
+ 		id: model.id,
+ 		name: model.name ?? model.id,
+@@ -1556,7 +1563,7 @@ function resolveModel(provider, model, interfaceType, fallbackContextWindow, fal
+ 		family: family.family,
+ 		modalities: modalities.length === 0 ? [...family.modalities] : [...modalities],
+ 		effort,
+-		effortDefault: capabilities.effort === void 0 || capabilities.effort.length === 0 ? family.effortDefault : void 0,
++		effortDefault: declaresReasoning ? void 0 : family.effortDefault,
+ 		thinking,
+ 		thinkingStyle: capabilities.thinkingStyle ?? family.thinkingStyle,
+ 		reasoningContent: capabilities.reasoningContent ?? family.reasoningContent,
+-- 
+2.56.1.windows.2
+

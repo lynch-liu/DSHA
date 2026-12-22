@@ -11,7 +11,7 @@
     "@snnh/dsh-llm-service-lite": "0.2.1",
     "sharp": "0.35.6"
   },
-  "//patches": "keep=false = 本项目主动弃用（不计入失败）。04/05/13/19 是在 0.3.0-rc.4 上确认需要重锚的四个，重锚判定已写入各自的 reanchor 字段（M0 T002）。",
+  "//patches": "M0 T002 的四个重锚判定已落地：13/19 按 0.3.0-rc.4 重写并入池，04/05 因挂点消失标 disposed 并设 keep=false（与项目主动退役的 07/10/11/21/25 一样不取样、不应用、不计入失败）。23 个上游文件逐条状态见 js/patches/README.md。",
   "patches": [
     {
       "file": "01-flock-android.patch",
@@ -25,14 +25,16 @@
     },
     {
       "file": "04-shell-system-bin-sh.patch",
-      "keep": true,
-      "why": "安卓没有 bash，回退 /system/bin/sh。0.3 上下文漂移，待重锚",
+      "keep": false,
+      "disposition": "disposed",
+      "why": "disposed：保留原始上游补丁作来源记录，不应用于 0.3。rc4 已删除 dsh-bash-local 的 execute(spec) 挂点（包改为 dsh-terminal-bash，shell 由配置选择）；改由 profile 的 shellPath/dialect 配置承担，不能把旧 hunk 当已移植代码。",
       "reanchor": "0.3 重锚判定（2026-12-22）：dsh-bash-local 已改名 @deepseek-ai/dsh-terminal-bash，shell 解析改为纯配置——src/config.ts:63 DEFAULT_BASH_SHELL='/bin/bash'，shellPath/shellArgs/shellDialect(bash|pwsh) 可配置（config.ts:14-16,79-88）。补丁的 execute(spec) 代码挂点消失；重锚方向：profile 层给 terminal-bash 行配 shellPath:'/system/bin/sh'（可能无需代码补丁），若仍需代码补丁则锚到 config.ts 的 resolveShell 默认值分支。注意 /system/bin/sh 不是 bash，方言机制（PS1/PROMPT_COMMAND）按 bash 写，重锚时必须验证 sh 兼容或改用设备上可用的 bash 等价物"
     },
     {
       "file": "05-hardlink-copy-fallback.patch",
-      "keep": true,
-      "why": "共享存储 FUSE 无硬链接 → 复制回退。0.3 上下文漂移，待重锚",
+      "keep": false,
+      "disposition": "disposed",
+      "why": "disposed：保留原始上游补丁作来源记录，不应用于 0.3。rc4 的 dsh-fs-local 已改用 dsh-util-file-operations 的暂存写+原子替换，不再通过硬链接发布，原补丁的 link()/EXDEV 挂点消失；附件存储的 link 是另一条去重路径，不等同于本补丁。",
       "reanchor": "0.3 重锚判定（2026-12-22）：0.3 的 fs 写入路径不再用硬链接发布——dsh-fs-local src/fsio.ts:56 localFileOperation 走 @deepseek-ai/dsh-util-file-operations 的 fileOperation（暂存写+原子替换，无 link() 调用）；硬链接发布只剩 dsh-attachment-local store.ts（link+EEXIST 去重，失败直接 ATTACHMENT_WRITE_FAILED，无复制回退）。补丁前提（会失败的 link 发布）在 fs 写入路径已不存在；重锚方向：a) 若仍要保留复制回退，锚到 FileOperationHooks 通道（dsh-util-file-operations/src/index.ts:31 copyFileDacl/replaceFile hooks）；b) 否则可退役——暂存+原子替换天然免疫 FUSE EXDEV"
     },
     {
@@ -68,13 +70,13 @@
     {
       "file": "13-attachment-dir-sync-android.patch",
       "keep": true,
-      "why": "附件目录 fsync 只碰应用拥有的目录。0.3 上下文漂移，待重锚",
+      "why": "附件目录 fsync 只碰应用拥有的目录。已按 0.3.0-rc.4 的 ensureDurableHome / ensureDurableDirectory / syncDirectory 重锚入池",
       "reanchor": "0.3 重锚判定（2026-12-22）：dsh-attachment-local src/store.ts 的 fsync 链仍在（syncDirectory store.ts:126-176、ensureDurableHome/publishObject 的逐级祖先同步），但 PRD 预测的 stat import 不存在——现 import 为 chmod/link/mkdir/open/readFile/unlink（store.ts:5）。补丁挂点从旧的 fs.promises import 区迁到 ensureDurableDirectory 逐级 walk 与 syncDirectory 调用点；安卓适配语义不变（只 fsync 应用私有目录，跳过外部目录），重锚时按新 store 结构重写 hunk 上下文"
     },
     {
       "file": "14-llm-lite-transport-cause.patch",
       "keep": true,
-      "why": "第三方模型适配器：代理拒绝时回退直连并写明原因"
+      "why": "第三方模型适配器：传输失败保留并展示底层根因与目标地址（直连回退见 24）"
     },
     {
       "file": "15-http-proxy-exclusion-globs.patch",
@@ -99,7 +101,7 @@
     {
       "file": "19-tool-command-owners.patch",
       "keep": true,
-      "why": "插件 / 命令归属；0.3 上 hunk#2（dsh-tools）漂移待重锚",
+      "why": "插件 / 命令归属。已在 0.3.0-rc.4 作用域注册表上重写：commands/tools 按有效注册解析返回 Loader entry 身份，工具归属随 ToolLayer 遮蔽、限制、释放与 include 保留",
       "reanchor": "0.3 重锚判定（2026-12-22）：0.3 dsh-tools 归属模型已注册表化——NamedEntries owner 标签（src/entries.ts:176-181）、ToolRegistry.include 保留源注册表所有权（src/registry.ts:25-30）、ToolBatchInput.agent 归属 + ToolStep 声明（registry.ts:51-81）。旧 hunk#2 针对的扁平命令归属结构在 0.3 已不存在；重锚方向：插件/命令归属改从注册表所有权 + 批输入 agent 归属流注，hunk#2 需按 registry/include 所有权语义重写而非平移"
     },
     {
@@ -133,13 +135,8 @@
       "why": "SDK session/query：不走 SDK 通道"
     }
   ],
-  "//expectedFailures": "已登记、尚未重锚的补丁：默认仍 FAIL，只有显式 --allow-known 才放行（用于 beta 通道演练）。禁止把这个列表长期留着。",
-  "expectedFailures": [
-    "04-shell-system-bin-sh.patch",
-    "05-hardlink-copy-fallback.patch",
-    "13-attachment-dir-sync-android.patch",
-    "19-tool-command-owners.patch"
-  ],
+  "//expectedFailures": "已清空：T002 登记的 04/05/13/19 均已处置（04/05 disposed，13/19 重锚通过）。台账不得靠 --allow-known 把未移植补丁放行。",
+  "expectedFailures": [],
   "//guides": "每条 = {since, id, disposition: adopted|not-applicable|needs-work|blocked, note}。not-applicable 也必须写 note，否则算 vague 判失败。区间内新增而未登记的条目一律 FAIL。",
   "guides": [
     {

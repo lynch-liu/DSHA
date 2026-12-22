@@ -1,0 +1,109 @@
+{
+  "candidate": "0.3.0-rc.4",
+  "verifiedAt": "2026-12-22",
+  "method": "After the real offline ledger run applied patches serially with GNU patch --binary to C:/LOCAL/DSHA/repo/toolchains/out/ledger-stage/node_modules; actual git hash-object --no-filters for all 11 artifacts changed by the 16 active patches was compared to the final port-commit tree blob.",
+  "reanchoredReferenceTree": "ac02c6a740a3c45b8d05560aecd0ac3ca25046d6",
+  "pristineReferenceTree": "80a7eef592c769d2ea0d6ecc3887a495ff83e644",
+  "allMatch": true,
+  "artifacts": [
+    {
+      "path": "node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js",
+      "bytes": 51300,
+      "sha256": "f96642976e64939c81b66b1680922a5c83451e3c9b87828b60e0d3836893718b",
+      "gitBlob": "a8c15100a12d3948c9e73d67eaa14eb2144a6e33",
+      "expectedGitBlob": "a8c15100a12d3948c9e73d67eaa14eb2144a6e33",
+      "matches": true,
+      "syntaxCheck": true
+    },
+    {
+      "path": "node_modules/@deepseek-ai/dsh-commands/lib/index.js",
+      "bytes": 21421,
+      "sha256": "4d84ee2753565b21e6a33d777b124f7afb3d180f583482fad10aeb8f14d8c02f",
+      "gitBlob": "3ecd4866f02e8a8d42cfaa499baf3f83e7c1e2d6",
+      "expectedGitBlob": "3ecd4866f02e8a8d42cfaa499baf3f83e7c1e2d6",
+      "matches": true,
+      "syntaxCheck": true
+    },
+    {
+      "path": "node_modules/@deepseek-ai/dsh-http-proxy/lib/index.js",
+      "bytes": 29246,
+      "sha256": "8aca3affeba2620b8f096e52a0d3c9846d723db60e321a370e0c466863563350",
+      "gitBlob": "e046c0cfc7b13f3fa7256d9ae5b8d932a470b6f8",
+      "expectedGitBlob": "e046c0cfc7b13f3fa7256d9ae5b8d932a470b6f8",
+      "matches": true,
+      "syntaxCheck": true
+    },
+    {
+      "path": "node_modules/@deepseek-ai/dsh-plugin-market/lib/index.js",
+      "bytes": 71551,
+      "sha256": "c9483474b85d8c6d3ab168f25efe05b403dace1b9269948b96f695c478309be5",
+      "gitBlob": "5eb8ea96c27d286186f697d0e170c5fcfc0a0da4",
+      "expectedGitBlob": "5eb8ea96c27d286186f697d0e170c5fcfc0a0da4",
+      "matches": true,
+      "syntaxCheck": true
+    },
+    {
+      "path": "node_modules/@deepseek-ai/dsh-spill-local/lib/index.js",
+      "bytes": 23454,
+      "sha256": "ee558267744804bc9f05b3809e11476d912273119504fe61e2e6ca22e7a6ba2b",
+      "gitBlob": "7adbba97703843d428e9cc9d740547a155a5017d",
+      "expectedGitBlob": "7adbba97703843d428e9cc9d740547a155a5017d",
+      "matches": true,
+      "syntaxCheck": true
+    },
+    {
+      "path": "node_modules/@deepseek-ai/dsh-tools/lib/index.js",
+      "bytes": 42475,
+      "sha256": "1c277618829f626c6fc84cc59e86e6f998922ef7bb386f5ed3da8d603dc12f38",
+      "gitBlob": "36b5d4a8a061b799f30ebc5232552ea7514ee0b3",
+      "expectedGitBlob": "36b5d4a8a061b799f30ebc5232552ea7514ee0b3",
+      "matches": true,
+      "syntaxCheck": true
+    },
+    {
+      "path": "node_modules/@deepseek-ai/dsh-util-ripgrep/lib/index.js",
+      "bytes": 4199,
+      "sha256": "059a321e9eb998211c42fd326f1e7d364af4f213d96cacd3f55536c9dcd597b1",
+      "gitBlob": "9118d4728792e287572fb48b4b5c713fee4360a2",
+      "expectedGitBlob": "9118d4728792e287572fb48b4b5c713fee4360a2",
+      "matches": true,
+      "syntaxCheck": true
+    },
+    {
+      "path": "node_modules/@deepseek-ai/node-addon-system/lib/flock.js",
+      "bytes": 2920,
+      "sha256": "9321ef5ab6c9940bd1789f44ac07b6d2290e2bf65bc32bf0a31a122516257c27",
+      "gitBlob": "970d562369934c7f4be68a8b80f892ea8cc003bf",
+      "expectedGitBlob": "970d562369934c7f4be68a8b80f892ea8cc003bf",
+      "matches": true,
+      "syntaxCheck": true
+    },
+    {
+      "path": "node_modules/@snnh/dsh-llm-service-lite/lib/index.js",
+      "bytes": 265451,
+      "sha256": "e26d348394cd31e8368196d1133e6c95511c568c36d7ab9cc8df21f6228164fb",
+      "gitBlob": "4876aa2cb8b6779ae8bf8d374924351a863a7b13",
+      "expectedGitBlob": "4876aa2cb8b6779ae8bf8d374924351a863a7b13",
+      "matches": true,
+      "syntaxCheck": true
+    },
+    {
+      "path": "node_modules/node-addon-require-builtin/lib/index.js",
+      "bytes": 2163,
+      "sha256": "e3794bf564c1ff759dbcf3f89eeb3fb3cb7a54421358408bad3b54ecf925c007",
+      "gitBlob": "129baf2a7d492cacd81cc831164ca83258d617a8",
+      "expectedGitBlob": "129baf2a7d492cacd81cc831164ca83258d617a8",
+      "matches": true,
+      "syntaxCheck": true
+    },
+    {
+      "path": "node_modules/sharp/dist/sharp.cjs",
+      "bytes": 6568,
+      "sha256": "a79824824c3ed7d66bc7f4df645cc0cf83981b46cfb64a0b0557d779e7bf3d84",
+      "gitBlob": "b41a84492bbbd077ddba04fa8b4d268949715c2e",
+      "expectedGitBlob": "b41a84492bbbd077ddba04fa8b4d268949715c2e",
+      "matches": true,
+      "syntaxCheck": true
+    }
+  ]
+}

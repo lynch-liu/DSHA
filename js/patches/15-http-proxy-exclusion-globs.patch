@@ -1,0 +1,44 @@
+From dd3e2b594baa6e4f8c2cbc0b515360d634a1460f Mon Sep 17 00:00:00 2001
+From: DSH-Mobile port bot <port@dsh-mobile.invalid>
+Date: Tue, 22 Dec 2026 19:43:16 +0800
+Subject: [PATCH] port(android): reanchor 15-http-proxy-exclusion-globs.patch
+ for dsh 0.3.0-rc.4
+
+Ported from jackwener/DSH-Android (Apache-2.0). The upstream built-package hunks were applied to pristine 0.3.0-rc.4 artifacts; this commit was regenerated as a git format-patch against those artifacts. No upstream hunk was fabricated.
+
+Upstream-Commit: f826020a4c927929e5b93594d925d886f879c418
+Upstream-Path: js/patches/15-http-proxy-exclusion-globs.patch
+Port-Note: adapted from built-package diff to rc4 artifacts; attribution and upstream hunk source retained.
+---
+ node_modules/@deepseek-ai/dsh-http-proxy/lib/index.js | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/node_modules/@deepseek-ai/dsh-http-proxy/lib/index.js b/node_modules/@deepseek-ai/dsh-http-proxy/lib/index.js
+index ef4f70f..33bc35a 100644
+--- a/node_modules/@deepseek-ai/dsh-http-proxy/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-http-proxy/lib/index.js
+@@ -209,6 +209,7 @@ function isLoopbackHost(hostname) {
+ * Decide whether a bypass list exempts one URL. An entry names a host and matches it together with
+ * every subdomain under it — `example.com` also bypasses `api.example.com` — and a leading `.` or
+ * `*.` is accepted as the same thing; an entry may carry a `:port`, and `*` bypasses everything.
++* Any other `*` matches any run of characters over the whole host (patch 15).
+ * CIDR notation is not matched —
+ * an operating system's bypass list often carries `10.0.0.0/8`, which must be rewritten as suffixes.
+ *
+@@ -227,6 +228,13 @@ function bypassesProxy(noProxy, url) {
+ 		if (split.port !== void 0 && split.port !== port) continue;
+ 		const candidate = split.host.replace(/^\*?\./, "").replace(/\.$/, "");
+ 		if (candidate === "") continue;
++		// DSH-Android (patch 15): any other `*` is an Android/Java exclusion-list glob over the whole
++		// host, e.g. `192.168.*` or `10.*` (ProxyInfo.getExclusionList), which suffixes cannot express.
++		if (candidate.includes("*")) {
++			const glob = candidate.split("*").map((part) => part.replace(/[.+?^$()|[\]{}\\]/g, "\\$&")).join(".*");
++			if (new RegExp(`^${glob}$`, "u").test(host)) return true;
++			continue;
++		}
+ 		if (host === candidate || host.endsWith(`.${candidate}`)) return true;
+ 	}
+ 	return false;
+-- 
+2.56.1.windows.2
+

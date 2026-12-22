@@ -400,7 +400,9 @@ async function runPatchesFromParsed(keepParsed, allParsed, patchDir, stage, cfg)
     const targets = allParsed.find(p => p.name === name)?.targets ?? [];
     const missing = [...new Set(targets.map(t => t.pkg))].filter(pkg => pkg !== '/dev/null' && !existsSync(join(nm, pkg)));
     const norm = await normalizePatch(file, normDir);
-    const dr = await run('patch', ['-p1', '--dry-run', '-N', '--no-backup-if-mismatch', '-i', norm], { cwd: nm });
+    // Windows 的 GNU patch 默认以文本模式读补丁；对 CRLF 的 vendored 产物会误报
+    // "different line endings"。--binary 保留补丁字节，Linux/Windows 的 GNU patch 均支持。
+    const dr = await run('patch', ['--binary', '-p1', '--dry-run', '-N', '--no-backup-if-mismatch', '-i', norm], { cwd: nm });
     const failLines = (dr.out + dr.err).split('\n').filter(l => /FAILED|can't find file/.test(l));
     const failedHits = (dr.out + dr.err).match(/Hunk #\d+ FAILED/g) ?? [];
     const offsets = (dr.out + dr.err).match(/Hunk #\d+ succeeded at \d+ \((.*)\)/g) ?? [];
@@ -408,7 +410,7 @@ async function runPatchesFromParsed(keepParsed, allParsed, patchDir, stage, cfg)
     const known = (cfg.expectedFailures ?? []).includes(name);
     // 关键：无论 dry-run 成败都要真正应用 —— 上游补丁是按序叠在彼此之上的（build-engine.sh 同语义），
     // 否则后面的补丁看不到前面的改动，会报出假失败。失败时用 -f 让能打的打上并留下 .rej。
-    await run('patch', clean ? ['-p1', '-N', '-i', norm] : ['-p1', '-N', '-f', '-i', norm], { cwd: nm });
+    await run('patch', clean ? ['--binary', '-p1', '-N', '-i', norm] : ['--binary', '-p1', '-N', '-f', '-i', norm], { cwd: nm });
     results.push({ name, keep: true, failed: failedHits.length, drift: offsets.length, missing,
       verdict: clean ? (offsets.length ? 'applies-with-drift' : 'applies') : (known ? 'known-broken' : 'BROKEN'),
       rej: failLines.slice(0, 4), why: entry?.why ?? '' });

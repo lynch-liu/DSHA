@@ -1,0 +1,204 @@
+From ac02c6a740a3c45b8d05560aecd0ac3ca25046d6 Mon Sep 17 00:00:00 2001
+From: DSH-Mobile port bot <port@dsh-mobile.invalid>
+Date: Tue, 22 Dec 2026 19:44:36 +0800
+Subject: [PATCH] port(android): rewrite tool and command owners on rc4
+ registries for dsh 0.3.0-rc.4
+
+Ported from jackwener/DSH-Android (Apache-2.0), js/patches/19-tool-command-owners.patch. Rewritten for rc4 scoped registries instead of moving the flat-registry hunks: command ownership is keyed by the normalized registration resolved through view(agent); tool ownership lives on the deciding ToolLayer and follows registered() shadowing, restrictions, guidance registrations, disposal, and ownership-preserving includes. ownerOf(name, scope?) returns only a copy of the Loader entry identity. Regenerated with git format-patch against pristine rc4 artifacts.
+
+Upstream-Commit: f826020a4c927929e5b93594d925d886f879c418
+Upstream-Path: js/patches/19-tool-command-owners.patch
+Port-Note: adapted upstream ownerOf API to rc4 scoped registry/include ownership; hunk 2 substantially rewritten for NamedEntries and ToolLayer.
+---
+ .../@deepseek-ai/dsh-commands/lib/index.js    | 41 ++++++++-
+ .../@deepseek-ai/dsh-tools/lib/index.js       | 86 ++++++++++++++++++-
+ 2 files changed, 124 insertions(+), 3 deletions(-)
+
+diff --git a/node_modules/@deepseek-ai/dsh-commands/lib/index.js b/node_modules/@deepseek-ai/dsh-commands/lib/index.js
+index 21e43f2..3ecd486 100644
+--- a/node_modules/@deepseek-ai/dsh-commands/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-commands/lib/index.js
+@@ -70,6 +70,22 @@ const name = "commands";
+ const COMMAND_NAME = /^[a-z][a-z0-9_-]*$/u;
+ /** Shared frozen attachments value for attachment-free invocations. */
+ const NO_ATTACHMENTS = Object.freeze([]);
++/** DSH-Android (patch 19): the nearest Loader entry on this context's fiber chain. */
++function registrationOwner(ctx) {
++	let fiber = ctx?.fiber;
++	const seen = /* @__PURE__ */ new Set();
++	while (fiber !== void 0 && fiber !== null && !seen.has(fiber)) {
++		seen.add(fiber);
++		if (fiber.entry) return Object.freeze({
++			entryId: fiber.entry.id,
++			rowId: fiber.entry.options?.id,
++			moduleName: fiber.entry.options?.name
++		});
++		const parent = fiber.parent?.fiber;
++		if (parent === fiber) break;
++		fiber = parent;
++	}
++}
+ /** All command registrations owned by one global or scoped layer. */
+ var CommandLayer = class {
+ 	commands;
+@@ -247,6 +263,8 @@ let CommandRuntime = (() => {
+ 		instanceToken = randomUUID().slice(0, 8);
+ 		/** Optional provider installed by the Session upload owner. */
+ 		fileReceipts = { resolver: void 0 };
++		/** DSH-Android (patch 19): owner per registered wrapper, so shadowed wrappers retain distinct owners. */
++		registrationOwners = /* @__PURE__ */ new WeakMap();
+ 		constructor(ctx) {
+ 			super(ctx, "commands");
+ 		}
+@@ -257,7 +275,28 @@ let CommandRuntime = (() => {
+ 		*/
+ 		register(definition) {
+ 			const registered = normalizeDefinition(definition);
+-			return this.layers.effect(this.ctx, (layer) => layer.commands.insert(registered.definition.name, registered), { label: "commands.register()" });
++			const owner = registrationOwner(this.ctx);
++			return this.layers.effect(this.ctx, (layer) => {
++				const undo = layer.commands.insert(registered.definition.name, registered);
++				if (owner !== void 0) this.registrationOwners.set(registered, owner);
++				return undo;
++			}, { label: "commands.register()" });
++		}
++		/**
++		* DSH-Android (patch 19): the Loader entry that registered the effective command.
++		* Resolve through the same scoped view as {@link find}, so a nearer command shadows a
++		* farther registration instead of returning a recently disposed or hidden owner.
++		* @param name - command name without a slash.
++		* @param agent - viewing agent; omitted resolves the unscoped view.
++		* @returns a copy of `{ entryId, rowId, moduleName }`, or undefined outside a Loader entry.
++		*/
++		ownerOf(name, agent) {
++			const record = this.registrationOwners.get(this.view(agent).get(name));
++			return record === void 0 ? void 0 : {
++				entryId: record.entryId,
++				rowId: record.rowId,
++				moduleName: record.moduleName
++			};
+ 		}
+ 		/**
+ 		* Register the sole authority that resolves staged file receipts for command submissions.
+diff --git a/node_modules/@deepseek-ai/dsh-tools/lib/index.js b/node_modules/@deepseek-ai/dsh-tools/lib/index.js
+index 0c1a7c5..36b5d4a 100644
+--- a/node_modules/@deepseek-ai/dsh-tools/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-tools/lib/index.js
+@@ -379,11 +379,29 @@ function projectToolSchema(definition, detachParameters) {
+ //#endregion
+ //#region lib/types/index.js
+ /** Scoped tool contributions routed to the selected root registry, which answers lookups and dispatch. @module */
++/** DSH-Android (patch 19): the nearest Loader entry on this context's fiber chain. */
++function registrationOwner(ctx) {
++	let fiber = ctx?.fiber;
++	const seen = /* @__PURE__ */ new Set();
++	while (fiber !== void 0 && fiber !== null && !seen.has(fiber)) {
++		seen.add(fiber);
++		if (fiber.entry) return Object.freeze({
++			entryId: fiber.entry.id,
++			rowId: fiber.entry.options?.id,
++			moduleName: fiber.entry.options?.name
++		});
++		const parent = fiber.parent?.fiber;
++		if (parent === fiber) break;
++		fiber = parent;
++	}
++}
+ /** One scope's complete tool contribution. */
+ var ToolLayer = class {
+ 	tools;
+ 	includes = new AnonymousEntries();
+ 	restrictions = new AnonymousEntries();
++	/** DSH-Android (patch 19): owners are scoped with the layer that holds the registration. */
++	registrationOwners = new WeakMap();
+ 	constructor(scope) {
+ 		this.tools = new NamedEntries((name) => /* @__PURE__ */ new Error(scope === void 0 ? `tool "${name}" is already registered (for a per-agent variant, register through that agent's \`agent.ctx\` instead)` : `tool "${name}" is already registered in this scope`));
+ 	}
+@@ -480,11 +498,20 @@ var ToolsService = class extends Service {
+ 			const offered = findToolCandidate(void 0, this.ownLayer()?.includes.values() ?? [], tool.name, void 0);
+ 			if (offered !== void 0) resolveToolCandidate(tool.name, mergeToolCandidate(offered, tool));
+ 		});
++		const owner = registrationOwner(this.ctx);
+ 		const guidance = tool.guidance;
+-		if (guidance === void 0) return this.layers.effect(this.ctx, (layer) => layer.tools.insert(tool.name, tool), { label: "tools.register()" });
++		if (guidance === void 0) return this.layers.effect(this.ctx, (layer) => {
++			const undo = layer.tools.insert(tool.name, tool);
++			if (owner !== void 0) layer.registrationOwners.set(tool, owner);
++			return undo;
++		}, { label: "tools.register()" });
+ 		const section = guidance.section ?? `tool:${tool.name}`;
+ 		return this.ctx.effect(function* () {
+-			yield this.layers.effect(this.ctx, (layer) => layer.tools.insert(tool.name, tool), { label: "tools.register()" });
++			yield this.layers.effect(this.ctx, (layer) => {
++				const undo = layer.tools.insert(tool.name, tool);
++				if (owner !== void 0) layer.registrationOwners.set(tool, owner);
++				return undo;
++			}, { label: "tools.register()" });
+ 			const tools = this.guidanceTools.get(section) ?? [];
+ 			this.guidanceTools.set(section, tools);
+ 			tools.push(tool);
+@@ -648,6 +675,61 @@ var ToolsService = class extends Service {
+ 		}));
+ 	}
+ 	/**
++	* DSH-Android (patch 19): the Loader entry owning the effective tool registration.
++	* Resolves through the same scope chain and restrictions as registered(), with the
++	* owner stored on the deciding layer. Included registries keep ownership: a source
++	* with its own ownerOf() is consulted instead of attributing its entries to the includer.
++	* @param name - tool name.
++	* @param scope - viewing agent; omitted resolves the unscoped view.
++	* @returns a copy of `{ entryId, rowId, moduleName }`, or undefined outside a Loader entry.
++	* @throws ToolCompositionError when the deciding layer offers several definitions.
++	*/
++	ownerOf(name, scope) {
++		return this.read(() => {
++			const layers = this.layers.chainLayers(scope);
++			const own = this.layers.peek(scope);
++			const resolve = (layer, selected) => {
++				const definition = resolveToolCandidate(name, selected);
++				if (layer.tools.get(name) === definition) return layer.registrationOwners.get(definition);
++				for (const source of layer.includes.values()) {
++					if (typeof source.ownerOf !== "function") continue;
++					const inherited = source.ownerOf(name, scope);
++					if (inherited !== void 0) return inherited;
++				}
++			};
++			const owned = own?.candidate(name, scope);
++			if (owned !== void 0) {
++				const record = resolve(own, owned);
++				return record === void 0 ? void 0 : {
++					entryId: record.entryId,
++					rowId: record.rowId,
++					moduleName: record.moduleName
++				};
++			}
++			if (!layers.every((layer) => layer.admits(name))) return void 0;
++			for (const layer of layers.toReversed()) {
++				if (layer === own) continue;
++				const inherited = layer.candidate(name, scope);
++				if (inherited !== void 0) {
++					const record = resolve(layer, inherited);
++					return record === void 0 ? void 0 : {
++						entryId: record.entryId,
++						rowId: record.rowId,
++						moduleName: record.moduleName
++					};
++				}
++			}
++			const globalCandidate = this.layers.global.candidate(name, scope);
++			if (globalCandidate === void 0) return void 0;
++			const record = resolve(this.layers.global, globalCandidate);
++			return record === void 0 ? void 0 : {
++				entryId: record.entryId,
++				rowId: record.rowId,
++				moduleName: record.moduleName
++			};
++		});
++	}
++	/**
+ 	* Resolve one entry of the root a scope selects: a native root resolves the
+ 	* scope's registrations, a PTC root only its program entry.
+ 	* @param name - entry name.
+-- 
+2.56.1.windows.2
+

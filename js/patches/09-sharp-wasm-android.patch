@@ -1,0 +1,35 @@
+From f8acff7cebd8c34df6dae5c700d6e8152d52b7fd Mon Sep 17 00:00:00 2001
+From: DSH-Mobile port bot <port@dsh-mobile.invalid>
+Date: Tue, 22 Dec 2026 19:43:16 +0800
+Subject: [PATCH] port(android): reanchor 09-sharp-wasm-android.patch for dsh
+ 0.3.0-rc.4
+
+Ported from jackwener/DSH-Android (Apache-2.0). The upstream built-package hunks were applied to pristine 0.3.0-rc.4 artifacts; this commit was regenerated as a git format-patch against those artifacts. No upstream hunk was fabricated.
+
+Upstream-Commit: f826020a4c927929e5b93594d925d886f879c418
+Upstream-Path: js/patches/09-sharp-wasm-android.patch
+Port-Note: adapted from built-package diff to rc4 artifacts; attribution and upstream hunk source retained.
+---
+ node_modules/sharp/dist/sharp.cjs | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/node_modules/sharp/dist/sharp.cjs b/node_modules/sharp/dist/sharp.cjs
+index 80afb58..b41a844 100644
+--- a/node_modules/sharp/dist/sharp.cjs
++++ b/node_modules/sharp/dist/sharp.cjs
+@@ -82,6 +82,12 @@ if (!sharp) {
+       case "linux-wasm32":
+         sharp = require("@img/sharp-webcontainers-wasm32/sharp.node");
+         break;
++      // DSH-Android: no native libvips build for bionic; the engine ships the
++      // platform-neutral WebAssembly build (packaged as sharp-freebsd-wasm32).
++      case "android-arm64":
++      case "android-x64":
++        sharp = require("@img/sharp-freebsd-wasm32/sharp.node");
++        break;
+     }
+     if (sharp && ["linux-x64", "linuxmusl-x64"].includes(runtimePlatform) && !sharp._isUsingX64V2()) {
+       const err = new Error("Prebuilt binaries for Linux x64 require v2 microarchitecture");
+-- 
+2.56.1.windows.2
+
