@@ -1,0 +1,104 @@
+DSH Mobile
+Copyright 2026 DSH Mobile contributors
+
+This product includes software developed by the DSH-Mobile project
+(https://github.com/) — a Kotlin shell + dsh engine for Android that hosts
+the official dsh Web UI in a WebView, with the device capability layer
+ported from DSH-Android.
+
+
+--------------------------------------------------------------------------------
+Ported code — attribution (Apache-2.0, attribution required)
+--------------------------------------------------------------------------------
+
+Portions of this product's Kotlin capability/platform layer were ported
+(adapted, not forked) from:
+
+    DSH-Android — https://github.com/jackwener/DSH-Android
+    Copyright 2026 jackwener and DSH-Android contributors
+    License: Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+
+Ported modules (per PRD §4.5 transplant list):
+
+  - core/capability      device tool groups (files/apps/screen/system/
+                         notifications/comms/media/rules/browser)
+  - core/platform        Shizuku / LocalAdb (SPAKE2 + mDNS + TLS) /
+                         Termux / DeviceShell / SecretStore
+  - core/engine          engine lifecycle (adapted: SDK client removed,
+                         multi-version engine dirs, port reporting)
+  - core/update          App update channel (engine channel added)
+  - core/trigger         TriggerHub automation (AlarmManager + event sources)
+  - core/designsystem / core/data / core/model / core/diagnostics
+  - service              accessibility / notification listener / IME /
+                         overlay ball / tiles
+  - feature/permissions  14-item permission page family (PermissionCatalog,
+                         ShellGuide, LocalAdbCard, ReliabilityDoctor,
+                         RomKeepAlive, KeepAliveLauncher, EnhanceStep)
+  - js/packages/plugin-device, plugin-guard, plugin-mode (adapted to dsh 0.3)
+  - js/packages/bundle-android → replaced by bundle-mobile
+
+NOT ported (deliberately, per PRD §4.5): feature/conversation,
+feature/trajectory, core/session, core/remote, feature/settings UI,
+feature/extensions panel logic (≈12.5k lines) — these are superseded by the
+Web UI carrier. No code from those modules is included in this product.
+
+Ported files retain their original copyright headers where present. Any
+file substantially derived from DSH-Android carries an `Upstream-Commit`
+trailer in its introducing commit (see CONTRIBUTING/convention below).
+
+
+--------------------------------------------------------------------------------
+Third-party notices
+--------------------------------------------------------------------------------
+
+- deepseek-harness / @deepseek-ai/dsh (MIT) — the agent engine.
+  https://github.com/deepseek-ai/deepseek-harness
+- @deepseek-ai/dsh-web-frontend (BSD-3-Clause) — Web UI dist served in the
+  WebView (2.53MB / 21 files, per 0.3.0-rc.4 measurement).
+- Shizuku (Apache-2.0) — bundled official APK, fetched at build time with
+  hash + signature verification (tools/fetch-shizuku.sh).
+- Node.js (MIT) — libnode prebuilt artifacts are produced by our own build
+  line (engine/build-libnode.sh) from the Node source; artifacts are NOT
+  redistributed binaries of any third-party build.
+- All other npm dependencies are lockfile-pinned with sha512 verification;
+  per-package license texts ship in the engine package and in the in-app
+  open-source license list (About tab).
+
+
+--------------------------------------------------------------------------------
+Upstream-Commit convention (D-1)
+--------------------------------------------------------------------------------
+
+DSH-Mobile does NOT fork DSH-Android (decision D-1, PRD §4.2 AD-11 /
+§10.3 Q-1): it is a new repository that ports modules one by one. Every
+commit that introduces ported code ends with:
+
+    Upstream-Commit: <full 40-char sha of the DSH-Android commit>
+    Upstream-Path:   <path(s) in DSH-Android the file was ported from>
+    Port-Note:       <adaptation summary; "adapted from" + what changed>
+
+Example:
+
+    port(capability): port file tools group from DSH-Android
+
+    Ported from DSH-Android core/capability/files/. Adapted: removed
+    SessionStore coupling, bridge JSON-RPC 2.0 method names unchanged.
+
+    Upstream-Commit: 3f2a9c1d8e7b6a5c4d3e2f1a0b9c8d7e6f5a4b3c
+    Upstream-Path:   app/src/main/java/io/github/jackwener/dsh/core/capability/files
+    Port-Note:       adapted: capability bridge kept, Room event table dropped (AD-3)
+
+The ledger tool (tools/dsh-upgrade-ledger.mjs) and CI workflow
+(.github/workflows/engine-ledger.yml) enforce that the upgrade ledger is
+complete before a stable engine channel may publish; the Upstream-Commit
+trailer is the audit trail for "where did this code come from".
+
+
+--------------------------------------------------------------------------------
+Trademarks
+--------------------------------------------------------------------------------
+
+"DeepSeek", "DeepSeek Harness" and the dsh name/logo are trademarks of
+DeepSeek. This project is an independent community project and is NOT
+affiliated with, endorsed by, or sponsored by DeepSeek. See the in-app
+"disclaimer" (About tab) and PRD §8 compliance row.
