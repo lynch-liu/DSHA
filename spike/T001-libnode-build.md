@@ -1,4 +1,11 @@
-# T001 · libnode 产物线（关键路径第一块硬骨）
+# T001 · libnode 产物线
+
+## 构建机环境（2026-12-22 已就位，见 docs/environment-requirements.md）
+
+- JDK 21 Temurin：`C:\Users\ishan\tools\jdk21\jdk-21.0.13.1+2`（JAVA_HOME 已设）
+- NDK **r30**（`C:\Android\ndk\android-ndk-r30`，junction 到 `$ANDROID_HOME/ndk/android-ndk-r30`）
+- Python 3.12.10、CMake 3.22.1、Node v24.22.3、adb 1.0.41、SDK build-tools 37 / platforms android-37.2
+- **待验证**：Node 24 交叉编译对 NDK r30 的兼容性（r30 偏新；若失败降到 r27/r28 重试）（关键路径第一块硬骨）
 
 **问题**：Node ≥24.22.3 在安卓 bionic 上的预编译产物线怎么建？
 **交付**：`engine/prebuilts/<abi>/`（libnode.so + headers + node 可执行 wrapper），CI 可复现构建。

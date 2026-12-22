@@ -2,26 +2,28 @@
 
 > 按工作流分组，版本以 PRD / 开发计划 / 实测为准。标注「本机现状」为 2026-12-22 实测（第二轮复检：用户已安装 Android SDK + NDK + CMake）。
 
-## 0. 第二轮复检后的总览（2026-12-22 15:59）
+## 0. 第二轮复检后的总览（2026-12-22 16:07 全部就位 ✅）
 
 | 组件 | 状态 | 位置 / 备注 |
 |---|---|---|
-| Android SDK | ✅ 已装 | `C:\Users\ishan\AppData\Local\Android\Sdk`：build-tools 37.0.0、platforms android-37.2、platform-tools（**adb 1.0.41 / 37.0.3 可用**）、cmdline-tools latest、**cmake 3.22.1（SDK 自带）** |
-| Android NDK | ✅ 已装 | `C:\Android\ndk\android-ndk-r30`（r30, 30.0.16248370）—— T001 需验证 Node 24 与 r30 的兼容 |
-| CMake | ✅ 已装 | SDK 内 3.22.1（不在 PATH，用全路径或 ANDROID_SDK_HOME 引用） |
-| **JDK** | ❌ **仍缺** | 全盘未见 java.exe / JAVA_HOME / .jdks / Android Studio —— **当前唯一挡住 Gradle 壳构建的缺口** |
-| **真 Python** | ❌ **仍缺** | PATH 上仍是商店 stub（运行即退出码 1）—— libnode gyp 需要 |
-| Node / pnpm | ⚠️ 有未 PATH | dsh 运行时目录 v24.22.3 / pnpm 11.28.5 |
-| adb | ✅ | 随 SDK platform-tools |
-| 真机 | ❌ | 设备未接 |
+| Android SDK | ✅ | `C:\Users\ishan\AppData\Local\Android\Sdk`：build-tools 37.0.0、platforms android-37.2、platform-tools（adb 1.0.41）、cmdline-tools、cmake 3.22.1 |
+| Android NDK | ✅ | r30（`C:\Android\ndk\android-ndk-r30`），junction 到 `$ANDROID_HOME/ndk/android-ndk-r30` |
+| CMake | ✅ | SDK 内 3.22.1，已在 PATH |
+| **JDK** | ✅ **已装** | Temurin 21.0.13.1+2，`C:\Users\ishan\tools\jdk21\jdk-21.0.13.1+2`（java -version 验证通过） |
+| **真 Python** | ✅ **已装** | 3.12.10 per-user，`...\Programs\Python\Python312`（PrependPath 已生效，压过商店 stub） |
+| Node / pnpm | ✅ 已进 PATH | dsh 运行时 v24.22.3 / pnpm 11.28.5 |
+| adb | ✅ | 1.0.41 |
+| 环境变量 | ✅ 已设（用户级） | JAVA_HOME、ANDROID_HOME、ANDROID_SDK_ROOT、ANDROID_SDK_HOME、ANDROID_NDK_HOME/ROOT |
+| PATH 追加 | ✅ | JDK bin、Python(+Scripts)、node bin、pnpm bin、platform-tools、cmake bin、build-tools 37 |
+| 真机 | ❌ | 设备未接（S-2..S-6 需要） |
 
-**环境变量待设**：`ANDROID_HOME=C:\Users\ishan\AppData\Local\Android\Sdk`、`ANDROID_SDK_ROOT` 同值、NDK 可用 `C:\Android\ndk\android-ndk-r30`（或装进 SDK 的 ndk/ 目录更规范）。
+**唯一剩余**：真机（≥1 台安卓设备 + OEM USB 驱动）。NDK r30 × Node 24 兼容性在 T001 产物线首跑时验证（r30 偏新，必要时降 r27/r28）。
 
 ## 1. Android 壳（Kotlin / Gradle）—— M1 起必需
 
 | 组件 | 要求 | 用途 | 本机现状 |
 |---|---|---|---|
-| JDK | **17+**（AGP 8.x 要求 17；推荐 21） | Gradle 构建 | ❌ 无（`java` 不在 PATH，无 JAVA_HOME） |
+| JDK | **17+**（AGP 8.x 要求 17；推荐 21） | Gradle 构建 | ✅ Temurin 21（见 §0） |
 | Android SDK | platform-tools（adb）、build-tools、platforms（minSdk 起） | 构建 + 装机 | ✅ 已装（见 §0；环境变量未设） |
 | Android NDK | **与 libnode ABI 对齐**（T001 产物线决定；建议 r27+，arm64-v8a 为主） | libnode / flock addon / rg 原生件 | ✅ r30 已装（`C:\Android\ndk`，T001 验证 Node 24 兼容性） |
 | Gradle | wrapper 自带（仓库内 gradlew，首次运行联网下载） | 构建 | ❌ 无 wrapper（M1 建工程时生成） |
@@ -32,8 +34,8 @@
 | 组件 | 要求 | 用途 | 本机现状 |
 |---|---|---|---|
 | Node.js | **≥24.22.3**（dsh 0.3 硬要求；构建 libnode 用其官方构建流程） | libnode 交叉编译 | ⚠️ 仅 dsh 运行时目录有（`C:\Users\ishan\.dsh\dsh-runtimes\dsh-next-primary-runtime\dependencies\node\bin\node.exe`），不在 PATH |
-| Python | **3.10+**（gyp 是 Node 构建系统依赖） | libnode configure/build | ⚠️ PATH 上的 `python.exe` 是 WindowsApps 商店别名 stub，需装真 Python |
-| CMake | libnode 可选路径（gyp 默认用 make/ninja；Windows 上建议装 CMake） | 原生构建 | ✅ SDK 自带 3.22.1（不在 PATH） |
+| Python | **3.10+**（gyp 是 Node 构建系统依赖） | libnode configure/build | ✅ 3.12.10（见 §0） |
+| CMake | libnode 可选路径（gyp 默认用 make/ninja；Windows 上建议装 CMake） | 原生构建 | ✅ 3.22.1 已在 PATH |
 | Git | 任意近期版 | 取源码 | ✅ Git for Windows |
 | 磁盘 | libnode 构建产物 + node tarball + 引擎 stage ≈ **10–20 GB** 临时空间 | | 需确认 |
 
