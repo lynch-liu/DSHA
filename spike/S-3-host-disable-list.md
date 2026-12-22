@@ -1,5 +1,7 @@
 # S-3 · 宿主行禁用清单
 
+> **状态（2026-12-22 同步）**：🧾 **待执行（仅建有 evidence 模板，尚无实测证据，不预填结论）** · 前置：S-2 判 Go（引擎能裸跑上游 0.3.0-rc.4） · 设备就绪后按本手册执行，并在 [`evidence/S-3/README.md`](evidence/S-3/README.md) 逐项回填。
+
 **问题**：dsh-official-bundles / profile 里哪些插件行假设桌面宿主（pty、sqlite native、sharp native 等），在手机上必须禁用？
 **Go/No-Go**：清单可枚举、禁用后引擎正常启动、每个被拦插件有语义化错误码 → Go。
 

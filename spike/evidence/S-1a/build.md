@@ -52,4 +52,4 @@ node build-web-runner.mjs                   # ≈ 0.9s（vite 构建本体 519ms
 
 ## dist 进引擎增量包方案
 
-见 `../../engine/dist-payload-plan.md`（初稿，T302 前定稿）。
+见 [`engine/dist-payload-plan.md`](../../engine/dist-payload-plan.md)（**定稿 v1.0，2026-12-22，R2 已 resolved**，commit `6e31398`：整树原子切换、不做 dist 单独热更、发布工作流内独立 CI job `build-dsh-web-dist` 构建并注入引擎包）。

@@ -1,5 +1,7 @@
 # S-2 · bionic 起引擎
 
+> **状态（2026-12-22 同步）**：⏳ **未开始（尚无实测证据，不预填结论）** · 前置：T001 libnode 产物线进行中 + 真机/模拟器接入 · 设备就绪后按本手册执行，并在 [`evidence/S-2/README.md`](evidence/S-2/README.md) 逐项回填原始输出与判定。
+
 **问题**：`dsh --profile dsh-mobile` 能否在安卓上由 Node ≥24.22.3 拉起，webserver 绑 `127.0.0.1:0`？
 **Go/No-Go**：引擎进程存活、health OK、WebView 能打开签名入口 URL → Go。
 
