@@ -11,7 +11,7 @@
     "@snnh/dsh-llm-service-lite": "0.2.1",
     "sharp": "0.35.6"
   },
-  "//patches": "keep=false = 本项目主动弃用（不计入失败）。04/05/13 是在 0.3.0-rc.4 上确认需要重锚的三个。",
+  "//patches": "keep=false = 本项目主动弃用（不计入失败）。04/05/13/19 是在 0.3.0-rc.4 上确认需要重锚的四个，重锚判定已写入各自的 reanchor 字段（M0 T002）。",
   "patches": [
     {
       "file": "01-flock-android.patch",
@@ -26,12 +26,14 @@
     {
       "file": "04-shell-system-bin-sh.patch",
       "keep": true,
-      "why": "安卓没有 bash，回退 /system/bin/sh。0.3 上下文漂移，待重锚"
+      "why": "安卓没有 bash，回退 /system/bin/sh。0.3 上下文漂移，待重锚",
+      "reanchor": "0.3 重锚判定（2026-12-22）：dsh-bash-local 已改名 @deepseek-ai/dsh-terminal-bash，shell 解析改为纯配置——src/config.ts:63 DEFAULT_BASH_SHELL='/bin/bash'，shellPath/shellArgs/shellDialect(bash|pwsh) 可配置（config.ts:14-16,79-88）。补丁的 execute(spec) 代码挂点消失；重锚方向：profile 层给 terminal-bash 行配 shellPath:'/system/bin/sh'（可能无需代码补丁），若仍需代码补丁则锚到 config.ts 的 resolveShell 默认值分支。注意 /system/bin/sh 不是 bash，方言机制（PS1/PROMPT_COMMAND）按 bash 写，重锚时必须验证 sh 兼容或改用设备上可用的 bash 等价物"
     },
     {
       "file": "05-hardlink-copy-fallback.patch",
       "keep": true,
-      "why": "共享存储 FUSE 无硬链接 → 复制回退。0.3 上下文漂移，待重锚"
+      "why": "共享存储 FUSE 无硬链接 → 复制回退。0.3 上下文漂移，待重锚",
+      "reanchor": "0.3 重锚判定（2026-12-22）：0.3 的 fs 写入路径不再用硬链接发布——dsh-fs-local src/fsio.ts:56 localFileOperation 走 @deepseek-ai/dsh-util-file-operations 的 fileOperation（暂存写+原子替换，无 link() 调用）；硬链接发布只剩 dsh-attachment-local store.ts（link+EEXIST 去重，失败直接 ATTACHMENT_WRITE_FAILED，无复制回退）。补丁前提（会失败的 link 发布）在 fs 写入路径已不存在；重锚方向：a) 若仍要保留复制回退，锚到 FileOperationHooks 通道（dsh-util-file-operations/src/index.ts:31 copyFileDacl/replaceFile hooks）；b) 否则可退役——暂存+原子替换天然免疫 FUSE EXDEV"
     },
     {
       "file": "06-ripgrep-from-path.patch",
@@ -66,7 +68,8 @@
     {
       "file": "13-attachment-dir-sync-android.patch",
       "keep": true,
-      "why": "附件目录 fsync 只碰应用拥有的目录。0.3 上下文漂移，待重锚"
+      "why": "附件目录 fsync 只碰应用拥有的目录。0.3 上下文漂移，待重锚",
+      "reanchor": "0.3 重锚判定（2026-12-22）：dsh-attachment-local src/store.ts 的 fsync 链仍在（syncDirectory store.ts:126-176、ensureDurableHome/publishObject 的逐级祖先同步），但 PRD 预测的 stat import 不存在——现 import 为 chmod/link/mkdir/open/readFile/unlink（store.ts:5）。补丁挂点从旧的 fs.promises import 区迁到 ensureDurableDirectory 逐级 walk 与 syncDirectory 调用点；安卓适配语义不变（只 fsync 应用私有目录，跳过外部目录），重锚时按新 store 结构重写 hunk 上下文"
     },
     {
       "file": "14-llm-lite-transport-cause.patch",
@@ -96,7 +99,8 @@
     {
       "file": "19-tool-command-owners.patch",
       "keep": true,
-      "why": "插件 / 命令归属；0.3 上 hunk#2（dsh-tools）漂移待重锚"
+      "why": "插件 / 命令归属；0.3 上 hunk#2（dsh-tools）漂移待重锚",
+      "reanchor": "0.3 重锚判定（2026-12-22）：0.3 dsh-tools 归属模型已注册表化——NamedEntries owner 标签（src/entries.ts:176-181）、ToolRegistry.include 保留源注册表所有权（src/registry.ts:25-30）、ToolBatchInput.agent 归属 + ToolStep 声明（registry.ts:51-81）。旧 hunk#2 针对的扁平命令归属结构在 0.3 已不存在；重锚方向：插件/命令归属改从注册表所有权 + 批输入 agent 归属流注，hunk#2 需按 registry/include 所有权语义重写而非平移"
     },
     {
       "file": "20-plugin-market-fetch-hook.patch",
@@ -275,6 +279,366 @@
       "id": "ptc-bootstrap-protocol",
       "disposition": "not-applicable",
       "note": "bundle-mobile 关闭 workflow-ptc / ptc-runtime"
+    },
+    {
+      "since": "v0.3.0-rc.2",
+      "id": "chat-tools",
+      "disposition": "not-applicable",
+      "note": "官方 Web UI 壳不走 sdk-preset；standard 模式即默认预设；工作目录上下文已按 working-directory-context-plugin adopted 显式挂载，预设 patch 替换 tool-registry-native 行时需带 optional-working-directory-context 两行"
+    },
+    {
+      "since": "v0.3.0-rc.2",
+      "id": "computer-use-skill",
+      "disposition": "not-applicable",
+      "note": "Android 无原生 CUA 提供方；bundle-mobile 的 cua* 行在 S-3 必需禁用集"
+    },
+    {
+      "since": "v0.3.0-rc.2",
+      "id": "cua-native-cleanup",
+      "disposition": "not-applicable",
+      "note": "仅源码构建者 make clean 受影响；我们走 npm tarball 引擎，无 packages/experimental 源码树"
+    },
+    {
+      "since": "v0.3.0-alpha.1",
+      "id": "client-ui-rewind-removed",
+      "disposition": "not-applicable",
+      "note": "从未安装 dsh-client-ui-rewind 实验 bundle；ctx.rewind 与 rewind Remote 无引用"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "app-cast-frame-rate",
+      "disposition": "not-applicable",
+      "note": "app-cast 属 macOS/Windows CUA 实时预览通道，Android 无"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "cua-macos-window-watches",
+      "disposition": "not-applicable",
+      "note": "macOS CUA recentActivityWindowMs，Android 无 CUA"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "cua-windows-user-active",
+      "disposition": "not-applicable",
+      "note": "Windows CUA USER_ACTIVE/DESKTOP_QUEUE_TIMEOUT/INPUT_GAP_TIMEOUT，Android 无 CUA"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "declarative-agent-config",
+      "disposition": "needs-work",
+      "note": "guard/plugin-mode 的 per-root-agent 记账已按 agent-creation-registry adopted 走 ctx.agents.create/resume；待确认 bundle-mobile 无残留 config.agents 配置行与 agent-loop/config-start-failed 事件监听"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "exec-host-ssh-bootstrap-settings",
+      "disposition": "not-applicable",
+      "note": "远程执行主机属 P2（Q-5），不实现（见 exec-host-rename）"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "exec-host-ssh-node-runtime",
+      "disposition": "not-applicable",
+      "note": "远程执行主机属 P2（Q-5），不实现（见 exec-host-rename）"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "forge-tool-missing-failure",
+      "disposition": "not-applicable",
+      "note": "不移植 forge 插件（ForgeFailure.tool-missing 与我们无关）"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "forge-viewer-list-queries",
+      "disposition": "not-applicable",
+      "note": "不移植 forge 插件（ForgeViewerQuery 必填字段与我们无关）"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "pi-ai-1-9-model-catalog",
+      "disposition": "needs-work",
+      "note": "llm-service-lite vendored 于 pin 0.2.1、模型目录线独立；pi-ai 1.8→1.9 目录删 22 个 ID，第三方模型目录若引用这些 ID 需复核；vendored 副本不随上游动"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "projection-cache-cached-snapshot-options",
+      "disposition": "needs-work",
+      "note": "cachedPredecessorTitle 移除；会话列表标题读路径（projection-cache-title work item）迁移时改用 sessionProjections.getProjectionsFromCache(header,keys,{acceptLowerFormatVersion:true})"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "session-data-service-binding",
+      "disposition": "needs-work",
+      "note": "session-data-package 已 adopted；直接构造 ArraySessionData 的测试替身/子类补第二参 service；fork 跨 provider 重载语义复核"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "session-panel-activities-api",
+      "disposition": "needs-work",
+      "note": "UI 壳注册会话面板活动迁至 ctx.sessionPanelActivities.register + SessionPanelActivity 新类型；不 import 内部 panel/jobs/agent-team 组件类型"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "session-projection-publication",
+      "disposition": "needs-work",
+      "note": "投影变更帧语义：seq=watermark、批量单一帧、首驱动事件发布一帧；T103 列表/岛组件迁移时按新语义消费"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "session-projection-stopped-units",
+      "disposition": "needs-work",
+      "note": "读不再抛：getProjections 返回 {asOfSeq,values,meta,error?}，消费方需检查 'error' in snapshot 再 rethrow；toEqual 断言补 meta"
+    },
+    {
+      "since": "v0.2.3-alpha.4",
+      "id": "subagent-continuable-provider",
+      "disposition": "needs-work",
+      "note": "provider-mode subagent 改 continuable:true 声明（prepareContinuable 移除）；guard 的 subagent 记账与 UI 壳 subagent 面板迁移时采用新声明"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "chat-node-presentation-hook",
+      "disposition": "needs-work",
+      "note": "Chat 节点 renderer 改由节点槽位提供 usePresentation；导出类型 PresentationIdentity/PresentationProps 迁移；UI 壳 chat 节点适配时处理"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "cordis-emit-error-isolation",
+      "disposition": "needs-work",
+      "note": "ctx.emit 合并监听器同步错误为 AggregateError；guard 的事件监听错误处理需按新语义（单监听器错误不再逃逸）"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "cordis-listener-removal-snapshot",
+      "disposition": "needs-work",
+      "note": "活跃 dispatch 中提前注销的监听器不再执行、waterfall 链跳过；guard 事件链依赖需复核"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "cua-application-authorization",
+      "disposition": "not-applicable",
+      "note": "macOS/Windows CUA 授权记录 persistable 省略，Android 无 CUA"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "cua-macos-other-spaces",
+      "disposition": "not-applicable",
+      "note": "macOS CUA 其他桌面窗口，Android 无 CUA"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "cua-macos-window-obscured",
+      "disposition": "not-applicable",
+      "note": "macOS CUA WINDOW_OBSCURED，Android 无 CUA"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "cua-system-input-default",
+      "disposition": "not-applicable",
+      "note": "CUA 系统输入默认禁，Android 无 CUA"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "desktop-files-remote",
+      "disposition": "needs-work",
+      "note": "桌面文件操作迁至 desktopFiles Remote 命名空间新方法名、nativeOpen 配置迁至 workspace；UI 壳文件面板（T103）迁移时采用 remote.desktopFiles.*"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "desktop-three-channels",
+      "disposition": "not-applicable",
+      "note": "Desktop 渠道/官网发布限制；Android 引擎热更新走自有通道"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "environment-protocol-1",
+      "disposition": "not-applicable",
+      "note": "SSH 执行环境线协议 1.0；远程执行主机属 P2，不实现"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "liveshare-plugin-offer-waits-for-bundles",
+      "disposition": "not-applicable",
+      "note": "不移植 liveshare 插件"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "macos-cua-foreground-input",
+      "disposition": "not-applicable",
+      "note": "macOS CUA 前台输入 USER_ACTIVE，Android 无 CUA"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "message-feedback-live-sessions",
+      "disposition": "needs-work",
+      "note": "messageFeedback put/delete/list 只对 live Session；需挂 api-session-controller；feedback/committed 事件移除；UI 壳反馈功能迁移时按新语义"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "models-remote",
+      "disposition": "needs-work",
+      "note": "模型目录/默认模型走 remote.models.catalog()/initializeDefaultModel()、错误码 models/*；UI 壳 T103 模型选择迁移时改"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "pi-ai-model-catalog",
+      "disposition": "needs-work",
+      "note": "pi-ai 1.8 目录删 310 ID；llm-service-lite vendored 目录独立，但自有 catalog provider（T108）需复核被删 ID 不被引用"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "pi-ai-request-defaults",
+      "disposition": "needs-work",
+      "note": "pi-ai 1.8 请求默认变更（system role、tools 省略、message threads、413 分类）；llm-service-lite 若升级 pi-ai 需按 compat 开关迁移；vendored 0.2.1 暂不动"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "ptc-state-loss",
+      "disposition": "needs-work",
+      "note": "自定义 PtcRuntime retainsState 时需在环境永久不可用时调 this.reportStateLoss(owner)；guard PTC 运行时（H-3）迁移时采用"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "session-empty-seed",
+      "disposition": "needs-work",
+      "note": "空 seed 不再追加 session/end-seed、seq 偏移、permission-presets 视为新建；会话创建路径（session-construction-data adopted）复核 seed:[] 用法"
+    },
+    {
+      "since": "v0.2.3-alpha.3",
+      "id": "session-panel-indicator-removed",
+      "disposition": "needs-work",
+      "note": "conversation.session.panel.indicator 槽移除；改 activity source + conversation.session.panel.activity.icon 槽；UI 壳迁移时处理"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "apply-patch-default-on",
+      "disposition": "needs-work",
+      "note": "tool-fs.applyPatch 默认跟随 edit；T109 工具行需显式声明 applyPatch 意图"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "bundle-row-package-selection",
+      "disposition": "needs-work",
+      "note": "bundle 插入行加载 bundle 声明的包；profile patch 替换 bundle 行包需 disable+insert by path；T104/T106 补丁策略按新语义"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "conversation-focus-kinds",
+      "disposition": "needs-work",
+      "note": "ConversationViewRequest.focus 改 kind 标记值、View Definition accepts 列表；UI 壳 conversation view 迁移时处理"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "cordis-inspect-providers-host-runner",
+      "disposition": "needs-work",
+      "note": "cordis.yml 中 cordis-inspect-providers 行删除，host-runner 注册 providers；T104/T106 配置迁移"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "cua-macos-show",
+      "disposition": "not-applicable",
+      "note": "macOS CUA show()，Android 无 CUA"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "cua-windows-partial-observations",
+      "disposition": "not-applicable",
+      "note": "Windows CUA 部分可读树，Android 无 CUA"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "desktop-channel-convergence",
+      "disposition": "not-applicable",
+      "note": "Desktop 更新渠道迁移；Android 引擎热更新自有通道"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "factory-content-roots",
+      "disposition": "needs-work",
+      "note": "Component Factory 输出包 DOM 根 [data-slot-factory]；CSS 直接子选择器迁移；T103 移植壳样式时处理"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "forge-local-changes-head",
+      "disposition": "not-applicable",
+      "note": "不移植 forge 插件"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "forge-review-lists-host-scope",
+      "disposition": "not-applicable",
+      "note": "不移植 forge 插件"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "forge-viewer-list-rows",
+      "disposition": "not-applicable",
+      "note": "不移植 forge 插件"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "headless-session-preset",
+      "disposition": "needs-work",
+      "note": "headless --session-id resume 需 agent-preset-registry 行；guard 若用 headless session-id 需启用注册表行"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "hoc-slot-children-outlet",
+      "disposition": "needs-work",
+      "note": "hoc 层 children 包 [data-slot-children] 元素；直接子/兄弟选择器迁移；T103"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "list-item-roots",
+      "disposition": "needs-work",
+      "note": "list slot 每 winner 包 [data-slot-item] 根；选择器迁移；T103"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "office-tools-renamed-document",
+      "disposition": "needs-work",
+      "note": "dsh-tool-office→dsh-tool-document、office_*→document_*；工具行/allowlist/hook 按新名；T109"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "sdk-cordis-inspect",
+      "disposition": "not-applicable",
+      "note": "不用 SDK profile（cordis_inspect 工具与 SDK 运行时检查与我们无关）"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "session-panel-indicators",
+      "disposition": "needs-work",
+      "note": "指示器样式自绘（toggle 只定位 6×6 容器不自绘）；UI 壳迁移时按 CSS 示例自绘圆点"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "slot-class-name-props",
+      "disposition": "needs-work",
+      "note": "contextMenu.button 与 hero.brand.mark 不再收 className、menu button 改 size；UI 壳适配时移除 className 用法"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "theme-standard-prop",
+      "disposition": "needs-work",
+      "note": "Slot 组件收必填 useTheme 标准 prop；插件删私有 theme hooks 改读 props.useTheme；UI 壳主题迁移时处理"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "voice-input-cloud-default",
+      "disposition": "not-applicable",
+      "note": "语音输入 bundle 未移植；将来移植时在 bundle details 显式选 recognizer（defaultProvider: sensevoice-local）"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "windows-cua-identities",
+      "disposition": "not-applicable",
+      "note": "Windows CUA 应用授权共享，Android 无 CUA"
+    },
+    {
+      "since": "v0.2.3-alpha.2",
+      "id": "workspace-changes-timeout",
+      "disposition": "needs-work",
+      "note": "workspace-changes.timeoutMs 默认 30000→3000；git 慢仓库需在行上显式 timeoutMs；工作区变更卡片消费方注意空卡片"
     }
   ],
   "vendored": {
