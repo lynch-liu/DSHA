@@ -1,0 +1,10 @@
+# T001 libnode 产物：体积大（libnode.so ~100MB+）且可由 build-libnode.sh
+# 零人工步骤重建，不入库；CI/后续任务从构建机取用或按脚本重建。
+prebuilts/
+
+# T001 hello-addon 的构建产物：文本符号证据入库，ELF 二进制随 prebuilts 留给 CI。
+tools/hello-addon/*.so
+tools/hello-addon/*.obj
+tools/host-clang-shim/*.exe
+tools/__pycache__/
+tools/*.log

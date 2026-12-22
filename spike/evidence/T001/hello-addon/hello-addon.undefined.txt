@@ -1,0 +1,8 @@
+                 U __cxa_atexit@LIBC
+                 U __cxa_finalize@LIBC
+                 U __register_atfork@LIBC
+                 U napi_create_function
+                 U napi_create_string_utf8
+                 U napi_get_version
+                 U napi_set_named_property
+                 U snprintf@LIBC

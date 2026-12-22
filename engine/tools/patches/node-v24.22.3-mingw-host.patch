@@ -1,0 +1,351 @@
+diff --git a/deps/uv/uv.gyp b/deps/uv/uv.gyp
+index 760a3cdb..d44e0a5b 100644
+--- a/deps/uv/uv.gyp
++++ b/deps/uv/uv.gyp
+@@ -192,7 +192,7 @@
+         'OTHER_CFLAGS': [ '-g', '--std=gnu11' ],
+       },
+       'conditions': [
+-        [ 'OS=="win"', {
++        [ 'OS=="win" or (_toolset=="host" and host_os=="win")', { # T001 host toolset patch
+           'defines': [
+             '_WIN32_WINNT=0x0602',
+             '_GNU_SOURCE',
+@@ -254,7 +254,7 @@
+             }],
+           ],
+         }],
+-        [ 'OS in "linux mac ios android zos openharmony"', {
++        [ 'OS in "linux mac ios android zos openharmony" and (_toolset!="host" or host_os!="win")', { # T001 host toolset patch
+           'sources': [ 'src/unix/proctitle.c' ],
+         }],
+         [ 'OS != "zos"', {
+diff --git a/deps/v8/src/base/bits.h b/deps/v8/src/base/bits.h
+index 7d7b2320..ef767d09 100644
+--- a/deps/v8/src/base/bits.h
++++ b/deps/v8/src/base/bits.h
+@@ -270,6 +270,32 @@ inline uint32_t RoundDownToPowerOfTwo32(uint32_t value) {
+ }
+ 
+ 
++// T001 host-toolset patch: MinGW winnt.h #defines Rotate* as macros.
++// Undef them so the constexpr functions below are not shadowed.
++#ifdef RotateLeft8
++#undef RotateLeft8
++#endif
++#ifdef RotateLeft16
++#undef RotateLeft16
++#endif
++#ifdef RotateRight8
++#undef RotateRight8
++#endif
++#ifdef RotateRight16
++#undef RotateRight16
++#endif
++#ifdef RotateLeft32
++#undef RotateLeft32
++#endif
++#ifdef RotateLeft64
++#undef RotateLeft64
++#endif
++#ifdef RotateRight32
++#undef RotateRight32
++#endif
++#ifdef RotateRight64
++#undef RotateRight64
++#endif
+ // Precondition: 0 <= shift < 32
+ inline constexpr uint32_t RotateRight32(uint32_t value, uint32_t shift) {
+   return (value >> shift) | (value << ((32 - shift) & 31));
+diff --git a/deps/v8/src/base/export-template.h b/deps/v8/src/base/export-template.h
+index 861cfe40..adec3419 100644
+--- a/deps/v8/src/base/export-template.h
++++ b/deps/v8/src/base/export-template.h
+@@ -152,9 +152,11 @@
+ #define EXPORT_TEMPLATE_TEST_MSVC_HACK_MSVC_HACK(...) true
+ 
+ EXPORT_TEMPLATE_TEST(DEFAULT, );
++#if defined(_MSC_VER)
+ EXPORT_TEMPLATE_TEST(DEFAULT, __attribute__((visibility("default"))));
+ EXPORT_TEMPLATE_TEST(MSVC_HACK, __declspec(dllexport));
+ EXPORT_TEMPLATE_TEST(DEFAULT, __declspec(dllimport));
++#endif
+ 
+ #undef EXPORT_TEMPLATE_TEST
+ #undef EXPORT_TEMPLATE_TEST_DEFAULT_DEFAULT
+diff --git a/deps/v8/src/base/platform/platform-win32.cc b/deps/v8/src/base/platform/platform-win32.cc
+index 5951b082..23e8ec1f 100644
+--- a/deps/v8/src/base/platform/platform-win32.cc
++++ b/deps/v8/src/base/platform/platform-win32.cc
+@@ -10,7 +10,9 @@
+ // on Windows XP. Make sure MINGW_HAS_SECURE_API is not defined to
+ // disable definition of secure API functions in standard headers that
+ // would conflict with our own implementation.
+-#ifdef __MINGW32__
++// T001 host-toolset patch: modern MinGW-w64/UCRT already declares these
++// secure-CRT functions; the compatibility copies below collide with them.
++#if defined(__MINGW32__) && !defined(__MINGW64__)
+ #include <_mingw.h>
+ #ifdef MINGW_HAS_SECURE_API
+ #undef MINGW_HAS_SECURE_API
+@@ -68,7 +70,8 @@ static_assert(offsetof(V8_CRITICAL_SECTION, SpinCount) ==
+ 
+ // Extra functions for MinGW. Most of these are the _s functions which are in
+ // the Microsoft Visual Studio C++ CRT.
+-#ifdef __MINGW32__
++// T001 host-toolset patch: modern MinGW-w64/UCRT supplies these itself.
++#if defined(__MINGW32__) && !defined(__MINGW64__)
+ 
+ 
+ #ifndef __MINGW64_VERSION_MAJOR
+diff --git a/deps/v8/src/base/platform/time.cc b/deps/v8/src/base/platform/time.cc
+index c2d36cc2..e15e68f0 100644
+--- a/deps/v8/src/base/platform/time.cc
++++ b/deps/v8/src/base/platform/time.cc
+@@ -777,7 +777,11 @@ bool TimeTicks::IsHighResolution() {
+ 
+ 
+ bool ThreadTicks::IsSupported() {
+-#if V8_OS_STARBOARD
++// T001 host-toolset patch: MinGW defines _POSIX_THREAD_CPUTIME even though
++// this file's ClockNow helper is only built for V8_OS_POSIX. Prefer Windows.
++#if V8_OS_WIN
++  return IsSupportedWin();
++#elif V8_OS_STARBOARD
+   return starboard::CurrentMonotonicThreadTime() != 0;
+ #elif defined(__PASE__)
+   // Thread CPU time accounting is unavailable in PASE
+@@ -795,7 +799,10 @@ bool ThreadTicks::IsSupported() {
+ 
+ 
+ ThreadTicks ThreadTicks::Now() {
+-#if V8_OS_STARBOARD
++// T001 host-toolset patch: take the Windows implementation on MinGW too.
++#if V8_OS_WIN
++  return ThreadTicks::GetForThread(::GetCurrentThread());
++#elif V8_OS_STARBOARD
+   const int64_t now = starboard::CurrentMonotonicThreadTime();
+   if (now != 0)
+     return ThreadTicks(now);
+diff --git a/deps/v8/src/heap/base/asm/x64/push_registers_asm.cc b/deps/v8/src/heap/base/asm/x64/push_registers_asm.cc
+index 554caddf..c49e2591 100644
+--- a/deps/v8/src/heap/base/asm/x64/push_registers_asm.cc
++++ b/deps/v8/src/heap/base/asm/x64/push_registers_asm.cc
+@@ -20,12 +20,18 @@
+ // at the call.
+ // Source: https://github.com/hjl-tools/x86-psABI/wiki/x86-64-psABI-1.0.pdf
+ 
+-#ifdef _WIN64
++#if defined(_WIN64) && !defined(__MINGW32__)
+ #error "The masm based version must be used for Windows"
+ #endif
+ 
+ asm(
+-#ifdef __APPLE__
++#if defined(_WIN64)
++    // MinGW-w64/COFF variant of the Windows x64 frame: save the non-volatile
++    // XMM registers too and leave the 32-byte shadow area at [rsp] untouched.
++    ".seh_proc PushAllRegistersAndIterateStack          \n"
++    ".globl PushAllRegistersAndIterateStack             \n"
++    "PushAllRegistersAndIterateStack:                   \n"
++#elif defined(__APPLE__)
+     ".globl _PushAllRegistersAndIterateStack            \n"
+     ".private_extern _PushAllRegistersAndIterateStack   \n"
+     "_PushAllRegistersAndIterateStack:                  \n"
+@@ -37,14 +43,43 @@ asm(
+ #endif  // !__APPLE__
+     // rbp is callee-saved. Maintain proper frame pointer for debugging.
+     "  push %rbp                                        \n"
++#if defined(_WIN64)
++    ".seh_pushreg %rbp                                  \n"
++#endif
+     "  mov %rsp, %rbp                                   \n"
++#if defined(_WIN64)
++    ".seh_setframe %rbp, 0                              \n"
++#endif
+     // Dummy for alignment.
+     "  push $0xCDCDCD                                   \n"
++#if defined(_WIN64)
++    // rsi/rdi are non-volatile in the Microsoft x64 ABI (unlike SysV).
++    "  push %rsi                                        \n"
++    ".seh_pushreg %rsi                                  \n"
++    "  push %rdi                                        \n"
++    ".seh_pushreg %rdi                                  \n"
++#endif
+     "  push %rbx                                        \n"
++#if defined(_WIN64)
++    ".seh_pushreg %rbx                                  \n"
++#endif
+     "  push %r12                                        \n"
++#if defined(_WIN64)
++    ".seh_pushreg %r12                                  \n"
++#endif
+     "  push %r13                                        \n"
++#if defined(_WIN64)
++    ".seh_pushreg %r13                                  \n"
++#endif
+     "  push %r14                                        \n"
++#if defined(_WIN64)
++    ".seh_pushreg %r14                                  \n"
++#endif
+     "  push %r15                                        \n"
++#if defined(_WIN64)
++    ".seh_pushreg %r15                                  \n"
++#endif
++#if !defined(_WIN64)
+     // Pass 1st parameter (rdi) unchanged (Stack*).
+     // Pass 2nd parameter (rsi) unchanged (StackVisitor*).
+     // Save 3rd parameter (rdx; IterateStackCallback)
+@@ -58,7 +93,40 @@ asm(
+     // Restore rbp as it was used as frame pointer.
+     "  pop %rbp                                         \n"
+     "  ret                                              \n"
+-#if !defined(__APPLE__)
++#else   // _WIN64: Microsoft x64 ABI (rcx, rdx, r8 -> r9 callback)
++    "  sub $192, %rsp                                   \n"
++    ".seh_stackalloc 192                                \n"
++    ".seh_endprologue                                   \n"
++    "  movdqa %xmm6, 32(%rsp)                           \n"
++    "  movdqa %xmm7, 48(%rsp)                           \n"
++    "  movdqa %xmm8, 64(%rsp)                           \n"
++    "  movdqa %xmm9, 80(%rsp)                           \n"
++    "  movdqa %xmm10, 96(%rsp)                          \n"
++    "  movdqa %xmm11, 112(%rsp)                         \n"
++    "  movdqa %xmm12, 128(%rsp)                         \n"
++    "  movdqa %xmm13, 144(%rsp)                         \n"
++    "  movdqa %xmm14, 160(%rsp)                         \n"
++    "  movdqa %xmm15, 176(%rsp)                         \n"
++    "  mov %r8, %r9                                     \n"
++    "  mov %rsp, %r8                                    \n"
++    "  call *%r9                                        \n"
++    "  movdqa 32(%rsp), %xmm6                           \n"
++    "  movdqa 48(%rsp), %xmm7                           \n"
++    "  movdqa 64(%rsp), %xmm8                           \n"
++    "  movdqa 80(%rsp), %xmm9                           \n"
++    "  movdqa 96(%rsp), %xmm10                          \n"
++    "  movdqa 112(%rsp), %xmm11                         \n"
++    "  movdqa 128(%rsp), %xmm12                         \n"
++    "  movdqa 144(%rsp), %xmm13                         \n"
++    "  movdqa 160(%rsp), %xmm14                         \n"
++    "  movdqa 176(%rsp), %xmm15                         \n"
++    "  add $192, %rsp                                   \n"
++    "  add $64, %rsp                                    \n"
++    "  pop %rbp                                         \n"
++    "  ret                                              \n"
++    ".seh_endproc                                       \n"
++#endif
++#if !defined(__APPLE__) && !defined(_WIN64)
+     ".Lfunc_end0:                                       \n"
+     ".size PushAllRegistersAndIterateStack, "
+     ".Lfunc_end0-PushAllRegistersAndIterateStack        \n"
+diff --git a/deps/v8/src/profiler/heap-snapshot-generator.cc b/deps/v8/src/profiler/heap-snapshot-generator.cc
+index 7185ba33..b380b2b1 100644
+--- a/deps/v8/src/profiler/heap-snapshot-generator.cc
++++ b/deps/v8/src/profiler/heap-snapshot-generator.cc
+@@ -426,7 +426,7 @@ HeapSnapshot::HeapSnapshot(HeapProfiler* profiler,
+   static_assert(kSystemPointerSize != 4 || sizeof(HeapGraphEdge) == 12);
+   static_assert(kSystemPointerSize != 8 || sizeof(HeapGraphEdge) == 24);
+   static_assert(kSystemPointerSize != 4 || sizeof(HeapEntry) == 32);
+-#if V8_CC_MSVC
++#if V8_CC_MSVC || defined(__MINGW32__)
+   static_assert(kSystemPointerSize != 8 || sizeof(HeapEntry) == 48);
+ #else   // !V8_CC_MSVC
+   static_assert(kSystemPointerSize != 8 || sizeof(HeapEntry) == 40);
+diff --git a/deps/v8/third_party/abseil-cpp/absl/time/internal/cctz/src/time_zone_lookup.cc b/deps/v8/third_party/abseil-cpp/absl/time/internal/cctz/src/time_zone_lookup.cc
+index 80f73199..77d5f156 100644
+--- a/deps/v8/third_party/abseil-cpp/absl/time/internal/cctz/src/time_zone_lookup.cc
++++ b/deps/v8/third_party/abseil-cpp/absl/time/internal/cctz/src/time_zone_lookup.cc
+@@ -38,7 +38,9 @@
+ // targeted for Windows XP and later.
+ // Note: The Windows SDK added windows.globalization.h file for Windows 10, but
+ // MinGW did not add it until NTDDI_WIN10_NI (SDK version 10.0.22621.0).
+-#if ((defined(_WIN32_WINNT_WIN10) && !defined(__MINGW32__)) ||        \
++// T001 host-toolset patch: MinGW's WinRT headers conflict with modern UCRT.
++#if !defined(__MINGW32__) &&                                       \
++    ((defined(_WIN32_WINNT_WIN10) && !defined(__MINGW32__)) ||        \
+      (defined(NTDDI_WIN10_NI) && NTDDI_VERSION >= NTDDI_WIN10_NI)) && \
+     (_WIN32_WINNT >= _WIN32_WINNT_WINXP)
+ #define USE_WIN32_LOCAL_TIME_ZONE
+diff --git a/tools/v8_gypfiles/v8.gyp b/tools/v8_gypfiles/v8.gyp
+index 37000184..b7bcee36 100644
+--- a/tools/v8_gypfiles/v8.gyp
++++ b/tools/v8_gypfiles/v8.gyp
+@@ -1426,15 +1426,21 @@
+           'defines': ["BUILDING_V8_BASE_SHARED"],
+         }],
+         ['is_posix or is_fuchsia', {
+-          'sources': [
+-            '<(V8_ROOT)/src/base/platform/platform-posix.cc',
+-            '<(V8_ROOT)/src/base/platform/platform-posix.h',
+-          ],
+-          'conditions': [
+-            ['OS != "aix" and OS != "os400" and OS != "solaris"', {
++          'target_conditions': [
++            # T001: host toolset on a win host must not compile posix
++            # platform files (upstream assumes linux/mac host for android).
++            ['_toolset=="target" or host_os!="win"', {
+               'sources': [
+-                '<(V8_ROOT)/src/base/platform/platform-posix-time.cc',
+-                '<(V8_ROOT)/src/base/platform/platform-posix-time.h',
++                '<(V8_ROOT)/src/base/platform/platform-posix.cc',
++                '<(V8_ROOT)/src/base/platform/platform-posix.h',
++              ],
++              'conditions': [
++                ['OS != "aix" and OS != "os400" and OS != "solaris"', {
++                  'sources': [
++                    '<(V8_ROOT)/src/base/platform/platform-posix-time.cc',
++                    '<(V8_ROOT)/src/base/platform/platform-posix-time.h',
++                  ],
++                }],
+               ],
+             }],
+           ],
+@@ -1472,12 +1478,6 @@
+           ],
+         }],
+         ['is_android', {
+-          'sources': [
+-            '<(V8_ROOT)/src/base/platform/platform-posix.cc',
+-            '<(V8_ROOT)/src/base/platform/platform-posix.h',
+-            '<(V8_ROOT)/src/base/platform/platform-posix-time.cc',
+-            '<(V8_ROOT)/src/base/platform/platform-posix-time.h',
+-          ],
+           'link_settings': {
+             'target_conditions': [
+               ['_toolset=="host" and host_os=="linux"', {
+@@ -1488,16 +1488,30 @@
+             ],
+           },
+           'target_conditions': [
+-            ['_toolset=="host"', {
++            ['_toolset=="target" or (_toolset=="host" and (host_os=="linux" or host_os=="mac"))', {
+               'sources': [
+-                '<(V8_ROOT)/src/base/debug/stack_trace_posix.cc',
+-                '<(V8_ROOT)/src/base/platform/platform-linux.cc',
++                '<(V8_ROOT)/src/base/platform/platform-posix.cc',
++                '<(V8_ROOT)/src/base/platform/platform-posix.h',
++                '<(V8_ROOT)/src/base/platform/platform-posix-time.cc',
++                '<(V8_ROOT)/src/base/platform/platform-posix-time.h',
++              ],
++              'conditions': [
++                ['_toolset=="target"', {
++                  'sources': [
++                    '<(V8_ROOT)/src/base/debug/stack_trace_android.cc',
++                    '<(V8_ROOT)/src/base/platform/platform-linux.cc',
++                  ],
++                }],
+               ],
+             }, {
++              # T001: win host toolset for android target -> win32 platform.
+               'sources': [
+-                '<(V8_ROOT)/src/base/debug/stack_trace_android.cc',
+-                '<(V8_ROOT)/src/base/platform/platform-linux.cc',
++                '<(V8_ROOT)/src/base/debug/stack_trace_win.cc',
++                '<(V8_ROOT)/src/base/platform/platform-win32.cc',
++                '<(V8_ROOT)/src/base/platform/platform-win32.h',
++                '<(V8_ROOT)/src/base/win32-headers.h',
+               ],
++              'defines': ['_CRT_RAND_S'],
+             }],
+           ],
+         }],

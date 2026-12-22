@@ -8,7 +8,7 @@
 
 - ✅ **S-1a 前端 dist 构建已完成**：上游 dsh 0.3.0-rc.4 的 `apps/web/dist` 已构建并通过产物/引用校验（20 个文件、4,027,494 字节），证据见 [`evidence/S-1a/build.md`](evidence/S-1a/build.md) 与 [`evidence/S-1a/dist-manifest.txt`](evidence/S-1a/dist-manifest.txt)。**S-1 的 dist 硬阻塞已解除。**
 - ⏳ **S-1 主 spike（真机 WebView 兼容）尚未执行**：前置已就绪，当前阻断**仅剩真机/模拟器接入**；主链路、窄屏、Chromium 门槛、动态插件均待实测，D-4 minSdk 尚无结论。设备侧另设 **hello-addon dlopen / N-API 解析用例**（归 S-1/S-2 设备项），模板见 [`evidence/S-1/README.md`](evidence/S-1/README.md)，当前待执行、无结论。
-- 🚧 **T001 libnode 产物线进行中（以任务看板为准）**：看板当前记录「手工驱动 Release 编译已到 v8 阶段（out/Release/obj 产出中），两次 502 后已重试」。截至同步时，构建机侧只到 arm64 addon 编译 + N-API 符号在 `libnode.so` 导出表逐一对齐（静态/链接期证据，以 T001 evidence 为准），**不等于运行时通过，hello-addon 尚未在设备上 dlopen 跑通，T001 未完成**；S-2 仍等待最终产物。过程记录见 [`evidence/T001/README.md`](evidence/T001/README.md)。
+- ✅ **T001 libnode 产物线构建机侧完成 2026-12-22**：`libnode.so`（arm64-v8a，138,701,472 字节，sha256 `0cde2414d82e53822e93db7ed3f48f81797a4ae80d2039479294a786dd30519c`）+ 92 个公有头已入 `engine/prebuilts/arm64-v8a/`（gitignore，CI 取用）；hello-addon 交叉编译通过，4 个 N-API 导入符号全部在 `libnode.so` 导出表命中（missing=0）；`engine/build-libnode.sh` 一条命令零人工步骤可复现。**边界**：构建机不能 dlopen Android arm64 ELF，addon 的设备 dlopen / 运行期验证归 S-1/S-2 设备项（见 `evidence/S-1/README.md` 模板，当前待实测）。
 - 🧾 **S-2 / S-3 / S-4 / S-5 / S-6 尚未开始实测**：手册与 evidence 模板已备好（[`evidence/S-2/README.md`](evidence/S-2/README.md) … [`evidence/S-6/README.md`](evidence/S-6/README.md)），设备/产物就绪后开箱即记；当前没有任何 Go/No-Go 结论。
 - 📌 **共同输入已定稿，但 D-3 仍未决**：[`engine/dist-payload-plan.md`](../engine/dist-payload-plan.md) 已定稿 v1.0（2026-12-22，commit `6e31398`，**R2 已 resolved**）：dist 由发布工作流独立 CI job `build-dsh-web-dist` 同源构建并注入引擎包、随整树 `<sha16>` 原子切换、不做 dist 单独热更、首版引擎即带 dist。该定稿对首发包内嵌（A）与首启下载（B）都成立。D-3 决策简报见 [`docs/decisions/D-3-engine-delivery.md`](../docs/decisions/D-3-engine-delivery.md)（**⏳ 待拍板**，推荐 A 为有条件建议，不是已接受决策）。
 
@@ -23,7 +23,7 @@
 | S-4 控制副通道方法表 | 🧾 待执行（evidence 模板已备） | S-2 判 Go（socketpair 桥已通）+ 真机/模拟器 | —（待实测） | [手册](S-4-control-channel.md)、[evidence 模板](evidence/S-4/README.md) |
 | S-5 权限深链 | 🧾 待执行（evidence 模板已备） | S-2 判 Go + 真机/模拟器（跨 Android 10/12/14/16 需对应设备） | —（待实测） | [手册](S-5-permissions-deeplinks.md)、[evidence 模板](evidence/S-5/README.md) |
 | S-6 体积内存 | 🧾 待执行（evidence 模板已备） | S-2 判 Go + 可测壳 APK/引擎包（T102 等）+ 真机（plan：3 台不同档位） | —（待实测；阈值口径见手册与模板） | [手册](S-6-size-memory.md)、[evidence 模板](evidence/S-6/README.md) |
-| T001 libnode 产物线 | 🚧 进行中（按任务看板：手工驱动 Release 编译已到 v8 阶段） | —（关键路径第一块硬骨；最终产物未交付、无真机/模拟器） | 未完成、未跑通：构建机侧仅静态编译 + 导出表对齐，无设备 dlopen/运行证据 | [手册](T001-libnode-build.md)、[过程记录](evidence/T001/README.md)；运行时补测见 [S-1 设备用例模板](evidence/S-1/README.md) |
+| T001 libnode 产物线 | ✅ 构建机侧完成（2026-12-22）：libnode.so（arm64-v8a，138.7 MB）+ 92 公有头入 `engine/prebuilts/arm64-v8a/`；hello-addon 交叉编译通过、4 个 N-API 导入符号全部命中 libnode.so 导出表（missing=0）；`engine/build-libnode.sh` 零人工步骤可复现 | —（关键路径第一块硬骨；设备 dlopen 归 S-1/S-2） | 构建机侧通过：产物 + 静态/链接期 ABI 验证（ELF AArch64、SONAME、`napi_register_module_v1` 导出）；设备 dlopen/运行期未做，不写成 Go | [手册](T001-libnode-build.md)、[过程记录](evidence/T001/README.md)；运行时补测见 [S-1 设备用例模板](evidence/S-1/README.md) |
 
 > 同步口径：S-1 分两层——**S-1a（构建 dist）已完成**，**S-1 主 spike（真机 WebView 兼容）未完成**；不要把 S-1a 的产物证据当作 S-1 的 Go 结论。hello-addon 设备 dlopen / N-API 解析用例在 `evidence/S-1/README.md` 单独记录，当前待执行；它也不等于 T001 已完成或 S-1 主链路 Go。S-2..S-6 均为“未开始/待执行”，只建了 evidence 模板，不含任何实测数据。
 
@@ -35,7 +35,7 @@ S-1 主链路（真机 WebView）       ⏳ 等真机/模拟器接入
   └─ 设备项 hello-addon dlopen/N-API 解析用例（模板 evidence/S-1/，待实测）
 S-2 bionic 起引擎               ⏳ 等 T001 最终产物 + 真机/模拟器
   └─ 判 Go 后：S-3 / S-4 / S-5 / S-6 跟进（S-6 另需可测 APK/engine.zip）
-T001 libnode 产物线             🚧 进行中（关键路径第一块硬骨）
+T001 libnode 产物线             ✅ 构建机侧完成（产物入 engine/prebuilts/arm64-v8a/；设备 dlopen 归 S-1/S-2）
 ```
 
 S-3/S-4/S-5/S-6 手册前置均为 S-2 通过（或 S-2 判 Go）；S-6 的 plan 口径另要求 debug APK、3 台不同档位设备与真实体积/内存/首屏数据。
@@ -50,7 +50,7 @@ S-3/S-4/S-5/S-6 手册前置均为 S-2 通过（或 S-2 判 Go）；S-6 的 plan
 ## 执行环境要求与现状
 
 - **设备**：Android 真机 ≥1 台（arm64-v8a 首发；Android 10–16 各一更佳）。S-5 需跨 Android 版本验证；S-6 按 plan 需 3 台不同档位设备，至少 1 台真机。**当前缺口：真机/模拟器尚未接入，S-1 主 spike 与 S-2..S-6 实测因此保持未开始/待执行。**
-- **构建机**：此前“本机无 Node/Android 工具链”的记录已过时。当前工具链已就位（JDK 21、NDK r30、Python 3.12.10、CMake 3.22.1、Node v24.22.3、pnpm 11.28.5、Android SDK platforms android-37.2 / build-tools 37 / adb 1.0.41 等，详见 [`T001-libnode-build.md`](T001-libnode-build.md) 与 [`docs/environment-requirements.md`](../docs/environment-requirements.md)）。T001 看板状态仍为 🚧 进行中：手工驱动 Release 编译已到 v8 阶段，最终产物与兼容性结论以 T001 实产为准；构建机不能 dlopen Android arm64 ELF，addon 的运行期验证归 S-1/S-2 设备项（模板 `evidence/S-1/README.md`）。
+- **构建机**：此前“本机无 Node/Android 工具链”的记录已过时。当前工具链已就位（JDK 21、NDK r30、Python 3.12.10、CMake 3.22.1、Node v24.22.3、pnpm 11.28.5、Android SDK platforms android-37.2 / build-tools 37 / adb 1.0.41 等，详见 [`T001-libnode-build.md`](T001-libnode-build.md) 与 [`docs/environment-requirements.md`](../docs/environment-requirements.md)）。T001 已于 2026-12-22 完成构建机侧产物线：`libnode.so`（arm64-v8a）+ 92 公有头入 `engine/prebuilts/arm64-v8a/`，hello-addon 链接期 ABI 验证通过；构建机不能 dlopen Android arm64 ELF，addon 的运行期验证归 S-1/S-2 设备项（模板 `evidence/S-1/README.md`）。
 - **手册性质不变**：本目录文档是设备侧执行手册；设备与上游产物就绪后按手册执行，证据归档到 `spike/evidence/`。
 
 ## 产出

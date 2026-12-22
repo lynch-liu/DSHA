@@ -1,0 +1,46 @@
+﻿T001 toolchain evidence — captured 2026-12-22
+
+[Node source / runtime]
+e63cab040c09d43ceef8cb35508c40044614e906
+v24.22.3
+v24.22.3
+
+[Android NDK r30 source.properties]
+Pkg.Desc = Android NDK
+Pkg.Revision = 30.0.16248370
+Pkg.BaseRevision = 30.0.16248370
+Pkg.ReleaseName = r30
+
+[NDK clang]
+Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)
+Target: x86_64-w64-windows-gnu
+Thread model: posix
+
+[Host MinGW GCC (built and ran host generators)]
+c++.exe (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 16.2.0
+
+[Python]
+Python 3.12.10
+
+[Ninja used only to export the graph; version reported by final build header]
+1.13.2.git.kitware.jobserver-pipe-1
+
+[Fresh workdir configure evidence — raw excerpt]
+[build] repository : C:/LOCAL/DSHA/repo
+[build] work dir   : C:/LOCAL/DSHA/.build-repro
+[build] target     : Node v24.22.3 / Android arm64-v8a / API 26 / shared libnode.so
+[build] python     : /c/Users/ishan/AppData/Local/Programs/Python/Python312/python.exe
+[build] ndk        : C:/Android/ndk/android-ndk-r30
+[build] mingw      : C:/LOCAL/DSHA/.build-repro/host-tools/mingw64/bin
+[build] ninja      : C:/LOCAL/DSHA/.build-repro/host-tools/ninja.exe (1.13.2.git.kitware.jobserver-pipe-1)
+[build] jobs       : 4
+== [1/4] prepare: clone/pin, host patches, configure, gyp fixups, command list ==
+[prepare] source v24.22.3 @ e63cab040c09d43ceef8cb35508c40044614e906
+[prepare] Node compatibility patch already applied
+[prepare] configure.py --dest-os=android --dest-cpu=arm64 --ninja --shared --without-node-snapshot --openssl-no-asm
+[prepare] extracted 5963 ninja commands
+[prepare] NDK cpufeatures archive: 6298 bytes
+[prepare] OK; build metadata -> C:\LOCAL\DSHA\.build-repro\build-meta.json
+[   +0.0s] executor start root=C:/LOCAL/DSHA/.build-repro/node-src/out/Release commands=5963 jobs=4
+[   +0.0s] compiling before[4]cmd-ar: 4 object(s), jobs=4
+[  +17.7s] compiling before[47]cmd-ar: 42 object(s), jobs=4

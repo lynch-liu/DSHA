@@ -1,0 +1,7 @@
+# ninja-commands.txt 是构建期导出（ninja -t commands，数十 MB），不入库
+ninja-commands.txt
+# host clang shim 二进制与 hello-addon 验证产物（可再生成）
+host-clang-shim/*.exe
+hello-addon/hello-addon.so
+# 切片/驱动日志（构建期临时物）
+*.retry.txt
