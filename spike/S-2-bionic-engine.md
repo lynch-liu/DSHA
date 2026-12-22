@@ -14,6 +14,7 @@
 2. **profile 模板**：首次启动写 `files/dsh-home/profiles/dsh-mobile`（07-android-profile-template 已 retired，由壳自带模板生成，见台账）。
 3. **拉引擎**：前台服务 `:engine` 启动 `dsh --profile dsh-mobile`，捕获 stdout/stderr。
    - webserver 打印实际端口（随机端口），壳读取后拼签名入口 URL。
+   - **已侦察确认（evidence/S-1-recon-0.3.0-rc.4.md）**：`dsh-host-webserver` 的 `port: 0` = OS 分配随机端口（`listenedPort = server.address().port`），通配地址 0.0.0.0 被显式拒绝——回环绑定是引擎设计的安全属性；入口 token 直接复用上游签名 URL（带 token 打开 → 收签名 cookie → 重定向），壳无需自研鉴权。
 4. **握手**：壳拿端口 + token，WebView 加载 `http://127.0.0.1:<port>/?token=<t>`，首页渲染（S-1 的真引擎复测）。
 5. **存活**：切后台 10 分钟回前台，进程仍在、端口未漂移（socketpair 桥不断）。
 6. **崩溃恢复**：`kill -9` 引擎进程，壳自动重启并恢复会话（幂等）。
