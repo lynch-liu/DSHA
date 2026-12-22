@@ -67,6 +67,7 @@ fastlane/readme.md
 # DSH Mobile
 engine/prebuilts/
 engine/stage/
+engine/web-dist/
 out/
 node_modules/
 spike/evidence/*.mp4

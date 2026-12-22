@@ -5,7 +5,7 @@
 
 ## 前置（侦察已确认，见 spike/evidence/S-1-recon-0.3.0-rc.4.md）
 
-1. **dist 构建（硬阻塞）**：dsh 0.3.0-rc.4 的 npm tarball **不含前端 dist**——`dsh-web-app` 从 workspace 包 `@deepseek-ai/dsh-web-frontend/dist/index.html` 取 dist，缺 dist 启动即停且无源码回退。先在 dsh 源码 checkout 里 `pnpm install && pnpm run build` 产出 dist。
+1. **dist 构建（硬阻塞）✅ S-1a 完成**：dsh 0.3.0-rc.4 的 npm tarball **不含前端 dist**——`dsh-web-app` 从 workspace 包 `@deepseek-ai/dsh-web-frontend/dist/index.html` 取 dist，缺 dist 启动即停且无源码回退。已在 dsh 源码 checkout 构建产出 dist（构建命令链、耗时、沙箱适配、产物清单与引用校验见 `spike/evidence/S-1a/build.md`；dist 进引擎增量包方案初稿见 `engine/dist-payload-plan.md`）。
 2. 构建机 Node ≥24.22.3，取得 webserver 产物与前端 dist。
 3. 起一个最小壳：WebView 载 `http://127.0.0.1:<port>/index.html`（先不接引擎，用静态 mock 页面顶替也行，但最终必须真引擎过一遍）。
 
