@@ -43,6 +43,10 @@ node tools/dsh-upgrade-ledger.mjs --candidate 0.3.0-rc.4 --base 0.2.2-rc.5 --wri
 node tools/dsh-upgrade-ledger.mjs --candidate <ver> --scaffold js/ledger/guides-scaffold.json
 ```
 
+## 台账运行前置
+
+补丁池（`js/patches/` 25 个 .patch）移植自 DSH-Android，属 M1 引擎侧工作；入仓前台账以退出码 2 fail-closed（清单与判定见 `js/patches/README.md`）。
+
 ## 许可
 
 Apache-2.0（移植自 DSH-Android 保留归属；NOTICE 与 Upstream-Commit 尾注见各模块）。
