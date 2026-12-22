@@ -11,7 +11,7 @@
 | CMake | ✅ | SDK 内 3.22.1，已在 PATH |
 | **JDK** | ✅ **已装** | Temurin 21.0.13.1+2，`C:\Users\ishan\tools\jdk21\jdk-21.0.13.1+2`（java -version 验证通过） |
 | **真 Python** | ✅ **已装** | 3.12.10 per-user，`...\Programs\Python\Python312`（PrependPath 已生效，压过商店 stub） |
-| Node / pnpm | ✅ 已进 PATH | dsh 运行时 v24.22.3 / pnpm 11.28.5 |
+| Node / pnpm | ✅ 已进 PATH | dsh 运行时 v24.22.3 / pnpm 11.28.5（pnpm 无 .cmd shim，已在 `C:\Users\ishan\tools\bin\pnpm.cmd` 建 shim 并入 PATH） |
 | adb | ✅ | 1.0.41 |
 | 环境变量 | ✅ 已设（用户级） | JAVA_HOME、ANDROID_HOME、ANDROID_SDK_ROOT、ANDROID_SDK_HOME、ANDROID_NDK_HOME/ROOT |
 | PATH 追加 | ✅ | JDK bin、Python(+Scripts)、node bin、pnpm bin、platform-tools、cmake bin、build-tools 37 |
