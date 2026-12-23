@@ -1,0 +1,5 @@
+$ adb -s emulator-5554 shell "cd /data/local/tmp/r4-runner/engine && ./node-runner.sh -e 'console.log(process.version)'; echo __RC=$?"
+node-runner: entering node::Start argc=3
+v24.22.3
+node-runner: node::Start returned rc=0
+__RC=0

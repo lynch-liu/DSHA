@@ -1,0 +1,5 @@
+$ adb -s emulator-5554 shell "cd /data/local/tmp/r4-runner/engine && ./node-runner.sh checks/sqlite.js; echo __RC=$?"
+node-runner: entering node::Start argc=2
+SQLITE_BUILTIN_OK {"module":"node:sqlite","exports":["DatabaseSync","Session","StatementSync","backup","constants"],"sqliteVersion":"3.54.1","insertedChanges":1,"row":{"id":1,"value":"android-arm64"},"arch":"arm64","platform":"android"}
+node-runner: node::Start returned rc=0
+__RC=0

@@ -1,0 +1,48 @@
+# Synthetic transport fixture only (not the production DSH engine).
+
+$ adb -s emulator-5554 shell "cat /data/local/tmp/r4-runner/engine/smoke.pid"
+3225
+
+$ adb -s emulator-5554 shell "ps -A -o PID,PPID,NAME,ARGS | grep node-runner | grep -v grep"
+ 3225     1 ndk_translation_program_runner_binfmt_misc_arm64 ndk_translation_program_runner_binfmt_misc_arm64 /data/local/tmp/r4-runner/engine/runtime/arm64-v8a/node-runner /data/local/tmp/r4-runner/engine/runtime/arm64-v8a/node-runner bin/dsh.js
+
+$ adb -s emulator-5554 shell "cat /data/local/tmp/r4-runner/engine/smoke.log"
+node-runner: entering node::Start argc=2
+DSH_SMOKE_READY http://127.0.0.1:18788/
+
+$ adb -s emulator-5554 forward tcp:18789 tcp:18788
+18789
+$ curl.exe --noproxy '*' -sS -i --max-time 20 http://127.0.0.1:18789/
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+content-length: 137
+Date: Wed, 23 Dec 2026 01:01:19 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"fixture":"r4-runner-http-smoke","note":"synthetic transport fixture; not DeepSeek Harness","pid":3225,"node":"v24.22.3","arch":"arm64"}
+
+# curl exit code: 0
+
+$ adb -s emulator-5554 shell "kill 3225"
+$ adb -s emulator-5554 forward --remove tcp:18789
+
+$ adb -s emulator-5554 shell "ps -A -o PID,PPID,NAME,ARGS | grep node-runner | grep -v grep"
+
+
+$ adb -s emulator-5554 shell "cat /data/local/tmp/r4-runner/engine/smoke.log"
+node-runner: entering node::Start argc=2
+DSH_SMOKE_READY http://127.0.0.1:18788/
+
+# Cleanup: only the fixture PID recorded in smoke.pid was signalled; no listener remains.
+# Post-cleanup check
+$ adb -s emulator-5554 forward --list
+[]
+$ curl.exe -sS -i --max-time 3 http://127.0.0.1:18789/
+curl.exe : curl: (7) Failed to connect to 127.0.0.1 port 18789 after 2577 ms: Connection refused
+所在位置 行:1 字符: 315
++ ... Trim(); $c=(& curl.exe --noproxy '*' -sS -i --max-time 3 'http://127. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (curl: (7) Faile...nection refused:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+# curl exit code: 7 (non-zero: host forward removed / connection failed)

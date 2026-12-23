@@ -228,6 +228,8 @@ Get-Item -LiteralPath $LIB,$ADDON | Select-Object Length,FullName
 - L28–31 四条通过标准：hello-node 目标 ABI 通过；引擎拉起 <10s（点击到首页可见）、webserver 绑 `127.0.0.1:0`；签名 URL 打开后 S-1 主链路全绿；后台 10min 存活、kill -9 后自动恢复。
 - 任一条无实测原始输出就不算通过；x86_64 模拟器口径不得填入 arm64 真机结论。**正式判定：[ ] Go ｜ [ ] No-Go ｜ [ ] 未执行/待补测（实测后由判定人填写）**。
 
+> **非真机参考 · R4 runner 实验载体（2026-12-23，emu17/t17 A 段）**：本清单的真机步骤与下方登记表不因这条改变。t17 新增实验包装器 `scripts/node-runner.sh` + tracked `spike/tools/r4-runner/`，在既有 `emulator-5554`（x86_64 模拟器/翻译执行 ARM64）把旧的 staged `dist/engine/` 契约跑出三档冒烟（`process.version=v24.22.3`；`hello-addon.node` 的 N-API 调用 `hello()="world"`、`version()="napi 10"`；合成 HTTP fixture `127.0.0.1:18788` 被 adb forward 后取到 200）。**只证明当前 baseline `libnode.so`（旧 hash `0cde2414…519c`）+ `liblogshim.so` 的实验路径可用**；`bin/dsh.js` 是合成传输 fixture，不是真实 DSH 引擎/壳 APK，不替代 §2.3 H1–H6 的正式壳内判定或 S-2 步骤 1–6，也不关闭 R4。等 t9 重链后可复跑“无 shim”，当前**未判**。同设备探针：内置 `node:sqlite` 建表/写读成功；stock `node-pty` 不可加载（上游 linux-arm64 ELF 直载报缺 `libutil.so.1`）；stock `sharp` 不可加载（官方 linux-arm64 入口直载报缺 `libvips-cpp.so.8.18.7`），均只是该模拟器运行时的信号，不是真机 S-3 分类。命令、原始输出、SHA-256 与边界见 `spike/evidence/R4-RUNNER/A-runner.md`。
+
 ### 2.5 结果登记 · S-2（空）
 
 **2.5.1 环境与产物登记**

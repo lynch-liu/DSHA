@@ -87,6 +87,8 @@ EngineManager.ensure()
 | **前端 dist** | `@dsh-web-frontend` dist 静态行（workspace 包，不进 npm tarball → 每次引擎升级都要重建，侦察 §1 / R-2） |
 | **约束** | `node` 每进程只能初始化一次 → 引擎独占 `:engine`，退出即杀进程；壳超时 30s 判定启动失败（FR-ENG-4） |
 
+> **R4 runner 实验边界（2026-12-23，emu17/t17 A 段）**：上表是 M1 目标设计，不代表已实现。为 R4 预研的 `repo/scripts/node-runner.sh` + `repo/spike/tools/r4-runner/` 只是**实验载体**：在当前 x86_64 模拟器 `emulator-5554` 上，用 baseline `libnode.so`（`0cde2414…519c`）+ 临时 `liblogshim.so` 跑通 ARM64 Node 的三档冒烟（版本、N-API addon、合成 loopback HTTP fixture），详见 `spike/evidence/R4-RUNNER/A-runner.md`。它不是 `:engine` 壳、不是生产入口，未跑真实 `dsh.js`，不证明 t9 重链后不再需要 shim；性能、真机和翻译层通用性均不在此结论内。
+
 ---
 
 ## 5. 引擎热更新边界（AD-7 / PRD §7.1）

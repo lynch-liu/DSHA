@@ -1,0 +1,5 @@
+$ adb -s emulator-5554 shell "cd /data/local/tmp/r4-runner/engine && ./node-runner.sh checks/env.js; echo __RC=$?"
+node-runner: entering node::Start argc=2
+RUNTIME_ENV {"version":"v24.22.3","versions":{"modules":"137","napi":"10","v8":"13.6.233.17-node.63","uv":"1.52.1"},"arch":"arm64","platform":"android","execPath":"/data/local/tmp/r4-runner/engine/runtime/arm64-v8a/node-runner","osMachine":"x86_64","osArch":"arm64","osRelease":"6.6.50-android15-8-g8adecb593e9b-ab12525588","glibcVersionRuntime":null,"cwd":"/data/local/tmp/r4-runner/engine","engineRootFromWrapper":"/data/local/tmp/r4-runner/engine","callerPwdFromWrapper":"/data/local/tmp/r4-runner/engine","ldLibraryPath":null}
+node-runner: node::Start returned rc=0
+__RC=0

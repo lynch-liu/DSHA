@@ -1,0 +1,22 @@
+$ adb -s emulator-5554 shell "cd /data/local/tmp/r4-runner/engine && ./node-runner.sh checks/sharp.js; echo __RC=$?"
+node-runner: entering node::Start argc=2
+SHARP_PROBE {
+  "runtime": {
+    "platform": "android",
+    "arch": "arm64"
+  },
+  "stockRequire": {
+    "loaded": false,
+    "name": "Error",
+    "message": "Could not load the \"sharp\" module using the android-arm64 runtime\nPossible solutions:\n- Manually install libvips >= 8.18.7\n    See https://sharp.pixelplumbing.com/install#building-from-source\n- Add WebAssembly-based dependencies:\n    npm install sharp @img/sharp-wasm32\n- Consult the installation documentation:\n    See https://sharp.pixelplumbing.com/install"
+  },
+  "officialLinuxArm64Binary": {
+    "loaded": false,
+    "name": "Error",
+    "code": "ERR_DLOPEN_FAILED",
+    "message": "dlopen failed: library \"libvips-cpp.so.8.18.7\" not found: needed by /data/local/tmp/r4-runner/probes/node_modules/@img/sharp-linux-arm64/lib/sharp-linux-arm64-0.35.5.node in namespace (default)"
+  },
+  "note": "official optional packages are scratch-only experiment inputs; neither is a production addon for Android"
+}
+node-runner: node::Start returned rc=1
+__RC=1

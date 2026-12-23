@@ -14,4 +14,6 @@ T101 能力桥 → T103 WebView 壳 → T104/T105 权限页/引导 → T107 崩�
 | 引擎交付（D-3） | 首发引擎随 APK 内嵌：出厂 `engine.zip` 放 APK `assets`，首次启动校验/解压出厂包、整树原子切换、`.installed` 最后写、探针失败不切 `current`；**首启没有联网下载引擎阶段**。M3 OTA 升级/回滚不变；不要另造第二份可由壳热更的 dist | **未实现**：T102 正式出包、T103 首次装载/EngineManager、T110 引导均未开工；T102-PREP 仅为脚本干跑 |
 | 首发 ABI（U-1） | **待用户确认**：队长建议仅内嵌 arm64、x86_64 只作开发/CI（t14 主机实测双 ABI 均 strip 已超 220 MB 触发线，非成品 APK）；`x86_64` 不自动进首发包 | 不代拍板 |
 
+> **运行期探针与 T107 传输输入（2026-12-23）**：`spike/evidence/R4-RUNNER/A-runner.md` 仅记录 t17 在既有 `emulator-5554` 上以实验 runner + 旧 baseline `libnode.so` + 临时 shim 得到的三档冒烟，不是本目录的壳实现，不填任何真机/性能/去 shim 结论。T107 的 APK 内 WebView 传输规范草案（选本机回环动态端口真实 HTTP，不用 `file:///android_asset/`、`content://` 或生产 `adb reverse`；明文只窄豁免 `127.0.0.1`）见 `spike/evidence/R4-RUNNER/TRANSPORT.md`，标 `[待 M1 实测]` 的条目仍未通过验收。
+
 上线前安全与体积约束以 [PRD §4.6](../docs/PRD-DSH-WebUI-Android.md)、[D-3 决策记录](../docs/decisions/D-3-engine-delivery.md) 与 [SECURITY](../docs/SECURITY.md) 为准；明文回环、权限、原生插件 `-lnode` 等实现项不因上述口径同步而视为已完成。
