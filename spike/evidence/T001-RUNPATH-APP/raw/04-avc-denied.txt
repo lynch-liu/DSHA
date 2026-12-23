@@ -1,0 +1,14 @@
+=== T001-RUNPATH-APP raw/04 · AVC denied 检索（logcat -b all -d | grep -i 'avc:.*denied'）===
+两台设备 T26 窗口内的 denied 命中全部为系统无关噪音（节选）：
+
+emulator-5554:
+12-23 08:57:45.407  1  1 I auditd : type=1107 audit(0.0:4): uid=0 ... avc:  denied  { set } for property=persist.sys.usb.config ... scontext=u:r:vendor_init:s0 tcontext=u:object_r:system_prop:s0 tclass=property_service permissive=0
+12-23 08:57:50.711  1  1 I auditd : type=1400 audit(0.0:5): avc:  denied  { write } for comm="init" name="error_report_end" dev="tracefs" ... scontext=u:r:init:s0 tcontext=u:object_r:debugfs_bootreceiver_tracing:s0 tclass=dir permissive=0
+12-23 08:58:07.911 399 399 I auditd : type=1400 audit(0.0:9): avc:  denied  { write } for comm="binder:399_4" name="mtu" dev="sysfs" ... scontext=u:r:netd:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0
+
+emulator-5556:
+12-23 10:46:48.723 716 716 I auditd : type=1400 audit(0.0:41): avc:  denied  { getopt } for comm="binder:716_1D" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+（其余为同类 system_server/shell socket 噪音）
+
+# 判读：零条 denied 涉及 untrusted_app × app_data_file × file——
+# app 域内 symlink 的 search/open/execute 未被 SELinux 拦。

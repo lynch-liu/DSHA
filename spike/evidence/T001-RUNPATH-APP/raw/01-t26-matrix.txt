@@ -1,0 +1,24 @@
+=== T001-RUNPATH-APP raw/01 · T26 矩阵原文（emulator-5554，arm64 译制，SELinux Enforcing）===
+$ adb -s emulator-5554 shell am start -W -n com.dsh.t26/.MainActivity
+Status: ok
+
+$ adb -s emulator-5554 logcat -d | grep -E 'I T26|E T26'
+12-23 11:49:07.617 20141 20141 I T26     : files_dir=/data/user/0/com.dsh.t26/files
+12-23 11:49:07.617 20141 20141 I T26     : sha_dir=/data/user/0/com.dsh.t26/files/engine-a1b2c3d4e5f6a7b8
+12-23 11:49:07.617 20141 20141 I T26     : symlink=/data/user/0/com.dsh.t26/files/engine
+12-23 11:49:07.617 20141 20141 I T26     : symlink created: /data/user/0/com.dsh.t26/files/engine -> engine-a1b2c3d4e5f6a7b8
+12-23 11:49:07.625 20141 20141 I T26     : [test_symlink.so] PASS test_value=43
+12-23 11:49:07.638 20141 20141 I T26     : [test_symlink_slash.so] PASS test_value=43
+12-23 11:49:07.640 20141 20141 E T26     : [test_direct.so] FAIL dlopen: dlopen failed: library "libdep.so" not found: needed by /data/data/com.dsh.t26/files/engine-a1b2c3d4e5f6a7b8/test_direct.so in namespace clns-7
+12-23 11:49:07.642 20141 20141 E T26     : [test_missing.so] FAIL dlopen: dlopen failed: library "libdep.so" not found: needed by /data/data/com.dsh.t26/files/engine-a1b2c3d4e5f6a7b8/test_missing.so in namespace clns-7
+12-23 11:49:07.643 20141 20141 I T26     : [test_origin.so] PASS test_value=43
+
+=== emulator-5556（x86_64 原生，同 APK 同矩阵）===
+12-23 11:49:13.828 10776 10776 I T26     : files_dir=/data/user/0/com.dsh.t26/files
+12-23 11:49:13.828 10776 10776 I T26     : symlink=/data/user/0/com.dsh.t26/files/engine
+12-23 11:49:13.828 10776 10776 I T26     : symlink created: /data/user/0/com.dsh.t26/files/engine -> engine-a1b2c3d4e5f6a7b8
+12-23 11:49:13.829 10776 10776 I T26     : [test_symlink.so] PASS test_value=43
+12-23 11:49:13.832 10776 10776 I T26     : [test_symlink_slash.so] PASS test_value=43
+12-23 11:49:13.832 10776 10776 E T26     : [test_direct.so] FAIL dlopen: dlopen failed: library "libdep.so" not found: needed by /data/data/com.dsh.t26/files/engine-a1b2c3d4e5f6a7b8/test_direct.so in namespace clns-9
+12-23 11:49:13.833 10776 10776 E T26     : [test_missing.so] FAIL dlopen: dlopen failed: library "libdep.so" not found: needed by /data/data/com.dsh.t26/files/engine-a1b2c3d4e5f6a7b8/test_missing.so in namespace clns-9
+12-23 11:49:13.836 10776 10776 I T26     : [test_origin.so] PASS test_value=43

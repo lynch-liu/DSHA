@@ -1,0 +1,12 @@
+=== T001-RUNPATH-APP raw/02 · 环境三行原样输出（两台）===
+$ adb -s emulator-5554 shell 'getenforce; getprop ro.dalvik.vm.native.bridge; getprop ro.dalvik.vm.isa.arm64; getprop ro.product.cpu.abi'
+Enforcing
+libndk_translation.so
+x86_64
+x86_64
+
+$ adb -s emulator-5556 shell 'getenforce; getprop ro.dalvik.vm.native.bridge; getprop ro.dalvik.vm.isa.arm64; getprop ro.product.cpu.abi'
+Enforcing
+libndk_translation.so
+x86_64
+x86_64

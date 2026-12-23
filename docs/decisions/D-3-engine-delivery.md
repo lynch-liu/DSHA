@@ -253,6 +253,7 @@
 
 - **候选 A 实测 Go**：symlink 在 DT_RUNPATH 中被 bionic 跟随，原子切换后新 dlopen 解析新版本目录——与 D2 整树切换兼容，**无需每版重编 runner（候选 B 不必要）、无需 unsafe dlopen（候选 C 不采纳）**。
 - **附带发现**：`$ORIGIN` 在本环境可用。若 runner 与 libnode 同放 `<sha16>/` 内，`DT_RUNPATH=$ORIGIN` 直接免 symlink；若 runner 固定在 `files/engine/node-runner`，`$ORIGIN/../engine` ＋ symlink 同验通过。**T103/T301 按壳的目录设计二选一**，约束是 runner 与 engine 目录的相对位置固定。
-- **未冒充已测**：本实验在 `/data/local/tmp`（tmpfs 域）做；**真实应用沙盒目录内 symlink 的 SELinux 放行（`app_data_file`/`apk_data_file` 的 search 权限）留 T103 落地时实测**，本卡不预填。
+- **app 私有目录复测（t26，闭合 t25 §6；证据 [`spike/evidence/T001-RUNPATH-APP/`](../../spike/evidence/T001-RUNPATH-APP/README.md)）**：最小 debuggable APK（`com.dsh.t26`）把同一矩阵落在 `/data/data/com.dsh.t26/files/`（**`app_data_file` 域**，`run-as` 验证）——两台模拟器、SELinux **Enforcing** 下：symlink 用例 `PASS test_value=43`（`test_symlink.so`/`test_symlink_slash.so`/`test_origin.so` 全 PASS），对照用例按预期 FAIL（`namespace clns-*`，报文原文留档）；`ls -Z` 显示 symlink 与目标目录同标签 `app_data_file:s0:c<uid>,…`（无类型断裂），AVC **granted**（`execute` 全链放行）且 denied 检索**零条**涉及 `untrusted_app×app_data_file×file`——**app 域内候选 A Go，tmpfs 结论成功迁移**。host2「`$ORIGIN` 不展开」与 t25 raw/05 的冲突在此域一并定案：`$ORIGIN/../engine` 在 app 域同样 PASS，runner 是否可用 `$ORIGIN` 取决于其自身构建参数，与域无关。
+- **真机尚需验证的一条（唯一）**：以上全部来自模拟器（API 35，策略集与真机同源但非同一；厂商补丁可能收紧 `app_data_file` symlink 的 `search`）。**真机复跑同一 APK（`spike/tools/t26-app/`，`build.ps1` 一键出包、`adb install` + `am start`）即闭合**，无需新开发；真机到来前不预填 Go。未测项：跨 MLS 类别目录（备份恢复后标签漂移）、`current` 记录文件与 symlink 同目录的原子替换时序（属 T103 实现面）。
 
 *简报完（§0–§6 为决策前基线，已保留；§7 为拍板登记；§9 为 t25 RUNPATH 实测增补） · 状态：✅ 已拍板（2026-12-23，用户选 A：首发包内嵌 engine.zip）· 实测、落地与超限复评条件见 §5.2、§7、§9；拍板不等于实测通过。*

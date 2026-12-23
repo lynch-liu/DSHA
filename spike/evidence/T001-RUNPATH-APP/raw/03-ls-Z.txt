@@ -1,0 +1,23 @@
+=== T001-RUNPATH-APP raw/03 · ls -Z 标签（run-as com.dsh.t26，app_data_file 域）===
+$ adb -s emulator-5554 shell 'run-as com.dsh.t26 ls -Z /data/data/com.dsh.t26/files/ /data/data/com.dsh.t26/files/engine-a1b2c3d4e5f6a7b8/ | head -12'
+/data/data/com.dsh.t26/files:
+u:object_r:app_data_file:s0:c212,c256,c512,c768 engine
+u:object_r:app_data_file:s0:c212,c256,c512,c768 engine-a1b2c3d4e5f6a7b8
+
+/data/data/com.dsh.t26/files/engine-a1b2c3d4e5f6a7b8:
+u:object_r:app_data_file:s0:c212,c256,c512,c768 libdep.so
+u:object_r:app_data_file:s0:c212,c256,c512,c768 test_direct.so
+u:object_r:app_data_file:s0:c212,c256,c512,c768 test_missing.so
+u:object_r:app_data_file:s0:c212,c256,c512,c768 test_origin.so
+u:object_r:app_data_file:s0:c212,c256,c512,c768 test_symlink.so
+u:object_r:app_data_file:s0:c212,c256,c512,c768 test_symlink_slash.so
+
+$ adb -s emulator-5556 shell 'run-as com.dsh.t26 ls -Z /data/data/com.dsh.t26/files/ | head -4'
+/data/data/com.dsh.t26/files:
+u:object_r:app_data_file:s0:c240,c256,c512,c768 engine
+u:object_r:app_data_file:s0:c240,c256,c512,c768 engine-a1b2c3d4e5f6a7b8
+（探针目录同标签 c240,…）
+
+# 判读：symlink（engine）与目标目录（engine-a1b2c3d4e5f6a7b8）及全部探针同类型
+# app_data_file、同 MLS 类别组（c212/c240）——无类型断裂；search/read/open 走
+# untrusted_app × app_data_file × file 既有 allow 规则。
