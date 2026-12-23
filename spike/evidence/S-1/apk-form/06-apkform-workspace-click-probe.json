@@ -1,0 +1,871 @@
+{
+  "href": "http://127.0.0.1:8788/",
+  "title": "DSH Local Build",
+  "readyState": "complete",
+  "viewport": {
+    "innerWidth": 411,
+    "innerHeight": 914,
+    "devicePixelRatio": 2.625,
+    "screenW": 412,
+    "screenH": 915
+  },
+  "ua": "Mozilla/5.0 (Linux; Android 17; sdk_gphone64_x86_64 Build/CE4A.260930.018; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/149.0.7827.5 Mobile Safari/537.36",
+  "platform": "Linux x86_64",
+  "languages": [
+    "en-US"
+  ],
+  "rootChildren": 1,
+  "rootInnerText": "Workspaces\nInto the Unknown\nPreview\nChoose workspace\nStandard mode\nChoose a workspace to start",
+  "bodyInnerText": "Workspaces\nInto the Unknown\nPreview\nChoose workspace\nStandard mode\nChoose a workspace to start\nPreview Notice\n\nDeepSeek Harness 0.2 is still in preview, and many areas need continued improvement and refinement. We welcome feedback and suggestions from all developers and users. The new desktop app now targets a broad range of users, while developer-related advanced features can be enabled in the settings. DeepSeek Harness’s product features and plugin APIs are expected to continue rapid iteration and evolution, and will gradually stabilize over time.\n\nWe look forward to exploring the limits of intelligence together with users and developers around the world, building on open-source, reusable, and composable infrastructure. We welcome everyone to bring their ideas to life with DeepSeek Harness and participate in the community to enrich the plugin ecosystem.\n\nContinue\nUnable to create default workspace. Use Choose workspace to select a folder.",
+  "domSummary": [
+    {
+      "tag": "HTML",
+      "cls": "",
+      "w": 411,
+      "h": 914,
+      "text": ":root{color-scheme:light}body{background-color:#fff;--dsh-boot-bg:#fff}@media(pr"
+    },
+    {
+      "tag": "BODY",
+      "cls": "",
+      "w": 411,
+      "h": 914,
+      "text": "(() => {\n  const preference = \"system\"\n  const systemDark = preference === 'syst"
+    },
+    {
+      "tag": "DIV",
+      "cls": "",
+      "w": 411,
+      "h": 914,
+      "text": "DSH Local BuildNew SessionPluginsAutomation tasksMoreWorkspacesNo sessions yetMo"
+    },
+    {
+      "tag": "DIV",
+      "cls": "uFrcQG_frame",
+      "w": 411,
+      "h": 914,
+      "text": "DSH Local BuildNew SessionPluginsAutomation tasksMoreWorkspacesNo sessions yetMo"
+    },
+    {
+      "tag": "DIV",
+      "cls": "uFrcQG_drawerMask",
+      "w": 411,
+      "h": 914,
+      "text": ""
+    },
+    {
+      "tag": "SPAN",
+      "cls": "DvhipG_sectionLabel DvhipG_wide",
+      "w": 77,
+      "h": 20,
+      "text": "Workspaces"
+    },
+    {
+      "tag": "DIV",
+      "cls": "DvhipG_headerActions",
+      "w": 60,
+      "h": 28,
+      "text": ""
+    },
+    {
+      "tag": "SPAN",
+      "cls": "q7XFFa_root",
+      "w": 28,
+      "h": 28,
+      "text": ""
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "DvhipG_iconButton DvhipG_wide",
+      "w": 28,
+      "h": 28,
+      "text": ""
+    },
+    {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "w": 16,
+      "h": 16,
+      "text": ""
+    },
+    {
+      "tag": "use",
+      "cls": "[object SVGAnimatedString]",
+      "w": 13,
+      "h": 9,
+      "text": ""
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "DvhipG_iconButton",
+      "w": 28,
+      "h": 28,
+      "text": ""
+    },
+    {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "w": 16,
+      "h": 16,
+      "text": ""
+    },
+    {
+      "tag": "use",
+      "cls": "[object SVGAnimatedString]",
+      "w": 13,
+      "h": 12,
+      "text": ""
+    },
+    {
+      "tag": "DIV",
+      "cls": "uFrcQG_centerCol",
+      "w": 411,
+      "h": 914,
+      "text": "Into the UnknownPreviewChoose workspaceStandard modeChoose a workspace to start"
+    },
+    {
+      "tag": "DIV",
+      "cls": "uFrcQG_mainPanel",
+      "w": 411,
+      "h": 914,
+      "text": "Into the UnknownPreviewChoose workspaceStandard modeChoose a workspace to start"
+    },
+    {
+      "tag": "DIV",
+      "cls": "SV2rxa_root",
+      "w": 411,
+      "h": 914,
+      "text": "Into the UnknownPreviewChoose workspaceStandard modeChoose a workspace to start"
+    },
+    {
+      "tag": "HEADER",
+      "cls": "SV2rxa_header SV2rxa_headerBlank",
+      "w": 411,
+      "h": 40,
+      "text": ""
+    },
+    {
+      "tag": "DIV",
+      "cls": "SV2rxa_titleRow",
+      "w": 363,
+      "h": 30,
+      "text": ""
+    },
+    {
+      "tag": "DIV",
+      "cls": "SV2rxa_body",
+      "w": 411,
+      "h": 874,
+      "text": "Into the UnknownPreviewChoose workspaceStandard modeChoose a workspace to start"
+    },
+    {
+      "tag": "CANVAS",
+      "cls": "eKxlwW_canvas",
+      "w": 411,
+      "h": 874,
+      "text": ""
+    },
+    {
+      "tag": "DIV",
+      "cls": "SV2rxa_scrollBody",
+      "w": 409,
+      "h": 874,
+      "text": "Into the UnknownPreviewChoose workspaceStandard modeChoose a workspace to start"
+    },
+    {
+      "tag": "DIV",
+      "cls": "SV2rxa_composerSeat",
+      "w": 404,
+      "h": 240,
+      "text": "Into the UnknownPreviewChoose workspaceStandard modeChoose a workspace to start"
+    },
+    {
+      "tag": "DIV",
+      "cls": "SV2rxa_composerStack SV2rxa_composerHero",
+      "w": 404,
+      "h": 240,
+      "text": "Into the UnknownPreviewChoose workspaceStandard modeChoose a workspace to start"
+    },
+    {
+      "tag": "DIV",
+      "cls": "fvyAea_root",
+      "w": 404,
+      "h": 44,
+      "text": "Into the UnknownPreview"
+    },
+    {
+      "tag": "DIV",
+      "cls": "fvyAea_stack",
+      "w": 356,
+      "h": 44,
+      "text": "Into the UnknownPreview"
+    },
+    {
+      "tag": "DIV",
+      "cls": "fvyAea_headline",
+      "w": 356,
+      "h": 32,
+      "text": "Into the UnknownPreview"
+    },
+    {
+      "tag": "SPAN",
+      "cls": "fvyAea_fishHitbox",
+      "w": 34,
+      "h": 25,
+      "text": ""
+    },
+    {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "w": 34,
+      "h": 25,
+      "text": ""
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "w": 34,
+      "h": 25,
+      "text": ""
+    },
+    {
+      "tag": "SPAN",
+      "cls": "fvyAea_titleGroup",
+      "w": 276,
+      "h": 32,
+      "text": "Into the UnknownPreview"
+    },
+    {
+      "tag": "SPAN",
+      "cls": "",
+      "w": 203,
+      "h": 32,
+      "text": "Into the Unknown"
+    },
+    {
+      "tag": "SPAN",
+      "cls": "fvyAea_previewBadge",
+      "w": 66,
+      "h": 20,
+      "text": "Preview"
+    },
+    {
+      "tag": "DIV",
+      "cls": "SV2rxa_heroWorkspaceRow",
+      "w": 404,
+      "h": 28,
+      "text": "Choose workspaceStandard mode"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "fvyAea_workspace",
+      "w": 162,
+      "h": 28,
+      "text": "Choose workspace"
+    },
+    {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "w": 16,
+      "h": 16,
+      "text": ""
+    },
+    {
+      "tag": "use",
+      "cls": "[object SVGAnimatedString]",
+      "w": 13,
+      "h": 12,
+      "text": ""
+    },
+    {
+      "tag": "SPAN",
+      "cls": "fvyAea_workspaceLabel",
+      "w": 110,
+      "h": 20,
+      "text": "Choose workspace"
+    },
+    {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "w": 12,
+      "h": 12,
+      "text": ""
+    },
+    {
+      "tag": "use",
+      "cls": "[object SVGAnimatedString]",
+      "w": 7,
+      "h": 3,
+      "text": ""
+    }
+  ],
+  "horizontalOverflow": {
+    "docScrollWidth": 411,
+    "docClientWidth": 411,
+    "bodyScrollWidth": 411,
+    "innerWidth": 411,
+    "overflowElements": []
+  },
+  "styles": [
+    {
+      "tag": "DIV",
+      "cls": "",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "16px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "uFrcQG_frame",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "16px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgb(255, 255, 255)",
+      "rect": [
+        0,
+        0,
+        411,
+        914
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "uFrcQG_drawerMask",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "16px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0.24)",
+      "rect": [
+        0,
+        0,
+        411,
+        914
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "uFrcQG_sidebarCol",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "16px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgb(249, 250, 251)",
+      "rect": [
+        -280,
+        0,
+        280,
+        914
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "16px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "LQka9a_root LQka9a_quietBars",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "14px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgb(249, 250, 251)",
+      "rect": [
+        -280,
+        0,
+        280,
+        914
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "LQka9a_logoRow",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "14px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        -272,
+        6,
+        264,
+        60
+      ]
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "LQka9a_brand LQka9a_wide",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "13.3333px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        -264,
+        24,
+        220,
+        24
+      ]
+    },
+    {
+      "tag": "SPAN",
+      "cls": "LQka9a_brandIdentity",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "13.3333px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        -264,
+        24,
+        151,
+        24
+      ]
+    },
+    {
+      "tag": "SPAN",
+      "cls": "LQka9a_brandMark",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "13.3333px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        -264,
+        27,
+        24,
+        18
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "13.3333px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "13.3333px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        -264,
+        27,
+        24,
+        18
+      ]
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "13.3333px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        -264,
+        27,
+        24,
+        18
+      ]
+    },
+    {
+      "tag": "SPAN",
+      "cls": "LQka9a_brandName",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "18px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        -235,
+        24,
+        122,
+        24
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "18px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-api-gateway/client.js,@deepseek-ai/dsh-session-log-export/client.js,@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-shared-texture/client.js,@deepseek-ai/dsh-api-job-controller/client.js,@deepseek-ai/dsh-api-terminal-controller/client.js,@deepseek-ai/dsh-api-workspace-files/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.js,@deepseek-ai/dsh-client-ui-account-notifications/client.js,@deepseek-ai/dsh-client-hmr/client.js,@deepseek-ai/dsh-client-script-realm/client.js,@deepseek-ai/dsh-client-script-realm-iframe/client.js,@deepseek-ai/dsh-cordis-client-runner/client.js,@deepseek-ai/dsh-client-ui-theme/client.js,@deepseek-ai/dsh-client-locale/client.js,@deepseek-ai/dsh-client-shortcuts/client.js,@deepseek-ai/dsh-client-ui-shortcuts/client.js,@deepseek-ai/dsh-client-ui-layout/client.js,@deepseek-ai/dsh-client-ui-responsive/client.js,@deepseek-ai/dsh-client-ui-react/client.js,@deepseek-ai/dsh-client-ui-slots/client.js,@deepseek-ai/dsh-client-ui-primitives/client.js,@deepseek-ai/dsh-client-ui-dockkit/client.js,@deepseek-ai/dsh-client-ui-renderer/client.js,@deepseek-ai/dsh-client-ui-session/client.js,@deepseek-ai/dsh-client-ui-session-status/client.js,@deepseek-ai/dsh-client-resources/client.js,@deepseek-ai/dsh-client-ui-sidebar/client.js,@deepseek-ai/dsh-client-ui-sidebar-right/client.js,@deepseek-ai/dsh-client-ui-sidebar-documentpreview/client.js,@deepseek-ai/dsh-client-ui-sidebar-terminal/client.js,@deepseek-ai/dsh-client-ui-sidebar-files/client.js,@deepseek-ai/dsh-client-ui-settings/client.js,@deepseek-ai/dsh-client-ui-settings-general/client.js,@deepseek-ai/dsh-client-ui-device-info/client.js,@deepseek-ai/dsh-client-ui-settings-models/client.js,@deepseek-ai/dsh-client-ui-plugin-manager/client.js,@deepseek-ai/dsh-client-ui-conversation/client.js,@deepseek-ai/dsh-client-ui-approval/client.js,@deepseek-ai/dsh-message-quotes/client.js,@deepseek-ai/dsh-client-ui-chat/client.js,@deepseek-ai/dsh-client-ui-brand-official/client.js,@deepseek-ai/dsh-client-ui-attachment/client.js,@deepseek-ai/dsh-client-ui-file-drag/client.js,@deepseek-ai/dsh-client-ui-tool/client.js,@deepseek-ai/dsh-client-ui-cordis/client.js,@deepseek-ai/dsh-client-ui-action-cards/client.js,@deepseek-ai/dsh-client-ui-creation-recommendations/client.js,@deepseek-ai/dsh-client-ui-plugin-recommendations/client.js,@deepseek-ai/dsh-client-ui-workspace/client.js,@deepseek-ai/dsh-client-ui-directory-picker-browse/client.js,@deepseek-ai/dsh-client-ui-directory-picker-native/client.js,@deepseek-ai/dsh-client-ui-input-trigger/client.js,@deepseek-ai/dsh-client-ui-commands/client.js,@deepseek-ai/dsh-client-ui-skill/client.js,@deepseek-ai/dsh-client-ui-agent-team/client.js&rev=8eb74b16777b",
+      "initiatorType": "link",
+      "duration": 336,
+      "transferSize": 0,
+      "encodedBodySize": 1985634,
+      "decodedBodySize": 7005589
+    },
+    {
+      "name": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-ui-subagent/client.js,@deepseek-ai/dsh-client-ui-reference/client.js,@deepseek-ai/dsh-client-ui-secret-mask/client.js,@deepseek-ai/dsh-client-ui-jobs/client.js,@deepseek-ai/dsh-client-ui-schedule/client.js,@deepseek-ai/dsh-client-ui-session-panel/client.js,@deepseek-ai/dsh-client-ui-goal/client.js,@deepseek-ai/dsh-client-ui-message-feedback/client.js,@deepseek-ai/dsh-client-ui-model-selection/client.js,@deepseek-ai/dsh-client-ui-permission-presets/client.js,@deepseek-ai/dsh-client-ui-agent-preset/client.js,@deepseek-ai/dsh-client-ui-entry-customization/client.js,@deepseek-ai/dsh-client-ui-settings-session-log/client.js,@deepseek-ai/dsh-client-ui-settings-shell/client.js,@deepseek-ai/dsh-client-ui-settings-agent-loop/client.js,@deepseek-ai/dsh-client-ui-settings-subagent/client.js,@deepseek-ai/dsh-client-ui-settings-web-search/client.js,@deepseek-ai/dsh-client-ui-plan/client.js,@deepseek-ai/dsh-client-ui-user-questions/client.js,@deepseek-ai/dsh-client-ui-trajectory/client.js,@deepseek-ai/dsh-api-remote-access/client.js,@deepseek-ai/dsh-host-directory-picker-auto/client.js,@deepseek-ai/dsh-client-file-upload/client.js,@deepseek-ai/dsh-api-remotes/client.js,@deepseek-ai/dsh-client-ui-connector-account/client.js,@deepseek-ai/dsh-client-ui-deliverables/client.js,@deepseek-ai/dsh-typert-registry/client.js,@deepseek-ai/dsh-client-connection/client.js,@deepseek-ai/dsh-device-hub/client.js,@deepseek-ai/dsh-client-product-analytics/client.js,@deepseek-ai/dsh-api-session-controller/client.js,@deepseek-ai/dsh-api-workspace-controller/client.js,@deepseek-ai/dsh-client-remote-connection/client.js,@deepseek-ai/dsh-deepseek-chat-import/client.js&rev=b8106204abac",
+      "initiatorType": "link",
+      "duration": 179,
+      "transferSize": 0,
+      "encodedBodySize": 890421,
+      "decodedBodySize": 3755071
+    },
+    {
+      "name": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-modules/client.js&rev=55378eab4d7e",
+      "initiatorType": "script",
+      "duration": 0,
+      "transferSize": 0,
+      "encodedBodySize": 12304,
+      "decodedBodySize": 40867
+    },
+    {
+      "name": "http://127.0.0.1:8788/assets/index-C_bn-9UN.js",
+      "initiatorType": "script",
+      "duration": 81,
+      "transferSize": 300,
+      "encodedBodySize": 132286,
+      "decodedBodySize": 459464
+    },
+    {
+      "name": "http://127.0.0.1:8788/assets/index-kOaPdgKf.css",
+      "initiatorType": "link",
+      "duration": 64,
+      "transferSize": 300,
+      "encodedBodySize": 1535,
+      "decodedBodySize": 4119
+    },
+    {
+      "name": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react.js?rev=08bf0e3dde22",
+      "initiatorType": "script",
+      "duration": 12,
+      "transferSize": 0,
+      "encodedBodySize": 4568,
+      "decodedBodySize": 14419
+    },
+    {
+      "name": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-jsx-runtime.js?rev=08bf0e3dde22",
+      "initiatorType": "script",
+      "duration": 19,
+      "transferSize": 0,
+      "encodedBodySize": 739,
+      "decodedBodySize": 1564
+    },
+    {
+      "name": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-dom.js?rev=08bf0e3dde22",
+      "initiatorType": "script",
+      "duration": 28,
+      "transferSize": 0,
+      "encodedBodySize": 2100,
+      "decodedBodySize": 6326
+    },
+    {
+      "name": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-dom-client.js?rev=08bf0e3dde22",
+      "initiatorType": "script",
+      "duration": 37,
+      "transferSize": 0,
+      "encodedBodySize": 111669,
+      "decodedBodySize": 458425
+    },
+    {
+      "name": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-virtual.js?rev=08bf0e3dde22",
+      "initiatorType": "script",
+      "duration": 29,
+      "transferSize": 0,
+      "encodedBodySize": 10772,
+      "decodedBodySize": 35985
+    },
+    {
+      "name": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.rolldown-runtime.js?rev=08bf0e3dde22",
+      "initiatorType": "script",
+      "duration": 85,
+      "transferSize": 0,
+      "encodedBodySize": 772,
+      "decodedBodySize": 1644
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/settings/describe",
+      "initiatorType": "fetch",
+      "duration": 281,
+      "transferSize": 9998,
+      "encodedBodySize": 9698,
+      "decodedBodySize": 48442
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest",
+      "initiatorType": "fetch",
+      "duration": 103,
+      "transferSize": 414,
+      "encodedBodySize": 114,
+      "decodedBodySize": 107
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/dynamicCordisRunner/inventory",
+      "initiatorType": "fetch",
+      "duration": 172,
+      "transferSize": 417,
+      "encodedBodySize": 117,
+      "decodedBodySize": 105
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/models/catalog",
+      "initiatorType": "fetch",
+      "duration": 122,
+      "transferSize": 478,
+      "encodedBodySize": 178,
+      "decodedBodySize": 221
+    },
+    {
+      "name": "http://127.0.0.1:8788/open-in-app/apps",
+      "initiatorType": "fetch",
+      "duration": 27,
+      "transferSize": 311,
+      "encodedBodySize": 11,
+      "decodedBodySize": 11
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/credentials/describe",
+      "initiatorType": "fetch",
+      "duration": 42,
+      "transferSize": 456,
+      "encodedBodySize": 156,
+      "decodedBodySize": 160
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/web/listProviders",
+      "initiatorType": "fetch",
+      "duration": 54,
+      "transferSize": 2486,
+      "encodedBodySize": 2186,
+      "decodedBodySize": 4757
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/agentPresets/list",
+      "initiatorType": "fetch",
+      "duration": 65,
+      "transferSize": 490,
+      "encodedBodySize": 190,
+      "decodedBodySize": 333
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/models/catalog",
+      "initiatorType": "fetch",
+      "duration": 100,
+      "transferSize": 479,
+      "encodedBodySize": 179,
+      "decodedBodySize": 221
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/web/listProviders",
+      "initiatorType": "fetch",
+      "duration": 101,
+      "transferSize": 2485,
+      "encodedBodySize": 2185,
+      "decodedBodySize": 4757
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/credentials/describe",
+      "initiatorType": "fetch",
+      "duration": 104,
+      "transferSize": 456,
+      "encodedBodySize": 156,
+      "decodedBodySize": 160
+    },
+    {
+      "name": "http://127.0.0.1:8788/favicon.svg",
+      "initiatorType": "other",
+      "duration": 112,
+      "transferSize": 300,
+      "encodedBodySize": 1737,
+      "decodedBodySize": 3634
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/deviceHub/reportBrowserDetails",
+      "initiatorType": "fetch",
+      "duration": 37,
+      "transferSize": 406,
+      "encodedBodySize": 106,
+      "decodedBodySize": 94
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/remoteConnection/status",
+      "initiatorType": "fetch",
+      "duration": 73,
+      "transferSize": 498,
+      "encodedBodySize": 198,
+      "decodedBodySize": 229
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/session/list",
+      "initiatorType": "fetch",
+      "duration": 61,
+      "transferSize": 423,
+      "encodedBodySize": 123,
+      "decodedBodySize": 115
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/permissionPresets/catalog",
+      "initiatorType": "fetch",
+      "duration": 74,
+      "transferSize": 503,
+      "encodedBodySize": 203,
+      "decodedBodySize": 475
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/dynamicCordisRunner/inventory",
+      "initiatorType": "fetch",
+      "duration": 74,
+      "transferSize": 417,
+      "encodedBodySize": 117,
+      "decodedBodySize": 105
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/models/catalog",
+      "initiatorType": "fetch",
+      "duration": 98,
+      "transferSize": 479,
+      "encodedBodySize": 179,
+      "decodedBodySize": 221
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/agentPresets/list",
+      "initiatorType": "fetch",
+      "duration": 100,
+      "transferSize": 490,
+      "encodedBodySize": 190,
+      "decodedBodySize": 333
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/agentPresets/list",
+      "initiatorType": "fetch",
+      "duration": 314,
+      "transferSize": 493,
+      "encodedBodySize": 193,
+      "decodedBodySize": 333
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/models/catalog",
+      "initiatorType": "fetch",
+      "duration": 315,
+      "transferSize": 477,
+      "encodedBodySize": 177,
+      "decodedBodySize": 221
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/web/listProviders",
+      "initiatorType": "fetch",
+      "duration": 323,
+      "transferSize": 2488,
+      "encodedBodySize": 2188,
+      "decodedBodySize": 4757
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/settings/describe",
+      "initiatorType": "fetch",
+      "duration": 310,
+      "transferSize": 10041,
+      "encodedBodySize": 9741,
+      "decodedBodySize": 48442
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest",
+      "initiatorType": "fetch",
+      "duration": 309,
+      "transferSize": 415,
+      "encodedBodySize": 115,
+      "decodedBodySize": 107
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/workspace/initializeDefault",
+      "initiatorType": "fetch",
+      "duration": 253,
+      "transferSize": 483,
+      "encodedBodySize": 183,
+      "decodedBodySize": 209
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/credentials/describe",
+      "initiatorType": "fetch",
+      "duration": 25,
+      "transferSize": 456,
+      "encodedBodySize": 156,
+      "decodedBodySize": 160
+    },
+    {
+      "name": "http://127.0.0.1:8788/api/deviceHub/reportRecognition",
+      "initiatorType": "fetch",
+      "duration": 31,
+      "transferSize": 404,
+      "encodedBodySize": 104,
+      "decodedBodySize": 94
+    }
+  ],
+  "nav": [
+    {
+      "name": "http://127.0.0.1:8788/",
+      "domContentLoaded": 553,
+      "load": 2110,
+      "responseStatus": 200
+    }
+  ],
+  "dsh": {
+    "hasModuleLoader": true,
+    "hasBoot": true,
+    "hasBootReady": true,
+    "hasTransport": false,
+    "hasDesktopBoot": false
+  },
+  "localKeys": [
+    "dsh.workspace.view.v5"
+  ],
+  "css": {
+    "supportsCornerShape": true,
+    "supportsAutospace": true,
+    "supportsNesting": true,
+    "supportsNestingDescendant": true,
+    "supportsHas": true,
+    "supportsHasChild": true,
+    "supportsContainerQueries": true,
+    "supportsSubgrid": true,
+    "supportsDvh": true,
+    "supportsSvh": true,
+    "supportsBackdrop": true,
+    "supportsColorMix": true,
+    "supportsAnchorPositioning": true
+  },
+  "cssRendered": {
+    "ruleCount": 6,
+    "hasPositiveOutlineStyle": "solid",
+    "hasMatched": true,
+    "hasNegativeOutlineColor": "rgb(15, 17, 21)",
+    "hasNegativeNotApplied": true,
+    "nestingChildColor": "rgb(4, 5, 6)",
+    "nestingApplied": true,
+    "containerQueryChildColor": "rgb(10, 20, 30)",
+    "containerQueryApplied": true
+  }
+}

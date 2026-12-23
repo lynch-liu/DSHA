@@ -1,0 +1,12 @@
+﻿GET http://127.0.0.1:9222/json/list -> HTTP 200
+[ {
+   "description": "{\"attached\":true,\"empty\":false,\"height\":2400,\"never_attached\":false,\"screenX\":0,\"screenY\":0,\"visible\":true,\"width\":1080}",
+   "devtoolsFrontendUrl": "https://chrome-devtools-frontend.appspot.com/serve_rev/@e11828fd7b797af0ed52d4c775057d590240f2d5/inspector.html?ws=127.0.0.1:9222/devtools/page/F2A56FEEAF078B031BC633C3D8D00150",
+   "id": "F2A56FEEAF078B031BC633C3D8D00150",
+   "title": "Connect to this Host",
+   "type": "page",
+   "url": "http://127.0.0.1:8788/",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:9222/devtools/page/F2A56FEEAF078B031BC633C3D8D00150"
+} ]
+
+
