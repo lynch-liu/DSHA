@@ -1,0 +1,30 @@
+﻿{
+    "abi":  "x86_64",
+    "apk":  null,
+    "gates":  {
+                  "G1_signature":  {
+                                       "passed":  true,
+                                       "detail":  "Verified using v1 scheme (JAR signing): false\r | Verified using v2 scheme (APK Signature Scheme v2): false\r | Verified using v3 scheme (APK Signature Scheme v3): true\r"
+                                   },
+                  "G2_zip_structure":  {
+                                           "passed":  true,
+                                           "entryCount":  14,
+                                           "storedSo":  4,
+                                           "libnodeAligned16k":  true,
+                                           "engineZipShaMatch":  true,
+                                           "libnodeShaMatch":  true,
+                                           "violations":  [
+
+                                                          ]
+                                       },
+                  "G3_size":  {
+                                  "passed":  true,
+                                  "bytes":  168207319,
+                                  "mb":  160.4,
+                                  "softLineMB":  180,
+                                  "triggerMB":  220,
+                                  "status":  "ok"
+                              }
+              },
+    "verdict":  "PASS"
+}

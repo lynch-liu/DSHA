@@ -1,0 +1,66 @@
+# t37 · CI 重建通道（GitHub Actions 骨架，self-hosted Windows runner）。
+#
+# 说明：本工作流直接驱动 android/ci/build-split.ps1 + verify-split-apk.ps1
+# （脚本内工具链路径为本机 Windows 口径：JDK 21 / build-tools 37.0.0 /
+# platform android-37.2 / NDK r30 / Python 3.12），因此必须跑在
+# self-hosted Windows runner 上；ubuntu runner 不可用（未实跑，骨架如实标注）。
+#
+# 触发：workflow_dispatch（人工触发重建；U-3=C 双 ABI 全量）。
+# 门禁：G1 apksigner 签名 / G2 zip 结构 + payload sha / G3 体积账（180/220MB）。
+# 产物：android/ci/out/split-<abi>.apk + split-<abi>-accounting.json + ci-report-<abi>.json。
+
+name: ci-apk-split
+
+on:
+  workflow_dispatch:
+    inputs:
+     abis:
+        description: 'ABI 列表（逗号分隔）'
+        required: false
+        type: string
+        default: 'arm64-v8a,x86_64'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-apk-split-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-split:
+    name: split per-abi 双包构建
+    runs-on: [self-hosted, windows]
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 构建双包（build-split.ps1）
+        shell: pwsh
+        run: |
+          $abis = '${{ inputs.abis }}' -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }
+          & powershell -NoProfile -ExecutionPolicy Bypass -File android\ci\build-split.ps1 -Abi @abis
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: 校验（verify-split-apk.ps1）
+        shell: pwsh
+        run: |
+          $abis = '${{ inputs.abis }}' -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }
+          & powershell -NoProfile -ExecutionPolicy Bypass -File android\ci\verify-split-apk.ps1 -Abi @abis
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: 上传产物（双包 + 报告）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-split-${{ github.run_id }}
+          path: |
+            android/ci/out/split-*.apk
+            android/ci/out/split-*-accounting.json
+            android/ci/out/ci-report-*.json
+            android/ci/out/ci-accounts.json
+          if-no-files-found: error
+          retention-days: 14

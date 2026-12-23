@@ -1,0 +1,33 @@
+﻿{
+    "abi":  "x86_64",
+    "apk":  {
+                "path":  "android/ci/out/split-x86_64.apk",
+                "bytes":  168207319,
+                "sha256":  "675fdcf4d0c072c9cb1cb83a0cd3172667ac3014261a63197b6b3b6b8ec1be49"
+            },
+    "libnode":  {
+                    "storedBytes":  116864568,
+                    "rawBytes":  116864568,
+                    "sha256":  "ccf4da7767ce44485f6c802c95f51532c49ba6d34a43234cea82208198a1214f"
+                },
+    "bridge":  {
+                   "bytes":  10768,
+                   "sha256":  "e7353683be3b77a4af6e57a0ec768b3ca633de954c9c81050cb83d7ff4d8e842"
+               },
+    "logshim":  {
+                    "bytes":  6112
+                },
+    "cxxShared":  {
+                      "bytes":  9091400
+                  },
+    "closureExtraZip":  {
+                            "bytes":  21337227,
+                            "sha256":  "6711e4145bb8ac6e373fa4b72e3401196b92ba6ee83dd513dcef9034c57a9079",
+                            "filesCopied":  13313
+                        },
+    "engineZip":  {
+                      "bytes":  24108644,
+                      "sha256":  "22ada28d0f500f2bbdb7f81a462261839db5469ab8941e4e1d8f1c802f8800bb"
+                  },
+    "entryCount":  14
+}

@@ -9,10 +9,17 @@
 # Usage:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1 -Abi arm64-v8a
 #   powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1 -Abi x86_64
-# Output: C:\LOCAL\DSHA\repo\spike\evidence\T103-split\split-<abi>.apk (+ accounting json)
+# t37 (additive, defaults keep t43/t53/t63 behavior):
+#   -LibnodeDir <dir>   override libnode.so source (CI passes stripped prebuilt)
+#   -ClosureTree <dir>  override closure-extra copy source (CI passes t10 staging)
+#   -Out <dir>          override output dir (CI writes android/ci/out, keeps evidence dir intact)
+# Output: <Out>/split-<abi>.apk (+ accounting json)
 param(
     [Parameter(Mandatory)][ValidateSet('arm64-v8a','x86_64')][string]$Abi,
     [string]$RepoRoot = 'C:\LOCAL\DSHA\repo',
+    [string]$LibnodeDir = '',      # t37: optional override for libnode.so source (stripped prebuilt); default keeps t10's lib/ payload
+    [string]$ClosureTree = '',     # t37: optional override for closure-extra copy source (node_modules root); default keeps r4-runner dist tree
+    [string]$Out = 'spike\evidence\T103-split',   # t37: output dir override; default keeps t43/t53/t63 evidence dir
     [switch]$SkipClosure,   # matrix cell C: payload without closure-extra.zip (t30 口径)
     [switch]$StubClosure    # matrix cell C-stub: empty closure-extra.zip asset (isolate APK-side var)
 )
@@ -22,7 +29,7 @@ $ProgressPreference = "SilentlyContinue"   # Compress-Archive fires Write-Progre
 $Tool     = Join-Path $RepoRoot "spike\tools\t103-split"
 $Evidence = Join-Path $RepoRoot "spike\evidence\T103-split"
 $Build    = Join-Path $Tool "build"
-$Out      = $Evidence
+$Out      = if ($Out) { $Out } else { $Evidence }
 New-Item -ItemType Directory -Force -Path $Build, $Out | Out-Null
 
 # --- toolchain (same env as s1-apk-form build.ps1) --------------------------
@@ -111,8 +118,10 @@ Get-ChildItem -LiteralPath $T10Modules -Recurse -File | ForEach-Object {
     [void]$Have.Add($_.FullName.Substring($T10Modules.Length))
 }
 $Copied = 0
-Get-ChildItem -LiteralPath (Join-Path $R4Tree "node_modules") -Recurse -File | ForEach-Object {
-    $rel = $_.FullName.Substring((Join-Path $R4Tree "node_modules").Length)
+# t37: -ClosureTree override (t10's curated delta staging) wins; default keeps r4-runner dist tree.
+$ClosureSrc = if ($ClosureTree) { $ClosureTree } else { Join-Path $R4Tree "node_modules" }
+Get-ChildItem -LiteralPath $ClosureSrc -Recurse -File | ForEach-Object {
+    $rel = $_.FullName.Substring($ClosureSrc.Length)
     if ($Have.Contains($rel)) { return }
     if ($Prune | Where-Object { $rel.StartsWith($_) }) { return }
     $dst = Join-Path $Extra "node_modules$rel"
@@ -194,11 +203,13 @@ $BridgeSo = Join-Path $JniDir "libnode-runner-bridge.so"
 & $Clang --target=$Triple -shared -fPIC -DNODE_ABI=$Abi -o $BridgeSo `
     (Join-Path $Tool "native\engine-bridge.c") `
     '-Wl,-soname,libnode-runner-bridge.so' `
-    "-L$JniDir" `
-    -llogshim
+    "-L$JniDir"
 if ($LASTEXITCODE -ne 0) { throw "bridge build failed: $LASTEXITCODE" }
 New-Item -ItemType Directory -Force -Path "$Staging\lib\$Abi" | Out-Null
-Copy-Item "$LibDir\libnode.so" "$Staging\lib\$Abi\libnode.so" -Force
+# t37: -LibnodeDir override (stripped prebuilt) wins; default keeps t10's lib/ payload.
+$LibnodeSrc = if ($LibnodeDir) { Join-Path $LibnodeDir 'libnode.so' } else { "$LibDir\libnode.so" }
+if (-not (Test-Path $LibnodeSrc)) { throw "missing libnode source: $LibnodeSrc" }
+Copy-Item $LibnodeSrc "$Staging\lib\$Abi\libnode.so" -Force
 Copy-Item "$LibDir\libc++_shared.so" "$Staging\lib\$Abi\libc++_shared.so" -Force
 # bridge + logshim ride along in the lib dir so zip_stored.py walks them too
 Copy-Item $BridgeSo "$Staging\lib\$Abi\libnode-runner-bridge.so" -Force
@@ -283,8 +294,8 @@ $closureExtraEntry = if ($SkipClosure) {
     }
 $Account = [ordered]@{
     abi = $Abi
-    apk = [ordered]@{ path = "spike/evidence/T103-split/split-$Abi.apk"; bytes = $Final.Length; sha256 = (Get-FileHash $FinalApk -Algorithm SHA256).Hash.ToLower() }
-    libnode = [ordered]@{ storedBytes = (Get-Item "$Staging\lib\$Abi\libnode.so").Length; rawBytes = (Get-Item "$LibDir\libnode.so").Length; sha256 = (Get-FileHash "$LibDir\libnode.so" -Algorithm SHA256).Hash.ToLower() }
+    apk = [ordered]@{ path = $(if ($FinalApk.StartsWith($RepoRoot)) { $FinalApk.Substring($RepoRoot.Length).TrimStart('\').Replace('\','/') } else { $FinalApk }); bytes = $Final.Length; sha256 = (Get-FileHash $FinalApk -Algorithm SHA256).Hash.ToLower() }
+    libnode = [ordered]@{ storedBytes = (Get-Item "$Staging\lib\$Abi\libnode.so").Length; rawBytes = (Get-Item $LibnodeSrc).Length; sha256 = (Get-FileHash $LibnodeSrc -Algorithm SHA256).Hash.ToLower() }
     bridge = [ordered]@{ bytes = (Get-Item $BridgeSo).Length; sha256 = (Get-FileHash $BridgeSo -Algorithm SHA256).Hash.ToLower() }
     logshim = [ordered]@{ bytes = (Get-Item (Join-Path $JniDir "liblogshim.so")).Length }
     cxxShared = [ordered]@{ bytes = (Get-Item "$Staging\lib\$Abi\libc++_shared.so").Length }

@@ -1,0 +1,18 @@
+﻿[
+    {
+        "abi":  "arm64-v8a",
+        "apkBytes":  163927011,
+        "apkSha256":  "0ce2ff7a1330b3abb472508968a32618db2936177f6e756e32b464f15e91428b",
+        "libnodeStoredBytes":  112194968,
+        "closureExtraBytes":  21337250,
+        "engineZipBytes":  24108644
+    },
+    {
+        "abi":  "x86_64",
+        "apkBytes":  168207319,
+        "apkSha256":  "675fdcf4d0c072c9cb1cb83a0cd3172667ac3014261a63197b6b3b6b8ec1be49",
+        "libnodeStoredBytes":  116864568,
+        "closureExtraBytes":  21337227,
+        "engineZipBytes":  24108644
+    }
+]
