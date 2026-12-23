@@ -1,9 +1,9 @@
-# DSH Mobile（WebUI 承载版）产品需求文档 PRD
+# DSHA（WebUI 承载版）产品需求文档 PRD
 
 | 项 | 内容 |
 |---|---|
-| 代号 | **DSH-Mobile**（内部模块名 `dshdroid-web`，最终品牌待定） |
-| 版本 / 状态 | v0.9 · 待评审（Draft for review）· 2026-12-23 已同步 D-3/D-4 用户拍板口径（见 §4.6；实现与真机验证仍未完成） |
+| 代号 | **DSHA**（DeepSeek Harness Android 缩写；原代号「DSH-Mobile」已弃用作项目名，见 D-8）· 内部模块名 `dshdroid-web` |
+| 版本 / 状态 | v0.10 · 待评审（Draft for review）· 2026-12-23 已同步 D-3/D-4 用户拍板口径与 **D-8 命名统一 + 三条目标复核**（见 §4.6；实现与真机验证仍未完成） |
 | 作者 | Lynch · 千问办公(QwenWork) 协助整理 |
 | 日期 | 2026-12-21 |
 | 参考项目 | [jackwener/DSH-Android](https://github.com/jackwener/DSH-Android)（Apache-2.0，v0.3.11 / versionCode 29，engine=dsh 0.2.2-rc.5 · Node 24.22.1）；**复用方式已定：不 fork，新建仓库 + 按模块移植**（见 §4.2 AD-11） |
@@ -19,7 +19,7 @@
 | **DSH / dsh** | DeepSeek Harness，agent 引擎，npm 包 `@deepseek-ai/dsh`，profile 由 Cordis 插件组合包叠加 |
 | **DSH-Android** | 参考实现：把 dsh 跑在安卓上的社区 App，纯原生 Compose UI |
 | **DSH Web** | dsh 官方浏览器形态：`dsh --profile web`，由 `@deepseek-ai/dsh-web-app` 提供 HTTP 服务与前端 |
-| **本项目 / DSH-Mobile** | 本 PRD 描述的 App：**本地跑 dsh Web 形态 + App 内 WebView 承载 UI + 安卓设备能力桥** |
+| **本项目 / DSHA** | 本 PRD 描述的 App：**本地跑 dsh Web 形态 + App 内 WebView 承载 UI + 安卓设备能力桥**（项目名与 App 名统一为 DSHA，见 D-8） |
 | **壳（Shell）** | App 的原生部分：进程管理、WebView 容器、权限页、引擎升级、能力实现 |
 | **引擎（Engine）** | `:engine` 进程内的 Node 24 + dsh Web profile + 安卓适配插件 |
 | **能力桥（Bridge）** | `DSH_BRIDGE_FD` socketpair 上的换行分隔 JSON-RPC 2.0（双向），引擎↔壳的唯一设备通道 |
@@ -93,6 +93,10 @@ dsh 官方 Web 形态在 npm 上是**完整可安装**的（本次实测）：
 | G4 | **引擎可自升级**：在 App 内检查/下载/校验/切换/回滚 dsh 引擎（纯 JS 层） | §7 全部 FR-UPG-*；升级失败可回退且会话不丢 |
 | G5 | **沿用 dsh Web 自己的设置页**，插件（皮肤市场等）UI 正常显示 | §6.7 FR-SET-1：安装一个 Web-only 插件，其设置项出现在 dsh Web 设置内 |
 | G6 | 我们的设置以**独立标签页**并入设置界面，不侵入 dsh 原生设置内容 | §6.7 FR-SET-* |
+| G7 | **Shizuku + 无障碍授权后进行手机操作**（桌面端 cua/computer-use 的安卓等价能力，**新增能力项**，2026-12-23 用户目标复核登记，见 D-8） | FR-CAP-7；需规划 spike（新增）+ M1+ 里程碑落点；集成方式（Shizuku 集成路径、无障碍服务形态）留 M1+ 规划，本 PRD 不代拍技术方案 |
+| G8 | **后台运行、定时任务唤醒 app 照常跑**（2026-12-23 用户目标复核登记，见 D-8） | S-5 保活实测通过（含 OnePlus OxygenOS 保活策略纳入实测范围）；FR-AUTO-1 后台自动化 24h 漏跑率 ≤2% |
+
+> **目标复核登记（2026-12-23 19:53 用户，D-8）**：用户原话要点——成品 APK 装到手机后「**像在电脑上使用 dsh 桌面端一样**」：① 可安装插件和皮肤（既有 G5 范围，确认口径）；② 可利用 Shizuku 及无障碍授权后进行手机操作（**新增能力项**，桌面 cua 的安卓等价物）；③ 最好支持后台运行，让定时任务能唤醒 app 照常跑（对应 S-5 保活，OnePlus OxygenOS 保活策略纳入实测范围）。三条均登记为需求项，Shizuku 集成方式与无障碍服务形态**不代拍技术方案**，留 M1+ 规划。
 
 ### 2.2 非目标（本期不做）
 
@@ -137,7 +141,7 @@ dsh 官方 Web 形态在 npm 上是**完整可安装**的（本次实测）：
 
 ### 3.3 与 DSH-Android 的定位差异
 
-| 维度 | DSH-Android | DSH-Mobile（本项目） |
+| 维度 | DSH-Android | DSHA（本项目） |
 |---|---|---|
 | UI 层 | Kotlin/Compose 复刻（含 `androidPanel` 受限面板） | dsh 官方 Web 前端（WebView 承载） |
 | 插件 UI 兼容 | 仅纯 JS + 不依赖 Web 服务的插件；受限面板 | 官方 Web 平面插件（皮肤市场、可视化、diff、向导类） |
@@ -282,6 +286,7 @@ App 冷启
 |---|---|---|---|
 | **D-4** minSdk | **最低支持 Android 12，即 API 31** | APK 的 `minSdk = 31`；兼容矩阵以 Android 12–16（API 31–36）为目标档；Android 11 及以下不再支持。构建机尚未创建 Gradle 工程，`android/app/build.gradle.kts` 的 `defaultConfig.minSdk = 31` 是落地要求，当前未写入代码。 | 不代表 Android 12–16 已真机验证；不规定所有设备都必须有 Chromium 120+；首发 ABI 范围已由用户拍板（U-1：双 ABI 同进首发，2026-12-23），安装后磁盘口径见 U-3。 |
 | **D-3** 引擎交付 | **首发引擎包含在 APK 内**（出厂内嵌 `engine.zip` 于 APK `assets`，首次启动校验后解压到 `files/engine/<sha16>/` 再拉起） | 只覆盖首发/随 APK 出厂的引擎；M3 的引擎 OTA 双通道不变。**本阶段不实现"首启下载引擎"分支**，该备选仅作为历史方案保留在 D-3 简报中。 | 当前只有脚本草案（`engine/build-engine.sh`，T102-PREP）与文档口径；正式出厂包、嵌入 APK、首次装载与校验均未实现、未实测；具体 assets 路径/压缩容器由 T102/T103 落地时确认。 |
+| **D-8** 命名与目标复核 | **项目名与 App 名统一为 DSHA**（「dsh-mobile」「DSH Mobile」作为项目名弃用）；三条目标复核登记：插件/皮肤可安装（既有 G5）、**Shizuku+无障碍授权后进行手机操作（新增能力项）**、**后台运行/定时任务唤醒 app 照常跑（S-5 保活，OnePlus OxygenOS 纳入实测范围）** | 全部当前面向文档；App 包名建议 `com.dsha.app`（提请 M1 壳层开工时定）；引擎 profile 名 `dsh-mobile` 是技术标识符，**不随项目名改名** | 用户 2026-12-23 19:53 直接指示（原话见 [`docs/decisions/D-8-naming-and-goals.md`](decisions/D-8-naming-and-goals.md) §1）；Shizuku 集成方式、无障碍服务形态**无技术方案**（留 M1+ 规划）；S-5 保活未实测 |
 
 **两个不同的版本参数（不得混写）**
 
@@ -401,6 +406,7 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 | FR-CAP-4 | 后台屏（虚拟屏）：Android 14+ 且有 shell 身份时 `app_launch` 自动建后台屏（"它操作，我照常用手机"）；失败把原因带回（`lastDisplayError`） | P1 | 开启后 Agent 操作期间前台不被抢占 |
 | FR-CAP-5 | 工作目录：会话可选 `home` 子目录或外部存储/SD 卡路径（树 URI → 真实路径），每次 prompt 前校验权限/存在性 | P1 | 无权限时卡片引导，用户选择不丢失（不被 dsh 静默回落 HOME） |
 | FR-CAP-6 | 只给用户看的卡片（`ToolResult.card`）由 `android-host` 转成 dsh 前端自定义 tool renderer，或退化为纯文本 | P1 | 不进入发给模型的结果、不改变计费 |
+| FR-CAP-7 | **Shizuku + 无障碍授权后进行手机操作**（桌面端 cua/computer-use 的安卓等价能力，**新增能力项**，D-8 目标复核登记）：在 Shizuku（shell 身份）与无障碍授权就绪后，Agent 可执行手机级操作（读屏/点按/输入等），等价于桌面端 cua 的安卓形态 | P1 | 需规划 spike（新增）+ M1+ 里程碑落点；集成方式（Shizuku 集成路径、无障碍服务形态）留 M1+ 规划；依赖真机实测 |
 
 ### 6.4 WebUI 容器（FR-UI）
 
@@ -578,7 +584,7 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 | 存储 | 建议预留 500MB；低于 200MB 可用时阻止升级并提示；`files/engine/<old>` 仅保留 1 份 |
 | 功耗 | 空闲（无常驻）时 `:engine` 停止、无 wakelock、通知不常驻；有任务时持 `PARTIAL_WAKE_LOCK`（10 分钟超时、30 秒节流续期；等待用户时不持有）；后台自动化在 Doze 下允许被推迟 ≥15min 并在 UI 说明 |
 | 稳定 | 崩溃率（App）<0.3%，引擎熔断触发率 <0.2%/设备/天；WebView 渲染进程被杀后 3s 内自动重建 |
-| 兼容 | **Android 12–16（API 31–36，D-4 已定最低 Android 12）**；首发 ABI **已拍板（用户 m01236，2026-12-23）：arm64+x86_64 双 ABI 同进首发**（旧「x86_64 仅开发/模拟器、是否进包待 U-1」口径作废；安装后磁盘口径见 U-3，待 t14 出数后提请用户）；主流 ROM（MIUI/HyperOS、ColorOS、OriginOS、MagicOS、One UI、Pixel）；WebView 内核 ≥120（低版本走降级提示；API 级别高不等于内核新）；不假设 GMS（区域围栏退化为 `addProximityAlert`） |
+| 兼容 | **Android 12–16（API 31–36，D-4 已定最低 Android 12）**；首发 ABI **已拍板（用户 m01236，2026-12-23）：arm64+x86_64 双 ABI 同进首发**（旧「x86_64 仅开发/模拟器、是否进包待 U-1」口径作废；安装后磁盘口径见 U-3，待 t14 出数后提请用户）；主流 ROM（MIUI/HyperOS、ColorOS、OriginOS、MagicOS、One UI、Pixel）；**OnePlus OxygenOS 保活策略纳入 S-5 实测范围（D-8 目标复核）**；WebView 内核 ≥120（低版本走降级提示；API 级别高不等于内核新）；不假设 GMS（区域围栏退化为 `addProximityAlert`） |
 | i18n | 中文（默认）/ 英文 / 俄文，与 dsh 前端语言联动（`DSH_ANDROID_LOCALE` 语义沿用），新增语言只改 `locales_config.xml` + `values-<code>` |
 | 无障碍 | 原生页通过 TalkBack 朗读（标题+用途+状态），触摸目标 ≥48dp；Web 平面无障碍由上游负责 |
 | 安全 | §5 全部；不收集任何遥测（`otel`/`session-telemetry-otel` 行禁用）；日志脱敏；崩溃栈不外发（仅本地）|
@@ -717,4 +723,5 @@ dshdroid://web/session/<id>          WebUI · 指定会话（需控制通道可�
 
 - v0.9（2026-12-21）：首版草稿，含 M0 Spike 计划与 6 项待决问题。
 - v0.9 同步（2026-12-23，D-3/D-4 用户拍板口径；实现与真机验证状态不变）：新增 §4.6（APK minSdk 31 与引擎 NDK 目标 API 26 分立、Android 12–16 平台约束与待核实项、D-3 首发内嵌/后续 OTA）；同步术语、非目标、AD-9、架构时序、供应链、FR-ENG-1/FR-UI-10/权限表/FR-AUTO-1、§7 首发路径说明与清单示例 minSdk、§8 包体/兼容（t14 主机实测体积风险）、R-1/R-10、Q-6、M0 注与真机矩阵。Q-6 关闭为已定；新增待用户确认 U-1（首发 ABI），未替用户作决定；无任何真机/成品 APK 数据被写成实测通过。
+- v0.10（2026-12-23，D-8 用户拍板口径）：项目名与 App 名统一为 **DSHA**（「dsh-mobile」「DSH Mobile」作为项目名弃用；引擎 profile 名 `dsh-mobile` 为技术标识符不改名；App 包名建议 `com.dsha.app` 提请 M1 定）；三条目标复核登记——插件/皮肤可安装（既有 G5 确认）、**Shizuku+无障碍授权后进行手机操作（新增能力项 G7/FR-CAP-7，集成方式留 M1+ 规划）**、**后台运行/定时任务唤醒 app 照常跑（G8，S-5 保活实测范围，OnePlus OxygenOS 纳入）**；决策登记表加 D-8 行；决策简报见 [`docs/decisions/D-8-naming-and-goals.md`](decisions/D-8-naming-and-goals.md)。历史证据文件（`spike/evidence/*` 等）不改写。
 - v0.10（2026-12-23，t21 文档同步；实现与真机验证状态不变）：① **U-1 已由用户拍板（m01236）：arm64+x86_64 双 ABI 同进首发 APK**——§2.2、AD-9、D-4、§4.6、§8 兼容、R-10 各处旧「待 U-1」口径同步作废；旧队长建议「首发仅内嵌 arm64」留档不再适用；连带新待拍板项 **U-3**（PRD 缺「安装后磁盘占用」口径档，三档：stored 超线 4.39 MB / legacy deflate 丢 mmap / AAB split 无代价），待 t14 出数后提请用户，不代拍。② **P-9 更新**：T001/T001-X64 两枚 libnode.so 构建侧均已 16 KB 对齐（arm64 实测 3×PT_LOAD p_align=16384；x86_64 SHA256SUMS.json 全 16384），真机 16 KB 设备加载仍未测。③ **R-2 追加 t21 初查**：内置 `node:sqlite` 模拟器实测可用（利好，风险下调）；`node-pty`/`sharp` 未改包不可加载但均懒加载、有优雅降级，不阻断引擎启动，影响为功能级；node-pty 缺失疑为 bionic util 并入 libc，未验证，不下「Android 不可能」结论；模拟器口径 ≠ 真机（R4 未关闭）。实测与推断已分开标注。

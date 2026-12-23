@@ -1,7 +1,7 @@
-DSH Mobile
-Copyright 2026 DSH Mobile contributors
+DSHA
+Copyright 2026 DSHA contributors
 
-This product includes software developed by the DSH-Mobile project
+This product includes software developed by the DSHA project
 (https://github.com/) — a Kotlin shell + dsh engine for Android that hosts
 the official dsh Web UI in a WebView, with the device capability layer
 ported from DSH-Android.
@@ -69,8 +69,9 @@ Third-party notices
 Upstream-Commit convention (D-1)
 --------------------------------------------------------------------------------
 
-DSH-Mobile does NOT fork DSH-Android (decision D-1, PRD §4.2 AD-11 /
-§10.3 Q-1): it is a new repository that ports modules one by one. Every
+DSHA does NOT fork DSH-Android (decision D-1, PRD §4.2 AD-11 /
+§10.3 Q-1; 项目名统一为 DSHA 见 D-8): it is a new repository that ports
+modules one by one. Every
 commit that introduces ported code ends with:
 
     Upstream-Commit: <full 40-char sha of the DSH-Android commit>

@@ -1,6 +1,6 @@
 # js/patches · 补丁池（DSH-Android → dsh 0.3.0-rc.4）
 
-本目录是 **DSH-Mobile 的移植产物**，由 `tools/dsh-upgrade-ledger.mjs` 按序号对引擎依赖的 vendored 构建产物串行应用。上游来源为 [jackwener/DSH-Android](https://github.com/jackwener/DSH-Android)（Apache-2.0）；版权与归属见仓库根 `NOTICE`。这里不重写上游仓，也不把本项目生成的 hunk 标成上游提交。
+本目录是 **DSHA 的移植产物**（项目名统一见 D-8；各 `.patch` 的 `From:` 行是历史记录不改写），由 `tools/dsh-upgrade-ledger.mjs` 按序号对引擎依赖的 vendored 构建产物串行应用。上游来源为 [jackwener/DSH-Android](https://github.com/jackwener/DSH-Android)（Apache-2.0）；版权与归属见仓库根 `NOTICE`。这里不重写上游仓，也不把本项目生成的 hunk 标成上游提交。
 
 **PATCH-1 交付状态（2026-12-22）：** 23 个文件入仓；在 `0.3.0-rc.4` 候选上真实执行台账，**退出码 0，PASS：16 applies / 0 drift / 0 broken / 0 known-broken / 7 retired（均为 `keep:false`，不参与应用）**。原始报告见 [`js/ledger/reports/2026-12-22-post-patch1-engine-upgrade-report.json`](../ledger/reports/2026-12-22-post-patch1-engine-upgrade-report.json) 及同名 `.md`；核对记录与产物哈希见 [`PATCH-1 verification`](../ledger/reports/2026-12-22-post-patch1-verification.md)。
 

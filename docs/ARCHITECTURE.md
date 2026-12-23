@@ -3,9 +3,9 @@
 | 项 | 内容 |
 |---|---|
 | 状态 | v1.0 · 随 M0 定稿（2026-12-22） |
-| 适用 | DSH-Mobile（WebUI 承载版） |
+| 适用 | DSHA（WebUI 承载版；项目名统一见 D-8） |
 | 依据 | `docs/PRD-DSH-WebUI-Android.md` §4.1 / §4.2 / §4.3 / §7.1；`spike/evidence/S-1-recon-0.3.0-rc.4.md` §2/§3 |
-| 拍板同步（2026-12-23） | 只同步口径，不改变「M0 已定稿、M1 未开工」的实现状态。**D-3＝首发引擎内嵌 APK**（不是首启下载；后续 OTA 不变，见 PRD §4.6）；**D-4＝APK `minSdk = 31`（Android 12）、`targetSdk = 36`**。APK `minSdk 31` 是壳的安装门槛；引擎 native 的 NDK 目标 **API 26** 是编译参数，T001/T001-X64 产物不作废、不需重编，两者不要混写。 |
+| 拍板同步（2026-12-23） | 只同步口径，不改变「M0 已定稿、M1 未开工」的实现状态。**D-3＝首发引擎内嵌 APK**（不是首启下载；后续 OTA 不变，见 PRD §4.6）；**D-4＝APK `minSdk = 31`（Android 12）、`targetSdk = 36`**。APK `minSdk 31` 是壳的安装门槛；引擎 native 的 NDK 目标 **API 26** 是编译参数，T001/T001-X64 产物不作废、不需重编，两者不要混写。**D-8＝项目名与 App 名统一为 DSHA**（「dsh-mobile」「DSH Mobile」弃用作项目名；引擎 profile 名 `dsh-mobile` 是技术标识符不改名）；三条目标复核（Shizuku+无障碍手机操作＝新增能力项、后台定时唤醒＝S-5 实测范围）见 PRD §2.1 G7/G8 与 D-8 简报 |
 
 ---
 

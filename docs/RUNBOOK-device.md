@@ -488,6 +488,7 @@ $Out = "$Repo\spike\evidence\S-3"
 
 - **官方 S-5 是权限深链**：`spike/S-5-permissions-deeplinks.md` 与 `spike/evidence/S-5/README.md` 测 `dshdroid://` + `PermissionCatalog` 14 项权限页全链路/回跳/错误语义（其 §4.4 要求记录 OEM ROM 差异）。**本节不替代官方 S-5 权限模板，也不替代 G3 的 14 项权限验收**；它是本波任务书要求的「保活/省电白名单」设备清单，结果作为补充证据归 `spike/evidence/S-5/`（如 `runbook-keepalive-*.txt/png`）并在官方 README §6 引用。
 - **现状**：仓内无 APK/壳、无 `:engine` 前台服务与通知（`android/` 仅占位），`引擎常驻（后台保活）`开关不可操作，也无任何国产 ROM 实测。**本节整节未执行**；设备到机也不能在壳交付前执行。
+- **D-8 范围扩展（2026-12-23 19:53 用户拍板，t24 登记）**：① **OnePlus OxygenOS 保活策略纳入 S-5 实测范围**（与 D-4 ROM 矩阵口径一致；OPPO/realme/OnePlus 分支在 §4.2.3 的处理见该节注记）；② **后台运行、定时任务唤醒 app 照常跑**作为 S-5 的产品验收目标之一（PRD §2.1 G8）；③ **Shizuku + 无障碍授权后进行手机操作**（PRD FR-CAP-7，新增能力项）的实测步骤**留 M1+ 增补**，本手册暂不实测、不代拍集成方式。
 - **PRD/手册已有口径（是产品要求/目标，不是实测）**：
   - `docs/PRD-DSH-WebUI-Android.md` **L340 FR-ENG-5**：「空闲（无会话/无面板/无后台插件活动）5 分钟后 `shutdown`；‘引擎常驻（后台保活）’开关可关闭空闲停止，配常驻通知」；验收目标「**常驻开启后 `dsh` 进程在 6h 后台不被杀（白名单机型实测）；关闭时 5min±30s 内停止**」。
   - 同文件 **L341 FR-ENG-6**：`RestartPolicy` 1/2/4s 退避、10min 内 3 次失败熔断；kill -9 `:engine` 自动重启且会话可继续（时序目标，非本次实测）。
@@ -562,7 +563,7 @@ $EngineProc = "${PKG}:engine"
 | 结果（存活/被杀/部分/未测）与证据/截图路径 |  |
 | 执行人 / 日期 |  |
 
-#### 4.2.3 OPPO（OPPO / ColorOS；realme/OnePlus 若接入需单独确认分支）
+#### 4.2.3 OPPO（OPPO / ColorOS；**OnePlus OxygenOS 保活策略已按 D-8（2026-12-23 用户拍板）纳入 S-5 实测范围**，realme 分支接入时单独确认）
 
 - **识别机型/ROM**：§1 A5 的 `manufacturer`/`brand`/`model` + `ro.build.version.oplusrom` / `ro.build.version.opporom`（有值辅助）+「设置 → 关于手机」显示的 ColorOS 版本；截图留档。
 - **候选设置路径与开关名（未实测，以实际为准）**：

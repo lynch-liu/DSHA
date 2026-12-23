@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DSH Mobile · 壳层交互原型（WebUI 容器 / 设置 Tab / 引擎升级 / 权限页）</title>
+<title>DSHA · 壳层交互原型（WebUI 容器 / 设置 Tab / 引擎升级 / 权限页）</title>
 <style>
 /* ============ 1. DSH design tokens（取值来自 DSH-Android docs/design-tokens.md，即 dsh ui-theme 的解析结果）=========== */
 :root{
@@ -210,7 +210,7 @@ html[data-theme="light"] .phone{background:var(--bl850)}
 <div class="page">
   <div class="doc-head">
     <div>
-      <div class="wm">DSH Mobile · 壳层交互原型</div>
+      <div class="wm">DSHA · 壳层交互原型</div>
       <div class="sub">WebUI 容器（FR-UI）· 设置 Tab 容器（FR-SET）· 引擎升级（FR-UPG / PRD §7）· 手机权限页（FR-PERM）· 引导（FR-ONB）—— 配色/圆角/描边取自 <span class="mono">DSH-Android docs/design-tokens.md</span></div>
     </div>
     <div class="legend">
@@ -581,7 +581,7 @@ function screenAbout(){
   return `<div class="zone" data-zone="native" style="flex:1;display:flex;flex-direction:column;min-height:0">
     <div style="padding:12px 14px 0"><div style="font-size:16px;line-height:24px;font-weight:500">设置 · 关于</div></div>${tabBar('about')}
     <div class="scroll"><div class="card">
-      <div class="kv"><span>DSH Mobile</span><b class="mono">${SHELL.name} · ${SHELL.code}</b></div>
+      <div class="kv"><span>DSHA</span><b class="mono">${SHELL.name} · ${SHELL.code}</b></div>
       <div class="kv"><span>引擎 / 前端 / Node / 桥</span><b class="mono">${CUR.v} · ${CUR.fe} · ${CUR.node} · v${CUR.bridge}</b></div>
       <div class="kv"><span>安装包签名</span><b class="mono">v1+v2+v3</b><span class="tag success">厂商安装器可识别</span></div>
       <div class="row"><div class="txt"><div class="title">允许其他 App 调用（RUN_TASK）</div><div class="why">默认关闭；关闭时提示并拒绝，且<b>不附带</b>屏幕内容</div></div><div class="sw" data-on="false"></div></div></div>
