@@ -1,0 +1,396 @@
+# T102-PREP · 引擎发布流水线【骨架草案】，依据 engine/dist-payload-plan.md 定稿 v1.0 §5.2–§5.3。
+# 状态：job 划分、needs 依赖、artifact 命名与 outputs 传递已落位；build-engine 的“真实引擎装配”和
+#       publish 的 T501 动作尚未接线，对应步骤故意硬失败（exit 1），不会产出或发布任何“假正式件”。
+# 当前可直接跑通的部分：ledger 门禁（真实）、build-dsh-web-dist（Linux 首次实跑尚待验证，见该 job 注释）。
+# 权限：默认仅 contents:read；只有 publish 提单 job 在 environment: release 下提权到 contents:write。
+
+name: release-engine
+run-name: 引擎出包 · dsh ${{ inputs.candidate }} · engine ${{ inputs.engine_version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: 候选 @deepseek-ai/dsh 版本（dsh 台账目标 = dist 版本 = 引擎内已安装版本）
+        required: true
+        type: string
+        default: 0.3.0-rc.4
+      base:
+        description: 台账基线版本
+        required: true
+        type: string
+        default: 0.2.2-rc.5
+      upstream_commit:
+        description: 锁定上游 commit（40 位小写 hex；dist-manifest.upstreamCommit 必须等于它）
+        required: true
+        type: string
+        default: 9e7a0955611d0ce6ad198b8b750cbb90ee1d120b
+      engine_version:
+        description: 本次引擎版本号（T501 定版策略；在定版前只允许测试版本号，不要用它发布）
+        required: true
+        type: string
+        default: 0.0.0-dev
+      publish:
+        description: 是否进入 publish(T501)；默认 false。T501 未接线前即使为 true 也会明确失败，不会发布
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-engine-${{ github.ref }}-${{ inputs.candidate }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '24.22.3'          # 必须与 engine/prebuilts/arm64-v8a/SHA256SUMS.json 的 node_version 一致
+  PNPM_VERSION: '11.28.5'          # 必须与上游 packageManager 字段一致
+  UPSTREAM_REPO: deepseek-ai/deepseek-harness
+  CANDIDATE: ${{ inputs.candidate }}
+  BASE: ${{ inputs.base }}
+  UPSTREAM_COMMIT: ${{ inputs.upstream_commit }}
+
+jobs:
+  # ============================================================================================
+  # 1) ledger：台账门禁（真实可执行）。无 needs，与 build-dsh-web-dist 并行。
+  #    严格模式：不带 --allow-known；BROKEN / DRIFT / 未判定指南都会使台账非零退出。
+  # ============================================================================================
+  ledger:
+    name: ledger · 台账门禁
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      target-version: ${{ steps.verify.outputs.target-version }}
+    steps:
+      - name: Checkout 本仓（台账工具、补丁、配置）
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node（与 libnode 运行时同版本）
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: 台账工具自检
+        run: |
+          node --check tools/dsh-upgrade-ledger.mjs
+          node tools/dsh-upgrade-ledger.mjs --help >/dev/null
+
+      - name: 恢复台账取样缓存（tarball 与已解析指南索引）
+        uses: actions/cache@v4
+        with:
+          path: |
+            toolchains/out/ledger-cache
+            toolchains/out/ledger-stage
+          key: ledger-${{ runner.os }}-${{ env.CANDIDATE }}-${{ env.BASE }}-${{ hashFiles('tools/dsh-upgrade-ledger.mjs', 'js/patches/**', 'js/ledger/dsh-ledger.config.json') }}
+          restore-keys: |
+            ledger-${{ runner.os }}-${{ env.CANDIDATE }}-${{ env.BASE }}-
+            ledger-${{ runner.os }}-${{ env.CANDIDATE }}-
+
+      - name: 跑台账并写报告（FAIL 即阻断后续 job）
+        id: ledger
+        run: |
+          node tools/dsh-upgrade-ledger.mjs \
+            --candidate "$CANDIDATE" \
+            --base "$BASE" \
+            --write-report \
+            --scaffold js/ledger/guides-scaffold.json
+
+      - name: 复核报告（ok=true、candidate 一致、无 BROKEN）
+        id: verify
+        shell: bash
+        run: |
+          node -e 'const fs=require("node:fs"); const r=JSON.parse(fs.readFileSync("out/engine-upgrade-report.json","utf8")); const broken=(r.summary&&r.summary.broken)||[]; if(r.ok!==true||r.candidate!==process.env.CANDIDATE||broken.length){console.error(`ledger 报告不可用: ok=${r.ok} candidate=${r.candidate} broken=${broken.join(",")}`);process.exit(1)} console.log(`ledger PASS: candidate=${r.candidate} applies=${r.summary.applies} drift=${r.summary.drift} known=${r.summary.known.length} retired=${r.summary.retired}`)'
+          echo "target-version=$CANDIDATE" >> "$GITHUB_OUTPUT"
+
+      - name: 上传 ledger 报告（供 build-engine 校验与审计）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ledger-report
+          path: |
+            out/engine-upgrade-report.json
+            out/engine-upgrade-report.md
+          if-no-files-found: warn
+          retention-days: 30
+
+  # ============================================================================================
+  # 2) build-dsh-web-dist：D3 独立 job，从锁定上游 commit 重建 web dist，D1 筛选后产出可校验 bundle。
+  #    无 needs：不等台账，可与其他工作并行。
+  #    artifact 名 = web-dist-<dshVersion>-<digest 前 8 位>（与 dist-manifest.json 内 digest 绑定）。
+  #    ⚠️ 以下上游构建命令来自 S-1a Windows 实测顺序；Linux 干净 runner 上尚未实跑，
+  #       S-1a 的 build-web-runner.mjs 未入仓，故这一步用上游标准 build:web。首次实跑失败属于待办 T102-CI，
+  #       不得用 S-1a dirty 工作树产物冒充 CI 产物。
+  # ============================================================================================
+  build-dsh-web-dist:
+    name: build-dsh-web-dist · 独立重建并筛选前端载荷
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      artifact-name: ${{ steps.payload.outputs['artifact-name'] }}
+      dist-digest: ${{ steps.payload.outputs['dist-digest'] }}
+      dist-sha8: ${{ steps.payload.outputs['dist-sha8'] }}
+    steps:
+      - name: Checkout 本仓（engine/tools/dist-payload.mjs 筛选工具）
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout 上游（锁定 commit，只读上游源码）
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.UPSTREAM_REPO }}
+          ref: ${{ env.UPSTREAM_COMMIT }}
+          path: upstream
+          persist-credentials: false
+          # TODO(T102-CI)：若上游为私有仓库，需要在此配置只读 token；本骨架不擅自引入未约定 secret。
+
+      - name: Setup pnpm（与上游 packageManager 一致）
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+          run_install: false
+
+      - name: Setup Node + pnpm store 缓存
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: upstream/pnpm-lock.yaml
+
+      - name: 锁定版本断言（上游 apps/web 与 apps/cli 的 version 必须等于 candidate）
+        working-directory: upstream
+        shell: bash
+        run: |
+          node -e 'const fs=require("node:fs"); for (const f of ["apps/web/package.json","apps/cli/package.json"]) { const p=JSON.parse(fs.readFileSync(f,"utf8")); if(p.version!==process.env.CANDIDATE){console.error(`版本不符: ${f} version=${p.version} 期望=${process.env.CANDIDATE}`);process.exit(1)} console.log(`${f}: ${p.name}@${p.version}`) }'
+
+      - name: 安装上游依赖（干净 lockfile；不执行生命周期脚本）
+        working-directory: upstream
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: 上游 host 库构建（S-1a 实测顺序第 1 步）
+        working-directory: upstream
+        run: pnpm exec tsc-compat -b tsconfig.host.json
+
+      - name: 上游 host 侧 tsdown（S-1a 实测顺序第 2 步）
+        working-directory: upstream
+        run: pnpm exec tsdown --config-loader native
+
+      - name: 上游 client 侧 tsdown（DSH_BUILD_FACE=client）
+        working-directory: upstream
+        run: pnpm exec tsdown --config-loader native --env.DSH_BUILD_FACE client
+
+      - name: 上游标准 web 构建（vite，输出 apps/web/dist）
+        working-directory: upstream
+        run: pnpm run build:web
+
+      - name: D1 筛选 dist + 生成 dist-manifest + 写出 job outputs（artifact-name / dist-digest / dist-sha8）
+        id: payload
+        shell: bash
+        run: |
+          node engine/tools/dist-payload.mjs filter \
+            --src upstream/apps/web/dist \
+            --out out/web-dist \
+            --dsh-version "$CANDIDATE" \
+            --upstream-commit "$UPSTREAM_COMMIT" \
+            --expected-upstream-commit "$UPSTREAM_COMMIT" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: job 摘要（前后传递的四个名字）
+        if: success()
+        env:
+          ARTIFACT_NAME: ${{ steps.payload.outputs['artifact-name'] }}
+          DIST_DIGEST: ${{ steps.payload.outputs['dist-digest'] }}
+          DIST_SHA8: ${{ steps.payload.outputs['dist-sha8'] }}
+        run: |
+          {
+            echo "### build-dsh-web-dist"
+            echo
+            echo "- artifact-name: \`$ARTIFACT_NAME\`"
+            echo "- dist-digest: \`$DIST_DIGEST\`"
+            echo "- dist-sha8: \`$DIST_SHA8\`"
+            echo "- dshVersion: \`$CANDIDATE\`"
+            echo "- upstreamCommit: \`$UPSTREAM_COMMIT\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 上传前端 dist bundle（artifact 名来自 payload outputs）
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.payload.outputs['artifact-name'] }}
+          path: |
+            out/web-dist/dist
+            out/web-dist/dist-manifest.json
+          if-no-files-found: error
+          retention-days: 90
+
+  # ============================================================================================
+  # 3) build-engine：仅当台账通过且 dist bundle 已上传才运行。
+  #    下载 artifact 时使用上游 job outputs 的 artifact-name；封包时用 dist-digest 做独立重算比对。
+  #    真实装配（npm/pnpm 安装到一次性树、补丁重放、内联、剪枝 .bin）由 T102 正式项提供，本草案不伪造。
+  # ============================================================================================
+  build-engine:
+    name: build-engine · 确定性封包（真实装配待接线）
+    needs: [ledger, build-dsh-web-dist]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      artifact-name: ${{ steps.pack.outputs['artifact-name'] }}
+      engine-sha256: ${{ steps.pack.outputs['engine-sha256'] }}
+      engine-sha16: ${{ steps.pack.outputs['engine-sha16'] }}
+      engine-version: ${{ steps.pack.outputs['engine-version'] }}
+      dist-digest: ${{ steps.pack.outputs['dist-digest'] }}
+    steps:
+      - name: Checkout 本仓（engine/build-engine.sh 与 engine/tools）
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node（与 libnode 预编译清单同版本；release 模式会再核对）
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: 下载 dist bundle（artifact-name 来自 build-dsh-web-dist outputs）
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs['build-dsh-web-dist'].outputs['artifact-name'] }}
+          path: out/in/web-dist
+
+      - name: 下载 ledger 报告
+        uses: actions/download-artifact@v4
+        with:
+          name: ledger-report
+          path: out/in/ledger-report
+
+      - name: 审计留痕：打印上游 job outputs
+        env:
+          DIST_ARTIFACT_NAME: ${{ needs['build-dsh-web-dist'].outputs['artifact-name'] }}
+          DIST_DIGEST: ${{ needs['build-dsh-web-dist'].outputs['dist-digest'] }}
+          DIST_SHA8: ${{ needs['build-dsh-web-dist'].outputs['dist-sha8'] }}
+          LEDGER_TARGET_VERSION: ${{ needs.ledger.outputs.target-version }}
+        run: |
+          echo "dist artifact-name = $DIST_ARTIFACT_NAME"
+          echo "dist digest        = $DIST_DIGEST (sha8=$DIST_SHA8)"
+          echo "ledger target      = $LEDGER_TARGET_VERSION"
+          test -n "$DIST_ARTIFACT_NAME" && test -n "$DIST_DIGEST" && test -n "$DIST_SHA8" && test -n "$LEDGER_TARGET_VERSION"
+
+      # ---- 以下两步是“未接线”边界：故意硬失败，绝不产出伪发布件。替换它们之后 pack 步骤才可能执行。 ----
+      - name: 'TODO(T001 归档 + T102 取回)：恢复 libnode 预编译产物到 engine/prebuilts/arm64-v8a（当前故意硬失败）'
+        shell: bash
+        run: |
+          echo "::error title=build-engine 未接线：libnode 预编译产物::engine/prebuilts/arm64-v8a 被 .gitignore 排除，clean runner 上不存在；需先把 T001 的 arm64-v8a 预编译归档（libnode.so、libnode.so.TOC 与 SHA256SUMS.json）上传为受控 artifact/发布物，再在此下载恢复。本草案不伪造预编译产物。"
+          exit 1
+
+      - name: 'TODO(T102 正式项)：真实装配一次性引擎树 out/in/engine-tree（当前未入仓，故意硬失败）'
+        shell: bash
+        run: |
+          echo "::error title=build-engine 未接线：真实引擎装配::js/engine 正式装配脚本尚未入仓。T102 须在此实现：一次性树安装锁定 @deepseek-ai/dsh 及生产依赖 → 重放已判定 js/patches → 生成内联产物（如上游构建所需）→ 剪除 node_modules/.bin 与符号链接 → 断言未提前注入前端锚点，然后交给 engine/build-engine.sh --release。本草案不伪造该步骤。"
+          exit 1
+
+      - name: 打包 engine.zip（release profile：确定性 zip + 锚点自检 + manifest + 体积报告）
+        id: pack
+        shell: bash
+        env:
+          ENGINE_VERSION: ${{ inputs.engine_version }}
+          LEDGER_TARGET_VERSION: ${{ needs.ledger.outputs.target-version }}
+          DIST_DIGEST: ${{ needs['build-dsh-web-dist'].outputs['dist-digest'] }}
+          DIST_ARTIFACT_NAME: ${{ needs['build-dsh-web-dist'].outputs['artifact-name'] }}
+        run: |
+          bash engine/build-engine.sh --release \
+            --engine-tree out/in/engine-tree \
+            --dist-bundle out/in/web-dist \
+            --ledger-report out/in/ledger-report/engine-upgrade-report.json \
+            --expected-dsh-version "$LEDGER_TARGET_VERSION" \
+            --engine-version "$ENGINE_VERSION" \
+            --expect-dist-digest "$DIST_DIGEST" \
+            --expect-artifact-name "$DIST_ARTIFACT_NAME" \
+            --expect-upstream-commit "$UPSTREAM_COMMIT" \
+            --out out/engine \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: 摘要：档案哈希与体积（供发布 job/人工核对）
+        if: success()
+        env:
+          ENGINE_VERSION: ${{ steps.pack.outputs['engine-version'] }}
+          ENGINE_ARTIFACT: ${{ steps.pack.outputs['artifact-name'] }}
+          ENGINE_SHA256: ${{ steps.pack.outputs['engine-sha256'] }}
+          ENGINE_SHA16: ${{ steps.pack.outputs['engine-sha16'] }}
+        run: |
+          {
+            echo "### build-engine"
+            echo
+            echo "- engine-version: \`$ENGINE_VERSION\`"
+            echo "- artifact-name: \`$ENGINE_ARTIFACT\`"
+            echo "- engine-sha256: \`$ENGINE_SHA256\`"
+            echo "- engine-sha16: \`$ENGINE_SHA16\`"
+            echo "- 体积报告与 manifest 见同名 artifact 内文件"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 上传 engine bundle（artifact 名来自 pack outputs）
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pack.outputs['artifact-name'] }}
+          path: |
+            out/engine/engine.zip
+            out/engine/engine-manifest.json
+            out/engine/engine.sha256
+            out/engine/engine-size-report.json
+            out/engine/engine-size-report.md
+          if-no-files-found: error
+          retention-days: 90
+
+  # ============================================================================================
+  # 4) publish：T501 持久归档 / 签名 / 通道切换。仅 publish=true 且前三 job 全绿才进入。
+  #    必须在 environment: release（人工审批）下运行，并且只有本 job 提权 contents:write。
+  #    ✅ 当前未接线：下方步骤故意硬失败；不会移动 latest、不会上传/签名/发布任何东西。
+  #    将来 T501 要在此完成（详见 engine/README.md 与定稿 §5.4/§5.5）：
+  #      a. 把 web-dist bundle 打成持久归档 web-dist-<dshVersion>-<sha8>.tar.gz（发布清单要长期重下）；
+  #      b. 持久保存 engine.zip / engine-manifest.json / engine-size-report.*（release 通道，保留策略 ≥ 最近 4 版）；
+  #      c. 生成 engine-latest.json（format 1：version/sha16/urls/sigs 等，T501 定 schema）并用 ed25519 私钥签名；
+  #      d. 签名私钥只从 environment: release 的受保护 secret 读取，绝不打印，绝不放进 artifact；T501 还需轮换/公钥分发方案。
+  # ============================================================================================
+  publish:
+    name: publish · T501 持久归档与发布（占位）
+    needs: [ledger, build-dsh-web-dist, build-engine]
+    if: ${{ inputs.publish == true }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout 本仓（T501 发布脚本接入点）
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 下载 engine bundle（artifact-name 来自 build-engine outputs）
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs['build-engine'].outputs['artifact-name'] }}
+          path: out/release/engine
+
+      - name: 下载 dist bundle（持久归档的输入）
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs['build-dsh-web-dist'].outputs['artifact-name'] }}
+          path: out/release/web-dist
+
+      - name: 'TODO(T501)：持久归档 + engine-latest.json 生成与 ed25519 签名 + 通道切换（当前故意硬失败）'
+        shell: bash
+        env:
+          ENGINE_VERSION: ${{ needs['build-engine'].outputs['engine-version'] }}
+          ENGINE_ARTIFACT: ${{ needs['build-engine'].outputs['artifact-name'] }}
+          ENGINE_SHA256: ${{ needs['build-engine'].outputs['engine-sha256'] }}
+          ENGINE_SHA16: ${{ needs['build-engine'].outputs['engine-sha16'] }}
+          DIST_DIGEST: ${{ needs['build-dsh-web-dist'].outputs['dist-digest'] }}
+          DIST_SHA8: ${{ needs['build-dsh-web-dist'].outputs['dist-sha8'] }}
+          DIST_ARTIFACT: ${{ needs['build-dsh-web-dist'].outputs['artifact-name'] }}
+        run: |
+          echo "待发布输入（仅打印，不做任何写入）："
+          echo "  engine: artifact=$ENGINE_ARTIFACT version=$ENGINE_VERSION sha256=$ENGINE_SHA256 sha16=$ENGINE_SHA16"
+          echo "  dist:   artifact=$DIST_ARTIFACT digest=$DIST_DIGEST sha8=$DIST_SHA8"
+          echo "::error title=publish 未接线（T501）::持久归档、签名公钥/私钥管理与通道切换由 T501 实现；当前故意硬失败，未发布任何内容。"
+          exit 1

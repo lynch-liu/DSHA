@@ -101,3 +101,153 @@ libnode.so 的动态导出表中有定义。**设备侧运行时验证（adb pus
   plugin-sources 不受升级影响。
 - 升级流程 9 步与边界条件见 PRD §4.2；有任务不切换、低电 <15% / 存储 <200MB
   阻断、App 被杀幂等恢复。
+
+## T102-PREP · 引擎出包脚本草案
+
+> **状态：草案，只打通了“确定性打包器”和本机干跑。** 本机没有产出真实
+> `engine.zip`；当前干跑件是合成引擎树 + S-1a 参考前端载荷，`releaseEligible=false`，
+> 不可发布，也不可作为真机验收件。正式出包与发布的前置步骤见下面“执行边界”。
+
+依据 [`dist-payload-plan.md`](dist-payload-plan.md) v1.0（D1/D2/D3），本轮新增：
+
+| 文件 | 职责 |
+| --- | --- |
+| `engine/build-engine.sh` | 出包入口（Bash 包装 `engine-pack.mjs`）；`--dry-run-fixture` 本机试跑，`--release` 正式路径 |
+| `engine/tools/dist-payload.mjs` | D1：把上游 `dist` 筛选成发布载荷（14 文件，排除 `.map`/预览等），计算 `dist-digest` / `dist-sha8` / artifact name，写 `dist-manifest.json` |
+| `engine/tools/engine-pack.mjs` | 注入锚点包 → 校验台账/版本/prebuilts/dist → 确定性 ZIP → 自检 → manifest / 体积报告 |
+| `engine/tools/make-dryrun-fixture.mjs` | 在 `out/engine-dryrun/` 生成合成引擎树、参考 dist bundle 与台账报告拷贝；只写 gitignore 的 `out/`，不碰 `engine/prebuilts`、`js/patches` |
+| `.github/workflows/release-engine.yml` | `ledger` / `build-dsh-web-dist` / `build-engine` / `publish` 四个 job 的骨架；未实现的两处用故意失败的 TODO 占位 |
+| [`spike/evidence/T102-PREP/`](../spike/evidence/T102-PREP/README.md) | 本机干跑、独立校验、负例与未执行边界的记录 |
+
+### 设计与产物
+
+- **D1（零补丁注入）**：出包时把筛选后的真实前端 `dist/**` 写入一次性引擎树的
+  `node_modules/@deepseek-ai/dsh-web-frontend/dist/`，同时生成只含元数据的
+  `package.json`（版本、`exports` 含 `./package.json` 与 `./dist/*`）。
+  `js/patches` 不改一字。写入前做 `realpath` 越界检查；锚点已存在且内容不同就
+  拒绝覆盖（不覆盖上游可能自带的包）；重复运行同内容则幂等跳过。
+- **D2 边界**：本脚本只产出可校验的整树归档与摘要，是安装器的输入。
+  `files/engine-staging` → `files/engine/<sha16>` 的整树一次 `ATOMIC_MOVE`、
+  `.installed` 最后落盘、`current` 切换、`<previous>` 保留都发生在 Android
+  安装侧，**不在本脚本内，也未在本机验证**。
+- **D3**：见下面工作流。出包 job 只消费上游 dist job 的 outputs/artifact，
+  不再做前端构建。
+- 成功产出 5 个文件：`engine.zip`、`engine-manifest.json`、`engine.sha256`、
+  `engine-size-report.json`、`engine-size-report.md`。它们均无时间戳和绝对路径。
+
+**确定性口径**（同一 Node/zlib 实现内；跨 zlib 版本未作承诺）：
+
+- 条目按 ZIP 内路径的 UTF-8 字节序升序，不含目录条目；路径重复即失败。
+- 固定 `mtime=1980-01-01 00:00:00`（DOS `0x0021/0x0000`）、Unix create system、
+  权限 `0100644`、UTF-8 flag `0x0800`、无 extra/comment、ZIP32（不支持 ZIP64）。
+- 每条先以 zlib level 9 / memLevel 8 / windowBits 15 尝试 deflate；压缩后不更小
+  则 store。CRC32 自行计算，封包后立即用内置解析器逐条回读校验。
+- `engine-manifest.json` 记录：引擎版本、dsh 候选版本、Node 版本/commit、ABI、
+  `engineSha256`/`engineSha16`（prebuilts 清单规范行 + 注入后的 dist 文件清单
+  规范行的 SHA-256，取前 16 位作目录指纹草案）、台账结论、`dist` 的 sha256/
+  sha8/artifact/upstreamCommit/文件清单、`libnode.so` 的 sha256/字节数与 TOC
+  摘要、`SHA256SUMS.json` 清单聚合摘要、payload 规范清单摘要、归档哈希与体积。
+- payload 规范行：`<文件 sha256>  <字节数>  <node_modules/… 路径>\n`，汇总后
+  再取 SHA-256 即 `payload.digest`。体积报告按前端 dist 增量 / 其余载荷切片，
+  并按 npm 包聚合并按写入归档的 record 字节降序给出明细。
+
+### 本机已实测：干跑与门禁
+
+环境：Windows x64、Node v24.22.3（`NODE` 指向便携 node.exe）、Git Bash 5.3.20。
+在仓库根目录执行（路径按本机调整）：
+
+```bash
+export NODE="/c/.../node/bin/node.exe"
+"$NODE" engine/tools/make-dryrun-fixture.mjs --out out/engine-dryrun-fresh
+bash engine/build-engine.sh --dry-run-fixture --allow-reference-dist \
+  --engine-tree out/engine-dryrun-fresh/engine-tree \
+  --dist-bundle out/engine-dryrun-fresh/inputs/web-dist \
+  --ledger-report out/engine-dryrun-fresh/inputs/engine-upgrade-report.json \
+  --expected-dsh-version 0.3.0-rc.4 --engine-version 0.0.0-dryrun \
+  --expect-dist-digest 287aa4e571de298d2e14e14025e1fb4d9df9bee874c61d47edefae2789cbf5c2 \
+  --expect-artifact-name web-dist-0.3.0-rc.4-287aa4e5 \
+  --out out/engine-dryrun-fresh/result
+```
+
+（夹具只读拷贝本机已有的 `repo/out/engine-upgrade-report.json`；干净检出需先用
+台账工具 `--write-report` 生成该报告，否则夹具报缺报告。`--out` 必须位于仓库
+`out/` 下。全新目录从零生成夹具再打包，与已有目录的归档哈希逐字节相同；直接调用
+`node engine/tools/engine-pack.mjs` 与经 `build-engine.sh` 两种入口结果也相同。）
+
+以下均为**合成夹具**实测值，不是实际引擎体积预估。唯一真实的是注入的
+前端参考 dist 切片（由 `repo/engine/web-dist` 只读筛选）与 libnode 预编译产物
+的清单复核（93 个文件 / 140,930,456 B，逐文件通过；`libnode.so` 只读校验）。
+
+| 产物 / 指标 | 实测 |
+| --- | --- |
+| `engine.zip` | **511,321 B**，sha256 `967efffcc920aedb47e2805409e74d6362414f21c724cd7bfbb1be9b71f85def`（`sha256sum -c engine.sha256` OK） |
+| `engine-manifest.json` | 4,997 B，sha256 `2da6f2a3e29cb634195292ba3fe6e594ee0fe5bdfe6f6f1cd2b525d4ed245d33` |
+| `engine-size-report.json` / `.md` | sha256 `626f2879…f57fd50` / `151d4929…96877f`（完整值见证据） |
+| manifest 身份字段 | `profile=dry-run-fixture`、`releaseEligible=false`、engine `0.0.0-dryrun`、dsh `0.3.0-rc.4`、Node `v24.22.3`、ABI `arm64-v8a`；`engineSha16=9d95e038f53a9bbf` |
+| dist（真实 S-1a 参考载荷） | 14 文件 / 857,748 B / sha256 `287aa4e5…9cbf5c2` / sha8 `287aa4e5`；artifact `web-dist-0.3.0-rc.4-287aa4e5`；upstreamCommit `s1a-worktree-dirty-287aa4e5` |
+| libnode.so（真实预编译产物，只读） | 138,701,472 B，sha256 `0cde2414d82e53822e93db7ed3f48f81797a4ae80d2039479294a786dd30519c`；TOC sha256 `4c25d5d5…d44788a7` |
+| payload 清单 | 31 文件 / 940,027 B；规范清单摘要 `fe36a81f2402f97dfd56ec966d16c049fa5d18332e485e6c4f74f357a9fd394c` |
+| 体积 | 原始 940,027 B → 归档 511,321 B，节省 45.61%，归档/原始 0.5439；deflate 25 条、store 6 条；local 508,073 B + central 3,226 B + EOCD 22 B |
+| 前端 dist 切片 | 原始 857,748 B → 压缩流 498,990 B → 写入归档的 record 500,419 B；其余 17 个合成/载荷文件仅占 7,654 B |
+| artifact 命名 | `engine-dryrun-fixture-9d95e038f53a9bbf`（干跑专用前缀，避免被误当成发布件） |
+
+**独立校验与负例**：生成用 `packZip` 之外的 Python 标准库 `zipfile` 重新打开
+归档，31 条 `testzip()=None`、CRC 全对、顺序/时间/权限/flag 全符合上述口径、
+无 `.bin`、无 `.map`/`preview`；输出 `EXTERNAL VERIFY PASS`。负例全部以退出码 1
+失败且不留下 `engine.zip`：期望 dist 摘要不符、artifact 名不符、upstream
+commit 不符、`--release` 与 `--allow-reference-dist` 混用、台账候选与期望版本
+不符、篡改 dist 某文件、锚点已有不同内容（sentinel 原样保留、无注入临时目录
+残留）、引擎树含 `.bin` shim。详见证据记录。
+
+**台账门禁仍通过**：本机在无外网时用已缓存的 tarball 复跑
+
+```powershell
+$env:PATH += ';C:\Program Files\Git\usr\bin'   # 仅补 GNU patch；tar 用 Windows 自带 bsdtar
+node tools/dsh-upgrade-ledger.mjs --candidate 0.3.0-rc.4 --base 0.2.2-rc.5 --offline
+```
+
+退出码 **0**：`PASS candidate=0.3.0-rc.4 applies=16 drift=0 broken=[] known=[]
+retired=7 指南缺判定=0`。不带 `--write-report`，不改台账、指南判定、补丁、
+`docs/`；`git status -- js tools` 无改动。注意在 Git Bash 里把 `/usr/bin`
+放在 `tar` 前面会因路径被当远程主机而取样失败（假 BROKEN），这是本机验证
+口径的环境问题；CI 在线跑时按现有台账工作流执行。
+
+### `release-engine.yml` 骨架
+
+| job | needs | 输入 → 输出 | 状态 |
+| --- | --- | --- | --- |
+| `ledger` | — | 严格台账（无 `--allow-known`）→ artifact `ledger-report`、output `target-version` | 复用现有台账工具；本机离线已验证等价门禁 |
+| `build-dsh-web-dist` | — | 锁定 commit 构建上游 → artifact `web-dist-<ver>-<sha8>`、outputs `artifact-name` / `dist-digest` / `dist-sha8` | 命令取自 S-1a 实测顺序；**未在 Linux runner 实跑** |
+| `build-engine` | `ledger`, `build-dsh-web-dist` | 按上游 outputs 下载 dist/报告 → `--release` → artifact `engine-<ver>-<sha16>` 与 `engine-sha256` / `engine-sha16` / `engine-version` / `dist-digest` | 取回 prebuilts 与真实装配是故意硬失败的 TODO；当前不会产出 release 包 |
+| `publish` | `ledger`, `build-dsh-web-dist`, `build-engine` | 仅 `inputs.publish == true` 时进入；下载两个 artifact | **T501 未实现**：持久归档、`engine-latest.json` ed25519 签名、通道切换均故意硬失败；不发布任何东西 |
+
+job 之间只传 artifact 名、摘要和版本，避免把 `dist` 再打包一层或重复构建。
+`build-engine` 通过 `--expect-dist-digest` / `--expect-artifact-name` /
+`--expect-upstream-commit` 对下载所得重新计算并核对；`--release` 拒绝 dirty
+commit、`--allow-reference-dist`、缺失或格式非法的显式引擎版本以及不匹配的
+Node/ABI。工作流已用 js-yaml 做结构解析（jobs、needs、outputs 引用无悬挂），
+尚未在 GitHub Actions 实跑，也未跑 actionlint。S-1a 的 Windows 实测脚本
+`build-web-runner.mjs` 未入仓，工作流按上游标准 `pnpm run build:web` 写骨架；
+若 Linux 干净 runner 有差异，属正式 T102-CI 的适配项，不能用 S-1a dirty
+产物冒充 CI 构建。
+
+### 执行边界：现在能做什么、什么只属于真机前/真机
+
+| 阶段 | 步骤 | 现在的事实 |
+| --- | --- | --- |
+| 本机即可执行 | 生成合成夹具、干跑打包、清单/哈希/体积校验、独立解包校验、负例、离线台账门、YAML 静态结构检查 | **已执行并通过**（上节）；产物只在 `repo/out/`，gitignore，不提交 |
+| 真机之前（CI/构建机）必须完成，当前不可执行或未打通 | ① T001 预编译产物受控归档并在干净 runner 取回到 `engine/prebuilts/arm64-v8a`；② 固定上游 commit 的 Linux `build-dsh-web-dist` 实跑并确认 14 文件清单；③ T102 真实装配一次性引擎树（正式依赖安装、补丁、内联、剪掉 `.bin`/符号链接、断言上游未预置前端锚点）；④ 真实 `--release` 打包 + T501 发布签名 | 工作流骨架已留位；①③④ 当前故意失败。**没有真实引擎 zip、没有发布、没有签名密钥**。这些不能拿合成夹具代替 |
+| 只有真机/Android 模拟器才可验证 | adb 推送/解压归档、`.installed` 最后写、`engine-staging` 整树 `ATOMIC_MOVE` 到私有 `files/engine/<sha16>`、切换 `current` 与回滚、WebView 冷启动加载、`libnode.so` dlopen 与实际调用 | **均未执行**，不属本打包脚本；本机仅有 host 侧归档/清单校验。libnode 的 Windows host 侧预编译验证仍以 T001 证据为准 |
+
+### 已知限制（草案）
+
+- ZIP32：条目数 >65,535 或偏移/大小超 4 GiB 直接报错，不会悄悄截断；整个载荷
+  驻留内存，真实引擎的规模/内存表现未测。当前只实跑 31 文件的合成夹具，不能
+  把 511 KB/45.61% 外推为实际压缩率。
+- 打包器拒绝任何符号链接/特殊文件与 `.bin` shim；正式装配必须先把 npm 生成
+  的 `.bin` 剪掉，不能指望打包器替你清理。
+- 跨 Node/libz 版本的 deflate 字节级可复现性未验证；同机全新夹具、直接 Node
+  与 `build-engine.sh` 两条路径的 `engine.zip`/manifest/报告哈希一致。
+- `SHA256SUMS.json` 仍由 T001 产出；本脚本只读复核并记入 manifest，不改
+  prebuilts。真实 `engine.zip` 生成、Linux CI、T501 与真机运行分别由后续任务
+  闭合。
