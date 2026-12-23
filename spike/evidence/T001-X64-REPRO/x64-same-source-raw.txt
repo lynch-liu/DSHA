@@ -1,0 +1,25 @@
+[build] repository : C:/LOCAL/DSHA/repo
+[build] work dir   : C:/LOCAL/DSHA/.build-x86_64
+[build] target     : Node v24.22.3 / Android x86_64 (--dest-cpu=x64) / API 26 (native) / APK_MIN_SDK 31 (manifest only)
+[build] python     : /c/Users/ishan/AppData/Local/Programs/Python/Python312/python.exe
+[build] ndk        : C:/Android/ndk/android-ndk-r30
+[build] mingw      : C:/LOCAL/DSHA/.build/mingw64/bin
+[build] ninja      : C:/LOCAL/DSHA/.build/ninja-new/ninja.exe (1.13.2.git.kitware.jobserver-pipe-1)
+[build] jobs       : 14
+[build] clean: removing out/Release, extracted commands and executor state
+[prepare] source v24.22.3 @ e63cab040c09d43ceef8cb35508c40044614e906
+[prepare] node-v24.22.3-mingw-host.patch already applied
+[prepare] node-v24.22.3-win-path-identifiers.patch already applied
+[prepare] node-v24.22.3-x64-win-host.patch already applied
+[prepare] configure.py --dest-os=android --dest-cpu=x64 --ninja --shared --without-node-snapshot --openssl-no-asm --cross-compiling
+[prepare] extracted 5961 ninja commands
+[prepare] NDK cpufeatures archive: 5554 bytes
+[prepare] OK; build metadata -> C:\LOCAL\DSHA\.build-x86_64\build-meta.json
+staged C:\LOCAL\DSHA\repo\engine\prebuilts\x86_64: libnode.so 140568104 bytes sha256=2f47aa129452e5e387d6d2e0f18e47d03531221555555cc9a70104ec1219005e; 93 headers
+== [4/4] cross-compile N-API hello-addon against staged headers ==
+hello-addon (x86_64): 9784 bytes, sha256 3ab8e5e7348d6bd96c2033a69981e84d1763226344772c98179ab34ab76c6a30
+ELF Advanced Micro Devices X86-64: True; DT_SONAME hello-addon.so: True
+DT_NEEDED libnode.so: True
+undefined imported N-API symbols: 4; missing from libnode.so exports: 0
+hello-addon OK: x86_64 N-API addon compiled against staged headers and linked -lnode (DT_NEEDED libnode.so); every imported node_api_* symbol is exported by libnode.so
+[build] PASS (host-side): x86_64 libnode.so, staged headers, and hello-addon ABI verified; device dlopen is S-1/S-2
