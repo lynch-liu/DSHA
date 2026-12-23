@@ -12,6 +12,11 @@ param(
   [switch]$All   # t33: opt into the untracked-inclusive scan set; default = tracked only
 )
 
+# t36: tool version marker. Printed in the report header and the [audit] line;
+# cross-check-run.ps1 asserts the BOARD-CHECK run-registry latest row carries
+# the same marker (STALE-ROW otherwise). Bump on every functional change.
+$toolVersion = 't36'
+
 $ErrorActionPreference = 'Stop'
 $ROOT = Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent  # repo/
 $DSH_ROOT = 'C:\LOCAL\DSHA\dsh-src'
@@ -383,6 +388,36 @@ $failN = $hashFail.Count
 $nonRepoN = $nonRepoHash.Count
 $negN = $hashNeg.Count
 
+# t36: dual-face split - external claims vs audit-chain self-products.
+# Judgment standard UNCHANGED (the self face is checked identically; no file
+# leaves the scan set); only the counts split. Face of a claim = face of its
+# first referrer file. self set = audit-chain self-products (7 files).
+$selfFiles = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+foreach ($sf in @(
+  'spike/evidence/AUDIT-refs/README.md',
+  'spike/evidence/AUDIT-refs/audit-refs.json',
+  'spike/evidence/BOARD-CHECK/README.md',
+  'spike/evidence/BOARD-CHECK/board-snapshot-t31.md',
+  'spike/evidence/BOARD-CHECK/HE-LINE-DEFECTS.md',
+  'spike/evidence/BOARD-CHECK/M1-GAPS.md',
+  'spike/evidence/DEVICE-CHECKLIST/cite-report.md'
+)) { [void]$selfFiles.Add($sf) }
+function Get-Face($rel) { if ($selfFiles.Contains(($rel -replace '\\','/'))) { 'self' } else { 'external' } }
+$faceFiles = @{ external = 0; self = 0 }
+foreach ($f in $files) { $fc = Get-Face $f; $faceFiles[$fc]++ }
+$faceRefs = @{ external = 0; self = 0 }
+foreach ($key in $pathRefs.Keys) { $site = @($pathRefs[$key])[0]; $fc = Get-Face (($site -split ':')[0]); $faceRefs[$fc]++ }
+$faceHex = @{ external = 0; self = 0 }
+$facePass = @{ external = 0; self = 0 }
+$faceFail = @{ external = 0; self = 0 }
+$faceNonRepo = @{ external = 0; self = 0 }
+$faceNeg = @{ external = 0; self = 0 }
+foreach ($c in $claims) { $fc = Get-Face (($c.from -split ':')[0]); $faceHex[$fc]++ }
+foreach ($h in ($hashResults | Where-Object { $_.type -eq 'PASS' })) { $fc = Get-Face (($h.from -split ':')[0]); $facePass[$fc]++ }
+foreach ($h in $hashFail) { $fc = Get-Face (($h.from -split ':')[0]); $faceFail[$fc]++ }
+foreach ($h in $nonRepoHash) { $fc = Get-Face (($h.from -split ':')[0]); $faceNonRepo[$fc]++ }
+foreach ($h in $hashNeg) { $fc = Get-Face (($h.from -split ':')[0]); $faceNeg[$fc]++ }
+
 $md = New-Object System.Collections.Generic.List[string]
 $md.Add('# AUDIT-refs - repo path-reference integrity & landed-claim resolvability audit (t16)')
 $md.Add('')
@@ -393,7 +428,13 @@ $md.Add('> Resolution ladder per ref: referrer dir -> repo root -> dsh-src root;
 $md.Add('> Excluded dirs: `.git` `node_modules` `toolchains` `out` `spike/evidence/AUDIT-refs`; doc face = `docs/` `spike/` `knowledge-base/` `files/` + repo-root files; fenced code blocks skipped.')
 $md.Add('> Re-run: `spike/evidence/AUDIT-refs/run-audit.cmd` (or `powershell -NoProfile -ExecutionPolicy Bypass -File spike/evidence/AUDIT-refs/audit.ps1` from repo/)')
 $md.Add('')
-$md.Add("Scanned files: $($files.Count); path refs: $($pathRefs.Count) (resolved-in-repo $present / cross-tree $($crossTree.Count) / pseudo $($pseudo.Count) / missing $($missing.Count)); hex claims 7-40: $($claims.Count) = PASS $passN / FAIL $failN + non-repo claims (upstream commit / file checksum / other): $nonRepoN + negative (registered historical warning): $negN. **t34 invariant: PASS + FAIL + nonRepo + negative = hex total ($($passN + $failN + $nonRepoN + $negN) = $($claims.Count)); PASS never counts exempted positions.**")
+$md.Add("Scanned files: $($files.Count) (external $($faceFiles.external) / self $($faceFiles.self); AUDIT-refs/ itself is the tool output dir and excluded from the walk); path refs: $($pathRefs.Count) (external $($faceRefs.external) / self $($faceRefs.self); resolved-in-repo $present / cross-tree $($crossTree.Count) / pseudo $($pseudo.Count) / missing $($missing.Count)).")
+$md.Add('')
+$md.Add("**total**: hex claims 7-40: $($claims.Count) = PASS $passN / FAIL $failN + nonRepo $nonRepoN + negative $negN. **t34 invariant: PASS + FAIL + nonRepo + negative = hex total ($($passN + $failN + $nonRepoN + $negN) = $($claims.Count)); PASS never counts exempted positions.**")
+$md.Add("**external** (对外声称 - docs/, android/, engine/, other evidence READMEs): hex $($faceHex.external) = PASS $($facePass.external) / FAIL $($faceFail.external) + nonRepo $($faceNonRepo.external) + negative $($faceNeg.external). Invariant: $($facePass.external + $faceFail.external + $faceNonRepo.external + $faceNeg.external) = $($faceHex.external).")
+$md.Add("**self** (审计链自产物 - AUDIT-refs README+json, BOARD-CHECK 4 files, DEVICE-CHECKLIST cite-report): hex $($faceHex.self) = PASS $($facePass.self) / FAIL $($faceFail.self) + nonRepo $($faceNonRepo.self) + negative $($faceNeg.self). Invariant: $($facePass.self + $faceFail.self + $faceNonRepo.self + $faceNeg.self) = $($faceHex.self).")
+$md.Add('')
+$md.Add("> Tool version: ``$toolVersion`` (t36 dual-face split; cross-check-run.ps1 asserts the BOARD-CHECK run-registry latest row carries this marker - mismatch = STALE-ROW).")
 $md.Add('')
 $md.Add('## 1. Missing-reference table (resolves nowhere: not in repo, not in dsh-src, not a pseudo-path)')
 $md.Add('')
@@ -544,7 +585,10 @@ $md.Add('- **t32 (seventh vector: C0 control chars hidden in committed evidence,
 $md.Add('- **t33 (scan set pinned to tracked + explicit negative exemption)**: the default scan set is now the ``git ls-files`` tracked surface; ``-All`` opts into the untracked-inclusive set, and both modes'' counts are recorded side by side (BOARD-CHECK run registry). The t31 "only FAIL = the snapshot itself" case - ``02adc56``, a documented historical warning about a hash that does not exist - is now classified ``negative`` through the explicit registry ``negative-examples.md`` (hash + what it warns about + source file:line): neither PASS nor FAIL. No label-guessing: only hashes listed in the registry are exempted; a repo-labelled unresolvable hash that is NOT registered still FAILs. The 141->527 hex drift was untracked in-flight files under ``spike/evidence/S-1/apk-form``, ``spike/evidence/T103-INSTALL``, ``spike/tools/s1-apk-form``, ``spike/tools/t103-install`` - pinned to tracked, the count is stable across runs at the same HEAD.')
 $md.Add('- **t34 (negative exemption watering-down, fixed)**: t33 shipped two holes the exemption mechanism dug for itself. **(a) Reader pollution**: the registry reader ran ``[0-9a-f]{7,40}`` over the WHOLE ``negative-examples.md``, so the prose correction "the correct one is ``de29b4d``" pulled a REAL repo commit (``git cat-file -t de29b4d`` = commit) into the exemption set - 35 ``de29b4d`` claims in the scan set were classified ``negative`` without a single ``git cat-file``. Reader now parses ONLY the table hash column (``| `hash` | ...`` rows); prose is never a registry entry. After the fix those 35 positions return to real checking and land as PASS rows (de29b4d resolves). **(b) PASS counted exempted positions**: ``pass = repoChecked - fail`` included ``type=negative`` rows, so the report claimed "PASS 509 / FAIL 0" with 35 positions never verified. Now ``pass = repoChecked - fail - negative`` and the report states all four values with the invariant **PASS + FAIL + nonRepo + negative = hex total** (checked in the JSON as ``invariant``). **(c) Attribution correction (t33 was wrong)**: the "141->527 drift came from untracked in-flight files" line is corrected - the in-flight directories only account for the refs delta (472 vs 473); the bulk of the hex drift is the audit''s own products: of 1371 hex-shaped tokens in tracked md, ``AUDIT-refs/README.md`` holds 685 and ``board-snapshot-t31.md`` 375 = 77% (BOARD-CHECK/README.md another 54). Pinning to tracked STABILIZES the count, it does not remove self-reference; "stable" is not "measures external claims". Splitting external-claims vs audit-self-products into two faces is deferred to a separate card - the scan face is NOT changed here. **Safety rail + negative test (passed)**: the loader now ``git cat-file``s every registered hash and REFUSES to start when one resolves in the repo (exempting an existing object is forbidden). Negative test, three attempts: the first two appended the temp row through a PowerShell double-quoted string, where `` `3 `` is an octal escape (ETX) - the test row itself was polluted and the rail never saw a hash (the t32 lesson biting the test harness); the third attempt wrote the row single-quoted with literal backticks, the tool failed loudly (``t34 rail: registered negative hash 3d5b4ea resolves in repo``, exit 1) before writing anything, the row was deleted, a rescan verified zero residue, and the rerun returned the normal PASS/FAIL/nonRepo/negative values. **A negative test written through double-quoted strings proves nothing - write test fixtures single-quoted.**')
 $md.Add('')
-$md.Add('## 9. Lessons from consecutive misjudgments (the same family, seven faces)')
+$selfShare = "$([math]::Round(100 * $faceHex.self / [math]::Max(1,$claims.Count)))% ($($faceHex.self) of $($claims.Count), scan-set口径; note AUDIT-refs/README.md itself is excluded from the walk as tool output)"
+$md.Add('- **t36 (dual-face split + STALE-ROW; evidence-audit line closing card)**: the scan set now splits into two faces - **external** (对外声称: docs/, android/, engine/, other evidence READMEs) and **self** (审计链自产物: this README + audit-refs.json, BOARD-CHECK 4 files, DEVICE-CHECKLIST cite-report). Judgment standard UNCHANGED - the self face is checked identically, no file leaves the scan set; only the counts split. Every run now auto-produces the 77% observation as numbers instead of the captain hand-counting it (t34 measured: of 1371 hex-shaped tokens in tracked md, AUDIT-refs/README.md holds 685 + board-snapshot-t31.md 375 = 77%; this run: self = ' + $selfShare + '). The report header and the [audit] line print total/external/self three lines, each with its own invariant. **STALE-ROW fix (captain-found)**: cross-check-run.ps1 asserted the run registry LATEST row with no version anchoring - a round that forgets to add a row silently compares against the previous round (t35 itself added no row, so it checked t34''s row). Now every regenerate must add a registry row AND the checker asserts the row''s tool version == the current tool marker (' + $toolVersion + '), failing as STALE-ROW - a second, distinct failure mode from mismatch. Negative tests (three截, single-quote-written): **TEST 1 - flip one §7 number (hex 535 -> 534)**: CROSSCHECK=FAIL / mismatch  hex : board=534 audit=535 / EXIT=1. **TEST 2 - version column t36 -> t35**: STALE-ROW / registry latest row tool version: t35 ; current tool marker: t36 / EXIT=1. **TEST 3 - -SelfTest (in-memory flip) then restore**: SelfTest: flipped hex in memory only / CROSSCHECK=FAIL / mismatch  hex : board=536 audit=535 / EXIT=1; after restore: CROSSCHECK=OK (files 321 / refs 480 / hex 535 / PASS 508 / FAIL 0 / nonRepo 22 / negative 5, tool row=t36 marker=t36 anchored) / EXIT=0. All three截 fired their distinct failure mode; the file was restored byte-identical after TEST 3 (git diff clean on BOARD-CHECK/README.md except the intended t36 row + note).** **Closing declaration: the audit chain has reached usable state - resolvability, line-number back-trace, byte gates, exemption safety rail, cross-piece consistency, and dual-face counts are all machine-enforced. This is the last audit-of-audit card; further work moves to the delivery line (T103/U-3).**')
+$md.Add('')
+$md.Add('## 9. Lessons from consecutive misjudgments (the same family, eight faces)')
 $md.Add('')
 $md.Add('1. **t16 -> t18: real defect judged a false positive.** The first audit called four genuinely unresolvable hash rows FAIL; t18 reclassified them as upstream Node commit / file SHA-1 by adjacent label. Lesson: a high-confidence verdict without reading the surrounding context can wrongly condemn a real defect - always check what the label actually says before FAIL.')
 $md.Add('2. **t19: real repo commit downgraded as upstream.** The label-first classifier exempted repo@1e0e26a / repo@9fc18f3 because the same line mentioned Node v24.22.3. Lesson: order matters - run the git check FIRST; a resolvable hash is a repo PASS no matter what label sits beside it; only unresolvable hashes get downgraded by label.')
@@ -553,8 +597,9 @@ $md.Add('4. **t21 -> t23: non-git identifiers misread as commits.** The widened 
 $md.Add('5. **t23 (root cause of the f826020 slip): script-file literals vs parser encoding.** The classifier''s Chinese label regex (the upstream label literal) never matched anything because PowerShell 5.1 parses a BOM-less .ps1 as ANSI; the upstream-labelled `f826020` therefore fell through to repo FAIL. Lesson: **build non-ASCII test literals from codepoints inside the script** - encoding assumptions are a hidden input-coverage hole exactly like face 3.')
 $md.Add('6. **t23 -> t24: a downgrade heuristic bypassing the parser.** The pure-decimal exclusion exempted decimal-shaped runs from rev-parse BEFORE the parser ran, so `1637829` - a real commit - was classified "decimal build number, not a repo commit claim"; any other miswritten decimal-shaped short hash (e.g. `1637828`) would have been exempted the same way: face 3 reborn with a different trigger. Lesson: **a downgrade heuristic must never bypass the parser - resolvable means repo PASS; only unresolvable claims fall to label heuristics.** Order is the safety rail, not a formality.')
 $md.Add('7. **t31 -> t32: tool blind spot - control characters.** Both audit tools asserted U+FFFD/mojibake but never scanned C0 control bytes, so five polluted lines (and the generated ``02adc56`` NUL) sat inside committed evidence that the tools themselves pronounced clean - the ``AUDIT-refs/README.md`` L573 "re-verified free of U+FFFD" line was true within its own check surface and still missed the defect. Lesson: **a gate that checks only the failure modes it was built for certifies only those; enumerate the byte-level failure surface (C0/DEL/FFFD) explicitly.** Writing discipline is part of the input surface: escape-sensitive literals must not pass through double-quoted strings.')
+$md.Add('8. **t35 -> t36: unbound selection surface - "the latest row".** cross-check-run.ps1 asserted the run registry''s LATEST row without version anchoring: a round that forgets to add a row silently compares against the PREVIOUS round''s row (t35 itself added no row, so it checked t34''s numbers - coincidentally equal = silent pass, not equal = a mislabelled mismatch). Same family as t33/t34 exemption pollution: **an unqualified choice surface ("latest") defaults to including what it should not.** Fix: every regenerate adds a registry row AND the checker anchors the row to the tool version marker, failing as STALE-ROW. Lesson: any "latest / most recent" selector must be anchored to something that changes every round (version, timestamp); otherwise it is a silent comparison against stale data.')
 $md.Add('')
-$md.Add('Common root cause: each round''s tool validated a *subset* of what humans actually write, then reported confidence over that subset. Fix = widen the input surface to the real writing habits (7-40 hex, bare and table forms, decimal-excluded, codepoint literals, control-char-free bytes), verify before classifying, and let the numbers fall where they fall.')
+$md.Add('Common root cause: each round''s tool validated a *subset* of what humans actually write, then reported confidence over that subset. Fix = widen the input surface to the real writing habits (7-40 hex, bare and table forms, decimal-excluded, codepoint literals, control-char-free bytes, version-anchored selectors), verify before classifying, and let the numbers fall where they fall.')
 $md.Add('**Standing rule for every audit card: before any new FAIL enters the ledger, read the original text of the cited line.** Misclassification does not just miss defects - it manufactures them, and a defect list with fabricated entries is worse than no list.')
 $md.Add('')
 $md.Add('## 10. Conclusions & next steps')
@@ -563,6 +608,7 @@ $md.Add('- t18 fixed the classifier (hash claim types, full-path line claims, D-
 $md.Add('- **t19 fixed the classifier order** (cat-file first, label downgrade only when unresolvable): repo@1e0e26a / repo@9fc18f3 in S-2-EMU/README.md:7 are back to repo PASS rows; ' + ([char]0x00A7 + '4') + ' FAIL count stays 0 because no genuinely unresolvable repo claim exists - the t16 FAILs were upstream/checksum values all along.')
 $md.Add('- P1 items go to captain for a fix card; P2/P3 and other-line items are registered only, not touched.')
 $md.Add('- Others uncommitted files (`engine/build-libnode.sh`, `spike/evidence/T001-L/`, `T102-REAL/`, `spike/tools/assemble-engine-flat.py`, `spike/evidence/S-2-EMU/0X-*`, `docs/M1-readiness.md`) were neither added nor reverted; audit is read-only.')
+$md.Add('- **t36 closing declaration (evidence-audit line, card 9 of 9): the audit chain has reached usable state - resolvability (git cat-file), line-number back-trace, byte gates (C0/DEL/FFFD), exemption safety rail (registered hashes must not resolve), cross-piece consistency (cross-check-run.ps1 + STALE-ROW), and dual-face counts (external vs self, per-face invariants) are all machine-enforced. No further audit-of-audit cards; remaining work moves to the delivery line (T103 / U-2 / U-3).**')
 $md.Add('- Machine-readable detail: `audit-refs.json` (same directory).')
 $md.Add('')
 
@@ -578,12 +624,17 @@ $negN = $hashNeg.Count
 
 $jPath = @{ total = $pathRefs.Count; present = $present; crossTree = $crossTree.Count; pseudo = $pseudo.Count; missing = $missing.Count }
 $jHash = @{ total = $claims.Count; repoChecked = $hashResults.Count; pass = $passN; fail = $failN; nonRepo = $nonRepoN; negative = $negN; invariant = ($passN + $failN + $nonRepoN + $negN -eq $claims.Count) }
+$jFaces = @{
+  external = @{ files = $faceFiles.external; refs = $faceRefs.external; hex = $faceHex.external; pass = $facePass.external; fail = $faceFail.external; nonRepo = $faceNonRepo.external; negative = $faceNeg.external; invariant = ($facePass.external + $faceFail.external + $faceNonRepo.external + $faceNeg.external -eq $faceHex.external) }
+  self = @{ files = $faceFiles.self; refs = $faceRefs.self; hex = $faceHex.self; pass = $facePass.self; fail = $faceFail.self; nonRepo = $faceNonRepo.self; negative = $faceNeg.self; invariant = ($facePass.self + $faceFail.self + $faceNonRepo.self + $faceNeg.self -eq $faceHex.self) }
+}
 $jLine = @{ numeric = $lineResults.Count; numericFail = $lineFail.Count; sectionD = $secClaims.Count }
 $json = [ordered]@{
   generatedAt = (Get-Date).ToUniversalTime().ToString('o')
   filesScanned = $files.Count
   pathRefs = $jPath
   hashClaims = $jHash
+  faces = $jFaces
   lineClaims = $jLine
   missing = @($missing | ForEach-Object { [ordered]@{ ref = $_.ref; sites = $_.sites; type = $_.type; prio = $_.prio; owner = $_.owner; fix = $_.fix } })
   crossTree = @($crossTree | ForEach-Object { [ordered]@{ ref = $_.ref; sites = $_.sites } })
@@ -604,5 +655,5 @@ foreach ($art in @('README.md', 'audit-refs.json')) {
 Write-Host "[audit] ctrl=$ctrlCount"
 if ($ctrlCount -gt 0) { throw "t32 gate: control chars / U+FFFD present in own report artifacts ($ctrlCount)" }
 
-Write-Host "[audit] mode=$(if ($All) {'all'} else {'tracked'}) files=$($files.Count) refs=$($pathRefs.Count) present=$present cross=$($crossTree.Count) pseudo=$($pseudo.Count) missing=$($missing.Count) hex=$($claims.Count) PASS=$passN FAIL=$failN nonRepo=$nonRepoN negative=$negN (sum=$($passN + $failN + $nonRepoN + $negN)) repoChecked=$($hashResults.Count) lineClaims=$($lineResults.Count) fail=$($lineFail.Count) secD=$($secClaims.Count)"
+Write-Host "[audit] mode=$(if ($All) {'all'} else {'tracked'}) files=$($files.Count) (ext $($faceFiles.external)/self $($faceFiles.self)) refs=$($pathRefs.Count) (ext $($faceRefs.external)/self $($faceRefs.self)) present=$present cross=$($crossTree.Count) pseudo=$($pseudo.Count) missing=$($missing.Count) hex=$($claims.Count) (ext $($faceHex.external)/self $($faceHex.self)) PASS=$passN (ext $($facePass.external)/self $($facePass.self)) FAIL=$failN nonRepo=$nonRepoN negative=$negN (sum=$($passN + $failN + $nonRepoN + $negN)) repoChecked=$($hashResults.Count) lineClaims=$($lineResults.Count) fail=$($lineFail.Count) secD=$($secClaims.Count) tool=$toolVersion"
 Write-Host "[audit] P1=$($p1.Count) P2=$($p2.Count) P3=$($p3.Count)"

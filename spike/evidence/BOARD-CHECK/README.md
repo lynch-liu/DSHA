@@ -168,6 +168,9 @@ t31 重跑 audit.ps1 的数字与队长跑次（files=347/hex=141/fail=0）大�
 | **t33 本轮 tracked** | **tracked（默认，git ls-files）** | **320** | **472** | **509** ⚠️ | **0** | **22** | **35** | **80 (31)** | **0** | audit.ps1 t33（param -All + negative 登记） |
 | **t33 本轮 all** | **all（-All 开关）** | **351** | **473** | **509** ⚠️ | **0** | **22** | **35** | **80 (31)** | **0** | 同上 |
 | **t34 本轮 tracked** | **tracked（默认，git ls-files）** | **321** | **480** | **535** | **508** | **0** | **22** | **5** | **95 (35)** | **0** | audit.ps1 t34（表格列读取 + PASS 扣 negative + 安全栅） |
+| **t36 本轮 tracked** | **tracked（默认，git ls-files）** | **321** | **480** | **535** | **508** | **0** | **22** | **5** | **95 (35)** | **0** | audit.ps1 t36（dual-face 分面 total/external/self + STALE-ROW 版本锚定 + tool 标记） |
+
+> **t36 分面注（④）**：t33/t34 行为全量口径（不分面）；t36 起报告头部与 [audit] 行按 **total / external / self** 三行分面计数，每面六项各自等式成立（判定标准未降，self 面照旧实校）。本轮：external hex 122 = PASS 117 / FAIL 0 + nonRepo 5 + negative 0；self hex 413 = PASS 391 / FAIL 0 + nonRepo 17 + negative 5（self 占扫描集 hex 声称 77.2%，与 t34 人工实测的 77% 原始 token 占比同量级、口径不同）。
 
 > **t35 更正（本行原值）**：t34 入库时此行写 `hex 506 / PASS 506 / negative 4`、等式断言 `506+0+22+4 = 532`；同轮入库报告 `AUDIT-refs/README.md` 头部为 `535 = PASS 508 / FAIL 0 + nonRepo 22 + negative 5`（队长 12:44 亲跑复现一致）。**两份入库件对同一次跑次给了两套数**——根因是 §8 正文自引用新增 3 个 hex 提及前的中间跑次值（t34 验收 ⑤ 已述，未回头改表）。已按最终跑次更正为 535/508/5，等式 `508+0+22+5=535`。t33 两行未覆写（⚠️ 注保留）。
 
