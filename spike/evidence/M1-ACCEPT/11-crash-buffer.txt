@@ -1,0 +1,5 @@
+﻿12-24 02:58:48.904  2816  5768 I am_proc_died: [0,16009,com.oplus.deepthinker:worker,0,19]
+12-24 03:02:32.269  2816  3011 I am_proc_died: [0,6304,com.oneplus.gallery,995,19]
+12-24 03:09:13.185  2816  5768 I am_proc_died: [0,9719,com.uneed.yuni:camera,905,19]
+12-24 03:09:17.509  2816  5768 I am_proc_died: [0,18826,com.google.android.apps.photos,935,19]
+12-24 03:09:20.233  2816  4823 I am_proc_died: [0,14531,com.oplus.romupdate,0,10]

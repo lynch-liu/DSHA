@@ -1,0 +1,29 @@
+﻿12-24 02:53:39.433 14625 14726 I EngineService: engine dir=/data/data/com.dsh.shell/files/engine-9f50cf8af01c60d7
+12-24 02:53:39.434 14625 14726 D nativeloader: Load /data/app/~~_aqCO_eXeon-CQFmSc-6nA==/com.dsh.shell-6F1UOuLtdBLv5OB5Pi-b7Q==/lib/arm64/libdshshell.so using class loader ns clns-4 (caller=/data/app/~~_aqCO_eXeon-CQFmSc-6nA==/com.dsh.shell-6F1UOuLtdBLv5OB5Pi-b7Q==/base.apk): ok
+12-24 02:53:39.467 14625 14726 I DSHSHELL: engine started: libnode=/data/app/~~_aqCO_eXeon-CQFmSc-6nA==/com.dsh.shell-6F1UOuLtdBLv5OB5Pi-b7Q==/lib/arm64/libnode.so engineDir=/data/data/com.dsh.shell/files/engine-9f50cf8af01c60d7 dshHome=/data/user/0/com.dsh.shell/files/dsh-home bridgeFd=181
+12-24 02:53:38.805 14625 14625 I WebViewFactory: Loading com.google.android.webview version 159.0.8154.107 (code 815410703)
+12-24 02:53:38.811 14625 14625 D nativeloader: Configuring clns-5 for other apk /apex/com.android.extservices/javalib/android.ext.adservices.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/lib/arm64:/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-24 02:53:38.814 14625 14625 D nativeloader: Configuring clns-6 for other apk /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/lib/arm64:/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-24 02:53:38.841 14625 14625 D nativeloader: Load /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!/lib/arm64-v8a/libwebviewchromium.so using class loader ns clns-6 (caller=/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk): ok
+12-24 02:53:38.842 14625 14625 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-6 (caller=/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk): ok
+12-24 02:53:38.846 14625 14664 E chromium: [1224/025338.845629:ERROR:android_webview/browser/variations/variations_seed_loader.cc:36] Seed missing signature.
+12-24 02:53:38.878 18424 18424 I webview_zygote: PreZygoteFork(): stray_non_movable_objects_.size() = 7
+12-24 02:53:38.889 14625 14625 I com.dsh.shell: hiddenapi: Accessing hidden field Landroid/content/pm/ApplicationInfo;->primaryCpuAbi:Ljava/lang/String; (runtime_flags=0, domain=platform, api=unsupported) from Lorg/chromium/android_webview/SystemStateUtil; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-24 02:53:38.901  2816  2854 I ActivityManager: Start proc 14668:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i159 for  {com.dsh.shell/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 02:53:38.916 14625 14686 W chromium: [WARNING:net/dns/dns_config_service_android.cc:69] Failed to read DnsConfig.
+12-24 02:53:38.954 14668 14668 I cr_WebViewApkApp: version= (815410703) minSdkVersion=29 processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 splits=<none>
+12-24 02:53:39.433 14625 14726 I EngineService: engine dir=/data/data/com.dsh.shell/files/engine-9f50cf8af01c60d7
+12-24 02:53:39.434 14625 14726 D nativeloader: Load /data/app/~~_aqCO_eXeon-CQFmSc-6nA==/com.dsh.shell-6F1UOuLtdBLv5OB5Pi-b7Q==/lib/arm64/libdshshell.so using class loader ns clns-4 (caller=/data/app/~~_aqCO_eXeon-CQFmSc-6nA==/com.dsh.shell-6F1UOuLtdBLv5OB5Pi-b7Q==/base.apk): ok
+12-24 02:53:39.467 14625 14726 I DSHSHELL: engine started: libnode=/data/app/~~_aqCO_eXeon-CQFmSc-6nA==/com.dsh.shell-6F1UOuLtdBLv5OB5Pi-b7Q==/lib/arm64/libnode.so engineDir=/data/data/com.dsh.shell/files/engine-9f50cf8af01c60d7 dshHome=/data/user/0/com.dsh.shell/files/dsh-home bridgeFd=181
+12-24 02:53:39.587 14625 14748 I ControlChannel: control: ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-9f50cf8af01c60d7/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+12-24 02:53:42.104 14625 14748 I ControlChannel: control: dsh: warning: 1 entry did not activate
+12-24 02:53:42.105 14625 14748 I ControlChannel: control: permission (@deepseek-ai/dsh-permission-presets): pending (waiting for service: shell)
+12-24 02:53:42.106 14625 14748 I ControlChannel: control: dsh web: http://127.0.0.1:39167/?token=tKeOG4SM324vzMUHnN6ssPl1Ym0xnwOLupjBjn10teo
+12-24 02:53:42.108 14625 14748 I ControlChannel: fallback listen from stdout: port=39167 entryUrl=http://127.0.0.1:39167/?token=tKeOG4SM324vzMUHnN6ssPl1Ym0xnwOLupjBjn10teo
+12-24 02:53:42.108 14625 14748 I EngineService: engine listening http://127.0.0.1:39167 entryUrl=http://127.0.0.1:39167/?token=tKeOG4SM324vzMUHnN6ssPl1Ym0xnwOLupjBjn10teo
+12-24 02:53:42.115 14625 14625 I ShellActivity: webview loadUrl: http://127.0.0.1:39167/?token=tKeOG4SM324vzMUHnN6ssPl1Ym0xnwOLupjBjn10teo
+12-24 02:53:42.131 14668 14705 W chromium: [WARNING:content/app/android/content_main_android.cc:82] android_setCpu already initialized
+12-24 02:53:42.157 14668 14774 I chromium: [INFO:third_party/skia/src/ports/SkFontMgr_android_parser.cpp:727] [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+12-24 02:53:42.157 14668 14774 I chromium: 
+12-24 02:53:42.448 14625 14625 I ShellActivity: webview nav: http://127.0.0.1:39167/
+12-24 02:53:43.596 14625 14625 I ShellActivity: webview page finished: http://127.0.0.1:39167/

@@ -1,0 +1,12 @@
+﻿# 权限矩阵（t31 机器可采口径）
+# 壳 APK manifest 声明 4 项；14 项 PermissionCatalog 原生权限页属 T109（dev 桥未建），交互目检移交设备持有者
+# 证据时间: 2026-12-24 03:13
+android.permission.INTERNET => android.permission.INTERNET
+android.permission.FOREGROUND_SERVICE => android.permission.FOREGROUND_SERVICE
+android.permission.FOREGROUND_SERVICE_SPECIAL_USE => android.permission.FOREGROUND_SERVICE_SPECIAL_USE
+android.permission.POST_NOTIFICATIONS => android.permission.POST_NOTIFICATIONS
+
+# FGS 通知（T112 specialUse）实际显示检查:
+NotificationRecord(0x0490f815: pkg=com.oplus.battery user=UserHandle{0} id=17 tag=com.google.android.apps.youtube.music importance=4 key=0|com.oplus.battery|17|com.google.android.apps.youtube.music|1000: Notification(channel=PowerConsumptionOptimizationChannel shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x0 color=0x00000000 actions=1 vis=PRIVATE))
+NotificationRecord(0x05960091: pkg=com.oplus.battery user=UserHandle{-1} id=17 tag=com.google.android.apps.photos importance=4 key=-1|com.oplus.battery|17|com.google.android.apps.photos|1000: Notification(channel=PowerConsumptionOptimizationChannel shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x0 color=0x00000000 actions=1 vis=PRIVATE))
+NotificationRecord(0x010914cd: pkg=com.dsh.shell user=UserHandle{0} id=1 tag=null importance=2 key=0|com.dsh.shell|1|null|10301: Notification(channel=engine shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x62 color=0x00000000 vis=PRIVATE))

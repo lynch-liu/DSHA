@@ -1,0 +1,27 @@
+﻿12-24 02:56:48.945 16081 16159 I EngineInstaller: engine.zip sha256=9f50cf8af01c60d7444404b4b41e0a634cf0f77ab2f98f4eaf90e4b4dc2beced sha16=9f50cf8af01c60d7
+12-24 02:56:49.531 16081 16159 I EngineInstaller: unpack progress 2000 entries
+12-24 02:56:50.116 16081 16159 I EngineInstaller: unpack progress 4000 entries
+12-24 02:56:50.964 16081 16159 I EngineInstaller: unpack progress 6000 entries
+12-24 02:56:51.461 16081 16159 I EngineInstaller: unpack progress 8000 entries
+12-24 02:56:51.958 16081 16159 I EngineInstaller: unpack progress 10000 entries
+12-24 02:56:52.458 16081 16159 I EngineInstaller: unpack progress 12000 entries
+12-24 02:56:52.887 16081 16159 I EngineInstaller: unpack progress 14000 entries
+12-24 02:56:53.304 16081 16159 I EngineInstaller: unpack progress 16000 entries
+12-24 02:56:54.848 16081 16159 I EngineInstaller: unpacked 16598 entries in 5900 ms
+12-24 02:56:55.042 16081 16159 I EngineInstaller: gc: removing engine-staging
+12-24 02:56:55.042 16081 16159 I EngineInstaller: installed files/engine/9f50cf8af01c60d7
+12-24 02:56:55.042 16081 16159 I EngineInstaller: install wall=6269 ms
+12-24 02:56:55.253 16081 16196 I EngineService: engine dir=/data/data/com.dsh.shell/files/engine-9f50cf8af01c60d7
+12-24 02:56:55.256 16081 16196 D nativeloader: Load /data/app/~~6Ljqm-eUS2BoZtFMAw7VQg==/com.dsh.shell-hDPAR0fhoKV709wMDliVkw==/lib/arm64/libdshshell.so using class loader ns clns-4 (caller=/data/app/~~6Ljqm-eUS2BoZtFMAw7VQg==/com.dsh.shell-hDPAR0fhoKV709wMDliVkw==/base.apk): ok
+12-24 02:56:55.294 16081 16196 I EngineInstaller: DSH_HOME migrated -> /data/user/0/com.dsh.shell/files/dsh-home
+12-24 02:56:55.315 16081 16196 I DSHSHELL: engine started: libnode=/data/app/~~6Ljqm-eUS2BoZtFMAw7VQg==/com.dsh.shell-hDPAR0fhoKV709wMDliVkw==/lib/arm64/libnode.so engineDir=/data/data/com.dsh.shell/files/engine-9f50cf8af01c60d7 dshHome=/data/user/0/com.dsh.shell/files/dsh-home bridgeFd=180
+12-24 02:56:55.436 16081 16199 I ControlChannel: control: ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-9f50cf8af01c60d7/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+12-24 02:56:57.902 16081 16199 I ControlChannel: control: dsh: warning: 1 entry did not activate
+12-24 02:56:57.902 16081 16199 I ControlChannel: control: permission (@deepseek-ai/dsh-permission-presets): pending (waiting for service: shell)
+12-24 02:56:57.904 16081 16199 I ControlChannel: control: dsh web: http://127.0.0.1:39251/?token=IvNriiQaHD6nAO3W1-BZulm1QGVPVJHyhzKEgHmiBow
+12-24 02:56:57.904 16081 16199 I ControlChannel: fallback listen from stdout: port=39251 entryUrl=http://127.0.0.1:39251/?token=IvNriiQaHD6nAO3W1-BZulm1QGVPVJHyhzKEgHmiBow
+12-24 02:56:57.904 16081 16199 I EngineService: engine listening http://127.0.0.1:39251 entryUrl=http://127.0.0.1:39251/?token=IvNriiQaHD6nAO3W1-BZulm1QGVPVJHyhzKEgHmiBow
+12-24 02:56:57.907 16081 16081 I ShellActivity: listen broadcast entryUrl=http://127.0.0.1:39251/?token=IvNriiQaHD6nAO3W1-BZulm1QGVPVJHyhzKEgHmiBow
+12-24 02:56:57.912 16081 16081 I ShellActivity: webview loadUrl: http://127.0.0.1:39251/?token=IvNriiQaHD6nAO3W1-BZulm1QGVPVJHyhzKEgHmiBow
+12-24 02:56:58.242 16081 16081 I ShellActivity: webview nav: http://127.0.0.1:39251/
+12-24 02:56:59.483 16081 16081 I ShellActivity: webview page finished: http://127.0.0.1:39251/
