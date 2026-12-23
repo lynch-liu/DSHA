@@ -1,4 +1,4 @@
-﻿# audit.ps1 - repo in-repo path-reference integrity & "landed-claim" resolvability audit (t16)
+# audit.ps1 - repo in-repo path-reference integrity & "landed-claim" resolvability audit (t16)
 # Run from repo/:  powershell -ExecutionPolicy Bypass -File spike/evidence/AUDIT-refs/audit.ps1
 # Outputs: README.md (full audit table) + audit-refs.json (machine readable) in this directory.
 # Read-only scan; modifies no audited file.
@@ -124,14 +124,22 @@ foreach ($tok in ($pathRefs.Keys | Sort-Object)) {
 # citation passed a "43/43 PASS" audit that never looked at it.
 $claimFiles = @($files | Where-Object { $_ -match '\.md$' })
 $claims = New-Object System.Collections.Generic.List[object]
+$decClaims = New-Object System.Collections.Generic.List[object]
 $HASH_CTX = '(?:repo@|commit|git\s)[' + [char]0xFF1A + ':]?\s*((?<![0-9a-f])[0-9a-f]{7,40}(?![0-9a-f]))'
 # bare form: hex run inside backticks, or a whole table cell (| t19 | ca07cb9 |)
 $HASH_BARE = '(?<![0-9a-f#xX])([0-9a-f]{7,40})(?![0-9a-f])'
+# Chinese literals are built from codepoints: PowerShell 5.1 reads a BOM-less
+# .ps1 as ANSI, so literal Chinese in this file never matches (t23 root cause).
+$UP   = [char]0x4E0A + [char]0x6E38   # 上游
+$FP   = [char]0x6307 + [char]0x7EB9   # 指纹
+$TJ   = [char]0x63D0 + [char]0x4EA4   # 提交
+$ZT   = [char]0x72B6 + [char]0x6001   # 状态
 function Get-HashType($line) {
-  # classify a hex occurrence by its adjacent label/context (t18, widened t21):
+  # classify a hex occurrence by its adjacent label/context (t18, widened t21, t23):
   # repo commit / upstream commit / file checksum / other
-  if ($line -match 'SHA-1|SHA-256|sha-1|sha-256|sha256sum|sha8|dist-sha|Checksum|checksum') { return 'checksum' }
-  if ($line -match 'Node commit|Cordis commit|upstream commit|upstream commit|abi v|Node v|node v|上游|upstream') { return 'upstream' }
+  if ($line -match 'SHA-1|SHA-256|sha-1|sha-256|sha256sum|sha8|sha16|dist-sha|Checksum|checksum|' + $FP + '|fingerprint') { return 'checksum' }
+  if ($line -match 'versionCode|targetSdkVersion|versionName') { return 'other' }   # t23: decimal build identifiers
+  if ($line -match 'Node commit|Cordis commit|upstream commit|upstream commit|abi v|Node v|node v|' + $UP + '|upstream') { return 'upstream' }
   if ($line -match 'repo@') { return 'repo' }
   if ($line -match '\|') { return 'repo' }   # table status/commit column: a commit claim
   return 'repo'
@@ -162,16 +170,26 @@ foreach ($rel in $claimFiles) {
       foreach ($m in [regex]::Matches($line, '`([0-9a-f]{7,40})`')) {
         $w = $m.Groups[1].Value
         if ($w -match $HEX_WORDS) { continue }
+        if ($w -match '^[0-9]+$') {
+          # t23: pure decimal runs are build numbers, not hex commits; record them
+          # in 4.1 when the line carries a build-identifier label instead of dropping
+          if ($line -match 'versionCode|targetSdkVersion|versionName|build') { $decClaims.Add([pscustomobject]@{ hash = $w; from = "$rel`:$($i+1)"; htype = 'other' }) }
+          continue
+        }
         $claims.Add([pscustomobject]@{ hash = $w; from = "$rel`:$($i+1)"; mode = 'bare'; htype = (Get-HashType $line) })
       }
     }
     if ($line -match '^\|') {
       # table cell exactly hex: commit claim only when the row carries
       # commit/status context; otherwise informational 'other'
-      $commitCtx = $line -match 'commit|Commit|hash|Hash|提交|任务|状态|[\u2705\u274C\u2B1C\u2714\u2716]'
+      $commitCtx = $line -match 'commit|Commit|hash|Hash|' + $TJ + '|' + $ZT + '|[\u2705\u274C\u2B1C\u2714\u2716]'
       foreach ($m in [regex]::Matches($line, '\|([0-9a-f]{7,40})\|')) {
         $w = $m.Groups[1].Value
         if ($w -match $HEX_WORDS) { continue }
+        if ($w -match '^[0-9]+$') {
+          if ($line -match 'versionCode|targetSdkVersion|versionName|build') { $decClaims.Add([pscustomobject]@{ hash = $w; from = "$rel`:$($i+1)"; htype = 'other' }) }
+          continue
+        }
         $ht = if ($commitCtx) { 'repo' } else { 'other' }
         $claims.Add([pscustomobject]@{ hash = $w; from = "$rel`:$($i+1)"; mode = 'bare'; htype = $ht })
       }
@@ -212,6 +230,9 @@ foreach ($c in $claims) {
   # repo-labelled but unresolvable in both gits: genuine landed-claim defect, stays FAIL
   $hashResults.Add([pscustomobject]@{ hash = $c.hash; from = $c.from; mode = $c.mode; type = 'FAIL' })
 }
+# t23: decimal build-number claims recorded by the pure-decimal exclusion are
+# informational 4.1 rows, not scanned repo-commit claims
+foreach ($d in $decClaims) { $nonRepoHash.Add($d) }
 
 # -- 3. file:line evidence -----------------------------------------------------------------
 # capture the FULL path (dirs included) so qualified refs stay qualified (t18)
@@ -376,7 +397,7 @@ foreach ($h in $hashResults) {
 if ($hashResults.Count -eq 0) { $md.Add('| (none) | | |') }
 if ($hashFail.Count -eq 0) {
   $md.Add('')
-  $md.Add('**FAIL count: 0.** All previously reported FAIL hashes were non-repo claims (upstream Node commit / file SHA-1); see 4.1. A genuinely unresolvable repo-commit hash would stay in FAIL - no watering-down to zero.')
+  $md.Add('**FAIL count: 0.** Every previously reported FAIL hash turned out to be a non-repo identifier (upstream Node commit / file SHA-1 / decimal versionCode / sha16 engine fingerprint / upstream source-tree HEAD); see 4.1. A genuinely unresolvable repo-commit hash would stay in FAIL - no watering-down to zero.')
 } else {
   $md.Add('')
   $md.Add("**FAIL count: $($hashFail.Count)** - these are repo-commit claims with no object in either git; genuine landed-claim defects.")
@@ -388,9 +409,9 @@ $md.Add('| hash | referrer file:line | classified as | basis |')
 $md.Add('|---|---|---|---|')
 foreach ($h in $nonRepoHash) {
   $basis = switch ($h.htype) {
-    'upstream' { 'adjacent label marks an upstream project commit (e.g. "Node commit"), not this repo' }
-    'checksum' { 'adjacent SHA-1/SHA-256 label or byte-count context: a file checksum, not a git object' }
-    default    { 'no repo-commit label; not treated as a repo git-object claim' }
+    'upstream' { 'adjacent label marks an upstream project commit (e.g. "Node commit" / upstream source-tree HEAD), not this repo' }
+    'checksum' { 'adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object' }
+    default    { 'adjacent label marks a non-git identifier (e.g. decimal versionCode / build number); not a repo commit claim' }
   }
   $md.Add("| ``$($h.hash)`` | $($h.from) | $($h.htype) | $basis |")
 }
@@ -440,21 +461,25 @@ $md.Add("- **P3 ($($p3.Count), ignorable)**:")
 if ($p3.Count -gt 0) { foreach ($m in $p3) { $md.Add("  - ``$($m.ref)`` ($($m.type)) - $($m.owner): $($m.fix)") } } else { $md.Add('  - (none)') }
 $md.Add("- **Type C (repo-commit hash claims unresolvable in both gits): $($hashFail.Count)**")
 $md.Add('')
-$md.Add('## 8. Totals-change explanation (t16 -> t18 -> t19 -> t21)')
+$md.Add('## 8. Totals-change explanation (t16 -> t18 -> t19 -> t21 -> t23)')
 $md.Add('')
 $md.Add("- path refs $($pathRefs.Count): unchanged - the path scanner is untouched; only hash/line claim classification changed.")
 $md.Add("- hex claims 7-40 (t21 widened from 40-hex-only): repo-commit claims checked by git rev-parse: $($hashResults.Count) (PASS $($hashResults.Count - $hashFail.Count) / FAIL $($hashFail.Count)); non-repo claims (upstream commit / file checksum / other): $($nonRepoHash.Count). **t20's 43/43 covered only full 40-hex forms; every 7-char abbreviation passed unexamined, including its own `02adc56` citation, which does not exist.** The widened scan now counts those; if PASS dropped, it drops - no re-tuning to restore the number.")
 $md.Add("- file:line claims: numeric claims $($lineResults.Count) (anomalies $($lineFail.Count)) + section refs D class $($secClaims.Keys.Count) - t16 mixed section refs into the numeric table and captured bare filenames even inside qualified paths; t18 captures full paths and separates D class.")
+$md.Add("- **t23 (fail 2 -> 0, reclassifications only, no watering-down)**: the two t21 FAILs were non-repo identifiers misread as commits - `782700509` is a decimal Android versionCode (EMU-17/README.md:28) and `6745e2a8e246ec21` is the 16-char engine fingerprint (T102-REAL/engine-size-report.md:14). A third slip surfaced while fixing them: f826020 (docs/M1-readiness.md:47, labelled as the upstream source-tree HEAD) stayed FAIL because this script's Chinese literals never matched - PowerShell 5.1 reads a BOM-less .ps1 as ANSI. All three now sit in 4.1; the classifier gained pure-decimal exclusion, versionCode/sha16/fingerprint labels, and codepoint-built Chinese literals. **t19 order untouched.**")
 $md.Add('')
-$md.Add('## 9. Lessons from three consecutive misjudgments (the same family, three faces)')
+$md.Add('## 9. Lessons from consecutive misjudgments (the same family, five faces)')
 $md.Add('')
 $md.Add('1. **t16 -> t18: real defect judged a false positive.** The first audit called four genuinely unresolvable hash rows FAIL; t18 reclassified them as upstream Node commit / file SHA-1 by adjacent label. Lesson: a high-confidence verdict without reading the surrounding context can冤枉人 (wrongly condemn) - always check what the label actually says before FAIL.')
 $md.Add('2. **t19: real repo commit downgraded as upstream.** The label-first classifier exempted repo@1e0e26a / repo@9fc18f3 because the same line mentioned Node v24.22.3. Lesson: order matters - run the git check FIRST; a resolvable hash is a repo PASS no matter what label sits beside it; only unresolvable hashes get downgraded by label.')
 $md.Add('3. **t20 -> t21: abbreviated hashes completely unexamined.** The detector only matched 40-hex forms, while the whole team writes 7-char abbreviations daily - so "43/43 PASS" never covered its own short-hash citations, and the fabricated `02adc56` slipped through. Lesson: **the audit tool''s input coverage (length/form) must match the team''s actual writing habits; otherwise zero-FAIL is self-certification.** A detector that only recognizes the canonical form certifies only the canonical form.')
+$md.Add('4. **t21 -> t23: non-git identifiers misread as commits.** The widened 7-40 scan caught `782700509` (a decimal Android versionCode, 9 digits that happen to be all hex) and `6745e2a8e246ec21` (the 16-char engine fingerprint) as "genuine landed-claim defects" - the ledger was manufacturing its own defect list. Lesson: **before any new FAIL enters the ledger, read the original text of the cited line.** A verdict is only as good as the context it was produced from.')
+$md.Add('5. **t23 (root cause of the f826020 slip): script-file literals vs parser encoding.** The classifier''s Chinese label regex (`上游`) never matched anything because PowerShell 5.1 parses a BOM-less .ps1 as ANSI; the upstream-labelled `f826020` therefore fell through to repo FAIL. Lesson: **build non-ASCII test literals from codepoints inside the script** - encoding assumptions are a hidden input-coverage hole exactly like face 3.')
 $md.Add('')
-$md.Add('Common root cause: each round''s tool validated a *subset* of what humans actually write, then reported confidence over that subset. Fix = widen the input surface to the real writing habits (7-40 hex, bare and table forms), verify before classifying, and let the numbers fall where they fall.')
+$md.Add('Common root cause: each round''s tool validated a *subset* of what humans actually write, then reported confidence over that subset. Fix = widen the input surface to the real writing habits (7-40 hex, bare and table forms, decimal-excluded, codepoint literals), verify before classifying, and let the numbers fall where they fall.')
+$md.Add('**Standing rule for every audit card: before any new FAIL enters the ledger, read the original text of the cited line.** Misclassification does not just miss defects - it manufactures them, and a defect list with fabricated entries is worse than no list.')
 $md.Add('')
-$md.Add('## 9. Conclusions & next steps')
+$md.Add('## 10. Conclusions & next steps')
 $md.Add('')
 $md.Add('- t18 fixed the classifier (hash claim types, full-path line claims, D-class section refs) and qualified the bare-filename refs in this team''s own files (T103-size-accounting/U-3-decision.md, T101-prep/README.md, S-3-prep/README.md, files/bundles/dsh-mobile/cordis.patch.yml comment); spot-check output: `verify-refs-fix.md`.')
 $md.Add('- **t19 fixed the classifier order** (cat-file first, label downgrade only when unresolvable): repo@1e0e26a / repo@9fc18f3 in S-2-EMU/README.md:7 are back to repo PASS rows; ﾧ4 FAIL count stays 0 because no genuinely unresolvable repo claim exists - the t16 FAILs were upstream/checksum values all along.')

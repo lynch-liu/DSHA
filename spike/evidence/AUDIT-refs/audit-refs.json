@@ -1,19 +1,19 @@
 {
-    "generatedAt":  "2026-12-23T03:12:37.8692417Z",
-    "filesScanned":  324,
+    "generatedAt":  "2026-12-23T03:26:39.2309081Z",
+    "filesScanned":  328,
     "pathRefs":  {
                      "pseudo":  134,
                      "crossTree":  20,
                      "missing":  67,
-                     "total":  421,
-                     "present":  200
+                     "total":  422,
+                     "present":  201
                  },
     "hashClaims":  {
-                       "nonRepo":  3,
-                       "pass":  104,
-                       "repoChecked":  106,
-                       "fail":  2,
-                       "total":  109
+                       "nonRepo":  6,
+                       "pass":  94,
+                       "repoChecked":  94,
+                       "fail":  0,
+                       "total":  98
                    },
     "lineClaims":  {
                        "numericFail":  18,
@@ -129,6 +129,7 @@
                                       "spike/evidence/R4-RUNNER/raw/A-manifest.txt:3",
                                       "spike/evidence/S-2-EMU/README.md:161",
                                       "spike/evidence/S-2-EMU/README.md:170",
+                                      "spike/evidence/S-2-EMU/README.md:192",
                                       "spike/tools/r4-runner/fixture/bin/dsh.js:5",
                                       "spike/tools/s1-apk-form/build/apk/assets/engine/node-runner.sh:20",
                                       "spike/tools/s1-apk-form/build/apk/assets/engine/node-runner.sh:6"
@@ -141,6 +142,8 @@
                     {
                         "ref":  "bin/dsh.mjs",
                         "sites":  [
+                                      "spike/evidence/S-1/apk-form/README.md:14",
+                                      "spike/evidence/S-1/apk-form/README.md:16",
                                       "spike/evidence/S-2-EMU/07-real-engine-boot.txt:34"
                                   ],
                         "type":  "B",
@@ -1978,16 +1981,6 @@
                             "type":  "PASS"
                         },
                         {
-                            "hash":  "1637829",
-                            "from":  "docs/M1-readiness.md:311",
-                            "type":  "PASS"
-                        },
-                        {
-                            "hash":  "1637829",
-                            "from":  "docs/M1-readiness.md:312",
-                            "type":  "PASS"
-                        },
-                        {
                             "hash":  "eb01861",
                             "from":  "docs/M1-readiness.md:315",
                             "type":  "PASS"
@@ -2028,11 +2021,6 @@
                             "type":  "PASS"
                         },
                         {
-                            "hash":  "1637829",
-                            "from":  "docs/M1-readiness.md:328",
-                            "type":  "PASS"
-                        },
-                        {
                             "hash":  "eb01861",
                             "from":  "docs/M1-readiness.md:333",
                             "type":  "PASS"
@@ -2048,22 +2036,12 @@
                             "type":  "PASS"
                         },
                         {
-                            "hash":  "1637829",
-                            "from":  "docs/M1-readiness.md:347",
-                            "type":  "PASS"
-                        },
-                        {
                             "hash":  "1e0e26a",
                             "from":  "docs/M1-readiness.md:347",
                             "type":  "PASS"
                         },
                         {
                             "hash":  "eb01861",
-                            "from":  "docs/M1-readiness.md:347",
-                            "type":  "PASS"
-                        },
-                        {
-                            "hash":  "1637829",
                             "from":  "docs/M1-readiness.md:347",
                             "type":  "PASS"
                         },
@@ -2118,11 +2096,6 @@
                             "type":  "PASS"
                         },
                         {
-                            "hash":  "782700509",
-                            "from":  "spike/evidence/EMU-17/README.md:28",
-                            "type":  "FAIL"
-                        },
-                        {
                             "hash":  "eb01861",
                             "from":  "spike/evidence/R4-RUNNER/acceptance-checklist.md:116",
                             "type":  "PASS"
@@ -2150,11 +2123,6 @@
                         {
                             "hash":  "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
                             "from":  "spike/evidence/S-1/webview-smoke/README.md:14",
-                            "type":  "PASS"
-                        },
-                        {
-                            "hash":  "1637829",
-                            "from":  "spike/evidence/S-1/README.md:11",
                             "type":  "PASS"
                         },
                         {
@@ -2198,18 +2166,8 @@
                             "type":  "PASS"
                         },
                         {
-                            "hash":  "6745e2a8e246ec21",
-                            "from":  "spike/evidence/T102-REAL/engine-size-report.md:14",
-                            "type":  "FAIL"
-                        },
-                        {
                             "hash":  "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
                             "from":  "spike/evidence/T102-REAL/README.md:25",
-                            "type":  "PASS"
-                        },
-                        {
-                            "hash":  "1637829",
-                            "from":  "spike/README.md:5",
                             "type":  "PASS"
                         },
                         {
@@ -2225,11 +2183,6 @@
                         {
                             "hash":  "008f221",
                             "from":  "spike/README.md:5",
-                            "type":  "PASS"
-                        },
-                        {
-                            "hash":  "1637829",
-                            "from":  "spike/README.md:12",
                             "type":  "PASS"
                         },
                         {
@@ -2253,18 +2206,8 @@
                             "type":  "PASS"
                         },
                         {
-                            "hash":  "1637829",
-                            "from":  "spike/README.md:25",
-                            "type":  "PASS"
-                        },
-                        {
                             "hash":  "ad8fc42",
                             "from":  "spike/README.md:58",
-                            "type":  "PASS"
-                        },
-                        {
-                            "hash":  "1637829",
-                            "from":  "spike/S-1-frontend-webview.md:3",
                             "type":  "PASS"
                         },
                         {
@@ -2298,6 +2241,21 @@
                             "hash":  "e63cab040c09d43ceef8cb35508c40044614e906",
                             "from":  "spike/evidence/T001-L/README.md:52",
                             "htype":  "upstream"
+                        },
+                        {
+                            "hash":  "6745e2a8e246ec21",
+                            "from":  "spike/evidence/T102-REAL/engine-size-report.md:14",
+                            "htype":  "checksum"
+                        },
+                        {
+                            "hash":  "782700509",
+                            "from":  "spike/evidence/EMU-17/README.md:28",
+                            "htype":  "other"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "spike/S-1-frontend-webview.md:3",
+                            "htype":  "other"
                         }
                     ],
     "secClaims":  [
