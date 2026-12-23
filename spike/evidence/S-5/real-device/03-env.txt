@@ -1,0 +1,3 @@
+﻿node-runner: entering node::Start argc=2
+RUNTIME_ENV {"version":"v24.22.3","versions":{"modules":"137","napi":"10","v8":"13.6.233.17-node.63","uv":"1.52.1"},"arch":"arm64","platform":"android","execPath":"/data/local/tmp/r4-runner/engine/runtime/arm64-v8a/node-runner","osMachine":"aarch64","osArch":"arm64","osRelease":"4.14.180-perf+","glibcVersionRuntime":null,"cwd":"/data/local/tmp/r4-runner/engine","engineRootFromWrapper":"/data/local/tmp/r4-runner/engine","callerPwdFromWrapper":"/data/local/tmp/r4-runner/engine","ldLibraryPath":"/data/local/tmp/r4-runner/engine/runtime/arm64-v8a:/data/local/tmp/r4-runner/engine/prebuilts/arm64-v8a:/data/local/tmp/r4-runner/engine/native/arm64-v8a"}
+node-runner: node::Start returned rc=0

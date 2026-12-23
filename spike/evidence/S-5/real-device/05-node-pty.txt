@@ -1,0 +1,25 @@
+﻿node-runner: entering node::Start argc=2
+NODE_PTY_PROBE {
+  "runtime": {
+    "platform": "android",
+    "arch": "arm64"
+  },
+  "stockRequire": {
+    "loaded": false,
+    "name": "Error",
+    "message": "Failed to load native module: pty.node, checked: build/Release, build/Debug, prebuilds/android-arm64: Error: Cannot find module './prebuilds/android-arm64/pty.node'\nRequire stack:\n- /data/local/tmp/r4-runner/probes/node_modules/node-pty/lib/utils.js\n- /data/local/tmp/r4-runner/probes/node_modules/node-pty/lib/index.js\n- /data/local/tmp/r4-runner/engine/checks/node-pty.js"
+  },
+  "linuxArm64ElfUnderAndroidDir": {
+    "loaded": false,
+    "name": "Error",
+    "message": "Failed to load native module: pty.node, checked: build/Release, build/Debug, prebuilds/android-arm64: Error: Cannot find module './prebuilds/android-arm64/pty.node'\nRequire stack:\n- /data/local/tmp/r4-runner/probes/node_modules/node-pty-android64-alias/lib/utils.js\n- /data/local/tmp/r4-runner/probes/node_modules/node-pty-android64-alias/lib/index.js\n- /data/local/tmp/r4-runner/engine/checks/node-pty.js"
+  },
+  "directDlopenLinuxArm64": {
+    "loaded": false,
+    "name": "Error",
+    "code": "ERR_DLOPEN_FAILED",
+    "message": "dlopen failed: library \"libutil.so.1\" not found: needed by /data/local/tmp/r4-runner/probes/node_modules/node-pty/prebuilds/linux-arm64/pty.node in namespace (default)"
+  },
+  "note": "second attempt is an experiment-only directory alias; upstream prebuild is linux-arm64/pty.node"
+}
+node-runner: node::Start returned rc=1

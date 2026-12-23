@@ -1,0 +1,3 @@
+﻿node-runner: entering node::Start argc=3
+v24.22.3
+node-runner: node::Start returned rc=0

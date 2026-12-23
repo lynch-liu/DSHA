@@ -5,6 +5,8 @@
 > **填写规则**：`（待填）` 替换为实测值/实际命令/截图；先有原始输出再判定。未执行前不要勾选 Go/No-Go；权限页的 14 项语义已按 PRD §6.5 预填，**实测结果列全部待填**。
 >
 > **t12 拍板同步（2026-12-23，用户已定）**：**D-4＝APK `minSdk = 31`（Android 12）/`targetSdk = 36`**；产品支持基线 Android 12–16（API 31–36），验收矩阵不再要求 Android 10/11；引擎 native NDK 目标 API 26 是编译参数、与安装下限分立。模板仍全部待真机执行，拍板不是实测结果。下方旧表原列 Android 10 为历史模板，按「12/14/16 + 矩阵内实际可得版本」登记，不把未测档写通过。
+>
+> **2026-12-24 · t58 · 真机原生模块调用链实测（本目录 [`real-device/`](real-device/README.md)）**：R4-RUNNER/A-runner.md 探针套件照搬到 d25353bb（OnePlus 7T Pro / Android 12 / arm64-native / Enforcing，无翻译层）——node-runner wrapper 启动、N-API addon（hello/napi 10）、node:sqlite（SQLite 3.54.1 建表/插入/查询）、设备内 loopback HTTP fixture 七项全 PASS（`osMachine=aarch64` 真机口径）；node-pty/sharp 未改包 FAIL（glibc 依赖缺失，真机无翻译层掩盖，与模拟器同语义，属 M1 移植项）；DT_NEEDED 实测：baseline libnode 无 liblog 依赖，staged runner/addon 钉死 shim 为必需件（设备原生重编可直接链真 liblog.so）。**深链/权限页主口径（本模板 §3）未在本卡执行**，本目录只登记原生模块调用链证据。
 
 ## 1. 目的
 
