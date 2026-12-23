@@ -1,24 +1,24 @@
 {
-    "generatedAt":  "2026-12-23T02:54:39.1052825Z",
-    "filesScanned":  320,
+    "generatedAt":  "2026-12-23T03:12:37.8692417Z",
+    "filesScanned":  324,
     "pathRefs":  {
                      "pseudo":  134,
                      "crossTree":  20,
-                     "missing":  59,
-                     "total":  409,
-                     "present":  196
+                     "missing":  67,
+                     "total":  421,
+                     "present":  200
                  },
     "hashClaims":  {
-                       "nonRepo":  4,
-                       "pass":  21,
-                       "repoChecked":  21,
-                       "fail":  0,
-                       "total":  25
+                       "nonRepo":  3,
+                       "pass":  104,
+                       "repoChecked":  106,
+                       "fail":  2,
+                       "total":  109
                    },
     "lineClaims":  {
                        "numericFail":  18,
-                       "sectionD":  1,
-                       "numeric":  48
+                       "sectionD":  2,
+                       "numeric":  51
                    },
     "missing":  [
                     {
@@ -139,6 +139,27 @@
                         "fix":  "qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous"
                     },
                     {
+                        "ref":  "bin/dsh.mjs",
+                        "sites":  [
+                                      "spike/evidence/S-2-EMU/07-real-engine-boot.txt:34"
+                                  ],
+                        "type":  "B",
+                        "prio":  "P2",
+                        "owner":  "T101/T102 (path qualification)",
+                        "fix":  "qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous"
+                    },
+                    {
+                        "ref":  "BOARD-CHECK/README.md",
+                        "sites":  [
+                                      "spike/evidence/BOARD-CHECK/M1-GAPS.md:4",
+                                      "spike/evidence/BOARD-CHECK/M1-GAPS.md:43"
+                                  ],
+                        "type":  "A",
+                        "prio":  "P3",
+                        "owner":  "TBD",
+                        "fix":  "register"
+                    },
+                    {
                         "ref":  "bundle/web-app/cordis.patch.yml",
                         "sites":  [
                                       "docs/PRD-DSH-WebUI-Android.md:689",
@@ -170,6 +191,16 @@
                         "prio":  "P1",
                         "owner":  "T101 (own deliverable)",
                         "fix":  "T101 lands this file; refs pre-existence are expected"
+                    },
+                    {
+                        "ref":  "compose/composer.js",
+                        "sites":  [
+                                      "spike/evidence/S-2-EMU/07-real-engine-boot.txt:36"
+                                  ],
+                        "type":  "A",
+                        "prio":  "P3",
+                        "owner":  "TBD",
+                        "fix":  "register"
                     },
                     {
                         "ref":  "dist/engine/bin/dsh.js",
@@ -331,6 +362,16 @@
                         "fix":  "qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous"
                     },
                     {
+                        "ref":  "internal/re.js",
+                        "sites":  [
+                                      "spike/evidence/S-2-EMU/07-real-engine-boot.txt:37"
+                                  ],
+                        "type":  "A",
+                        "prio":  "P3",
+                        "owner":  "TBD",
+                        "fix":  "register"
+                    },
+                    {
                         "ref":  "js/engine/package-lock.json",
                         "sites":  [
                                       "docs/PRD-DSH-WebUI-Android.md:62"
@@ -388,6 +429,17 @@
                         "ref":  "locale/en.json",
                         "sites":  [
                                       "docs/M1-readiness.md:262"
+                                  ],
+                        "type":  "A",
+                        "prio":  "P3",
+                        "owner":  "TBD",
+                        "fix":  "register"
+                    },
+                    {
+                        "ref":  "mime-db/db.json",
+                        "sites":  [
+                                      "spike/evidence/S-2-EMU/07-real-engine-boot.txt:39",
+                                      "spike/evidence/S-2-EMU/07-real-engine-boot.txt:8"
                                   ],
                         "type":  "A",
                         "prio":  "P3",
@@ -545,6 +597,28 @@
                         "fix":  "register"
                     },
                     {
+                        "ref":  "spike/evidence/S-1a/README.md",
+                        "sites":  [
+                                      "spike/evidence/BOARD-CHECK/M1-GAPS.md:11",
+                                      "spike/evidence/BOARD-CHECK/README.md:19"
+                                  ],
+                        "type":  "A",
+                        "prio":  "P3",
+                        "owner":  "TBD",
+                        "fix":  "register"
+                    },
+                    {
+                        "ref":  "spike/S-1-result.md",
+                        "sites":  [
+                                      "spike/evidence/BOARD-CHECK/M1-GAPS.md:11",
+                                      "spike/evidence/BOARD-CHECK/README.md:21"
+                                  ],
+                        "type":  "A",
+                        "prio":  "P2",
+                        "owner":  "another-line (S-1 card)",
+                        "fix":  "register; fix refs when artifact lands"
+                    },
+                    {
                         "ref":  "spike/S-2-result.md",
                         "sites":  [
                                       "spike/evidence/S-2/README.md:298",
@@ -558,6 +632,7 @@
                     {
                         "ref":  "spike/S-3-result.md",
                         "sites":  [
+                                      "spike/evidence/BOARD-CHECK/M1-GAPS.md:13",
                                       "spike/evidence/S-3/README.md:197"
                                   ],
                         "type":  "A",
@@ -617,6 +692,16 @@
                         "prio":  "P2",
                         "owner":  "T101/T102 (path qualification)",
                         "fix":  "qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous"
+                    },
+                    {
+                        "ref":  "T103-size-accounting/U-3-decision.md",
+                        "sites":  [
+                                      "spike/evidence/BOARD-CHECK/M1-GAPS.md:34"
+                                  ],
+                        "type":  "A",
+                        "prio":  "P3",
+                        "owner":  "TBD",
+                        "fix":  "register"
                     },
                     {
                         "ref":  "T105/ENGINE-CONTRACT.md",
@@ -1669,6 +1754,51 @@
     "hashResults":  [
                         {
                             "hash":  "008f221",
+                            "from":  "docs/decisions/D-3-engine-delivery.md:10",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
+                            "from":  "docs/decisions/D-3-engine-delivery.md:206",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1e0e26a",
+                            "from":  "docs/environment-requirements.md:105",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "78dc4da",
+                            "from":  "docs/M1-readiness.md:4",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "78dc4da",
+                            "from":  "docs/M1-readiness.md:6",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "ad8fc42",
+                            "from":  "docs/M1-readiness.md:6",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
+                            "from":  "docs/M1-readiness.md:6",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "c343ef9",
+                            "from":  "docs/M1-readiness.md:16",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "ad8fc42",
+                            "from":  "docs/M1-readiness.md:21",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
                             "from":  "docs/M1-readiness.md:32",
                             "type":  "PASS"
                         },
@@ -1693,13 +1823,183 @@
                             "type":  "PASS"
                         },
                         {
+                            "hash":  "31df64c",
+                            "from":  "docs/M1-readiness.md:44",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "f9d85b7",
+                            "from":  "docs/M1-readiness.md:46",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "c382548",
+                            "from":  "docs/M1-readiness.md:47",
+                            "type":  "PASS"
+                        },
+                        {
                             "hash":  "78dc4da",
-                            "from":  "docs/M1-readiness.md:32",
+                            "from":  "docs/M1-readiness.md:48",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
+                            "from":  "docs/M1-readiness.md:48",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "6df3cb2",
+                            "from":  "docs/M1-readiness.md:49",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "f4c80f8",
+                            "from":  "docs/M1-readiness.md:55",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "441dbd6",
+                            "from":  "docs/M1-readiness.md:55",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "c343ef9",
+                            "from":  "docs/M1-readiness.md:62",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "78dc4da",
+                            "from":  "docs/M1-readiness.md:98",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
+                            "from":  "docs/M1-readiness.md:98",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "ad8fc42",
+                            "from":  "docs/M1-readiness.md:114",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
+                            "from":  "docs/M1-readiness.md:114",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
+                            "from":  "docs/M1-readiness.md:127",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "78dc4da",
+                            "from":  "docs/M1-readiness.md:199",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
+                            "from":  "docs/M1-readiness.md:199",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "ad8fc42",
+                            "from":  "docs/M1-readiness.md:199",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
+                            "from":  "docs/M1-readiness.md:199",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "c343ef9",
+                            "from":  "docs/M1-readiness.md:203",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
+                            "from":  "docs/M1-readiness.md:204",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "6df3cb2",
+                            "from":  "docs/M1-readiness.md:216",
                             "type":  "PASS"
                         },
                         {
                             "hash":  "78c846d",
                             "from":  "docs/M1-readiness.md:231",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "ad8fc42",
+                            "from":  "docs/M1-readiness.md:231",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "c343ef9",
+                            "from":  "docs/M1-readiness.md:261",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "78dc4da",
+                            "from":  "docs/M1-readiness.md:262",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "78dc4da",
+                            "from":  "docs/M1-readiness.md:267",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "ad8fc42",
+                            "from":  "docs/M1-readiness.md:268",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
+                            "from":  "docs/M1-readiness.md:268",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "ad8fc42",
+                            "from":  "docs/M1-readiness.md:278",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
+                            "from":  "docs/M1-readiness.md:285",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1e0e26a",
+                            "from":  "docs/M1-readiness.md:302",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "docs/M1-readiness.md:311",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "docs/M1-readiness.md:312",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "eb01861",
+                            "from":  "docs/M1-readiness.md:315",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "9f1f000",
+                            "from":  "docs/M1-readiness.md:317",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "9fc18f3",
+                            "from":  "docs/M1-readiness.md:317",
                             "type":  "PASS"
                         },
                         {
@@ -1713,8 +2013,23 @@
                             "type":  "PASS"
                         },
                         {
+                            "hash":  "314c33d",
+                            "from":  "docs/M1-readiness.md:326",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "78dc4da",
+                            "from":  "docs/M1-readiness.md:326",
+                            "type":  "PASS"
+                        },
+                        {
                             "hash":  "1e0e26a",
                             "from":  "docs/M1-readiness.md:327",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "docs/M1-readiness.md:328",
                             "type":  "PASS"
                         },
                         {
@@ -1724,7 +2039,72 @@
                         },
                         {
                             "hash":  "1e0e26a",
+                            "from":  "docs/M1-readiness.md:347",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "eb01861",
+                            "from":  "docs/M1-readiness.md:347",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "docs/M1-readiness.md:347",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1e0e26a",
+                            "from":  "docs/M1-readiness.md:347",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "eb01861",
+                            "from":  "docs/M1-readiness.md:347",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "docs/M1-readiness.md:347",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "9fc18f3",
+                            "from":  "docs/M1-readiness.md:356",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "f4c80f8",
+                            "from":  "docs/RUNBOOK-device.md:303",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "441dbd6",
+                            "from":  "docs/RUNBOOK-device.md:303",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "c343ef9",
+                            "from":  "docs/RUNBOOK-device.md:304",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1e0e26a",
                             "from":  "docs/RUNBOOK-device.md:680",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "eb21d3c",
+                            "from":  "spike/evidence/BOARD-CHECK/M1-GAPS.md:3",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "de29b4d",
+                            "from":  "spike/evidence/BOARD-CHECK/README.md:80",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "de29b4d",
+                            "from":  "spike/evidence/BOARD-CHECK/README.md:82",
                             "type":  "PASS"
                         },
                         {
@@ -1738,6 +2118,31 @@
                             "type":  "PASS"
                         },
                         {
+                            "hash":  "782700509",
+                            "from":  "spike/evidence/EMU-17/README.md:28",
+                            "type":  "FAIL"
+                        },
+                        {
+                            "hash":  "eb01861",
+                            "from":  "spike/evidence/R4-RUNNER/acceptance-checklist.md:116",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "eb01861",
+                            "from":  "spike/evidence/R4-RUNNER/acceptance-checklist.md:173",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "eb01861",
+                            "from":  "spike/evidence/R4-RUNNER/real-device-only.md:12",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "eb01861",
+                            "from":  "spike/evidence/R4-RUNNER/real-device-only.md:13",
+                            "type":  "PASS"
+                        },
+                        {
                             "hash":  "eb0186182c880ae218e55a13100f36bbe2d8bcef",
                             "from":  "spike/evidence/S-1/webview-smoke/README.md:14",
                             "type":  "PASS"
@@ -1745,6 +2150,16 @@
                         {
                             "hash":  "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
                             "from":  "spike/evidence/S-1/webview-smoke/README.md:14",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "spike/evidence/S-1/README.md:11",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "6e31398",
+                            "from":  "spike/evidence/S-1a/build.md:55",
                             "type":  "PASS"
                         },
                         {
@@ -1768,25 +2183,115 @@
                             "type":  "PASS"
                         },
                         {
+                            "hash":  "6e31398",
+                            "from":  "spike/evidence/S-6/README.md:25",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
+                            "from":  "spike/evidence/T102-PREP/README.md:233",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
+                            "from":  "spike/evidence/T102-PREP/README.md:268",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "6745e2a8e246ec21",
+                            "from":  "spike/evidence/T102-REAL/engine-size-report.md:14",
+                            "type":  "FAIL"
+                        },
+                        {
                             "hash":  "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
                             "from":  "spike/evidence/T102-REAL/README.md:25",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "spike/README.md:5",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "eb01861",
+                            "from":  "spike/README.md:5",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1e0e26a",
+                            "from":  "spike/README.md:5",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "008f221",
+                            "from":  "spike/README.md:5",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "spike/README.md:12",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "ad8fc42",
+                            "from":  "spike/README.md:13",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1e0e26a",
+                            "from":  "spike/README.md:15",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1e0e26a",
+                            "from":  "spike/README.md:17",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "6e31398",
+                            "from":  "spike/README.md:18",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "spike/README.md:25",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "ad8fc42",
+                            "from":  "spike/README.md:58",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "spike/S-1-frontend-webview.md:3",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "6e31398",
+                            "from":  "spike/S-1-frontend-webview.md:10",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1e0e26a",
+                            "from":  "spike/S-2-bionic-engine.md:3",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "6e31398",
+                            "from":  "spike/S-6-size-memory.md:17",
                             "type":  "PASS"
                         }
                     ],
     "nonRepoHash":  [
                         {
-                            "hash":  "7599293267e61ce67423f87848ff8219da09258b",
-                            "from":  "spike/evidence/EMU-1/README.md:59",
-                            "htype":  "checksum"
-                        },
-                        {
-                            "hash":  "e63cab040c09d43ceef8cb35508c40044614e906",
-                            "from":  "spike/evidence/T001/README.md:10",
+                            "hash":  "f826020",
+                            "from":  "docs/M1-readiness.md:47",
                             "htype":  "upstream"
                         },
                         {
                             "hash":  "e63cab040c09d43ceef8cb35508c40044614e906",
-                            "from":  "spike/evidence/T001-L/README.md:52",
+                            "from":  "spike/evidence/T001/README.md:10",
                             "htype":  "upstream"
                         },
                         {
@@ -1800,6 +2305,12 @@
                           "claim":  "docs/ENGINE-CONTRACT.md§2",
                           "sites":  [
                                         "docs/PRD-DSH-WebUI-Android.md:684"
+                                    ]
+                      },
+                      {
+                          "claim":  "BOARD-CHECK/README.md§4",
+                          "sites":  [
+                                        "spike/evidence/BOARD-CHECK/M1-GAPS.md:43"
                                     ]
                       }
                   ],
@@ -1868,7 +2379,6 @@
                             "claim":  "dist-payload-plan.md:43",
                             "sec":  null,
                             "sites":  [
-                                          "spike/evidence/T102-REAL/README.md:18",
                                           "spike/evidence/T102-REAL/verify-captain/verify-report.md:39"
                                       ],
                             "repo":  false,
@@ -2071,6 +2581,16 @@
                             "lineOk":  true
                         },
                         {
+                            "claim":  "engine/dist-payload-plan.md:43",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/T102-REAL/README.md:18"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
                             "claim":  "engine/dist-payload-plan.md:50",
                             "sec":  null,
                             "sites":  [
@@ -2081,10 +2601,29 @@
                             "lineOk":  true
                         },
                         {
+                            "claim":  "engine/tools/engine-apk-embed.mjs:224",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/T102-REAL/README.md:19"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "engine/tools/engine-pack.mjs:843",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/T102-REAL/README.md:19"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
                             "claim":  "engine-apk-embed.mjs:224",
                             "sec":  null,
                             "sites":  [
-                                          "spike/evidence/T102-REAL/README.md:19",
                                           "spike/evidence/T102-REAL/verify-captain/verify-report.md:5"
                                       ],
                             "repo":  false,
@@ -2095,7 +2634,6 @@
                             "claim":  "engine-pack.mjs:843",
                             "sec":  null,
                             "sites":  [
-                                          "spike/evidence/T102-REAL/README.md:19",
                                           "spike/evidence/T102-REAL/verify-captain/verify-report.md:5"
                                       ],
                             "repo":  false,

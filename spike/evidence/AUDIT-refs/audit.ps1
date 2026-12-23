@@ -1,4 +1,4 @@
-# audit.ps1 - repo in-repo path-reference integrity & "landed-claim" resolvability audit (t16)
+﻿# audit.ps1 - repo in-repo path-reference integrity & "landed-claim" resolvability audit (t16)
 # Run from repo/:  powershell -ExecutionPolicy Bypass -File spike/evidence/AUDIT-refs/audit.ps1
 # Outputs: README.md (full audit table) + audit-refs.json (machine readable) in this directory.
 # Read-only scan; modifies no audited file.
@@ -117,15 +117,23 @@ foreach ($tok in ($pathRefs.Keys | Sort-Object)) {
 }
 
 # -- 2. git hash claims (doc-face *.md only: evidence .txt/.json are data, not claims) -------
+# t21: hash detection widened from 40-hex-only to 7-40 hex in the three forms humans
+# actually write: (a) labelled `repo@xxxxxxx` / `commit xxxxxxx` / `git xxxxxxx`,
+# (b) backtick-bare `` `730e8dc` ``, (c) table cells (status/commit columns).
+# t20's 40-hex-only rule left every short hash unexamined, so its own `02adc56`
+# citation passed a "43/43 PASS" audit that never looked at it.
 $claimFiles = @($files | Where-Object { $_ -match '\.md$' })
 $claims = New-Object System.Collections.Generic.List[object]
 $HASH_CTX = '(?:repo@|commit|git\s)[' + [char]0xFF1A + ':]?\s*((?<![0-9a-f])[0-9a-f]{7,40}(?![0-9a-f]))'
-$HASH_FULL = '(?<![0-9a-f])([0-9a-f]{40})(?![0-9a-f])'
+# bare form: hex run inside backticks, or a whole table cell (| t19 | ca07cb9 |)
+$HASH_BARE = '(?<![0-9a-f#xX])([0-9a-f]{7,40})(?![0-9a-f])'
 function Get-HashType($line) {
-  # classify a 40-hex occurrence by its adjacent label/context (t18 fix):
+  # classify a hex occurrence by its adjacent label/context (t18, widened t21):
   # repo commit / upstream commit / file checksum / other
-  if ($line -match 'SHA-1|SHA-256|sha-1|sha-256|sha256sum|Checksum|checksum') { return 'checksum' }
-  if ($line -match 'Node commit|Cordis commit|upstream commit|upstream commit|abi v|Node v|node v') { return 'upstream' }
+  if ($line -match 'SHA-1|SHA-256|sha-1|sha-256|sha256sum|sha8|dist-sha|Checksum|checksum') { return 'checksum' }
+  if ($line -match 'Node commit|Cordis commit|upstream commit|upstream commit|abi v|Node v|node v|上游|upstream') { return 'upstream' }
+  if ($line -match 'repo@') { return 'repo' }
+  if ($line -match '\|') { return 'repo' }   # table status/commit column: a commit claim
   return 'repo'
 }
 
@@ -136,22 +144,48 @@ foreach ($rel in $claimFiles) {
     $line = $lines[$i]
     if ($line -match '^\s*```') { $inFence = -not $inFence; continue }
     if ($inFence) { continue }
-    if ($line -match 'sha256|sha-256') { continue }
+    if ($line -match 'https?://') { continue }
+    $seen = @{}
     foreach ($m in [regex]::Matches($line, $HASH_CTX)) {
-      $mode = if ($line -match 'repo@') { 'repo' } else { 'cross' }
-      $claims.Add([pscustomobject]@{ hash = $m.Groups[1].Value; from = "$rel`:$($i+1)"; mode = $mode; htype = (Get-HashType $line) })
+      $key = "$($m.Groups[1].Value)@$rel`:$($i+1)"
+      if ($seen.ContainsKey($key)) { continue }
+      $seen[$key] = $true
+      $claims.Add([pscustomobject]@{ hash = $m.Groups[1].Value; from = "$rel`:$($i+1)"; mode = 'ctx'; htype = (Get-HashType $line) })
     }
-    foreach ($m in [regex]::Matches($line, $HASH_FULL)) {
-      $claims.Add([pscustomobject]@{ hash = $m.Groups[1].Value; from = "$rel`:$($i+1)"; mode = 'full40'; htype = (Get-HashType $line) })
+    # bare forms (t21): (b) a backtick span that IS exactly the hex run
+    # (`` `730e8dc` ``), or (c) a table cell that is exactly the hex run.
+    # Precision matters as much as coverage: hex-looking tokens that sit in
+    # non-commit context (build numbers, versionCodes, checksums, UUIDs,
+    # English words made of hex chars) are classified 'other', not FAILed.
+    $HEX_WORDS = '^(deadbeef|deadcode|defaced|facade|cabbage|decade|efface|added|feedface|feedbac|abandoned|ed25519|bec0de|c0ffee)$'
+    if ($line -match '`') {
+      foreach ($m in [regex]::Matches($line, '`([0-9a-f]{7,40})`')) {
+        $w = $m.Groups[1].Value
+        if ($w -match $HEX_WORDS) { continue }
+        $claims.Add([pscustomobject]@{ hash = $w; from = "$rel`:$($i+1)"; mode = 'bare'; htype = (Get-HashType $line) })
+      }
+    }
+    if ($line -match '^\|') {
+      # table cell exactly hex: commit claim only when the row carries
+      # commit/status context; otherwise informational 'other'
+      $commitCtx = $line -match 'commit|Commit|hash|Hash|提交|任务|状态|[\u2705\u274C\u2B1C\u2714\u2716]'
+      foreach ($m in [regex]::Matches($line, '\|([0-9a-f]{7,40})\|')) {
+        $w = $m.Groups[1].Value
+        if ($w -match $HEX_WORDS) { continue }
+        $ht = if ($commitCtx) { 'repo' } else { 'other' }
+        $claims.Add([pscustomobject]@{ hash = $w; from = "$rel`:$($i+1)"; mode = 'bare'; htype = $ht })
+      }
     }
   }
 }
 
 function Test-GitObject($gitRoot, $hash) {
+  # t21: rev-parse --verify <h>^{commit} first (resolves abbreviations AND
+  # requires the object to be a commit). Only hashes unresolvable in BOTH gits
+  # are downgraded by adjacent label (t19 order preserved).
   try {
-    $out = git -C $gitRoot cat-file -t $hash 2>$null | Out-String
-    $t = $out.Trim()
-    if ($t -in @('commit', 'tree', 'blob', 'tag')) { return 'PASS' }
+    $out = git -C $gitRoot rev-parse --verify "$hash^{commit}" 2>$null | Out-String
+    if ($out.Trim() -and $LASTEXITCODE -eq 0) { return 'PASS' }
   } catch {}
   return 'FAIL'
 }
@@ -296,7 +330,7 @@ $md.Add('> Resolution ladder per ref: referrer dir -> repo root -> dsh-src root;
 $md.Add('> Excluded dirs: `.git` `node_modules` `toolchains` `out` `spike/evidence/AUDIT-refs`; doc face = `docs/` `spike/` `knowledge-base/` `files/` + repo-root files; fenced code blocks skipped.')
 $md.Add('> Re-run: `spike/evidence/AUDIT-refs/run-audit.cmd` (or `powershell -NoProfile -ExecutionPolicy Bypass -File spike/evidence/AUDIT-refs/audit.ps1` from repo/)')
 $md.Add('')
-$md.Add("Scanned files: $($files.Count); path refs: $($pathRefs.Count) (resolved-in-repo $present / cross-tree $($crossTree.Count) / pseudo $($pseudo.Count) / missing $($missing.Count)); 40-hex occurrences: $($claims.Count) = repo-commit claims checked by git cat-file: $($hashResults.Count) (PASS $($hashResults.Count - $hashFail.Count) / FAIL $($hashFail.Count)) + non-repo claims (upstream commit / file checksum / other): $($nonRepoHash.Count); file:line claims: numeric $($lineResults.Count) (anomalies $($lineFail.Count)) + section refs (D class): $($secClaims.Keys.Count).")
+$md.Add("Scanned files: $($files.Count); path refs: $($pathRefs.Count) (resolved-in-repo $present / cross-tree $($crossTree.Count) / pseudo $($pseudo.Count) / missing $($missing.Count)); hex claims 7-40: $($claims.Count) = repo-commit claims checked by git rev-parse: $($hashResults.Count) (PASS $($hashResults.Count - $hashFail.Count) / FAIL $($hashFail.Count)) + non-repo claims (upstream commit / file checksum / other): $($nonRepoHash.Count); file:line claims: numeric $($lineResults.Count) (anomalies $($lineFail.Count)) + section refs (D class): $($secClaims.Keys.Count).")
 $md.Add('')
 $md.Add('## 1. Missing-reference table (resolves nowhere: not in repo, not in dsh-src, not a pseudo-path)')
 $md.Add('')
@@ -330,7 +364,7 @@ foreach ($p in $pseudo) {
 }
 if ($pseudo.Count -eq 0) { $md.Add('| (none) | |') }
 $md.Add('')
-$md.Add('## 4. repo-commit hash claims (git cat-file -t; repo git first, then dsh-src git)')
+$md.Add('## 4. repo-commit hash claims (t21: 7-40 hex; git rev-parse --verify <h>^{commit}; repo git first, then dsh-src git)')
 $md.Add('')
 $md.Add('> Classification (t18): a 40-hex occurrence is only a **repo git-object claim** when its adjacent label marks it as this repo''s commit. **Upstream commits** (e.g. `Node commit` = upstream Node.js), **file checksums** (SHA-1/SHA-256 next to a byte count) and **other** are NOT repo claims and are listed in 4.1 instead - they must never be "fixed" by inventing repo objects.')
 $md.Add('')
@@ -406,11 +440,19 @@ $md.Add("- **P3 ($($p3.Count), ignorable)**:")
 if ($p3.Count -gt 0) { foreach ($m in $p3) { $md.Add("  - ``$($m.ref)`` ($($m.type)) - $($m.owner): $($m.fix)") } } else { $md.Add('  - (none)') }
 $md.Add("- **Type C (repo-commit hash claims unresolvable in both gits): $($hashFail.Count)**")
 $md.Add('')
-$md.Add('## 8. Totals-change explanation (t16 -> t18 -> t19)')
+$md.Add('## 8. Totals-change explanation (t16 -> t18 -> t19 -> t21)')
 $md.Add('')
 $md.Add("- path refs $($pathRefs.Count): unchanged - the path scanner is untouched; only hash/line claim classification changed.")
-$md.Add("- 40-hex occurrences $($claims.Count): split by claim type - repo-commit claims checked by git: $($hashResults.Count) (PASS $($hashResults.Count - $hashFail.Count) / FAIL $($hashFail.Count)); non-repo claims (upstream commit / file checksum / other): $($nonRepoHash.Count) - t16 wrongly counted all $($claims.Count) as git hash claims; t18 split by label; **t19 fixed the order: git cat-file runs FIRST - any resolvable hash is a repo PASS regardless of adjacent label; only unresolvable hashes are downgraded by label** (t18's label-first classifier wrongly exempted our own repo commits repo@1e0e26a / repo@9fc18f3 in S-2-EMU/README.md:7 because the same line mentions Node v24.22.3). A repo-labelled unresolvable hash still stays FAIL - no watering-down.")
+$md.Add("- hex claims 7-40 (t21 widened from 40-hex-only): repo-commit claims checked by git rev-parse: $($hashResults.Count) (PASS $($hashResults.Count - $hashFail.Count) / FAIL $($hashFail.Count)); non-repo claims (upstream commit / file checksum / other): $($nonRepoHash.Count). **t20's 43/43 covered only full 40-hex forms; every 7-char abbreviation passed unexamined, including its own `02adc56` citation, which does not exist.** The widened scan now counts those; if PASS dropped, it drops - no re-tuning to restore the number.")
 $md.Add("- file:line claims: numeric claims $($lineResults.Count) (anomalies $($lineFail.Count)) + section refs D class $($secClaims.Keys.Count) - t16 mixed section refs into the numeric table and captured bare filenames even inside qualified paths; t18 captures full paths and separates D class.")
+$md.Add('')
+$md.Add('## 9. Lessons from three consecutive misjudgments (the same family, three faces)')
+$md.Add('')
+$md.Add('1. **t16 -> t18: real defect judged a false positive.** The first audit called four genuinely unresolvable hash rows FAIL; t18 reclassified them as upstream Node commit / file SHA-1 by adjacent label. Lesson: a high-confidence verdict without reading the surrounding context can冤枉人 (wrongly condemn) - always check what the label actually says before FAIL.')
+$md.Add('2. **t19: real repo commit downgraded as upstream.** The label-first classifier exempted repo@1e0e26a / repo@9fc18f3 because the same line mentioned Node v24.22.3. Lesson: order matters - run the git check FIRST; a resolvable hash is a repo PASS no matter what label sits beside it; only unresolvable hashes get downgraded by label.')
+$md.Add('3. **t20 -> t21: abbreviated hashes completely unexamined.** The detector only matched 40-hex forms, while the whole team writes 7-char abbreviations daily - so "43/43 PASS" never covered its own short-hash citations, and the fabricated `02adc56` slipped through. Lesson: **the audit tool''s input coverage (length/form) must match the team''s actual writing habits; otherwise zero-FAIL is self-certification.** A detector that only recognizes the canonical form certifies only the canonical form.')
+$md.Add('')
+$md.Add('Common root cause: each round''s tool validated a *subset* of what humans actually write, then reported confidence over that subset. Fix = widen the input surface to the real writing habits (7-40 hex, bare and table forms), verify before classifying, and let the numbers fall where they fall.')
 $md.Add('')
 $md.Add('## 9. Conclusions & next steps')
 $md.Add('')

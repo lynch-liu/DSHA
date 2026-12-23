@@ -7,7 +7,7 @@
 > Excluded dirs: `.git` `node_modules` `toolchains` `out` `spike/evidence/AUDIT-refs`; doc face = `docs/` `spike/` `knowledge-base/` `files/` + repo-root files; fenced code blocks skipped.
 > Re-run: `spike/evidence/AUDIT-refs/run-audit.cmd` (or `powershell -NoProfile -ExecutionPolicy Bypass -File spike/evidence/AUDIT-refs/audit.ps1` from repo/)
 
-Scanned files: 320; path refs: 409 (resolved-in-repo 196 / cross-tree 20 / pseudo 134 / missing 59); 40-hex occurrences: 25 = repo-commit claims checked by git cat-file: 21 (PASS 21 / FAIL 0) + non-repo claims (upstream commit / file checksum / other): 4; file:line claims: numeric 48 (anomalies 18) + section refs (D class): 1.
+Scanned files: 324; path refs: 421 (resolved-in-repo 200 / cross-tree 20 / pseudo 134 / missing 67); hex claims 7-40: 109 = repo-commit claims checked by git rev-parse: 106 (PASS 104 / FAIL 2) + non-repo claims (upstream commit / file checksum / other): 3; file:line claims: numeric 51 (anomalies 18) + section refs (D class): 2.
 
 ## 1. Missing-reference table (resolves nowhere: not in repo, not in dsh-src, not a pseudo-path)
 
@@ -23,55 +23,63 @@ Scanned files: 320; path refs: 409 (resolved-in-repo 196 / cross-tree 20 / pseud
 | 8 | `base/cordis.patch.yml` | spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:6;spike/evidence/S-3-prep/README.md:84 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
 | 9 | `bash-sandbox/README.md` | files/bundles/dsh-mobile/cordis.patch.yml:128;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:114;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:128 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
 | 10 | `bin/dsh.js` | docs/RUNBOOK-device.md:233;spike/evidence/R4-RUNNER/A-runner.md:13;spike/evidence/R4-RUNNER/A-runner.md:186;spike/evidence/R4-RUNNER/raw/A7-tier3-http.txt:7; ...total 10 sites | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 11 | `bundle/web-app/cordis.patch.yml` | docs/PRD-DSH-WebUI-Android.md:689;spike/evidence/S-3/README.md:98 | A | P3 | TBD | register |
-| 12 | `bundle/web-app/lib/index.js` | docs/PRD-DSH-WebUI-Android.md:690;docs/PRD-DSH-WebUI-Android.md:691 | A | P3 | TBD | register |
-| 13 | `bundle-mobile/cordis.patch.yml` | spike/evidence/S-3/README.md:16;spike/evidence/S-3/README.md:176 | A | P1 | T101 (own deliverable) | T101 lands this file; refs pre-existence are expected |
-| 14 | `dist/engine/bin/dsh.js` | spike/evidence/EMU-1/README.md:282 | A | P3 | TBD | register |
-| 15 | `docs/deeplinks.md` | spike/evidence/S-5/README.md:168;spike/evidence/S-5/README.md:18;spike/evidence/S-5/README.md:211;spike/evidence/S-5/README.md:213; ...total 7 sites | A | P3 | TBD | register |
-| 16 | `docs/design-tokens.md` | docs/PRD-DSH-WebUI-Android.md:266 | A | P3 | TBD | register |
-| 17 | `docs/ENGINE-CONTRACT.md` | docs/PRD-DSH-WebUI-Android.md:684 | A | P3 | TBD | register |
-| 18 | `docs/host-disable-list.md` | docs/RUNBOOK-device.md:472;docs/RUNBOOK-device.md:479;spike/evidence/S-3/README.md:140;spike/evidence/S-3/README.md:16; ...total 10 sites | A | P2 | another-line (M1 docs) | register; fix refs when artifact lands |
-| 19 | `docs/RELEASE.md` | docs/PRD-DSH-WebUI-Android.md:688 | A | P3 | TBD | register |
-| 20 | `docs/upgrade-guide/README.md` | docs/tool-readme.md:10 | A | P3 | TBD | register |
-| 21 | `DSH-Android/docs/ARCHITECTURE.md` | docs/PRD-DSH-WebUI-Android.md:684 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 22 | `dsh-host-webserver/lib/index.js` | docs/SECURITY.md:113;docs/SECURITY.md:35;spike/evidence/S-1-recon-0.3.0-rc.4.md:14 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 23 | `dsh-web-app/lib/index.js` | docs/PRD-DSH-WebUI-Android.md:55 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 24 | `EMU-1/README.md` | spike/evidence/EMU-17/README.md:24 | A | P3 | TBD | register |
-| 25 | `evidence/S-1/webview-matrix/summary.json` | spike/tools/s1-webview-host/summarize-matrix.mjs:2 | A | P3 | TBD | register |
-| 26 | `files/dsh-home/metrics.json` | docs/PRD-DSH-WebUI-Android.md:591 | A | P3 | TBD | register |
-| 27 | `host/directory-picker/README.md` | files/bundles/dsh-mobile/cordis.patch.yml:126;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:112;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:126 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 28 | `js/engine/package-lock.json` | docs/PRD-DSH-WebUI-Android.md:62 | A | P3 | TBD | register |
-| 29 | `js/packages/plugin-extensions/precheck.js` | docs/PRD-DSH-WebUI-Android.md:35;docs/PRD-DSH-WebUI-Android.md:685 | A | P3 | TBD | register |
-| 30 | `js/scripts/fetch-locked.mjs` | docs/PRD-DSH-WebUI-Android.md:347;docs/SECURITY.md:86 | A | P3 | TBD | register |
-| 31 | `lib/client.js` | spike/evidence/S-1a/build.md:51 | A | P3 | TBD | register |
-| 32 | `lib/index.js` | docs/M1-readiness.md:262;docs/tool-readme.md:36;spike/evidence/S-1-recon-0.3.0-rc.4.md:9 | A | P3 | TBD | register |
-| 33 | `locale/en.json` | docs/M1-readiness.md:262 | A | P3 | TBD | register |
-| 34 | `native/build.sh` | docs/PRD-DSH-WebUI-Android.md:238 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 35 | `native/prebuilt.sh` | docs/PRD-DSH-WebUI-Android.md:348;docs/SECURITY.md:88 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 36 | `plugin-extensions/precheck.js` | docs/M1-readiness.md:180;docs/PRD-DSH-WebUI-Android.md:484 | A | P3 | TBD | register |
-| 37 | `PRD/SECURITY.md` | spike/evidence/R4-RUNNER/TRANSPORT.md:121 | A | P3 | TBD | register |
-| 38 | `presets/standard.patch.yml` | files/bundles/dsh-mobile/cordis.patch.yml:55;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:53;spike/evidence/S-3-prep/README.md:84;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:55 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 39 | `pwsh-sandbox/README.md` | files/bundles/dsh-mobile/cordis.patch.yml:130;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:116;spike/evidence/S-3-prep/README.md:97;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:130 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 40 | `repo/spike/evidence/R4-RUNNER/README.md` | spike/tools/s1-apk-form/build/apk/assets/engine/node-runner.sh:16 | A | P3 | TBD | register |
-| 41 | `S-3/README.md` | docs/RUNBOOK-device.md:472 | A | P3 | TBD | register |
-| 42 | `S-3/s2-rerun.txt` | docs/RUNBOOK-device.md:316 | A | P3 | TBD | register |
-| 43 | `scripts/env.js` | spike/evidence/R4-PROBE/raw/04-node-runtime.txt:12 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 44 | `scripts/make-zip.py` | docs/decisions/D-3-engine-delivery.md:79;docs/PRD-DSH-WebUI-Android.md:347;docs/SECURITY.md:87 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 45 | `snnh/dsh-llm-service-lite/lib/index.js` | docs/tool-readme.md:35 | A | P3 | TBD | register |
-| 46 | `spike/evidence/R4-RUNNER/README.md` | spike/evidence/S-2-EMU/README.md:95 | A | P3 | TBD | register |
-| 47 | `spike/evidence/S-1/hello-addon-env.txt` | spike/evidence/S-1/README.md:87 | A | P3 | TBD | register |
-| 48 | `spike/S-2-result.md` | spike/evidence/S-2/README.md:298;spike/evidence/S-2/README.md:5 | A | P2 | another-line (S-2 card) | register; fix refs when artifact lands |
-| 49 | `spike/S-3-result.md` | spike/evidence/S-3/README.md:197 | A | P2 | another-line (S-3 card) | register; fix refs when artifact lands |
-| 50 | `spike/S-4-result.md` | spike/evidence/S-4/README.md:231 | A | P2 | another-line (S-4 card) | register; fix refs when artifact lands |
-| 51 | `spike/S-5-result.md` | spike/evidence/S-5/README.md:239 | A | P2 | another-line (S-5 card) | register; fix refs when artifact lands |
-| 52 | `spike/S-6-result.md` | spike/evidence/S-6/README.md:301 | A | P2 | another-line (S-6 card) | register; fix refs when artifact lands |
-| 53 | `spill-policy/package.json` | docs/M1-readiness.md:369;docs/RUNBOOK-device.md:243 | A | P3 | TBD | register |
-| 54 | `subprocess-local/package.json` | files/bundles/dsh-mobile/cordis.patch.yml:44;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:42;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:44 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 55 | `T105/ENGINE-CONTRACT.md` | spike/evidence/S-4/README.md:231 | A | P3 | TBD | register |
-| 56 | `tools/fetch-shizuku.sh` | docs/PRD-DSH-WebUI-Android.md:349;docs/SECURITY.md:89 | A | P3 | TBD | register |
-| 57 | `tools/s2-emu-host/build.ps1` | spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md:63 | A | P3 | TBD | register |
-| 58 | `tools/s2-emu-host/run.ps1` | spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md:64 | A | P3 | TBD | register |
-| 59 | `web-app/cordis.patch.yml` | docs/M1-readiness.md:370;docs/RUNBOOK-device.md:241;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:5;spike/evidence/S-3-prep/README.md:84 | A | P3 | TBD | register |
+| 11 | `bin/dsh.mjs` | spike/evidence/S-2-EMU/07-real-engine-boot.txt:34 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 12 | `BOARD-CHECK/README.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:4;spike/evidence/BOARD-CHECK/M1-GAPS.md:43 | A | P3 | TBD | register |
+| 13 | `bundle/web-app/cordis.patch.yml` | docs/PRD-DSH-WebUI-Android.md:689;spike/evidence/S-3/README.md:98 | A | P3 | TBD | register |
+| 14 | `bundle/web-app/lib/index.js` | docs/PRD-DSH-WebUI-Android.md:690;docs/PRD-DSH-WebUI-Android.md:691 | A | P3 | TBD | register |
+| 15 | `bundle-mobile/cordis.patch.yml` | spike/evidence/S-3/README.md:16;spike/evidence/S-3/README.md:176 | A | P1 | T101 (own deliverable) | T101 lands this file; refs pre-existence are expected |
+| 16 | `compose/composer.js` | spike/evidence/S-2-EMU/07-real-engine-boot.txt:36 | A | P3 | TBD | register |
+| 17 | `dist/engine/bin/dsh.js` | spike/evidence/EMU-1/README.md:282 | A | P3 | TBD | register |
+| 18 | `docs/deeplinks.md` | spike/evidence/S-5/README.md:168;spike/evidence/S-5/README.md:18;spike/evidence/S-5/README.md:211;spike/evidence/S-5/README.md:213; ...total 7 sites | A | P3 | TBD | register |
+| 19 | `docs/design-tokens.md` | docs/PRD-DSH-WebUI-Android.md:266 | A | P3 | TBD | register |
+| 20 | `docs/ENGINE-CONTRACT.md` | docs/PRD-DSH-WebUI-Android.md:684 | A | P3 | TBD | register |
+| 21 | `docs/host-disable-list.md` | docs/RUNBOOK-device.md:472;docs/RUNBOOK-device.md:479;spike/evidence/S-3/README.md:140;spike/evidence/S-3/README.md:16; ...total 10 sites | A | P2 | another-line (M1 docs) | register; fix refs when artifact lands |
+| 22 | `docs/RELEASE.md` | docs/PRD-DSH-WebUI-Android.md:688 | A | P3 | TBD | register |
+| 23 | `docs/upgrade-guide/README.md` | docs/tool-readme.md:10 | A | P3 | TBD | register |
+| 24 | `DSH-Android/docs/ARCHITECTURE.md` | docs/PRD-DSH-WebUI-Android.md:684 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 25 | `dsh-host-webserver/lib/index.js` | docs/SECURITY.md:113;docs/SECURITY.md:35;spike/evidence/S-1-recon-0.3.0-rc.4.md:14 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 26 | `dsh-web-app/lib/index.js` | docs/PRD-DSH-WebUI-Android.md:55 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 27 | `EMU-1/README.md` | spike/evidence/EMU-17/README.md:24 | A | P3 | TBD | register |
+| 28 | `evidence/S-1/webview-matrix/summary.json` | spike/tools/s1-webview-host/summarize-matrix.mjs:2 | A | P3 | TBD | register |
+| 29 | `files/dsh-home/metrics.json` | docs/PRD-DSH-WebUI-Android.md:591 | A | P3 | TBD | register |
+| 30 | `host/directory-picker/README.md` | files/bundles/dsh-mobile/cordis.patch.yml:126;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:112;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:126 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 31 | `internal/re.js` | spike/evidence/S-2-EMU/07-real-engine-boot.txt:37 | A | P3 | TBD | register |
+| 32 | `js/engine/package-lock.json` | docs/PRD-DSH-WebUI-Android.md:62 | A | P3 | TBD | register |
+| 33 | `js/packages/plugin-extensions/precheck.js` | docs/PRD-DSH-WebUI-Android.md:35;docs/PRD-DSH-WebUI-Android.md:685 | A | P3 | TBD | register |
+| 34 | `js/scripts/fetch-locked.mjs` | docs/PRD-DSH-WebUI-Android.md:347;docs/SECURITY.md:86 | A | P3 | TBD | register |
+| 35 | `lib/client.js` | spike/evidence/S-1a/build.md:51 | A | P3 | TBD | register |
+| 36 | `lib/index.js` | docs/M1-readiness.md:262;docs/tool-readme.md:36;spike/evidence/S-1-recon-0.3.0-rc.4.md:9 | A | P3 | TBD | register |
+| 37 | `locale/en.json` | docs/M1-readiness.md:262 | A | P3 | TBD | register |
+| 38 | `mime-db/db.json` | spike/evidence/S-2-EMU/07-real-engine-boot.txt:39;spike/evidence/S-2-EMU/07-real-engine-boot.txt:8 | A | P3 | TBD | register |
+| 39 | `native/build.sh` | docs/PRD-DSH-WebUI-Android.md:238 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 40 | `native/prebuilt.sh` | docs/PRD-DSH-WebUI-Android.md:348;docs/SECURITY.md:88 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 41 | `plugin-extensions/precheck.js` | docs/M1-readiness.md:180;docs/PRD-DSH-WebUI-Android.md:484 | A | P3 | TBD | register |
+| 42 | `PRD/SECURITY.md` | spike/evidence/R4-RUNNER/TRANSPORT.md:121 | A | P3 | TBD | register |
+| 43 | `presets/standard.patch.yml` | files/bundles/dsh-mobile/cordis.patch.yml:55;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:53;spike/evidence/S-3-prep/README.md:84;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:55 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 44 | `pwsh-sandbox/README.md` | files/bundles/dsh-mobile/cordis.patch.yml:130;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:116;spike/evidence/S-3-prep/README.md:97;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:130 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 45 | `repo/spike/evidence/R4-RUNNER/README.md` | spike/tools/s1-apk-form/build/apk/assets/engine/node-runner.sh:16 | A | P3 | TBD | register |
+| 46 | `S-3/README.md` | docs/RUNBOOK-device.md:472 | A | P3 | TBD | register |
+| 47 | `S-3/s2-rerun.txt` | docs/RUNBOOK-device.md:316 | A | P3 | TBD | register |
+| 48 | `scripts/env.js` | spike/evidence/R4-PROBE/raw/04-node-runtime.txt:12 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 49 | `scripts/make-zip.py` | docs/decisions/D-3-engine-delivery.md:79;docs/PRD-DSH-WebUI-Android.md:347;docs/SECURITY.md:87 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 50 | `snnh/dsh-llm-service-lite/lib/index.js` | docs/tool-readme.md:35 | A | P3 | TBD | register |
+| 51 | `spike/evidence/R4-RUNNER/README.md` | spike/evidence/S-2-EMU/README.md:95 | A | P3 | TBD | register |
+| 52 | `spike/evidence/S-1/hello-addon-env.txt` | spike/evidence/S-1/README.md:87 | A | P3 | TBD | register |
+| 53 | `spike/evidence/S-1a/README.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:11;spike/evidence/BOARD-CHECK/README.md:19 | A | P3 | TBD | register |
+| 54 | `spike/S-1-result.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:11;spike/evidence/BOARD-CHECK/README.md:21 | A | P2 | another-line (S-1 card) | register; fix refs when artifact lands |
+| 55 | `spike/S-2-result.md` | spike/evidence/S-2/README.md:298;spike/evidence/S-2/README.md:5 | A | P2 | another-line (S-2 card) | register; fix refs when artifact lands |
+| 56 | `spike/S-3-result.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:13;spike/evidence/S-3/README.md:197 | A | P2 | another-line (S-3 card) | register; fix refs when artifact lands |
+| 57 | `spike/S-4-result.md` | spike/evidence/S-4/README.md:231 | A | P2 | another-line (S-4 card) | register; fix refs when artifact lands |
+| 58 | `spike/S-5-result.md` | spike/evidence/S-5/README.md:239 | A | P2 | another-line (S-5 card) | register; fix refs when artifact lands |
+| 59 | `spike/S-6-result.md` | spike/evidence/S-6/README.md:301 | A | P2 | another-line (S-6 card) | register; fix refs when artifact lands |
+| 60 | `spill-policy/package.json` | docs/M1-readiness.md:369;docs/RUNBOOK-device.md:243 | A | P3 | TBD | register |
+| 61 | `subprocess-local/package.json` | files/bundles/dsh-mobile/cordis.patch.yml:44;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:42;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:44 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 62 | `T103-size-accounting/U-3-decision.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:34 | A | P3 | TBD | register |
+| 63 | `T105/ENGINE-CONTRACT.md` | spike/evidence/S-4/README.md:231 | A | P3 | TBD | register |
+| 64 | `tools/fetch-shizuku.sh` | docs/PRD-DSH-WebUI-Android.md:349;docs/SECURITY.md:89 | A | P3 | TBD | register |
+| 65 | `tools/s2-emu-host/build.ps1` | spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md:63 | A | P3 | TBD | register |
+| 66 | `tools/s2-emu-host/run.ps1` | spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md:64 | A | P3 | TBD | register |
+| 67 | `web-app/cordis.patch.yml` | docs/M1-readiness.md:370;docs/RUNBOOK-device.md:241;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:5;spike/evidence/S-3-prep/README.md:84 | A | P3 | TBD | register |
 
 ## 2. Cross-tree pointers (found only under dsh-src; informational, not defects)
 
@@ -237,43 +245,127 @@ Scanned files: 320; path refs: 409 (resolved-in-repo 196 / cross-tree 20 / pseud
 | `v0.3.0-rc.2/cua-default-enabled/guide.md` | spike/evidence/T102-REAL/ledger-report.json:256 |
 | `v0.3.0-rc.2/cua-native-cleanup/guide.md` | spike/evidence/T102-REAL/ledger-report.json:263 |
 
-## 4. repo-commit hash claims (git cat-file -t; repo git first, then dsh-src git)
+## 4. repo-commit hash claims (t21: 7-40 hex; git rev-parse --verify <h>^{commit}; repo git first, then dsh-src git)
 
 > Classification (t18): a 40-hex occurrence is only a **repo git-object claim** when its adjacent label marks it as this repo's commit. **Upstream commits** (e.g. `Node commit` = upstream Node.js), **file checksums** (SHA-1/SHA-256 next to a byte count) and **other** are NOT repo claims and are listed in 4.1 instead - they must never be "fixed" by inventing repo objects.
 
 | hash | referrer file:line | verdict |
 |---|---|---|
+| `008f221` | docs/decisions/D-3-engine-delivery.md:10 | PASS |
+| `008f221` | docs/decisions/D-3-engine-delivery.md:206 | PASS |
+| `1e0e26a` | docs/environment-requirements.md:105 | PASS |
+| `78dc4da` | docs/M1-readiness.md:4 | PASS |
+| `78dc4da` | docs/M1-readiness.md:6 | PASS |
+| `ad8fc42` | docs/M1-readiness.md:6 | PASS |
+| `008f221` | docs/M1-readiness.md:6 | PASS |
+| `c343ef9` | docs/M1-readiness.md:16 | PASS |
+| `ad8fc42` | docs/M1-readiness.md:21 | PASS |
 | `008f221` | docs/M1-readiness.md:32 | PASS |
 | `ad8fc42` | docs/M1-readiness.md:32 | PASS |
 | `314c33d` | docs/M1-readiness.md:32 | PASS |
 | `78dc4da` | docs/M1-readiness.md:32 | PASS |
 | `c343ef9` | docs/M1-readiness.md:32 | PASS |
-| `78dc4da` | docs/M1-readiness.md:32 | PASS |
+| `31df64c` | docs/M1-readiness.md:44 | PASS |
+| `f9d85b7` | docs/M1-readiness.md:46 | PASS |
+| `c382548` | docs/M1-readiness.md:47 | PASS |
+| `78dc4da` | docs/M1-readiness.md:48 | PASS |
+| `008f221` | docs/M1-readiness.md:48 | PASS |
+| `6df3cb2` | docs/M1-readiness.md:49 | PASS |
+| `f4c80f8` | docs/M1-readiness.md:55 | PASS |
+| `441dbd6` | docs/M1-readiness.md:55 | PASS |
+| `c343ef9` | docs/M1-readiness.md:62 | PASS |
+| `78dc4da` | docs/M1-readiness.md:98 | PASS |
+| `008f221` | docs/M1-readiness.md:98 | PASS |
+| `ad8fc42` | docs/M1-readiness.md:114 | PASS |
+| `008f221` | docs/M1-readiness.md:114 | PASS |
+| `008f221` | docs/M1-readiness.md:127 | PASS |
+| `78dc4da` | docs/M1-readiness.md:199 | PASS |
+| `008f221` | docs/M1-readiness.md:199 | PASS |
+| `ad8fc42` | docs/M1-readiness.md:199 | PASS |
+| `008f221` | docs/M1-readiness.md:199 | PASS |
+| `c343ef9` | docs/M1-readiness.md:203 | PASS |
+| `008f221` | docs/M1-readiness.md:204 | PASS |
+| `6df3cb2` | docs/M1-readiness.md:216 | PASS |
 | `78c846d` | docs/M1-readiness.md:231 | PASS |
+| `ad8fc42` | docs/M1-readiness.md:231 | PASS |
+| `c343ef9` | docs/M1-readiness.md:261 | PASS |
+| `78dc4da` | docs/M1-readiness.md:262 | PASS |
+| `78dc4da` | docs/M1-readiness.md:267 | PASS |
+| `ad8fc42` | docs/M1-readiness.md:268 | PASS |
+| `008f221` | docs/M1-readiness.md:268 | PASS |
+| `ad8fc42` | docs/M1-readiness.md:278 | PASS |
+| `008f221` | docs/M1-readiness.md:285 | PASS |
+| `1e0e26a` | docs/M1-readiness.md:302 | PASS |
+| `1637829` | docs/M1-readiness.md:311 | PASS |
+| `1637829` | docs/M1-readiness.md:312 | PASS |
+| `eb01861` | docs/M1-readiness.md:315 | PASS |
+| `9f1f000` | docs/M1-readiness.md:317 | PASS |
+| `9fc18f3` | docs/M1-readiness.md:317 | PASS |
 | `ad8fc42` | docs/M1-readiness.md:323 | PASS |
 | `008f221` | docs/M1-readiness.md:325 | PASS |
+| `314c33d` | docs/M1-readiness.md:326 | PASS |
+| `78dc4da` | docs/M1-readiness.md:326 | PASS |
 | `1e0e26a` | docs/M1-readiness.md:327 | PASS |
+| `1637829` | docs/M1-readiness.md:328 | PASS |
 | `eb01861` | docs/M1-readiness.md:333 | PASS |
+| `1e0e26a` | docs/M1-readiness.md:347 | PASS |
+| `eb01861` | docs/M1-readiness.md:347 | PASS |
+| `1637829` | docs/M1-readiness.md:347 | PASS |
+| `1e0e26a` | docs/M1-readiness.md:347 | PASS |
+| `eb01861` | docs/M1-readiness.md:347 | PASS |
+| `1637829` | docs/M1-readiness.md:347 | PASS |
+| `9fc18f3` | docs/M1-readiness.md:356 | PASS |
+| `f4c80f8` | docs/RUNBOOK-device.md:303 | PASS |
+| `441dbd6` | docs/RUNBOOK-device.md:303 | PASS |
+| `c343ef9` | docs/RUNBOOK-device.md:304 | PASS |
 | `1e0e26a` | docs/RUNBOOK-device.md:680 | PASS |
+| `eb21d3c` | spike/evidence/BOARD-CHECK/M1-GAPS.md:3 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/README.md:80 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/README.md:82 | PASS |
 | `1e0e26a` | spike/evidence/D3-EMBED/README.md:34 | PASS |
 | `78c846d` | spike/evidence/EMU-1/README.md:314 | PASS |
+| `782700509` | spike/evidence/EMU-17/README.md:28 | FAIL |
+| `eb01861` | spike/evidence/R4-RUNNER/acceptance-checklist.md:116 | PASS |
+| `eb01861` | spike/evidence/R4-RUNNER/acceptance-checklist.md:173 | PASS |
+| `eb01861` | spike/evidence/R4-RUNNER/real-device-only.md:12 | PASS |
+| `eb01861` | spike/evidence/R4-RUNNER/real-device-only.md:13 | PASS |
 | `eb0186182c880ae218e55a13100f36bbe2d8bcef` | spike/evidence/S-1/webview-smoke/README.md:14 | PASS |
 | `9e7a0955611d0ce6ad198b8b750cbb90ee1d120b` | spike/evidence/S-1/webview-smoke/README.md:14 | PASS |
+| `1637829` | spike/evidence/S-1/README.md:11 | PASS |
+| `6e31398` | spike/evidence/S-1a/build.md:55 | PASS |
 | `1e0e26a` | spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md:9 | PASS |
 | `1e0e26a` | spike/evidence/S-2-EMU/README.md:7 | PASS |
 | `9fc18f3` | spike/evidence/S-2-EMU/README.md:7 | PASS |
 | `9f1f000` | spike/evidence/S-2-EMU/README.md:163 | PASS |
+| `6e31398` | spike/evidence/S-6/README.md:25 | PASS |
+| `008f221` | spike/evidence/T102-PREP/README.md:233 | PASS |
+| `008f221` | spike/evidence/T102-PREP/README.md:268 | PASS |
+| `6745e2a8e246ec21` | spike/evidence/T102-REAL/engine-size-report.md:14 | FAIL |
 | `9e7a0955611d0ce6ad198b8b750cbb90ee1d120b` | spike/evidence/T102-REAL/README.md:25 | PASS |
+| `1637829` | spike/README.md:5 | PASS |
+| `eb01861` | spike/README.md:5 | PASS |
+| `1e0e26a` | spike/README.md:5 | PASS |
+| `008f221` | spike/README.md:5 | PASS |
+| `1637829` | spike/README.md:12 | PASS |
+| `ad8fc42` | spike/README.md:13 | PASS |
+| `1e0e26a` | spike/README.md:15 | PASS |
+| `1e0e26a` | spike/README.md:17 | PASS |
+| `6e31398` | spike/README.md:18 | PASS |
+| `1637829` | spike/README.md:25 | PASS |
+| `ad8fc42` | spike/README.md:58 | PASS |
+| `1637829` | spike/S-1-frontend-webview.md:3 | PASS |
+| `6e31398` | spike/S-1-frontend-webview.md:10 | PASS |
+| `1e0e26a` | spike/S-2-bionic-engine.md:3 | PASS |
+| `6e31398` | spike/S-6-size-memory.md:17 | PASS |
 
-**FAIL count: 0.** All previously reported FAIL hashes were non-repo claims (upstream Node commit / file SHA-1); see 4.1. A genuinely unresolvable repo-commit hash would stay in FAIL - no watering-down to zero.
+**FAIL count: 2** - these are repo-commit claims with no object in either git; genuine landed-claim defects.
 
 ### 4.1 Non-repo hash claims (upstream commit / file checksum / other; informational, NOT git-object claims)
 
 | hash | referrer file:line | classified as | basis |
 |---|---|---|---|
-| `7599293267e61ce67423f87848ff8219da09258b` | spike/evidence/EMU-1/README.md:59 | checksum | adjacent SHA-1/SHA-256 label or byte-count context: a file checksum, not a git object |
+| `f826020` | docs/M1-readiness.md:47 | upstream | adjacent label marks an upstream project commit (e.g. "Node commit"), not this repo |
 | `e63cab040c09d43ceef8cb35508c40044614e906` | spike/evidence/T001/README.md:10 | upstream | adjacent label marks an upstream project commit (e.g. "Node commit"), not this repo |
-| `e63cab040c09d43ceef8cb35508c40044614e906` | spike/evidence/T001-L/README.md:52 | upstream | adjacent label marks an upstream project commit (e.g. "Node commit"), not this repo |
 | `e63cab040c09d43ceef8cb35508c40044614e906` | spike/evidence/T001-L/README.md:52 | upstream | adjacent label marks an upstream project commit (e.g. "Node commit"), not this repo |
 
 ## 5. file:line evidence spot-check (resolved in repo & line count sufficient; numeric refs only)
@@ -286,7 +378,7 @@ Scanned files: 320; path refs: 409 (resolved-in-repo 196 / cross-tree 20 / pseud
 | `bundle/web-app/lib/index.js:78` | docs/PRD-DSH-WebUI-Android.md:690 | nowhere | yes | FAIL |
 | `cdp.mjs:99` | spike/evidence/S-1/webview-smoke/README.md:81 | nowhere | yes | FAIL |
 | `cordis.patch.yml:155` | docs/M1-readiness.md:369 | nowhere | yes | FAIL |
-| `dist-payload-plan.md:43` | spike/evidence/T102-REAL/README.md:18;spike/evidence/T102-REAL/verify-captain/verify-report.md:39 | nowhere | yes | FAIL |
+| `dist-payload-plan.md:43` | spike/evidence/T102-REAL/verify-captain/verify-report.md:39 | nowhere | yes | FAIL |
 | `docs/PRD-DSH-WebUI-Android.md:110` | spike/evidence/R4-RUNNER/acceptance-checklist.md:75 | repo | yes | PASS |
 | `docs/PRD-DSH-WebUI-Android.md:112` | spike/evidence/R4-RUNNER/acceptance-checklist.md:72 | repo | yes | PASS |
 | `docs/PRD-DSH-WebUI-Android.md:199` | spike/evidence/R4-RUNNER/acceptance-checklist.md:79 | repo | yes | PASS |
@@ -306,9 +398,12 @@ Scanned files: 320; path refs: 409 (resolved-in-repo 196 / cross-tree 20 / pseud
 | `dsh-src/packages/bundle/web-app/presets/standard.patch.yml:37` | spike/evidence/S-3-prep/README.md:67 | dsh-src | yes | PASS |
 | `dsh-web-app/lib/index.js:78` | docs/PRD-DSH-WebUI-Android.md:55 | nowhere | yes | FAIL |
 | `engine/build-libnode.sh:29` | docs/M1-readiness.md:344;docs/PRD-DSH-WebUI-Android.md:291 | repo | yes | PASS |
+| `engine/dist-payload-plan.md:43` | spike/evidence/T102-REAL/README.md:18 | repo | yes | PASS |
 | `engine/dist-payload-plan.md:50` | spike/evidence/T101-prep/README.md:79 | repo | yes | PASS |
-| `engine-apk-embed.mjs:224` | spike/evidence/T102-REAL/README.md:19;spike/evidence/T102-REAL/verify-captain/verify-report.md:5 | nowhere | yes | FAIL |
-| `engine-pack.mjs:843` | spike/evidence/T102-REAL/README.md:19;spike/evidence/T102-REAL/verify-captain/verify-report.md:5 | nowhere | yes | FAIL |
+| `engine/tools/engine-apk-embed.mjs:224` | spike/evidence/T102-REAL/README.md:19 | repo | yes | PASS |
+| `engine/tools/engine-pack.mjs:843` | spike/evidence/T102-REAL/README.md:19 | repo | yes | PASS |
+| `engine-apk-embed.mjs:224` | spike/evidence/T102-REAL/verify-captain/verify-report.md:5 | nowhere | yes | FAIL |
+| `engine-pack.mjs:843` | spike/evidence/T102-REAL/verify-captain/verify-report.md:5 | nowhere | yes | FAIL |
 | `lib/index.js:78` | spike/evidence/S-1-recon-0.3.0-rc.4.md:9 | nowhere | yes | FAIL |
 | `package.json:43` | docs/M1-readiness.md:369 | dsh-src | yes | PASS |
 | `package.json:58` | docs/M1-readiness.md:368;docs/RUNBOOK-device.md:242 | dsh-src | yes | PASS |
@@ -335,16 +430,18 @@ Scanned files: 320; path refs: 409 (resolved-in-repo 196 / cross-tree 20 / pseud
 
 | section ref | referrer file:line | resolves |
 |---|---|---|
+| `BOARD-CHECK/README.md§4` | spike/evidence/BOARD-CHECK/M1-GAPS.md:43 | nowhere |
 | `docs/ENGINE-CONTRACT.md§2` | docs/PRD-DSH-WebUI-Android.md:684 | nowhere |
 
 ## 7. Priority tiers & ownership
 
 - **P1 (1, blocks T101/T103 or the user decision)**:
   - `bundle-mobile/cordis.patch.yml` (A) - T101 (own deliverable): T101 lands this file; refs pre-existence are expected
-- **P2 (20, readability only)**:
+- **P2 (22, readability only)**:
   - `base/cordis.patch.yml` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
   - `bash-sandbox/README.md` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
   - `bin/dsh.js` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
+  - `bin/dsh.mjs` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
   - `docs/host-disable-list.md` (A) - another-line (M1 docs): register; fix refs when artifact lands
   - `DSH-Android/docs/ARCHITECTURE.md` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
   - `dsh-host-webserver/lib/index.js` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
@@ -356,13 +453,14 @@ Scanned files: 320; path refs: 409 (resolved-in-repo 196 / cross-tree 20 / pseud
   - `pwsh-sandbox/README.md` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
   - `scripts/env.js` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
   - `scripts/make-zip.py` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
+  - `spike/S-1-result.md` (A) - another-line (S-1 card): register; fix refs when artifact lands
   - `spike/S-2-result.md` (A) - another-line (S-2 card): register; fix refs when artifact lands
   - `spike/S-3-result.md` (A) - another-line (S-3 card): register; fix refs when artifact lands
   - `spike/S-4-result.md` (A) - another-line (S-4 card): register; fix refs when artifact lands
   - `spike/S-5-result.md` (A) - another-line (S-5 card): register; fix refs when artifact lands
   - `spike/S-6-result.md` (A) - another-line (S-6 card): register; fix refs when artifact lands
   - `subprocess-local/package.json` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
-- **P3 (38, ignorable)**:
+- **P3 (44, ignorable)**:
   - `./assets/index-C_bn-9UN.js` (A) - TBD: register
   - `./cua.patch.yml` (A) - TBD: register
   - `./f6d4c6b1...6250e.js` (A) - TBD: register
@@ -370,8 +468,10 @@ Scanned files: 320; path refs: 409 (resolved-in-repo 196 / cross-tree 20 / pseud
   - `02-getprop.txt/08-proc-meminfo.txt/11-clock-ticks.txt` (A) - TBD: register
   - `account.json/account.md` (A) - TBD: register
   - `attachment-local/package.json` (A) - TBD: register
+  - `BOARD-CHECK/README.md` (A) - TBD: register
   - `bundle/web-app/cordis.patch.yml` (A) - TBD: register
   - `bundle/web-app/lib/index.js` (A) - TBD: register
+  - `compose/composer.js` (A) - TBD: register
   - `dist/engine/bin/dsh.js` (A) - TBD: register
   - `docs/deeplinks.md` (A) - TBD: register
   - `docs/design-tokens.md` (A) - TBD: register
@@ -381,12 +481,14 @@ Scanned files: 320; path refs: 409 (resolved-in-repo 196 / cross-tree 20 / pseud
   - `EMU-1/README.md` (A) - TBD: register
   - `evidence/S-1/webview-matrix/summary.json` (A) - TBD: register
   - `files/dsh-home/metrics.json` (A) - TBD: register
+  - `internal/re.js` (A) - TBD: register
   - `js/engine/package-lock.json` (A) - TBD: register
   - `js/packages/plugin-extensions/precheck.js` (A) - TBD: register
   - `js/scripts/fetch-locked.mjs` (A) - TBD: register
   - `lib/client.js` (A) - TBD: register
   - `lib/index.js` (A) - TBD: register
   - `locale/en.json` (A) - TBD: register
+  - `mime-db/db.json` (A) - TBD: register
   - `plugin-extensions/precheck.js` (A) - TBD: register
   - `PRD/SECURITY.md` (A) - TBD: register
   - `repo/spike/evidence/R4-RUNNER/README.md` (A) - TBD: register
@@ -395,24 +497,34 @@ Scanned files: 320; path refs: 409 (resolved-in-repo 196 / cross-tree 20 / pseud
   - `snnh/dsh-llm-service-lite/lib/index.js` (A) - TBD: register
   - `spike/evidence/R4-RUNNER/README.md` (A) - TBD: register
   - `spike/evidence/S-1/hello-addon-env.txt` (A) - TBD: register
+  - `spike/evidence/S-1a/README.md` (A) - TBD: register
   - `spill-policy/package.json` (A) - TBD: register
+  - `T103-size-accounting/U-3-decision.md` (A) - TBD: register
   - `T105/ENGINE-CONTRACT.md` (A) - TBD: register
   - `tools/fetch-shizuku.sh` (A) - TBD: register
   - `tools/s2-emu-host/build.ps1` (A) - TBD: register
   - `tools/s2-emu-host/run.ps1` (A) - TBD: register
   - `web-app/cordis.patch.yml` (A) - TBD: register
-- **Type C (repo-commit hash claims unresolvable in both gits): 0**
+- **Type C (repo-commit hash claims unresolvable in both gits): 2**
 
-## 8. Totals-change explanation (t16 -> t18 -> t19)
+## 8. Totals-change explanation (t16 -> t18 -> t19 -> t21)
 
-- path refs 409: unchanged - the path scanner is untouched; only hash/line claim classification changed.
-- 40-hex occurrences 25: split by claim type - repo-commit claims checked by git: 21 (PASS 21 / FAIL 0); non-repo claims (upstream commit / file checksum / other): 4 - t16 wrongly counted all 25 as git hash claims; t18 split by label; **t19 fixed the order: git cat-file runs FIRST - any resolvable hash is a repo PASS regardless of adjacent label; only unresolvable hashes are downgraded by label** (t18's label-first classifier wrongly exempted our own repo commits repo@1e0e26a / repo@9fc18f3 in S-2-EMU/README.md:7 because the same line mentions Node v24.22.3). A repo-labelled unresolvable hash still stays FAIL - no watering-down.
-- file:line claims: numeric claims 48 (anomalies 18) + section refs D class 1 - t16 mixed section refs into the numeric table and captured bare filenames even inside qualified paths; t18 captures full paths and separates D class.
+- path refs 421: unchanged - the path scanner is untouched; only hash/line claim classification changed.
+- hex claims 7-40 (t21 widened from 40-hex-only): repo-commit claims checked by git rev-parse: 106 (PASS 104 / FAIL 2); non-repo claims (upstream commit / file checksum / other): 3. **t20's 43/43 covered only full 40-hex forms; every 7-char abbreviation passed unexamined, including its own  2adc56 citation, which does not exist.** The widened scan now counts those; if PASS dropped, it drops - no re-tuning to restore the number.
+- file:line claims: numeric claims 51 (anomalies 18) + section refs D class 2 - t16 mixed section refs into the numeric table and captured bare filenames even inside qualified paths; t18 captures full paths and separates D class.
+
+## 9. Lessons from three consecutive misjudgments (the same family, three faces)
+
+1. **t16 -> t18: real defect judged a false positive.** The first audit called four genuinely unresolvable hash rows FAIL; t18 reclassified them as upstream Node commit / file SHA-1 by adjacent label. Lesson: a high-confidence verdict without reading the surrounding context can冤枉人 (wrongly condemn) - always check what the label actually says before FAIL.
+2. **t19: real repo commit downgraded as upstream.** The label-first classifier exempted repo@1e0e26a / repo@9fc18f3 because the same line mentioned Node v24.22.3. Lesson: order matters - run the git check FIRST; a resolvable hash is a repo PASS no matter what label sits beside it; only unresolvable hashes get downgraded by label.
+3. **t20 -> t21: abbreviated hashes completely unexamined.** The detector only matched 40-hex forms, while the whole team writes 7-char abbreviations daily - so "43/43 PASS" never covered its own short-hash citations, and the fabricated `02adc56` slipped through. Lesson: **the audit tool's input coverage (length/form) must match the team's actual writing habits; otherwise zero-FAIL is self-certification.** A detector that only recognizes the canonical form certifies only the canonical form.
+
+Common root cause: each round's tool validated a *subset* of what humans actually write, then reported confidence over that subset. Fix = widen the input surface to the real writing habits (7-40 hex, bare and table forms), verify before classifying, and let the numbers fall where they fall.
 
 ## 9. Conclusions & next steps
 
 - t18 fixed the classifier (hash claim types, full-path line claims, D-class section refs) and qualified the bare-filename refs in this team's own files (T103-size-accounting/U-3-decision.md, T101-prep/README.md, S-3-prep/README.md, files/bundles/dsh-mobile/cordis.patch.yml comment); spot-check output: `verify-refs-fix.md`.
-- **t19 fixed the classifier order** (cat-file first, label downgrade only when unresolvable): repo@1e0e26a / repo@9fc18f3 in S-2-EMU/README.md:7 are back to repo PASS rows; 锞? FAIL count stays 0 because no genuinely unresolvable repo claim exists - the t16 FAILs were upstream/checksum values all along.
+- **t19 fixed the classifier order** (cat-file first, label downgrade only when unresolvable): repo@1e0e26a / repo@9fc18f3 in S-2-EMU/README.md:7 are back to repo PASS rows; ﾧ4 FAIL count stays 0 because no genuinely unresolvable repo claim exists - the t16 FAILs were upstream/checksum values all along.
 - P1 items go to captain for a fix card; P2/P3 and other-line items are registered only, not touched.
 - Others uncommitted files (`engine/build-libnode.sh`, `spike/evidence/T001-L/`, `T102-REAL/`, `spike/tools/assemble-engine-flat.py`, `spike/evidence/S-2-EMU/0X-*`, `docs/M1-readiness.md`) were neither added nor reverted; audit is read-only.
 - Machine-readable detail: `audit-refs.json` (same directory).
