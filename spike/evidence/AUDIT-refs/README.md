@@ -7,7 +7,7 @@
 > Excluded dirs: `.git` `node_modules` `toolchains` `out` `spike/evidence/AUDIT-refs`; doc face = `docs/` `spike/` `knowledge-base/` `files/` + repo-root files; fenced code blocks skipped.
 > Re-run: `spike/evidence/AUDIT-refs/run-audit.cmd` (or `powershell -NoProfile -ExecutionPolicy Bypass -File spike/evidence/AUDIT-refs/audit.ps1` from repo/)
 
-Scanned files: 328; path refs: 422 (resolved-in-repo 201 / cross-tree 20 / pseudo 134 / missing 67); hex claims 7-40: 98 = repo-commit claims checked by git rev-parse: 94 (PASS 94 / FAIL 0) + non-repo claims (upstream commit / file checksum / other): 6; file:line claims: numeric 51 (anomalies 18) + section refs (D class): 2.
+Scanned files: 328; path refs: 422 (resolved-in-repo 201 / cross-tree 20 / pseudo 134 / missing 67); hex claims 7-40: 109 = repo-commit claims checked by git rev-parse: 104 (PASS 104 / FAIL 0) + non-repo claims (upstream commit / file checksum / other): 5; file:line claims: numeric 51 (anomalies 18) + section refs (D class): 2.
 
 ## 1. Missing-reference table (resolves nowhere: not in repo, not in dsh-src, not a pseudo-path)
 
@@ -23,7 +23,7 @@ Scanned files: 328; path refs: 422 (resolved-in-repo 201 / cross-tree 20 / pseud
 | 8 | `base/cordis.patch.yml` | spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:6;spike/evidence/S-3-prep/README.md:84 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
 | 9 | `bash-sandbox/README.md` | files/bundles/dsh-mobile/cordis.patch.yml:128;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:114;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:128 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
 | 10 | `bin/dsh.js` | docs/RUNBOOK-device.md:233;spike/evidence/R4-RUNNER/A-runner.md:13;spike/evidence/R4-RUNNER/A-runner.md:186;spike/evidence/R4-RUNNER/raw/A7-tier3-http.txt:7; ...total 11 sites | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 11 | `bin/dsh.mjs` | spike/evidence/S-1/apk-form/README.md:14;spike/evidence/S-1/apk-form/README.md:16;spike/evidence/S-2-EMU/07-real-engine-boot.txt:34 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 11 | `bin/dsh.mjs` | spike/evidence/S-1/apk-form/README.md:14;spike/evidence/S-1/apk-form/README.md:16;spike/evidence/S-1/apk-form/README.md:17;spike/evidence/S-2-EMU/07-real-engine-boot.txt:34 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
 | 12 | `BOARD-CHECK/README.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:4;spike/evidence/BOARD-CHECK/M1-GAPS.md:43 | A | P3 | TBD | register |
 | 13 | `bundle/web-app/cordis.patch.yml` | docs/PRD-DSH-WebUI-Android.md:689;spike/evidence/S-3/README.md:98 | A | P3 | TBD | register |
 | 14 | `bundle/web-app/lib/index.js` | docs/PRD-DSH-WebUI-Android.md:690;docs/PRD-DSH-WebUI-Android.md:691 | A | P3 | TBD | register |
@@ -296,6 +296,8 @@ Scanned files: 328; path refs: 422 (resolved-in-repo 201 / cross-tree 20 / pseud
 | `ad8fc42` | docs/M1-readiness.md:278 | PASS |
 | `008f221` | docs/M1-readiness.md:285 | PASS |
 | `1e0e26a` | docs/M1-readiness.md:302 | PASS |
+| `1637829` | docs/M1-readiness.md:311 | PASS |
+| `1637829` | docs/M1-readiness.md:312 | PASS |
 | `eb01861` | docs/M1-readiness.md:315 | PASS |
 | `9f1f000` | docs/M1-readiness.md:317 | PASS |
 | `9fc18f3` | docs/M1-readiness.md:317 | PASS |
@@ -304,11 +306,14 @@ Scanned files: 328; path refs: 422 (resolved-in-repo 201 / cross-tree 20 / pseud
 | `314c33d` | docs/M1-readiness.md:326 | PASS |
 | `78dc4da` | docs/M1-readiness.md:326 | PASS |
 | `1e0e26a` | docs/M1-readiness.md:327 | PASS |
+| `1637829` | docs/M1-readiness.md:328 | PASS |
 | `eb01861` | docs/M1-readiness.md:333 | PASS |
 | `1e0e26a` | docs/M1-readiness.md:347 | PASS |
 | `eb01861` | docs/M1-readiness.md:347 | PASS |
+| `1637829` | docs/M1-readiness.md:347 | PASS |
 | `1e0e26a` | docs/M1-readiness.md:347 | PASS |
 | `eb01861` | docs/M1-readiness.md:347 | PASS |
+| `1637829` | docs/M1-readiness.md:347 | PASS |
 | `9fc18f3` | docs/M1-readiness.md:356 | PASS |
 | `f4c80f8` | docs/RUNBOOK-device.md:303 | PASS |
 | `441dbd6` | docs/RUNBOOK-device.md:303 | PASS |
@@ -325,6 +330,7 @@ Scanned files: 328; path refs: 422 (resolved-in-repo 201 / cross-tree 20 / pseud
 | `eb01861` | spike/evidence/R4-RUNNER/real-device-only.md:13 | PASS |
 | `eb0186182c880ae218e55a13100f36bbe2d8bcef` | spike/evidence/S-1/webview-smoke/README.md:14 | PASS |
 | `9e7a0955611d0ce6ad198b8b750cbb90ee1d120b` | spike/evidence/S-1/webview-smoke/README.md:14 | PASS |
+| `1637829` | spike/evidence/S-1/README.md:11 | PASS |
 | `6e31398` | spike/evidence/S-1a/build.md:55 | PASS |
 | `1e0e26a` | spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md:9 | PASS |
 | `1e0e26a` | spike/evidence/S-2-EMU/README.md:7 | PASS |
@@ -334,30 +340,45 @@ Scanned files: 328; path refs: 422 (resolved-in-repo 201 / cross-tree 20 / pseud
 | `008f221` | spike/evidence/T102-PREP/README.md:233 | PASS |
 | `008f221` | spike/evidence/T102-PREP/README.md:268 | PASS |
 | `9e7a0955611d0ce6ad198b8b750cbb90ee1d120b` | spike/evidence/T102-REAL/README.md:25 | PASS |
+| `1637829` | spike/README.md:5 | PASS |
 | `eb01861` | spike/README.md:5 | PASS |
 | `1e0e26a` | spike/README.md:5 | PASS |
 | `008f221` | spike/README.md:5 | PASS |
+| `1637829` | spike/README.md:12 | PASS |
 | `ad8fc42` | spike/README.md:13 | PASS |
 | `1e0e26a` | spike/README.md:15 | PASS |
 | `1e0e26a` | spike/README.md:17 | PASS |
 | `6e31398` | spike/README.md:18 | PASS |
+| `1637829` | spike/README.md:25 | PASS |
 | `ad8fc42` | spike/README.md:58 | PASS |
+| `1637829` | spike/S-1-frontend-webview.md:3 | PASS |
 | `6e31398` | spike/S-1-frontend-webview.md:10 | PASS |
 | `1e0e26a` | spike/S-2-bionic-engine.md:3 | PASS |
 | `6e31398` | spike/S-6-size-memory.md:17 | PASS |
 
 **FAIL count: 0.** Every previously reported FAIL hash turned out to be a non-repo identifier (upstream Node commit / file SHA-1 / decimal versionCode / sha16 engine fingerprint / upstream source-tree HEAD); see 4.1. A genuinely unresolvable repo-commit hash would stay in FAIL - no watering-down to zero.
 
+**Decimal-shaped PASS (t24 order proof):** `1637829` @ docs/M1-readiness.md:311; `1637829` @ docs/M1-readiness.md:312; `1637829` @ docs/M1-readiness.md:328; `1637829` @ docs/M1-readiness.md:347; `1637829` @ docs/M1-readiness.md:347; `1637829` @ spike/evidence/S-1/README.md:11; `1637829` @ spike/README.md:5; `1637829` @ spike/README.md:12; `1637829` @ spike/README.md:25; `1637829` @ spike/S-1-frontend-webview.md:3 - `^[0-9]+$`-shaped runs go through git rev-parse FIRST; only unresolvable decimal runs fall to label downgrade.
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+
 ### 4.1 Non-repo hash claims (upstream commit / file checksum / other; informational, NOT git-object claims)
 
 | hash | referrer file:line | classified as | basis |
 |---|---|---|---|
-| `f826020` | docs/M1-readiness.md:47 | upstream | adjacent label marks an upstream project commit (e.g. "Node commit" / upstream source-tree HEAD), not this repo |
-| `e63cab040c09d43ceef8cb35508c40044614e906` | spike/evidence/T001/README.md:10 | upstream | adjacent label marks an upstream project commit (e.g. "Node commit" / upstream source-tree HEAD), not this repo |
-| `e63cab040c09d43ceef8cb35508c40044614e906` | spike/evidence/T001-L/README.md:52 | upstream | adjacent label marks an upstream project commit (e.g. "Node commit" / upstream source-tree HEAD), not this repo |
-| `6745e2a8e246ec21` | spike/evidence/T102-REAL/engine-size-report.md:14 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object |
-| `782700509` | spike/evidence/EMU-17/README.md:28 | other | adjacent label marks a non-git identifier (e.g. decimal versionCode / build number); not a repo commit claim |
-| `1637829` | spike/S-1-frontend-webview.md:3 | other | adjacent label marks a non-git identifier (e.g. decimal versionCode / build number); not a repo commit claim |
+| `f826020` | docs/M1-readiness.md:47 | upstream | adjacent label marks an upstream project commit (e.g. "Node commit" / upstream source-tree HEAD), not this repo. **Verifiable:** adjacent label matched `上游` at docs/M1-readiness.md:47 |
+| `782700509` | spike/evidence/EMU-17/README.md:28 | other | adjacent label marks a non-git identifier (e.g. decimal versionCode / build number); not a repo commit claim. **Verifiable:** adjacent label matched `versionCode` at spike/evidence/EMU-17/README.md:28 |
+| `e63cab040c09d43ceef8cb35508c40044614e906` | spike/evidence/T001/README.md:10 | upstream | adjacent label marks an upstream project commit (e.g. "Node commit" / upstream source-tree HEAD), not this repo. **Verifiable:** adjacent label matched `Node commit` at spike/evidence/T001/README.md:10 |
+| `e63cab040c09d43ceef8cb35508c40044614e906` | spike/evidence/T001-L/README.md:52 | upstream | adjacent label marks an upstream project commit (e.g. "Node commit" / upstream source-tree HEAD), not this repo. **Verifiable:** no adjacent label matched at spike/evidence/T001-L/README.md:52 (htype=upstream); criterion = unresolvable in both gits |
+| `6745e2a8e246ec21` | spike/evidence/T102-REAL/engine-size-report.md:14 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `指纹` at spike/evidence/T102-REAL/engine-size-report.md:14 |
 
 ## 5. file:line evidence spot-check (resolved in repo & line count sufficient; numeric refs only)
 
@@ -498,20 +519,22 @@ Scanned files: 328; path refs: 422 (resolved-in-repo 201 / cross-tree 20 / pseud
   - `web-app/cordis.patch.yml` (A) - TBD: register
 - **Type C (repo-commit hash claims unresolvable in both gits): 0**
 
-## 8. Totals-change explanation (t16 -> t18 -> t19 -> t21 -> t23)
+## 8. Totals-change explanation (t16 -> t18 -> t19 -> t21 -> t23 -> t24)
 
 - path refs 422: unchanged - the path scanner is untouched; only hash/line claim classification changed.
-- hex claims 7-40 (t21 widened from 40-hex-only): repo-commit claims checked by git rev-parse: 94 (PASS 94 / FAIL 0); non-repo claims (upstream commit / file checksum / other): 6. **t20's 43/43 covered only full 40-hex forms; every 7-char abbreviation passed unexamined, including its own  2adc56 citation, which does not exist.** The widened scan now counts those; if PASS dropped, it drops - no re-tuning to restore the number.
+- hex claims 7-40 (t21 widened from 40-hex-only): repo-commit claims checked by git rev-parse: 104 (PASS 104 / FAIL 0); non-repo claims (upstream commit / file checksum / other): 5. **t20's 43/43 covered only full 40-hex forms; every 7-char abbreviation passed unexamined, including its own  2adc56 citation, which does not exist.** The widened scan now counts those; if PASS dropped, it drops - no re-tuning to restore the number.
 - file:line claims: numeric claims 51 (anomalies 18) + section refs D class 2 - t16 mixed section refs into the numeric table and captured bare filenames even inside qualified paths; t18 captures full paths and separates D class.
 - **t23 (fail 2 -> 0, reclassifications only, no watering-down)**: the two t21 FAILs were non-repo identifiers misread as commits - 782700509 is a decimal Android versionCode (EMU-17/README.md:28) and 6745e2a8e246ec21 is the 16-char engine fingerprint (T102-REAL/engine-size-report.md:14). A third slip surfaced while fixing them: f826020 (docs/M1-readiness.md:47, labelled as the upstream source-tree HEAD) stayed FAIL because this script's Chinese literals never matched - PowerShell 5.1 reads a BOM-less .ps1 as ANSI. All three now sit in 4.1; the classifier gained pure-decimal exclusion, versionCode/sha16/fingerprint labels, and codepoint-built Chinese literals. **t19 order untouched.**
+- **t24 (reordering + negative test + recount)**: the t23 pure-decimal exclusion ran BEFORE the parser and wrongly downgraded ``1637829`` - a real 7-char commit (t6 S-1(EMU) simulator WebView smoke test) - into 4.1 as a "decimal build number". t24 removed the pre-parser exclusion: decimal-shaped runs now flow through the same rev-parse-first pipeline as hex runs; only UNRESOLVABLE decimal runs are downgraded by their line label. **Negative test (passed):** two decimal-shaped fake commit claims ("commit ``1637828``", "commit ``1637820``") were placed in ``spike/evidence/BOARD-CHECK/NEGATIVE-TEST-t24.md`` during the run; the new order judged both FAIL (fail=2), proving a miswritten decimal-shaped short hash can no longer be exempted; the test file was deleted after the run and a follow-up scan verified 0 leftover fake claims. **Recount:** the old equation "98 = 94 + 6" did not hold (94+6=100): rows appearing in both 4 and 4.1 were counted twice. After unification each (hash, from) site is counted exactly once, so the two parts sum to the total: 104 + 5 = 109.
 
-## 9. Lessons from consecutive misjudgments (the same family, five faces)
+## 9. Lessons from consecutive misjudgments (the same family, six faces)
 
 1. **t16 -> t18: real defect judged a false positive.** The first audit called four genuinely unresolvable hash rows FAIL; t18 reclassified them as upstream Node commit / file SHA-1 by adjacent label. Lesson: a high-confidence verdict without reading the surrounding context can鍐ゆ瀴浜?(wrongly condemn) - always check what the label actually says before FAIL.
 2. **t19: real repo commit downgraded as upstream.** The label-first classifier exempted repo@1e0e26a / repo@9fc18f3 because the same line mentioned Node v24.22.3. Lesson: order matters - run the git check FIRST; a resolvable hash is a repo PASS no matter what label sits beside it; only unresolvable hashes get downgraded by label.
 3. **t20 -> t21: abbreviated hashes completely unexamined.** The detector only matched 40-hex forms, while the whole team writes 7-char abbreviations daily - so "43/43 PASS" never covered its own short-hash citations, and the fabricated `02adc56` slipped through. Lesson: **the audit tool's input coverage (length/form) must match the team's actual writing habits; otherwise zero-FAIL is self-certification.** A detector that only recognizes the canonical form certifies only the canonical form.
 4. **t21 -> t23: non-git identifiers misread as commits.** The widened 7-40 scan caught `782700509` (a decimal Android versionCode, 9 digits that happen to be all hex) and `6745e2a8e246ec21` (the 16-char engine fingerprint) as "genuine landed-claim defects" - the ledger was manufacturing its own defect list. Lesson: **before any new FAIL enters the ledger, read the original text of the cited line.** A verdict is only as good as the context it was produced from.
-5. **t23 (root cause of the f826020 slip): script-file literals vs parser encoding.** The classifier's Chinese label regex (`涓婃父`) never matched anything because PowerShell 5.1 parses a BOM-less .ps1 as ANSI; the upstream-labelled `f826020` therefore fell through to repo FAIL. Lesson: **build non-ASCII test literals from codepoints inside the script** - encoding assumptions are a hidden input-coverage hole exactly like face 3.
+5. **t23 (root cause of the f826020 slip): script-file literals vs parser encoding.** The classifier's Chinese label regex (the upstream label literal) never matched anything because PowerShell 5.1 parses a BOM-less .ps1 as ANSI; the upstream-labelled `f826020` therefore fell through to repo FAIL. Lesson: **build non-ASCII test literals from codepoints inside the script** - encoding assumptions are a hidden input-coverage hole exactly like face 3.
+6. **t23 -> t24: a downgrade heuristic bypassing the parser.** The pure-decimal exclusion exempted decimal-shaped runs from rev-parse BEFORE the parser ran, so `1637829` - a real commit - was classified "decimal build number, not a repo commit claim"; any other miswritten decimal-shaped short hash (e.g. `1637828`) would have been exempted the same way: face 3 reborn with a different trigger. Lesson: **a downgrade heuristic must never bypass the parser - resolvable means repo PASS; only unresolvable claims fall to label heuristics.** Order is the safety rail, not a formality.
 
 Common root cause: each round's tool validated a *subset* of what humans actually write, then reported confidence over that subset. Fix = widen the input surface to the real writing habits (7-40 hex, bare and table forms, decimal-excluded, codepoint literals), verify before classifying, and let the numbers fall where they fall.
 **Standing rule for every audit card: before any new FAIL enters the ledger, read the original text of the cited line.** Misclassification does not just miss defects - it manufactures them, and a defect list with fabricated entries is worse than no list.

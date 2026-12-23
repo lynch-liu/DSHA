@@ -1,5 +1,5 @@
 {
-    "generatedAt":  "2026-12-23T03:26:39.2309081Z",
+    "generatedAt":  "2026-12-23T03:34:41.1934327Z",
     "filesScanned":  328,
     "pathRefs":  {
                      "pseudo":  134,
@@ -9,11 +9,11 @@
                      "present":  201
                  },
     "hashClaims":  {
-                       "nonRepo":  6,
-                       "pass":  94,
-                       "repoChecked":  94,
+                       "nonRepo":  5,
+                       "pass":  104,
+                       "repoChecked":  104,
                        "fail":  0,
-                       "total":  98
+                       "total":  109
                    },
     "lineClaims":  {
                        "numericFail":  18,
@@ -144,6 +144,7 @@
                         "sites":  [
                                       "spike/evidence/S-1/apk-form/README.md:14",
                                       "spike/evidence/S-1/apk-form/README.md:16",
+                                      "spike/evidence/S-1/apk-form/README.md:17",
                                       "spike/evidence/S-2-EMU/07-real-engine-boot.txt:34"
                                   ],
                         "type":  "B",
@@ -1981,6 +1982,16 @@
                             "type":  "PASS"
                         },
                         {
+                            "hash":  "1637829",
+                            "from":  "docs/M1-readiness.md:311",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "docs/M1-readiness.md:312",
+                            "type":  "PASS"
+                        },
+                        {
                             "hash":  "eb01861",
                             "from":  "docs/M1-readiness.md:315",
                             "type":  "PASS"
@@ -2021,6 +2032,11 @@
                             "type":  "PASS"
                         },
                         {
+                            "hash":  "1637829",
+                            "from":  "docs/M1-readiness.md:328",
+                            "type":  "PASS"
+                        },
+                        {
                             "hash":  "eb01861",
                             "from":  "docs/M1-readiness.md:333",
                             "type":  "PASS"
@@ -2036,12 +2052,22 @@
                             "type":  "PASS"
                         },
                         {
+                            "hash":  "1637829",
+                            "from":  "docs/M1-readiness.md:347",
+                            "type":  "PASS"
+                        },
+                        {
                             "hash":  "1e0e26a",
                             "from":  "docs/M1-readiness.md:347",
                             "type":  "PASS"
                         },
                         {
                             "hash":  "eb01861",
+                            "from":  "docs/M1-readiness.md:347",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
                             "from":  "docs/M1-readiness.md:347",
                             "type":  "PASS"
                         },
@@ -2126,6 +2152,11 @@
                             "type":  "PASS"
                         },
                         {
+                            "hash":  "1637829",
+                            "from":  "spike/evidence/S-1/README.md:11",
+                            "type":  "PASS"
+                        },
+                        {
                             "hash":  "6e31398",
                             "from":  "spike/evidence/S-1a/build.md:55",
                             "type":  "PASS"
@@ -2171,6 +2202,11 @@
                             "type":  "PASS"
                         },
                         {
+                            "hash":  "1637829",
+                            "from":  "spike/README.md:5",
+                            "type":  "PASS"
+                        },
+                        {
                             "hash":  "eb01861",
                             "from":  "spike/README.md:5",
                             "type":  "PASS"
@@ -2183,6 +2219,11 @@
                         {
                             "hash":  "008f221",
                             "from":  "spike/README.md:5",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "spike/README.md:12",
                             "type":  "PASS"
                         },
                         {
@@ -2206,8 +2247,18 @@
                             "type":  "PASS"
                         },
                         {
+                            "hash":  "1637829",
+                            "from":  "spike/README.md:25",
+                            "type":  "PASS"
+                        },
+                        {
                             "hash":  "ad8fc42",
                             "from":  "spike/README.md:58",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "spike/S-1-frontend-webview.md:3",
                             "type":  "PASS"
                         },
                         {
@@ -2233,6 +2284,11 @@
                             "htype":  "upstream"
                         },
                         {
+                            "hash":  "782700509",
+                            "from":  "spike/evidence/EMU-17/README.md:28",
+                            "htype":  "other"
+                        },
+                        {
                             "hash":  "e63cab040c09d43ceef8cb35508c40044614e906",
                             "from":  "spike/evidence/T001/README.md:10",
                             "htype":  "upstream"
@@ -2246,16 +2302,6 @@
                             "hash":  "6745e2a8e246ec21",
                             "from":  "spike/evidence/T102-REAL/engine-size-report.md:14",
                             "htype":  "checksum"
-                        },
-                        {
-                            "hash":  "782700509",
-                            "from":  "spike/evidence/EMU-17/README.md:28",
-                            "htype":  "other"
-                        },
-                        {
-                            "hash":  "1637829",
-                            "from":  "spike/S-1-frontend-webview.md:3",
-                            "htype":  "other"
                         }
                     ],
     "secClaims":  [
