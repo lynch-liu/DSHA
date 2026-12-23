@@ -1,0 +1,55 @@
+t32 capability smoke — capability/list 可观测性实测（真机 d25353bb，shell-t32.apk 213,144,633 B，payload sha256 5ef433c6…，引擎目录 engine-5ef433c61d470d57）
+时间：2026-12-24 05:03–05:14 +08:00（本轮重跑，上一轮因上游 500 中断）
+
+## 结论（口径 docs/T104-tools-14.md）
+
+**capability/list 的 14 条工具注册在本设备上无法经 logcat 观测，也无法经 WebUI 验证**——两个通道都被设备侧事实挡住，逐项记录如下。
+
+## 1. logcat 通道：不可观测（已证）
+
+冷启动（am force-stop → am start com.dsh.shell/.MainActivity，05:03:33）后 EngineService/ControlChannel 正常启动：
+
+- `EngineService: engine dir=/data/data/com.dsh.shell/files/engine-5ef433c61d470d57`
+- `ControlChannel: control: ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-5ef433c61d470d57/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]`
+- `EngineService: engine listening http://127.0.0.1:40021 entryUrl=http://127.0.0.1:40021/?token=…`
+
+对全量 logcat grep `capability|tool`：**只命中 adbd 把 shell 命令本身回显的记录**（adbd 把 adb shell 输入记进 logcat），没有任何 capability 注册行。原因：capability 通道走 socketpair bridgeFd（`repo/js/packages/plugin-device/index.js:289` 的
+`peer.request('capability/list', {}, {timeoutMs: LIST_TIMEOUT_MS})`），stderr 被 dup2 到 socketpair，logcat 不可见。
+（上一轮已证：文件系统里也搜不到 capability 协议字面量——bundle 运行时从引擎侧加载。）
+
+## 2. WebUI 通道：前端未启动（已证，CSP 挡死）
+
+CDP（adb forward tcp:9223 → webview_devtools_remote_3732，page 8D838E3DDB880BF1962F825026437472）：
+
+- 页面 DOM：`root=43973`、`ready=complete`、`title=DSH Local Build`，但 **body.innerText 为空**——SPA UI 未挂载。
+- `Page.reload(ignoreCache)` 后 Network 事件：**2 条 plugin bundle 请求被 CSP 拦截**：
+  - `Network.loadingFailed … "blockedReason":"csp"`，请求为
+    `http://127.0.0.1:40021/plugins/??@deepseek-ai/dsh-api-gateway/client.js,…（约 60 个 @deepseek-ai/dsh-* 客户端插件 bundle）&rev=3784848dbbca`
+  - 引擎对 `/` 与 plugin bundle 均 **不发 CSP 响应头**（CDP in-page fetch 实测：document 200/44,025 B headers 无 content-security-policy；plugin client.js 200/40,861 B ct=text/javascript csp=null）——拦截来自 WebView 自身默认 CSP，`??` 多源 URL 不满足 script-src。
+- 其余资源（index CSS、assets/index-*.js）正常加载。WebView 版本（logcat WebViewFactory）：**com.google.android.webview 159.0.8154.107 (code 815410703)**——注意与 EMU-17 记录的 149.0.7827.5 不同（设备 WebView 已更新），Chromium 能力矩阵以本机实读为准。
+
+## 3. 引擎 HTTP 面：只服务 SPA，无 capability 路由（已证）
+
+- `GET /` 200（44,025 B SPA shell HTML）；`GET /api/capability` 404（len=0）；`GET /plugins/…client.js` 200 text/javascript。
+- 无 token 的 curl 与带 Bearer 的 curl 同样 unauthorized——unauthorized 门先于路由判定，与 capability 路由无关。
+
+## 4. 14 条注册的可验证路径（未达成，记录缺口）
+
+T104-tools-14.md 口径要求「14 条每端到端跑通一次，capability/invoke 返回 ok=true，结果回到 WebUI 工具卡片」。本设备上：
+
+- 注册侧（capability/list）：通道不可从外部观测（§1），WebUI 前端未启动（§2），**无法取到 14 条注册快照**。
+- 调用侧（capability/invoke）：同上，WebUI 工具卡片不会渲染。
+- 结论：**BLOCKED（设备侧前端启动被 WebView 默认 CSP 拦截 plugin bundle）**，非「注册失败」。要解需前端侧适配（单源 script 标签或引擎发 CSP 头），属 shell-t32 构建/前端问题，不在 t32 口径内。
+
+## 5. 复现命令（adb 全路径 + -s d25353bb）
+
+```powershell
+$adb = "C:\Users\ishan\AppData\Local\Android\Sdk\platform-tools\adb.exe"
+& $adb -s d25353bb shell "am force-stop com.dsh.shell"; & $adb -s d25353bb shell "am start -n com.dsh.shell/.MainActivity"
+& $adb -s d25353bb logcat -d -s EngineService:D ControlChannel:D android-device:D   # 引擎启动证据，无 capability 行
+& $adb -s d25353bb shell "cat /proc/net/unix | grep webview_devtools"               # 取新 socket
+& $adb -s d25353bb forward tcp:9223 localabstract:<socket>                          # CDP
+# CDP: Page.reload(ignoreCache) → Network.loadingFailed blockedReason=csp（plugin bundle）
+```
+
+证据：`14-capability-cdp-events.jsonl`（reload 38 事件，含 2×csp 拦截）、`15-shell-csp-and-auth.txt`（引擎响应头实测）。
