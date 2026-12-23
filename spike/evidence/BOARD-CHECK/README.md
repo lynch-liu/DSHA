@@ -162,13 +162,14 @@ t31 重跑 audit.ps1 的数字与队长跑次（files=347/hex=141/fail=0）大�
 
 | 被审计 HEAD | 模式 | files | refs | hex PASS | hex FAIL | nonRepo | negative | lineClaims (fail) | ctrl | 工具版本 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| （回溯）t28 期间 | all（含自身产物） | 339→347 | — | 111→141 | 0 | — | — | 18→19 | — | audit.ps1 40-hex 版 |
-| （回溯）t31 队长跑次 | all | 347 | — | 141 | 0 | — | — | 19 | — | audit.ps1 t21 加宽版 |
-| （回溯）t31 我方 12:22 | all | 351 | 473 | 527（repoChecked 503） | 1 | 24 | — | 80 (31) | 0 | audit.ps1 t23/t24 版 |
-| **t33 本轮 tracked** | **tracked（默认，git ls-files）** | **320** | **472** | **509** ⚠️ | **0** | **22** | **35** | **80 (31)** | **0** | audit.ps1 t33（param -All + negative 登记） |
-| **t33 本轮 all** | **all（-All 开关）** | **351** | **473** | **509** ⚠️ | **0** | **22** | **35** | **80 (31)** | **0** | 同上 |
-| **t34 本轮 tracked** | **tracked（默认，git ls-files）** | **321** | **480** | **535** | **508** | **0** | **22** | **5** | **95 (35)** | **0** | audit.ps1 t34（表格列读取 + PASS 扣 negative + 安全栅） |
-| **t36 本轮 tracked** | **tracked（默认，git ls-files）** | **321** | **480** | **535** | **508** | **0** | **22** | **5** | **95 (35)** | **0** | audit.ps1 t36（dual-face 分面 total/external/self + STALE-ROW 版本锚定 + tool 标记） |
+| 未登记（t37 补列前） | all（含自身产物） | 339→347 | — | 111→141 | 0 | — | — | 18→19 | — | audit.ps1 40-hex 版 |
+| 未登记（t37 补列前） | all | 347 | — | 141 | 0 | — | — | 19 | — | audit.ps1 t21 加宽版 |
+| 未登记（t37 补列前） | all | 351 | 473 | 527（repoChecked 503） | 1 | 24 | — | 80 (31) | 0 | audit.ps1 t23/t24 版 |
+| **7e48820** | **t33 tracked** | **320** | **472** | **509** ⚠️ | **0** | **22** | **35** | **80 (31)** | **0** | audit.ps1 t33（param -All + negative 登记） |
+| **7e48820** | **t33 all** | **351** | **473** | **509** ⚠️ | **0** | **22** | **35** | **80 (31)** | **0** | 同上 |
+| **3d5b4ea** | **t34 tracked** | **321** | **480** | **535** | **508** | **0** | **22** | **5** | **95 (35)** | **0** | audit.ps1 t34（表格列读取 + PASS 扣 negative + 安全栅） |
+| **bb5d49c** | **t36 tracked** | **321** | **480** | **535** | **508** | **0** | **22** | **5** | **95 (35)** | **0** | audit.ps1 t36（dual-face 分面 total/external/self + STALE-ROW 版本锚定 + tool 标记） |
+| **0e6457f（t37 tracked）** | **tracked（默认，git ls-files）** | **321** | **480** | **535** | **508** | **0** | **22** | **5** | **95 (35)** | **0** | audit.ps1 t37（BOM 源 + audited-HEAD 盖章 + mojibake 第二断言 + STALE-HEAD） |
 
 > **t36 分面注（④）**：t33/t34 行为全量口径（不分面）；t36 起报告头部与 [audit] 行按 **total / external / self** 三行分面计数，每面六项各自等式成立（判定标准未降，self 面照旧实校）。本轮：external hex 122 = PASS 117 / FAIL 0 + nonRepo 5 + negative 0；self hex 413 = PASS 391 / FAIL 0 + nonRepo 17 + negative 5（self 占扫描集 hex 声称 77.2%，与 t34 人工实测的 77% 原始 token 占比同量级、口径不同）。
 

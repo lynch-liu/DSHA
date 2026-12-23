@@ -1,5 +1,5 @@
 {
-    "generatedAt":  "2026-12-23T04:58:36.6756688Z",
+    "generatedAt":  "2026-12-23T05:10:10.8259807Z",
     "filesScanned":  321,
     "pathRefs":  {
                      "pseudo":  136,
@@ -17,6 +17,7 @@
                        "repoChecked":  513,
                        "nonRepo":  22
                    },
+    "auditedHead":  "0e6457fca136e1a17cfda54e30342a0dca8a8a66",
     "faces":  {
                   "self":  {
                                "invariant":  true,
@@ -156,9 +157,9 @@
                                       "spike/evidence/BOARD-CHECK/HE-LINE-DEFECTS.md:11",
                                       "spike/evidence/BOARD-CHECK/HE-LINE-DEFECTS.md:12",
                                       "spike/evidence/BOARD-CHECK/HE-LINE-DEFECTS.md:13",
-                                      "spike/evidence/BOARD-CHECK/README.md:175",
-                                      "spike/evidence/BOARD-CHECK/README.md:185",
-                                      "spike/evidence/BOARD-CHECK/README.md:193"
+                                      "spike/evidence/BOARD-CHECK/README.md:176",
+                                      "spike/evidence/BOARD-CHECK/README.md:186",
+                                      "spike/evidence/BOARD-CHECK/README.md:194"
                                   ],
                         "type":  "A",
                         "prio":  "P3",
@@ -244,7 +245,7 @@
                                       "spike/evidence/BOARD-CHECK/HE-LINE-DEFECTS.md:14",
                                       "spike/evidence/BOARD-CHECK/M1-GAPS.md:4",
                                       "spike/evidence/BOARD-CHECK/M1-GAPS.md:43",
-                                      "spike/evidence/BOARD-CHECK/README.md:186"
+                                      "spike/evidence/BOARD-CHECK/README.md:187"
                                   ],
                         "type":  "A",
                         "prio":  "P3",
@@ -4329,17 +4330,17 @@
                         },
                         {
                             "hash":  "de29b4d",
-                            "from":  "spike/evidence/BOARD-CHECK/README.md:178",
-                            "type":  "PASS"
-                        },
-                        {
-                            "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/README.md:179",
                             "type":  "PASS"
                         },
                         {
-                            "hash":  "02adc56",
+                            "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/README.md:180",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "02adc56",
+                            "from":  "spike/evidence/BOARD-CHECK/README.md:181",
                             "type":  "negative"
                         },
                         {

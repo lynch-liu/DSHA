@@ -28,5 +28,27 @@ foreach ($rel in $files) {
   $total += $count
   Write-Output ("{0}={1}" -f $rel, $count)
 }
+# t37 second assertion: should-be-ASCII generated files must carry ZERO CJK
+# (mojibake vector - U+7035/U+7BC0 are legal Hanzi, invisible to the C0/DEL/U+FFFD
+# pattern above). Scope is STRICT: only files whose content must be pure ASCII -
+# the generated JSON and the ASCII-only checker. Chinese ledger/docs (README.md
+# narrative, negative-examples.md, BOARD-CHECK) are out of scope ON PURPOSE:
+# README legitimately quotes Chinese commit subjects as evidence, so a blanket
+# CJK scan would false-positive; mojibake in README is prevented at the source
+# (generator BOM rule, t37) and fixed by regenerate, not by this gate.
+$asciiExpected = @(
+  'spike/evidence/AUDIT-refs/audit-refs.json',
+  'spike/evidence/AUDIT-refs/cross-check-run.ps1'
+)
+$cjkPattern = '[\u3000-\u303F\u4E00-\u9FFF\uFF00-\uFFEF]'
+$asciiTotal = 0
+foreach ($rel in $asciiExpected) {
+  $p = Join-Path $ROOT ($rel -replace '/', '\')
+  if (-not (Test-Path $p)) { Write-Output ("{0}=MISSING" -f $rel); $asciiTotal += 1; continue }
+  $n = ([regex]::Matches([System.IO.File]::ReadAllText($p), $cjkPattern)).Count
+  $asciiTotal += $n
+  Write-Output ("{0}=cjk:{1}" -f $rel, $n)
+}
+Write-Output ("ASCIICJK-TOTAL={0}" -f $asciiTotal)
 Write-Output ("TOTAL={0}" -f $total)
-if ($total -gt 0) { exit 1 } else { exit 0 }
+if ($total -gt 0 -or $asciiTotal -gt 0) { exit 1 } else { exit 0 }
