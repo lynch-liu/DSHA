@@ -1,0 +1,2 @@
+pid_before_home=16862
+at=foreground_steady

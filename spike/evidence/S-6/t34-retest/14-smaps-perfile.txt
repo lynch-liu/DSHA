@@ -1,0 +1,7 @@
+awk: non-terminated string ) sum[file... at source line 2
+ context is
+	  if (filecat:  != ") sum[file]+=rss >>> 
+ <<< 
+awk: non-terminated string ) sum[file... at source line 3
+awk: non-terminated string ) sum[file... at source line 4
+/proc/16862/smaps: Permission denied

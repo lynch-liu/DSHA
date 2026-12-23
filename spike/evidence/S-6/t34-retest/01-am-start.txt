@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.dsh.shell/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.dsh.shell/.MainActivity
+TotalTime: 508
+WaitTime: 514
+Complete
