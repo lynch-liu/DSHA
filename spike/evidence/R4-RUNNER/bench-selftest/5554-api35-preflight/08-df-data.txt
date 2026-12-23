@@ -1,0 +1,2 @@
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-46  10G 1.5G  8.1G  17% /mnt/pass_through/0/emulated

@@ -111,11 +111,10 @@ if (-not [string]::IsNullOrEmpty($Adb)) {
   if ($null -ne $cmd) { $AdbPath = $cmd.Source } else { $AdbPath = '' }
 }
 if ([string]::IsNullOrEmpty($AdbPath) -or -not (Test-Path -LiteralPath $AdbPath -PathType Leaf)) {
-  $candidates = @(
-    (Join-Path $RepoRoot '..\tools\asdk\platform-tools\adb.exe'),
-    (Join-Path $env:ANDROID_HOME 'platform-tools\adb.exe'),
-    (Join-Path $env:ANDROID_SDK_ROOT 'platform-tools\adb.exe')
-  )
+  $candidates = @()
+  if (-not [string]::IsNullOrEmpty($RepoRoot)) { $candidates += (Join-Path $RepoRoot '..\tools\asdk\platform-tools\adb.exe') }
+  if (-not [string]::IsNullOrEmpty($env:ANDROID_HOME)) { $candidates += (Join-Path $env:ANDROID_HOME 'platform-tools\adb.exe') }
+  if (-not [string]::IsNullOrEmpty($env:ANDROID_SDK_ROOT)) { $candidates += (Join-Path $env:ANDROID_SDK_ROOT 'platform-tools\adb.exe') }
   foreach ($c in $candidates) {
     if (-not [string]::IsNullOrEmpty($c) -and (Test-Path -LiteralPath $c -PathType Leaf)) {
       $AdbPath = [IO.Path]::GetFullPath($c)
@@ -145,7 +144,9 @@ if (Test-Path -LiteralPath $runDir) {
   [void](New-Item -ItemType Directory -Force -Path $runDir)
 }
 $script:RunDir = [IO.Path]::GetFullPath($runDir)
-$script:Serial = ''
+# NOTE: do not initialize $script:Serial here; the -Serial parameter lives in
+# script scope, so `$script:Serial = ''` would clobber the bound value before
+# Invoke-Preflight resolves it. Invoke-Adb tolerates an unresolved serial.
 $script:CommandLog = New-Object System.Collections.ArrayList
 $script:Warnings = New-Object System.Collections.ArrayList
 $script:Environment = $null
@@ -438,7 +439,9 @@ function Invoke-Preflight {
     if ($avail.Count -gt 1) { throw ("Multiple adb devices ({0}); pass -Serial explicitly. No device was touched." -f ($avail -join ', ')) }
     $script:Serial = $avail[0]
   }
-  $state = Invoke-Shell @('get-state') -Name '01-adb-state.txt' -AllowFailure
+  # get-state is an adb CLIENT command (host side), not a shell command; run it
+  # without "shell" or it fails on every device with "inaccessible or not found".
+  $state = Invoke-Raw -Arguments @('get-state') -Name '01-adb-state.txt'
   $stateVal = $state.Text.Trim()
   $propRaw = Invoke-Shell @('getprop') -Name '02-getprop.txt' -AllowFailure
   $script:Props = Parse-Props $propRaw.Text

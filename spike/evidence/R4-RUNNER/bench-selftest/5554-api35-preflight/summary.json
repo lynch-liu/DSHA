@@ -1,0 +1,137 @@
+{
+    "schema":  "dsh.device-bench.summary/v1",
+    "status":  {
+                   "schema":  "dsh.device-bench.status/v1",
+                   "mode":  "Preflight",
+                   "exit_code":  3,
+                   "started_at":  "2026-12-23T09:48:31.4413295+08:00",
+                   "finished_at":  "2026-12-23T09:48:32.1910326+08:00",
+                   "duration_seconds":  0.75,
+                   "serial":  "emulator-5554",
+                   "adb":  "C:\\LOCAL\\DSHA\\tools\\asdk\\platform-tools\\adb.exe",
+                   "output_dir":  "C:\\LOCAL\\DSHA\\repo\\spike\\evidence\\R4-RUNNER\\bench-selftest\\5554-api35-preflight",
+                   "error":  "",
+                   "integrity_failed":  false,
+                   "warnings":  [
+
+                                ]
+               },
+    "parameters":  {
+                       "mode":  "Preflight",
+                       "serial":  "emulator-5554",
+                       "package":  "",
+                       "activity":  "",
+                       "engine_process":  "",
+                       "install_apk":  false,
+                       "cold_runs":  3,
+                       "warm_runs":  1,
+                       "settle_seconds":  5,
+                       "idle_minutes":  10,
+                       "cpu_sample_seconds":  2,
+                       "check_minutes":  null,
+                       "background_scenario":  "home"
+                   },
+    "environment":  {
+                        "adb_version_line":  "Android Debug Bridge version 1.0.41",
+                        "serial":  "emulator-5554",
+                        "adb_state":  "device",
+                        "eligible_for_collection":  false,
+                        "rejection_reasons":  [
+                                                  "ro.product.cpu.abi=\u0027x86_64\u0027 (requires arm64-v8a)",
+                                                  "uname -m=\u0027x86_64\u0027 (requires aarch64)",
+                                                  "emulator signal(s): ro.kernel.qemu=1; ro.boot.qemu=1; ro.boot.qemu.avd_name is set; ro.hardware=ranchu"
+                                              ],
+                        "manufacturer":  "Google",
+                        "brand":  "google",
+                        "model":  "sdk_gphone64_x86_64",
+                        "android_release":  "15",
+                        "sdk":  35,
+                        "sdk_text":  "35",
+                        "sdk_numeric":  true,
+                        "target_max":  36,
+                        "security_patch":  "2024-09-05",
+                        "build_fingerprint":  "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys",
+                        "build_id":  "AE3A.240806.043",
+                        "build_display":  "sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys",
+                        "ro_product_cpu_abi":  "x86_64",
+                        "ro_product_cpu_abilist":  "x86_64,arm64-v8a",
+                        "abilist_array":  [
+                                              "x86_64",
+                                              "arm64-v8a"
+                                          ],
+                        "abilist64":  "x86_64,arm64-v8a",
+                        "uname_m":  "x86_64",
+                        "qemu_and_board_props":  {
+                                                     "ro.kernel.qemu":  "1",
+                                                     "ro.boot.qemu":  "1",
+                                                     "ro.boot.qemu.avd_name":  "dsh_x86_64",
+                                                     "ro.kernel.qemu.avd_name":  "",
+                                                     "ro.hardware":  "ranchu",
+                                                     "ro.product.board":  "goldfish_x86_64",
+                                                     "ro.hardware.egl":  "emulation",
+                                                     "ro.hardware.vulkan":  "ranchu"
+                                                 },
+                        "emulator_signals":  [
+                                                 "ro.kernel.qemu=1",
+                                                 "ro.boot.qemu=1",
+                                                 "ro.boot.qemu.avd_name is set",
+                                                 "ro.hardware=ranchu"
+                                             ],
+                        "selinux":  "Enforcing",
+                        "webview":  {
+                                        "name":  "com.google.android.webview",
+                                        "version":  "124.0.6367.219",
+                                        "major":  124,
+                                        "raw_file":  "06-dumpsys-webviewupdate.txt"
+                                    },
+                        "gpu":  {
+                                    "state":  "not_assessed_emulator",
+                                    "gles_line":  "Google (Google Inc.), Android Emulator OpenGL ES Translator (Google SwiftShader), OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)",
+                                    "software_tokens_found":  [
+                                                                  "swiftshader",
+                                                                  "android emulator opengl es translator"
+                                                              ],
+                                    "props":  {
+                                                  "hardware_egl":  "emulation",
+                                                  "hardware_vulkan":  "ranchu",
+                                                  "board_platform":  "",
+                                                  "soc_manufacturer":  "AOSP",
+                                                  "soc_model":  "ranchu"
+                                              },
+                                    "note":  "Collector never auto-certifies hardware GPU. Human confirms the GLES/renderer line is a real SoC driver; emulator/software evidence is not performance evidence."
+                                },
+                        "wm_size":  "Physical size: 1080x2400",
+                        "wm_density":  "Physical density: 420",
+                        "clock_ticks_per_sec":  100,
+                        "clock_ticks_assumed":  false,
+                        "page_size_bytes":  "4096",
+                        "page_size_max_prop":  "16384",
+                        "page_size_recorded":  true,
+                        "raw_files":  {
+                                          "getprop":  "02-getprop.txt",
+                                          "surfaceflinger":  "07-dumpsys-SurfaceFlinger.txt",
+                                          "meminfo":  "08-proc-meminfo.txt",
+                                          "storage":  "08-df-data.txt",
+                                          "battery":  "09-dumpsys-battery.txt",
+                                          "device_date":  "10-device-date.txt",
+                                          "pagesize":  "12-getconf-pagesize.txt"
+                                      },
+                        "note":  "eligible_for_collection only means the minimum physical-arm64/adb/API gate parsed. It is not an acceptance verdict, hardware GPU certification or performance result."
+                    },
+    "artifact":  null,
+    "memory_start":  null,
+    "launch":  [
+
+               ],
+    "memory_samples":  [
+
+                       ],
+    "background":  null,
+    "metric_boundaries":  [
+                              "am start -W TotalTime/WaitTime describe activity launch only and are not WebUI interactive or first-message latency.",
+                              "Memory figures cover only the configured engine process and its descendants in ps. UI/WebView renderer processes are not included unless they are descendants of that root.",
+                              "Summed VmHWM is an additive per-process peak bound. PSS is parsed from raw dumpsys meminfo and is only reported when every tree process supplied a value.",
+                              "CPU is a short /proc/PID/stat delta for surviving tree PIDs; exited children are excluded. It is not a full-device or startup-ramp profile.",
+                              "No network shaping, install-from-store, OEM whitelist change, thermal chamber or user-interaction automation is performed by this collector."
+                          ]
+}

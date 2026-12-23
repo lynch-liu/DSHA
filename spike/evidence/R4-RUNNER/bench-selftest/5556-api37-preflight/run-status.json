@@ -1,0 +1,16 @@
+{
+    "schema":  "dsh.device-bench.status/v1",
+    "mode":  "Preflight",
+    "exit_code":  3,
+    "started_at":  "2026-12-23T09:48:41.4147121+08:00",
+    "finished_at":  "2026-12-23T09:48:42.4370015+08:00",
+    "duration_seconds":  1.022,
+    "serial":  "emulator-5556",
+    "adb":  "C:\\LOCAL\\DSHA\\tools\\asdk\\platform-tools\\adb.exe",
+    "output_dir":  "C:\\LOCAL\\DSHA\\repo\\spike\\evidence\\R4-RUNNER\\bench-selftest\\5556-api37-preflight",
+    "error":  "",
+    "integrity_failed":  false,
+    "warnings":  [
+                     "API 37 is above the declared targetSdk 36; record it separately, do not silently map to API 36."
+                 ]
+}
