@@ -61,7 +61,18 @@ office 渲染链（`office-kit` / `skill-office` / `ui-sidebar-documentpreview`�
 - **A（推荐）**：本层整段重述三个 preset 行的 `config`（照抄 `packages/bundle/web-app/presets/{standard,ptc,cordis}.patch.yml` 并把这三类 tools 条目摘除）——语义精确，代价是复制 ~3×40 行 config，上游 preset 变更需同步；
 - **B**：`agent-preset-registry` 改挂 `minimal` preset——一行改动，但砍掉 web-app 工具面整体形态，需产品确认；
 - **C**：接受 tools 挂载后运行时报错——违反 S-3"语义化错误而非白屏"口径的精神，仅作过渡。
-本卡**未**落 A/B 任何方案：重述 preset config 属真机可回退决策，且 A 的照抄量需在 T101 时对当时树做，避免对旧行号空耗。
+### 4.0 KNOWN GAP 问题复现（t11 收口）
+
+- **现象**：`--dump-config` 渲染的 preset-* 行 `config.plugins` 内嵌条目保留上游原样——`dump-config.out:839-841` 内嵌 `tool-bash` 仍带 `!!js process.platform === 'win32'` 门（安卓求值=**启用**）、:853-854 `tool-schedule`、:976-977 `tool-document` 无 `disabled` 键。即 §3 补的顶层 `tool-bash` 行**管不到**它们。
+- **最小复现**：`./run-dump.ps1` 后看 `dump-config.out:839`（或旧 `verify-dump.out` KNOWN GAP 打印行）。
+- **根因**：补丁按 id 寻址注册表 entries，只收顶层行；preset 行是顶层行，其 `config.plugins` 内嵌条目只是插件配置数据，整段随父行 config 覆盖、不单独注册（`vendor/include/src/patch.ts:111-121` mount() 只注册带 id 的行；`:154-155` 非 insert 补丁要求目标在 entries 中，否则 warn `entry not found`；`:167-170` 逐键赋值，config 在 overrides 中即整体覆盖、无键级合并）。
+
+### 4.1 KNOWN GAP 处置（t11 已选定方案 A 并落地）
+
+- **A（选定）**：本层整段重述 preset 行的 `config`（照抄 `packages/bundle/web-app/presets/{standard,ptc,cordis,minimal}.patch.yml` 并摘除安卓必败条目）——语义精确，代价是复制 config，上游 preset 变更需同步。
+- **摘除集**（安卓必败且宿主依赖已禁）：`tool-bash`（依赖已禁 `bash-sandbox` + node-pty 无 bionic 移植）、`tool-schedule`（依赖已禁 `schedule` 行）、`tool-document`（依赖已禁 `office-kit`）；minimal preset 的 `terminal-bash`/`persistent-bash` 同 terminal 依赖。**保留** `tool-pwsh`/`persistent-pwsh`（上游 `!!js process.platform !== 'win32'` 门在安卓已禁）与其余全部条目逐字保留；chat preset（chat.patch.yml:10-41）无 bash/schedule/document 条目，不受影响。
+- **未选 B/C 的理由**：B 改挂 minimal 砍掉 web-app 工具面整体形态，需产品确认；C 接受运行时报错违反 S-3"语义化错误而非白屏"精神。A 是唯一既闭合 GAP 又不改产品形态的方案。
+- **验证**（t11 实测，主机侧静态组合）：`run-dump.ps1 -Tag gapfix` → `dump-config.gapfix.out` 49,821 B、stderr 0；`verify-dump.gapfix.out` `RESULT: ALL PASS / 35 targets + 23 gap assertions`（原 35 项零退化 + 23 项新增 gap 断言全过：14 项摘除确认 + 9 项保留确认）。证据归档于本目录。
 
 ## 5. (d) engine-manifest 的 profile 字段约定（提案，供 T102 `build-engine.sh` / T501 采纳）
 
@@ -89,7 +100,7 @@ office 渲染链（`office-kit` / `skill-office` / `ui-sidebar-documentpreview`�
 ## 6. 需真机/模拟器复核的项（S-3 / T101 本体清单）
 
 1. 引擎在 bionic+libnode(android) 上 `dsh --profile dsh-mobile --host 127.0.0.1 --port 0` 端到端起进程、WebUI 在 WebView 可达（本卡仅证明行组合）。
-2. §4.1 GAP 的 A/B 方案落地并在模型工具面确认 `tool-bash`/`tool-schedule`/`tool-document` 不再出现（或出现且报错语义可接受）。
+2. ~~§4.1 GAP 的 A/B 方案落地~~ **t11 已选 A 落地**（§4.0/§4.1）；真机只需复核：模型工具面确认 `tool-bash`/`tool-schedule`/`tool-document`/minimal `terminal-bash`/`persistent-bash` 不再出现（或出现且报错语义可接受）。
 3. `session-log-deepseek` 禁用后 `llm-deepseek` 请求链是否报错（若是 API 契约件→回退保留并单列，S-3-prep §5 遗留）。
 4. `mcp-manager` 等禁用后 web 设置页对应 tab 的降级行为（读取方是否有空态而非白屏）。
 5. `ui-file-actions` 禁用后 download 动作语义是否受损（S-3-prep 建议整行去留实测后定）。

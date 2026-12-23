@@ -74,11 +74,34 @@ for (const id of targets) {
 console.log(out.join('\n'))
 
 console.log('\n--- preset 行 config.plugins 内嵌 tools 行（顶层 id 补丁不可达，KNOWN GAP）---')
-for (const preset of ['preset-standard', 'preset-ptc', 'preset-cordis']) {
-  const nested = rows.filter(r => r.parent === preset && presetEmbedded.has(r.id))
-  console.log(`${preset}: ${nested.map(r => `${r.id}[disabled=${r.disabled ?? 'absent→启用'}]`).join(', ') || '(无嵌套)'}`)
+// t11 新增：该 GAP 的正式断言（方案 A 落地后 preset 内嵌条目必须可达/被摘除）。
+const gapRemoved = {
+  'preset-standard': ['tool-bash', 'tool-schedule', 'tool-document'],
+  'preset-ptc': ['tool-bash', 'tool-schedule', 'tool-document'],
+  'preset-cordis': ['tool-bash', 'tool-schedule'],
+  'preset-minimal': ['terminal-bash', 'persistent-bash'],
+}
+const gapKept = {
+  'preset-standard': ['persona', 'tool-fs', 'tool-web', 'tool-subagent'],
+  'preset-ptc': ['persona', 'tool-fs', 'tool-registry-ptc'],
+  'preset-cordis': ['persona', 'tool-fs', 'tool-cordis'],
+  'preset-minimal': ['persona', 'tool-fs', 'persistent-shell'],
+}
+let gapChecks = 0
+for (const [preset, removed] of Object.entries(gapRemoved)) {
+  const nestedIds = new Set(rows.filter(r => r.parent === preset).map(r => r.id))
+  for (const id of removed) {
+    gapChecks++
+    if (nestedIds.has(id)) { console.log(`BAD      ${preset}/${id} 仍存在于 config.plugins（方案 A 未生效）`); fail++ }
+    else console.log(`OK       ${preset}/${id} 已从 config.plugins 摘除`)
+  }
+  for (const id of gapKept[preset]) {
+    gapChecks++
+    if (!nestedIds.has(id)) { console.log(`BAD      ${preset}/${id} 丢失——整段重述误伤可用工具面`); fail++ }
+    else console.log(`OK       ${preset}/${id} 保留`)
+  }
 }
 console.log('\n注：dump 在 win32 主机上生成。嵌套 `disabled: !!js process.platform === \'win32\'` 行在安卓上求值为 false（=启用），这正是 §4 记录的补丁不可达风险；布尔 true 的行不受平台影响。')
 
-console.log(`\nRESULT: ${fail === 0 ? 'ALL PASS' : fail + ' FAILURES'} / ${targets.length} targets`)
+console.log(`\nRESULT: ${fail === 0 ? 'ALL PASS' : fail + ' FAILURES'} / ${targets.length} targets + ${gapChecks} gap assertions`)
 process.exit(fail === 0 ? 0 : 1)

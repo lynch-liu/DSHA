@@ -1,0 +1,64 @@
+OK       web-runtime  openBrowser: false (config 整段重述)
+OK       open-in-app  disabled:true (top-level; owner含dsh-mobile)
+OK       ui-open-in-app  disabled:true (top-level; owner含dsh-mobile)
+OK       ui-file-actions  disabled:true (top-level; owner含dsh-mobile)
+OK       shared-texture  disabled:true (top-level; owner含dsh-mobile)
+OK       terminal-controller  disabled:true (top-level; owner含dsh-mobile)
+OK       ui-sidebar-terminal  disabled:true (top-level; owner含dsh-mobile)
+OK       schedule  disabled:true (top-level; owner含dsh-mobile)
+OK       ui-schedule  disabled:true (top-level; owner含dsh-mobile)
+OK       otel  disabled:true (top-level; owner含dsh-mobile)
+OK       session-telemetry-otel  disabled:true (top-level; owner含dsh-mobile)
+OK       desktop-product-telemetry  disabled:true (top-level; owner含dsh-mobile)
+OK       product-analytics  disabled:true (top-level; owner含dsh-mobile)
+OK       session-log-deepseek  disabled:true (top-level; owner含dsh-mobile)
+OK       plugin-package-inventory-deepseek  disabled:true (top-level; owner含dsh-mobile)
+OK       cua-runtime  disabled:true (top-level; owner含dsh-mobile)
+OK       cua-provider-registry  disabled:true (嵌套于 cua-runtime; owner含dsh-mobile)
+OK       frame-forwarding  disabled:true (嵌套于 cua-runtime; owner含dsh-mobile)
+OK       app-cast  disabled:true (嵌套于 cua-runtime; owner含dsh-mobile)
+OK       cua-animations  disabled:true (嵌套于 cua-runtime; owner含dsh-mobile)
+OK       ui-cua  disabled:true (top-level; owner含dsh-mobile)
+OK       cua-macos  disabled:true (嵌套于 cua-runtime; owner含dsh-mobile)
+OK       cua-windows  disabled:true (嵌套于 cua-runtime; owner含dsh-mobile)
+OK       office-kit  disabled:true (top-level; owner含dsh-mobile)
+OK       skill-office  disabled:true (top-level; owner含dsh-mobile)
+OK       ui-sidebar-documentpreview  disabled:true (top-level; owner含dsh-mobile)
+OK       mcp-manager  disabled:true (top-level; owner含dsh-mobile)
+OK       mcp-account  disabled:true (top-level; owner含dsh-mobile)
+OK       mcp-resources  disabled:true (top-level; owner含dsh-mobile)
+OK       harness-dev-context  disabled:true (top-level; owner含dsh-mobile)
+OK       client-hmr  disabled:true (top-level; owner含dsh-mobile)
+OK       ui-directory-picker-native  disabled:true (top-level; owner含dsh-mobile)
+OK       bash-sandbox  disabled:true (top-level; owner含dsh-mobile)
+OK       pwsh-sandbox  disabled:true (top-level; owner含dsh-mobile)
+OK       tool-bash  disabled:true (top-level; owner=@deepseek-ai/dsh-base, patched by @deepseek-ai/dsh-web-app)
+
+--- preset 行 config.plugins 内嵌 tools 行（顶层 id 补丁不可达，KNOWN GAP）---
+OK       preset-standard/tool-bash 已从 config.plugins 摘除
+OK       preset-standard/tool-schedule 已从 config.plugins 摘除
+OK       preset-standard/tool-document 已从 config.plugins 摘除
+OK       preset-standard/persona 保留
+OK       preset-standard/tool-fs 保留
+OK       preset-standard/tool-web 保留
+OK       preset-standard/tool-subagent 保留
+OK       preset-ptc/tool-bash 已从 config.plugins 摘除
+OK       preset-ptc/tool-schedule 已从 config.plugins 摘除
+OK       preset-ptc/tool-document 已从 config.plugins 摘除
+OK       preset-ptc/persona 保留
+OK       preset-ptc/tool-fs 保留
+OK       preset-ptc/tool-registry-ptc 保留
+OK       preset-cordis/tool-bash 已从 config.plugins 摘除
+OK       preset-cordis/tool-schedule 已从 config.plugins 摘除
+OK       preset-cordis/persona 保留
+OK       preset-cordis/tool-fs 保留
+OK       preset-cordis/tool-cordis 保留
+OK       preset-minimal/terminal-bash 已从 config.plugins 摘除
+OK       preset-minimal/persistent-bash 已从 config.plugins 摘除
+OK       preset-minimal/persona 保留
+OK       preset-minimal/tool-fs 保留
+OK       preset-minimal/persistent-shell 保留
+
+注：dump 在 win32 主机上生成。嵌套 `disabled: !!js process.platform === 'win32'` 行在安卓上求值为 false（=启用），这正是 §4 记录的补丁不可达风险；布尔 true 的行不受平台影响。
+
+RESULT: ALL PASS / 35 targets + 23 gap assertions
