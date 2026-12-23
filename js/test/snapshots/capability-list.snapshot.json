@@ -1,0 +1,86 @@
+[
+  {
+    "name": "file_read",
+    "description": "Read a text file under the working directory, with line numbers.\n[risk: read (read-only)]",
+    "timeoutMs": 45000,
+    "isConcurrencySafe": true
+  },
+  {
+    "name": "file_list",
+    "description": "List files and directories under a path.\n[risk: read (read-only)]",
+    "timeoutMs": 45000,
+    "isConcurrencySafe": true
+  },
+  {
+    "name": "file_write",
+    "description": "Write text to a file, creating parent directories.\n[risk: write (changes the phone)]",
+    "timeoutMs": 45000,
+    "isConcurrencySafe": false
+  },
+  {
+    "name": "screen_read",
+    "description": "Read the current screen as a text element tree (accessibility).\n[risk: read (read-only)]",
+    "timeoutMs": 45000,
+    "isConcurrencySafe": true
+  },
+  {
+    "name": "screen_tap",
+    "description": "Tap a point or element on the screen.\n[risk: write (changes the phone); needs the phone unlocked]",
+    "timeoutMs": 75000,
+    "isConcurrencySafe": false
+  },
+  {
+    "name": "device_status",
+    "description": "Report battery, connectivity, and storage facts.\n[risk: read (read-only)]",
+    "timeoutMs": 30000,
+    "isConcurrencySafe": true
+  },
+  {
+    "name": "setting_get",
+    "description": "Read one system setting.\n[risk: read (read-only)]",
+    "timeoutMs": 30000,
+    "isConcurrencySafe": true
+  },
+  {
+    "name": "notification_list",
+    "description": "List recent notifications.\n[risk: sensitive (private data)]",
+    "timeoutMs": 45000,
+    "isConcurrencySafe": false
+  },
+  {
+    "name": "notification_dismiss",
+    "description": "Dismiss one notification.\n[risk: write (changes the phone)]",
+    "timeoutMs": 45000,
+    "isConcurrencySafe": false
+  },
+  {
+    "name": "notification_reply",
+    "description": "Reply to a notification (destructive: always asks).\n[risk: dangerous (destructive; always asks)]",
+    "timeoutMs": 75000,
+    "isConcurrencySafe": false
+  },
+  {
+    "name": "app_list",
+    "description": "List installed apps.\n[risk: read (read-only)]",
+    "timeoutMs": 45000,
+    "isConcurrencySafe": true
+  },
+  {
+    "name": "app_launch",
+    "description": "Launch an app by package name.\n[risk: write (changes the phone); needs the phone unlocked]",
+    "timeoutMs": 75000,
+    "isConcurrencySafe": false
+  },
+  {
+    "name": "contacts_search",
+    "description": "Search contacts by name or phone fragment.\n[risk: sensitive (private data)]",
+    "timeoutMs": 45000,
+    "isConcurrencySafe": false
+  },
+  {
+    "name": "clipboard_get",
+    "description": "Read the system clipboard.\n[risk: sensitive (private data)]",
+    "timeoutMs": 30000,
+    "isConcurrencySafe": false
+  }
+]

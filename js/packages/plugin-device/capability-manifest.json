@@ -1,0 +1,22 @@
+{
+  "$comment": "T104 M1 acceptance manifest: the 14 device tools pinned for the '14 条工具真机跑通' exit criterion (plan §5 T104). Derived from PRD §6.3 tool table + FR-CAP-1 acceptance (files/screen/system/notifications 各 2 个) + risk-path coverage. Sign-off pending: M1-readiness.md §3.1口径缺口 awaits captain/QA confirmation — this file is the proposed list, not yet the signed one.",
+  "version": 1,
+  "profile": "dsh-mobile",
+  "bridge": "@dsh-android/plugin-device",
+  "tools": [
+    { "name": "file_read", "group": "files", "risk": "read", "needsUnlock": false, "timeoutMs": 30000 },
+    { "name": "file_list", "group": "files", "risk": "read", "needsUnlock": false, "timeoutMs": 30000 },
+    { "name": "file_write", "group": "files", "risk": "write", "needsUnlock": false, "timeoutMs": 30000 },
+    { "name": "screen_read", "group": "screen", "risk": "read", "needsUnlock": false, "timeoutMs": 30000 },
+    { "name": "screen_tap", "group": "screen", "risk": "write", "needsUnlock": true, "timeoutMs": 60000 },
+    { "name": "device_status", "group": "system", "risk": "read", "needsUnlock": false, "timeoutMs": 15000 },
+    { "name": "setting_get", "group": "system", "risk": "read", "needsUnlock": false, "timeoutMs": 15000 },
+    { "name": "notification_list", "group": "notifications", "risk": "sensitive", "needsUnlock": false, "timeoutMs": 30000 },
+    { "name": "notification_dismiss", "group": "notifications", "risk": "write", "needsUnlock": false, "timeoutMs": 30000 },
+    { "name": "notification_reply", "group": "notifications", "risk": "dangerous", "needsUnlock": false, "timeoutMs": 60000 },
+    { "name": "app_list", "group": "apps", "risk": "read", "needsUnlock": false, "timeoutMs": 30000 },
+    { "name": "app_launch", "group": "apps", "risk": "write", "needsUnlock": true, "timeoutMs": 60000 },
+    { "name": "contacts_search", "group": "comms", "risk": "sensitive", "needsUnlock": false, "timeoutMs": 30000 },
+    { "name": "clipboard_get", "group": "clipboard", "risk": "sensitive", "needsUnlock": false, "timeoutMs": 15000 }
+  ]
+}
