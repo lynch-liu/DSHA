@@ -12,7 +12,7 @@
 | `engine/prebuilts` 是否入库 | **否**：`engine/.gitignore:3` = `prebuilts/`；`git ls-files engine/prebuilts` = **0 行** | `engine/.gitignore:1-3`（注释写明「体积大且可由 build-libnode.sh 零人工步骤重建，不入库」）；本卡 `git ls-files` 实测 |
 | 磁盘上现有产物规模 | **194 文件 / 584,290,460 B**（arm64-v8a 6+3+78+13、x86_64 3+78+13，含两 ABI libnode.so、头文件、TOC、SHA256SUMS.json、baseline） | 本卡 `Get-ChildItem repo/engine/prebuilts -Recurse -File` 实测 |
 | CI 骨架自己的声明 | build-engine job 里「恢复 libnode 预编译产物」一步**故意硬失败**，错误文案写明：clean runner 上 `engine/prebuilts/arm64-v8a` 不存在，「需先把 T001 的 arm64-v8a 预编译归档上传为受控 artifact/发布物，再在此下载恢复」 | `.github/workflows/release-engine.yml:280-284`（T102-PREP 骨架 @`008f2214eba3772169ce83f4f3428409cfa13985`） |
-| 产物身份基准 | x86_64 libnode.so **140,568,104 B / `b497c3cc…`**；strip 三档 116,864,568 / 116,865,312 / 26,314,648 B | `c9f97721ecdcb53902b2775572ceb48647d43705` 提交语；`9f3173ca56ce98c9a2d5b45db1b382734dca2353`（t17 复核） |
+| 产物身份基准 | x86_64 libnode.so **140,568,104 B / `b497c3cc…`**；strip 三档 116,864,568 / 116,865,312 / 26,314,648 B（**口径注记（t52 `f54cec5e` + 队长定夺）：基准件为 730e8dc（-llog）修复前陈旧产物，DT_NEEDED 无 liblog.so；**当前 operative 产物＝`2f47aa12…`**（修复后，含 liblog.so）——基准件仅作历史对账锚保留） | `c9f97721ecdcb53902b2775572ceb48647d43705` 提交语；`9f3173ca56ce98c9a2d5b45db1b382734dca2353`（t17 复核） |
 | **干净重建对账（2026-12-23 23:34 实测）** | **非逐位一致**：`bash repo/engine/build-libnode.sh x86_64 --clean` 产出 sha256 `2f47aa129452e5e387d6d2e0f18e47d03531221555555cc9a70104ec1219005e`（同尺寸 140,568,104 B），与入库基准 `b497c3cc…` **不同**；hello-addon x86_64 N-API ABI 复核全绿（9784 B，DT_NEEDED/SONAME/导出符号全对） | 队长侧 job `pwsh-6612331a0ee04395`（22:27 起跑，executor 3993.6s，exit 0）；产物 sha256 实测 |
 
 **结论先行**：两案都绕不开「新克隆/clean runner 拿不到 libnode」这个已实测事实（`.gitignore:3` + `ls-files=0`）；
