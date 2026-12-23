@@ -1,0 +1,25 @@
+# captured_local=2026-12-23 21:41:38
+# command: adb -s d25353bb shell pm clear com.dsh.s1apk
+---
+adb.exe : 
+所在位置 行:7 字符: 9
++   $out=(& $adb -s $S shell $shellCmd 2>&1 | Out-String).TrimEnd()
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Exception occurred while executing 'clear':
+java.lang.SecurityException: PID 8554 does not have permission android.permission.CLEAR_APP_USER_DATA to clear data of 
+package com.dsh.s1apk
+	at com.android.server.am.ActivityManagerService.clearApplicationUserData(ActivityManagerService.java:3806)
+	at com.android.server.pm.PackageManagerShellCommand.runClear(PackageManagerShellCommand.java:2178)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:236)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:25948)
+	at android.os.Binder.shellCommand(Binder.java:970)
+	at android.os.Binder.onTransact(Binder.java:854)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4818)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:8987)
+	at android.os.Binder.execTransactInternal(Binder.java:1226)
+	at android.os.Binder.execTransact(Binder.java:1163)

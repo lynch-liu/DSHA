@@ -1,0 +1,29 @@
+# captured_local=2026-12-23 21:41:03
+# note: aligned.apk 为 zipalign 后的未签名中间件；按 build.ps1 流程补 apksigner sign --ks debug.keystore --alias dsh 得 s1apk-form.apk 再安装
+# apk=C:\LOCAL\DSHA\repo\spike\tools\s1-apk-form\build\s1apk-form.apk
+# apk_sha256=a495476d40198f25aa41092bc80c3d4c5f27d4ac97618be03e2b0f862573d156
+# command: adb -s d25353bb install -r -t C:\LOCAL\DSHA\repo\spike\tools\s1-apk-form\build\s1apk-form.apk
+# elapsed_ms=15333
+---
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=DSH S1 APK Form, OU=Spike, O=DSH, L=NA, ST=NA, C=NA
+V3.0 Signer: certificate SHA-256 digest: 0dba4fbfb73f30a58ae0ef57562cfaf907f5840efbfce9c909bba7f4faf3d795
+V3.0 Signer: certificate SHA-1 digest: 9c225ce01a5ebeb7046822d1c75c66e9618cdacb
+V3.0 Signer: certificate MD5 digest: a17fd57bffdd81863578cb1b5db28d24
+V3.0 Signer: key algorithm: RSA
+V3.0 Signer: key size (bits): 2048
+V3.0 Signer: public key SHA-256 digest: 2075ab0efe2b69806d6585f00d48c25e3326da503d2919fc1798714415a4d6b6
+V3.0 Signer: public key SHA-1 digest: caaf5e34cc9f25594a98944430a664a251565e4a
+V3.0 Signer: public key MD5 digest: 4f0dd16d2a5bdf89fc26fb307e481cec
+Performing Incremental Install
+Performing Streamed Install
+Success

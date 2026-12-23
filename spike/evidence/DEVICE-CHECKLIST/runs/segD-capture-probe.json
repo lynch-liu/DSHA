@@ -1,0 +1,209 @@
+{
+  "href": "http://127.0.0.1:8788/",
+  "title": "连接到此 Host",
+  "readyState": "complete",
+  "viewport": {
+    "innerWidth": 411,
+    "innerHeight": 836,
+    "devicePixelRatio": 3.5,
+    "screenW": 412,
+    "screenH": 892
+  },
+  "ua": "Mozilla/5.0 (Linux; Android 12; HD1913 Build/SKQ1.211113.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36",
+  "platform": "Linux aarch64",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "rootChildren": -1,
+  "rootInnerText": null,
+  "bodyInnerText": "连接到此 Host\n\n请用以下任意方式验证登录\n\n输入登录令牌或链接\n\n在已登录设备的「设置 → 远程连接」中复制链接，粘贴到此处\n\n继续\n配对此设备\n\n申请后，在另一台已登录设备的“设置 → 远程连接”核对配对码并批准，此设备将自动登录。\n\n申请配对",
+  "domSummary": [
+    {
+      "tag": "HTML",
+      "cls": "",
+      "w": 411,
+      "h": 836,
+      "text": "连接到此 Host\n:root{color-scheme:light dark;font-family:var(--dsw-font-family,-apple"
+    },
+    {
+      "tag": "BODY",
+      "cls": "",
+      "w": 411,
+      "h": 836,
+      "text": "连接到此 Host请用以下任意方式验证登录Open the app输入登录令牌或链接在已登录设备的「设置 → 远程连接」中复制链接，粘贴到此处继续\ndsh-de"
+    },
+    {
+      "tag": "MAIN",
+      "cls": "page",
+      "w": 411,
+      "h": 836,
+      "text": "连接到此 Host请用以下任意方式验证登录Open the app输入登录令牌或链接在已登录设备的「设置 → 远程连接」中复制链接，粘贴到此处继续\ndsh-de"
+    },
+    {
+      "tag": "SECTION",
+      "cls": "card",
+      "w": 360,
+      "h": 493,
+      "text": "连接到此 Host请用以下任意方式验证登录Open the app输入登录令牌或链接在已登录设备的「设置 → 远程连接」中复制链接，粘贴到此处继续\ndsh-de"
+    },
+    {
+      "tag": "H1",
+      "cls": "",
+      "w": 360,
+      "h": 23,
+      "text": "连接到此 Host"
+    },
+    {
+      "tag": "P",
+      "cls": "description",
+      "w": 360,
+      "h": 19,
+      "text": "请用以下任意方式验证登录"
+    },
+    {
+      "tag": "DIV",
+      "cls": "methods",
+      "w": 360,
+      "h": 427,
+      "text": "输入登录令牌或链接在已登录设备的「设置 → 远程连接」中复制链接，粘贴到此处继续\ndsh-device-pairing {\n  display: block;\n"
+    },
+    {
+      "tag": "FORM",
+      "cls": "",
+      "w": 360,
+      "h": 229,
+      "text": "输入登录令牌或链接在已登录设备的「设置 → 远程连接」中复制链接，粘贴到此处继续"
+    },
+    {
+      "tag": "H2",
+      "cls": "",
+      "w": 311,
+      "h": 19,
+      "text": "输入登录令牌或链接"
+    },
+    {
+      "tag": "LABEL",
+      "cls": "",
+      "w": 113,
+      "h": 15,
+      "text": "输入登录令牌或链接"
+    },
+    {
+      "tag": "P",
+      "cls": "hint",
+      "w": 311,
+      "h": 38,
+      "text": "在已登录设备的「设置 → 远程连接」中复制链接，粘贴到此处"
+    },
+    {
+      "tag": "INPUT",
+      "cls": "",
+      "w": 311,
+      "h": 44,
+      "text": ""
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "",
+      "w": 311,
+      "h": 44,
+      "text": "继续"
+    },
+    {
+      "tag": "DSH-DEVICE-PAIRING",
+      "cls": "",
+      "w": 360,
+      "h": 173,
+      "text": "dsh-device-pairing {\n  display: block;\n  min-width: 0;\n}\n\n.dsh-device-pairing-pa"
+    },
+    {
+      "tag": "SECTION",
+      "cls": "dsh-device-pairing-pairing",
+      "w": 311,
+      "h": 125,
+      "text": "配对此设备申请后，在另一台已登录设备的“设置 → 远程连接”核对配对码并批准，此设备将自动登录。申请配对取消申请"
+    },
+    {
+      "tag": "H2",
+      "cls": "dsh-device-pairing-title",
+      "w": 311,
+      "h": 19,
+      "text": "配对此设备"
+    },
+    {
+      "tag": "P",
+      "cls": "dsh-device-pairing-hint",
+      "w": 311,
+      "h": 38,
+      "text": "申请后，在另一台已登录设备的“设置 → 远程连接”核对配对码并批准，此设备将自动登录。"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "dsh-device-pairing-button dsh-device-pairing-primary",
+      "w": 311,
+      "h": 44,
+      "text": "申请配对"
+    }
+  ],
+  "horizontalOverflow": {
+    "docScrollWidth": 411,
+    "docClientWidth": 411,
+    "bodyScrollWidth": 411,
+    "innerWidth": 411,
+    "overflowElements": []
+  },
+  "styles": [],
+  "resources": [
+    {
+      "name": "http://127.0.0.1:8788/pairing/client.js",
+      "initiatorType": "script",
+      "duration": 17,
+      "transferSize": 7095,
+      "encodedBodySize": 6795,
+      "decodedBodySize": 19894
+    }
+  ],
+  "nav": [
+    {
+      "name": "http://127.0.0.1:8788/",
+      "domContentLoaded": 61,
+      "load": 63,
+      "responseStatus": 401
+    }
+  ],
+  "dsh": {
+    "hasModuleLoader": false,
+    "hasBoot": false,
+    "hasBootReady": false,
+    "hasTransport": false,
+    "hasDesktopBoot": false
+  },
+  "localKeys": [],
+  "css": {
+    "supportsCornerShape": true,
+    "supportsAutospace": true,
+    "supportsNesting": true,
+    "supportsNestingDescendant": true,
+    "supportsHas": true,
+    "supportsHasChild": true,
+    "supportsContainerQueries": true,
+    "supportsSubgrid": true,
+    "supportsDvh": true,
+    "supportsSvh": true,
+    "supportsBackdrop": true,
+    "supportsColorMix": true,
+    "supportsAnchorPositioning": true
+  },
+  "cssRendered": {
+    "ruleCount": 6,
+    "hasPositiveOutlineStyle": "solid",
+    "hasMatched": true,
+    "hasNegativeOutlineColor": "rgb(34, 34, 34)",
+    "hasNegativeNotApplied": true,
+    "nestingChildColor": "rgb(4, 5, 6)",
+    "nestingApplied": true,
+    "containerQueryChildColor": "rgb(10, 20, 30)",
+    "containerQueryApplied": true
+  }
+}

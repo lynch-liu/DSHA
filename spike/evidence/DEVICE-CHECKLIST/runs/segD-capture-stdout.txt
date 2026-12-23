@@ -1,0 +1,7 @@
+# captured_local=2026-12-23 21:43:24
+# command: node cdp.mjs capture http://127.0.0.1:9222 /devtools/page/717447DCFD5A378B82CF15696A4B6545 <prefix> http://127.0.0.1:8788/ 12000 [session evals]
+---
+CDP events by method: {"Runtime.executionContextCreated":2,"Page.frameStartedNavigating":1,"Page.frameStartedLoading":1,"Network.requestWillBeSent":2,"Network.requestWillBeSentExtraInfo":2,"Network.responseReceivedExtraInfo":2,"Network.responseReceived":2,"Runtime.executionContextsCleared":2,"Page.frameNavigated":1,"Log.entryAdded":1,"Network.policyUpdated":1,"Network.dataReceived":3,"Page.navigatedWithinDocument":1,"Network.loadingFinished":2,"Page.domContentEventFired":1,"Page.loadEventFired":1,"Page.frameStoppedLoading":1}
+probe written: C:\LOCAL\DSHA\repo\spike\evidence\DEVICE-CHECKLIST\runs\segD-capture-probe.json
+summary: title="连接到此 Host" readyState=complete rootChildren=-1 viewport={"innerWidth":411,"innerHeight":836,"devicePixelRatio":3.5,"screenW":412,"screenH":892} desktopBoot=false moduleLoader=false
+rootInnerText: null

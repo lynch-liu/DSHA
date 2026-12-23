@@ -1,0 +1,4 @@
+# captured_local=2026-12-23 21:43:13
+# command: adb -s d25353bb shell 'ps -A -o PID,RSS,ETIME,NAME' (filtered com.dsh.s1apk)
+---
+ 9112 310908       00:06 com.dsh.s1apk

@@ -1,0 +1,12 @@
+# captured_local=2026-12-23 21:45:16
+# command: adb -s d25353bb shell 'dumpsys package com.google.android.webview'
+---
+    versionCode=815410703 minSdk=29 targetSdk=37
+    versionName=159.0.8154.107
+    signatures=PackageSignatures{89e9121 version:3, signatures:[f4ae824f], past signatures:[]}
+    versionCode=506012933 minSdk=29 targetSdk=33
+    versionName=103.0.5060.129
+    signatures=PackageSignatures{ed20034 version:0, signatures:[], past signatures:[]}
+
+# logcat 证据（段C 已采）：WebViewFactory: Loading com.google.android.webview version 159.0.8154.107 (code 815410703)
+# CDP probe UA: Mozilla/5.0 (Linux; Android 12; HD1913 Build/SKQ1.211113.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36

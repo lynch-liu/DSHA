@@ -1,0 +1,11 @@
+# captured_local=2026-12-23 21:38:41
+# command: adb -s d25353bb shell dumpsys package com.google.android.webview | grep version; pm list packages | grep -i webview
+---
+    versionCode=815410703 minSdk=29 targetSdk=37
+    versionName=159.0.8154.107
+    signatures=PackageSignatures{89e9121 version:3, signatures:[f4ae824f], past signatures:[]}
+    versionCode=506012933 minSdk=29 targetSdk=33
+    versionName=103.0.5060.129
+      com.google.android.trichromelibrary version:506012933
+    signatures=PackageSignatures{ed20034 version:0, signatures:[], past signatures:[]}
+package:com.google.android.webview

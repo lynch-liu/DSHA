@@ -1,0 +1,6 @@
+# captured_local=2026-12-23 21:45:16
+# commands: [am force-stop; sleep 2; am start -W -n com.dsh.s1apk/.MainActivity; sleep 3] x3
+---
+run1: TotalTime=488ms WaitTime=493ms
+run2: TotalTime=482ms WaitTime=493ms
+run3: TotalTime=483ms WaitTime=488ms

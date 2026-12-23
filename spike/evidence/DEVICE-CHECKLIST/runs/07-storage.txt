@@ -1,0 +1,7 @@
+# captured_local=2026-12-23 21:38:41
+# command: adb -s d25353bb shell df -h /data; df -h /data/data
+---
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-45 213G  32G  180G  16% /data/user/0
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-45 213G  32G  180G  16% /data/user/0

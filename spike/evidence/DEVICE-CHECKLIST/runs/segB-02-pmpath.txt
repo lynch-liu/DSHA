@@ -1,0 +1,4 @@
+# captured_local=2026-12-23 21:41:24
+# command: adb -s d25353bb shell pm path com.dsh.s1apk
+---
+package:/data/app/~~g1v7LLDwzuoq1K2WosMKNQ==/com.dsh.s1apk-FyOQCcMNKdGxAbsiUB3bWA==/base.apk

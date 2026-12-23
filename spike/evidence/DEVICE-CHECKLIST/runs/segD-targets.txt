@@ -1,0 +1,14 @@
+# captured_local=2026-12-23 21:43:24
+# command: node cdp.mjs list http://127.0.0.1:9222
+---
+GET http://127.0.0.1:9222/json/list -> HTTP 200
+[ {
+   "description": "{\"attached\":true,\"empty\":false,\"height\":2927,\"never_attached\":false,\"screenX\":0,\"screenY\":137,\"visible\":true,\"width\":1440}",
+   "devtoolsFrontendUrl": "https://chrome-devtools-frontend.appspot.com/serve_rev/@2a7b1f031fc4b877e64bbd3fd319b8ebe3d95db2/inspector.html?ws=127.0.0.1:9222/devtools/page/717447DCFD5A378B82CF15696A4B6545",
+   "id": "717447DCFD5A378B82CF15696A4B6545",
+   "title": "连接到此 Host",
+   "type": "page",
+   "url": "http://127.0.0.1:8788/",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:9222/devtools/page/717447DCFD5A378B82CF15696A4B6545"
+} ]
+

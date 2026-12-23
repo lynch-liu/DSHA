@@ -1,0 +1,5 @@
+# captured_local=2026-12-23 21:38:40
+# command: adb -s d25353bb shell getprop ro.product.model; getprop ro.product.brand
+---
+HD1913
+OnePlus

@@ -1,0 +1,4 @@
+# captured_local=2026-12-23 21:43:13
+# command: adb -s d25353bb forward tcp:9222 localabstract:webview_devtools_remote_9112
+---
+9222

@@ -1,0 +1,124 @@
+# captured_local=2026-12-23 21:42:22
+# commands: logcat -c; am start -W; sleep 30; pidof com.dsh.s1apk=8939; logcat -d -v threadtime --pid <app>
+--- am start -W ---
+Starting: Intent { cmp=com.dsh.s1apk/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.dsh.s1apk/.MainActivity
+TotalTime: 478
+WaitTime: 483
+Complete
+--- app-pid logcat ---
+--------- beginning of main
+12-23 21:42:23.604  8939  8939 I com.dsh.s1apk: Late-enabling -Xcheck:jni
+12-23 21:42:23.620  8939  8939 E com.dsh.s1apk: Unknown bits set in runtime_flags: 0x40000000
+12-23 21:42:23.620  8939  8939 I com.dsh.s1apk: Using generational CollectorTypeCC GC.
+12-23 21:42:23.625  8939  8939 D ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-23 21:42:23.627  8939  8939 I OneTrace: Mark active for pid=8939? true
+12-23 21:42:23.627  8939  8939 D cutils-dev: otrace_set_tracing_enabled? true
+12-23 21:42:23.627  8939  8950 D cutils-dev: properties changed in otrace_seq_number_changed!
+12-23 21:42:23.640  8939  8939 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10294; state: ENABLED
+12-23 21:42:23.640  8939  8939 I oplus.android.OplusFrameworkFactoryImpl: get feature:IOplusAutoResolutionFeature
+12-23 21:42:23.640  8939  8939 I oplus.android.OplusFrameworkFactoryImpl: getOplusAutoResolutionFeature
+12-23 21:42:23.641  8939  8939 D CompactWindowAppManager: initCompactApplicationInfo 
+12-23 21:42:23.683  8939  8939 I OplusFeatureCache: Milliseconds spent on init(): 17
+12-23 21:42:23.685  8939  8939 D LoadedApk: mApplicationInfo overrideDisplayId:null
+12-23 21:42:23.687  8939  8939 D nativeloader: Configuring clns-4 for other apk /data/app/~~g1v7LLDwzuoq1K2WosMKNQ==/com.dsh.s1apk-FyOQCcMNKdGxAbsiUB3bWA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~g1v7LLDwzuoq1K2WosMKNQ==/com.dsh.s1apk-FyOQCcMNKdGxAbsiUB3bWA==/lib/arm64:/data/app/~~g1v7LLDwzuoq1K2WosMKNQ==/com.dsh.s1apk-FyOQCcMNKdGxAbsiUB3bWA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.dsh.s1apk
+12-23 21:42:23.706  8939  8939 V GraphicsEnvironment: ANGLE Developer option for 'com.dsh.s1apk' set to: 'default'
+12-23 21:42:23.706  8939  8939 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+12-23 21:42:23.708  8939  8939 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: true
+12-23 21:42:23.709  8939  8939 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: true
+12-23 21:42:23.746  8939  8939 I oplus.android.OplusFrameworkFactoryImpl: Unknow feature:IOplusTextViewRTLUtilForUG
+12-23 21:42:23.754  8939  8939 I WebViewFactory: Loading com.google.android.webview version 159.0.8154.107 (code 815410703)
+12-23 21:42:23.757  8939  8939 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-23 21:42:23.759  8939  8939 D nativeloader: Configuring clns-5 for other apk /apex/com.android.extservices/javalib/android.ext.adservices.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/lib/arm64:/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-23 21:42:23.760  8939  8939 D nativeloader: Extending system_exposed_libraries: libvraudio_client.qti.so:libbinauralrenderer_wrapper.qti.so:libhoaeffects.qti.so:libQOC.qti.so:libSloganJni.oplus.so:libsuperNight_mtk.oplus.so:libupdateprof.qti.so:libQOC.qti.so:libdiag_system.qti.so:libqape.qti.so:libqesdk_ndk_platform.qti.so:liblistenjni.qti.so
+12-23 21:42:23.760  8939  8939 D nativeloader: InitApexLibraries:
+12-23 21:42:23.760  8939  8939 D nativeloader:   com_android_appsearch: libicing.so
+12-23 21:42:23.760  8939  8939 D nativeloader:   com_android_art: libartservice.so
+12-23 21:42:23.760  8939  8939 D nativeloader:   com_android_conscrypt: libjavacrypto.so
+12-23 21:42:23.760  8939  8939 D nativeloader:   com_android_extservices: libtflite_support_classifiers_native.so
+12-23 21:42:23.760  8939  8939 D nativeloader:   com_android_mediaprovider: libpdfclient.so
+12-23 21:42:23.760  8939  8939 D nativeloader:   com_android_os_statsd: libstats_jni.so
+12-23 21:42:23.760  8939  8939 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libandroid_net_connectivity_com_android_net_module_util_jni_CommonConnectivityJni.so:libcrypto_httpengine.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libhttpengine.so:libservice-connectivity.so:libservice-thread-jni.so
+12-23 21:42:23.762  8939  8939 D nativeloader: Configuring clns-6 for other apk /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/lib/arm64:/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-23 21:42:23.775  8939  8939 E MultiApp.Impl: OplusMultiAppImpl
+12-23 21:42:23.778  8939  8939 I cr_WVCFactoryProvider: version=159.0.8154.107 (815410703) minSdkVersion=29 multiprocess=true packageId=127 splits=<none>
+12-23 21:42:23.786  8939  8939 D nativeloader: Load /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!/lib/arm64-v8a/libwebviewchromium.so using class loader ns clns-6 (caller=/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk): ok
+12-23 21:42:23.788  8939  8939 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-6 (caller=/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk): ok
+12-23 21:42:23.789  8939  8975 I chromium: [1223/214223.789676:INFO:android_webview/browser/variations/variations_seed_loader.cc:63] Failed to open file for reading.: No such file or directory (2)
+12-23 21:42:23.819  8939  8939 I cr_LibraryLoader: Successfully loaded native library
+12-23 21:42:23.820  8939  8939 I cr_CachingUmaRecorder: Flushed 45 samples from 20 histograms, 0 samples were dropped.
+12-23 21:42:23.821  8939  8939 I cr_ChildProcLH: ScopedServiceBindingBatch.tryActivate: false
+12-23 21:42:23.822  8939  8939 I cr_CombinedPProvider: #registerProvider() provider:WV.nj@2ce4c02 isPolicyCacheEnabled:false policyProvidersSize:0
+12-23 21:42:23.822  8939  8939 I cr_PolicyProvider: #setManagerAndSource() 0
+12-23 21:42:23.823  8939  8975 I cr_policy: registerReceiver succeeded after 1ms
+12-23 21:42:23.824  8939  8939 I cr_DisplayManager: Is Display Topology available: false
+12-23 21:42:23.836  8939  8939 I com.dsh.s1apk: hiddenapi: Accessing hidden field Landroid/content/pm/ApplicationInfo;->primaryCpuAbi:Ljava/lang/String; (runtime_flags=0, domain=platform, api=unsupported) from Lorg/chromium/android_webview/SystemStateUtil; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-23 21:42:23.841  8939  8939 I cr_CombinedPProvider: #linkNativeInternal() 1
+12-23 21:42:23.842  8939  8939 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-23 21:42:23.842  8939  8939 I cr_PolicyProvider: #notifySettingsAvailable() 0
+12-23 21:42:23.842  8939  8939 I cr_CombinedPProvider: #onSettingsAvailable() 0
+12-23 21:42:23.842  8939  8939 I cr_CombinedPProvider: #flushPolicies()
+12-23 21:42:23.862  8939  8998 W chromium: [WARNING:net/dns/dns_config_service_android.cc:69] Failed to read DnsConfig.
+12-23 21:42:23.866  8939  9009 W libc    : Access denied finding property "ro.vendor.api_level"
+12-23 21:42:23.879  8939  8939 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10294; state: ENABLED
+--------- beginning of system
+12-23 21:42:23.914  8939  8939 I Quality : ActivityThread: activityStart delay 203 com.dsh.s1apk 8939
+12-23 21:42:23.916  8939  8939 D OplusInputMethodUtil: init DEBUG to false, update DEBUG_IME to false
+12-23 21:42:23.916  8939  8939 D OplusInputMethodUtil: init DEBUG to false, update DEBUG_IME to false
+12-23 21:42:23.920  8939  8939 D OplusSlideAnimOptHelper: com.dsh.s1apk scrollEffectOpt enable = false
+12-23 21:42:23.923  8939  8939 D WindowManager: Add to mViews: DecorView@123a93b[MainActivity],pkg= com.dsh.s1apk
+12-23 21:42:23.926  8939  8967 D ExtensionsLoader: createInstance(64bit) : createExtendedFactory
+12-23 21:42:23.927  8939  8967 D ExtensionsLoader: Opened libhwuiextimpl.so
+12-23 21:42:23.935  8939  8939 D ExtensionsLoader: createInstance(64bit) : createExtendedFactory
+12-23 21:42:23.935  8939  8939 D ExtensionsLoader: Opened libSchedAssistExtImpl.so
+12-23 21:42:23.935  8939  8939 E com.dsh.s1apk: ofbOpen failed with error=No such file or directory
+12-23 21:42:23.935  8939  8939 E com.dsh.s1apk: sysOpen failed with error=No such file or directory
+12-23 21:42:23.963  8939  8939 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-23 21:42:23.963  8939  8939 I cr_PolicyProvider: #notifySettingsAvailable() 0
+12-23 21:42:23.963  8939  8939 I cr_CombinedPProvider: #onSettingsAvailable() 0
+12-23 21:42:23.963  8939  8939 I cr_CombinedPProvider: #flushPolicies()
+12-23 21:42:23.965  8939  9020 I CameraManagerExtImpl: getInstance success!
+12-23 21:42:23.965  8939  9020 I CameraManagerExtImpl: packagename is com.dsh.s1apk
+12-23 21:42:23.966  8939  9020 I OplusCameraManager: saveOpPackageName, mOpPackageName: com.dsh.s1apk
+12-23 21:42:23.966  8939  9020 I OplusCameraManagerGlobal: setClientInfo, packageName: com.dsh.s1apk, uid: 10294, pid: 8939
+12-23 21:42:23.966  8939  9020 I OplusCameraManagerGlobal: Connecting to camera service
+12-23 21:42:23.967  8939  9020 I CameraManagerGlobal: Connecting to camera service
+12-23 21:42:23.967  8939  8939 D nativeloader: Load libSchedAssistJni.so using system ns (caller=/system/framework/oplus-framework.jar): ok
+12-23 21:42:23.967  8939  8939 D ExtensionsLoader: createInstance(64bit) : createExtendedFactory
+12-23 21:42:23.968  8939  8939 D ExtensionsLoader: Opened libSchedAssistExtImpl.so
+12-23 21:42:23.969  8939  9020 W libc    : Access denied finding property "vendor.camera.aux.packagelist"
+12-23 21:42:23.970  8939  9020 W libc    : Access denied finding property "vendor.camera.aux.packagelist"
+12-23 21:42:23.970  8939  8957 W libc    : Access denied finding property "vendor.camera.aux.packagelist"
+12-23 21:42:23.970  8939  8957 D OplusCameraUtils: new OplusCameraUtils!
+12-23 21:42:23.983  8939  8939 D ExtensionsLoader: createInstance(64bit) : createExtendedFactory
+12-23 21:42:23.983  8939  8939 D ExtensionsLoader: Opened libSchedAssistExtImpl.so
+12-23 21:42:23.985  8939  8939 V OplusZoomWindowDecorViewHelper: setLastReportedMergedConfiguration mZoomDisplayHeight: 3120 getDecorView.19114299
+12-23 21:42:23.987  8939  8967 I AdrenoGLES-0: QUALCOMM build                   : 2f950bf, I802c3b73eb
+12-23 21:42:23.987  8939  8967 I AdrenoGLES-0: Build Date                       : 06/14/21
+12-23 21:42:23.987  8939  8967 I AdrenoGLES-0: OpenGL ES Shader Compiler Version: EV031.32.02.12
+12-23 21:42:23.987  8939  8967 I AdrenoGLES-0: Local Branch                     : mybranchebcd58da-bf05-f13c-94fa-5cb90179c3d8
+12-23 21:42:23.987  8939  8967 I AdrenoGLES-0: Remote Branch                    : quic/gfx-adreno.lnx.1.0.r99-rel
+12-23 21:42:23.987  8939  8967 I AdrenoGLES-0: Remote Branch                    : NONE
+12-23 21:42:23.987  8939  8967 I AdrenoGLES-0: Reconstruct Branch               : NOTHING
+12-23 21:42:23.987  8939  8967 I AdrenoGLES-0: Build Config                     : S P 10.0.7 AArch64
+12-23 21:42:23.987  8939  8967 I AdrenoGLES-0: Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+12-23 21:42:23.990  8939  8967 I AdrenoGLES-0: PFP: 0x016ee190, ME: 0x00000000
+12-23 21:42:23.997  8939  8967 D hw-ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-23 21:42:24.016  8939  8955 D SurfaceComposerClient: VRR [FRTC] client handle [bufferId:18446744073709551615 framenumber:0] [ffffffff, ffffffff]
+12-23 21:42:24.019  8939  8939 I Quality : Skipped: false 4 cost 45.006363 refreshRate 0 processName com.dsh.s1apk
+12-23 21:42:27.743  8939  9019 I s1apkform: engine extracted: /data/user/0/com.dsh.s1apk/files/engine
+12-23 21:42:27.744  8939  9019 I s1apkform: engine thread started
+12-23 21:42:27.769  8939  9033 D nativeloader: Load /data/app/~~g1v7LLDwzuoq1K2WosMKNQ==/com.dsh.s1apk-FyOQCcMNKdGxAbsiUB3bWA==/lib/arm64/libnode-runner-bridge.so using class loader ns clns-4 (caller=/data/app/~~g1v7LLDwzuoq1K2WosMKNQ==/com.dsh.s1apk-FyOQCcMNKdGxAbsiUB3bWA==/base.apk): ok
+12-23 21:42:28.760  8939  9033 W libc    : Access denied finding property "net.dns1"
+12-23 21:42:30.750  8939  9019 I s1apkform: engine ready, loading http://127.0.0.1:8788/
+12-23 21:42:30.755  8939  9003 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-23 21:42:30.756  8939  9003 W cr_media: getBluetoothAdapter() requires BLUETOOTH permission
+12-23 21:42:30.756  8939  9003 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-23 21:42:30.826  8939  9013 W AudioCapabilities: Unsupported mime audio/ffmpeg
+12-23 21:42:30.828  8939  9013 W VideoCapabilities: Unsupported mime video/ffmpeg
+12-23 21:42:30.834  8939  9013 W VideoCapabilities: Unrecognized profile/level 0/3 for video/mpeg2
+12-23 21:42:30.835  8939  9013 W VideoCapabilities: Unrecognized profile/level 0/3 for video/mpeg2
+12-23 21:42:31.031  8939  8939 V AutofillManager: receiver results: flags=7 enabled=true, enabledForAugmentedOnly: false
+12-23 21:42:49.472  8939  8951 I com.dsh.s1apk: Background concurrent copying GC freed 26MB AllocSpace bytes, 25(868KB) LOS objects, 60% free, 8113KB/19MB, paused 149us,45us total 128.188ms

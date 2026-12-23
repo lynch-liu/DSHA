@@ -1,0 +1,4 @@
+# captured_local=2026-12-23 21:43:13
+# command: adb -s d25353bb shell 'cat /proc/net/unix | grep -o webview_devtools_remote_[0-9]* | head -1'
+---
+webview_devtools_remote_9112

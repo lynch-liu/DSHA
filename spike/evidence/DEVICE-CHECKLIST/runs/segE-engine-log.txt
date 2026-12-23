@@ -1,0 +1,195 @@
+# captured_local=2026-12-23 21:44:49
+# command: adb -s d25353bb shell 'run-as com.dsh.s1apk cat files/engine/engine.log'
+---
+dsh: warning: 5 entries did not activate
+otel (@deepseek-ai/dsh-otel): failed to import: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@opentelemetry/otlp-exporter-base' imported from /data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-otel/lib/index.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2318:77
+    at adapted (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2249:80)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2308:19
+session-telemetry-otel (@deepseek-ai/dsh-session-telemetry-otel): pending (waiting for service: otel)
+spill-local (@deepseek-ai/dsh-spill-local): Error: ENOENT: no such file or directory, mkdtemp '/tmp/dsh-spill-XXXXXX'
+    at mkdtempSync (node:fs:3144:18)
+    at privateRoot (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-spill-local/lib/index.js:36:18)
+    at new LocalSpillStore (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-spill-local/lib/index.js:499:63)
+    at Fiber.execute (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/cordis/lib/index.js:385:24)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/cordis/lib/index.js:460:34
+desktop-product-telemetry (@deepseek-ai/dsh-host-product-telemetry-otel): failed to import: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@opentelemetry/otlp-exporter-base' imported from /data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-host-product-telemetry-otel/lib/index.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2318:77
+    at adapted (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2249:80)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2308:19
+product-analytics (@deepseek-ai/dsh-client-product-analytics): pending (waiting for service: productTelemetry)
+dsh web: http://127.0.0.1:8788/?token=HZ9Qt16nzE4Rg_ycQKfGgz0Re794ZlfhFZnnspOXLeg
+dsh: warning: 5 entries did not activate
+otel (@deepseek-ai/dsh-otel): failed to import: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@opentelemetry/otlp-exporter-base' imported from /data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-otel/lib/index.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2318:77
+    at adapted (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2249:80)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2308:19
+session-telemetry-otel (@deepseek-ai/dsh-session-telemetry-otel): pending (waiting for service: otel)
+spill-local (@deepseek-ai/dsh-spill-local): Error: ENOENT: no such file or directory, mkdtemp '/tmp/dsh-spill-XXXXXX'
+    at mkdtempSync (node:fs:3144:18)
+    at privateRoot (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-spill-local/lib/index.js:36:18)
+    at new LocalSpillStore (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-spill-local/lib/index.js:499:63)
+    at Fiber.execute (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/cordis/lib/index.js:385:24)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/cordis/lib/index.js:460:34
+desktop-product-telemetry (@deepseek-ai/dsh-host-product-telemetry-otel): failed to import: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@opentelemetry/otlp-exporter-base' imported from /data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-host-product-telemetry-otel/lib/index.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2318:77
+    at adapted (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2249:80)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2308:19
+product-analytics (@deepseek-ai/dsh-client-product-analytics): pending (waiting for service: productTelemetry)
+dsh web: http://127.0.0.1:8788/?token=vgMmzFEA9ZCFRHcukTP-8TKn6a-QF3MJSr7DCVbI2xU
+dsh: warning: 5 entries did not activate
+otel (@deepseek-ai/dsh-otel): failed to import: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@opentelemetry/otlp-exporter-base' imported from /data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-otel/lib/index.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2318:77
+    at adapted (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2249:80)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2308:19
+session-telemetry-otel (@deepseek-ai/dsh-session-telemetry-otel): pending (waiting for service: otel)
+spill-local (@deepseek-ai/dsh-spill-local): Error: ENOENT: no such file or directory, mkdtemp '/tmp/dsh-spill-XXXXXX'
+    at mkdtempSync (node:fs:3144:18)
+    at privateRoot (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-spill-local/lib/index.js:36:18)
+    at new LocalSpillStore (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-spill-local/lib/index.js:499:63)
+    at Fiber.execute (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/cordis/lib/index.js:385:24)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/cordis/lib/index.js:460:34
+desktop-product-telemetry (@deepseek-ai/dsh-host-product-telemetry-otel): failed to import: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@opentelemetry/otlp-exporter-base' imported from /data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-host-product-telemetry-otel/lib/index.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2318:77
+    at adapted (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2249:80)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2308:19
+product-analytics (@deepseek-ai/dsh-client-product-analytics): pending (waiting for service: productTelemetry)
+dsh web: http://127.0.0.1:8788/?token=vNluFzpkS1g3YKwWV96QOzQusBETynPCaFpA1dESlI4
+dsh: warning: 5 entries did not activate
+otel (@deepseek-ai/dsh-otel): failed to import: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@opentelemetry/otlp-exporter-base' imported from /data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-otel/lib/index.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2318:77
+    at adapted (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2249:80)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2308:19
+session-telemetry-otel (@deepseek-ai/dsh-session-telemetry-otel): pending (waiting for service: otel)
+spill-local (@deepseek-ai/dsh-spill-local): Error: ENOENT: no such file or directory, mkdtemp '/tmp/dsh-spill-XXXXXX'
+    at mkdtempSync (node:fs:3144:18)
+    at privateRoot (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-spill-local/lib/index.js:36:18)
+    at new LocalSpillStore (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-spill-local/lib/index.js:499:63)
+    at Fiber.execute (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/cordis/lib/index.js:385:24)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/cordis/lib/index.js:460:34
+desktop-product-telemetry (@deepseek-ai/dsh-host-product-telemetry-otel): failed to import: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@opentelemetry/otlp-exporter-base' imported from /data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-host-product-telemetry-otel/lib/index.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2318:77
+    at adapted (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2249:80)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2308:19
+product-analytics (@deepseek-ai/dsh-client-product-analytics): pending (waiting for service: productTelemetry)
+dsh web: http://127.0.0.1:8788/?token=m1939MeS-vjapDf1-Fo0GuuCw099H1O9CxCG55IA0ng
+dsh: warning: 5 entries did not activate
+otel (@deepseek-ai/dsh-otel): failed to import: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@opentelemetry/otlp-exporter-base' imported from /data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-otel/lib/index.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2318:77
+    at adapted (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2249:80)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2308:19
+session-telemetry-otel (@deepseek-ai/dsh-session-telemetry-otel): pending (waiting for service: otel)
+spill-local (@deepseek-ai/dsh-spill-local): Error: ENOENT: no such file or directory, mkdtemp '/tmp/dsh-spill-XXXXXX'
+    at mkdtempSync (node:fs:3144:18)
+    at privateRoot (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-spill-local/lib/index.js:36:18)
+    at new LocalSpillStore (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-spill-local/lib/index.js:499:63)
+    at Fiber.execute (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/cordis/lib/index.js:385:24)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/cordis/lib/index.js:460:34
+desktop-product-telemetry (@deepseek-ai/dsh-host-product-telemetry-otel): failed to import: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@opentelemetry/otlp-exporter-base' imported from /data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-host-product-telemetry-otel/lib/index.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2318:77
+    at adapted (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2249:80)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2308:19
+product-analytics (@deepseek-ai/dsh-client-product-analytics): pending (waiting for service: productTelemetry)
+dsh web: http://127.0.0.1:8788/?token=R4IyMiQCHN6JMJ5JOTcl0Rg8cJzkW3TDJXwHqMjuCn8
+dsh: warning: 5 entries did not activate
+otel (@deepseek-ai/dsh-otel): failed to import: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@opentelemetry/otlp-exporter-base' imported from /data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-otel/lib/index.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2318:77
+    at adapted (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2249:80)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2308:19
+session-telemetry-otel (@deepseek-ai/dsh-session-telemetry-otel): pending (waiting for service: otel)
+spill-local (@deepseek-ai/dsh-spill-local): Error: ENOENT: no such file or directory, mkdtemp '/tmp/dsh-spill-XXXXXX'
+    at mkdtempSync (node:fs:3144:18)
+    at privateRoot (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-spill-local/lib/index.js:36:18)
+    at new LocalSpillStore (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-spill-local/lib/index.js:499:63)
+    at Fiber.execute (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/cordis/lib/index.js:385:24)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/cordis/lib/index.js:460:34
+desktop-product-telemetry (@deepseek-ai/dsh-host-product-telemetry-otel): failed to import: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@opentelemetry/otlp-exporter-base' imported from /data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-host-product-telemetry-otel/lib/index.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2318:77
+    at adapted (file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2249:80)
+    at file:///data/data/com.dsh.s1apk/files/engine/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:2308:19
+product-analytics (@deepseek-ai/dsh-client-product-analytics): pending (waiting for service: productTelemetry)
+dsh web: http://127.0.0.1:8788/?token=ES0G7JQ2xUyRK3dJT5UqgHBo19Sshrl2Gtv2f4VKv4A
