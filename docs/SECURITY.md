@@ -5,6 +5,7 @@
 | 状态 | v1.0 · 随 M0 定稿（2026-12-22） |
 | 适用 | DSH-Mobile（WebUI 承载版）全部壳侧与引擎侧安全设计 |
 | 依据 | `docs/PRD-DSH-WebUI-Android.md` §5 / §10.1 / §12；`spike/evidence/S-1-recon-0.3.0-rc.4.md` §2/§3 |
+| 拍板同步（2026-12-23） | 只同步口径，不把设计当实测。**D-4：APK `minSdk = 31`（Android 12）、`targetSdk = 36`**；这不扩大权限，也不能去掉 target 36 下的限制。**D-3：首发引擎随 APK 内嵌**；出厂 `engine.zip` 仍须校验/验签/路径越界检查，首次不联网下载引擎，M3 OTA 的安全要求不变。引擎 native 的 NDK 目标 API 26 是编译参数，与 APK minSdk 31 分立；T001/T001-X64 产物不作废、不重编。 |
 
 ---
 
@@ -41,6 +42,8 @@ dsh Web 平面拥有 shell、任意文件读写与全部设备工具（读屏、
 
 明文 HTTP 绑非回环时上游打 warning；回环不受影响（侦察 §2）。
 
+**D-4 下的明文边界**：Android 9（API 28）起 `usesCleartextTraffic` 默认禁用，本应用覆盖 Android 12+，因此回环 HTTP/WS 不能依赖系统默认放行。探针实测可走 HTTP 依赖其 Manifest 显式 `usesCleartextTraffic="true"`（仅探针取值，不是产品配置）；正式壳不得照抄成全局放行，应使用受控的 Network Security Config 最小范围（仅所需 loopback/调试域名）或其他受控本地来源，并在 Android 12+ 实测。此为 M1 T107/T104 的实现约束，当前未实现。
+
 ---
 
 ## 3. WebView 侧
@@ -56,6 +59,7 @@ dsh Web 平面拥有 shell、任意文件读写与全部设备工具（读屏、
 | 新窗口 | `setSupportMultipleWindows(false)`；`target=_blank` 由 `CreateWindow` 回调转同源内部导航或外链（外链必须用户确认） |
 | 外链纪律 | 外链、`intent://`、`market://`、`tel:`、`mailto:`、非 http(s) scheme 一律交系统且先确认；`dshdroid://` 由壳消费（FR-UI-6，深链白名单） |
 | 内核门槛 | WebView 内核 <120 → 原生提示页 + 跳市场升级，可选「仍要尝试（只读降级）」（FR-UI-10） |
+| 平台基线与内核版本 | D-4 定 APK `minSdk = 31`（Android 12）、`targetSdk = 36`；系统 API 级别不等于 WebView 内核版本，Android 12+ 仍可能未更新而低于 Chromium 120（机制确定；真机覆盖待测）。低内核提示与「仍要尝试」防白屏不可因 minSdk 抬高而移除；截至 2026-12-23 S-1 仅 Host 阻塞下的模拟器样本，不能写成兼容达标或 No-Go |
 
 深链约定（PRD §13.2）：`dshdroid://permissions`、`dshdroid://engine`、`dshdroid://diagnostics`、`dshdroid://web/settings`、`dshdroid://web/session/<id>`。
 
@@ -80,8 +84,8 @@ dsh Web 平面拥有 shell、任意文件读写与全部设备工具（读屏、
 | 环节 | 控制 |
 |---|---|
 | 依赖获取 | dsh / pnpm / 依赖全来自 npm，lockfile 精确锁定 + sha512 校验（复用 `js/scripts/fetch-locked.mjs` 思路） |
-| engine.zip | CI 用 `scripts/make-zip.py` 确定性打包（排序、固定 mtime、拒绝符号链接）；升级清单 **Ed25519 签名**，公钥内置 APK 且可随 APK 轮换（PRD §7.3） |
-| 原生产物 | libnode/librg/libdshengine 走「预编译 + 哈希校验」（复用 DSH-Android `native/prebuilt.sh fetch`），标签 = Node 版本 + 全部原生补丁哈希 |
+| engine.zip | CI 用 `scripts/make-zip.py` 确定性打包（排序、固定 mtime、拒绝符号链接）；升级清单 **Ed25519 签名**，公钥内置 APK 且可随 APK 轮换（PRD §7.3）。**D-3 A**：首发出厂包随 APK `assets` 内嵌，首次装载仍做完整性校验（`.installed` 最后写、整树原子切换、失败不切换 `current`），不实现首启下载分支；M3 OTA 下载/验签/回滚保持。出厂包尚待 T102/T103 实现与验证 |
+| 原生产物 | libnode/librg/libdshengine 走「预编译 + 哈希校验」（复用 DSH-Android `native/prebuilt.sh fetch`），标签 = Node 版本 + 全部原生补丁哈希。**当前 T001 自建产物线**：NDK 目标 API 26（native 编译参数，不因 APK minSdk 31 重编），真机运行仍待 R4；原生 N-API 插件必须正确声明对 libnode 的链接依赖（如 `-lnode` / `DT_NEEDED: libnode.so`），不得交付像 T001 临时 `hello-addon.so` 那样缺依赖的产品插件；修复/规范归 T001-L，未验证前不写成已解决 |
 | 内置 Shizuku APK | 构建期 `tools/fetch-shizuku.sh` 下载 + 校验哈希与签名（Apache-2.0，许可声明保留） |
 | 插件安装 | Web-only 门禁拆除后（FR-SET-7）只拦原生模块插件；坏插件致引擎启动失败 → 崩溃归因 + 安全模式（暂停三方插件，FR-SET-8） |
 
@@ -94,7 +98,7 @@ dsh Web 平面拥有 shell、任意文件读写与全部设备工具（读屏、
 | SEC-1 | 从另一个测试 App `curl 127.0.0.1:*`（无 token） | 401/403，拒绝 | PRD §12、R-6 |
 | SEC-2 | Origin/Host 伪装 `localhost` 的请求 | 不放行（除非显式开启局域网访问） | PRD §5.1 |
 | SEC-3 | 诊断包导出 | 不含 key / token / 用户文件路径明细，发送前完整预览 | FR-DIAG-3 |
-| SEC-4 | WebView 内核过低（Android 10 默认 83） | 降级提示页，不白屏死循环 | FR-UI-10 |
+| SEC-4 | WebView 内核过低（例：Android 12+ 设备未更新 WebView，内核仍低于 120；API 级别高不等于内核新） | 降级提示页，不白屏死循环；不得因 D-4 minSdk 31 删除 | FR-UI-10 |
 | SEC-5 | 篡改 engine.zip（sha256/签名不符） | 拒绝安装、不切换 `current` | FR-UPG-2 |
 | SEC-6 | 注入恶意 Web-only 插件（XSS 尝试调原生桥） | 无 `@JavascriptInterface` 可打；`dshdroid://` 白名单外跳转被拦 | §3、FR-UI-6 |
 | SEC-7 | 引擎重启后旧 token | 失效，WebView 重新加载新签名入口 URL，不残留旧 token | FR-ENG-4 |
@@ -112,3 +116,4 @@ dsh Web 平面拥有 shell、任意文件读写与全部设备工具（读屏、
 | 能力/授权两层模型、凭据存储 | PRD §5.3 |
 | 供应链与签名 | PRD §5.4、§7.3 |
 | 红队与发布安全验收 | PRD §10.1 R-6、§12 |
+| D-3/D-4 拍板口径与边界 | PRD §4.6；`docs/decisions/D-3-engine-delivery.md` §7；`spike/evidence/R4-RUNNER/TRANSPORT.md` §3（明文/minSdk 31）、`spike/evidence/S-1/webview-smoke/README.md` §2（探针 cleartext 实测与 M1 建议） |

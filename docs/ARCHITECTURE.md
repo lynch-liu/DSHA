@@ -5,6 +5,7 @@
 | 状态 | v1.0 · 随 M0 定稿（2026-12-22） |
 | 适用 | DSH-Mobile（WebUI 承载版） |
 | 依据 | `docs/PRD-DSH-WebUI-Android.md` §4.1 / §4.2 / §4.3 / §7.1；`spike/evidence/S-1-recon-0.3.0-rc.4.md` §2/§3 |
+| 拍板同步（2026-12-23） | 只同步口径，不改变「M0 已定稿、M1 未开工」的实现状态。**D-3＝首发引擎内嵌 APK**（不是首启下载；后续 OTA 不变，见 PRD §4.6）；**D-4＝APK `minSdk = 31`（Android 12）、`targetSdk = 36`**。APK `minSdk 31` 是壳的安装门槛；引擎 native 的 NDK 目标 **API 26** 是编译参数，T001/T001-X64 产物不作废、不需重编，两者不要混写。 |
 
 ---
 
@@ -28,7 +29,7 @@
 │   rows:   @deepseek-ai/dsh-web-frontend(dist 静态) · host-webserver(127.0.0.1:0)  │
 │   子进程: /system/bin/sh · toybox · rg(librg.so) · pnpm(插件安装)                 │
 └──────┬───────────────────────────────────────────────────┘
-       │ HTTPS（DeepSeek API / 模型服务）        │ OTA（engine.zip 清单与产物）
+       │ HTTPS（DeepSeek API / 模型服务）        │ 出厂 engine.zip（APK assets）· 后续 OTA（engine.zip 清单与产物）
  Shizuku 用户服务(uid 2000, 可选) · 本机 adbd(无线调试)
 ```
 
@@ -43,8 +44,8 @@
 | **ShellActivity / WebView 宿主** | 承载 dsh Web 前端；状态机（引擎停止 → 启动中 → 就绪 → 断连 → 熔断）；沉浸式全屏给 WebUI，顶栏仅在异常态出现（FR-UI-1/2） | `WebView.loadUrl(签名入口URL)`；`shouldOverrideUrlLoading` 消费 `dshdroid://` |
 | **CapabilityHub** | 设备能力实现与授权（移植 DSH-Android `core/capability/` ≈6.6k 行）：files / apps / screen / system / notifications / comms / media / rules / browser 组 | 能力桥方法 `capability/list` `capability/invoke` `capability/cancel`；返回 `permission_missing` 触发授权卡 |
 | **TriggerHub** | 后台自动化（移植 `core/trigger/`，AD-8 不依赖 WebView 存活）：AlarmManager 定时 + Wi-Fi/充电/通知等事件源 + 规则白名单 + `cooldownSeconds`/`dailyLimit` | `steps` 直接调 CapabilityHub（不启引擎不调模型）；`agent` 起会话 |
-| **EngineManager** | 引擎生命周期：启动 `:engine` 前台服务 + `bindService(BIND_IMPORTANT)`；解压/校验 engine.zip → `files/engine/<sha16>/`；崩溃退避 1/2/4s、10 分钟 3 次熔断；空闲 5 分钟 shutdown | AIDL `IEngineService.start(env)` 交 Bridge fd ×1 + 控制 fd ×1 |
-| **EngineUpdater** | 引擎升级状态机（PRD §7.2）：Checking → Downloading → Verifying(sha256+ed25519) → Staged → Installing → Probe → Committed/RolledBack | 清单校验顺序：format → abi/minSdk → minShellVersionCode → keyId → 签名 → SHA-256 → 路径越界检查 |
+| **EngineManager** | 引擎生命周期：启动 `:engine` 前台服务 + `bindService(BIND_IMPORTANT)`；**首发**校验并解压随 APK `assets` 出厂的 `engine.zip`（D-3 选 A），之后启动时按 `current` 装载 `files/engine/<sha16>/`；崩溃退避 1/2/4s、10 分钟 3 次熔断；空闲 5 分钟 shutdown | AIDL `IEngineService.start(env)` 交 Bridge fd ×1 + 控制 fd ×1 |
+| **EngineUpdater** | 后续引擎升级状态机（PRD §7.2，M3）：Checking → Downloading → Verifying(sha256+ed25519) → Staged → Installing → Probe → Committed/RolledBack。**首启不下载引擎**：首发路径为出厂包校验/解压，不实现「首启下载引擎」分支 | 清单校验顺序：format → abi/minSdk → minShellVersionCode → keyId → 签名 → SHA-256 → 路径越界检查。清单 `minSdk` 以 D-4 的 APK 基线 **31** 为口径；`targetSdk = 36` |
 | **Services** | 无障碍服务、通知监听、输入法、悬浮球、磁贴（移植 `service/`） | — |
 | **Platform** | ShellAccess(Shizuku uid 2000) · LocalAdb(自连无线调试：SPAKE2/mDNS/TLS) · SecretStore(Keystore) | `DeviceShell` 统一入口，结果标注 `via Shizuku` / `via ADB`（FR-SHK-4） |
 
@@ -61,13 +62,15 @@
 
 ## 4. `:engine` · 前台服务（specialUse）
 
-启动链（PRD §4.3）：
+启动链（PRD §4.3；已按 D-3 内嵌口径标注首发出厂包装载）。**落地状态：以下为设计，M1 主体未开工、无壳 APK；T102 仅脚本草案，T103/T107/T110 未实现。**
 
 ```
 EngineManager.ensure()
  ├─ startForegroundService(:engine) + bindService(BIND_IMPORTANT)
  ├─ IEngineService.start(env)：只交 Bridge fd ×1 + 控制 fd ×1
- ├─ 解压/校验 engine.zip → files/engine/<sha16>/（.installed 最后写）
+ ├─ 首发：校验并解压 APK assets 内的出厂 engine.zip → 暂存 → files/engine/<sha16>/（整树原子 rename、.installed 最后写）
+ │    后续启动/OTA：按 current 装载已安装版本；OTA 升级走实线下载/验签/暂存/回滚（M3）
+ │    首启没有联网下载引擎阶段；assets 是出厂包来源，不是第二份可热更的 dist
  ├─ node::Start → dsh --profile dsh-mobile --host 127.0.0.1 --port 0
  ├─ 引擎 webserver 绑定 → 控制通道回报 android/host/listen {port, protocol, entryUrl}
  │    （entryUrl = 上游 token 载体贡献的签名入口 URL，token 与引擎进程同生命周期）
@@ -77,6 +80,7 @@ EngineManager.ensure()
 | 组件 | 说明 |
 |---|---|
 | **libdshengine.so** | 随 APK 分发（nativeLibraryDir）；Android 14+ 禁止从应用目录 dlopen 未随 APK 的 `.so`（AD-7） |
+| **APK 平台基线与 native 编译参数** | 壳 APK：`minSdk = 31`（Android 12）、`targetSdk = 36`（D-4，用户 2026-12-23 拍板；落地待建 Gradle 工程）。Node/libnode：NDK 目标 API **26** 是 native 编译参数，不因 APK minSdk 抬高而重编；API 31+ 向前兼容属平台常规预期，真机运行仍待 R4，不写成已验证 |
 | **Node 24 (bionic)** | 基线 **≥24.22.3**（dsh 0.3 硬要求，PRD §4.4-B `node-24-22-3`）；产物线 = T001 自建 libnode |
 | **profile `dsh-mobile`** | `dsh-base` + `dsh-web-app` + `bundle-mobile`：关 `otel`/`plugin-manager` 延迟挂载/`tool-terminal` 等无 native 支撑行，插 `android-device`/`android-host`/`guard`；`openBrowser:false`（Android 上平台 opener 必然失败，PRD §4.4-C.1） |
 | **webserver** | `host=127.0.0.1`（字面量，通配地址被上游显式拒绝——侦察 §2）、`port=0` 系统分配随机端口；`trustedHosts = ["127.0.0.1:<port>", "[::1]:<port>"]` |
@@ -89,12 +93,14 @@ EngineManager.ensure()
 
 | 组件 | 载体 | OTA | 说明 |
 |---|---|---|---|
-| dsh 本体 + Web 平面 bundle + 前端 dist + 我们的 JS 插件 + 构建期补丁 | `engine.zip`（扁平 npm 树，无符号链接） | ✅ | ≈60–90MB 解压后；zip 约 25–35MB |
+| dsh 本体 + Web 平面 bundle + 前端 dist + 我们的 JS 插件 + 构建期补丁 | `engine.zip`（扁平 npm 树，无符号链接）；**首发版本随 APK `assets` 内嵌出厂**（D-3 A） | ✅（仅 M3 升级链路；首启不下载） | 解压后 ≈60–90MB、zip 约 25–35MB 是 PRD **估值**，真实 `engine.zip` 尚无成品实测；T102-PREP 夹具 zip 511,321 B 不是真实引擎包。dist 仍随整个 `<sha16>` 树同源同版、整树原子切换（`engine/dist-payload-plan.md`） |
 | 三方 dsh 插件 | profile 目录下 pnpm 安装 | ✅（dsh 插件管理器） | 装在引擎目录之外，升级不影响 |
 | **Node 运行时 / librg / libdshengine** | APK `nativeLibraryDir` | ❌ 随 APK 更新 | Android 14+ 不可从应用目录 dlopen；Node 大版本变更时引导升 APK |
 | profile 模板 / 能力桥协议 / 控制副通道 | APK `assets` + Kotlin | ❌ 随 APK 更新 | 清单声明 `bridgeCompat`、`minShellVersion` 版本矩阵保护 |
 
 **结论：引擎热更新只更纯 JS；`.so` 随 APK。** 升级失败可回滚且会话不丢（`DSH_HOME`、三方插件、工作区文件不受升级影响，FR-UPG-4）。
+
+**D-3 内嵌后的首次装载边界（2026-12-23）**：出厂 `engine.zip` 作为 APK `assets` 的只读来源参与首次装载，首次校验/解压/探针/提交与 DSH 安装同一整树原子规则；失败不得切换 `current`。它不是独立热更通道，不改变上面的 OTA 边界，也不改变「APK 才能更换 `.so`」。实际 `assets` 路径/APK 组装与装载实现归 T102/T103，当前未做。**体积提醒（t14 主机实测，非成品 APK）**：arm64 `libnode.so` 未 strip 138,701,472 B、strip 后 112,195,712 B；前端 dist 发布载荷参考 0.858 MB。两份 native 都 strip 仅 libnode 已 224,391,424 B，超过 plan 的 220 MB（十进制）触发线，尚未计 dist、引擎 JS 与壳 ⇒「双 ABI 内嵌 + ≤220 MB」不成立；首发是否仅内嵌 arm64 是 **待用户确认的 U-1**（队长建议仅 arm64，x86_64 只作开发/CI），本文件不代拍板，详见 PRD §4.6/§8 与 M1 就绪度简报。
 
 ---
 
@@ -110,3 +116,4 @@ EngineManager.ensure()
 | 签名入口 URL 喂 WebView | PRD §4.3、§4.4-C.3；侦察 §3 |
 | 热更新边界（JS OTA / .so 随 APK） | PRD §4.2 AD-7、§7.1 |
 | Node ≥24.22.3 与 libnode 产物线（T001） | PRD §4.4-B、§11 M1 |
+| D-3/D-4 拍板登记、U-1 待确认与平台/体积边界 | PRD §4.6、§7.1/§7.2、§8 R-10；`docs/decisions/D-3-engine-delivery.md` §7；`docs/M1-readiness.md` §6、§8.3、§8.7 |

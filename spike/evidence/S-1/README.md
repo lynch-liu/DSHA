@@ -4,10 +4,11 @@
 > 对应手册：[`spike/S-1-frontend-webview.md`](../../S-1-frontend-webview.md)（「设备项 · hello-addon dlopen / N-API 解析用例」节）· 上游输入：[T001 evidence](../T001/README.md) · 关联：[S-2 evidence](../S-2/README.md)
 > **范围**：本 README 是 S-1 evidence 目录的模板与索引，本次只补设备侧「hello-addon dlopen / N-API 解析用例」。它只验证 T001 的 arm64 N-API addon 能否在 Android 运行时里加载并被调用，**不替代 S-1 WebView 主链路，也不替代 S-2 的壳内 hello-node 与整引擎启动**。S-1 主链路的截屏、console、UA 等原始证据按手册另行归档到本目录，不写进下方判定表。
 > **填写规则**：把 `（待填）` 换成实测值/实际命令；先在 §4 留下原样输出，再写 §5 判定。未执行前不要勾选 Go/No-Go，不要把本模板、T001 的构建机记录或源码预期当成运行时结果。
+> **t12 口径（2026-12-23，用户拍板）**：**D-4 已定 APK `minSdk = 31`（Android 12）/`targetSdk = 36`**；引擎 native 的 NDK 目标 API 26 是编译参数，与 APK 安装下限分立、产物不重编。**D-3 已定首发引擎内嵌 APK**。本模板仍是**真机 arm64 运行期**模板；T001-L（t9）链接修复与新产物尚未落仓，主机静态/模拟器 shell 域探针都不等于设备 dlopen 通过，不填入本表判定。下方 t6 记录中「D-4 不出结论」是当时决策前的证据边界，拍板后 D-4 不再等待该矩阵。
 
 ## 0. 本目录其他 S-1 实测（与下方 dlopen 模板分开）
 
-- **2026-12-23 · t6 · x86_64 模拟器 WebView 兼容性冒烟**：[`webview-smoke/README.md`](webview-smoke/README.md)。在 `emulator-5554`（Android 15/API 35，WebView **124.0.6367.219**，软件渲染）实采原始 dist 与自构建官方 Host：资源全 200 无 404；CSS `:has()`/嵌套/`@container` 的 `CSS.supports` 与真实渲染对照通过；`wm size/density` 真改 320×568/360×640/412×915 三档，仅错误边界无横向溢出。**主链路未判定**：裸 dist 缺 Host 注入是预期 boot 错误，自构建 Host 依赖不完整导致 4 个 required 客户端项未激活，产品首屏/会话流程/触控目标未到达；不能据此写 S-1 Go 或 D-4 minSdk，也不是 WebView/React 不兼容的 No-Go。证据/命令/边界全部见该结论件，未 commit。下方 hello-addon 模板仍独立待执行，本卡未替其填值。
+- **2026-12-23 · t6 · x86_64 模拟器 WebView 兼容性冒烟**：[`webview-smoke/README.md`](webview-smoke/README.md)。在 `emulator-5554`（Android 15/API 35，WebView **124.0.6367.219**，软件渲染）实采原始 dist 与自构建官方 Host：资源全 200 无 404；CSS `:has()`/嵌套/`@container` 的 `CSS.supports` 与真实渲染对照通过；`wm size/density` 真改 320×568/360×640/412×915 三档，仅错误边界无横向溢出。**主链路未判定（Host 阻塞，非 WebView No-Go）**：裸 dist 缺 Host 注入是预期 boot 错误，自构建 Host 依赖不完整导致 4 个 required 客户端项未激活，产品首屏/会话流程/触控目标未到达；不能据此写 S-1 Go，也不是 WebView/React 不兼容的 No-Go；样本仅一个 WebView 版本，不能写兼容达标/不达标。**D-4 已由用户另行拍板 minSdk 31，不再由 t6/本模板决定；此记录保留当时「D-4 不出结论」的历史边界。** 证据/命令/边界全部见该结论件（已入仓 `1637829`）。下方 hello-addon 模板仍独立待真机执行，本卡未替其填值。
 
 ## 1. 目的
 
@@ -34,10 +35,10 @@
 | 项 | 要求 | 实测 / 证据 |
 |---|---|---|
 | 被测运行时 | **Android arm64-v8a 真机（首选）或 arm64-v8a 系统镜像的模拟器**；`ro.product.cpu.abilist` 必须含 `arm64-v8a`。x86_64 模拟器不算 arm64-v8a 结论 | （待填） |
-| Android 版本 | API ≥ 26（libnode 按 `aarch64-linux-android26` 编译）；S-1 主目标为 Android 10–16（API 29+），实际版本/API 原样记录 | （待填） |
+| Android 版本 | **产品支持基线 Android 12–16（APK API 31–36，D-4 已拍板）**，真机优先；`API ≥ 26` 只是 libnode 以 `aarch64-linux-android26` 编译的 NDK 目标，不是 APK 可安装下限。x86_64 模拟器不算本用例 arm64 结论；实际版本/API 原样记录 | （待填） |
 | 设备连接 | `adb devices -l` 能看到 `device`（非 `unauthorized`/`offline`）；USB 调试或无线调试方式记录在案 | （待填） |
 | 执行位置 | `/data/local/tmp/` 可写且 `adb shell` 可执行推入的 arm64 文件；若 OEM/策略限制，改用调试壳 harness（见 §3.5）并如实记偏差 | （待填） |
-| T001 最终产物 | `libnode.so`（arm64-v8a）+ 与其同源的 `hello-addon.so` + 能加载它的 arm64 Node 运行时载体就位；**当前看板：T001 🚧 进行中（手工驱动 Release 编译已到 v8 阶段，out/Release/obj 产出中；两次 502 后重试）**，未最终交付前本用例不执行 | （待填：产物是否就位/证据） |
+| T001 / T001-L 产物 | `libnode.so`（arm64-v8a，T001）+ 与其同源且正确链接 libnode 的 `hello-addon.so`（T001-L）+ 能加载它的 arm64 Node 运行时载体就位。**状态（2026-12-23）**：T001 构建机产物已出，但缺 `liblog.so`、旧 hello-addon 未链 libnode，不可直接作为通过输入；T001-L（t9）修复与新哈希产物**尚未落仓**。arm64 真机 dlopen/运行期待 R4；本行只登记就位情况，不预填通过 | （待填：产物/载体是否就位、修复版证据；设备运行结果） |
 | 构建机静态证据（对照基线） | T001 的 `hello-addon` 编译成功且 `llvm-nm` 对齐清单可读；只作基线，**不填入 §5 运行判定** | （待填：T001 evidence 路径/摘要） |
 
 ### 2.2 被测设备

@@ -7,6 +7,7 @@
 | 源码核实基线 | dsh `0.3.0-rc.4`；`dsh-src` HEAD `9e7a0955611d0ce6ad198b8b750cbb90ee1d120b`（工作树含 S-1a 构建适配，见 §2.2） |
 | 继承证据 | `spike/evidence/S-1a/build.md`、`spike/evidence/S-1a/dist-manifest.txt`、`spike/evidence/S-1-recon-0.3.0-rc.4.md` |
 | 下游依据 | T102（engine.zip 组装）、T103/T301（安装/指针/恢复）、T305（探针）、T307（版本卡）、T501（发布） |
+| 拍板同步（2026-12-23，docs3/t12） | 用户已拍板 **D-3＝首发引擎内嵌 APK**、**D-4＝APK `minSdk = 31`（Android 12）/ `targetSdk = 36`**（PRD §4.6）。本方案 v1.0 的 D1/D2/D3 与整树原子、同源同版、不做 dist 单独热更的设计**全部保留**；下文「下载/升级」步骤按 D-3 分时点读：**首发只需从 APK 内嵌的出厂 `engine.zip` 装载（T103 首启装载），联网下载/清单获取属 M3 OTA 升级，不实现首启下载分支**。清单 `minSdk` 以 APK 基线 31 为口径；引擎 native 的 NDK 目标 API 26 是编译参数，不因 D-4 重编，不影响 dist 包。本文件只同步交付口径；T102 正式出包、APK 内嵌装配、T103 首启装载与任何成品实测仍未完成。 |
 
 ## 0. 决策摘要
 
@@ -168,7 +169,7 @@ D 用例证明最小清单的两个导出项缺一不可；C 证明不注入就�
 | 序 | 动作 | 要点 |
 |---|---|---|
 | 1 | 清理同名暂存 | 解压前若 `files/engine-staging/<sha16>` 已存在（上次崩溃残留）先删除；解压只写 staging，**任何情况下不直接解压到 `files/engine/`**。 |
-| 2 | 解压与条目校验 | 承接步骤 4 的 zip-slip/符号链接/大小上限检查；解压后得到含 dist 锚点的完整暂存树。 |
+| 2 | 解压与条目校验 | 承接步骤 4 的 zip-slip/符号链接/大小上限检查；解压后得到含 dist 锚点的完整暂存树。**来源区分**：首发从 APK 内嵌出厂 `engine.zip`（只读 `assets`）解压，校验出厂来源完整性，不联网下载引擎；M3 OTA 才从下载缓存取升级包。两者共用同一暂存/校验/原子切换规则，不另造一条 dist 路径。 |
 | 3 | 暂存校验 | ① `node_modules/@deepseek-ai/dsh-web-frontend/package.json` 存在、JSON 合法、`exports` 含 `./package.json` 与 `./dist/*`、`version` 与清单一致；② `dist/index.html` 存在，其中引用的本地资源齐全；③ `dist/` 文件集合与摘要 == 清单 `dist.sha256`/`dist.files[]`（无 `.map`/`preview*` 混入）；④ 引擎包清单/`.installed` 内容所需字段齐备。任一失败 → 删除 staging，终止。 |
 | 4 | 落盘 | 对暂存树内全部普通文件 fsync；自底向上 fsync 各目录（Android/Linux 用只读 fd 的 `fsync`，实现归 T103）。 |
 | 5 | 原子移动 | `rename(files/engine-staging/<sha16>, files/engine/<sha16>)`；目标必须不存在（已存在分支见 §4.3）。成功后 fsync 父目录 `files/engine/`。 |
@@ -185,7 +186,7 @@ D 用例证明最小清单的两个导出项缺一不可；C 证明不注入就�
 
 | # | 崩溃/失败时点 | 磁盘状态 | 恢复动作 | 对旧引擎 |
 |---|---|---|---|---|
-| F1 | 下载中断 / 校验失败 | 仅 `cache/dl` 或临时文件 | Range 续传或丢弃重下；不触碰 `engine/`、`engine-staging/` | 无影响 |
+| F1 | （M3 OTA）下载中断 / 校验失败 | 仅 `cache/dl` 或临时文件 | Range 续传或丢弃重下；不触碰 `engine/`、`engine-staging/`。**首发出厂包不适用下载中断**；出厂包读取/校验失败则报诊断、不切换 `current`，不退回联网下载分支 | 无影响 |
 | F2 | 解压中崩溃、磁盘满、暂存校验失败 | `engine-staging/<sha16>` 部分/不完整树 | 启动恢复清空 `engine-staging/*`；重新安装从头解压 | 无影响 |
 | F3 | fsync 失败 | 仅 staging | 终止安装、删 staging；不 rename | 无影响 |
 | F4 | step 5 rename 失败（非原子文件系统、跨分区、权限） | 仅 staging 完整；目标不存在 | 报可读错误并终止；不降级拷贝、不重试非原子路径 | 无影响 |
@@ -269,7 +270,7 @@ D 用例证明最小清单的两个导出项缺一不可；C 证明不注入就�
 ## 6. 升级、增量与生命周期
 
 - **版本锚定**：dist 与引擎同源同版；`dist.version`/`dist.sha256` 进引擎清单与 `<sha16>` 指纹（§5.3）。
-- **升级粒度**：dist 有任何字节变化 → `dist-sha8` 变 → `<sha16>` 变 → 目录名变 → 按既有 9 步流程安装新引擎（`<previous>` 保留 1 份 + 出厂引擎）。首版引擎（M0/M1）即按本方案携带 dist 出包；不存在「先不带 dist、以后再补」的无 dist 引擎发布态。
+- **升级粒度**：dist 有任何字节变化 → `dist-sha8` 变 → `<sha16>` 变 → 目录名变 → 按既有 9 步流程安装新引擎（`<previous>` 保留 1 份 + 出厂引擎）。首版引擎即按本方案携带 dist 出包；不存在「先不带 dist、以后再补」的无 dist 引擎发布态。**D-3 A 后**：首发出厂的那份带 dist 完整 `engine.zip` 随 APK `assets` 内嵌，首次装载它本身不走在线下载；之后的引擎发布/升级仍走 OTA 9 步。内嵌不改变「dist 不单独热更、随整棵 `<sha16>` 同进同退」，也不产生第二份壳可替换的 dist。**体积（t14 主机实测，非成品 APK）**：双 ABI libnode 均 strip 已 224,391,424 B，超 plan 220 MB（十进制）触发线；是否首发仅内嵌 arm64 为待用户确认的 U-1，本方案不代拍板、不把触发线自动当作已选首启下载。
 - **不做 dist 单独热更**：dist 与引擎二进制（含 host Web 平面、client bundle、桥协议）同生命周期；单独更 dist 会出现 UI 与 host/插件版本漂移，症状隐蔽（缺 chunk、白屏、协议不符），且需要第二套签名/回滚机制。收益小于复杂度，否决。
 - **回滚**：`<previous>` 目录自带 `node_modules/@deepseek-ai/dsh-web-frontend/dist`；回滚 = `current` 指回旧 `<sha16>` 并重启引擎，UI 与引擎一起回退，WebView 重新加载旧引擎页面即得到旧版前端；不涉及任何 dist 文件的复制或删除。
 - **GC**：只保留 `current`、1 份 `<previous>`、出厂引擎；清理其余版本目录与 `engine-staging/*` 残留；绝不删除带 `current` 指向的目录。
@@ -308,12 +309,12 @@ D 用例证明最小清单的两个导出项缺一不可；C 证明不注入就�
 
 | 卡 | 要落地的内容 | 验收（可检查） |
 |---|---|---|
-| T102（engine 组装 + CI） | `release-engine.yml` 的 `build-dsh-web-dist`；`js/build-engine.sh` 注入锚点包（stub + dist）与自检；构建适配版本化；写 `dist-manifest.json`；引擎清单写 `dist.*` | CI 从锁定 commit 干净构建出 14 文件载荷（当前基线）与摘要；组装出的引擎目录中锚点自检通过；digest/版本复核失败时 job 红；artifact 名与 outputs 正确 |
-| T103 / T301（安装、指针、恢复） | 按 §4.2 实现暂存校验、fsync、ATOMIC_MOVE 整目录 rename、`.installed` 最后写、`current` 记录文件、GC、恢复矩阵 | 注入故障演练覆盖 F2–F12：任一崩溃点后 `current` 要么旧版完整要么新版完整，无半成品被选中；跨分区/不支持原子移动时失败不改 `engine/`；`engine-staging/<sha16>` 不残留进 `files/engine/` |
+| T102（engine 组装 + CI） | `release-engine.yml` 的 `build-dsh-web-dist`；引擎组装脚本注入锚点包（stub + dist）与自检；构建适配版本化；写 `dist-manifest.json`；引擎清单写 `dist.*`。**D-3 A 追加交付约束**：最终出厂产物须成为随 APK `assets` 内嵌的 `engine.zip`（APK 组装/内嵌路径归 T102 实现范围；当前仅 `engine/build-engine.sh` 草案与干跑夹具，尚未产正式包或 APK） | CI 从锁定 commit 干净构建发布载荷与摘要；组装出的引擎目录中锚点自检通过；digest/版本复核失败时 job 红；artifact 名与 outputs 正确。内嵌 APK 的装配与首装校验待实现/实测，不预填结果 |
+| T103 / T301（安装、指针、恢复） | 按 §4.2 实现暂存校验、fsync、ATOMIC_MOVE 整目录 rename、`.installed` 最后写、`current` 记录文件、GC、恢复矩阵。**D-3 A**：T103 首启装载/校验/解压 APK `assets` 内出厂包并进入同一安装流程，不实现首启下载；T301 的联网下载安装/回滚继续服务 M3 OTA，并保护出厂引擎不被 GC | 注入故障演练覆盖 F2–F12：任一崩溃点后 `current` 要么旧版完整要么新版完整，无半成品被选中；跨分区/不支持原子移动时失败不改 `engine/`；`engine-staging/<sha16>` 不残留进 `files/engine/`。离线首启、首次解压耗时/空间、回退到出厂引擎待真机/成品实测 |
 | T305（探针回滚） | 探针加入 §7 的 HTTP 挂载断言 | 人为移除 `dist/index.html` 或删一个哈希资源 → 升级必须被探针拦下并自动回滚显示「已回滚」；完整包探针通过 |
 | T307（版本卡）/ T308 | 版本卡显示 `dist.version`（必要时前 8 位摘要）、诊断导出带 dist 三元组 | 字段来自引擎清单，不在壳内硬编码版本 |
 | T501（发布） | `publish` 归档 `web-dist-<version>-<sha8>.tar.gz` 为 release asset，保留最近 4 版；engine 清单随发布登记 dist 三元组 | 连续 5 个版本发布后，最老 dist 归档被清理，最近 4 版可下载且 digest 可复核 |
 
 ## 10. 未决项
 
-无。初稿 §6 三项已分别由 D1 / D2 / D3 定稿；R2 已关闭。实现阶段的开放点（具体字段名、脚本路径、CI 细节）由对应下游卡在实现时决定，受本文件约束。
+无未决设计项。初稿 §6 三项已分别由 D1 / D2 / D3 定稿；R2 已关闭。D-3/D-4 口径已由用户于 2026-12-23 拍板并按本文件顶部同步。实现阶段的开放点（具体字段名、脚本路径、CI 细节、APK `assets` 内嵌的实际目录/装配脚本位置）由对应下游卡在实现时决定，受本文件约束；首发 ABI（U-1）仍待用户确认，不属本方案设计未决。

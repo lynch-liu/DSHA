@@ -1,6 +1,6 @@
 # S-4 · 控制副通道方法表
 
-> **状态（2026-12-22 同步）**：🧾 **待执行（仅建有 evidence 模板，尚无实测证据，不预填结论）** · 前置：S-2 判 Go（socketpair 桥已通） · 执行时按本手册，并在 [`evidence/S-4/README.md`](evidence/S-4/README.md) 逐项回填。
+> **状态（2026-12-23 t12 同步）**：🧾 **待执行（仅建有 evidence 模板，尚无实测证据，不预填结论）** · 前置：S-2 判 Go（socketpair 桥已通） · 执行时按本手册，并在 [`evidence/S-4/README.md`](evidence/S-4/README.md) 逐项回填。**拍板口径**：D-3＝首发内嵌 APK、D-4＝APK minSdk 31/targetSdk 36 已定，控制副通道方法表与 socketpair 设计不受影响；真机基线 Android 12+，引擎 native NDK API 26 为编译参数。D-3/D-4 拍板不等于本项已执行或已通过。
 
 **问题**：`android/host/*` 控制副通道（能力桥之外，壳↔引擎的宿主控制面）方法表长什么样？
 **Go/No-Go**：方法表定稿、桥协议版本（起始 2）落文档、双向 mock 调用全通 → Go。
