@@ -213,3 +213,55 @@ WORKFLOW STRUCTURE OK
 `ATOMIC_MOVE` 到 `files/engine/<sha16>`、`current` 切换/回滚、WebView 冷启动、加载
 `libnode.so` 并调用原生接口。manifest 里的 `libnode.so` 是真实产物的**只读清单复核**，
 不等于运行时加载验证；本机也没有真实 `engine.zip` 可供真机安装。
+
+## 7. 第二轮复跑验证（2026-12-23，t4 attempt 3）
+
+上一轮交付（commit `008f221`）之后，本轮在**全新目录**上从零重建夹具并打包两次，
+独立复核「重复构建哈希一致」：
+
+```text
+run1  engine.zip              967efffcc920aedb47e2805409e74d6362414f21c724cd7bfbb1be9b71f85def
+run2  engine.zip              967efffcc920aedb47e2805409e74d6362414f21c724cd7bfbb1be9b71f85def
+run1  engine-manifest.json    2da6f2a3e29cb634195292ba3fe6e594ee0fe5bdfe6f6f1cd2b525d4ed245d33
+run2  engine-manifest.json    2da6f2a3e29cb634195292ba3fe6e594ee0fe5bdfe6f6f1cd2b525d4ed245d33
+run1  engine-size-report.json 626f287920b48a6e57f934d0a5ad9aa4b053d963e558aeefb4174ca30f57fd50
+run2  engine-size-report.json 626f287920b48a6e57f934d0a5ad9aa4b053d963e558aeefb4174ca30f57fd50
+run1  engine-size-report.md   151d49296c34c2f29eaea2ae9d2e3218ff284afce78abf32b918ffcb7096877f
+run2  engine-size-report.md   151d49296c34c2f29eaea2ae9d2e3218ff284afce78abf32b918ffcb7096877f
+```
+
+两次打包均 exit 0，四个产物哈希逐一相同，且与 §2 记录的上一轮三个产物
+（`result`、`result-bash`、`engine-dryrun-fresh`）完全一致——即第 1/2/3/4 次构建
+产物哈希全部相同，确定性口径在本机成立。run1 的 engine.zip 另经独立 Python
+`zipfile` 校验（`EXTERNAL VERIFY PASS`：entries=31、`testzip()=None`、名称无重复且
+按 UTF-8 字节序升序、`date_time==(1980,1,1,0,0,0)`、`create_system==3`、
+`(external_attr>>16)==0o100644`、`flag_bits & 0x800`、extra/comment 空、manifest
+`archive.sha256` 与 zip 实际摘要一致）。
+
+复跑环境注记：本轮 Git Bash 在沙箱内无法启动（`fatal error - couldn't create signal
+pipe, Win32 error 5`），故直接以 Node 调 `engine/tools/{make-dryrun-fixture,
+engine-pack}.mjs`——与 `build-engine.sh` 的执行路径等价（该入口只做参数转发与
+Node 版本门禁，§2 已记录两种入口产物同哈希）。验证脚本与日志在 gitignore 的
+`repo/out/t4-verify/`、`repo/out/t4-run1|run2/`，不入库。
+
+## 8. 待 T101 落地后才能确定的输入（任务 (d)）
+
+本草案的所有可验证部分都基于**合成引擎树**；下列输入必须等 T101 定稿（真实 profile
+/ bundle 清单落仓）后才能进入真实装配与 `--release` 出包：
+
+| # | 输入 | 为什么现在定不了 | 落在哪 |
+| --- | --- | --- | --- |
+| 1 | **profile bundle 清单**（`dsh-mobile` profile 实际启用的 bundle 集合与顺序） | T101 未定稿；`files/bundles/dsh-mobile/`（`008f221` 之外的 t7 产物）尚未最终定版，补丁基线与 `base`/`web-app`/`dsh-mobile` 三层叠加顺序未冻结 | `files/dsh-home/profiles/dsh-mobile/cordis.yml` + `files/bundles/*/cordis.patch.yml` |
+| 2 | **禁用行清单**（bundle-mobile 覆盖层 35 条禁用行及其 `文件:行` 重锚） | S-3 静态推导已给出候选（`spike/evidence/S-3-prep/`），但真机复核未开始；T101 按推导稿落地后行号需按定稿树重对 | `files/bundles/dsh-mobile/cordis.patch.yml`（t7 已按推导稿迁出） |
+| 3 | **真实引擎依赖树**（`@deepseek-ai/dsh` 及生产依赖的锁定版本与补丁重放结果） | 装配 job（`js/engine` 正式脚本）尚未入仓；`npm ci --omit=dev --ignore-scripts` 的实际产物清单、`.bin` 剪枝、符号链接清理都未跑过 | release-engine.yml `build-engine` 的 TODO(T102) 步骤 |
+| 4 | **dist 的干净上游产物** | CI `build-dsh-web-dist` 尚未在 Linux runner 实跑；本机参考载荷来自 S-1a dirty 工作树（`upstreamCommit=s1a-worktree-dirty-287aa4e5`），`--release` 模式显式拒绝它 | `web-dist-0.3.0-rc.4-<sha8>` artifact |
+| 5 | **T001 预编译产物受控归档**（双 ABI：arm64 baseline `0cde2414…` + t2 x86_64） | t2 未落仓、t9 链接修复未落仓；clean runner 上 `engine/prebuilts/` 不存在，工作流故意硬失败 | engine.zip 的 `lib/` 段（D-3 A 内嵌口径） |
+
+**体积口径差异说明**（任务要求以实测为准）：M1 出口引用的「前端增量 2.53 MB /
+21 文件（dsh-web-frontend@0.3.0-rc.4 实测）」与本方案口径不一致，本轮在
+`spike/evidence/` 未找到该数字的出处（可能是更早侦察或计划页的原始构建口径）。
+本方案与出包脚本按 `dist-payload-plan.md` §2.3 的**发布载荷**口径执行：S-1a
+实测 **14 文件 / 857,748 B**（`distPayloadDigest=287aa4e5…`；原始构建 20 文件
+4,027,494 B，含 `.map` 与 preview 面，发布载荷已排除）。三个数字（2.53 MB/21、
+4,027,494 B/20、857,748 B/14）不是同一口径，不得混用；真实发布值以 CI 从锁定
+commit 干净构建后的 `dist-manifest.json` 为准。
