@@ -1,0 +1,38 @@
+T001-X64-t17 raw measurement log (native2, 2026-12-23 11:21-11:25, build machine Windows)
+Captured: 2026-12-23 11:21:50 - 11:25:31 +08:00
+
+=== identity ===
+> Get-FileHash engine\prebuilts\x86_64\libnode.so -Algorithm SHA256
+b497c3cc5e40ce914098db5fc10df5a40c89ea77e1ecd7d4d3a6975269b897d6
+
+> llvm-readelf.exe -h engine\prebuilts\x86_64\libnode.so
+  Class:                             ELF64
+  Type:                              DYN (Shared object file)
+  Machine:                           Advanced Micro Devices X86-64
+  Entry point address:               0x0
+
+> engine/prebuilts/x86_64/SHA256SUMS.json (ConvertFrom-Json)
+  top-level props: abi, node_version, node_commit, elf_alignment, files
+  files count: 93
+  elf_alignment: {"scope":"libnode.so ELF64 PT_LOAD program headers",
+    "pt_load_p_align_bytes":[16384,16384,16384],"min_pt_load_p_align_bytes":16384,
+    "page_size_16kb_aligned":true,
+    "conclusion":"all PT_LOAD segments have power-of-two p_align >= 16384"}
+
+> build-libnode.sh variable lines (committed c9f9772)
+  37: ANDROID_API="${ANDROID_API:-26}"
+  38: APK_MIN_SDK="${APK_MIN_SDK:-31}"
+  129: echo "[build] target     : Node v24.22.3 / Android $ABI (--dest-cpu=$TARGET_CPU) / API $ANDROID_API (native) / APK_MIN_SDK $APK_MIN_SDK (manifest only)"
+  173: --mingw-bin ... --api "$ANDROID_API" --abi "$ABI")
+  186: --git-usr-bin ... --api "$ANDROID_API" --abi "$ABI")
+
+=== strip tiers (llvm-strip 21.0.0, NDK r30) ===
+orig (committed prebuilt):       140,568,104 B
+tier1 default strip:             116,864,568 B
+tier2 strip-unneeded:           116,865,312 B
+
+=== xz-9e of tier1 stripped (python lzma, FORMAT_XZ, preset 9 | PRESET_EXTREME) ===
+xz-9e: 26,314,648 B
+
+scratch copies under repo/out/t17-x64-audit/ (gitignored): libnode.so, stripped.so,
+stripunneeded.so, stripped-xz9e.so.xz
