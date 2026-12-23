@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import shutil
+import struct
 
 
 def digest(path):
@@ -13,6 +14,37 @@ def digest(path):
         for block in iter(lambda: f.read(4 * 1024 * 1024), b""):
             h.update(block)
     return h.hexdigest()
+
+
+def elf_alignment(path):
+    """Read ELF64 PT_LOAD p_align values (no external readelf dependency)."""
+    with open(path, "rb") as f:
+        header = f.read(64)
+        if len(header) != 64 or header[:4] != b"\x7fELF" or header[4] != 2 or header[5] != 1:
+            raise SystemExit("expected a little-endian ELF64 libnode.so: " + path)
+        phoff = struct.unpack_from("<Q", header, 32)[0]
+        phentsize, phnum = struct.unpack_from("<HH", header, 54)
+        f.seek(phoff)
+        aligns = []
+        for _ in range(phnum):
+            ph = f.read(phentsize)
+            if len(ph) != phentsize:
+                raise SystemExit("truncated ELF program header: " + path)
+            p_type = struct.unpack_from("<I", ph, 0)[0]
+            if p_type == 1:  # PT_LOAD
+                aligns.append(struct.unpack_from("<Q", ph, 48)[0])
+    if not aligns:
+        raise SystemExit("libnode.so has no PT_LOAD program header: " + path)
+    aligned = all(a >= 16384 and (a & (a - 1)) == 0 for a in aligns)
+    return {
+        "scope": "libnode.so ELF64 PT_LOAD program headers",
+        "pt_load_p_align_bytes": aligns,
+        "min_pt_load_p_align_bytes": min(aligns),
+        "page_size_16kb_aligned": aligned,
+        "conclusion": ("all PT_LOAD segments have power-of-two p_align >= 16384"
+                       if aligned else
+                       "NOT 16 KB aligned: at least one PT_LOAD has p_align < 16384 or is not a power of two"),
+    }
 
 
 def main():
@@ -60,6 +92,7 @@ def main():
     files.sort(key=lambda x: x["path"])
     manifest = {"abi": a.abi, "node_version": "v24.22.3",
                 "node_commit": "e63cab040c09d43ceef8cb35508c40044614e906",
+                "elf_alignment": elf_alignment(lib),
                 "files": files}
     with open(os.path.join(stage, "SHA256SUMS.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=2)

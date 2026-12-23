@@ -1,7 +1,8 @@
 #Requires -Version 5.1
 <#
   Cross-compile hello-addon.c against the STAGED Node v24.22.3 headers.
-  The addon is an Android arm64-v8a shared object.  Its N-API imports must
+  The addon is an Android shared object for the selected ABI (arm64-v8a by
+  default, or x86_64).  Its N-API imports must
   resolve against exports of the libnode.so built from the same source tree.
   This is a link-time ABI check.  A real dlopen/hello call needs an Android
   runtime (device/emulator) and is reported separately, never simulated here.
@@ -11,18 +12,31 @@ param(
   [string]$NdkBin = '',
   [string]$Prebuilts = '',
   [string]$Output = '',
-  [string]$EvidenceDir = ''
+  [string]$EvidenceDir = '',
+  [ValidateSet('arm64-v8a', 'x86_64')]
+  [string]$ABI = 'arm64-v8a',
+  # Native engine target API (Android NDK/bionic symbol level), NOT the APK's
+  # minSdk.  The application-layer minSdk is a manifest/packaging constraint
+  # and is deliberately not accepted here: it must never silently raise the
+  # native API and change libnode.so (whose API 26 binaries remain compatible
+  # with Android 12+/API 31+).
+  [ValidatePattern('^\d+$')]
+  [string]$EngineNdkApi = '26'
 )
 $ErrorActionPreference = 'Stop'
 $Here = $PSScriptRoot
+switch ($ABI) {
+  'arm64-v8a' { $TargetTriple = 'aarch64-linux-android'; $MachineLabel = 'AArch64'; $MachinePattern = 'Machine:\s+AArch64'; $Suffix = '' }
+  'x86_64'    { $TargetTriple = 'x86_64-linux-android'; $MachineLabel = 'Advanced Micro Devices X86-64'; $MachinePattern = 'Machine:\s+Advanced Micro Devices X86-64'; $Suffix = '-x86_64' }
+}
 if (-not $RepoRoot) { $RepoRoot = (Resolve-Path (Join-Path $Here '..\..\..')).Path }
 if (-not $NdkBin) {
   if ($env:ANDROID_NDK_ROOT) { $NdkBin = Join-Path $env:ANDROID_NDK_ROOT 'toolchains\llvm\prebuilt\windows-x86_64\bin' }
   else { $NdkBin = 'C:\Android\ndk\android-ndk-r30\toolchains\llvm\prebuilt\windows-x86_64\bin' }
 }
-if (-not $Prebuilts) { $Prebuilts = Join-Path $RepoRoot 'engine\prebuilts\arm64-v8a' }
-if (-not $Output) { $Output = Join-Path $Here 'hello-addon.so' }
-$Api = if ($env:ANDROID_API) { $env:ANDROID_API } else { '26' }
+if (-not $Prebuilts) { $Prebuilts = Join-Path $RepoRoot "engine\prebuilts\$ABI" }
+if (-not $Output) { $Output = Join-Path $Here "hello-addon$Suffix.so" }
+$Api = $EngineNdkApi
 $Nm = Join-Path $NdkBin 'llvm-nm.exe'
 $ReadElf = Join-Path $NdkBin 'llvm-readelf.exe'
 $Src = Join-Path $Here 'hello-addon.c'
@@ -37,7 +51,7 @@ foreach ($f in @($Src, (Join-Path $Prebuilts 'SHA256SUMS.json'), $Lib, (Join-Pat
 # names and fail with "Missing argument in parameter list".
 $Clang = Join-Path $NdkBin 'clang.exe'
 & $Clang @(
-  "--target=aarch64-linux-android$Api",
+  "--target=$TargetTriple$Api",
   '-O2', '-fPIC', '-shared',
   '-Wl,-soname,hello-addon.so',
   "-I$Inc", '-o', $Output, $Src
@@ -69,17 +83,17 @@ $ReadElf = Join-Path $NdkBin 'llvm-readelf.exe'
 $readelfOut = & $ReadElf '-h' '-d' $Output
 if ($LASTEXITCODE -ne 0) { Write-Error 'llvm-readelf failed'; exit 1 }
 $elfText = $readelfOut -join "`n"
-$isArm64 = $elfText -match 'Machine:\s+AArch64'
+$isTargetAbi = $elfText -match $MachinePattern
 $hasSoname = $elfText -match 'SONAME.*\[hello-addon\.so\]'
 
-Write-Host ("hello-addon.so: {0} bytes, sha256 {1}" -f (Get-Item $Output).Length, (Get-FileHash $Output -Algorithm SHA256).Hash.ToLower())
-Write-Host ("ELF AArch64: {0}; DT_SONAME hello-addon.so: {1}" -f $isArm64, $hasSoname)
+Write-Host ("hello-addon ({0}): {1} bytes, sha256 {2}" -f $ABI, (Get-Item $Output).Length, (Get-FileHash $Output -Algorithm SHA256).Hash.ToLower())
+Write-Host ("ELF {0}: {1}; DT_SONAME hello-addon.so: {2}" -f $MachineLabel, $isTargetAbi, $hasSoname)
 Write-Host ("export napi_register_module_v1: {0}" -f ($reg.Count -ge 1))
 Write-Host ("undefined imported N-API symbols: {0}; missing from libnode.so exports: {1}" -f $undef.Count, $missing.Count)
 $undef | ForEach-Object { Write-Host ("  U {0} -> {1}" -f $_.Name, $(if ($libNames.ContainsKey(($_.Name -replace '^_',''))) { 'libnode.so' } else { 'MISSING' })) }
 if ($EvidenceDir) {
   New-Item -ItemType Directory -Force -Path $EvidenceDir | Out-Null
-  Copy-Item -LiteralPath $Output -Destination (Join-Path $EvidenceDir 'hello-addon.so') -Force
+  Copy-Item -LiteralPath $Output -Destination (Join-Path $EvidenceDir "hello-addon$Suffix.so") -Force
   $evUndef = & $Nm '-D' '--undefined-only' $Output
   $evReadelf = & $ReadElf '-h' '-d' $Output
   $evUndef | Set-Content -Encoding ASCII (Join-Path $EvidenceDir 'hello-addon.undefined.txt')
@@ -87,9 +101,9 @@ if ($EvidenceDir) {
   $undef | ForEach-Object { "U {0} <- libnode.so:{1}" -f $_.Name, ($libNames.ContainsKey(($_.Name -replace '^_',''))) } | Set-Content -Encoding ASCII (Join-Path $EvidenceDir 'napi-symbol-resolution.txt')
   "libnode.so sha256: " + (Get-FileHash $Lib -Algorithm SHA256).Hash.ToLower() | Add-Content -Encoding ASCII (Join-Path $EvidenceDir 'napi-symbol-resolution.txt')
 }
-if (-not $isArm64 -or -not $hasSoname -or $reg.Count -lt 1 -or $undef.Count -lt 3 -or $missing.Count -ne 0) {
+if (-not $isTargetAbi -or -not $hasSoname -or $reg.Count -lt 1 -or $undef.Count -lt 3 -or $missing.Count -ne 0) {
   Write-Error 'hello-addon link-time ABI verification FAILED'
   exit 1
 }
-Write-Host 'hello-addon OK: arm64-v8a N-API addon compiled against staged headers; every imported node_api_* symbol is exported by libnode.so'
-Write-Host 'runtime note: dlopen/hello execution requires an Android arm64 runtime; this script does not claim to run it on Windows'
+Write-Host "hello-addon OK: $ABI N-API addon compiled against staged headers; every imported node_api_* symbol is exported by libnode.so"
+Write-Host "runtime note: dlopen/hello execution requires an Android $ABI runtime; this script does not claim to run it on Windows"

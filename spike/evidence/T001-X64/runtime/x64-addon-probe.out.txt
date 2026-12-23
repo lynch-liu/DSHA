@@ -1,0 +1,7 @@
+preload OK: /data/local/tmp/x64/libc++_shared.so
+dlopen OK: /data/local/tmp/x64/libnode.so
+dlsym node::Start -> 0x72b35e5a5a50
+---- calling node::Start(argc=3) ----
+T001_X64_ADDON_RESULT {"node":"v24.22.3","arch":"x64","platform":"android","modulesAbi":"137","napi":"10","v8":"13.6.233.17-node.63","addonPath":"/data/local/tmp/x64/hello-addon-x86_64-dtneeded.so","addonBytes":9784,"exportKeys":["hello","version"],"hello":"world","version":"napi 10","dlopen":"ok","helloIsWorld":true}
+---- node::Start returned 0 ----
+rc=0

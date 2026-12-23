@@ -94,6 +94,73 @@ libnode.so 的动态导出表中有定义。**设备侧运行时验证（adb pus
 `hello()`/`version()`）不在 Windows 构建机执行，转 S-1/S-2 真机或模拟器 spike**；
 不要把 host 侧链接/符号验证写成已运行 addon。
 
+## T001-X64 · 第二 ABI x86_64-linux-android
+
+同一棵 Node v24.22.3 源码树（commit `e63cab040c09d43ceef8cb35508c40044614e906`）的第二
+ABI 产物。`build-libnode.sh` 已 ABI 参数化，arm64 默认行为不变（单跑仍绿）。
+
+### 一条命令重跑（第二 ABI）
+
+```bash
+./build-libnode.sh --abi x86_64          # 证据落 spike/evidence/T001-X64/
+```
+
+### ABI 差异表
+
+| 维度 | arm64-v8a（T001） | x86_64（T001-X64） |
+| --- | --- | --- |
+| target triple | `aarch64-linux-android` | `x86_64-linux-android` |
+| gyp target_arch / v8_target_arch | `arm64` | `x64` |
+| 构建目录 | `.build`（`T001_WORK_DIR`） | `.build-x86_64`（`T001-X64_WORK_DIR`） |
+| 证据目录 | `spike/evidence/T001/` | `spike/evidence/T001-X64/` |
+| addon 产物 | `hello-addon.so` | `hello-addon-x86_64.so` |
+| configure 差异 | — | 额外 `--cross-compiling`（x86_64 Android 与 Windows x64 主机同名
+  CPU，不加会被 configure 误判为本地编译） |
+| addon ELF machine | `AArch64` | `Advanced Micro Devices X86-64` |
+| NDK 目标 API | `ENGINE_NDK_API=26`（不变） | 同左；APK 层 `APK_MIN_SDK=31` 是清单约束，
+  与 native API 分离，绝不因 minSdk 抬高 NDK API |
+
+### 发布口径（U-1，用户已拍板）
+
+**arm64 与 x86_64 双 ABI 同为发布产物，同进首发 APK**（此前“x86_64 默认不入首发”的
+口径作废）。两枚产物均已 staged：`engine/prebuilts/arm64-v8a/` 与
+`engine/prebuilts/x86_64/`（均 gitignore），各自带 `SHA256SUMS.json`（94 文件口径 +
+`elf_alignment` 自检：x86_64 三段 PT_LOAD `p_align` 全 16384，16 KiB 页对齐成立，
+原始解析见 [`spike/evidence/T001-X64/runtime/x64-elf-alignment.txt`](../spike/evidence/T001-X64/runtime/x64-elf-alignment.txt)）。
+
+### 设备侧实测（emulator-5554，x86_64 Android 15 原生执行）
+
+x86_64 产物在 x86_64 guest 上是**原生执行，无 ndk_translation**，比 arm64 走翻译层的
+链路干净。已实测（原始输出
+[`spike/evidence/T001-X64/runtime/x64-addon-probe.out.txt`](../spike/evidence/T001-X64/runtime/x64-addon-probe.out.txt)）：
+
+- `libc++_shared.so` + `libnode.so` dlopen（RTLD_NOW|GLOBAL）OK；
+- `node::Start(argc=3)` 启动真实 node：`v24.22.3` / arch `x64` / platform `android` /
+  modulesAbi `137` / napi `10`；
+- addon `process.dlopen` OK，`exportKeys ["hello","version"]`，`hello()==world`，
+  `version()=="napi 10"`，node::Start rc=0。
+
+**范围与边界（如实）**：
+
+1. `__android_log_print` 是 libnode.so 的唯一未定义符号且未版本化；模拟器 liblog.so
+   只导出默认版本符号，dlopen 需 executable 级导出（`-rdynamic` + logshim）或
+   `LD_PRELOAD` shim 才能加载——与 EMU-1 的翻译层坑同源，真机按 bionic 规则绑定，
+   属模拟器口径。修复归 t9。
+2. **addon 链接形态差异**：标准 Node addon（不 DT_NEEDED libnode.so，符号查找靠
+   node 运行时全局作用域）在本模拟器镜像上 dlopen 失败（`cannot locate symbol
+   "napi_create_function"`，尽管该符号在 libnode.so 动态表里是 GLOBAL DEFAULT），
+   DT_NEEDED 形态 addon 全绿。真实 x86_64 设备上标准形态能否解析**未验证**，归
+   S-2 真机项；证据见
+   [`runtime/standard-addon-dlopen-scope.txt`](../spike/evidence/T001-X64/runtime/standard-addon-dlopen-scope.txt)。
+3. 直接链接（DT_NEEDED libnode.so）的 runner 在模拟器上 main 前静默 segfault，
+   归 t9 链接期修复。
+4. **体积与耗时结论不写在本 README**：体积账与出包耗时由 t14/pack2（真实出包）
+   统一出，本节只留指针，避免两处口径漂移。
+
+arm64 基线回归（同镜像 ndk_translation 链路）复跑全绿：`hello()=world` /
+`version()=napi 10` / rc=0（`runtime/arm64-addon-regression.out.txt`），基线
+`libnode.so` SHA256 `0cde2414…30519c` 逐位未动。
+
 ## 兼容边界与升级（PRD 参考）
 
 - 升级目录结构（PRD §4.1）：`files/engine/<sha16>/`（`.installed` 最后写）+

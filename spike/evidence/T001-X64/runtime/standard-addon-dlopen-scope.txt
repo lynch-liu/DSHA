@@ -1,0 +1,30 @@
+T001-X64 standard-addon dlopen scope finding (emulator-5554, x86_64 Android 15 guest)
+Captured: 2026-12-23 09:37-09:40, adb -s emulator-5554.
+
+Probe: run_x64 (dlopen-based runner, see runtime/run_x64.c) loads libc++_shared.so and
+libnode.so (RTLD_NOW|RTLD_GLOBAL), then node::Start runs check-addon.js which calls
+process.dlopen on the STANDARD hello-addon-x86_64.so (no DT_NEEDED libnode.so, the
+shipping form of a Node addon).
+
+Result: dlopen FAILED.
+  T001_X64_ADDON_RESULT {... "dlopen":"failed","error":{"name":"Error","code":"ERR_DLOPEN_FAILED","message":"dlopen failed: cannot locate symbol \"napi_create_function\" referenced by \"/data/local/tmp/x64/hello-addon-x86_64-dtneeded.so\"..."}}
+
+Isolated reproduction (runtime/addon_load_x64.c, no node in the loop): after libnode.so is
+dlopen'd RTLD_NOW|RTLD_GLOBAL, a plain dlopen of the standard addon still fails with
+  ADDON_DLOPEN_FAILED: dlopen failed: cannot locate symbol "napi_create_function" referenced by ".../hello-addon-x86_64.so"
+even though llvm-readelf confirms napi_create_function is a GLOBAL DEFAULT FUNC symbol
+(index 32824, version *global*) in libnode.so's .dynsym.
+
+Working variant: an addon linked with DT_NEEDED libnode.so (DT_NEEDED probe variant, the
+same pattern EMU-1's arm64 reference hello-addon.node used) dlopens and runs fine:
+  runtime/x64-addon-probe.out.txt -> dlopen:"ok", exportKeys ["hello","version"],
+  hello "world", version "napi 10", node::Start rc=0.
+
+Interpretation (honest boundary): on this emulator image the bionic linker does not resolve
+a later-dlopened library's undefined symbols against symbols of an earlier RTLD_GLOBAL
+dlopen'd library in this configuration. Whether the standard (no DT_NEEDED) addon resolves
+on a real x86_64 device (where the app dlopens libnode and the addon in the same process)
+is NOT settled here - that is the S-2 real-device item. The DT_NEEDED probe variant
+demonstrates the x86_64 libnode.so N-API exports are correct and callable at runtime.
+The direct-link runner (node_runner_x64.exe, DT_NEEDED libnode.so) segfaults silently before
+main on this emulator - also tracked for t9.

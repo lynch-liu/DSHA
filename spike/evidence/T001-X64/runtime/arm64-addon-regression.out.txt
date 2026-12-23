@@ -1,0 +1,9 @@
+preload OK: /data/local/tmp/libc++_shared.so
+dlopen OK: /data/local/tmp/libnode.so
+dlsym node::Start -> 0x741db008829c
+---- calling node::Start(argc=3) ----
+ADDON keys=hello,version
+hello()=world
+version()=napi 10
+---- node::Start returned 0 ----
+rc=0

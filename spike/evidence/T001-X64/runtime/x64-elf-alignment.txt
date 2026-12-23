@@ -1,0 +1,14 @@
+T001-X64 elf_alignment raw parse (supplement to engine/prebuilts/x86_64/SHA256SUMS.json field "elf_alignment")
+Captured: 2026-12-23 09:41, host Windows, build machine.
+Tool: LLVM llvm-readelf.exe 21.0.0 (NDK r30 30.0.16248370, C:\Android\ndk\android-ndk-r30\toolchains\llvm\prebuilt\windows-x86_64\bin\llvm-readelf.exe)
+Command: llvm-readelf.exe -l engine\prebuilts\x86_64\libnode.so
+
+  Elf file type is DYN (Shared object file)
+    Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+    LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x6dd7b00 0x6dd7b00 R E 0x4000
+    LOAD           0x6dd7b00 0x0000000006ddbb00 0x0000000006ddbb00 0x16f010 0x16f500 RW  0x4000
+    LOAD           0x6f48000 0x0000000006f50000 0x0000000006f50000 0x02af00 0x05dec0 RW  0x4000
+
+All three PT_LOAD segments report p_align = 0x4000 = 16384 (16 KiB), a power of two >= 16384,
+so page_size_16kb_aligned = true in SHA256SUMS.json. This matters for Android 15+ (API 35+)
+16 KiB-page devices and for the M1-era arm64 baseline parity check.

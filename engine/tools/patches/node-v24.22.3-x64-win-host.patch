@@ -1,0 +1,30 @@
+diff --git a/tools/v8_gypfiles/v8.gyp b/tools/v8_gypfiles/v8.gyp
+index 37000184..b85e506b 100644
+--- a/tools/v8_gypfiles/v8.gyp
++++ b/tools/v8_gypfiles/v8.gyp
+@@ -1147,8 +1147,25 @@
+         ['v8_target_arch=="x64"', {
+           'sources': [
+             '<!@pymod_do_main(GN-scraper "<(V8_ROOT)/BUILD.gn"  "\\"v8_base_without_compiler.*?v8_enable_wasm_gdb_remote_debugging.*?v8_current_cpu == \\"x64\\".*?sources \\+= ")',
+           ],
++          'target_conditions': [
++            # T001 x86_64 host toolset patch: when target and host CPUs are
++            # both x64, upstream emits the Android target's V8 base objects
++            # for the Windows host toolset too. mksnapshot is a native
++            # Windows executable and links the win64 unwind/trap handlers.
++            ['_toolset=="host" and host_os=="win"', {
++              'sources': [
++                '<(V8_ROOT)/src/trap-handler/handler-inside-win.cc',
++                '<(V8_ROOT)/src/trap-handler/handler-outside-win.cc',
++              ],
++            }],
++            ['_toolset=="host" and host_os=="win"', {
++              'sources': [
++                '<(V8_ROOT)/src/diagnostics/unwinding-info-win64.cc',
++              ],
++            }],
++          ],
+           'conditions': [
+             ['OS=="win"', {
+               'sources': [
+                 '<!@pymod_do_main(GN-scraper "<(V8_ROOT)/BUILD.gn"  "\\"v8_base_without_compiler.*?v8_enable_wasm_gdb_remote_debugging.*?v8_current_cpu == \\"x64\\".*?is_win.*?sources \\+= ")',

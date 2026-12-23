@@ -10,6 +10,13 @@ ROOT_ENV = {
     'GITBIN': r'C:\Program Files\Git\usr\bin',
     'NDK': r'C:\Android\ndk\android-ndk-r30\toolchains\llvm\prebuilt\windows-x86_64\bin',
     'API': '26',
+    'ABI': 'arm64-v8a',
+    'TRIPLE': 'aarch64-linux-android',
+}
+
+TARGETS = {
+    'arm64-v8a': {'triple': 'aarch64-linux-android', 'cpu': 'arm64'},
+    'x86_64': {'triple': 'x86_64-linux-android', 'cpu': 'x64'},
 }
 
 def make_env():
@@ -51,11 +58,13 @@ def target_clang(argv):
     The historical native shim rebuilt a command line by wrapping argv in
     quotes without escaping embedded quotes, corrupting string macros. Calling
     clang++.exe directly lets Python/Windows pass the parsed argv losslessly.
+    Accept both target wrappers emitted by gyp for the two supported ABIs.
     """
     base=os.path.basename(argv[0]).lower()
-    if base.startswith('aarch64-linux-android%s-clang' % ROOT_ENV['API']):
+    m=re.match(r'^(aarch64|x86_64)-linux-android(\d+)-clang(\+\+)?(\.exe)?$',base)
+    if m:
         real=os.path.join(ROOT_ENV['NDK'],'clang++.exe' if 'clang++' in base else 'clang.exe')
-        return [real,'--target=aarch64-linux-android%s' % ROOT_ENV['API']]+argv[1:]
+        return [real,'--target=%s-linux-android%s' % (m.group(1),m.group(2))]+argv[1:]
     return argv
 
 def kind(l):
@@ -436,7 +445,8 @@ class Build:
     def do_shlink(self,idx,l):
         # Run the link directly, then create the linker TOC with NDK llvm tools.
         ndkxx=os.path.join(ROOT_ENV['NDK'],'clang++.exe')
-        outp=os.path.join(self.root,'lib\\libnode.so')
+        librel=os.path.join('lib','libnode.so')
+        outp=os.path.join(self.root,librel)
         # Ninja materializes rspfile_content only at build time.  The old
         # PowerShell driver (and ninja -t commands) never created this file.
         # Read the solink edge's explicit inputs and emit exactly
@@ -468,14 +478,14 @@ class Build:
         for p in (outp,outp+'.TOC',outp+'.tmp'):
             if os.path.exists(p): os.remove(p)
         os.makedirs(os.path.dirname(outp),exist_ok=True)
-        argv=[ndkxx,'--target=aarch64-linux-android%s' % ROOT_ENV['API'],'-shared','-rdynamic','-fPIC','-fPIC','-o','lib/libnode.so','-Wl,-soname=libnode.so','@lib/libnode.so.rsp']
-        ok,detail=self.run_simple(idx,argv,expect='lib\\libnode.so',timeout=2400,label='link libnode.so')
+        argv=[ndkxx,'--target=%s%s' % (ROOT_ENV['TRIPLE'],ROOT_ENV['API']),'-shared','-rdynamic','-fPIC','-fPIC','-o','lib/libnode.so','-Wl,-soname=libnode.so','@lib/libnode.so.rsp']
+        ok,detail=self.run_simple(idx,argv,expect=librel,timeout=2400,label='link libnode.so')
         if not ok: return False,detail
         readelf=os.path.join(ROOT_ENV['NDK'],'llvm-readelf.exe'); nm=os.path.join(ROOT_ENV['NDK'],'llvm-nm.exe')
-        rc,out=self.run_proc([readelf,'-d','lib\\libnode.so'],timeout=120)
+        rc,out=self.run_proc([readelf,'-d',librel],timeout=120)
         if rc!=0: return False,'readelf failed\n'+out[-4000:]
         son=[x.strip() for x in out.splitlines() if 'SONAME' in x]
-        rc,out2=self.run_proc([nm,'-gD','lib\\libnode.so'],timeout=300)
+        rc,out2=self.run_proc([nm,'-gD',librel],timeout=300)
         if rc!=0: return False,'nm failed\n'+out2[-4000:]
         toc=son+[' '.join(x.split()[:2]) for x in out2.splitlines() if x.strip()]
         open(outp+'.TOC','w',encoding='ascii',newline='\r\n').write('\n'.join(toc)+'\n')
@@ -541,10 +551,11 @@ def main():
     ap.add_argument('--ndk-bin',default=os.environ.get('NDK_BIN',ROOT_ENV['NDK']),help='NDK LLVM bin directory')
     ap.add_argument('--git-usr-bin',default=os.environ.get('GIT_USR_BIN',ROOT_ENV['GITBIN']),help='Git for Windows usr/bin directory')
     ap.add_argument('--api',default=os.environ.get('ANDROID_API',ROOT_ENV['API']),help='Android API level')
+    ap.add_argument('--abi',default=os.environ.get('LIBNODE_ABI','arm64-v8a'),choices=sorted(TARGETS),help='target ABI (and prebuilt directory name)')
     a=ap.parse_args()
     for key in ('commands','out','log','faildir'):
         setattr(a,key,os.path.abspath(getattr(a,key)))
-    ROOT_ENV.update(MINGW=os.path.abspath(a.mingw),NDK=os.path.abspath(a.ndk_bin),GITBIN=os.path.abspath(a.git_usr_bin),API=a.api)
+    ROOT_ENV.update(MINGW=os.path.abspath(a.mingw),NDK=os.path.abspath(a.ndk_bin),GITBIN=os.path.abspath(a.git_usr_bin),API=a.api,ABI=a.abi,TRIPLE=TARGETS[a.abi]['triple'])
     cmds=open(a.commands,encoding='utf-8').read().splitlines()
     sys.exit(Build(cmds,a.out,a.jobs,a.log,a.faildir).run())
 if __name__=='__main__':
