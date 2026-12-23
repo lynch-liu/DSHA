@@ -1,0 +1,37 @@
+=== T001-RUNPATH-APP raw/06 · 真对照补跑（t29）：test_direct.so 的 RUNPATH 改为不经 symlink 的真实版本目录 ===
+
+# t29 自纠：t26 的 build.ps1 L50 把 direct 变体拼成 "$runpath/engine-a1b2c3d4e5f6a7b8"
+# = /data/data/com.dsh.t26/files/engine/engine-a1b2c3d4e5f6a7b8（多套一层、不存在），
+# 故其 FAIL 必然且与 symlink 无关。t29 将 RUNPATH 改为 symlink 的目标目录：
+$ llvm-readelf -d build/apk/assets/probes/arm64/test_direct.so | grep RUNPATH
+0x000000000000001d (RUNPATH)      Library runpath: [/data/data/com.dsh.t26/files/engine-a1b2c3d4e5f6a7b8]
+0x0000000000000001 (NEEDED)       Shared library: [libdep.so]
+
+# 重装（新 APK sha256 8233309A85EA645B4CA1B340646430532981156CA7ADFE740CC310FE1DDD0DE5，99876 B）
+# 重跑两台（SELinux Enforcing，raw/02 环境不变）：
+
+===== emulator-5554（arm64 译制）=====
+12-23 11:54:24.188 20475 20475 I T26     : symlink created: /data/user/0/com.dsh.t26/files/engine -> engine-a1b2c3d4e5f6a7b8
+12-23 11:54:24.194 20475 20475 I T26     : [test_symlink.so] PASS test_value=43
+12-23 11:54:24.209 20475 20475 I T26     : [test_symlink_slash.so] PASS test_value=43
+12-23 11:54:24.218 20475 20475 I T26     : [test_direct.so] PASS test_value=43      ← 真对照 PASS
+12-23 11:54:24.222 20475 20475 E T26     : [test_missing.so] FAIL dlopen: dlopen failed: library "libdep.so" not found: needed by /data/data/com.dsh.t26/files/engine-a1b2c3d4e5f6a7b8/test_missing.so in namespace clns-7
+12-23 11:54:24.225 20475 20475 I T26     : [test_origin.so] PASS test_value=43
+
+===== emulator-5556（x86_64 原生）=====
+12-23 11:54:30.439 12992 12992 I T26     : symlink created: /data/user/0/com.dsh.t26/files/engine -> engine-a1b2c3d4e5f6a7b8
+12-23 11:54:30.443 12992 12992 I T26     : [test_symlink.so] PASS test_value=43
+12-23 11:54:30.451 12992 12992 I T26     : [test_symlink_slash.so] PASS test_value=43
+12-23 11:54:30.457 12992 12992 I T26     : [test_direct.so] PASS test_value=43      ← 真对照 PASS
+12-23 11:54:30.461 12992 12992 E T26     : [test_missing.so] FAIL dlopen: dlopen failed: library "libdep.so" not found: needed by /data/data/com.dsh.t26/files/engine-a1b2c3d4e5f6a7b8/test_missing.so in namespace clns-9
+12-23 11:54:30.463 12992 12992 I T26     : [test_origin.so] PASS test_value=43
+
+# 判读（t29 结论）：
+# ① 真对照 PASS（两台）——不经 symlink、直接指向真实版本目录同样可解析：
+#    **libnode 的可加载性不依赖 symlink**；symlink 是切换/回滚机制（版本指针），
+#    不是可加载性的必要条件。
+# ② 「bionic 跟随 symlink」的正证仍是三者合取：test_symlink*.so PASS +
+#    raw/01:L9 symlink created（RUNPATH 物理上指向 symlink 路径）+ test_missing.so FAIL
+#    （RUNPATH 解析失败时 dlopen 报 not found，且报文点名 needed-by 探针本体）。
+# ③ t26 原 L40「证明用例真的经 symlink 走」的表述作废（其 FAIL 只证明
+#    「不存在的目录解析失败」）；真实语义已改正写入 README §4/§6。

@@ -31,6 +31,10 @@ $clang = Join-Path $NdkHome 'toolchains\llvm\prebuilt\windows-x86_64\bin\clang.e
 $env:JAVA_HOME = $JdkHome
 
 $runpath = "/data/data/$Package/files/engine"
+# t29: true direct control - RUNPATH points at the REAL version dir, no symlink
+# (previous build baked $runpath/engine-<sha> = double-nested non-existent path,
+#  whose FAIL proved nothing; see spike/evidence/T001-RUNPATH-APP/raw/06)
+$engineDir = "/data/data/$Package/files/engine-a1b2c3d4e5f6a7b8"
 foreach ($p in @($javac, $java, $keytool, $clang, $androidJar,
         (Join-Path $bt 'lib\d8.jar'), (Join-Path $bt 'aapt2.exe'),
         (Join-Path $bt 'zipalign.exe'), (Join-Path $bt 'apksigner.bat'))) {
@@ -47,7 +51,7 @@ foreach ($abi in @('arm64', 'x64')) {
     $variants = @{
         'test_symlink.so'       = $runpath
         'test_symlink_slash.so' = "$runpath/"
-        'test_direct.so'        = "$runpath/$('engine-a1b2c3d4e5f6a7b8')"
+        'test_direct.so'        = $engineDir
         'test_missing.so'       = "$runpath/engine-nope"
         'test_origin.so'        = '$ORIGIN/../engine'
     }
