@@ -1,0 +1,21 @@
+﻿
+--- [2] stage libnode + boot verify v1 ---
+12-23 12:15:51.259 24016 24016 I T103    : mode=boot
+12-23 12:15:51.260 24016 24016 I T103    : BOOT: current=22ada28d0f500f2b dir exists
+12-23 12:15:51.260 24016 24016 I T103    : BOOT: symlink consistent -> engine-engine-22ada28d0f500f2b
+12-23 12:15:51.260 24016 24016 E T103    : VERIFY FAIL: dlopen(/data/user/0/com.dsh.t103/files/engine/22ada28d0f500f2b/libnode.so): dlopen failed: library "libc++_shared.so" not found: needed by /data/data/com.dsh.t103/files/engine-22ada28d0f500f2b/22ada28d0f500f2b/libnode.so in namespace clns-7
+12-23 12:15:51.260 24016 24016 E T103    : BOOT: verify failed
+boot v1 result: 12-23 12:15:51.260 24016 24016 I T103    : BOOT: current=22ada28d0f500f2b dir exists | 12-23 12:15:51.260 24016 24016 I T103    : BOOT: symlink consistent -> engine-engine-22ada28d0f500f2b | 12-23 12:15:51.260 24016 24016 E T103    : VERIFY FAIL: dlopen(/data/user/0/com.dsh.t103/files/engine/22ada28d0f500f2b/libnode.so): dlopen failed: library "libc++_shared.so" not found: needed by /data/data/com.dsh.t103/files/engine-22ada28d0f500f2b/22ada28d0f500f2b/libnode.so in namespace clns-7 | 12-23 12:15:51.260 24016 24016 E T103    : BOOT: verify failed
+
+--- [3] build v2 zip (copy + marker) + install v2 ---
+
+### nativeLibraryDir evidence (captured 13:28, AFTER the fix attempt — layout unchanged by the code fix)
+package:/data/app/~~ncT_BzpvKVLenndPT0FLcg==/com.dsh.t103-grdldkMm6ALBQQ932O1igg==/base.apk
+ls -l /data/app/~~ncT_BzpvKVLenndPT0FLcg==/com.dsh.t103-grdldkMm6ALBQQ932O1igg==/lib/  => ONLY libt103inst.so (14440 B); NO libc++_shared.so, NO libnode.so
+
+### libnode.so dynamic section (repo/out/t10/apk-embed-dual/lib/x86_64/libnode.so, same bytes as staged copy)
+  0x0000000000000001 (NEEDED)  Shared library: [libc++_shared.so]
+  0x0000000000000001 (NEEDED)  Shared library: [libm.so]
+  0x0000000000000001 (NEEDED)  Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)  Shared library: [libc.so]
+  (no DT_RUNPATH / DT_RPATH entries)

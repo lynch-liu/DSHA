@@ -1,0 +1,25 @@
+﻿# Fix applied (2026-12-23 13:18)
+Two channels measured in sequence:
+
+Channel A (preload-by-path, prototype): t103-native.c verify_dlopen now dlopens
+  files/engine/libc++_shared.so with RTLD_GLOBAL|RTLD_NOW before libnode.so.
+  Rationale: dlopen-by-path registers the library in the calling namespace
+  (clns-*); RTLD_GLOBAL additionally puts its symbols in global scope.
+
+Channel B (APK embed, production per docs/RUNBOOK-device.md:L685): build.ps1
+  copies libc++_shared.so into lib/<abi>/ so nativeLibraryDir carries it and
+  libnode.so's DT_NEEDED resolves without any preload.
+
+### Follow-up finding (13:37 run, AFTER RTLD_GLOBAL fix took effect)
+The libc++_shared.so failure cleared; dlopen then failed one step later:
+  VERIFY FAIL: dlopen(.../engine/libnode.so): dlopen failed: cannot locate
+  symbol "__android_log_print" referenced by ".../engine-22ada28d0f500f2b/libnode.so"
+Root cause: the t10-built libnode.so has NO DT_NEEDED liblog.so
+(llvm-readelf on repo/out/t10/apk-embed-dual/lib/x86_64/libnode.so shows
+NEEDED = libc++_shared.so, libm.so, libdl.so, libc.so only). t15/t9's libnode
+DID carry liblog in DT_NEEDED (docs/RUNBOOK-device.md:L682) — the t10 build
+lost it, so DT_NEEDED resolution cannot provide __android_log_print in the
+app namespace. Prototype workaround (applied): preload
+/system/lib64/liblog.so by absolute path with RTLD_GLOBAL (already mapped in
+every app process; idempotent). Production fix = engine build must link
+-llog again (engine-build side, reported to captain).

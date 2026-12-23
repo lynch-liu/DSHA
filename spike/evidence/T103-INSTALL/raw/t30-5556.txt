@@ -1,0 +1,174 @@
+=== t30 5556 run: device=emulator-5556 abi=x64 ===
+--- env ---
+getenforce = Enforcing
+ro.dalvik.vm.native.bridge = libndk_translation.so
+ro.dalvik.vm.isa.arm64 = x86_64
+ro.product.cpu.abi = x86_64
+
+--- [0] install APK + reset app state ---
+Performing Incremental Install
+Performing Streamed Install
+Success
+run-as cp: cp: files/engine.zip: No such file or directory
+run-as cp: ls: files/engine.zip: No such file or directory
+
+--- [1] install v1 ---
+12-23 13:48:14.381 27056 27056 I T103    : mode=install
+12-23 13:48:14.402 27056 27056 E T103    : install: engine.zip missing
+v1 sha16 = 
+
+--- [2] stage libnode + boot verify v1 ---
+12-23 13:48:51.826 27394 27394 I T103    : mode=boot
+12-23 13:48:51.826 27394 27394 E T103    : BOOT: engine-current missing - prototype has no assets fallback: DETERMINISTIC FAILURE (first boot must come from APK assets)
+boot v1 result: 12-23 13:48:51.826 27394 27394 E T103    : BOOT: engine-current missing - prototype has no assets fallback: DETERMINISTIC FAILURE (first boot must come from APK assets)
+
+--- [3] build v2 zip (copy + marker) + install v2 ---
+12-23 13:49:26.615 27675 27675 I T103    : mode=install
+12-23 13:49:26.890 27675 27675 I T103    : install: engine.zip sha256=9b1525353ced1fdd0394960c1008a7cc0d9342ea05e537d8c6c6726a5034f327 sha16=9b1525353ced1fdd
+v2 sha16 = 9b1525353ced1fdd
+
+--- [4] switch v1 -> v2 (new process resolves v2) ---
+12-23 13:50:15.200 28073 28073 I T103    : mode=switch
+12-23 13:50:15.631 28073 28073 I T103    : SWITCH: current+symlink -> 9b1525353ced1fdd (prev=)
+12-23 13:50:15.642 28073 28073 E T103    : VERIFY FAIL: dlopen(/data/user/0/com.dsh.t103/files/engine/libnode.so): dlopen failed: cannot locate symbol "__android_log_print" referenced by "/data/data/com.dsh.t103/files/engine-9b1525353ced1fdd/libnode.so"...
+12-23 13:50:15.642 28073 28073 E T103    : SWITCH: verify failed
+switch result: 12-23 13:50:15.200 28073 28073 I T103    : mode=switch | 12-23 13:50:15.631 28073 28073 I T103    : SWITCH: current+symlink -> 9b1525353ced1fdd (prev=) | 12-23 13:50:15.642 28073 28073 E T103    : VERIFY FAIL: dlopen(/data/user/0/com.dsh.t103/files/engine/libnode.so): dlopen failed: cannot locate symbol "__android_log_print" referenced by "/data/data/com.dsh.t103/files/engine-9b1525353ced1fdd/libnode.so"... | 12-23 13:50:15.642 28073 28073 E T103    : SWITCH: verify failed
+12-23 13:50:48.504 28331 28331 I T103    : mode=boot
+12-23 13:50:48.615 28331 28331 I T103    : read_current DEBUG: len=16 raw=[39623135323533353363656431666464] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 13:50:48.617 28331 28331 I T103    : BOOT: current=9b1525353ced1fdd dir exists
+12-23 13:50:48.617 28331 28331 I T103    : BOOT: symlink consistent -> engine-engine-9b1525353ced1fdd
+12-23 13:50:48.769 28331 28331 E T103    : VERIFY FAIL: dlopen(/data/user/0/com.dsh.t103/files/engine/libnode.so): dlopen failed: cannot locate symbol "__android_log_print" referenced by "/data/data/com.dsh.t103/files/engine-9b1525353ced1fdd/libnode.so"...
+12-23 13:50:48.769 28331 28331 E T103    : BOOT: verify failed
+boot after switch: 12-23 13:50:48.617 28331 28331 I T103    : BOOT: current=9b1525353ced1fdd dir exists | 12-23 13:50:48.769 28331 28331 E T103    : VERIFY FAIL: dlopen(/data/user/0/com.dsh.t103/files/engine/libnode.so): dlopen failed: cannot locate symbol "__android_log_print" referenced by "/data/data/com.dsh.t103/files/engine-9b1525353ced1fdd/libnode.so"... | 12-23 13:50:48.769 28331 28331 E T103    : BOOT: verify failed
+
+--- [5] rollback v2 -> v1 ---
+rollback result: 
+12-23 13:51:56.230 28903 28903 I T103    : mode=boot
+12-23 13:51:56.241 28903 28903 I T103    : read_current DEBUG: len=16 raw=[39623135323533353363656431666464] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 13:51:56.242 28903 28903 I T103    : BOOT: current=9b1525353ced1fdd dir exists
+12-23 13:51:56.242 28903 28903 I T103    : BOOT: symlink consistent -> engine-engine-9b1525353ced1fdd
+12-23 13:51:56.278 28903 28903 E T103    : VERIFY FAIL: dlopen(/data/user/0/com.dsh.t103/files/engine/libnode.so): dlopen failed: cannot locate symbol "__android_log_print" referenced by "/data/data/com.dsh.t103/files/engine-9b1525353ced1fdd/libnode.so"...
+12-23 13:51:56.307 28903 28903 E T103    : BOOT: verify failed
+boot after rollback: 12-23 13:51:56.242 28903 28903 I T103    : BOOT: current=9b1525353ced1fdd dir exists | 12-23 13:51:56.278 28903 28903 E T103    : VERIFY FAIL: dlopen(/data/user/0/com.dsh.t103/files/engine/libnode.so): dlopen failed: cannot locate symbol "__android_log_print" referenced by "/data/data/com.dsh.t103/files/engine-9b1525353ced1fdd/libnode.so"... | 12-23 13:51:56.307 28903 28903 E T103    : BOOT: verify failed
+
+--- [6] build v3 zip (marker v3) + half-state: mid_unpack (SIGKILL during unpack) ---
+12-23 13:52:33.962 29194 29194 I T103    : mode=install
+12-23 13:52:34.746 29194 29194 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:52:35.123 29194 29194 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:52:35.143 29194 29194 I T103    : hard_kill: raising SIGKILL
+12-23 13:52:36.678 29225 29225 I T103    : mode=install
+12-23 13:52:36.906 29225 29225 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:52:37.149 29225 29225 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:52:37.153 29225 29225 I T103    : hard_kill: raising SIGKILL
+12-23 13:52:38.553 29248 29248 I T103    : mode=install
+12-23 13:52:38.823 29248 29248 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:52:39.024 29248 29248 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:52:39.025 29248 29248 I T103    : hard_kill: raising SIGKILL
+12-23 13:52:39.971 29280 29280 I T103    : mode=install
+12-23 13:52:40.214 29280 29280 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:52:40.402 29280 29280 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:52:40.402 29280 29280 I T103    : hard_kill: raising SIGKILL
+12-23 13:52:41.894 29297 29297 I T103    : mode=install
+12-23 13:52:42.522 29297 29297 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:52:42.766 29297 29297 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:52:42.766 29297 29297 I T103    : hard_kill: raising SIGKILL
+12-23 13:52:45.091 29326 29326 I T103    : mode=install
+12-23 13:52:45.257 29326 29326 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:52:45.356 29326 29326 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:52:45.474 29326 29326 I T103    : hard_kill: raising SIGKILL
+12-23 13:52:46.639 29347 29347 I T103    : mode=install
+12-23 13:52:47.036 29347 29347 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:52:47.578 29347 29347 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:52:47.579 29347 29347 I T103    : hard_kill: raising SIGKILL
+12-23 13:52:49.857 29386 29386 I T103    : mode=install
+12-23 13:52:50.130 29386 29386 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:52:50.447 29386 29386 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:52:50.453 29386 29386 I T103    : hard_kill: raising SIGKILL
+12-23 13:52:51.967 29422 29422 I T103    : mode=install
+12-23 13:52:52.365 29422 29422 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:52:52.817 29422 29422 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:52:52.818 29422 29422 I T103    : hard_kill: raising SIGKILL
+12-23 13:52:54.150 29449 29449 I T103    : mode=install
+12-23 13:52:54.428 29449 29449 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:52:54.532 29449 29449 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:52:54.534 29449 29449 I T103    : hard_kill: raising SIGKILL
+12-23 13:52:56.387 29483 29483 I T103    : mode=install
+12-23 13:52:56.563 29483 29483 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:52:56.782 29483 29483 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:52:56.783 29483 29483 I T103    : hard_kill: raising SIGKILL
+12-23 13:52:58.098 29502 29502 I T103    : mode=install
+12-23 13:52:58.268 29502 29502 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:52:58.415 29502 29502 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:52:58.609 29502 29502 I T103    : hard_kill: raising SIGKILL
+12-23 13:52:59.860 29533 29533 I T103    : mode=install
+12-23 13:53:00.070 29533 29533 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:53:00.269 29533 29533 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:53:00.270 29533 29533 I T103    : hard_kill: raising SIGKILL
+12-23 13:53:01.404 29564 29564 I T103    : mode=install
+12-23 13:53:01.661 29564 29564 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:53:01.851 29564 29564 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:53:01.851 29564 29564 I T103    : hard_kill: raising SIGKILL
+12-23 13:53:03.054 29592 29592 I T103    : mode=install
+12-23 13:53:03.752 29592 29592 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+12-23 13:53:03.930 29592 29592 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 13:53:03.930 29592 29592 I T103    : hard_kill: raising SIGKILL
+12-23 13:53:05.346 29618 29618 I T103    : mode=install
+12-23 13:53:05.519 29618 29618 I T103    : install: engine.zip sha256=8d53fe3a835454f3afecc759ae024e796d5e43a0b1aca061ed9571cee2ef3e93 sha16=8d53fe3a835454f3
+mid_unpack killpoint + auto-restart evidence above
+residue: total 32
+residue: drwx------ 4 u0_a241 u0_a241 4096 2026-12-23 13:53 .
+residue: drwxrwx--x 5 u0_a241 u0_a241 4096 2026-12-23 13:50 ..
+residue: drwx------ 3 u0_a241 u0_a241 4096 2026-12-23 13:53 8d53fe3a835454f3
+residue: drwx------ 3 u0_a241 u0_a241 4096 2026-12-23 13:49 9b1525353ced1fdd
+residue: ls: files/engine-staging/*/: No such file or directory
+residue: 9b1525353ced1fdd
+12-23 13:53:10.559 29702 29702 I T103    : mode=boot
+12-23 13:53:10.562 29702 29702 I T103    : read_current DEBUG: len=16 raw=[39623135323533353363656431666464] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 13:53:10.562 29702 29702 I T103    : BOOT: current=9b1525353ced1fdd dir exists
+12-23 13:53:10.562 29702 29702 I T103    : BOOT: symlink consistent -> engine-engine-9b1525353ced1fdd
+12-23 13:53:10.661 29702 29702 E T103    : VERIFY FAIL: dlopen(/data/user/0/com.dsh.t103/files/engine/libnode.so): dlopen failed: cannot locate symbol "__android_log_print" referenced by "/data/data/com.dsh.t103/files/engine-9b1525353ced1fdd/libnode.so"...
+12-23 13:53:10.661 29702 29702 E T103    : BOOT: verify failed
+boot after mid_unpack kill: 12-23 13:53:10.559 29702 29702 I T103    : mode=boot | 12-23 13:53:10.562 29702 29702 I T103    : BOOT: current=9b1525353ced1fdd dir exists | 12-23 13:53:10.562 29702 29702 I T103    : BOOT: symlink consistent -> engine-engine-9b1525353ced1fdd | 12-23 13:53:10.661 29702 29702 E T103    : VERIFY FAIL: dlopen(/data/user/0/com.dsh.t103/files/engine/libnode.so): dlopen failed: cannot locate symbol "__android_log_print" referenced by "/data/data/com.dsh.t103/files/engine-9b1525353ced1fdd/libnode.so"... | 12-23 13:53:10.661 29702 29702 E T103    : BOOT: verify failed
+
+--- [7] half-state H1: current points to nonexistent dir (manual injection) ---
+inject H1: deadbeefdeadbeef
+12-23 13:53:46.630 29914 29914 I T103    : mode=boot
+12-23 13:53:46.632 29914 29914 I T103    : read_current DEBUG: len=16 raw=[64656164626565666465616462656566] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 13:53:46.633 29914 29914 E T103    : BOOT: current sha=deadbeefdeadbeef -> engine dir missing: DETERMINISTIC FAILURE (assets fallback not implemented in prototype)
+boot H1 (current bogus): 12-23 13:53:46.630 29914 29914 I T103    : mode=boot | 12-23 13:53:46.633 29914 29914 E T103    : BOOT: current sha=deadbeefdeadbeef -> engine dir missing: DETERMINISTIC FAILURE (assets fallback not implemented in prototype)
+
+--- [8] half-state H2: symlink dangles (target missing) (manual injection) ---
+inject H2: engine-nope
+inject H2: 
+current still: 
+12-23 13:54:20.691 30178 30178 I T103    : mode=boot
+12-23 13:54:20.691 30178 30178 I T103    : read_current DEBUG: len=0 raw=[] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 13:54:20.691 30178 30178 E T103    : read_current: buffer not 16-hex, len=0 raw=[] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 13:54:20.691 30178 30178 E T103    : BOOT: engine-current invalid (not 16-hex): DETERMINISTIC FAILURE
+boot H2 (dangling symlink): 12-23 13:54:20.691 30178 30178 I T103    : mode=boot | 12-23 13:54:20.691 30178 30178 E T103    : BOOT: engine-current invalid (not 16-hex): DETERMINISTIC FAILURE
+
+--- [9] half-state: after_current via killpoint (SIGKILL after current, before symlink) ---
+12-23 13:54:55.848 30453 30453 I T103    : mode=install
+12-23 13:54:56.177 30453 30453 I T103    : install: engine.zip sha256=9b1525353ced1fdd0394960c1008a7cc0d9342ea05e537d8c6c6726a5034f327 sha16=9b1525353ced1fdd
+residue: lrwxrwxrwx 1 u0_a241 u0_a241 7 2026-12-23 13:54 files/engine -> engine-
+residue: engine-
+residue: 
+12-23 13:56:03.349 30852 30852 I T103    : mode=boot
+12-23 13:56:03.349 30852 30852 I T103    : read_current DEBUG: len=0 raw=[] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 13:56:03.349 30852 30852 E T103    : read_current: buffer not 16-hex, len=0 raw=[] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 13:56:03.349 30852 30852 E T103    : BOOT: engine-current invalid (not 16-hex): DETERMINISTIC FAILURE
+boot after after_current kill (self-heal?): 12-23 13:56:03.349 30852 30852 I T103    : mode=boot | 12-23 13:56:03.349 30852 30852 E T103    : BOOT: engine-current invalid (not 16-hex): DETERMINISTIC FAILURE
+
+--- [10] recover: clean reinstall v2 + boot + ls -Z ---
+12-23 13:56:40.585 31093 31093 I T103    : mode=install
+12-23 13:56:40.833 31093 31093 I T103    : install: engine.zip sha256=9b1525353ced1fdd0394960c1008a7cc0d9342ea05e537d8c6c6726a5034f327 sha16=9b1525353ced1fdd
+12-23 13:57:43.883 31513 31513 I T103    : mode=boot
+12-23 13:57:43.883 31513 31513 I T103    : read_current DEBUG: len=0 raw=[] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 13:57:43.883 31513 31513 E T103    : read_current: buffer not 16-hex, len=0 raw=[] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 13:57:43.883 31513 31513 E T103    : BOOT: engine-current invalid (not 16-hex): DETERMINISTIC FAILURE
+recovery boot: 12-23 13:57:43.883 31513 31513 E T103    : BOOT: engine-current invalid (not 16-hex): DETERMINISTIC FAILURE
+lrwxrwxrwx 1 u0_a241 u0_a241 7 2026-12-23 13:54 files/engine -> engine-
+engine-
+
+u:object_r:app_data_file:s0:c241,c256,c512,c768 files/engine-current
+=== run done 5556 ===
