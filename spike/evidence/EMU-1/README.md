@@ -312,3 +312,29 @@ Physical density: 420
 | `screen.png` | 本次实机主屏截图（合法 PNG，1080×2400） |
 
 > 历史第一版证据（沙箱阻断原始报错、WHPX ctypes 直测、下载通道分层）保存在本仓 Git 历史 `repo@78c846d` 的旧 README；其「已就位」仅指当时，第二波已按本文 §2.2 重建并实测。关联：`spike/evidence/S-1/README.md`、`docs/environment-requirements.md` §6、`docs/M1-readiness.md`。看板 EMU-1 / R4 同步回填。
+
+---
+
+## 8. 追加：09:09 复跑覆盖原始日志的事故记录（captain，2026-12-23 09:40）
+
+> 只追加、不改写：§4.4 / §4.6 的原文一律保留，本节记录其中两份 raw 文件的现状。
+
+**事实**：2026-12-23 09:09:31，captain 为验证「沙箱是否为唯一受阻点」，在**会话已切到 danger-full-access** 后复跑了一次 `emu1_boot.ps1 -Gpu auto -BootTimeoutSec 480`（后台任务 `pwsh-9d43f4fe4b044c66`，**exit 1**：本次启动被 `multiinstance.lock` / `hardware-qemu.ini.lock` 挡住，报 `FATAL | Running multiple emulators with the same AVD is an experimental feature. Please use -read-only flag`，因 5554/5556 两台已在跑）。脚本按默认 `OutDir = 脚本所在目录` 重写同目录文件，于是 **§4.4 与 §4.6 所引用的 `emulator-boot.log` / `emulator-boot.err.log` 被本次（失败）运行覆盖**，mtime 现为 09:09:30 / 09:09:34。
+
+**受损范围核实**：
+
+| 文件 | 是否入库 | 现状 |
+|---|---|---|
+| `emulator-boot.log` / `emulator-boot.err.log` | ❌ **被 `.gitignore:27 *.log` 忽略，从未入库** | 07:58 那一份**不可恢复**；现盘上是 09:09 二次运行件（20,369 B） |
+| `boot-timing.txt` | ✅ tracked | 已核对首行仍为 `12/23/2026 07:58:37`、`+69 s` 口径（09:17:55 经 `git checkout` 恢复，未受影响） |
+| `accel-check.txt` / `device-info.txt` / `screen.png` | ✅ tracked | 与 §4.3/§4.5 引用一致；`accel-check.txt` mtime 09:11:37 为 tracked 内容，无变化 |
+| `README.md` 本文 | ✅ tracked | 未受影响 |
+
+**为什么判定依据不受影响**：现存的 09:09 日志与 07:58 那份是**同一 emulator 二进制（37.3.10.0 / build_id 16970787）、同一参数（`-no-window -no-audio -no-boot-anim -no-snapshot-save -gpu auto -verbose -ports 5554,5555`）**产出的，§4.4 逐字引用的版本行与 GPU 选择在现盘文件中**逐字重现**（L1 版本行、L200 `vulkan_mode_selected:lavapipe gles_mode_selected:swiftshader`、L201 `setCurrentRenderer: swiftshader lavapipe gles:Swiftshader Indirect vulkan:Lavapipe`、L202 GPU emulation enabled）。冷启动 `+69 s` 的结论本身另有 tracked 件 `boot-timing.txt` 支撑。
+
+**口径修正（请下游引用时注意）**：§4.6 表中 `emulator-boot.log` / `emulator-boot.err.log` 两行应读作「**同参数二次运行复现件**（09:09，未入库，仅旁证）」，不得再声称是 07:58 那次冷启动的原始日志。
+
+**纪律补充（写给后续任何 agent）**：
+1. 复跑 `emu1_boot.ps1` 前**必须**换输出目录或先 `-SkipStart`，禁止向已归档 evidence 目录直接重写；本机执行策略为 Restricted，`-ExecutionPolicy Bypass` 必带。
+2. 该目录里 `*.log` 被 gitignore：**任何要长期引用的原始证据都不得只以 `.log` 形式存在**，需改名 `.txt` 入库或在 README 内逐字引用（本卡即靠后者幸免）。
+3. 同一 AVD 多实例并存时启动会 FATAL；需要并行请用 `-read-only` 或另建 AVD（EMU-17 的 `dsh_api37` 就是为此分离的）。
