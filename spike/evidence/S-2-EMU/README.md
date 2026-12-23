@@ -4,6 +4,8 @@
 > 前置：`spike/evidence/EMU-1/README.md` §5（EMU-1 ✅ Go，功能口径）
 > **本文回答的问题**：EMU-1 §6 O2 留的口子——x86_64 guest 的 `abilist` 里那个 `arm64-v8a` 到底能不能跑 T001 的 arm64 `libnode.so`？
 > **答案（实测）**：**能**。arm64 机器码、`libnode.so` 加载、`node::Start` 启动、N-API addon 调用、loopback HTTP 全部通过。
+> ⚠️ **这不是本目录首次发现**（09:35 自查修正）：同一件事已由 **`repo@1e0e26a`**（看板流水 t5 R4 探针，判定 B「翻译层可跑真 libnode.so + 重编 N-API 插件」，`spike/evidence/R4-PROBE/README.md` 394 行）与 **`repo@9fc18f3`**（t17 `node-runner.sh` 三档通过：Node v24.22.3 / ARM64 N-API `hello="world"`、`napi 10` / 设备内合成 HTTP fixture 经 adb forward 取到 `HTTP/1.1 200 OK`，`spike/evidence/R4-RUNNER/A-runner.md`）**先行落仓**。看板 v5 §一 R4 行（`任务看板.md` L194）也已写明「S-2 功能验证可在模拟器做，不再全量阻塞」。
+> 本卡的**增量只有三点**：① 把结论压缩成可一键重放的最小载体（`arm64run.c` + `emu_engine_probe.js` + `logshim.c`，不依赖 t17 的 `node-runner.sh` 包装）；② 补上具体数字：`node::Start` 冷启动 wall **1.9 s**、能力探针 **3.3 s**（含 `listen 127.0.0.1:0` 由内核分配 39523 并自请求 200、`sha256×20000` 855 ms、JIT 2e7 循环 554 ms）；③ 记录一条与 t17 外挂 `liblogshim.so` **不同的替代解法**：由宿主可执行文件 `-rdynamic` 导出 `__android_log_print`（§3 步骤 2）。其余一律视为复述/再确认。
 > **口径警告**：这是「x86_64 模拟器 + Google ndk_translation」的功能口径，**不等于 arm64 真机运行期**，不关闭 R4，不得引用任何性能数字作 S-6 结论。
 
 ---
@@ -20,7 +22,7 @@
 | 6 | N-API addon（生产同类） | ✅ 加载并调用成功 | `ADDON keys=hello,version` / `hello()=world` / `version()=napi 10` |
 | 7 | 能否替代真机 | ❌ 不能 | 翻译层开销、arm64 真机 ABI、国产 ROM 保活、内存档位仍须 ≥1 台 arm64 真机 |
 
-**对排期的直接影响**：`T001-X64`（x86_64 第二 ABI，需构建机数小时）不再是 S-2 模拟器口径的硬前置；建议按 §6 处置。
+**对排期的影响（口径修正）**：「`T001-X64`（t2）不是 S-2 模拟器功能口径的硬前置」这一条，**看板 v5 早已由 t5/t17 的落仓证据给出**（`任务看板.md` L94「t5 后 S-2 的功能验证可先在模拟器做」、L194 R4 行）。本卡只是再确认，未改变任何已定结论；t2 的存废与 x86_64 原生对照组仍按看板 §四/t9 链决策，不在本卡擅自降级。
 
 ---
 
