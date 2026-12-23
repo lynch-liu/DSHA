@@ -1,6 +1,6 @@
 # S-1 · 前端 × WebView 兼容
 
-> **状态（2026-12-23 t12 同步）**：**S-1a（构建上游前端 dist）✅ 已完成**（历史证据 [`evidence/S-1a/build.md`](evidence/S-1a/build.md)）。**S-1 主链路＝未判定（Host 阻塞，非 WebView No-Go）**：t6/commit `1637829` 在模拟器 WebView 124.0.6367.219 上完成冒烟——静态 dist 裸部署缺 Host 注入的 `window.__ModuleLoader__`；自构建官方源码 Host 起后 WebView 能注入 boot、执行模块、WS 101 收帧，但 Host/前端插件条目未对齐，停 `Failed to load plugins`，产品 UI 从未挂载；窄屏仅错误边界页可判无横向溢出，产品触控目标/遮挡不可判。证据 [`evidence/S-1/webview-smoke/README.md`](evidence/S-1/webview-smoke/README.md)。**D-4 已由用户 2026-12-23 拍板：APK `minSdk = 31`（Android 12）/`targetSdk = 36`；本手册后续只补 Chromium 内核兼容矩阵与降级行为证据，不再由 S-1 定 minSdk。** 引擎 native 的 NDK 目标 API 26 是编译参数，不因 D-4 重编。正式结论需真实 DSH Host + 产品首屏（t19）；不预填 Go/No-Go。
+> **状态（2026-12-23 t48 更新，取代 t12 快照；t12 原文见 git 历史）**：**S-1a（构建上游前端 dist）✅ 已完成**（历史证据 [`evidence/S-1a/build.md`](evidence/S-1a/build.md)）。**S-1 主链路＝模拟器口径 Go**：t23（commit `70d7728a79e84086498a0af61f96e7dd8e8c543e`）APK 常驻形态实测——设备内进程内托管真 libnode **v24.22.3**、WebView 打开真实产品首屏、**console error=0**、会话列表 `/api/session/list` 200、New Session 点击走通（验收实测回填见 [`evidence/S-1/apk-form/README.md`](evidence/S-1/apk-form/README.md)「验收实测」节，t48）；**真机与兼容矩阵待定**：360dp 窄屏/触控目标未取证、Chromium 兼容矩阵未取证（本次仅 WebView 149 单版本）、完整建会话（选工作区→会话记录）未走通。证据 [`evidence/S-1/webview-smoke/README.md`](evidence/S-1/webview-smoke/README.md)、[`evidence/S-1/apk-form/`](evidence/S-1/apk-form/)。**D-4 已由用户 2026-12-23 拍板：APK `minSdk = 31`（Android 12）/`targetSdk = 36`；本手册后续只补 Chromium 内核兼容矩阵与降级行为证据，不再由 S-1 定 minSdk。** 引擎 native 的 NDK 目标 API 26 是编译参数，不因 D-4 重编。
 
 **问题**：dsh 0.3.0-rc.4 的官方 Web 前端能否在 Android WebView 里跑起来（React 19 + 动态客户端插件）？
 **Go/No-Go**：核心流程可渲染、无致命 console 错误 → Go；需要改上游构建目标或降级 → No-Go（切备选）。
@@ -22,10 +22,10 @@
 
 ## 通过标准（全部满足）
 
-- [ ] 首页 + 会话列表 + 发消息三条主链路渲染正常，console 无未处理异常
-- [ ] 360dp 窄屏无溢出，触控目标达标
-- [ ] Chromium 兼容矩阵与低内核降级行为记录在案（D-4 已拍板 minSdk 31，不等待本项；旧内核不得写成兼容达标）
-- [ ] 动态插件注入路径走通（或明确记录为 T403 风险）
+- [ ] 首页 + 会话列表 + 发消息三条主链路渲染正常，console 无未处理异常 —— **差距（t48 判定）**：首页 ✓（真实产品首屏 DOM，`evidence/S-1/apk-form/00-run-capture.md:38`）、会话列表 ✓（`/api/session/list` 200 + DOM 渲染，`00-run-capture.md:37`）、console 无未处理异常 ✓（consoleErrors=0，`00-run-capture.md:33`）；**发消息未取证**——t23 捕获内无发消息（mock SSE）步骤，缺口＝发消息链路证据。
+- [ ] 360dp 窄屏无溢出，触控目标达标 —— **差距**：未取证。t23 跑在模拟器默认尺寸，无 360dp 窄屏模拟、无触控目标 <44dp 测量；缺口＝窄屏/触控取证。
+- [ ] Chromium 兼容矩阵与低内核降级行为记录在案（D-4 已拍板 minSdk 31，不等待本项；旧内核不得写成兼容达标） —— **差距**：未取证。t23 仅 WebView 149（API 37.2）单版本；目标 120+/130/旧内核降级矩阵均未跑；缺口＝兼容矩阵取证。
+- [x] 动态插件注入路径走通（或明确记录为 T403 风险） —— **按备选口径勾选（t48）**：插件包资源 200 已证加载（1.98MB + 890KB，`evidence/S-1/apk-form/00-run-capture.md:37`），但 `index-inject` 只读区块的专门注入探针未跑——**明确记录为 T403 风险**，待专门探针补证。
 
 ## 设备项 · hello-addon dlopen / N-API 解析用例（归 S-1/S-2 设备线）
 

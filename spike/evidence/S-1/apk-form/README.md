@@ -20,4 +20,14 @@
 
 ## 验收实测
 
-（跑通后填：① 设备内 node 版本 + dist 200；② 首屏 DOM + console error；③ session create。）
+（t48 回填，只引仓内原始件；未采集处如实标缺口。）
+
+- **① 设备内 node 版本 + dist 200**：node **v24.22.3**（`00-run-capture.md:29`「真 libnode v24.22.3」，进程内 fork 于 app 主进程 pid 21240，`engine-proc.txt`）；dist 资源全部 **200**：`/assets/index-C_bn-9UN.js` 200 (132,586B) · `/assets/index-kOaPdgKf.css` 200 · 插件包 200 (1.98MB + 890KB) · `/api/session/list` 200（`00-run-capture.md:37`）。
+- **② 首屏 DOM + console error**：首屏为**真实产品 DOM**（非错误边界页）——「Workspaces / Into the Unknown / Preview / Choose workspace / Standard mode / Choose a workspace to start…」（`00-run-capture.md:38`；`10-session-stdout.txt` rootText 同文）；**consoleErrors=0 · exceptions=0 · loadingFailed=0**（`00-run-capture.md:33`；交互序列 interact5 同口径 `10-interaction.md:6`）。
+- **③ session create**：**New Session 点击走通**——按钮进入可视区（x=140,y=85）→ JS click → 状态切回工作区选择态（`10-newbtn-stdout.txt`、`10-click-stdout.txt`「clicked New Session」）；会话列表域 `/api/session/list` 200 且 DOM 渲染「No sessions yet」（`00-run-capture.md:37`、`10-interaction.md:13`）。**未采集**：完整建会话（选工作区 → 会话记录落库）未在捕获内走通——「Choose workspace」仅拉起系统 photo picker（`10-interaction.md:14`），会话记录创建结果无原始件。**缺口＝workspace 选择 → session 记录的端到端证据**。
+
+## 证据缺口登记（t48，只登记不改结论文本）
+
+1. **`09-apkform-peek-cdp-events.jsonl` = 0 B**（实测文件大小）：peek 探针未捕获任何 CDP 事件，该件无证据效力，引用时须注明。
+2. **`10-apkform-interact-{click,drawer,newbtn,session,workspace}-cdp-events.jsonl` 各 294 B**，内容仅一条 `Runtime.executionContextCreated`（实测）：交互结论**靠 stdout**（`10-interaction.md:4` 已声明）——即上述五件的结论效力在对应 `10-*-stdout.txt`，CDP 事件流件只证明执行上下文建立，不承载交互结论。
+3. **出包再现性**：本 README L5 引用的载荷目录 `C:\LOCAL\DSHA\out\t10\` **现已不存在**（实测 `Test-Path`=false）⇒ 出包再现依赖未跟踪件。替代路径：`repo/spike/tools/s1-apk-form/build/aligned.apk` = **491,600,866 B**（实测）——但 build 目录同样未跟踪；复现所需输入（engine.zip 24.1MB/3260 条目 + closure-extra.zip + 双 ABI libnode.so/libc++_shared.so + 桥 .so）无入库副本，**出包不可从本仓单端复现**，登记为缺口。
