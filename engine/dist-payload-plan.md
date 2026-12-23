@@ -318,3 +318,48 @@ D 用例证明最小清单的两个导出项缺一不可；C 证明不注入就�
 ## 10. 未决项
 
 无未决设计项。初稿 §6 三项已分别由 D1 / D2 / D3 定稿；R2 已关闭。D-3/D-4 口径已由用户于 2026-12-23 拍板并按本文件顶部同步。实现阶段的开放点（具体字段名、脚本路径、CI 细节、APK `assets` 内嵌的实际目录/装配脚本位置）由对应下游卡在实现时决定，受本文件约束；首发 ABI（U-1）仍待用户确认，不属本方案设计未决。
+## 11. 装载布局设计（T103 · 设计草案，未经真机验证）
+
+> **口径声明**：本节全部为设计草案，基于主机侧证据（ELF 段对齐断言、体积账）与 Android 官方文档口径，**未在真机/模拟器实测**。每项标注证据等级；标「未实测」处不得预填结果。
+
+### 11.1 APK 内文件布局
+
+| APK 内位置 | 内容 | 通道 | 权限/对齐 |
+|---|---|---|---|
+| `lib/<abi>/libnode.so` | strip 档 libnode（stored 或 deflate 由 U-3 定） | 原生库通道（APK lib/） | 16 KB 页对齐（p_align=16384，EA 段断言见 `spike/evidence/D3-EMBED/README.md`）；stored 档 linker 直接从 APK mmap，deflate 档安装时解包到 `/data/app` |
+| `lib/<abi>/libc++_shared.so` | NDK r30 sysroot libc++ | 同上 | 同上 |
+| `assets/engine/engine-<version>-<engineSha16>.zip` | 引擎 JS payload（t4 `engine-pack.mjs` 产物，31 条目确定性 zip） | assets 通道，首启解包 | 只读；sha256 落 `apk-embed-manifest.json` |
+| `assets/engine/apk-embed-manifest.json` | 装配清单（nativeLibs[].{abi,path,sha256,sizeBytes,align16k} + engineZip 三元组） | assets 通道 | 壳读取 |
+
+### 11.2 首启装载流程（壳侧）
+
+1. 读 `assets/engine/apk-embed-manifest.json`，校验 `engineZip.sha256` 与 APK 内 zip 实际摘要一致；不一致 → 拒绝装载并上报（不静默降级）。
+2. 解包 `engine-*.zip` → `no_backup/engine/<engineSha16>/`（U-3：`no_backup/` 与 `files/` 解包目标待用户拍板——`no_backup` 不占备份空间、不需 WRITE_EXTERNAL，`files/` 走 SAF 可被用户备份但首启耗时与权限路径不同）。
+3. 解包产物按 §4.2 同一安装流程：`engine-staging/<sha16>` 暂存 → 校验 → fsync → ATOMIC_MOVE 整目录 rename → `.installed` 最后写 → `current` 记录。**解包+安装合计耗时未实测**，百 MB 级解包按主机 deflate 速度估算仅供排期，不作实测值。
+4. 失败回滚：解包/校验任一失败 → 删除半成品 staging，`current` 不改，壳回退到上一版或报「引擎不可用」；出厂引擎（APK 内 zip）永远存在，不会被 GC 误删（T301 的 GC 只动 `files/engine/` 旧版）。
+
+### 11.3 exec/mmap 对照（证据等级标注）
+
+- `/sdcard` noexec：**已实测**（R4，模拟器证据）——APK 内 zip 解包到 scoped storage 路径后 exec 不可用，故 native 必须走 lib/ 原生通道而非「解包到 /sdcard 再 dlopen」。
+- `/data/app` mmap（stored 档）：**官方口径**（Android 10+ linker 从 APK 页对齐 mmap，未实测本产品）。
+- `extractNativeLibs=true`（deflate 档）：安装时解包，**未实测**；Android 10 以下另有 dex2oat 注意（官方文档口径）。
+- app 进程 dlopen libnode 是否仍需 liblog shim（R4 遗留）：**未实测**。
+
+### 11.4 与体积账的关系
+
+体积结论见 `spike/evidence/T103-size-accounting/account.md`（可重算）：双 ABI stored 超 220 MB 硬线（实测上界 271,340,248 B / 123.3%，代理下界 243,361,488 B / 110.6%）；单 ABI stored strip-unneeded 121,680,744 B 可行。**双 ABI + 体积兼得的唯一解是 AAB per-abi split**——装载布局本身两档通用，差异只在 APK 装配通道（stored vs deflate），由 U-3 拍板。
+
+## 12. build-engine 接口变更点（T103 · 字段级，对着 t4 产物）
+
+> 对照对象：`engine/build-engine.sh`（t4 草案 + t14 apk-embed 扩展）、`engine/tools/engine-pack.mjs`（t4，零改动目标）、`engine.zip` manifest 八项（t4：version / engineSha16 / files / archiveSha256 / …）。**engine-pack.mjs 与 manifest 八项契约不变**——APK 装配是 build-engine.sh + 装配脚本的增量，不动确定性打包核心。
+
+| # | 变更点 | 字段级契约 | 状态 |
+|---|---|---|---|
+| 1 | `--layout apk-embed` 分支 | build-engine.sh 现有 flag（t14 已加）；该分支在 engine-pack 封包**之后**调用 `engine-apk-embed.mjs`，把 `prebuilts/<abi>/libnode.so` + `runtime-libs/<abi>/libc++_shared.so`（t14 `--runtime-libs` / `--abis` flag）复制进 APK staging，产出 `apk-embed-manifest.json` | t14 已实现（`engine/tools/engine-apk-embed.mjs`） |
+| 2 | `apk-embed-manifest.json` schema | `nativeLibs[]`：{abi, path（APK 内相对路径 `lib/<abi>/<file>`）, sha256, sizeBytes, align16k（布尔，ELF LOAD 段 p_align=16384 断言结果）}；`engineZip`：{path `assets/engine/engine-<version>-<engineSha16>.zip`, sha256, sizeBytes}；`version` | t14 已实现；壳按此清单装配与校验 |
+| 3 | engine.zip → APK 装配载荷契约 | engine.zip **只含 JS payload**（31 条目，t4 口径），native **不进 zip**（走 lib/ 原生通道）；装配 = engine.zip + nativeLibs + 壳资源三元组，engineSha16 仍是唯一版本锚（与 manifest `engineSha16` 一致） | t4 + t14 已实现 |
+| 4 | stored / deflate 两档装配差异 | stored：APK zip entry method=0（未压缩）+ 页对齐 padding，壳 `useLegacyPackaging=false`；deflate：method=8，`extractNativeLibs=true`，安装解包。**两档 APK 内容同、通道不同**，体积账见 §11.4 | 待 U-3 拍板后实现 |
+| 5 | 首启解包契约 | 壳读 apk-embed-manifest → 校验 engineZip.sha256 → 解包到 `no_backup/engine/<engineSha16>/`（U-3 定 no_backup vs files）→ §4.2 同一安装流程 → `current` 指向；sha 不一致拒绝装载 | 待壳卡实现 |
+| 6 | CI 侧 | `release-engine.yml` 的 build-engine job 产 engine.zip + apk-embed-manifest.json 两个 artifact；publish job（T501）归档时登记 dist 三元组 + engineSha16 | t4 骨架已落，apk-embed manifest artifact 待接线 |
+
+**不变项**（t4 契约，APK 装配不得破坏）：engine.zip 条目排序/时间戳/权限/UTF-8 flag 规范、manifest 八项、engineSha16=sha256(清单规范行+注入 dist 规范行) 前 16 位、封包后内置解析器回读校验、负例 fail-closed。
