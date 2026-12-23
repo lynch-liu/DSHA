@@ -12,7 +12,9 @@
 # Output: C:\LOCAL\DSHA\repo\spike\evidence\T103-split\split-<abi>.apk (+ accounting json)
 param(
     [Parameter(Mandatory)][ValidateSet('arm64-v8a','x86_64')][string]$Abi,
-    [string]$RepoRoot = 'C:\LOCAL\DSHA\repo'
+    [string]$RepoRoot = 'C:\LOCAL\DSHA\repo',
+    [switch]$SkipClosure,   # matrix cell C: payload without closure-extra.zip (t30 口径)
+    [switch]$StubClosure    # matrix cell C-stub: empty closure-extra.zip asset (isolate APK-side var)
 )
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"   # Compress-Archive fires Write-Progress; console buffer read fails under the harness
@@ -76,6 +78,17 @@ Copy-Item (Join-Path $EngineTree "bin\dsh.mjs") "$Staging\assets\engine\bin\dsh.
 # packages + broken subtrees like yaml/dist/compose), sourced from the t17
 # runner staging tree; platform payloads pruned. The x86_64 twin shim is
 # written here (the arm64 twin already rides engine.zip from t10's D1 inject).
+$ExtraZip = Join-Path $Staging "assets\engine\closure-extra.zip"
+if ($SkipClosure) {
+    Write-Output "closure-extra SKIPPED (-SkipClosure): t30 口径 payload"
+} elseif ($StubClosure) {
+    # matrix cell C-stub: empty closure-extra.zip asset so the s1apk MainActivity
+    # asset-extraction path still runs while the payload stays t30-equivalent
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $zxEmpty = [System.IO.Compression.ZipFile]::Open($ExtraZip, 'Create')
+    $zxEmpty.Dispose()
+    Write-Output "closure-extra STUBBED (-StubClosure): empty zip"
+} else {
 $Extra = Join-Path $Build "closure-extra"
 New-Item -ItemType Directory -Force -Path $Extra | Out-Null
 $T10Modules = Join-Path $EngineTree "node_modules"
@@ -154,6 +167,7 @@ foreach ($bad in $badEntries) {
 }
 $zx.Dispose()
 Write-Output ("closure-extra staged: {0:N1} MB" -f ((Get-Item $ExtraZip).Length / 1MB))
+}
 
 # --- in-process bridge for this split's ABI only ------------------------------
 $Triple = if ($Abi -eq 'arm64-v8a') { 'aarch64-linux-android21' } else { 'x86_64-linux-android21' }
@@ -248,6 +262,11 @@ $z2 = [System.IO.Compression.ZipFile]::OpenRead($FinalApk)
 $EntryCount = $z2.Entries.Count
 $z2.Dispose()
 
+$closureExtraEntry = if ($SkipClosure) {
+        [ordered]@{ skipped = $true; note = 't30 口径 payload (matrix cell C)' }
+    } else {
+        [ordered]@{ bytes = (Get-Item $ExtraZip).Length; sha256 = (Get-FileHash $ExtraZip -Algorithm SHA256).Hash.ToLower(); filesCopied = $Copied }
+    }
 $Account = [ordered]@{
     abi = $Abi
     apk = [ordered]@{ path = "spike/evidence/T103-split/split-$Abi.apk"; bytes = $Final.Length; sha256 = (Get-FileHash $FinalApk -Algorithm SHA256).Hash.ToLower() }
@@ -255,7 +274,7 @@ $Account = [ordered]@{
     bridge = [ordered]@{ bytes = (Get-Item $BridgeSo).Length; sha256 = (Get-FileHash $BridgeSo -Algorithm SHA256).Hash.ToLower() }
     logshim = [ordered]@{ bytes = (Get-Item (Join-Path $JniDir "liblogshim.so")).Length }
     cxxShared = [ordered]@{ bytes = (Get-Item "$Staging\lib\$Abi\libc++_shared.so").Length }
-    closureExtraZip = [ordered]@{ bytes = (Get-Item $ExtraZip).Length; sha256 = (Get-FileHash $ExtraZip -Algorithm SHA256).Hash.ToLower(); filesCopied = $Copied }
+    closureExtraZip = $closureExtraEntry
     engineZip = [ordered]@{ bytes = (Get-Item $EngineZip).Length; sha256 = $ZipSha }
     entryCount = $EntryCount
 }
