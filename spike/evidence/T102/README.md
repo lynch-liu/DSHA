@@ -105,7 +105,31 @@ engineSha16: arm64 manifest 6745e2a8e246ec21 / x64 manifest 6c9052a02aa8c7d4（�
 ## 6. 待核实清单（诚实边界）
 
 1. **x86_64 strip 体积口径差异**：实测 116,864,568 B vs arm64 112,194,968 B（差 4.67MB），双 ABI 合计 229,059,536 B 高于队长预估 224,391,424 B；x64 是否同样受益于 t9 的 -llog 修复未验证（x64 DT_NEEDED 无 liblog，arm64 有）。
-2. **x64 无 liblog**：x64 链接未加 -llog（DT_NEEDED=[libc++_shared,libm,libdl,libc]）；arm64 经 t9 修复后含 liblog。x64 冒烟（t9 只覆盖 arm64）未做，x64 是否需要同样修复待 t30 真机/x64 冒烟确认。
+2. **x64 无 liblog（已核实，结论：建议同样补 -llog）**：`llvm-readelf -d` 实测——x64 libnode.so DT_NEEDED=[libc++_shared.so, libm.so, libdl.so, libc.so]（无 liblog.so）；arm64（t9 修复后）DT_NEEDED 首项即 liblog.so。但 `llvm-nm -D --undefined-only` 显示 **x64 与 arm64 同样存在未定义符号 `__android_log_print`（各 1 处）**——即 x64 也引用 liblog 函数却未声明依赖。Android 上 liblog.so 是系统公共库，多数设备可隐式解析，但 t9 在 arm64 上实证过该符号在特定 namespace 下解析失败的崩溃路径。**结论：x64 应同样补 `-llog`（与 arm64 修复对齐，零成本），待 x64 冒烟/t30 真机最终确认**；在补齐前 x64 产物存在与 t9 同类的潜在崩溃风险。
+
+原始输出（`llvm-readelf -d` / `llvm-nm -D --undefined-only`，NDK r30）：
+
+```
+$ llvm-readelf -d out/t27/apk-embed-dual/lib/x86_64/libnode.so | grep NEEDED
+  (NEEDED) Shared library: [libc++_shared.so]
+  (NEEDED) Shared library: [libm.so]
+  (NEEDED) Shared library: [libdl.so]
+  (NEEDED) Shared library: [libc.so]
+
+$ llvm-readelf -d out/t27/apk-embed-dual/lib/arm64-v8a/libnode.so | grep NEEDED
+  (NEEDED) Shared library: [liblog.so]
+  (NEEDED) Shared library: [libc++_shared.so]
+  (NEEDED) Shared library: [libm.so]
+  (NEEDED) Shared library: [libdl.so]
+  (NEEDED) Shared library: [libc.so]
+
+$ llvm-nm -D --undefined-only out/t27/apk-embed-dual/lib/x86_64/libnode.so | grep android_log
+         U __android_log_print
+$ llvm-nm -D --undefined-only out/t27/apk-embed-dual/lib/arm64-v8a/libnode.so | grep android_log
+         U __android_log_print
+```
+
+即：x64 有 1 处未定义 `__android_log_print` 但 DT_NEEDED 无 liblog.so；arm64 同符号且 DT_NEEDED 含 liblog.so（t9 修复）。
 3. **assets/engine/ 首启解包策略**（no_backup vs files、是否首启解包）待壳层定（t14 §1 装载布局设计已给推荐，壳层实现后复核）。
 4. **split APK per-abi** 缓解项待壳层实现验证（本卡不建 Gradle 工程）。
 5. 壳/SDK/其他 ~10–20MB 为估算，待壳层 t27 实测 APK 体积回填。
