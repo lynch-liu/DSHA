@@ -1,0 +1,194 @@
+
+===== adb devices -l =====
+List of devices attached
+emulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
+emulator-5556          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:3
+
+
+===== getprop (selected keys; empty value means property unset) =====
+ro.build.version.release = 17
+ro.build.version.sdk = 37
+ro.build.version.release_or_codename = 17
+ro.build.version.codename = REL
+ro.build.version.incremental = 17096306
+ro.build.version.security_patch = 2026-11-05
+ro.build.id = CE4A.260930.018
+ro.build.display.id = sdk_gphone64_x86_64-userdebug 17 CE4A.260930.018 17096306 dev-keys
+ro.build.fingerprint = google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys
+ro.build.type = userdebug
+ro.build.tags = dev-keys
+ro.product.name = sdk_gphone64_x86_64
+ro.product.device = emu64xa
+ro.product.model = sdk_gphone64_x86_64
+ro.product.board = goldfish_x86_64
+ro.product.cpu.abi = x86_64
+ro.product.cpu.abilist = x86_64,arm64-v8a
+ro.product.cpu.abilist32 = 
+ro.product.cpu.abilist64 = x86_64,arm64-v8a
+ro.zygote = zygote64
+ro.product.first_api_level = 37
+ro.vndk.version = 
+ro.hardware = ranchu
+ro.board.platform = 
+ro.kernel.qemu = 1
+ro.kernel.qemu.gles = 
+ro.debuggable = 1
+ro.secure = 1
+ro.adb.secure = 0
+sys.boot_completed = 1
+dev.bootcomplete = 1
+init.svc.zygote = running
+init.svc.surfaceflinger = running
+init.svc.bootanim = 
+dalvik.vm.heapsize = 576m
+dalvik.vm.isa.x86_64.features = default
+ro.sf.lcd_density = 
+ro.dalvik.vm.native.bridge = libndk_translation.so
+persist.sys.nativebridge = 
+ro.enable.native.bridge.exec = 1
+ro.enable.native.bridge.exec64 = 
+ro.dalvik.vm.isa.arm = x86
+ro.dalvik.vm.isa.arm64 = x86_64
+ro.vendor.enable.native.bridge.exec = 
+ro.ndk_translation.enable = 
+ro.houdini.enable = 
+ro.hardware.egl = emulation
+ro.hardware.vulkan = ranchu
+ro.opengles.version = 196608
+ro.gfx.driver.0 = 
+===== full getprop =====
+===== native bridge / ABI related getprop lines (from full getprop) =====
+[ro.dalvik.vm.isa.arm]: [x86]
+[ro.dalvik.vm.isa.arm64]: [x86_64]
+[ro.dalvik.vm.native.bridge]: [libndk_translation.so]
+[ro.enable.native.bridge.exec]: [1]
+[ro.product.cpu.abi]: [x86_64]
+[ro.product.cpu.abilist]: [x86_64,arm64-v8a]
+[ro.product.cpu.abilist32]: []
+[ro.product.cpu.abilist64]: [x86_64,arm64-v8a]
+[ro.system.product.cpu.abilist]: [x86_64,arm64-v8a]
+[ro.system.product.cpu.abilist32]: []
+[ro.system.product.cpu.abilist64]: [x86_64,arm64-v8a]
+[ro.vendor.product.cpu.abilist]: [x86_64,arm64-v8a]
+[ro.vendor.product.cpu.abilist32]: []
+[ro.vendor.product.cpu.abilist64]: [x86_64,arm64-v8a]
+[ro.zygote]: [zygote64]
+[ro.zygote.disable_gl_preload]: [1]
+===== getenforce =====
+Enforcing
+
+===== webviewupdate (dumpsys webviewupdate, full) =====
+
+  Current WebView package (name, version): (com.google.android.webview, 149.0.7827.5)
+    Valid package com.google.android.webview (versionName: 149.0.7827.5, versionCode: 782700509, targetSdkVersion: 36) 
+is  installed/enabled for all users
+
+
+
+===== webview / chrome packages =====
+
+package:com.google.android.overlay.googlewebview
+package:com.google.android.webview
+package:com.android.chrome
+
+
+
+===== wm size =====
+Physical size: 1080x2400
+
+===== wm density =====
+Physical density: 420
+
+===== runtime graphics props / SurfaceFlinger renderer hints =====
+ro.hardware.egl = emulation
+ro.hardware.vulkan = ranchu
+ro.opengles.version = 196608
+ro.kernel.qemu.gles = 
+ro.gfx.driver.0 = 
+--- dumpsys SurfaceFlinger (filtered) ---
+    GPU missed frame count: 0
+ ------------RE GLES (Ganesh)------------
+GLES: Google (Google Inc.), Android Emulator OpenGL ES Translator (Google SwiftShader), OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+RenderEngine supports protected context: 0
+RenderEngine is in protected context: 0
+RenderEngine shaders cached since last dump/primeCache: 97
+Skia's GPU caches (context, 34.61 MiB limit):  1903364 bytes, 1.82 MB (1.82 MB is purgeable)
+    skia/gpu_resources/resource_24/texture_renderbuffer: size[36.00 KB] purgeable_size[36.00 KB] label[ResourceAllocatorRegister] category[Scratch] type[RenderTarget]
+    skia/gpu_resources/resource_25/texture_renderbuffer: size[9.00 KB] purgeable_size[9.00 KB] label[ResourceAllocatorRegister] category[Scratch] type[RenderTarget]
+    skia/gpu_resources/resource_23/texture_renderbuffer: size[576.00 KB] purgeable_size[576.00 KB] label[MakeDevice] category[Scratch] type[RenderTarget]
+    skia/gpu_resources/resource_32/texture_renderbuffer: size[576.00 bytes] purgeable_size[576.00 bytes] label[MakeDevice] category[Scratch] type[RenderTarget]
+    skia/gpu_resources/resource_31/texture_renderbuffer: size[2.25 KB] purgeable_size[2.25 KB] label[MakeDevice] category[Scratch] type[RenderTarget]
+    skia/gpu_resources/resource_68/texture: size[64.00 bytes] purgeable_size[64.00 bytes] label[ProxyProvider_CreateNonMippedProxyFromBitmap] category[Image] type[Texture]
+    skia/gpu_resources/resource_11/texture: size[128.00 bytes] label[ProxyProvider_CreateNonMippedProxyFromBitmap] category[Scratch] type[Texture]
+    skia/gpu_resources/resource_19/texture: size[256.00 bytes] purgeable_size[256.00 bytes] label[ProxyProvider_CreateNonMippedProxyFromBitmap] category[Image] type[Texture]
+    skia/gpu_resources/resource_3/texture: size[1.00 MB] purgeable_size[1.00 MB] label[] category[Scratch] type[Texture]
+    skia/gpu_resources/resource_15: size[144.00 KB] purgeable_size[144.00 KB] label[GLAttachmentMakeStencil] category[Other] type[StencilAttachment]
+    skia/gpu_resources/resource_4: size[32.00 KB] purgeable_size[32.00 KB] label[MakeGlBuffer] category[Scratch] type[Buffer Object]
+    skia/gpu_resources/resource_6: size[1.88 KB] purgeable_size[1.88 KB] label[MakeGlBuffer] category[Other] type[Buffer Object]
+    skia/gpu_resources/resource_13: size[272.00 bytes] purgeable_size[272.00 bytes] label[MakeGlBuffer] category[Other] type[Buffer Object]
+    skia/gpu_resources/resource_14: size[192.00 bytes] purgeable_size[192.00 bytes] label[MakeGlBuffer] category[Other] type[Buffer Object]
+    skia/gpu_resources/resource_12: size[32.00 KB] purgeable_size[32.00 KB] label[MakeGlBuffer] category[Scratch] type[Buffer Object]
+    skia/gpu_resources/resource_5: size[180.00 bytes] purgeable_size[180.00 bytes] label[MakeGlBuffer] category[Other] type[Buffer Object]
+    skia/gpu_resources/resource_317/texture_renderbuffer: size[11.09 KB]
+    skia/gpu_resources/resource_698/texture: size[9.89 MB]
+    skia/gpu_resources/resource_704/texture: size[9.89 MB]
+    skia/gpu_resources/resource_553/texture: size[265.78 KB]
+    skia/gpu_resources/resource_702/texture: size[9.89 MB]
+    skia/gpu_resources/resource_703/texture: size[3.60 MB]
+RenderEngine chosen blur algorithm: KawaseDualFilterV2
+RenderEngine LinearEffects (RuntimeEffects): 22
+RenderEngine tracked buffers: 13
+RenderEngine AHB/BackendTexture cache size: 13
+debug.sf.renderengine_gpu_stats: false
+debug_gpu_present_times: false
+graphite_renderengine_preview_rollout: true
+graphite_renderengine_preview2_rollout: false
+graphite_renderengine_desktop_rollout: true
+offload_gpu_composition: true
+renderengine_gpu_stats_desktop_rollout: true
+renderengine_track_vulkan_gpu_memory: false
+renderengine_vulkan_single_device_with_multi_queue: false
+force_slower_follower_gpu_composition: false
+force_slower_follower_gpu_composition_platform: true
+===== focused window / resumed activity =====
+  mCurrentFocus=Window{938ae2 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mFocusedApp=ActivityRecord{68544237 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+      topResumedActivity=ActivityRecord{68544237 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  ResumedActivity: ActivityRecord{68544237 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+
+===== emulator log: version / GPU / renderer / WHPX =====
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceSwiftshader = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: WindowsHypervisorPlatform = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceLavapipe = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceLavapipeForSoftwareRendering = off
+DEBUG   | Crash dump message: 'gpu found. vendor id 10de device id 0x1b80'
+DEBUG   | emuglConfig_init: gpu_mode_requested: auto, no_window: 1
+DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: auto, no_window: 1'
+INFO         | emuglConfig_init: vulkan_mode_selected:lavapipe gles_mode_selected:swiftshader
+DEBUG   | setCurrentRenderer: swiftshader lavapipe gles:Swiftshader Indirect vulkan:Lavapipe
+DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'lavapipe' GLES:'swiftshader' modes
+DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'lavapipe' GLES:'swiftshader' modes'
+DEBUG   | Crash dump message: 'Deciding if GLDirectMem/Vulkan should be enabled. Selected GLES renderer: Swiftshader Indirect Selected Vulkan renderer: Lavapipe API level: 37 '
+DEBUG   | GPU emulation enabled using Vulkan:'lavapipe' GLES:'swiftshader' modes
+DEBUG   | Adding to the library search path: C:\LOCAL\DSHA\tools\asdk\emulator\lib64\gles_swiftshader
+INFO         |   Checking: hasCompatibleHypervisor
+DEBUG   | Checking whether Windows Hypervisor Platform (WHPX) is available.
+DEBUG   | WHvGetCapability found. Querying WHPX capabilities...
+DEBUG   | WHPX (10.0.22622) is installed and usable.
+INFO         |      Ok: Hypervisor compatibility to run avd: `dsh_api37` are met
+DEBUG   | CPU Acceleration status: WHPX(10.0.22622) is installed and usable.
+INFO         | initIcdPaths: ICD set to 'lavapipe', using Lavapipe ICD
+INFO         | initIcdPaths: Resolved Lavapipe driver DLL path for direct loading: C:\LOCAL\DSHA\tools\asdk\emulator\lib64\vulkan\libvulkan_lvp.dll
+VERBOSE | SharedLibrary::open succeeded for [libGLESv2.dll]. File name: [C:\LOCAL\DSHA\tools\asdk\emulator\lib64\gles_swiftshader\libGLESv2.dll]
+VERBOSE | SharedLibrary::open succeeded for [libEGL.dll]. File name: [C:\LOCAL\DSHA\tools\asdk\emulator\lib64\gles_swiftshader\libEGL.dll]
+INFO         | Graphics Adapter Vendor Google (Google Inc.)
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+INFO         | 	hw.gpu.mode = lavapipe
+INFO         | 	 argv[14] = "-enable-whpx"
+INFO         | Concatenated QEMU options: C:\LOCAL\DSHA\tools\asdk\emulator\qemu\windows-x86_64\qemu-system-x86_64-headless.exe -dns-server 192.168.31.1 -no-audio -mem-path C:\LOCAL\DSHA\tools\avd17\dsh_api37.avd\snapshots\default_boot\ram.img -serial null -android-ports 5556,5557 -device goldfish_pstore,addr=0xff018000,size=0x10000,file=C:\LOCAL\DSHA\tools\avd17\dsh_api37.avd\data\misc\pstore\pstore.bin -cpu android64 -enable-whpx -smp cores=4 -m 4096 -lcd-density 420 -nodefaults -kernel C:\LOCAL\DSHA\tools\asdk\system-images\android-37.2\google_apis\x86_64\\kernel-ranchu -initrd C:\LOCAL\DSHA\tools\avd17\dsh_api37.avd\initrd -drive if=none,index=0,id=system,file=C:\LOCAL\DSHA\tools\asdk\system-images\android-37.2\google_apis\x86_64\\system.img,read-only -device virtio-blk-pci,drive=system,modern-pio-notify -drive if=none,index=1,id=cache,file=C:\LOCAL\DSHA\tools\avd17\dsh_api37.avd\cache.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576 -device virtio-blk-pci,drive=cache,modern-pio-notify -drive if=none,index=2,id=userdata,file=C:\LOCAL\DSHA\tools\avd17\dsh_api37.avd\userdata-qemu.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576 -device virtio-blk-pci,drive=userdata,modern-pio-notify -drive if=none,index=3,id=encrypt,file=C:\LOCAL\DSHA\tools\avd17\dsh_api37.avd\encryptionkey.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576 -device virtio-blk-pci,drive=encrypt,modern-pio-notify -drive if=none,index=4,id=vendor,file=C:\LOCAL\DSHA\tools\asdk\system-images\android-37.2\google_apis\x86_64\\vendor.img,read-only -device virtio-blk-pci,drive=vendor,modern-pio-notify -drive if=none,index=5,id=sdcard,file=C:\LOCAL\DSHA\tools\avd17\dsh_api37.avd\sdcard.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576 -device virtio-blk-pci,drive=sdcard,modern-pio-notify -netdev user,id=mynet -device virtio-net-pci,netdev=mynet -chardev null,id=forhvc0 -chardev null,id=forhvc1 -device virtio-serial-pci,ioeventfd=off -device virtconsole,chardev=forhvc0 -device virtconsole,chardev=forhvc1 -chardev netsim,id=uwb -device virtserialport,chardev=uwb,name=uwb -chardev netsim,id=bluetooth -device virtserialport,chardev=bluetooth,name=bluetooth -device virtio-serial,ioeventfd=off -chardev socket,port=60420,host=::1,nowait,nodelay,reconnect=10,ipv6,id=modem -device virtserialport,chardev=modem,name=modem -device virtio-rng-pci -show-cursor -device virtio_input_multi_touch_pci_1 -device virtio_input_multi_touch_pci_2 -device virtio_input_multi_touch_pci_3 -device virtio_input_multi_touch_pci_4 -device virtio_input_multi_touch_pci_5 -device virtio_input_multi_touch_pci_6 -device virtio_input_multi_touch_pci_7 -device virtio_input_multi_touch_pci_8 -device virtio_input_multi_touch_pci_9 -device virtio_input_multi_touch_pci_10 -device virtio_input_multi_touch_pci_11 -netdev user,id=virtio-wifi,dhcpstart=10.0.2.16 -device virtio-wifi-pci,netdev=virtio-wifi -device virtio-vsock-pci,guest-cid=77 -L C:\LOCAL\DSHA\tools\asdk\emulator/lib/pc-bios -soundhw virtio-snd-pci -vga none -append "8250.nr_uarts=1 clocksource=pit no_timer_check console=0 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem_size=0x10000 memmap=0x10000$0xff018000 printk.devkmsg=on bootconfig" -android-hw C:\LOCAL\DSHA\tools\avd17\dsh_api37.avd\hardware-qemu.ini
+WHPX on Windows 10.0.22622 detected.
+Windows Hypervisor Platform accelerator is operational===== screencap =====
+screen.png bytes = 1391971

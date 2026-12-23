@@ -1,0 +1,51 @@
+ro.hardware.egl = emulation
+ro.hardware.vulkan = ranchu
+ro.opengles.version = 196608
+ro.kernel.qemu.gles = 
+ro.gfx.driver.0 = 
+--- dumpsys SurfaceFlinger (filtered) ---
+    GPU missed frame count: 0
+ ------------RE GLES (Ganesh)------------
+GLES: Google (Google Inc.), Android Emulator OpenGL ES Translator (Google SwiftShader), OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+RenderEngine supports protected context: 0
+RenderEngine is in protected context: 0
+RenderEngine shaders cached since last dump/primeCache: 97
+Skia's GPU caches (context, 34.61 MiB limit):  1903364 bytes, 1.82 MB (1.82 MB is purgeable)
+    skia/gpu_resources/resource_24/texture_renderbuffer: size[36.00 KB] purgeable_size[36.00 KB] label[ResourceAllocatorRegister] category[Scratch] type[RenderTarget]
+    skia/gpu_resources/resource_25/texture_renderbuffer: size[9.00 KB] purgeable_size[9.00 KB] label[ResourceAllocatorRegister] category[Scratch] type[RenderTarget]
+    skia/gpu_resources/resource_23/texture_renderbuffer: size[576.00 KB] purgeable_size[576.00 KB] label[MakeDevice] category[Scratch] type[RenderTarget]
+    skia/gpu_resources/resource_32/texture_renderbuffer: size[576.00 bytes] purgeable_size[576.00 bytes] label[MakeDevice] category[Scratch] type[RenderTarget]
+    skia/gpu_resources/resource_31/texture_renderbuffer: size[2.25 KB] purgeable_size[2.25 KB] label[MakeDevice] category[Scratch] type[RenderTarget]
+    skia/gpu_resources/resource_68/texture: size[64.00 bytes] purgeable_size[64.00 bytes] label[ProxyProvider_CreateNonMippedProxyFromBitmap] category[Image] type[Texture]
+    skia/gpu_resources/resource_11/texture: size[128.00 bytes] label[ProxyProvider_CreateNonMippedProxyFromBitmap] category[Scratch] type[Texture]
+    skia/gpu_resources/resource_19/texture: size[256.00 bytes] purgeable_size[256.00 bytes] label[ProxyProvider_CreateNonMippedProxyFromBitmap] category[Image] type[Texture]
+    skia/gpu_resources/resource_3/texture: size[1.00 MB] purgeable_size[1.00 MB] label[] category[Scratch] type[Texture]
+    skia/gpu_resources/resource_15: size[144.00 KB] purgeable_size[144.00 KB] label[GLAttachmentMakeStencil] category[Other] type[StencilAttachment]
+    skia/gpu_resources/resource_4: size[32.00 KB] purgeable_size[32.00 KB] label[MakeGlBuffer] category[Scratch] type[Buffer Object]
+    skia/gpu_resources/resource_6: size[1.88 KB] purgeable_size[1.88 KB] label[MakeGlBuffer] category[Other] type[Buffer Object]
+    skia/gpu_resources/resource_13: size[272.00 bytes] purgeable_size[272.00 bytes] label[MakeGlBuffer] category[Other] type[Buffer Object]
+    skia/gpu_resources/resource_14: size[192.00 bytes] purgeable_size[192.00 bytes] label[MakeGlBuffer] category[Other] type[Buffer Object]
+    skia/gpu_resources/resource_12: size[32.00 KB] purgeable_size[32.00 KB] label[MakeGlBuffer] category[Scratch] type[Buffer Object]
+    skia/gpu_resources/resource_5: size[180.00 bytes] purgeable_size[180.00 bytes] label[MakeGlBuffer] category[Other] type[Buffer Object]
+    skia/gpu_resources/resource_317/texture_renderbuffer: size[11.09 KB]
+    skia/gpu_resources/resource_698/texture: size[9.89 MB]
+    skia/gpu_resources/resource_704/texture: size[9.89 MB]
+    skia/gpu_resources/resource_553/texture: size[265.78 KB]
+    skia/gpu_resources/resource_702/texture: size[9.89 MB]
+    skia/gpu_resources/resource_703/texture: size[3.60 MB]
+RenderEngine chosen blur algorithm: KawaseDualFilterV2
+RenderEngine LinearEffects (RuntimeEffects): 22
+RenderEngine tracked buffers: 13
+RenderEngine AHB/BackendTexture cache size: 13
+debug.sf.renderengine_gpu_stats: false
+debug_gpu_present_times: false
+graphite_renderengine_preview_rollout: true
+graphite_renderengine_preview2_rollout: false
+graphite_renderengine_desktop_rollout: true
+offload_gpu_composition: true
+renderengine_gpu_stats_desktop_rollout: true
+renderengine_track_vulkan_gpu_memory: false
+renderengine_vulkan_single_device_with_multi_queue: false
+force_slower_follower_gpu_composition: false
+force_slower_follower_gpu_composition_platform: true

@@ -1,0 +1,10 @@
+﻿WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+
+https://dl.google.com/android/repository/platform-37.2_r02.zip [################] 100% (  64.9 MB/  64.9 MB) ETA: ----- 
+...le.com/android/repository/sys-img/google_apis/x86_64-37.2_r08.zip [##########] 100% (   2.3 GB/   2.3 GB) ETA: ----- 
+Unzipping platforms/android-37.2... [###########################################] 100% ( 122.0 MB/ 122.0 MB) ETA: ----- 
+Unzipping system-images/android-37.2/google_apis/x86_64... [####################] 100% (   8.2 GB/   8.2 GB) ETA: ----- 

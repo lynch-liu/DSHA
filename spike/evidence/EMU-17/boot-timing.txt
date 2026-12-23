@@ -1,0 +1,38 @@
+emu17_boot.ps1 started: 2026-12-23 08:25:48.186
+avd=dsh_api37 avdhome=C:\LOCAL\DSHA\tools\avd17 gpu=auto serial=emulator-5556 port=5556 emulator=C:\LOCAL\DSHA\tools\asdk\emulator\emulator.exe
+emulator pid=27604 launched at 2026-12-23 08:25:48.186
+poll every 5s; elapsed measured from emulator launch (started timestamp above)
+08:25:57.185  +  9.0s  state='error: device 'emulator-5556' not found'  sys.boot_completed=''
+08:26:03.281  + 15.1s  state='error: device 'emulator-5556' not found'  sys.boot_completed=''
+08:26:10.020  + 21.8s  state='error: device 'emulator-5556' not found'  sys.boot_completed=''
+08:26:16.074  + 27.9s  state='error: device 'emulator-5556' not found'  sys.boot_completed=''
+08:26:21.999  + 33.8s  state='error: device offline'  sys.boot_completed=''
+08:26:28.243  + 40.1s  state='error: device offline'  sys.boot_completed=''
+08:26:34.298  + 46.1s  state='error: device offline'  sys.boot_completed=''
+08:26:40.234  + 52.0s  state='error: device offline'  sys.boot_completed=''
+08:26:46.320  + 58.1s  state='error: device offline'  sys.boot_completed=''
+08:26:52.052  + 63.9s  state='error: device offline'  sys.boot_completed=''
+08:26:57.855  + 69.7s  state='error: device offline'  sys.boot_completed=''
+08:27:04.116  + 75.9s  state='error: device offline'  sys.boot_completed=''
+adb -s emulator-5556 get-state first returned 'device' at 08:27:10.589 (+82.4s)
+08:27:11.146  + 83.0s  state='device'  sys.boot_completed=''
+08:27:17.641  + 89.5s  state='device'  sys.boot_completed=''
+08:27:23.709  + 95.5s  state='device'  sys.boot_completed=''
+08:27:29.863  +101.7s  state='device'  sys.boot_completed=''
+08:27:36.858  +108.7s  state='device'  sys.boot_completed=''
+08:27:45.028  +116.8s  state='device'  sys.boot_completed=''
+08:27:51.729  +123.5s  state='device'  sys.boot_completed=''
+08:27:59.318  +131.1s  state='device'  sys.boot_completed=''
+08:28:07.282  +139.1s  state='device'  sys.boot_completed=''
+08:28:14.161  +146.0s  state='device'  sys.boot_completed=''
+08:28:20.015  +151.8s  state='device'  sys.boot_completed=''
+08:28:27.376  +159.2s  state='device'  sys.boot_completed=''
+08:28:34.548  +166.4s  state='device'  sys.boot_completed=''
+08:28:42.300  +174.1s  state='device'  sys.boot_completed=''
+08:28:49.490  +181.3s  state='device'  sys.boot_completed=''
+08:28:55.667  +187.5s  state='device'  sys.boot_completed=''
+08:29:01.744  +193.6s  state='device'  sys.boot_completed=''
+08:29:08.748  +200.6s  state='device'  sys.boot_completed=''
+08:29:14.974  +206.8s  state='device'  sys.boot_completed=''
+08:29:21.332  +213.1s  state='device'  sys.boot_completed='1'
+RESULT sys.boot_completed reached: True   elapsed=213.5s (first observed at 08:29:21.697)
