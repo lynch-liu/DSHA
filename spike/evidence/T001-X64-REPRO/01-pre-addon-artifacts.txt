@@ -1,0 +1,5 @@
+# t39 pre-existing hello-addon artifacts (identities recorded BEFORE this card rebuilds its own copy)
+# generated=2026-12-23 13:46:13
+engine\tools\hello-addon\hello-addon-x86_64.so|9784|3ab8e5e7348d6bd96c2033a69981e84d1763226344772c98179ab34ab76c6a30|2026-12-23 09:58:47
+spike\evidence\T001-X64\hello-addon\hello-addon-x86_64.so|6536|5f7b5d7cf7a3547187db218fc57b2809542259958d1f45a5276586fa0a4b12fc|2026-12-23 09:35:05
+spike\evidence\T001-X64\hello-addon\hello-addon-x86_64-dtneeded.so|9784|51dda4112804dd8b90ebd8d5c21b5cfa79d0cf24e10a3071603f8fde7735a0a2|2026-12-23 09:41:05

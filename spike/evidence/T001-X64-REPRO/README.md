@@ -1,0 +1,112 @@
+# T001-X64-REPRO —— t39「x86_64 libnode 整线可复现自证」证据档（人档）
+
+本目录是 t39 的证据归档：两次被中断的整线干净重建跑次、盘上基准登记、只读工具链。
+**逐位对账至今未发生**（见 §6 遗留）——本档如实记录「跑到哪、为什么停」，不冒充已对账。
+
+## 1. 目的
+
+t39 验收要求：Git Bash 干净重建 x86_64 libnode → 与盘上基准（`engine/prebuilts/x86_64/libnode.so` = 140,568,104 B / sha256 `b497c3cc5e40ce914098db5fc10df5a40c89ea77e1ecd7d4d3a6975269b897d6`，12-23 09:27）逐位对账，并给出产物可得性口径。
+本档记录：两次跑次的完整现场（原始件在 `out/`，不入库）、0xC000013A 定性、只读工具链，以及「为什么还没对账」的如实结论。
+
+## 2. 环境（2026-12-23 现测）
+
+| 项 | 值 |
+| --- | --- |
+| bash | `C:\Program Files\Git\bin\bash.exe`（GNU bash 5.3.20(1)-release，x86_64-pc-cygwin；PATH 上的 bash.exe 是坏掉的 WSL bash） |
+| 构建目录 | `C:\LOCAL\DSHA\.build-x86_64`（`T001_WORK_DIR` 未设，脚本默认） |
+| NDK | `C:\Android\ndk\android-ndk-r30` |
+| 命令 | `bash engine/build-libnode.sh x86_64 --clean --skip-hello` |
+| 磁盘 | C: 余量 392+ GB（12-23 13:25 实测 392.4 GB） |
+
+## 3. 命令与两次跑次（原始件登记，路径+字节数；不入库大文件）
+
+### attempt#1 —— 13:42:46 → 13:47:54（+298.2s，止于 `ar` 归档步）
+
+- `out/T001-X64-REPRO/build-raw-attempt1-TRANSIENT-FAIL.txt`：12,491 B（首行 `started_local=2026-12-23 13:42:46`）
+- `out/T001-X64-REPRO/t001-x64-exec-attempt1.log`：17,362 B
+- `out/T001-X64-REPRO/t001_failures-attempt1/`：`ar-*.rsp` × 13（13:43:11–13:47:54）+ `fail-02207.txt` 1,518 B
+- 死亡点：`[+298.2s] FAIL[2207] kind=cmd-ar`（`ar rcsT libtorque_base.a`），`rc=3221225794 after 0.0s`；SUMMARY `ran=2164 skipped=5 failed=1`
+- **定性（当场已验证）**：手工复现同一条 `ar` 命令 rc=0 ⇒ 单次瞬时故障，原始件已改名标 `TRANSIENT`。attempt#1 死因同为进程树被打断（见 §5），不是 `ar` 本身必败。
+
+### attempt#2 —— 13:50:43 → 14:10:54（END 标记 +1201.6s；实际墙钟 ≈1211s）
+
+- `out/T001-X64-REPRO/build-raw.txt`：58,312 B / 597 行（末写 14:10:54）
+- 头：`started_local=2026-12-23 13:50:43 epoch=1798005043`；`command=bash engine/build-libnode.sh x86_64 --clean --skip-hello`；`LIBNODE_PREBUILTS=C:/LOCAL/DSHA/repo/out/T001-X64-REPRO/prebuilts`；`T001_WORK_DIR=<unset; 默认 C:/LOCAL/DSHA/.build-x86_64>`；`T001_JOBS=<unset; 默认 14>`
+- 进度：跑到编译索引 3160（`before[3160]touch 931/931 ran=553 skipped=0 elapsed=908s`），远深于 attempt#1 的 2207
+- 死亡点：`[+1165.5s] FAIL compile[3157/3158/3159] failed rc=3221225794`（三连）；`[+1201.6s] END compiles ... ok=False ran=553 skipped=0 elapsed=908.0s`；`[build] executor FAILED rc=1`
+- **全文 FAIL 行 379 条**（现测 `Select-String 'FAIL'` = 379）
+- **页脚缺失**：`run-repro.ps1` 设计的 `# exit_code=` / `# ended_local=` / `# wall_seconds=` 三行**没有落盘**——进程树在 `Add-Content` 之前就被终止，追加写没执行到。这是「进程树被打断」的直接证据之一。
+- `.build-x86_64` 现状（14:24 现测）：54,051 文件 / 1,559,070,217 B，树末写 14:10:54；`bash`/`ninja` 进程 = 0。**（队长 14:20 实测为 54,026 文件 / 1,442,062,434 B，与我 14:24 的计数略有出入——疑为其计数口径或当时仍有句柄未释放；定性结论一致：树静止、无 x86_64 libnode.so。）**
+- `out/T001-X64-REPRO/prebuilts/`（改道暂存目录）：**空**（0 文件）——构建死在 install/暂存步之前，产物从未落暂存。
+
+### 刻意偏离裸命令的两处（复现者必读，理由不能只躺在脚本注释里）
+
+1. **`LIBNODE_PREBUILTS` 改道**到 `repo/out/T001-X64-REPRO/prebuilts`（gitignored 暂存树）：裸命令会把产物直接写进 `engine/prebuilts/x86_64`，覆盖 `b497c3cc` 基准件——对账的前提是基准不动。对账改为「暂存树 vs 跑前清单（`00-pre-x86_64.txt`）」。
+2. **`--skip-hello`**：`engine/build-libnode.sh` 把步骤 [4/4] 的 `-EvidenceDir` 硬编码到 `spike/evidence/T001-X64/hello-addon`（**另一张卡的已入库证据**），脚本化跑次不得写他卡目录。[4/4] 由 `tools/run-addon-step.ps1` 以完全相同的参数集单独跑、只把 `-EvidenceDir`/`-Output` 指向本卡证据目录。
+
+### 今早历史跑（**不要**与 attempt1/2 混为一轮）
+
+`baseline-snapshot/90-*` 三件（08:57:19 / 09:27:23 / 09:27:25 落盘）是 12-23 早间的历史跑元数据：`90-build-meta.json.txt`（701 B，node v24.22.3 / commit `e63cab040c09d43ceef8cb35508c40044614e906` / android_api 26 / x86_64 / configure 参数 / 三个 source patch 的 sha256 / commands=5961）、`90-t001-x64-exec.log.txt`（41,213 B）、`90-t2-build5.log.txt`（62,948 B）。
+
+## 4. 原始输出（关键行引用；全文见 out/ 登记件）
+
+```text
+# attempt#2 头（build-raw.txt L1-8）
+# t39 whole-line clean rebuild - raw stdout+stderr (byte-exact, redirected inside bash)
+# started_local=2026-12-23 13:50:43 epoch=1798005043
+# bash_version=5.3.20(1)-release
+# cwd=/c/LOCAL/DSHA/repo
+# command=bash engine/build-libnode.sh x86_64 --clean --skip-hello
+# env LIBNODE_PREBUILTS=C:/LOCAL/DSHA/repo/out/T001-X64-REPRO/prebuilts
+# env T001_WORK_DIR=<unset; script default C:/LOCAL/DSHA/.build-x86_64>
+# env T001_JOBS=<unset; script default 14>
+
+# attempt#2 尾（build-raw.txt L594-597）
+[+1165.5s] FAIL compile[3157] failed rc=3221225794 -> ...\fail-03157.txt
+[+1165.5s] FAIL compile[3158] failed rc=3221225794 -> ...\fail-03158.txt
+[+1165.5s] FAIL compile[3159] failed rc=3221225794 -> ...\fail-03159.txt
+[+1201.6s] END compiles before[3160]touch ok=False ran=553 skipped=0 elapsed=908.0s
+[build] executor FAILED rc=1; see ...\t001-x64-exec.log and ...\t001_failures
+# （页脚 # exit_code= / # ended_local= / # wall_seconds= 不存在——追加写未执行到）
+
+# attempt#1 尾（build-raw-attempt1-TRANSIENT-FAIL.txt）
+[ +298.2s] FAIL[2207] kind=cmd-ar see C:\LOCAL\DSHA\.build-x86_64\t001_failures\fail-02207.txt
+[build] executor FAILED rc=1; ...
+# fail-02207.txt: FAIL[2207] kind=cmd-ar ... rc=3221225794 after 0.0s（手工复现同命令 rc=0 ⇒ 瞬时）
+```
+
+## 5. 判定：两次都不是技术 NoGo，是**进程树被打断**
+
+- `rc=3221225794` = **`0xC000013A`（STATUS_CONTROL_C_EXIT，控制台/进程树被终止）**，不是编译器报错、不是链接失败、不是资源不足。
+- attempt#2 终止时刻 **14:10:54**，与 t46 交卡收口（14:10:01 前后、会话转 idle）**同一分钟**；attempt#1 终止于 13:47:54，恰逢成员会话 429 断轮时刻。两次死亡时刻都精确落在「成员会话状态切换」上。
+- **由此得出硬规矩（本档写死）**：成员会话转 idle / 被 429 打断会连带杀掉该成员持有的后台构建进程树 ⇒ **三小时级长跑不得由成员轮次持有**，必须由队长侧起 job、或先确认时序窗口（native1 t30 模拟器窗口关闭后）再跑。这同时修正此前「429 杀轮次不杀进程」的旧记法——那条只在 t46 存活期间观察成立；attempt#2 的直接证据（活到 14:10:54、随后随 idle 一起死）推翻它。两次证据并陈，不写成一边倒。
+- 构建本身**无技术障碍证据**：attempt#2 深至编译索引 3160/3159 三连死于同一退出码；attempt#1 的 `ar` 故障手工复现即过。x86_64 编不编得出来，**至今没有答案**。
+
+## 6. 遗留（只写真发生的事）
+
+1. **逐位对账未发生，不得写成已对账**：x86_64 侧 `.build-x86_64` 树内**没有** `libnode.so`（现测递归过滤只有 `t2-arm64-baseline\libnode.so` 138,701,472 B，12-22 22:47——arm64 基线件，未被本卡触碰）；`engine/prebuilts/x86_64/libnode.so` 仍是盘上基准件（现测 140,568,104 B / `b497c3cc5e40…97d6`）。对账待重建成功后用 `tools/compare.ps1` 跑。
+2. **产物可得性口径（t39 真正的交付结论）仍未落 README**：产物 gitignored（`git ls-files engine/prebuilts` = 0）⇒ 新环境三条通路（源码重建 / 带外发布 / stripped+xz 入库，体积账 26,314,648 B 见 `9f3173c`）的代价与推荐**待重建跑通后补写**，提请队长与用户定夺。
+3. **跑前清单曾缺失、已于 14:25 补生成**：`00-pre-x86_64.txt`（94 文件 / 142,813,718 B）与 `00-pre-arm64-v8a.txt`（100 文件 / 441,476,742 B）——attempt1/2 期间清单件未落盘（去向不明，疑被 `--clean` 或路径笔误吞掉），compare/check 两件工具依赖它们；本卡以只读哈希补生成（未动任何产物），下次跑次前先跑 `tools/inventory.ps1` 再开构建。
+4. **真缺陷候选（只登记，不改他线件）**：`spike/evidence/S-1/apk-form/README.md:13` 用 `（m00915）`/`（m00954）` 这类串作探针标识，形似对话消息 ref 而非用例 id，跨窗口不可解析——判定归队长。
+5. PS 5.1 坑（工具链已绕开，记录备查）：PowerShell 5.1 把无 BOM 的 UTF-8 .ps1 按 ANSI 解码，CJK 注释可吞掉后随引号炸解析器（全部工具件 ASCII-only）；PS 侧 `*>>` 重定向曾产出 UTF-16LE/ErrorRecord 混合文件——故 `run-repro.sh` 把重定向放进 bash 内部做字节精确。
+6. `01-pre-addon-artifacts.txt`（581 B，13:46:13）：跑前登记的既有 hello-addon 三件身份（`engine/tools/hello-addon/hello-addon-x86_64.so` 9,784 B `3ab8e5e7…`、`spike/evidence/T001-X64/hello-addon/hello-addon-x86_64.so` 6,536 B `5f7b5d7c…`、`-x86_64-dtneeded.so` 9,784 B `51dda411…`），供 [4/4] 单跑后比对。
+
+## 7. 文件表（本目录入库件）
+
+| 文件 | 大小 | 作用 |
+| --- | --- | --- |
+| `README.md` | 本档 | 人档（目的/环境/命令/原始输出/判定/遗留） |
+| `01-pre-addon-artifacts.txt` | 581 B | 跑前 hello-addon 身份登记 |
+| `00-pre-x86_64.txt` | 见文件 | x86_64 基准跑前清单（14:25 补生成） |
+| `00-pre-arm64-v8a.txt` | 见文件 | arm64-v8a 基线跑前清单（14:25 补生成） |
+| `baseline-snapshot/90-build-meta.json.txt` | 701 B | 今早历史跑元数据（node v24.22.3 / commit / 补丁 sha256） |
+| `baseline-snapshot/90-t001-x64-exec.log.txt` | 41,213 B | 今早历史跑执行日志 |
+| `baseline-snapshot/90-t2-build5.log.txt` | 62,948 B | 今早历史跑构建日志 |
+| `tools/run-repro.ps1` | 2,299 B | 重建 runner（PS 侧；含页脚设计——两次跑次页脚均未落盘，故障证据） |
+| `tools/run-repro.sh` | 2,227 B | 重建 runner（bash 侧，字节精确重定向；两处刻意偏离见头注） |
+| `tools/run-addon-step.ps1` | 2,469 B | [4/4] 单跑，参数集同脚本、输出指向本卡 |
+| `tools/check-arm64.ps1` | 2,896 B | arm64 基线守卫（对比 00-pre-arm64-v8a.txt，mtime 漂移单列） |
+| `tools/compare.ps1` | 4,024 B | 逐位对账（暂存树 vs 00-pre-x86_64.txt；mtime 不参与判定） |
+| `tools/inventory.ps1` | 1,958 B | 只读清单器（relpath\|bytes\|sha256\|mtime；-Base 不存在退出码 2） |
+
+`out/`（不入库）登记：`build-raw.txt`（58,312 B，attempt#2）、`build-raw-attempt1-TRANSIENT-FAIL.txt`（12,491 B，attempt#1）、`t001-x64-exec-attempt1.log`（17,362 B）、`t001_failures-attempt1/`（13 .rsp + fail-02207.txt 1,518 B）。

@@ -1,0 +1,21 @@
+{
+  "node_version": "v24.22.3",
+  "node_commit": "e63cab040c09d43ceef8cb35508c40044614e906",
+  "android_api": "26",
+  "abi": "x86_64",
+  "configure_args": [
+    "--dest-os=android",
+    "--dest-cpu=x64",
+    "--ninja",
+    "--shared",
+    "--without-node-snapshot",
+    "--openssl-no-asm",
+    "--cross-compiling"
+  ],
+  "source_patch_sha256": {
+    "node-v24.22.3-mingw-host.patch": "46d7be7d55fe87378648c7a9172d6055ff889f312ac539c0b72f267d1cff54ee",
+    "node-v24.22.3-win-path-identifiers.patch": "ba1dc6c1f1e861013d0b738058d21c2763a71e1d23b55ba1418d26d1e844a811",
+    "node-v24.22.3-x64-win-host.patch": "a5e6936226f21218b5636efd96bacac9623bb2eb49dbfec038f77a0038b358cf"
+  },
+  "commands": 5961
+}

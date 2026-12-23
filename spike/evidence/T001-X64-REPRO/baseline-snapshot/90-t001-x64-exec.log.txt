@@ -1,0 +1,497 @@
+[   +0.0s] executor start root=C:\LOCAL\DSHA\.build-x86_64\node-src\out\Release commands=5961 jobs=14
+[   +0.0s] BEGIN compiles before[4]cmd-ar: 4 tasks jobs=14
+[   +0.0s]   before[4]cmd-ar 4/4 ran=0 skipped=4 rate=285.6/s elapsed=0s
+[   +0.0s] END compiles before[4]cmd-ar ok=True ran=0 skipped=4 elapsed=0.0s
+[   +0.1s] AR[4] obj.host\tools\v8_gypfiles\libsimdutf.a members=1 size=1024196 elapsed=0.0s
+[   +0.1s] OK[4] AR members=1 size=1024196
+[   +0.1s] BEGIN compiles before[47]cmd-ar: 42 tasks jobs=14
+[   +0.1s]   before[47]cmd-ar 25/42 ran=0 skipped=25 rate=1156.5/s elapsed=0s
+[   +0.1s]   before[47]cmd-ar 42/42 ran=0 skipped=42 rate=1372.1/s elapsed=0s
+[   +0.1s] END compiles before[47]cmd-ar ok=True ran=0 skipped=42 elapsed=0.0s
+[   +0.2s] AR[47] obj.host\deps\uv\libuv.a members=37 size=1869940 elapsed=0.1s
+[   +0.2s] OK[47] AR members=37 size=1869940
+[   +0.4s] OK[49] host-link C:\LOCAL\DSHA\.build\mingw64\bin\c++.exe elapsed=0.2s out=node_js2c
+[   +0.5s] OK[50] cmd-python elapsed=0.1s :: cd ..\..\tools\v8_gypfiles &&      C:\Users\ishan\AppData\Local\Programs\Python\Python312\python.exe      ..\..\deps\v8\third_party\inspector_protocol\check_protocol_compatibility.py      --stamp      ..\..\out\Release\gen\inspector-generated-output-root\src\js_protocol.stamp      ..\..\deps\v8\incl
+[   +0.8s] OK[51] cmd-python elapsed=0.4s :: cd ..\..\tools\v8_gypfiles &&      C:\Users\ishan\AppData\Local\Programs\Python\Python312\python.exe      ..\..\deps\v8\third_party\inspector_protocol\code_generator.py      --jinja_dir ..\..\deps\v8\third_party --output_base      ..\..\out\Release\gen\inspector-generated-output-root\src\inspector  
+[   +0.8s] BEGIN compiles before[255]cmd-ar: 202 tasks jobs=14
+[   +0.9s]   before[255]cmd-ar 25/202 ran=0 skipped=25 rate=734.7/s elapsed=0s
+[   +0.9s]   before[255]cmd-ar 50/202 ran=0 skipped=50 rate=1008.9/s elapsed=0s
+[   +0.9s]   before[255]cmd-ar 75/202 ran=0 skipped=75 rate=1180.1/s elapsed=0s
+[   +0.9s]   before[255]cmd-ar 100/202 ran=0 skipped=100 rate=1273.0/s elapsed=0s
+[   +0.9s]   before[255]cmd-ar 125/202 ran=0 skipped=125 rate=1308.1/s elapsed=0s
+[   +1.0s]   before[255]cmd-ar 150/202 ran=0 skipped=150 rate=1381.6/s elapsed=0s
+[   +1.0s]   before[255]cmd-ar 175/202 ran=0 skipped=175 rate=1410.3/s elapsed=0s
+[   +1.0s]   before[255]cmd-ar 200/202 ran=0 skipped=200 rate=1502.4/s elapsed=0s
+[   +1.0s]   before[255]cmd-ar 202/202 ran=0 skipped=202 rate=1473.1/s elapsed=0s
+[   +1.0s] END compiles before[255]cmd-ar ok=True ran=0 skipped=202 elapsed=0.1s
+[   +1.2s] AR[255] obj\tools\icu\libicuucx.a members=202 size=3364256 elapsed=0.2s
+[   +1.2s] OK[255] AR members=202 size=3364256
+[   +1.2s] BEGIN compiles before[737]cmd-ar: 481 tasks jobs=14
+[   +1.2s]   before[737]cmd-ar 25/481 ran=0 skipped=25 rate=361.1/s elapsed=0s
+[   +1.2s]   before[737]cmd-ar 50/481 ran=0 skipped=50 rate=586.7/s elapsed=0s
+[   +1.3s]   before[737]cmd-ar 75/481 ran=0 skipped=75 rate=712.7/s elapsed=0s
+[   +1.3s]   before[737]cmd-ar 100/481 ran=0 skipped=100 rate=842.1/s elapsed=0s
+[   +1.3s]   before[737]cmd-ar 125/481 ran=0 skipped=125 rate=920.5/s elapsed=0s
+[   +1.3s]   before[737]cmd-ar 150/481 ran=0 skipped=150 rate=988.2/s elapsed=0s
+[   +1.3s]   before[737]cmd-ar 175/481 ran=0 skipped=175 rate=1039.4/s elapsed=0s
+[   +1.3s]   before[737]cmd-ar 200/481 ran=0 skipped=200 rate=1084.8/s elapsed=0s
+[   +1.4s]   before[737]cmd-ar 225/481 ran=0 skipped=225 rate=1120.0/s elapsed=0s
+[   +1.4s]   before[737]cmd-ar 250/481 ran=0 skipped=250 rate=1152.5/s elapsed=0s
+[   +1.4s]   before[737]cmd-ar 275/481 ran=0 skipped=275 rate=1170.6/s elapsed=0s
+[   +1.4s]   before[737]cmd-ar 300/481 ran=0 skipped=300 rate=1200.4/s elapsed=0s
+[   +1.4s]   before[737]cmd-ar 325/481 ran=0 skipped=325 rate=1213.0/s elapsed=0s
+[   +1.4s]   before[737]cmd-ar 350/481 ran=0 skipped=350 rate=1245.9/s elapsed=0s
+[   +1.5s]   before[737]cmd-ar 375/481 ran=0 skipped=375 rate=1258.7/s elapsed=0s
+[   +1.5s]   before[737]cmd-ar 400/481 ran=0 skipped=400 rate=1261.5/s elapsed=0s
+[   +1.5s]   before[737]cmd-ar 425/481 ran=0 skipped=425 rate=1277.8/s elapsed=0s
+[   +1.5s]   before[737]cmd-ar 450/481 ran=0 skipped=450 rate=1290.2/s elapsed=0s
+[   +1.5s]   before[737]cmd-ar 475/481 ran=0 skipped=475 rate=1302.6/s elapsed=0s
+[   +1.5s]   before[737]cmd-ar 481/481 ran=0 skipped=481 rate=1304.7/s elapsed=0s
+[   +1.5s] END compiles before[737]cmd-ar ok=True ran=0 skipped=481 elapsed=0.4s
+[   +2.0s] AR[737] obj.host\tools\icu\libicutools.a members=479 size=11796850 elapsed=0.4s
+[   +2.0s] OK[737] AR members=479 size=11796850
+[   +2.1s] OK[738] host-link C:\LOCAL\DSHA\.build\mingw64\bin\c++.exe elapsed=0.1s out=genccode
+[   +2.1s] BEGIN compiles before[741]host-link: 2 tasks jobs=14
+[   +2.1s]   before[741]host-link 2/2 ran=0 skipped=2 rate=285.5/s elapsed=0s
+[   +2.1s] END compiles before[741]host-link ok=True ran=0 skipped=2 elapsed=0.0s
+[   +2.3s] OK[741] host-link C:\LOCAL\DSHA\.build\mingw64\bin\c++.exe elapsed=0.1s out=icupkg
+[   +2.7s] OK[743] cmd-other elapsed=0.4s :: cd ..\..\tools\icu && ..\..\out\Release\icupkg -tl      ..\..\deps\icu-tmp\icudt78l.dat      ..\..\out\Release\gen\icudt78l.dat
+[   +3.0s] OK[744] cmd-copy elapsed=0.3s :: cd ..\..\tools\icu && cp ..\..\out\Release\gen\icudt78l.dat      ..\..\out\Release\gen\icudt78.dat
+[   +5.4s] OK[745] cmd-other elapsed=2.4s :: cd ..\..\tools\icu && ..\..\out\Release\genccode -e icudt78 -d      ..\..\out\Release\gen -f icudt78_dat      ..\..\out\Release\gen\icudt78.dat
+[   +5.4s] OUTPUT[745]:
+generating C code for ..\..\out\Release\gen\icudt78.dat
+
+[   +5.4s] BEGIN compiles before[748]cmd-ar: 1 tasks jobs=14
+[   +5.4s]   before[748]cmd-ar 1/1 ran=0 skipped=1 rate=83.4/s elapsed=0s
+[   +5.4s] END compiles before[748]cmd-ar ok=True ran=0 skipped=1 elapsed=0.0s
+[   +5.6s] AR[748] obj\tools\icu\libicudata.a members=1 size=33109024 elapsed=0.2s
+[   +5.6s] OK[748] AR members=1 size=33109024
+[   +5.6s] BEGIN compiles before[1932]cmd-ar: 1182 tasks jobs=14
+[   +5.9s]   before[1932]cmd-ar 25/1182 ran=0 skipped=25 rate=80.7/s elapsed=0s
+[   +5.9s]   before[1932]cmd-ar 50/1182 ran=0 skipped=50 rate=153.9/s elapsed=0s
+[   +5.9s]   before[1932]cmd-ar 75/1182 ran=0 skipped=75 rate=220.0/s elapsed=0s
+[   +5.9s]   before[1932]cmd-ar 100/1182 ran=0 skipped=100 rate=281.0/s elapsed=0s
+[   +6.0s]   before[1932]cmd-ar 125/1182 ran=0 skipped=125 rate=329.9/s elapsed=0s
+[   +6.0s]   before[1932]cmd-ar 150/1182 ran=0 skipped=150 rate=378.3/s elapsed=0s
+[   +6.0s]   before[1932]cmd-ar 175/1182 ran=0 skipped=175 rate=421.2/s elapsed=0s
+[   +6.0s]   before[1932]cmd-ar 200/1182 ran=0 skipped=200 rate=463.5/s elapsed=0s
+[   +6.0s]   before[1932]cmd-ar 225/1182 ran=0 skipped=225 rate=495.7/s elapsed=0s
+[   +6.0s]   before[1932]cmd-ar 250/1182 ran=0 skipped=250 rate=533.1/s elapsed=0s
+[   +6.1s]   before[1932]cmd-ar 275/1182 ran=0 skipped=275 rate=568.8/s elapsed=0s
+[   +6.1s]   before[1932]cmd-ar 300/1182 ran=0 skipped=300 rate=598.9/s elapsed=1s
+[   +6.1s]   before[1932]cmd-ar 325/1182 ran=0 skipped=325 rate=630.5/s elapsed=1s
+[   +6.1s]   before[1932]cmd-ar 350/1182 ran=0 skipped=350 rate=661.0/s elapsed=1s
+[   +6.1s]   before[1932]cmd-ar 375/1182 ran=0 skipped=375 rate=680.0/s elapsed=1s
+[   +6.1s]   before[1932]cmd-ar 400/1182 ran=0 skipped=400 rate=706.1/s elapsed=1s
+[   +6.2s]   before[1932]cmd-ar 425/1182 ran=0 skipped=425 rate=723.5/s elapsed=1s
+[   +6.2s]   before[1932]cmd-ar 450/1182 ran=0 skipped=450 rate=747.8/s elapsed=1s
+[   +6.2s]   before[1932]cmd-ar 475/1182 ran=0 skipped=475 rate=769.4/s elapsed=1s
+[   +6.2s]   before[1932]cmd-ar 500/1182 ran=0 skipped=500 rate=788.8/s elapsed=1s
+[   +6.2s]   before[1932]cmd-ar 525/1182 ran=0 skipped=525 rate=811.6/s elapsed=1s
+[   +6.2s]   before[1932]cmd-ar 550/1182 ran=0 skipped=550 rate=823.5/s elapsed=1s
+[   +6.3s]   before[1932]cmd-ar 575/1182 ran=0 skipped=575 rate=842.1/s elapsed=1s
+[   +6.3s]   before[1932]cmd-ar 600/1182 ran=0 skipped=600 rate=856.1/s elapsed=1s
+[   +6.3s]   before[1932]cmd-ar 625/1182 ran=0 skipped=625 rate=871.4/s elapsed=1s
+[   +6.3s]   before[1932]cmd-ar 650/1182 ran=0 skipped=650 rate=862.4/s elapsed=1s
+[   +6.4s]   before[1932]cmd-ar 675/1182 ran=0 skipped=675 rate=866.2/s elapsed=1s
+[   +6.4s]   before[1932]cmd-ar 700/1182 ran=0 skipped=700 rate=869.6/s elapsed=1s
+[   +6.4s]   before[1932]cmd-ar 725/1182 ran=0 skipped=725 rate=886.6/s elapsed=1s
+[   +6.4s]   before[1932]cmd-ar 750/1182 ran=0 skipped=750 rate=884.8/s elapsed=1s
+[   +6.4s]   before[1932]cmd-ar 775/1182 ran=0 skipped=775 rate=896.3/s elapsed=1s
+[   +6.5s]   before[1932]cmd-ar 800/1182 ran=0 skipped=800 rate=907.4/s elapsed=1s
+[   +6.5s]   before[1932]cmd-ar 825/1182 ran=0 skipped=825 rate=920.1/s elapsed=1s
+[   +6.5s]   before[1932]cmd-ar 850/1182 ran=0 skipped=850 rate=934.4/s elapsed=1s
+[   +6.5s]   before[1932]cmd-ar 875/1182 ran=0 skipped=875 rate=944.6/s elapsed=1s
+[   +6.5s]   before[1932]cmd-ar 900/1182 ran=0 skipped=900 rate=956.7/s elapsed=1s
+[   +6.5s]   before[1932]cmd-ar 925/1182 ran=0 skipped=925 rate=965.9/s elapsed=1s
+[   +6.6s]   before[1932]cmd-ar 950/1182 ran=0 skipped=950 rate=977.1/s elapsed=1s
+[   +6.6s]   before[1932]cmd-ar 975/1182 ran=0 skipped=975 rate=986.1/s elapsed=1s
+[   +6.6s]   before[1932]cmd-ar 1000/1182 ran=0 skipped=1000 rate=993.8/s elapsed=1s
+[   +6.6s]   before[1932]cmd-ar 1025/1182 ran=0 skipped=1025 rate=1004.1/s elapsed=1s
+[   +6.6s]   before[1932]cmd-ar 1050/1182 ran=0 skipped=1050 rate=1008.7/s elapsed=1s
+[   +6.6s]   before[1932]cmd-ar 1075/1182 ran=0 skipped=1075 rate=1016.4/s elapsed=1s
+[   +6.7s]   before[1932]cmd-ar 1100/1182 ran=0 skipped=1100 rate=1024.2/s elapsed=1s
+[   +6.7s]   before[1932]cmd-ar 1125/1182 ran=0 skipped=1125 rate=1032.9/s elapsed=1s
+[   +6.7s]   before[1932]cmd-ar 1150/1182 ran=0 skipped=1150 rate=1037.5/s elapsed=1s
+[   +6.7s]   before[1932]cmd-ar 1175/1182 ran=0 skipped=1175 rate=1046.6/s elapsed=1s
+[   +6.7s]   before[1932]cmd-ar 1182/1182 ran=0 skipped=1182 rate=1046.4/s elapsed=1s
+[   +6.7s] END compiles before[1932]cmd-ar ok=True ran=0 skipped=1182 elapsed=1.1s
+[   +7.7s] AR[1932] obj\deps\openssl\libopenssl.a members=1107 size=12214472 elapsed=0.9s
+[   +7.7s] OK[1932] AR members=1107 size=12214472
+[   +7.7s] BEGIN compiles before[1948]cmd-ar: 15 tasks jobs=14
+[   +7.7s]   before[1948]cmd-ar 15/15 ran=0 skipped=15 rate=1065.4/s elapsed=0s
+[   +7.7s] END compiles before[1948]cmd-ar ok=True ran=0 skipped=15 elapsed=0.0s
+[   +7.7s] AR[1948] obj\deps\zlib\libzlib.a members=15 size=119402 elapsed=0.0s
+[   +7.7s] OK[1948] AR members=15 size=119402
+[   +7.8s] BEGIN compiles before[1951]cmd-ar: 2 tasks jobs=14
+[   +7.8s]   before[1951]cmd-ar 2/2 ran=0 skipped=2 rate=142.9/s elapsed=0s
+[   +7.8s] END compiles before[1951]cmd-ar ok=True ran=0 skipped=2 elapsed=0.0s
+[   +7.8s] AR[1951] obj\deps\zlib\libzlib_data_chunk_simd.a members=2 size=30972 elapsed=0.0s
+[   +7.8s] OK[1951] AR members=2 size=30972
+[   +7.8s] BEGIN compiles before[1953]cmd-ar: 1 tasks jobs=14
+[   +7.8s]   before[1953]cmd-ar 1/1 ran=0 skipped=1 rate=165.9/s elapsed=0s
+[   +7.8s] END compiles before[1953]cmd-ar ok=True ran=0 skipped=1 elapsed=0.0s
+[   +7.8s] AR[1953] obj\deps\zlib\libzlib_adler32_simd.a members=1 size=2348 elapsed=0.0s
+[   +7.8s] OK[1953] AR members=1 size=2348
+[   +7.8s] BEGIN compiles before[1989]cmd-ar: 35 tasks jobs=14
+[   +7.9s]   before[1989]cmd-ar 25/35 ran=0 skipped=25 rate=888.4/s elapsed=0s
+[   +7.9s]   before[1989]cmd-ar 35/35 ran=0 skipped=35 rate=1056.0/s elapsed=0s
+[   +7.9s] END compiles before[1989]cmd-ar ok=True ran=0 skipped=35 elapsed=0.0s
+[   +7.9s] AR[1989] obj\deps\brotli\libbrotli.a members=35 size=1059236 elapsed=0.1s
+[   +7.9s] OK[1989] AR members=35 size=1059236
+[   +7.9s] BEGIN compiles before[2016]cmd-ar: 26 tasks jobs=14
+[   +8.0s]   before[2016]cmd-ar 25/26 ran=0 skipped=25 rate=857.5/s elapsed=0s
+[   +8.0s]   before[2016]cmd-ar 26/26 ran=0 skipped=26 rate=834.5/s elapsed=0s
+[   +8.0s] END compiles before[2016]cmd-ar ok=True ran=0 skipped=26 elapsed=0.0s
+[   +8.0s] AR[2016] obj\deps\zstd\libzstd.a members=26 size=784884 elapsed=0.0s
+[   +8.0s] OK[2016] AR members=26 size=784884
+[   +8.3s] OK[2018] target-link C:\Android\ndk\android-ndk-r30\toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe elapsed=0.3s out=openssl-cli
+[  +15.3s] OK[2020] cmd-other elapsed=7.0s :: cd ..\..\ && out\Release\node_js2c      out\Release\gen\node_javascript.cc lib config.gypi      deps\v8\tools\splaytree.mjs deps\v8\tools\codemap.mjs      deps\v8\tools\consarray.mjs deps\v8\tools\csvparser.mjs      deps\v8\tools\profile.mjs deps\v8\tools\profile_view.mjs      deps\v8\tools\logreade
+[  +15.5s] OK[2021] cmd-python elapsed=0.1s :: cd ..\..\ &&      C:\Users\ishan\AppData\Local\Programs\Python\Python312\python.exe      deps\inspector_protocol\convert_protocol_to_json.py      src\inspector\node_protocol.pdl out\Release\gen\src\node_protocol.json
+[  +16.0s] OK[2022] cmd-python elapsed=0.5s :: cd ..\..\ &&      C:\Users\ishan\AppData\Local\Programs\Python\Python312\python.exe      deps\inspector_protocol\code_generator.py --inspector_protocol_dir      deps\inspector_protocol --jinja_dir tools\inspector_protocol      --output_base out\Release\gen\src\ --config      src\inspector\node_proto
+[  +16.1s] OK[2023] cmd-python elapsed=0.1s :: cd ..\..\ &&      C:\Users\ishan\AppData\Local\Programs\Python\Python312\python.exe      deps\inspector_protocol\concatenate_protocols.py      deps\v8\include\js_protocol.pdl      out\Release\gen\src\node_protocol.json      out\Release\gen\concatenated_protocol.json
+[  +16.2s] OK[2024] cmd-python elapsed=0.1s :: cd ..\..\ &&      C:\Users\ishan\AppData\Local\Programs\Python\Python312\python.exe      tools\compress_json.py out\Release\gen\concatenated_protocol.json      out\Release\gen\v8_inspector_protocol_json.h
+[  +16.2s] BEGIN compiles before[2067]cmd-ar: 41 tasks jobs=14
+[  +16.2s]   before[2067]cmd-ar 25/41 ran=0 skipped=25 rate=511.1/s elapsed=0s
+[  +16.2s]   before[2067]cmd-ar 41/41 ran=0 skipped=41 rate=686.9/s elapsed=0s
+[  +16.2s] END compiles before[2067]cmd-ar ok=True ran=0 skipped=41 elapsed=0.1s
+[  +16.3s] AR[2067] obj.host\tools\v8_gypfiles\libv8_libbase.a members=38 size=737922 elapsed=0.1s
+[  +16.3s] OK[2067] AR members=38 size=737922
+[  +16.3s] BEGIN compiles before[2178]cmd-ar: 110 tasks jobs=14
+[  +16.3s]   before[2178]cmd-ar 25/110 ran=0 skipped=25 rate=529.3/s elapsed=0s
+[  +16.4s]   before[2178]cmd-ar 50/110 ran=0 skipped=50 rate=778.4/s elapsed=0s
+[  +16.4s]   before[2178]cmd-ar 75/110 ran=0 skipped=75 rate=923.2/s elapsed=0s
+[  +16.4s]   before[2178]cmd-ar 100/110 ran=0 skipped=100 rate=1028.4/s elapsed=0s
+[  +16.4s]   before[2178]cmd-ar 110/110 ran=0 skipped=110 rate=1045.2/s elapsed=0s
+[  +16.4s] END compiles before[2178]cmd-ar ok=True ran=0 skipped=110 elapsed=0.1s
+[  +16.5s] AR[2178] obj.host\tools\v8_gypfiles\libabseil.a members=110 size=2256782 elapsed=0.1s
+[  +16.5s] OK[2178] AR members=110 size=2256782
+[  +16.6s] OK[2180] host-link C:\LOCAL\DSHA\.build\mingw64\bin\c++.exe elapsed=0.1s out=bytecode_builtins_list_generator
+[  +16.8s] OK[2181] cmd-python elapsed=0.2s :: cd ..\..\tools\v8_gypfiles &&      C:\Users\ishan\AppData\Local\Programs\Python\Python312\python.exe      ..\..\deps\v8\tools\run.py      ..\..\out\Release\bytecode_builtins_list_generator      ..\..\out\Release\gen\generate-bytecode-output-root\builtins-generated\bytecodes-builtins-list.h
+[  +16.8s] BEGIN compiles before[2207]cmd-ar: 25 tasks jobs=14
+[  +16.8s]   before[2207]cmd-ar 25/25 ran=0 skipped=25 rate=1000.0/s elapsed=0s
+[  +16.8s] END compiles before[2207]cmd-ar ok=True ran=0 skipped=25 elapsed=0.0s
+[  +16.9s] AR[2207] obj.host\tools\v8_gypfiles\libtorque_base.a members=24 size=4951032 elapsed=0.1s
+[  +16.9s] OK[2207] AR members=24 size=4951032
+[  +17.1s] OK[2209] host-link C:\LOCAL\DSHA\.build\mingw64\bin\c++.exe elapsed=0.2s out=torque
+[  +29.7s] OK[2210] cmd-other direct elapsed=12.6s
+[  +29.7s] BEGIN compiles before[2216]touch: 1 tasks jobs=14
+[  +29.8s]   before[2216]touch 1/1 ran=0 skipped=1 rate=99.3/s elapsed=0s
+[  +29.8s] END compiles before[2216]touch ok=True ran=0 skipped=1 elapsed=0.0s
+[  +30.0s] OK[2218] host-link C:\LOCAL\DSHA\.build\mingw64\bin\c++.exe elapsed=0.2s out=gen-regexp-special-case
+[  +30.2s] OK[2219] cmd-python elapsed=0.2s :: cd ..\..\tools\v8_gypfiles &&      C:\Users\ishan\AppData\Local\Programs\Python\Python312\python.exe      ..\..\deps\v8\tools\run.py      ..\..\out\Release\gen-regexp-special-case      ..\..\out\Release\gen\src\regexp\special-case.cc
+[  +30.5s] OK[2220] cmd-python elapsed=0.3s :: cd ..\..\tools\v8_gypfiles &&      C:\Users\ishan\AppData\Local\Programs\Python\Python312\python.exe      ..\..\deps\v8\tools\gen-postmortem-metadata.py      ..\..\out\Release\gen\debug-support.cc      ..\..\out\Release\gen\torque-generated\instance-types.h      ..\..\deps\v8\src\objects\allocation-
+[  +30.5s] BEGIN compiles before[3160]touch: 931 tasks jobs=14
+[  +30.8s]   before[3160]touch 25/931 ran=0 skipped=25 rate=105.3/s elapsed=0s
+[  +30.8s]   before[3160]touch 50/931 ran=0 skipped=50 rate=208.3/s elapsed=0s
+[  +30.8s]   before[3160]touch 75/931 ran=0 skipped=75 rate=308.0/s elapsed=0s
+[  +30.8s]   before[3160]touch 100/931 ran=0 skipped=100 rate=400.8/s elapsed=0s
+[  +30.8s]   before[3160]touch 125/931 ran=0 skipped=125 rate=493.0/s elapsed=0s
+[  +30.8s]   before[3160]touch 150/931 ran=0 skipped=150 rate=584.7/s elapsed=0s
+[  +30.8s]   before[3160]touch 175/931 ran=0 skipped=175 rate=673.0/s elapsed=0s
+[  +30.8s]   before[3160]touch 200/931 ran=0 skipped=200 rate=754.6/s elapsed=0s
+[  +30.8s]   before[3160]touch 225/931 ran=0 skipped=225 rate=839.4/s elapsed=0s
+[  +30.8s]   before[3160]touch 250/931 ran=0 skipped=250 rate=917.3/s elapsed=0s
+[  +30.8s]   before[3160]touch 275/931 ran=0 skipped=275 rate=996.1/s elapsed=0s
+[  +30.8s]   before[3160]touch 300/931 ran=0 skipped=300 rate=1071.2/s elapsed=0s
+[  +30.8s]   before[3160]touch 325/931 ran=0 skipped=325 rate=1144.1/s elapsed=0s
+[  +30.8s]   before[3160]touch 350/931 ran=0 skipped=350 rate=1215.0/s elapsed=0s
+[  +30.8s]   before[3160]touch 375/931 ran=0 skipped=375 rate=1286.1/s elapsed=0s
+[  +30.8s]   before[3160]touch 400/931 ran=0 skipped=400 rate=1352.9/s elapsed=0s
+[  +30.8s]   before[3160]touch 425/931 ran=0 skipped=425 rate=1418.1/s elapsed=0s
+[  +30.8s]   before[3160]touch 450/931 ran=0 skipped=450 rate=1455.3/s elapsed=0s
+[  +30.8s]   before[3160]touch 475/931 ran=0 skipped=475 rate=1502.1/s elapsed=0s
+[  +30.8s]   before[3160]touch 500/931 ran=0 skipped=500 rate=1567.0/s elapsed=0s
+[  +30.9s]   before[3160]touch 525/931 ran=0 skipped=525 rate=1630.0/s elapsed=0s
+[  +30.9s]   before[3160]touch 550/931 ran=0 skipped=550 rate=1602.7/s elapsed=0s
+[  +30.9s]   before[3160]touch 575/931 ran=0 skipped=575 rate=1598.6/s elapsed=0s
+[  +30.9s]   before[3160]touch 600/931 ran=0 skipped=600 rate=1593.2/s elapsed=0s
+[  +30.9s]   before[3160]touch 625/931 ran=0 skipped=625 rate=1589.8/s elapsed=0s
+[  +30.9s]   before[3160]touch 650/931 ran=0 skipped=650 rate=1590.6/s elapsed=0s
+[  +31.0s]   before[3160]touch 675/931 ran=0 skipped=675 rate=1585.7/s elapsed=0s
+[  +31.0s]   before[3160]touch 700/931 ran=0 skipped=700 rate=1577.5/s elapsed=0s
+[  +31.0s]   before[3160]touch 725/931 ran=0 skipped=725 rate=1590.9/s elapsed=0s
+[  +31.0s]   before[3160]touch 750/931 ran=0 skipped=750 rate=1573.9/s elapsed=0s
+[  +31.0s]   before[3160]touch 775/931 ran=0 skipped=775 rate=1565.5/s elapsed=0s
+[  +31.0s]   before[3160]touch 800/931 ran=0 skipped=800 rate=1560.3/s elapsed=1s
+[  +31.1s]   before[3160]touch 825/931 ran=0 skipped=825 rate=1554.3/s elapsed=1s
+[  +31.1s]   before[3160]touch 850/931 ran=0 skipped=850 rate=1536.2/s elapsed=1s
+[  +31.1s]   before[3160]touch 875/931 ran=0 skipped=875 rate=1524.8/s elapsed=1s
+[  +31.1s]   before[3160]touch 900/931 ran=0 skipped=900 rate=1529.6/s elapsed=1s
+[  +31.1s]   before[3160]touch 925/931 ran=0 skipped=925 rate=1526.7/s elapsed=1s
+[  +41.0s]   before[3160]touch 931/931 ran=3 skipped=928 rate=88.6/s elapsed=11s
+[  +41.0s] END compiles before[3160]touch ok=True ran=3 skipped=928 elapsed=10.5s
+[  +44.9s] AR[3164] obj.host\tools\v8_gypfiles\libv8_base_without_compiler.a members=920 size=221319714 elapsed=3.8s
+[  +44.9s] OK[3164] AR members=920 size=221319714
+[  +44.9s] BEGIN compiles before[3166]touch: 1 tasks jobs=14
+[  +44.9s]   before[3166]touch 1/1 ran=0 skipped=1 rate=76.5/s elapsed=0s
+[  +44.9s] END compiles before[3166]touch ok=True ran=0 skipped=1 elapsed=0.0s
+[  +45.0s] AR[3167] obj.host\tools\v8_gypfiles\libv8_init.a members=1 size=284838 elapsed=0.0s
+[  +45.0s] OK[3167] AR members=1 size=284838
+[  +45.0s] BEGIN compiles before[3181]cmd-ar: 13 tasks jobs=14
+[  +45.0s]   before[3181]cmd-ar 13/13 ran=0 skipped=13 rate=781.7/s elapsed=0s
+[  +45.0s] END compiles before[3181]cmd-ar ok=True ran=0 skipped=13 elapsed=0.0s
+[  +45.0s] AR[3181] obj.host\tools\v8_gypfiles\libv8_libplatform.a members=13 size=390486 elapsed=0.1s
+[  +45.0s] OK[3181] AR members=13 size=390486
+[  +45.0s] BEGIN compiles before[3199]cmd-ar: 17 tasks jobs=14
+[  +45.1s]   before[3199]cmd-ar 17/17 ran=0 skipped=17 rate=345.6/s elapsed=0s
+[  +45.1s] END compiles before[3199]cmd-ar ok=True ran=0 skipped=17 elapsed=0.1s
+[  +45.2s] AR[3199] obj.host\tools\v8_gypfiles\libv8_zlib.a members=17 size=176872 elapsed=0.1s
+[  +45.2s] OK[3199] AR members=17 size=176872
+[  +45.2s] BEGIN compiles before[3207]cmd-ar: 7 tasks jobs=14
+[  +45.2s]   before[3207]cmd-ar 7/7 ran=0 skipped=7 rate=700.0/s elapsed=0s
+[  +45.2s] END compiles before[3207]cmd-ar ok=True ran=0 skipped=7 elapsed=0.0s
+[  +45.2s] AR[3207] obj.host\tools\v8_gypfiles\libhighway.a members=7 size=75332 elapsed=0.0s
+[  +45.2s] OK[3207] AR members=7 size=75332
+[  +45.2s] BEGIN compiles before[3388]touch: 180 tasks jobs=14
+[  +45.3s]   before[3388]touch 25/180 ran=0 skipped=25 rate=448.6/s elapsed=0s
+[  +45.3s]   before[3388]touch 50/180 ran=0 skipped=50 rate=837.1/s elapsed=0s
+[  +45.3s]   before[3388]touch 75/180 ran=0 skipped=75 rate=1195.6/s elapsed=0s
+[  +45.3s]   before[3388]touch 100/180 ran=0 skipped=100 rate=1468.6/s elapsed=0s
+[  +45.3s]   before[3388]touch 125/180 ran=0 skipped=125 rate=1733.8/s elapsed=0s
+[  +45.3s]   before[3388]touch 150/180 ran=0 skipped=150 rate=1971.2/s elapsed=0s
+[  +45.3s]   before[3388]touch 175/180 ran=0 skipped=175 rate=2184.9/s elapsed=0s
+[  +45.3s]   before[3388]touch 180/180 ran=0 skipped=180 rate=2192.5/s elapsed=0s
+[  +45.3s] END compiles before[3388]touch ok=True ran=0 skipped=180 elapsed=0.1s
+[  +47.0s] AR[3389] obj.host\tools\v8_gypfiles\libv8_compiler.a members=180 size=109172512 elapsed=1.6s
+[  +47.0s] OK[3389] AR members=180 size=109172512
+[  +47.0s] BEGIN compiles before[3684]touch: 294 tasks jobs=14
+[  +47.1s]   before[3684]touch 25/294 ran=0 skipped=25 rate=215.9/s elapsed=0s
+[  +47.1s]   before[3684]touch 50/294 ran=0 skipped=50 rate=431.7/s elapsed=0s
+[  +47.1s]   before[3684]touch 75/294 ran=0 skipped=75 rate=633.9/s elapsed=0s
+[  +47.1s]   before[3684]touch 100/294 ran=0 skipped=100 rate=804.3/s elapsed=0s
+[  +47.1s]   before[3684]touch 125/294 ran=0 skipped=125 rate=989.5/s elapsed=0s
+[  +47.1s]   before[3684]touch 150/294 ran=0 skipped=150 rate=1150.9/s elapsed=0s
+[  +47.1s]   before[3684]touch 175/294 ran=0 skipped=175 rate=1307.4/s elapsed=0s
+[  +47.1s]   before[3684]touch 200/294 ran=0 skipped=200 rate=1430.0/s elapsed=0s
+[  +47.1s]   before[3684]touch 225/294 ran=0 skipped=225 rate=1575.0/s elapsed=0s
+[  +47.1s]   before[3684]touch 250/294 ran=0 skipped=250 rate=1714.0/s elapsed=0s
+[  +47.1s]   before[3684]touch 275/294 ran=0 skipped=275 rate=1841.1/s elapsed=0s
+[  +47.1s]   before[3684]touch 294/294 ran=0 skipped=294 rate=1942.1/s elapsed=0s
+[  +47.1s] END compiles before[3684]touch ok=True ran=0 skipped=294 elapsed=0.2s
+[  +48.8s] AR[3686] obj.host\tools\v8_gypfiles\libv8_initializers.a members=294 size=118596170 elapsed=1.6s
+[  +48.8s] OK[3686] AR members=294 size=118596170
+[  +48.8s] BEGIN compiles before[3689]touch: 2 tasks jobs=14
+[  +48.8s]   before[3689]touch 2/2 ran=0 skipped=2 rate=998.3/s elapsed=0s
+[  +48.8s] END compiles before[3689]touch ok=True ran=0 skipped=2 elapsed=0.0s
+[  +48.8s] AR[3690] obj.host\tools\v8_gypfiles\libv8_initializers_slow.a members=2 size=1629786 elapsed=0.0s
+[  +48.8s] OK[3690] AR members=2 size=1629786
+[  +61.0s] OK[3693] host-link C:\LOCAL\DSHA\.build\mingw64\bin\c++.exe elapsed=12.2s out=mksnapshot
+[  +61.0s] BEGIN compiles before[3948]cmd-ar: 254 tasks jobs=14
+[  +72.0s]   before[3948]cmd-ar 25/254 ran=25 skipped=0 rate=2.3/s elapsed=11s
+[  +75.6s]   before[3948]cmd-ar 50/254 ran=50 skipped=0 rate=3.4/s elapsed=15s
+[  +79.2s]   before[3948]cmd-ar 75/254 ran=75 skipped=0 rate=4.1/s elapsed=18s
+[  +84.1s]   before[3948]cmd-ar 100/254 ran=100 skipped=0 rate=4.3/s elapsed=23s
+[  +87.8s]   before[3948]cmd-ar 125/254 ran=125 skipped=0 rate=4.7/s elapsed=27s
+[  +90.9s]   before[3948]cmd-ar 150/254 ran=150 skipped=0 rate=5.0/s elapsed=30s
+[  +94.4s]   before[3948]cmd-ar 175/254 ran=175 skipped=0 rate=5.2/s elapsed=33s
+[  +98.0s]   before[3948]cmd-ar 200/254 ran=200 skipped=0 rate=5.4/s elapsed=37s
+[ +101.0s]   before[3948]cmd-ar 225/254 ran=225 skipped=0 rate=5.6/s elapsed=40s
+[ +103.6s]   before[3948]cmd-ar 250/254 ran=250 skipped=0 rate=5.9/s elapsed=43s
+[ +104.0s]   before[3948]cmd-ar 254/254 ran=254 skipped=0 rate=5.9/s elapsed=43s
+[ +104.0s] END compiles before[3948]cmd-ar ok=True ran=254 skipped=0 elapsed=43.0s
+[ +104.2s] AR[3948] obj\tools\icu\libicui18n.a members=254 size=6475102 elapsed=0.2s
+[ +104.2s] OK[3948] AR members=254 size=6475102
+[ +104.2s] BEGIN compiles before[4172]cmd-ar: 220 tasks jobs=14
+[ +135.3s]   before[4172]cmd-ar 25/220 ran=25 skipped=0 rate=0.8/s elapsed=31s
+[ +167.7s]   before[4172]cmd-ar 50/220 ran=50 skipped=0 rate=0.8/s elapsed=63s
+[ +200.1s]   before[4172]cmd-ar 75/220 ran=75 skipped=0 rate=0.8/s elapsed=96s
+[ +226.2s]   before[4172]cmd-ar 100/220 ran=100 skipped=0 rate=0.8/s elapsed=122s
+[ +267.8s]   before[4172]cmd-ar 125/220 ran=125 skipped=0 rate=0.8/s elapsed=164s
+[ +299.9s]   before[4172]cmd-ar 150/220 ran=150 skipped=0 rate=0.8/s elapsed=196s
+[ +327.4s]   before[4172]cmd-ar 175/220 ran=175 skipped=0 rate=0.8/s elapsed=223s
+[ +333.9s]   before[4172]cmd-ar 200/220 ran=200 skipped=0 rate=0.9/s elapsed=230s
+[ +347.4s]   before[4172]cmd-ar 220/220 ran=220 skipped=0 rate=0.9/s elapsed=243s
+[ +347.4s] END compiles before[4172]cmd-ar ok=True ran=220 skipped=0 elapsed=243.1s
+[ +347.5s] AR[4172] obj\tools\v8_gypfiles\libv8_libbase.a members=40 size=499898 elapsed=0.1s
+[ +347.5s] OK[4172] AR members=40 size=499898
+[ +347.5s] BEGIN compiles before[4284]cmd-ar: 110 tasks jobs=14
+[ +351.6s]   before[4284]cmd-ar 25/110 ran=25 skipped=0 rate=6.1/s elapsed=4s
+[ +355.0s]   before[4284]cmd-ar 50/110 ran=50 skipped=0 rate=6.6/s elapsed=8s
+[ +359.0s]   before[4284]cmd-ar 75/110 ran=75 skipped=0 rate=6.5/s elapsed=12s
+[ +363.2s]   before[4284]cmd-ar 100/110 ran=100 skipped=0 rate=6.4/s elapsed=16s
+[ +364.4s]   before[4284]cmd-ar 110/110 ran=110 skipped=0 rate=6.5/s elapsed=17s
+[ +364.4s] END compiles before[4284]cmd-ar ok=True ran=110 skipped=0 elapsed=16.9s
+[ +364.5s] AR[4284] obj\tools\v8_gypfiles\libabseil.a members=110 size=1775262 elapsed=0.1s
+[ +364.5s] OK[4284] AR members=110 size=1775262
+[ +365.3s] AR[4287] obj\tools\v8_gypfiles\libv8_compiler.a members=180 size=44102290 elapsed=0.7s
+[ +365.3s] OK[4287] AR members=180 size=44102290
+[ +366.9s] OK[4290] cmd-other elapsed=1.6s :: cd ..\..\tools\v8_gypfiles && ..\..\out\Release\mksnapshot      --turbo_instruction_scheduling --stress-turbo-late-spilling      "--target_os=android" "--target_arch=x64" --startup_src      ..\..\out\Release\obj\tools\v8_gypfiles\v8_snapshot.gen\snapshot.cc      --embedded_variant Default --embedded
+[ +366.9s] BEGIN compiles before[4495]cmd-ar: 196 tasks jobs=14
+[ +380.7s]   before[4495]cmd-ar 25/196 ran=25 skipped=0 rate=1.8/s elapsed=14s
+[ +396.1s]   before[4495]cmd-ar 50/196 ran=50 skipped=0 rate=1.7/s elapsed=29s
+[ +413.3s]   before[4495]cmd-ar 75/196 ran=75 skipped=0 rate=1.6/s elapsed=46s
+[ +432.1s]   before[4495]cmd-ar 100/196 ran=100 skipped=0 rate=1.5/s elapsed=65s
+[ +447.3s]   before[4495]cmd-ar 125/196 ran=125 skipped=0 rate=1.6/s elapsed=80s
+[ +463.4s]   before[4495]cmd-ar 150/196 ran=150 skipped=0 rate=1.6/s elapsed=96s
+[ +480.0s]   before[4495]cmd-ar 175/196 ran=175 skipped=0 rate=1.5/s elapsed=113s
+[ +496.5s]   before[4495]cmd-ar 196/196 ran=196 skipped=0 rate=1.5/s elapsed=130s
+[ +496.5s] END compiles before[4495]cmd-ar ok=True ran=196 skipped=0 elapsed=129.5s
+[ +497.1s] AR[4495] obj\libnode_base.a members=195 size=47535948 elapsed=0.6s
+[ +497.1s] OK[4495] AR members=195 size=47535948
+[ +497.1s] BEGIN compiles before[4499]cmd-ar: 3 tasks jobs=14
+[ +501.8s]   before[4499]cmd-ar 3/3 ran=3 skipped=0 rate=0.6/s elapsed=5s
+[ +501.8s] END compiles before[4499]cmd-ar ok=True ran=3 skipped=0 elapsed=4.7s
+[ +501.9s] AR[4499] obj\tools\v8_gypfiles\libv8_snapshot.a members=3 size=2782450 elapsed=0.0s
+[ +501.9s] OK[4499] AR members=3 size=2782450
+[ +501.9s] BEGIN compiles before[4513]cmd-ar: 13 tasks jobs=14
+[ +506.0s]   before[4513]cmd-ar 13/13 ran=13 skipped=0 rate=3.1/s elapsed=4s
+[ +506.0s] END compiles before[4513]cmd-ar ok=True ran=13 skipped=0 elapsed=4.2s
+[ +506.1s] AR[4513] obj\tools\v8_gypfiles\libv8_libplatform.a members=13 size=254184 elapsed=0.0s
+[ +506.1s] OK[4513] AR members=13 size=254184
+[ +506.1s] BEGIN compiles before[4517]cmd-ar: 3 tasks jobs=14
+[ +508.1s]   before[4517]cmd-ar 3/3 ran=3 skipped=0 rate=1.5/s elapsed=2s
+[ +508.1s] END compiles before[4517]cmd-ar ok=True ran=3 skipped=0 elapsed=2.0s
+[ +508.2s] AR[4517] obj\deps\llhttp\libllhttp.a members=3 size=123926 elapsed=0.0s
+[ +508.2s] OK[4517] AR members=3 size=123926
+[ +508.2s] BEGIN compiles before[4609]cmd-ar: 91 tasks jobs=14
+[ +509.1s]   before[4609]cmd-ar 25/91 ran=25 skipped=0 rate=28.7/s elapsed=1s
+[ +509.7s]   before[4609]cmd-ar 50/91 ran=50 skipped=0 rate=32.7/s elapsed=2s
+[ +510.2s]   before[4609]cmd-ar 75/91 ran=75 skipped=0 rate=37.6/s elapsed=2s
+[ +510.7s]   before[4609]cmd-ar 91/91 ran=91 skipped=0 rate=36.5/s elapsed=2s
+[ +510.7s] END compiles before[4609]cmd-ar ok=True ran=91 skipped=0 elapsed=2.5s
+[ +511.2s] AR[4609] obj\deps\cares\libcares.a members=91 size=2790064 elapsed=0.5s
+[ +511.2s] OK[4609] AR members=91 size=2790064
+[ +511.2s] BEGIN compiles before[4646]cmd-ar: 36 tasks jobs=14
+[ +512.3s]   before[4646]cmd-ar 25/36 ran=25 skipped=0 rate=23.1/s elapsed=1s
+[ +512.8s]   before[4646]cmd-ar 36/36 ran=36 skipped=0 rate=22.5/s elapsed=2s
+[ +512.8s] END compiles before[4646]cmd-ar ok=True ran=36 skipped=0 elapsed=1.6s
+[ +513.1s] AR[4646] obj\deps\uv\libuv.a members=36 size=1670502 elapsed=0.3s
+[ +513.1s] OK[4646] AR members=36 size=1670502
+[ +513.1s] BEGIN compiles before[4656]cmd-ar: 9 tasks jobs=14
+[ +513.5s]   before[4656]cmd-ar 9/9 ran=9 skipped=0 rate=21.9/s elapsed=0s
+[ +513.5s] END compiles before[4656]cmd-ar ok=True ran=9 skipped=0 elapsed=0.4s
+[ +513.6s] AR[4656] obj\deps\uvwasi\libuvwasi.a members=9 size=88658 elapsed=0.1s
+[ +513.6s] OK[4656] AR members=9 size=88658
+[ +513.6s] BEGIN compiles before[4683]cmd-ar: 26 tasks jobs=14
+[ +514.2s]   before[4683]cmd-ar 25/26 ran=25 skipped=0 rate=40.7/s elapsed=1s
+[ +514.8s]   before[4683]cmd-ar 26/26 ran=26 skipped=0 rate=22.2/s elapsed=1s
+[ +514.8s] END compiles before[4683]cmd-ar ok=True ran=26 skipped=0 elapsed=1.2s
+[ +515.0s] AR[4683] obj\deps\nghttp2\libnghttp2.a members=26 size=336056 elapsed=0.2s
+[ +515.0s] OK[4683] AR members=26 size=336056
+[ +515.0s] BEGIN compiles before[4685]cmd-ar: 1 tasks jobs=14
+[ +522.1s]   before[4685]cmd-ar 1/1 ran=1 skipped=0 rate=0.1/s elapsed=7s
+[ +522.1s] END compiles before[4685]cmd-ar ok=True ran=1 skipped=0 elapsed=7.1s
+[ +522.1s] AR[4685] obj\deps\ada\libada.a members=1 size=620858 elapsed=0.0s
+[ +522.1s] OK[4685] AR members=1 size=620858
+[ +522.1s] BEGIN compiles before[4687]cmd-ar: 1 tasks jobs=14
+[ +523.4s]   before[4687]cmd-ar 1/1 ran=1 skipped=0 rate=0.8/s elapsed=1s
+[ +523.4s] END compiles before[4687]cmd-ar ok=True ran=1 skipped=0 elapsed=1.3s
+[ +523.5s] AR[4687] obj\deps\merve\libmerve.a members=1 size=74218 elapsed=0.0s
+[ +523.5s] OK[4687] AR members=1 size=74218
+[ +523.5s] BEGIN compiles before[4689]cmd-ar: 1 tasks jobs=14
+[ +527.3s]   before[4689]cmd-ar 1/1 ran=1 skipped=0 rate=0.3/s elapsed=4s
+[ +527.3s] END compiles before[4689]cmd-ar ok=True ran=1 skipped=0 elapsed=3.8s
+[ +527.3s] AR[4689] obj\deps\simdjson\libsimdjson.a members=1 size=296462 elapsed=0.0s
+[ +527.3s] OK[4689] AR members=1 size=296462
+[ +527.3s] BEGIN compiles before[4691]cmd-ar: 1 tasks jobs=14
+[ +534.1s]   before[4691]cmd-ar 1/1 ran=1 skipped=0 rate=0.1/s elapsed=7s
+[ +534.1s] END compiles before[4691]cmd-ar ok=True ran=1 skipped=0 elapsed=6.7s
+[ +534.1s] AR[4691] obj\tools\v8_gypfiles\libsimdutf.a members=1 size=830934 elapsed=0.0s
+[ +534.1s] OK[4691] AR members=1 size=830934
+[ +534.1s] BEGIN compiles before[4693]cmd-ar: 1 tasks jobs=14
+[ +566.6s]   before[4693]cmd-ar 1/1 ran=1 skipped=0 rate=0.0/s elapsed=32s
+[ +566.6s] END compiles before[4693]cmd-ar ok=True ran=1 skipped=0 elapsed=32.5s
+[ +566.6s] AR[4693] obj\deps\sqlite\libsqlite.a members=1 size=2877836 elapsed=0.0s
+[ +566.6s] OK[4693] AR members=1 size=2877836
+[ +566.6s] BEGIN compiles before[4695]cmd-ar: 1 tasks jobs=14
+[ +567.1s]   before[4695]cmd-ar 1/1 ran=1 skipped=0 rate=2.2/s elapsed=0s
+[ +567.1s] END compiles before[4695]cmd-ar ok=True ran=1 skipped=0 elapsed=0.5s
+[ +567.1s] AR[4695] obj\deps\histogram\libhistogram.a members=1 size=20698 elapsed=0.0s
+[ +567.1s] OK[4695] AR members=1 size=20698
+[ +567.1s] BEGIN compiles before[4697]cmd-ar: 1 tasks jobs=14
+[ +567.9s]   before[4697]cmd-ar 1/1 ran=1 skipped=0 rate=1.3/s elapsed=1s
+[ +567.9s] END compiles before[4697]cmd-ar ok=True ran=1 skipped=0 elapsed=0.8s
+[ +567.9s] AR[4697] obj\deps\nbytes\libnbytes.a members=1 size=9990 elapsed=0.0s
+[ +567.9s] OK[4697] AR members=1 size=9990
+[ +567.9s] BEGIN compiles before[4707]cmd-ar: 9 tasks jobs=14
+[ +571.0s]   before[4707]cmd-ar 9/9 ran=9 skipped=0 rate=2.9/s elapsed=3s
+[ +571.0s] END compiles before[4707]cmd-ar ok=True ran=9 skipped=0 elapsed=3.1s
+[ +571.0s] AR[4707] obj\deps\inspector_protocol\libcrdtp.a members=9 size=301482 elapsed=0.0s
+[ +571.0s] OK[4707] AR members=9 size=301482
+[ +571.0s] BEGIN compiles before[4709]cmd-ar: 1 tasks jobs=14
+[ +576.1s]   before[4709]cmd-ar 1/1 ran=1 skipped=0 rate=0.2/s elapsed=5s
+[ +576.1s] END compiles before[4709]cmd-ar ok=True ran=1 skipped=0 elapsed=5.0s
+[ +576.1s] AR[4709] obj\deps\ncrypto\libncrypto.a members=1 size=377966 elapsed=0.0s
+[ +576.1s] OK[4709] AR members=1 size=377966
+[ +576.1s] BEGIN compiles before[4711]cmd-ar: 1 tasks jobs=14
+[ +577.8s]   before[4711]cmd-ar 1/1 ran=1 skipped=0 rate=0.6/s elapsed=2s
+[ +577.8s] END compiles before[4711]cmd-ar ok=True ran=1 skipped=0 elapsed=1.7s
+[ +577.8s] AR[4711] obj\deps\ncrypto\libncrypto_engine.a members=1 size=6354 elapsed=0.0s
+[ +577.8s] OK[4711] AR members=1 size=6354
+[ +577.8s] BEGIN compiles before[5629]touch: 917 tasks jobs=14
+[ +613.6s]   before[5629]touch 25/917 ran=25 skipped=0 rate=0.7/s elapsed=36s
+[ +643.7s]   before[5629]touch 50/917 ran=50 skipped=0 rate=0.8/s elapsed=66s
+[ +667.5s]   before[5629]touch 75/917 ran=75 skipped=0 rate=0.8/s elapsed=90s
+[ +695.7s]   before[5629]touch 100/917 ran=100 skipped=0 rate=0.8/s elapsed=118s
+[ +716.7s]   before[5629]touch 125/917 ran=125 skipped=0 rate=0.9/s elapsed=139s
+[ +742.5s]   before[5629]touch 150/917 ran=150 skipped=0 rate=0.9/s elapsed=165s
+[ +773.5s]   before[5629]touch 175/917 ran=175 skipped=0 rate=0.9/s elapsed=196s
+[ +804.0s]   before[5629]touch 200/917 ran=200 skipped=0 rate=0.9/s elapsed=226s
+[ +833.6s]   before[5629]touch 225/917 ran=225 skipped=0 rate=0.9/s elapsed=256s
+[ +854.6s]   before[5629]touch 250/917 ran=250 skipped=0 rate=0.9/s elapsed=277s
+[ +895.2s]   before[5629]touch 275/917 ran=275 skipped=0 rate=0.9/s elapsed=317s
+[ +928.9s]   before[5629]touch 300/917 ran=300 skipped=0 rate=0.9/s elapsed=351s
+[ +957.9s]   before[5629]touch 325/917 ran=325 skipped=0 rate=0.9/s elapsed=380s
+[ +985.9s]   before[5629]touch 350/917 ran=350 skipped=0 rate=0.9/s elapsed=408s
+[+1008.8s]   before[5629]touch 375/917 ran=375 skipped=0 rate=0.9/s elapsed=431s
+[+1043.8s]   before[5629]touch 400/917 ran=400 skipped=0 rate=0.9/s elapsed=466s
+[+1068.8s]   before[5629]touch 425/917 ran=425 skipped=0 rate=0.9/s elapsed=491s
+[+1086.5s]   before[5629]touch 450/917 ran=450 skipped=0 rate=0.9/s elapsed=509s
+[+1095.3s]   before[5629]touch 475/917 ran=475 skipped=0 rate=0.9/s elapsed=518s
+[+1104.7s]   before[5629]touch 500/917 ran=500 skipped=0 rate=0.9/s elapsed=527s
+[+1127.3s]   before[5629]touch 525/917 ran=525 skipped=0 rate=1.0/s elapsed=550s
+[+1163.6s]   before[5629]touch 550/917 ran=550 skipped=0 rate=0.9/s elapsed=586s
+[+1193.1s]   before[5629]touch 575/917 ran=575 skipped=0 rate=0.9/s elapsed=615s
+[+1207.6s]   before[5629]touch 600/917 ran=600 skipped=0 rate=1.0/s elapsed=630s
+[+1209.7s]   before[5629]touch 625/917 ran=625 skipped=0 rate=1.0/s elapsed=632s
+[+1210.8s]   before[5629]touch 650/917 ran=650 skipped=0 rate=1.0/s elapsed=633s
+[+1211.8s]   before[5629]touch 675/917 ran=675 skipped=0 rate=1.1/s elapsed=634s
+[+1212.9s]   before[5629]touch 700/917 ran=700 skipped=0 rate=1.1/s elapsed=635s
+[+1213.9s]   before[5629]touch 725/917 ran=725 skipped=0 rate=1.1/s elapsed=636s
+[+1214.5s]   before[5629]touch 750/917 ran=750 skipped=0 rate=1.2/s elapsed=637s
+[+1238.7s]   before[5629]touch 775/917 ran=775 skipped=0 rate=1.2/s elapsed=661s
+[+1263.6s]   before[5629]touch 800/917 ran=800 skipped=0 rate=1.2/s elapsed=686s
+[+1281.9s]   before[5629]touch 825/917 ran=825 skipped=0 rate=1.2/s elapsed=704s
+[+1299.6s]   before[5629]touch 850/917 ran=850 skipped=0 rate=1.2/s elapsed=722s
+[+1307.8s]   before[5629]touch 875/917 ran=875 skipped=0 rate=1.2/s elapsed=730s
+[+1316.3s]   before[5629]touch 900/917 ran=900 skipped=0 rate=1.2/s elapsed=739s
+[+1327.2s]   before[5629]touch 917/917 ran=917 skipped=0 rate=1.2/s elapsed=749s
+[+1327.2s] END compiles before[5629]touch ok=True ran=917 skipped=0 elapsed=749.4s
+[+1329.6s] AR[5631] obj\tools\v8_gypfiles\libv8_base_without_compiler.a members=917 size=54584674 elapsed=2.3s
+[+1329.6s] OK[5631] AR members=917 size=54584674
+[+1329.6s] BEGIN compiles before[5649]cmd-ar: 17 tasks jobs=14
+[+1330.4s]   before[5649]cmd-ar 17/17 ran=17 skipped=0 rate=20.3/s elapsed=1s
+[+1330.4s] END compiles before[5649]cmd-ar ok=True ran=17 skipped=0 elapsed=0.8s
+[+1330.6s] AR[5649] obj\tools\v8_gypfiles\libv8_zlib.a members=17 size=165166 elapsed=0.1s
+[+1330.6s] OK[5649] AR members=17 size=165166
+[+1330.6s] BEGIN compiles before[5657]cmd-ar: 7 tasks jobs=14
+[+1336.3s]   before[5657]cmd-ar 7/7 ran=7 skipped=0 rate=1.2/s elapsed=6s
+[+1336.3s] END compiles before[5657]cmd-ar ok=True ran=7 skipped=0 elapsed=5.7s
+[+1336.3s] AR[5657] obj\tools\v8_gypfiles\libhighway.a members=7 size=69644 elapsed=0.0s
+[+1336.3s] OK[5657] AR members=7 size=69644
+[+1336.3s] BEGIN compiles before[5952]touch: 294 tasks jobs=14
+[+1382.0s]   before[5952]touch 25/294 ran=25 skipped=0 rate=0.5/s elapsed=46s
+[+1424.1s]   before[5952]touch 50/294 ran=50 skipped=0 rate=0.6/s elapsed=88s
+[+1468.5s]   before[5952]touch 75/294 ran=75 skipped=0 rate=0.6/s elapsed=132s
+[+1507.8s]   before[5952]touch 100/294 ran=100 skipped=0 rate=0.6/s elapsed=172s
+[+1548.1s]   before[5952]touch 125/294 ran=125 skipped=0 rate=0.6/s elapsed=212s
+[+1583.7s]   before[5952]touch 150/294 ran=150 skipped=0 rate=0.6/s elapsed=247s
+[+1616.0s]   before[5952]touch 175/294 ran=175 skipped=0 rate=0.6/s elapsed=280s
+[+1651.9s]   before[5952]touch 200/294 ran=200 skipped=0 rate=0.6/s elapsed=316s
+[+1687.3s]   before[5952]touch 225/294 ran=225 skipped=0 rate=0.6/s elapsed=351s
+[+1719.4s]   before[5952]touch 250/294 ran=250 skipped=0 rate=0.7/s elapsed=383s
+[+1762.0s]   before[5952]touch 275/294 ran=275 skipped=0 rate=0.6/s elapsed=426s
+[+1784.7s]   before[5952]touch 294/294 ran=294 skipped=0 rate=0.7/s elapsed=448s
+[+1784.7s] END compiles before[5952]touch ok=True ran=294 skipped=0 elapsed=448.4s
+[+1785.2s] AR[5954] obj\tools\v8_gypfiles\libv8_initializers.a members=294 size=44000972 elapsed=0.4s
+[+1785.2s] OK[5954] AR members=294 size=44000972
+[+1785.2s] BEGIN compiles before[5957]touch: 2 tasks jobs=14
+[+1802.3s]   before[5957]touch 2/2 ran=2 skipped=0 rate=0.1/s elapsed=17s
+[+1802.3s] END compiles before[5957]touch ok=True ran=2 skipped=0 elapsed=17.1s
+[+1802.3s] AR[5958] obj\tools\v8_gypfiles\libv8_initializers_slow.a members=2 size=1428910 elapsed=0.0s
+[+1802.3s] OK[5958] AR members=2 size=1428910
+[+1802.3s] RSP written C:\LOCAL\DSHA\.build-x86_64\node-src\out\Release\lib\libnode.so.rsp: 36 explicit inputs
+[+1803.9s] OK[5960] link libnode.so elapsed=1.6s out=lib\libnode.so
+[+1804.1s] LINK TOC entries=43373 soname=['0x000000000000000e (SONAME)       Library soname: [libnode.so]']
+[+1804.1s] DONE counts={'ran': 2219, 'skipped': 3612, 'rebuilt_quoted': 4365, 'failed': 0} stats={'host-compile': 2151, 'cmd-ar': 49, 'touch': 57, 'host-link': 7, 'cmd-python': 9, 'target-compile': 3680, 'cmd-other': 5, 'cmd-copy': 1, 'target-link': 1, 'sh-link': 1} elapsed=1804.1s
