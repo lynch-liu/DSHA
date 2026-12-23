@@ -279,7 +279,7 @@ Physical density: 420
 | 卡片 | 影响 |
 |---|---|
 | **S-1-EMU**（前端×WebView 功能冒烟） | **可开工**：直接使用在线 `emulator-5554`，API 35 / 1080×2400 / density420 / WebView 124.0.6367.219 为初始环境。只做模拟器口径静态、主链路、窄屏等；性能数字不作 S-6，国产 ROM/Chromium 矩阵仍须真机，不得整体宣称 S-1 完成。 |
-| **S-2-EMU**（模拟器口径起引擎） | **环境侧可开工，但需 T001-X64 第二 ABI 产物**：当前 guest 主 ABI x86_64，T001 arm64 `libnode.so` 不能当作 x86_64 原生加载验收；先由 t2 产出 x86_64 libnode/hello-addon，再按 shared task 解锁执行。翻译名单 `arm64-v8a` 未经验证，不当作捷径或结论。 |
+| **S-2-EMU**（模拟器口径起引擎） | **环境侧可开工，且不需要 T001-X64 第二 ABI**（本行写于 09:00，09:33 已被实测推翻）：`abilist` 里的 `arm64-v8a` 经 `ndk_translation` 验证可用，T001 原样 arm64 `libnode.so` 即可在模拟器起 node 并跑 N-API。证据与两个必要条件（`libc++_shared.so` 绝对路径预加载 + 宿主 `-rdynamic` 导出 `__android_log_print`）见 `spike/evidence/S-2-EMU/README.md`。剩余真活：把 `dist/engine/bin/dsh.js`（自陈为夹具）换成真引擎 dist 后测 `GET /` 含 `#root`、token、20 次启停、`checks/{node-pty,sharp,sqlite}.js`。 |
 | **T001-X64**（t2 第二 ABI） | **前置 EMU-1 Go 已满足**（功能环境真实可用）；x86_64 模拟器 API35 已运行，可供其产物后续实测。t2 本身不是本卡工作，不在本文宣称完成。 |
 | **S-5 国产 ROM 保活** | **模拟器不可替代**：google_apis 镜像无国产厂商后台策略，必须真机。 |
 | **S-6 多档体积内存 / 性能** | **模拟器不可替代**：固定虚拟硬件、固定 heap/屏幕、软件 GPU，不能代表真机档位；必须真机。 |
@@ -292,7 +292,7 @@ Physical density: 420
 | # | 事项 | 说明 / 下一步 |
 |---|---|---|
 | O1 | **`-gpu host` 硬件 GPU 能否启用** | 本次 `-gpu auto` 明确选软件渲染；若后续需要图形性能，另起实验显式 `-gpu host`（可能需要交互桌面/窗口，避免覆盖本次冷启动证据），成功前不得引用硬件 GPU。当前功能测试不等它。 |
-| O2 | **x86_64 guest 的 `arm64-v8a` 翻译名单** | `abilist` 含 `arm64-v8a` 是实测事实，但翻译层运行 arm64 `libnode.so`/hello-addon 未测；不得据此把 S-2 真机 arm64 运行期标通过，也不替代 T001-X64。 |
+| O2 | **x86_64 guest 的 `arm64-v8a` 翻译名单** | ✅ **已闭合（2026-12-23 09:33，captain 实测）**：翻译层可用 —— `libndk_translation.so` native bridge 下，T001 的 arm64 `libnode.so` 能 dlopen，`node::Start` 跑出 `24.22.3`（1.9 s），N-API addon `hello()=world`/`napi 10`，loopback `127.0.0.1:0` 监听+自请求 200。全部条件与踩坑见 **`spike/evidence/S-2-EMU/README.md`**。**边界不变**：这是「x86_64 模拟器 + 译制层」的功能口径，仍不得据此把 **arm64 真机**运行期标通过，也不能替代真机的性能/ABI 结论（见 §5.3 R4 行）。 |
 | O3 | **模拟器不能覆盖的用例** | 国产 ROM 保活/后台限制（S-5）、真机档位体积内存（S-6）、Chromium 矩阵、arm64 真机 ABI 性能与 dlopen 运行期——必须真机，R4 不因 EMU-1 Go 关闭。 |
 | O4 | **环境持久性注意** | `tools\asdk\platform-tools` 是指向用户 SDK 的 junction；`%TEMP%\emu1_emulator_fix\` 只是下载缓存；`tools\asdk.backup\emulator.partial-37.1.12` 是已弃用预览包备份；`tools\asdk\dl\` 两份原始 zip 保留勿删。若只备份/搬运 workspace，需同时保留 system-images、完整 emulator、cmdline-tools、licenses 并重建 platform-tools 依赖；AVD 在用户目录 `.android\avd\dsh_x86_64*`。 |
 | O5 | **真机路径** | 第一波结论不变：需要 ≥1 台 arm64 真机才能关闭 R4；本卡没有真机可接。 |
