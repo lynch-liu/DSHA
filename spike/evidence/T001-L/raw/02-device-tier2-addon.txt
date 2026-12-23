@@ -1,0 +1,2 @@
+ADDON_LOADED {"path":"/data/local/tmp/t001-l/engine/native/arm64-v8a/hello-addon.node","arch":"arm64","keys":["hello","version"],"called":{"hello":"world","version":"napi 10"}}
+__RC=0

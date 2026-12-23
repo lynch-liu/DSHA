@@ -478,7 +478,18 @@ class Build:
         for p in (outp,outp+'.TOC',outp+'.tmp'):
             if os.path.exists(p): os.remove(p)
         os.makedirs(os.path.dirname(outp),exist_ok=True)
-        argv=[ndkxx,'--target=%s%s' % (ROOT_ENV['TRIPLE'],ROOT_ENV['API']),'-shared','-rdynamic','-fPIC','-fPIC','-o','lib/libnode.so','-Wl,-soname=libnode.so','@lib/libnode.so.rsp']
+        # T001-L link-time fix: the baseline link left __android_log_print out of
+        # DT_NEEDED even though libnode.so imports it (R_AARCH64_JUMP_SLOT), so
+        # every device-side load needed an external liblogshim.so.  Linking -llog
+        # records liblog.so in DT_NEEDED and lets the Android linker resolve it
+        # from the system namespace.  LIBNODE_LINK_LOG=0 reproduces the old
+        # (shim-required) link for CI comparison; default is the fixed link.
+        link_log=os.environ.get('LIBNODE_LINK_LOG','1').strip().lower() not in ('0','false','off','no','')
+        argv=[ndkxx,'--target=%s%s' % (ROOT_ENV['TRIPLE'],ROOT_ENV['API']),'-shared','-rdynamic','-fPIC','-fPIC','-o','lib/libnode.so','-Wl,-soname=libnode.so']
+        if link_log:
+            argv.append('-llog')
+        argv.append('@lib/libnode.so.rsp')
+        self.log('LIBNODE_LINK_LOG=%s (-llog %s)'%(os.environ.get('LIBNODE_LINK_LOG','1'),'added' if link_log else 'skipped'))
         ok,detail=self.run_simple(idx,argv,expect=librel,timeout=2400,label='link libnode.so')
         if not ok: return False,detail
         readelf=os.path.join(ROOT_ENV['NDK'],'llvm-readelf.exe'); nm=os.path.join(ROOT_ENV['NDK'],'llvm-nm.exe')

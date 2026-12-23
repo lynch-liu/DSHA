@@ -62,6 +62,16 @@ Environment overrides: T001_WORK_DIR (must be per-ABI; defaults .build for
     APK_MIN_SDK (default 31)  application-layer minimum (manifest minSdkVersion):
                               packaging/APK-constraint only; this script never
                               uses it for compiling or linking.
+  Link/log switches (T001-L, CI 复现口径):
+    LIBNODE_LINK_LOG (default 1)  link with -llog so DT_NEEDED gains liblog.so;
+                                  device loads then need no liblogshim.so.
+                                  0 = reproduce the old baseline link (shim
+                                  required) for CI comparison.
+    LIBNODE_STRIP (default 0)     after staging, emit
+                                  prebuilts/<abi>/libnode.so.stripped
+                                  (llvm-objcopy --strip-all) for size accounting;
+                                  the staged libnode.so itself stays unstripped
+                                  for crash-stack symbolication.
 EOF
 }
 for arg in "$@"; do
@@ -166,6 +176,7 @@ if [ "$RECONFIGURE" = 1 ]; then PREP_ARGS+=(--reconfigure); fi
 [ -f "$NINJA_FILE" ] || { echo "prepare did not produce $NINJA_FILE" >&2; exit 1; }
 
 echo "== [2/4] compile + link via libnode_exec.py (direct argv; Ninja only supplied the graph) =="
+echo "    LIBNODE_LINK_LOG=${LIBNODE_LINK_LOG:-1} (1 = link -llog -> DT_NEEDED liblog.so)"
 EXEC_LOG="$WORK_DIR/t001-exec.log"
 if [ "$ABI" = x86_64 ]; then EXEC_LOG="$WORK_DIR/t001-x64-exec.log"; fi
 set +e
@@ -182,6 +193,12 @@ fi
 
 echo "== [3/4] stage libnode.so + public headers into prebuilts =="
 "$PY" "$TOOLS/stage_libnode.py" --node-src "$NODE_SRC" --prebuilts "$PREBUILTS_DIR" --abi "$ABI"
+
+if [ "${LIBNODE_STRIP:-0}" = "1" ]; then
+  echo "== [3.5/4] LIBNODE_STRIP=1: emitting stripped copy for size accounting"
+  cp "$PREBUILTS_DIR/$ABI/libnode.so" "$PREBUILTS_DIR/$ABI/libnode.so.stripped"
+  "$NDK_ROOT/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-objcopy.exe" --strip-all "$PREBUILTS_DIR/$ABI/libnode.so.stripped"
+fi
 
 if [ "$SKIP_HELLO" = 1 ]; then
   echo "[build] staging complete; hello-addon skipped explicitly"; exit 0

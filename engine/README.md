@@ -161,6 +161,37 @@ arm64 基线回归（同镜像 ndk_translation 链路）复跑全绿：`hello()=
 `version()=napi 10` / rc=0（`runtime/arm64-addon-regression.out.txt`），基线
 `libnode.so` SHA256 `0cde2414…30519c` 逐位未动。
 
+## T001-L · 链接期修复：libnode 加 `-llog`、插件强制 `-lnode`、strip 实测
+
+- **`-llog`（T001-L）**：基线 `libnode.so` 的 `DT_NEEDED` 只有
+  `libc++_shared.so / libm.so / libdl.so / libc.so`，但 `__android_log_print`
+  是未定义的 `R_AARCH64_JUMP_SLOT`，设备加载必须外挂 `liblogshim.so`。
+  `libnode_exec.py` 的 `do_shlink` 现在默认追加 `-llog`（`LIBNODE_LINK_LOG=0`
+  可复现旧链接做 CI 对照），链接后 `DT_NEEDED` 含 `liblog.so`，设备侧无需
+  shim。**NDK 目标 API 保持 26**（`ANDROID_API` 与打包层 `APK_MIN_SDK=31`
+  依旧分离）。
+- **新哈希走新目录**：重编产物不再等于 T001 原验收哈希 `0cde2414…30519c`。
+  基线三件套已移入 `prebuilts/arm64-v8a/baseline/`（`libnode.so.baseline-0cde2414`
+  等），新产物落 `prebuilts/arm64-v8a/` 并重新生成 TOC 与 SHA256SUMS.json。
+  **T001 原验收哈希已被 T001-L 取代**（修复链接依赖属产物内容变更）。
+- **strip 实测**：`LIBNODE_STRIP=1` 在 stage 后产出
+  `prebuilts/<abi>/libnode.so.stripped`（`llvm-objcopy --strip-all`）用于体积
+  账；staged `libnode.so` 本身保持未 strip，供崩溃栈解析。
+
+### Android linker 下原生插件必须声明 libnode 依赖（给后来人）
+
+原生 N-API 插件（hello-addon、M1 的 SQLite 等）链接时必须显式
+`-L<engine prebuilts dir> -lnode`，产出后 `readelf -d` 必须含
+`DT_NEEDED libnode.so`。否则插件带着未定义的 `napi_*` 导入出厂，设备侧
+dlopen 失败，R4 探针（repo@1e0e26a）原文：
+
+```
+cannot locate symbol "napi_create_function"
+```
+
+`build-addon.ps1` 已把 `-lnode` 与 `DT_NEEDED libnode.so` 断言固化进构建，
+x86_64 分支同样适用。
+
 ## 兼容边界与升级（PRD 参考）
 
 - 升级目录结构（PRD §4.1）：`files/engine/<sha16>/`（`.installed` 最后写）+

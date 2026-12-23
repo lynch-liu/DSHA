@@ -54,7 +54,14 @@ $Clang = Join-Path $NdkBin 'clang.exe'
   "--target=$TargetTriple$Api",
   '-O2', '-fPIC', '-shared',
   '-Wl,-soname,hello-addon.so',
-  "-I$Inc", '-o', $Output, $Src
+  "-I$Inc",
+  # T001-L: native plugins must declare their libnode dependency.  The
+  # Android linker does not search the app's nativeLibraryDir for undefined
+  # napi_* symbols on its own; without -lnode the addon ships with undefined
+  # imports and fails dlopen on device with
+  #   cannot locate symbol "napi_create_function" (R4 probe, repo@1e0e26a).
+  "-L$Prebuilts", '-lnode',
+  '-o', $Output, $Src
 )
 if ($LASTEXITCODE -ne 0) { Write-Error "hello-addon compile failed rc=$LASTEXITCODE"; exit 1 }
 
@@ -85,9 +92,13 @@ if ($LASTEXITCODE -ne 0) { Write-Error 'llvm-readelf failed'; exit 1 }
 $elfText = $readelfOut -join "`n"
 $isTargetAbi = $elfText -match $MachinePattern
 $hasSoname = $elfText -match 'SONAME.*\[hello-addon\.so\]'
+# T001-L: the produced addon must carry DT_NEEDED libnode.so so the Android
+# linker resolves napi_* imports from the engine's libnode at load time.
+$hasLibnodeNeeded = $elfText -match 'NEEDED.*\[libnode\.so\]'
 
 Write-Host ("hello-addon ({0}): {1} bytes, sha256 {2}" -f $ABI, (Get-Item $Output).Length, (Get-FileHash $Output -Algorithm SHA256).Hash.ToLower())
 Write-Host ("ELF {0}: {1}; DT_SONAME hello-addon.so: {2}" -f $MachineLabel, $isTargetAbi, $hasSoname)
+Write-Host ("DT_NEEDED libnode.so: {0}" -f $hasLibnodeNeeded)
 Write-Host ("export napi_register_module_v1: {0}" -f ($reg.Count -ge 1))
 Write-Host ("undefined imported N-API symbols: {0}; missing from libnode.so exports: {1}" -f $undef.Count, $missing.Count)
 $undef | ForEach-Object { Write-Host ("  U {0} -> {1}" -f $_.Name, $(if ($libNames.ContainsKey(($_.Name -replace '^_',''))) { 'libnode.so' } else { 'MISSING' })) }
@@ -101,9 +112,9 @@ if ($EvidenceDir) {
   $undef | ForEach-Object { "U {0} <- libnode.so:{1}" -f $_.Name, ($libNames.ContainsKey(($_.Name -replace '^_',''))) } | Set-Content -Encoding ASCII (Join-Path $EvidenceDir 'napi-symbol-resolution.txt')
   "libnode.so sha256: " + (Get-FileHash $Lib -Algorithm SHA256).Hash.ToLower() | Add-Content -Encoding ASCII (Join-Path $EvidenceDir 'napi-symbol-resolution.txt')
 }
-if (-not $isTargetAbi -or -not $hasSoname -or $reg.Count -lt 1 -or $undef.Count -lt 3 -or $missing.Count -ne 0) {
+if (-not $isTargetAbi -or -not $hasSoname -or -not $hasLibnodeNeeded -or $reg.Count -lt 1 -or $undef.Count -lt 3 -or $missing.Count -ne 0) {
   Write-Error 'hello-addon link-time ABI verification FAILED'
   exit 1
 }
-Write-Host "hello-addon OK: $ABI N-API addon compiled against staged headers; every imported node_api_* symbol is exported by libnode.so"
+Write-Host "hello-addon OK: $ABI N-API addon compiled against staged headers and linked -lnode (DT_NEEDED libnode.so); every imported node_api_* symbol is exported by libnode.so"
 Write-Host "runtime note: dlopen/hello execution requires an Android $ABI runtime; this script does not claim to run it on Windows"

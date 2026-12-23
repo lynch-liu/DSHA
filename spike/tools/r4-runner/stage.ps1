@@ -22,7 +22,10 @@ if ([string]::IsNullOrEmpty($RepoRoot)) {
 }
 
 $src = Join-Path $RepoRoot 'out\r4-probe\bin'
-$baseline = Join-Path $RepoRoot 'engine\prebuilts\arm64-v8a\libnode.so'
+# T001-L moved the baseline libnode.so out of the live prebuilts dir (the new
+# -llog-linked artifact replaced hash 0cde2414); keep staging the frozen
+# baseline from its preserved location.
+$baseline = Join-Path $RepoRoot 'engine\prebuilts\arm64-v8a\baseline\libnode.so.baseline-0cde2414'
 $tool = $PSScriptRoot
 $scratch = Join-Path $RepoRoot 'out\r4-runner'
 $engine = Join-Path $scratch 'dist\engine'
