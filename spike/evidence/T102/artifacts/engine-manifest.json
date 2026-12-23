@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "kind": "engine-manifest",
+  "profile": "release",
+  "releaseEligible": true,
+  "engineVersion": "0.3.0-rc.4",
+  "dshVersion": "0.3.0-rc.4",
+  "nodeVersion": "v24.22.3",
+  "nodeCommit": "e63cab040c09d43ceef8cb35508c40044614e906",
+  "abi": "arm64-v8a",
+  "nodeAbiTag": "arm64-v8a-v24.22.3",
+  "format": "engine-zip-1",
+  "keyId": "t27-local-ephemeral-not-for-release",
+  "engineSha256": "6745e2a8e246ec2192b87a37c51f38876c93e48bdf5f23563bd70a731048c6a5",
+  "engineSha16": "6745e2a8e246ec21",
+  "ledger": {
+    "candidate": "0.3.0-rc.4",
+    "base": "0.2.2-rc.5",
+    "ok": true
+  },
+  "dist": {
+    "version": "0.3.0-rc.4",
+    "sha256": "287aa4e571de298d2e14e14025e1fb4d9df9bee874c61d47edefae2789cbf5c2",
+    "sha8": "287aa4e5",
+    "artifact": "web-dist-0.3.0-rc.4-287aa4e5",
+    "upstreamCommit": "9e7a095570f6b222ea106ae229f847a584bbdad6",
+    "manifestSha256": "45a6f32efe1e7f4fecfa66a8d3cdb4e24db06feb06d6eb771497a84a86b8c001",
+    "fileCount": 14,
+    "bytes": 857748,
+    "files": [
+      {
+        "path": "apple-touch-icon.png",
+        "bytes": 19258,
+        "sha256": "30a68c6871fc3974968cd285c63c42ddc80aa0e4d37a349cb4dbe824fa52ab92"
+      },
+      {
+        "path": "assets/fonts/Montserrat-OFL.txt",
+        "bytes": 4400,
+        "sha256": "861d64229728cd65a98d119612c12769582574d1a092f0b63c8b0fd474e7065f"
+      },
+      {
+        "path": "assets/fonts/montserrat-light-Cvd2VjE_.woff2",
+        "bytes": 61548,
+        "sha256": "da25f1327eb1dcc70c193897b5d7e00d31821d9518c0a49e073ff50d97a3f10a"
+      },
+      {
+        "path": "assets/fonts/montserrat-medium-B4OyO9CN.woff2",
+        "bytes": 62148,
+        "sha256": "8a81ca6f05cb6831d5487e4b287ce5a625a718c39226b736f155900adc394166"
+      },
+      {
+        "path": "assets/fonts/montserrat-regular-DYep38cA.woff2",
+        "bytes": 62008,
+        "sha256": "0f4a15e29a9535af580a64db967929a8d6b202fad9a467be390619a591d2c4c5"
+      },
+      {
+        "path": "assets/index-C_bn-9UN.js",
+        "bytes": 459464,
+        "sha256": "94c1a28a0739df6d0dfed71b56f22777391147436543c40dc4c42c2d2d9e1028"
+      },
+      {
+        "path": "assets/index-kOaPdgKf.css",
+        "bytes": 4119,
+        "sha256": "c423db7441fcf0011d9fb8abc7068485830d21cdc74f129c52d809637bc5f088"
+      },
+      {
+        "path": "favicon-dark.svg",
+        "bytes": 3634,
+        "sha256": "dde7db781f41e7aeb4709ff5485af2bdcf7f4b4ea81b4500cfd5df44efdbd817"
+      },
+      {
+        "path": "favicon.svg",
+        "bytes": 3634,
+        "sha256": "9e983b4f649c25c6ca0623a50be1a6e705fd8f49f756638b980fa13b40575ab6"
+      },
+      {
+        "path": "icon-192.png",
+        "bytes": 23611,
+        "sha256": "1c9743b57541af97dc3ebaa88292bd681f89933917190860650b95bcffef4d1f"
+      },
+      {
+        "path": "icon-512.png",
+        "bytes": 86398,
+        "sha256": "8249e7d2dc370d9a7cfb3cd10da4c90aa33b62f8b60045d54c8e7a44e1c3e375"
+      },
+      {
+        "path": "icon-maskable-512.png",
+        "bytes": 66105,
+        "sha256": "0b80994078a417bf33370e6c4e5b6174313bbece29ce7f3e8c6dc538d6ec46eb"
+      },
+      {
+        "path": "index.html",
+        "bytes": 854,
+        "sha256": "02e28f2815b2e0796bbf49c79411c8088b28a6b26884af305434735f447f7743"
+      },
+      {
+        "path": "manifest.webmanifest",
+        "bytes": 567,
+        "sha256": "0684508930a5e3b36e43afc1dc89252a95893a3d66cdfaccb453cc675012715b"
+      }
+    ]
+  },
+  "libnode": {
+    "abi": "arm64-v8a",
+    "nodeVersion": "v24.22.3",
+    "nodeCommit": "e63cab040c09d43ceef8cb35508c40044614e906",
+    "sha256": "4673235487491a431ddc42dbd9f98503c16c50b14983194b0df944d2f47bfb5f",
+    "bytes": 138701472,
+    "tocSha256": "4c25d5d5d598213cb4e67570a986adb1d61f149bdd9f3c1721ed4c02d44788a7",
+    "tocBytes": 872774,
+    "prebuiltDigest": "fab252b891e338c2539753afc57e8ae6a59c00b1bbf749f5e68e09429ea5ff7b",
+    "listedFiles": 96,
+    "listedBytes": 280519908
+  },
+  "payload": {
+    "algorithm": "sha256",
+    "canonicalLine": "<sha256>  <bytes>  <zipPath>\\n",
+    "files": 3260,
+    "bytes": 88154452,
+    "digest": "dd62ba67246a9ae8371933d4738d8ddf2142f1bd6f5facbf65dca4964e0d98ec"
+  },
+  "archive": {
+    "name": "engine.zip",
+    "bytes": 24108644,
+    "sha256": "22ada28d0f500f2bbdb7f81a462261839db5469ab8941e4e1d8f1c802f8800bb",
+    "entries": 3260,
+    "compression": "deflate-9 (zlib level 9, memLevel 8, windowBits 15); store when deflate is not smaller",
+    "zip64": false,
+    "order": "zipPath UTF-8 bytewise ascending",
+    "mtime": "1980-01-01T00:00:00Z (DOS date 0x0021, time 0x0000)",
+    "fileMode": "0100644 (external attrs 0x81A40000)",
+    "generalPurposeFlags": "0x0800 (UTF-8)",
+    "extraFields": "none"
+  },
+  "reports": {
+    "checksums": "engine.sha256",
+    "sizeJson": "engine-size-report.json",
+    "sizeMarkdown": "engine-size-report.md"
+  }
+}

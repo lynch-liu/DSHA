@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // T14 · D-3 内嵌形态主机侧干跑：把 engine-pack 的确定性产物整理成 APK 可消费的暂存树。
+// T27 增补：--stripped-root 让 release 内嵌交付 strip 版 libnode.so（体积线要求）。
 // 只做“多 ABI 校验 + 确定性暂存 + 清单”，不建 Gradle、不签名、不声称 APK 已实测。
 //
 // 推荐装载：assets/engine/ = 首启解包的只读出厂基线；lib/<abi>/ = PackageManager 安装的原生库。
@@ -26,7 +27,7 @@ const BOOLEAN_KEYS = new Set(['release', 'dry-run-fixture', 'allow-reference-dis
 const VALUE_KEYS = new Set([
   'engine-tree', 'dist-bundle', 'ledger-report', 'expected-dsh-version', 'engine-version', 'out',
   'expect-dist-digest', 'expect-artifact-name', 'expect-upstream-commit', 'github-output',
-  'abis', 'prebuilts-root', 'runtime-libs',
+  'abis', 'prebuilts-root', 'runtime-libs', 'stripped-root',
 ])
 
 const HELP = `用法（T14 内嵌形态草案；入口 engine/build-engine.sh --layout apk-embed）
@@ -35,6 +36,7 @@ const HELP = `用法（T14 内嵌形态草案；入口 engine/build-engine.sh --
     [--abis arm64-v8a[,x86_64]]       # 规范顺序输出；默认 arm64-v8a；x86_64 需 engine/prebuilts/x86_64 就绪
     [--prebuilts-root <目录>]          # 默认 engine/prebuilts；每个 ABI 取 <root>/<abi>/SHA256SUMS.json
     [--runtime-libs <目录>]            # 含 <abi>/libc++_shared.so；未给时回退到预编译目录内同名普通文件
+    [--stripped-root <目录>]           # 含 <abi>/libnode.so.stripped（t9/t27 strip 产物）；给了则 lib/<abi>/libnode.so 用 strip 版，未给保持未 strip（干跑口径）
 
   沿用 engine-pack 的全部输入/发布语义参数（--engine-tree、--dist-bundle、--ledger-report、
   --expected-dsh-version、--engine-version、--expect-dist-digest、--expect-artifact-name、
@@ -173,6 +175,8 @@ function main() {
   if (isInside(outAbs, engineRoot)) throw err(`--engine-tree 不能位于 --out 内：${engineRoot}`)
   if (isInside(engineRoot, prebuiltsRoot)) throw err('--prebuilts-root 不能位于 --engine-tree 内')
   if (o['runtime-libs'] && isInside(engineRoot, resolve(o['runtime-libs']))) throw err('--runtime-libs 不能位于 --engine-tree 内')
+  const strippedRoot = o['stripped-root'] ? resolve(o['stripped-root']) : null
+  if (strippedRoot && isInside(engineRoot, strippedRoot)) throw err('--stripped-root 不能位于 --engine-tree 内')
 
   mkdirSync(outAbs, { recursive: true })
   removeOwnedOutputs(outAbs, abis)
@@ -191,7 +195,20 @@ function main() {
       const prebuiltDir = join(prebuiltsRoot, abi)
       if (!existsSync(prebuiltDir)) throw err(`预编译目录不存在：${prebuiltDir}（ABI ${abi} 尚未产出；该 ABI 未就绪时不得宣称支持它）`)
       const runtimeLibs = locateRuntimeLibs(abi, prebuiltDir, o['runtime-libs'])
-      const libnodeElf = elfLoadInfo(join(prebuiltDir, 'libnode.so'), abi)
+      // t27：release 内嵌必须用 strip 版 libnode.so（未 strip 138 MB 级击穿体积线）；
+      // strip 保留程序头，16 KB 对齐断言对 strip 版同样成立。--stripped-root 未给时保持旧口径（未 strip，干跑兼容）。
+      let libnodeSrc = join(prebuiltDir, 'libnode.so')
+      let libnodeVariant = 'unstripped'
+      if (strippedRoot) {
+        const sf = join(strippedRoot, abi, 'libnode.so.stripped')
+        const st = existsSync(sf) ? lstatSync(sf) : null
+        if (!st || st.isSymbolicLink() || !st.isFile() || st.size === 0) {
+          throw err(`--stripped-root 指定但 ABI ${abi} 缺少 ${sf}；release 内嵌必须交付 strip 版 libnode.so（llvm-objcopy --strip-all 产物）`)
+        }
+        libnodeSrc = sf
+        libnodeVariant = 'stripped'
+      }
+      const libnodeElf = elfLoadInfo(libnodeSrc, abi)
       // 16 KB 页对齐断言（两枚 ABI 都验）：实测 PT_LOAD.p_align 必须 ≥16384 且为 2 的幂；
       // 若 SHA256SUMS.json 记录了 elf_alignment 段（x86_64 已落盘），再与实测交叉核对。
       const recorded = readRecordedAlignment(abi, prebuiltDir)
@@ -228,7 +245,7 @@ function main() {
       const zipSha = shaFile(zipFile)
       if (zipSha !== manifest.archive.sha256 || zipBytes !== manifest.archive.bytes) throw err(`engine.zip 字节/哈希与清单不符（ABI ${abi}）`)
       if (manifest.libnode.abi !== abi) throw err(`engine-manifest libnode.abi 不符（ABI ${abi}）`)
-      runs.push({ abi, prebuiltDir, runtimeLibs, libnodeElf, recorded, workOut, manifest, zipFile, zipBytes, zipSha, packStdout: r.stdout ?? '' })
+      runs.push({ abi, prebuiltDir, runtimeLibs, libnodeSrc, libnodeVariant, libnodeElf, recorded, workOut, manifest, zipFile, zipBytes, zipSha, packStdout: r.stdout ?? '' })
     }
     const primary = runs[0]
     for (const r of runs.slice(1)) {
@@ -253,7 +270,7 @@ function main() {
     const abiRows = []
     for (const r of runs) {
       const libs = []
-      const libFiles = [{ name: 'libnode.so', src: join(r.prebuiltDir, 'libnode.so'), bytes: r.manifest.libnode.bytes, sha256: r.manifest.libnode.sha256, elf: r.libnodeElf }, ...r.runtimeLibs]
+      const libFiles = [{ name: 'libnode.so', src: r.libnodeSrc, bytes: lstatSync(r.libnodeSrc).size, sha256: shaFile(r.libnodeSrc), elf: r.libnodeElf, variant: r.libnodeVariant }, ...r.runtimeLibs]
       for (const f of libFiles) {
         const dst = join(staging, 'lib', r.abi, f.name)
         mkdirSync(dirname(dst), { recursive: true })
@@ -261,12 +278,13 @@ function main() {
         const st = lstatSync(dst)
         const sha = shaFile(dst)
         if (st.size !== f.bytes || sha !== f.sha256) throw err(`暂存后 lib/${r.abi}/${f.name} 与源清单不符`)
-        libs.push({ name: f.name, path: `lib/${r.abi}/${f.name}`, bytes: st.size, sha256: sha, role: f.name === 'libnode.so' ? 'node-runtime' : 'cxx-runtime', elf: f.elf })
+        libs.push({ name: f.name, path: `lib/${r.abi}/${f.name}`, bytes: st.size, sha256: sha, role: f.name === 'libnode.so' ? 'node-runtime' : 'cxx-runtime', elf: f.elf, ...(f.name === 'libnode.so' ? { variant: f.variant } : {}) })
       }
       libs.sort((a, b) => utf8Compare(a.path, b.path))
       abiRows.push({
         abi: r.abi,
         libs,
+        libnodeVariant: r.libnodeVariant,
         recordedAlignment: r.recorded.recorded ? {
           min: r.recorded.recorded.min, all: r.recorded.recorded.all,
           pageSize16kbAligned: r.recorded.recorded.pageSize16kbAligned, conclusion: r.recorded.recorded.conclusion,
@@ -330,6 +348,10 @@ function main() {
         assetDir: 'assets/engine',
         runtimeDir: 'files/engine/<engine.zip sha256 前 16 位>/',
         extraction: 'first-launch-copy-or-extract-then-verify-then-atomic-rename',
+      },
+      strip: {
+        policy: 'release 内嵌 lib/<abi>/libnode.so 必须为 llvm-objcopy --strip-all 产物（--stripped-root）；未 strip 原件仅用于崩溃栈解析与预编译清单核对',
+        perAbi: Object.fromEntries(abiRows.map((r) => [r.abi, r.libnodeVariant])),
       },
     }
     const manifestText = `${JSON.stringify(manifest, null, 2)}\n`

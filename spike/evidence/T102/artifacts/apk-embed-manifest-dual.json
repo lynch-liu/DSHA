@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "kind": "apk-embed-bundle",
+  "profile": "release",
+  "releaseEligible": true,
+  "engineVersion": "0.3.0-rc.4",
+  "dshVersion": "0.3.0-rc.4",
+  "nodeVersion": "v24.22.3",
+  "nodeCommit": "e63cab040c09d43ceef8cb35508c40044614e906",
+  "artifactName": "apk-embed-22ada28d0f500f2b",
+  "abis": [
+    {
+      "abi": "arm64-v8a",
+      "libs": [
+        {
+          "name": "libc++_shared.so",
+          "path": "lib/arm64-v8a/libc++_shared.so",
+          "bytes": 9485032,
+          "sha256": "7466ed097631a564ed6bff0b47768caa76bf03270d2047b5a65c03f497b824df",
+          "role": "cxx-runtime",
+          "elf": {
+            "format": "ELF64 little-endian",
+            "machine": "AArch64",
+            "machineId": 183,
+            "programHeaders": 11,
+            "ptLoadCount": 3,
+            "loadAlignments": [
+              16384,
+              16384,
+              16384
+            ],
+            "minLoadAlign": 16384,
+            "compatible16k": true,
+            "source": "PT_LOAD.p_align"
+          }
+        },
+        {
+          "name": "libnode.so",
+          "path": "lib/arm64-v8a/libnode.so",
+          "bytes": 112194968,
+          "sha256": "43c228f9ca3aadb79100aacb3aeaea2dbfd1dceef7a871be84f38b05020513c1",
+          "role": "node-runtime",
+          "elf": {
+            "format": "ELF64 little-endian",
+            "machine": "AArch64",
+            "machineId": 183,
+            "programHeaders": 9,
+            "ptLoadCount": 3,
+            "loadAlignments": [
+              16384,
+              16384,
+              16384
+            ],
+            "minLoadAlign": 16384,
+            "compatible16k": true,
+            "source": "PT_LOAD.p_align"
+          },
+          "variant": "stripped"
+        }
+      ],
+      "libnodeVariant": "stripped",
+      "recordedAlignment": {
+        "min": 16384,
+        "all": [
+          16384,
+          16384,
+          16384
+        ],
+        "pageSize16kbAligned": true,
+        "conclusion": "all PT_LOAD segments have power-of-two p_align >= 16384"
+      },
+      "recordedAlignmentNote": null,
+      "engineSha256": "6745e2a8e246ec2192b87a37c51f38876c93e48bdf5f23563bd70a731048c6a5",
+      "engineSha16": "6745e2a8e246ec21",
+      "libnode": {
+        "sha256": "4673235487491a431ddc42dbd9f98503c16c50b14983194b0df944d2f47bfb5f",
+        "bytes": 138701472,
+        "tocSha256": "4c25d5d5d598213cb4e67570a986adb1d61f149bdd9f3c1721ed4c02d44788a7",
+        "prebuiltDigest": "fab252b891e338c2539753afc57e8ae6a59c00b1bbf749f5e68e09429ea5ff7b",
+        "listedFiles": 96,
+        "listedBytes": 280519908
+      }
+    },
+    {
+      "abi": "x86_64",
+      "libs": [
+        {
+          "name": "libc++_shared.so",
+          "path": "lib/x86_64/libc++_shared.so",
+          "bytes": 9091400,
+          "sha256": "7918ebd0b8074c312d0c610205d49760b98c008026e6b817cd92103a3e12241b",
+          "role": "cxx-runtime",
+          "elf": {
+            "format": "ELF64 little-endian",
+            "machine": "x86-64",
+            "machineId": 62,
+            "programHeaders": 9,
+            "ptLoadCount": 3,
+            "loadAlignments": [
+              16384,
+              16384,
+              16384
+            ],
+            "minLoadAlign": 16384,
+            "compatible16k": true,
+            "source": "PT_LOAD.p_align"
+          }
+        },
+        {
+          "name": "libnode.so",
+          "path": "lib/x86_64/libnode.so",
+          "bytes": 116864568,
+          "sha256": "ccf4da7767ce44485f6c802c95f51532c49ba6d34a43234cea82208198a1214f",
+          "role": "node-runtime",
+          "elf": {
+            "format": "ELF64 little-endian",
+            "machine": "x86-64",
+            "machineId": 62,
+            "programHeaders": 9,
+            "ptLoadCount": 3,
+            "loadAlignments": [
+              16384,
+              16384,
+              16384
+            ],
+            "minLoadAlign": 16384,
+            "compatible16k": true,
+            "source": "PT_LOAD.p_align"
+          },
+          "variant": "stripped"
+        }
+      ],
+      "libnodeVariant": "stripped",
+      "recordedAlignment": {
+        "min": 16384,
+        "all": [
+          16384,
+          16384,
+          16384
+        ],
+        "pageSize16kbAligned": true,
+        "conclusion": "all PT_LOAD segments have power-of-two p_align >= 16384"
+      },
+      "recordedAlignmentNote": null,
+      "engineSha256": "6c9052a02aa8c7d4f0c93982130cc9c1a1a51558789e788bf87ac453dc44217d",
+      "engineSha16": "6c9052a02aa8c7d4",
+      "libnode": {
+        "sha256": "b497c3cc5e40ce914098db5fc10df5a40c89ea77e1ecd7d4d3a6975269b897d6",
+        "bytes": 140568104,
+        "tocSha256": "d25efc34aada38138a56c348241f0c81e752f19a686d7625c27af4b47181f038",
+        "prebuiltDigest": "806a69fd23d7e0d3dd0e8518971b98801ab23a8d1d6027bf606a045ae0dc7f9c",
+        "listedFiles": 93,
+        "listedBytes": 142798204
+      }
+    }
+  ],
+  "archive": {
+    "name": "assets/engine/engine.zip",
+    "bytes": 24108644,
+    "sha256": "22ada28d0f500f2bbdb7f81a462261839db5469ab8941e4e1d8f1c802f8800bb",
+    "sha16": "22ada28d0f500f2b",
+    "entries": 3260,
+    "abiIndependent": true,
+    "compression": "deflate-9 (zlib level 9, memLevel 8, windowBits 15); store when deflate is not smaller",
+    "order": "zipPath UTF-8 bytewise ascending",
+    "mtime": "1980-01-01T00:00:00Z (DOS date 0x0021, time 0x0000)",
+    "fileMode": "0100644 (external attrs 0x81A40000)",
+    "extraFields": "none"
+  },
+  "assets": {
+    "root": "assets/engine",
+    "unpackAtRuntime": true,
+    "reason": "assets 为 APK 内只读流，Node 的 fs/require 与 native addon 不能直接在 ZIP 上执行；壳首次启动流式解包并校验整树后启用。",
+    "files": [
+      {
+        "path": "assets/engine/engine-manifest.json",
+        "bytes": 4806,
+        "sha256": "0773528aad7478360bd98ed1957bc93e25a9200b265eb469a08da7f0e04446b6"
+      },
+      {
+        "path": "assets/engine/engine-size-report.json",
+        "bytes": 100146,
+        "sha256": "f9c96fdbf812c65ba9a73fac153b94a5527c8ac8030237d4db27217068333731"
+      },
+      {
+        "path": "assets/engine/engine-size-report.md",
+        "bytes": 3663,
+        "sha256": "2ec5cfc21d4a68739d1217f5b8bf9268debcf460e907ad2979d9e56898a8e6b1"
+      },
+      {
+        "path": "assets/engine/engine.sha256",
+        "bytes": 77,
+        "sha256": "6b3615f598f183c38e699266c269298d28e24f4d474c6ea9dfee8747f2cf4d83"
+      },
+      {
+        "path": "assets/engine/engine.zip",
+        "bytes": 24108644,
+        "sha256": "22ada28d0f500f2bbdb7f81a462261839db5469ab8941e4e1d8f1c802f8800bb"
+      }
+    ]
+  },
+  "pageSize16k": {
+    "policy": "每枚随 APK 交付的 .so 的每个 PT_LOAD p_align 必须 ≥16384 且为 2 的幂；不满足则本脚本 fail closed",
+    "checked": [
+      {
+        "path": "lib/arm64-v8a/libc++_shared.so",
+        "machine": "AArch64",
+        "loadAlignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "minLoadAlign": 16384,
+        "compatible16k": true
+      },
+      {
+        "path": "lib/arm64-v8a/libnode.so",
+        "machine": "AArch64",
+        "loadAlignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "minLoadAlign": 16384,
+        "compatible16k": true
+      },
+      {
+        "path": "lib/x86_64/libc++_shared.so",
+        "machine": "x86-64",
+        "loadAlignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "minLoadAlign": 16384,
+        "compatible16k": true
+      },
+      {
+        "path": "lib/x86_64/libnode.so",
+        "machine": "x86-64",
+        "loadAlignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "minLoadAlign": 16384,
+        "compatible16k": true
+      }
+    ],
+    "recordedAlignment": [
+      {
+        "abi": "arm64-v8a",
+        "libnodeMin": 16384,
+        "recordedMin": 16384,
+        "all": [
+          16384,
+          16384,
+          16384
+        ],
+        "note": ""
+      },
+      {
+        "abi": "x86_64",
+        "libnodeMin": 16384,
+        "recordedMin": 16384,
+        "all": [
+          16384,
+          16384,
+          16384
+        ],
+        "note": ""
+      }
+    ],
+    "note": "仅验证 ELF 头部/程序头对齐，不等价于真机成功 mmap 或 dlopen"
+  },
+  "install": {
+    "nativeLibs": [
+      "lib/arm64-v8a/libc++_shared.so",
+      "lib/arm64-v8a/libnode.so",
+      "lib/x86_64/libc++_shared.so",
+      "lib/x86_64/libnode.so"
+    ],
+    "assetDir": "assets/engine",
+    "runtimeDir": "files/engine/<engine.zip sha256 前 16 位>/",
+    "extraction": "first-launch-copy-or-extract-then-verify-then-atomic-rename"
+  },
+  "strip": {
+    "policy": "release 内嵌 lib/<abi>/libnode.so 必须为 llvm-objcopy --strip-all 产物（--stripped-root）；未 strip 原件仅用于崩溃栈解析与预编译清单核对",
+    "perAbi": {
+      "arm64-v8a": "stripped",
+      "x86_64": "stripped"
+    }
+  }
+}

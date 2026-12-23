@@ -1,0 +1,4427 @@
+{
+  "schemaVersion": 1,
+  "kind": "engine-size-report",
+  "profile": "release",
+  "releaseEligible": true,
+  "engineVersion": "0.3.0-rc.4",
+  "dshVersion": "0.3.0-rc.4",
+  "abi": "arm64-v8a",
+  "engineSha16": "6745e2a8e246ec21",
+  "artifact": {
+    "name": "engine.zip",
+    "bytes": 24108644,
+    "sha256": "22ada28d0f500f2bbdb7f81a462261839db5469ab8941e4e1d8f1c802f8800bb"
+  },
+  "payload": {
+    "files": 3260,
+    "bytes": 88154452,
+    "digest": "dd62ba67246a9ae8371933d4738d8ddf2142f1bd6f5facbf65dca4964e0d98ec"
+  },
+  "compression": {
+    "method": "zip deflate (zlib level 9, memLevel 8, windowBits 15)；单文件 deflate 不变小时改用 store",
+    "archiveBytes": 24108644,
+    "savedBytes": 64045808,
+    "ratio": 0.2735,
+    "savedPercent": 72.65
+  },
+  "layout": {
+    "localRecordsBytes": 23788701,
+    "centralDirectoryBytes": 319921,
+    "eocdBytes": 22,
+    "deflateEntries": 3228,
+    "storeEntries": 32
+  },
+  "slices": {
+    "frontendDist": {
+      "note": "注入的前端发布载荷（zip 内路径 node_modules/@deepseek-ai/dsh-web-frontend/dist/**）；不含 stub package.json",
+      "files": 14,
+      "rawBytes": 857748,
+      "compressedBytes": 498990,
+      "recordBytes": 500419
+    },
+    "other": {
+      "note": "引擎其余 node_modules 文件，含注入的 stub package.json",
+      "files": 3246,
+      "rawBytes": 87296704,
+      "compressedBytes": 23021950,
+      "recordBytes": 23288282
+    }
+  },
+  "packages": [
+    {
+      "name": "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+      "files": 9,
+      "rawBytes": 14319184,
+      "compressedBytes": 4908657,
+      "recordBytes": 4909657
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-primitives",
+      "files": 64,
+      "rawBytes": 4953006,
+      "compressedBytes": 842647,
+      "recordBytes": 849005
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-client-ui-forge",
+      "files": 7,
+      "rawBytes": 3219938,
+      "compressedBytes": 545442,
+      "recordBytes": 546168
+    },
+    {
+      "name": "@deepseek-ai/dsh-web-frontend",
+      "files": 15,
+      "rawBytes": 857928,
+      "compressedBytes": 499117,
+      "recordBytes": 500631
+    },
+    {
+      "name": "web-streams-polyfill",
+      "files": 18,
+      "rawBytes": 2736640,
+      "compressedBytes": 452581,
+      "recordBytes": 454074
+    },
+    {
+      "name": "fontkit",
+      "files": 6,
+      "rawBytes": 2239635,
+      "compressedBytes": 449967,
+      "recordBytes": 450361
+    },
+    {
+      "name": "@modelcontextprotocol/client",
+      "files": 23,
+      "rawBytes": 1820814,
+      "compressedBytes": 432442,
+      "recordBytes": 434568
+    },
+    {
+      "name": "@modelcontextprotocol/server",
+      "files": 25,
+      "rawBytes": 1766276,
+      "compressedBytes": 413417,
+      "recordBytes": 415729
+    },
+    {
+      "name": "@google/genai",
+      "files": 5,
+      "rawBytes": 2587773,
+      "compressedBytes": 349079,
+      "recordBytes": 349420
+    },
+    {
+      "name": "@deepseek-ai/dsh-cordis-host-runner",
+      "files": 6,
+      "rawBytes": 1543963,
+      "compressedBytes": 300262,
+      "recordBytes": 300826
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-liveshare",
+      "files": 9,
+      "rawBytes": 1268724,
+      "compressedBytes": 284641,
+      "recordBytes": 285536
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-conversation",
+      "files": 5,
+      "rawBytes": 850576,
+      "compressedBytes": 242450,
+      "recordBytes": 242923
+    },
+    {
+      "name": "openai",
+      "files": 69,
+      "rawBytes": 1055119,
+      "compressedBytes": 227155,
+      "recordBytes": 231856
+    },
+    {
+      "name": "@deepseek-ai/dsh-ptc-runtime-node",
+      "files": 7,
+      "rawBytes": 755274,
+      "compressedBytes": 198810,
+      "recordBytes": 199453
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-persistence-jsonl",
+      "files": 5,
+      "rawBytes": 766346,
+      "compressedBytes": 194408,
+      "recordBytes": 194897
+    },
+    {
+      "name": "@deepseek-ai/dsh-cua",
+      "files": 17,
+      "rawBytes": 737787,
+      "compressedBytes": 191500,
+      "recordBytes": 192855
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-schedule",
+      "files": 5,
+      "rawBytes": 681890,
+      "compressedBytes": 178123,
+      "recordBytes": 178576
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-inspector",
+      "files": 10,
+      "rawBytes": 638270,
+      "compressedBytes": 164201,
+      "recordBytes": 165180
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-chat",
+      "files": 5,
+      "rawBytes": 621394,
+      "compressedBytes": 160206,
+      "recordBytes": 160639
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-plugin-manager",
+      "files": 7,
+      "rawBytes": 598313,
+      "compressedBytes": 154941,
+      "recordBytes": 155639
+    },
+    {
+      "name": "pako",
+      "files": 12,
+      "rawBytes": 557093,
+      "compressedBytes": 151893,
+      "recordBytes": 152649
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-sidebar-terminal",
+      "files": 6,
+      "rawBytes": 567793,
+      "compressedBytes": 147617,
+      "recordBytes": 148219
+    },
+    {
+      "name": "@deepseek-ai/dsh-api-session-controller",
+      "files": 7,
+      "rawBytes": 879219,
+      "compressedBytes": 147506,
+      "recordBytes": 148190
+    },
+    {
+      "name": "@mixmark-io/domino",
+      "files": 56,
+      "rawBytes": 553952,
+      "compressedBytes": 137777,
+      "recordBytes": 142182
+    },
+    {
+      "name": "@deepseek-ai/libreoffice-kit",
+      "files": 9,
+      "rawBytes": 433087,
+      "compressedBytes": 135228,
+      "recordBytes": 135991
+    },
+    {
+      "name": "@js-temporal/polyfill",
+      "files": 6,
+      "rawBytes": 510954,
+      "compressedBytes": 134381,
+      "recordBytes": 134847
+    },
+    {
+      "name": "@deepseek-ai/dsh-exec-host",
+      "files": 5,
+      "rawBytes": 477575,
+      "compressedBytes": 131783,
+      "recordBytes": 132191
+    },
+    {
+      "name": "@agentclientprotocol/sdk",
+      "files": 39,
+      "rawBytes": 784516,
+      "compressedBytes": 128276,
+      "recordBytes": 131705
+    },
+    {
+      "name": "sharp",
+      "files": 29,
+      "rawBytes": 464022,
+      "compressedBytes": 120462,
+      "recordBytes": 122315
+    },
+    {
+      "name": "acorn",
+      "files": 6,
+      "rawBytes": 495787,
+      "compressedBytes": 121925,
+      "recordBytes": 122285
+    },
+    {
+      "name": "@deepseek-ai/dsh-api-remotes",
+      "files": 5,
+      "rawBytes": 1286221,
+      "compressedBytes": 119052,
+      "recordBytes": 119470
+    },
+    {
+      "name": "@deepseek-ai/dsh-timeline",
+      "files": 7,
+      "rawBytes": 445006,
+      "compressedBytes": 118074,
+      "recordBytes": 118638
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-react",
+      "files": 11,
+      "rawBytes": 536958,
+      "compressedBytes": 116923,
+      "recordBytes": 117977
+    },
+    {
+      "name": "@deepseek-ai/dsh-plugin-manager",
+      "files": 6,
+      "rawBytes": 527163,
+      "compressedBytes": 107852,
+      "recordBytes": 108392
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-persistence-sqlite",
+      "files": 5,
+      "rawBytes": 371687,
+      "compressedBytes": 106634,
+      "recordBytes": 107128
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-workspace",
+      "files": 5,
+      "rawBytes": 378848,
+      "compressedBytes": 104851,
+      "recordBytes": 105309
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-trajectory",
+      "files": 7,
+      "rawBytes": 437545,
+      "compressedBytes": 102810,
+      "recordBytes": 103480
+    },
+    {
+      "name": "protobufjs",
+      "files": 9,
+      "rawBytes": 428059,
+      "compressedBytes": 102764,
+      "recordBytes": 103362
+    },
+    {
+      "name": "@deepseek-ai/dsh-app-boot",
+      "files": 4,
+      "rawBytes": 333923,
+      "compressedBytes": 102090,
+      "recordBytes": 102411
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-settings-models",
+      "files": 5,
+      "rawBytes": 348606,
+      "compressedBytes": 101361,
+      "recordBytes": 101849
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-remote-connection",
+      "files": 7,
+      "rawBytes": 348698,
+      "compressedBytes": 98332,
+      "recordBytes": 99030
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-connectors",
+      "files": 8,
+      "rawBytes": 394486,
+      "compressedBytes": 95486,
+      "recordBytes": 96253
+    },
+    {
+      "name": "@deepseek-ai/dsh-llm-pi-ai",
+      "files": 5,
+      "rawBytes": 299239,
+      "compressedBytes": 95553,
+      "recordBytes": 95967
+    },
+    {
+      "name": "@deepseek-ai/dsh-subagent",
+      "files": 6,
+      "rawBytes": 346160,
+      "compressedBytes": 91172,
+      "recordBytes": 91676
+    },
+    {
+      "name": "@deepseek-ai/dsh-read-aloud",
+      "files": 6,
+      "rawBytes": 403911,
+      "compressedBytes": 90263,
+      "recordBytes": 90779
+    },
+    {
+      "name": "@anthropic-ai/sdk",
+      "files": 41,
+      "rawBytes": 365309,
+      "compressedBytes": 86693,
+      "recordBytes": 89815
+    },
+    {
+      "name": "js-yaml",
+      "files": 15,
+      "rawBytes": 385140,
+      "compressedBytes": 86534,
+      "recordBytes": 87506
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-office-frame-forwarding",
+      "files": 7,
+      "rawBytes": 486420,
+      "compressedBytes": 85511,
+      "recordBytes": 86272
+    },
+    {
+      "name": "@deepseek-ai/dsh-schedule",
+      "files": 6,
+      "rawBytes": 852692,
+      "compressedBytes": 83899,
+      "recordBytes": 84403
+    },
+    {
+      "name": "@deepseek-ai/dsh-cordis-client-runner",
+      "files": 5,
+      "rawBytes": 549590,
+      "compressedBytes": 83392,
+      "recordBytes": 83855
+    },
+    {
+      "name": "@deepseek-ai/dsh-web-app",
+      "files": 25,
+      "rawBytes": 247482,
+      "compressedBytes": 78675,
+      "recordBytes": 80933
+    },
+    {
+      "name": "fflate",
+      "files": 8,
+      "rawBytes": 309011,
+      "compressedBytes": 79225,
+      "recordBytes": 79726
+    },
+    {
+      "name": "@deepseek-ai/dsh-api-gateway",
+      "files": 6,
+      "rawBytes": 273870,
+      "compressedBytes": 77278,
+      "recordBytes": 77794
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-settings-account",
+      "files": 5,
+      "rawBytes": 242827,
+      "compressedBytes": 74278,
+      "recordBytes": 74771
+    },
+    {
+      "name": "@deepseek-ai/dsh-forge-gitlab",
+      "files": 4,
+      "rawBytes": 235464,
+      "compressedBytes": 70666,
+      "recordBytes": 71003
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-client-ui-stats",
+      "files": 5,
+      "rawBytes": 251125,
+      "compressedBytes": 69219,
+      "recordBytes": 69722
+    },
+    {
+      "name": "@deepseek-ai/dsh-plugin-market",
+      "files": 7,
+      "rawBytes": 263432,
+      "compressedBytes": 67217,
+      "recordBytes": 67839
+    },
+    {
+      "name": "@deepseek-ai/dsh-deepseek-chat-import",
+      "files": 7,
+      "rawBytes": 216671,
+      "compressedBytes": 66083,
+      "recordBytes": 66753
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-sidebar-right",
+      "files": 5,
+      "rawBytes": 212707,
+      "compressedBytes": 65433,
+      "recordBytes": 65911
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-agent-preset",
+      "files": 5,
+      "rawBytes": 197583,
+      "compressedBytes": 64317,
+      "recordBytes": 64790
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-forge-github",
+      "files": 4,
+      "rawBytes": 222494,
+      "compressedBytes": 63928,
+      "recordBytes": 64317
+    },
+    {
+      "name": "@earendil-works/pi-ai",
+      "files": 23,
+      "rawBytes": 214119,
+      "compressedBytes": 61506,
+      "recordBytes": 63423
+    },
+    {
+      "name": "@deepseek-ai/dsh-subprocess-local",
+      "files": 8,
+      "rawBytes": 190777,
+      "compressedBytes": 61658,
+      "recordBytes": 62405
+    },
+    {
+      "name": "@deepseek-ai/dsh-llm",
+      "files": 6,
+      "rawBytes": 226501,
+      "compressedBytes": 61590,
+      "recordBytes": 62064
+    },
+    {
+      "name": "@deepseek-ai/dsh-api-terminal-controller",
+      "files": 7,
+      "rawBytes": 311755,
+      "compressedBytes": 61254,
+      "recordBytes": 61945
+    },
+    {
+      "name": "@deepseek-ai/dsh-mcp-client",
+      "files": 4,
+      "rawBytes": 189186,
+      "compressedBytes": 60839,
+      "recordBytes": 61168
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-tool",
+      "files": 5,
+      "rawBytes": 224124,
+      "compressedBytes": 60515,
+      "recordBytes": 60948
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-exec-host",
+      "files": 8,
+      "rawBytes": 216995,
+      "compressedBytes": 58600,
+      "recordBytes": 59359
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-sidebar-files",
+      "files": 5,
+      "rawBytes": 187119,
+      "compressedBytes": 56948,
+      "recordBytes": 57426
+    },
+    {
+      "name": "@deepseek-ai/dsh-device-hub",
+      "files": 8,
+      "rawBytes": 213809,
+      "compressedBytes": 55716,
+      "recordBytes": 56402
+    },
+    {
+      "name": "turndown",
+      "files": 10,
+      "rawBytes": 191636,
+      "compressedBytes": 55370,
+      "recordBytes": 56070
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-modules",
+      "files": 5,
+      "rawBytes": 162965,
+      "compressedBytes": 53505,
+      "recordBytes": 53938
+    },
+    {
+      "name": "diff",
+      "files": 6,
+      "rawBytes": 194937,
+      "compressedBytes": 52543,
+      "recordBytes": 52904
+    },
+    {
+      "name": "@deepseek-ai/dsh-api-workspace-files",
+      "files": 7,
+      "rawBytes": 234303,
+      "compressedBytes": 51653,
+      "recordBytes": 52316
+    },
+    {
+      "name": "@deepseek-ai/dsh-tools",
+      "files": 6,
+      "rawBytes": 165651,
+      "compressedBytes": 50760,
+      "recordBytes": 51238
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-session-panel",
+      "files": 5,
+      "rawBytes": 169416,
+      "compressedBytes": 50141,
+      "recordBytes": 50619
+    },
+    {
+      "name": "bowser",
+      "files": 5,
+      "rawBytes": 174570,
+      "compressedBytes": 49949,
+      "recordBytes": 50243
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-session-inspector",
+      "files": 5,
+      "rawBytes": 161157,
+      "compressedBytes": 49464,
+      "recordBytes": 49977
+    },
+    {
+      "name": "@deepseek-ai/dsh-frame-forwarding",
+      "files": 7,
+      "rawBytes": 163489,
+      "compressedBytes": 48030,
+      "recordBytes": 48672
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-fs",
+      "files": 4,
+      "rawBytes": 153587,
+      "compressedBytes": 48352,
+      "recordBytes": 48669
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-client-ui-voice-input",
+      "files": 5,
+      "rawBytes": 188813,
+      "compressedBytes": 47795,
+      "recordBytes": 48328
+    },
+    {
+      "name": "bignumber.js",
+      "files": 4,
+      "rawBytes": 186771,
+      "compressedBytes": 47832,
+      "recordBytes": 48102
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-theme",
+      "files": 5,
+      "rawBytes": 166671,
+      "compressedBytes": 46857,
+      "recordBytes": 47295
+    },
+    {
+      "name": "@deepseek-ai/dsh-exec-host-ssh",
+      "files": 4,
+      "rawBytes": 142394,
+      "compressedBytes": 46510,
+      "recordBytes": 46851
+    },
+    {
+      "name": "@deepseek-ai/dsh-deepseek-account",
+      "files": 6,
+      "rawBytes": 239302,
+      "compressedBytes": 45926,
+      "recordBytes": 46478
+    },
+    {
+      "name": "@deepseek-ai/dsh-app-cast",
+      "files": 7,
+      "rawBytes": 145275,
+      "compressedBytes": 44950,
+      "recordBytes": 45536
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-format-v3-to-v4",
+      "files": 4,
+      "rawBytes": 147636,
+      "compressedBytes": 44454,
+      "recordBytes": 44835
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-settings-general",
+      "files": 5,
+      "rawBytes": 148630,
+      "compressedBytes": 44041,
+      "recordBytes": 44534
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-model-selection",
+      "files": 5,
+      "rawBytes": 145546,
+      "compressedBytes": 43886,
+      "recordBytes": 44374
+    },
+    {
+      "name": "@deepseek-ai/dsh-office-kit",
+      "files": 6,
+      "rawBytes": 145440,
+      "compressedBytes": 43651,
+      "recordBytes": 44167
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-dockkit",
+      "files": 5,
+      "rawBytes": 134717,
+      "compressedBytes": 43120,
+      "recordBytes": 43568
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-connection",
+      "files": 6,
+      "rawBytes": 129612,
+      "compressedBytes": 42914,
+      "recordBytes": 43466
+    },
+    {
+      "name": "@modelcontextprotocol/core",
+      "files": 9,
+      "rawBytes": 229898,
+      "compressedBytes": 41534,
+      "recordBytes": 42298
+    },
+    {
+      "name": "@deepseek-ai/dsh-sandbox-windows-acl",
+      "files": 6,
+      "rawBytes": 119274,
+      "compressedBytes": 41224,
+      "recordBytes": 41783
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-deliverables",
+      "files": 5,
+      "rawBytes": 140559,
+      "compressedBytes": 40408,
+      "recordBytes": 40881
+    },
+    {
+      "name": "ws",
+      "files": 19,
+      "rawBytes": 150929,
+      "compressedBytes": 39715,
+      "recordBytes": 40869
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-shortcuts",
+      "files": 5,
+      "rawBytes": 129077,
+      "compressedBytes": 40227,
+      "recordBytes": 40685
+    },
+    {
+      "name": "@earendil-works/pi-schema",
+      "files": 14,
+      "rawBytes": 139274,
+      "compressedBytes": 39316,
+      "recordBytes": 40492
+    },
+    {
+      "name": "@eslint-community/regexpp",
+      "files": 5,
+      "rawBytes": 228688,
+      "compressedBytes": 39878,
+      "recordBytes": 40268
+    },
+    {
+      "name": "smol-toml",
+      "files": 13,
+      "rawBytes": 126237,
+      "compressedBytes": 39333,
+      "recordBytes": 40190
+    },
+    {
+      "name": "@deepseek-ai/dsh-repeat-tool-reminder",
+      "files": 4,
+      "rawBytes": 125921,
+      "compressedBytes": 39327,
+      "recordBytes": 39696
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-registry-ptc",
+      "files": 4,
+      "rawBytes": 111085,
+      "compressedBytes": 38335,
+      "recordBytes": 38692
+    },
+    {
+      "name": "argparse",
+      "files": 6,
+      "rawBytes": 165582,
+      "compressedBytes": 37909,
+      "recordBytes": 38285
+    },
+    {
+      "name": "@deepseek-ai/dsh-mcp-manager",
+      "files": 7,
+      "rawBytes": 133550,
+      "compressedBytes": 37282,
+      "recordBytes": 37893
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent-loop",
+      "files": 4,
+      "rawBytes": 111814,
+      "compressedBytes": 36961,
+      "recordBytes": 37290
+    },
+    {
+      "name": "@deepseek-ai/dsh-exec-host-policy",
+      "files": 4,
+      "rawBytes": 121594,
+      "compressedBytes": 36244,
+      "recordBytes": 36597
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-commands",
+      "files": 5,
+      "rawBytes": 116980,
+      "compressedBytes": 36112,
+      "recordBytes": 36565
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent-instructions",
+      "files": 4,
+      "rawBytes": 127796,
+      "compressedBytes": 36165,
+      "recordBytes": 36526
+    },
+    {
+      "name": "@deepseek-ai/dsh-sdk-jsonrpc-server",
+      "files": 4,
+      "rawBytes": 106385,
+      "compressedBytes": 36067,
+      "recordBytes": 36428
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-user-questions",
+      "files": 5,
+      "rawBytes": 115494,
+      "compressedBytes": 35768,
+      "recordBytes": 36251
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-plugin-market",
+      "files": 5,
+      "rawBytes": 122815,
+      "compressedBytes": 35616,
+      "recordBytes": 36094
+    },
+    {
+      "name": "@deepseek-ai/dsh-goal",
+      "files": 6,
+      "rawBytes": 203781,
+      "compressedBytes": 35502,
+      "recordBytes": 35982
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-auto-resume",
+      "files": 8,
+      "rawBytes": 119117,
+      "compressedBytes": 35218,
+      "recordBytes": 35977
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-bash",
+      "files": 4,
+      "rawBytes": 105418,
+      "compressedBytes": 35290,
+      "recordBytes": 35615
+    },
+    {
+      "name": "jsbi",
+      "files": 6,
+      "rawBytes": 116228,
+      "compressedBytes": 35219,
+      "recordBytes": 35580
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-reference",
+      "files": 6,
+      "rawBytes": 132983,
+      "compressedBytes": 34764,
+      "recordBytes": 35322
+    },
+    {
+      "name": "@deepseek-ai/dsh-tmux-context",
+      "files": 4,
+      "rawBytes": 115755,
+      "compressedBytes": 34959,
+      "recordBytes": 35296
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent-team",
+      "files": 6,
+      "rawBytes": 135144,
+      "compressedBytes": 34763,
+      "recordBytes": 35279
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-store",
+      "files": 4,
+      "rawBytes": 104447,
+      "compressedBytes": 34806,
+      "recordBytes": 35147
+    },
+    {
+      "name": "@deepseek-ai/dsh-compaction-basic",
+      "files": 4,
+      "rawBytes": 103605,
+      "compressedBytes": 34053,
+      "recordBytes": 34406
+    },
+    {
+      "name": "@deepseek-ai/dsh-user-questions",
+      "files": 6,
+      "rawBytes": 156148,
+      "compressedBytes": 33377,
+      "recordBytes": 33917
+    },
+    {
+      "name": "commander",
+      "files": 9,
+      "rawBytes": 129097,
+      "compressedBytes": 33234,
+      "recordBytes": 33824
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-fs-search",
+      "files": 4,
+      "rawBytes": 99622,
+      "compressedBytes": 33358,
+      "recordBytes": 33703
+    },
+    {
+      "name": "@deepseek-ai/dsh-api-workspace-controller",
+      "files": 7,
+      "rawBytes": 197869,
+      "compressedBytes": 32121,
+      "recordBytes": 32819
+    },
+    {
+      "name": "@deepseek-ai/dsh-session",
+      "files": 4,
+      "rawBytes": 96772,
+      "compressedBytes": 32359,
+      "recordBytes": 32676
+    },
+    {
+      "name": "@deepseek-ai/dsh-plugin-recommendations",
+      "files": 6,
+      "rawBytes": 122546,
+      "compressedBytes": 32039,
+      "recordBytes": 32627
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent-preset-registry",
+      "files": 6,
+      "rawBytes": 142652,
+      "compressedBytes": 31668,
+      "recordBytes": 32250
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-log-export",
+      "files": 5,
+      "rawBytes": 92000,
+      "compressedBytes": 31692,
+      "recordBytes": 32145
+    },
+    {
+      "name": "@deepseek-ai/dsh-hmr",
+      "files": 5,
+      "rawBytes": 94695,
+      "compressedBytes": 31759,
+      "recordBytes": 32131
+    },
+    {
+      "name": "yauzl",
+      "files": 6,
+      "rawBytes": 109901,
+      "compressedBytes": 31776,
+      "recordBytes": 32126
+    },
+    {
+      "name": "@deepseek-ai/dsh-commands",
+      "files": 6,
+      "rawBytes": 130267,
+      "compressedBytes": 31293,
+      "recordBytes": 31797
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-worktree",
+      "files": 4,
+      "rawBytes": 100522,
+      "compressedBytes": 31325,
+      "recordBytes": 31698
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-web",
+      "files": 4,
+      "rawBytes": 92309,
+      "compressedBytes": 31312,
+      "recordBytes": 31633
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-subagent",
+      "files": 5,
+      "rawBytes": 95720,
+      "compressedBytes": 31000,
+      "recordBytes": 31453
+    },
+    {
+      "name": "@deepseek-ai/dsh-headless",
+      "files": 7,
+      "rawBytes": 80800,
+      "compressedBytes": 30723,
+      "recordBytes": 31308
+    },
+    {
+      "name": "@deepseek-ai/dsh-action-cards",
+      "files": 6,
+      "rawBytes": 125457,
+      "compressedBytes": 30456,
+      "recordBytes": 30984
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-slot-inspector",
+      "files": 5,
+      "rawBytes": 108562,
+      "compressedBytes": 30176,
+      "recordBytes": 30659
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-file-upload",
+      "files": 7,
+      "rawBytes": 122679,
+      "compressedBytes": 29900,
+      "recordBytes": 30556
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-attachment",
+      "files": 5,
+      "rawBytes": 96349,
+      "compressedBytes": 29707,
+      "recordBytes": 30170
+    },
+    {
+      "name": "@deepseek-ai/dsh-permission-presets",
+      "files": 6,
+      "rawBytes": 119976,
+      "compressedBytes": 29275,
+      "recordBytes": 29839
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-sidebar",
+      "files": 5,
+      "rawBytes": 88346,
+      "compressedBytes": 27988,
+      "recordBytes": 28436
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-format-v0-to-v1",
+      "files": 4,
+      "rawBytes": 118770,
+      "compressedBytes": 28003,
+      "recordBytes": 28384
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-client-ui-cot-translation",
+      "files": 7,
+      "rawBytes": 90840,
+      "compressedBytes": 27378,
+      "recordBytes": 28174
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-subagent",
+      "files": 5,
+      "rawBytes": 80797,
+      "compressedBytes": 27721,
+      "recordBytes": 28167
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent",
+      "files": 4,
+      "rawBytes": 73502,
+      "compressedBytes": 27323,
+      "recordBytes": 27632
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-forge",
+      "files": 4,
+      "rawBytes": 93263,
+      "compressedBytes": 27258,
+      "recordBytes": 27619
+    },
+    {
+      "name": "unicode-properties",
+      "files": 4,
+      "rawBytes": 50005,
+      "compressedBytes": 27078,
+      "recordBytes": 27373
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-shortcuts",
+      "files": 6,
+      "rawBytes": 81321,
+      "compressedBytes": 26678,
+      "recordBytes": 27213
+    },
+    {
+      "name": "@deepseek-ai/dsh-cua-mcp",
+      "files": 5,
+      "rawBytes": 71178,
+      "compressedBytes": 26724,
+      "recordBytes": 27125
+    },
+    {
+      "name": "@deepseek-ai/dsh-workspace",
+      "files": 4,
+      "rawBytes": 80922,
+      "compressedBytes": 26726,
+      "recordBytes": 27051
+    },
+    {
+      "name": "picomatch",
+      "files": 10,
+      "rawBytes": 93759,
+      "compressedBytes": 26321,
+      "recordBytes": 26962
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-skill",
+      "files": 5,
+      "rawBytes": 80329,
+      "compressedBytes": 26327,
+      "recordBytes": 26765
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-connector-account",
+      "files": 7,
+      "rawBytes": 100647,
+      "compressedBytes": 26000,
+      "recordBytes": 26719
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-open-in-app",
+      "files": 5,
+      "rawBytes": 77120,
+      "compressedBytes": 26209,
+      "recordBytes": 26677
+    },
+    {
+      "name": "@deepseek-ai/dsh-api-remote-access",
+      "files": 7,
+      "rawBytes": 84536,
+      "compressedBytes": 26027,
+      "recordBytes": 26676
+    },
+    {
+      "name": "@deepseek-ai/dsh-acp",
+      "files": 4,
+      "rawBytes": 82717,
+      "compressedBytes": 26352,
+      "recordBytes": 26653
+    },
+    {
+      "name": "@deepseek-ai/dsh-util-time",
+      "files": 4,
+      "rawBytes": 79676,
+      "compressedBytes": 25878,
+      "recordBytes": 26203
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-cordis",
+      "files": 5,
+      "rawBytes": 92673,
+      "compressedBytes": 25698,
+      "recordBytes": 26141
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-forge-session",
+      "files": 4,
+      "rawBytes": 76123,
+      "compressedBytes": 25593,
+      "recordBytes": 25986
+    },
+    {
+      "name": "@deepseek-ai/dsh-attachment-local",
+      "files": 4,
+      "rawBytes": 78142,
+      "compressedBytes": 25284,
+      "recordBytes": 25637
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-renderer",
+      "files": 5,
+      "rawBytes": 88376,
+      "compressedBytes": 25106,
+      "recordBytes": 25559
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-format-v2-to-v3",
+      "files": 4,
+      "rawBytes": 76177,
+      "compressedBytes": 25099,
+      "recordBytes": 25480
+    },
+    {
+      "name": "@deepseek-ai/dsh-host-open-in-app",
+      "files": 4,
+      "rawBytes": 71740,
+      "compressedBytes": 25007,
+      "recordBytes": 25360
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-read-aloud",
+      "files": 5,
+      "rawBytes": 82796,
+      "compressedBytes": 24885,
+      "recordBytes": 25348
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-locale",
+      "files": 5,
+      "rawBytes": 72471,
+      "compressedBytes": 24886,
+      "recordBytes": 25314
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-settings-web-search",
+      "files": 5,
+      "rawBytes": 73941,
+      "compressedBytes": 24757,
+      "recordBytes": 25265
+    },
+    {
+      "name": "@deepseek-ai/dsh-system-prompt",
+      "files": 4,
+      "rawBytes": 70311,
+      "compressedBytes": 24611,
+      "recordBytes": 24952
+    },
+    {
+      "name": "@deepseek-ai/dsh-typert-registry",
+      "files": 6,
+      "rawBytes": 87482,
+      "compressedBytes": 24261,
+      "recordBytes": 24801
+    },
+    {
+      "name": "node-pty",
+      "files": 16,
+      "rawBytes": 73939,
+      "compressedBytes": 23607,
+      "recordBytes": 24722
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-skill",
+      "files": 4,
+      "rawBytes": 74127,
+      "compressedBytes": 24195,
+      "recordBytes": 24524
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-sidebar-browser",
+      "files": 5,
+      "rawBytes": 70182,
+      "compressedBytes": 23903,
+      "recordBytes": 24391
+    },
+    {
+      "name": "@deepseek-ai/dsh-host-authentication-token",
+      "files": 4,
+      "rawBytes": 73872,
+      "compressedBytes": 23808,
+      "recordBytes": 24197
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-pwsh",
+      "files": 4,
+      "rawBytes": 68292,
+      "compressedBytes": 23820,
+      "recordBytes": 24145
+    },
+    {
+      "name": "@deepseek-ai/dsh",
+      "files": 11,
+      "rawBytes": 62880,
+      "compressedBytes": 23208,
+      "recordBytes": 24087
+    },
+    {
+      "name": "@deepseek-ai/dsh-workspace-changes",
+      "files": 4,
+      "rawBytes": 66594,
+      "compressedBytes": 23602,
+      "recordBytes": 23959
+    },
+    {
+      "name": "@deepseek-ai/dsh-host-webserver",
+      "files": 4,
+      "rawBytes": 59728,
+      "compressedBytes": 23428,
+      "recordBytes": 23773
+    },
+    {
+      "name": "@deepseek-ai/dsh-creation-recommendations",
+      "files": 4,
+      "rawBytes": 63129,
+      "compressedBytes": 23384,
+      "recordBytes": 23769
+    },
+    {
+      "name": "@deepseek-ai/dsh-credentials-local",
+      "files": 4,
+      "rawBytes": 63872,
+      "compressedBytes": 23338,
+      "recordBytes": 23695
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-query-sqlite",
+      "files": 4,
+      "rawBytes": 72533,
+      "compressedBytes": 23188,
+      "recordBytes": 23557
+    },
+    {
+      "name": "@deepseek-ai/dsh-token-meter",
+      "files": 4,
+      "rawBytes": 70443,
+      "compressedBytes": 23194,
+      "recordBytes": 23527
+    },
+    {
+      "name": "@deepseek-ai/dsh-web-deepseek-api",
+      "files": 4,
+      "rawBytes": 67378,
+      "compressedBytes": 23167,
+      "recordBytes": 23520
+    },
+    {
+      "name": "google-auth-library",
+      "files": 3,
+      "rawBytes": 99724,
+      "compressedBytes": 23179,
+      "recordBytes": 23396
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-projection",
+      "files": 4,
+      "rawBytes": 61031,
+      "compressedBytes": 22885,
+      "recordBytes": 23246
+    },
+    {
+      "name": "@deepseek-ai/dsh-web",
+      "files": 6,
+      "rawBytes": 67931,
+      "compressedBytes": 22749,
+      "recordBytes": 23223
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-file-actions",
+      "files": 5,
+      "rawBytes": 68991,
+      "compressedBytes": 22721,
+      "recordBytes": 23194
+    },
+    {
+      "name": "@deepseek-ai/dsh-skill-filesystem",
+      "files": 4,
+      "rawBytes": 69739,
+      "compressedBytes": 22776,
+      "recordBytes": 23129
+    },
+    {
+      "name": "@deepseek-ai/dsh-official-bundles",
+      "files": 4,
+      "rawBytes": 57278,
+      "compressedBytes": 22485,
+      "recordBytes": 22838
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-document",
+      "files": 4,
+      "rawBytes": 63411,
+      "compressedBytes": 22429,
+      "recordBytes": 22770
+    },
+    {
+      "name": "@deepseek-ai/dsh-api-settings-controller",
+      "files": 6,
+      "rawBytes": 141795,
+      "compressedBytes": 22126,
+      "recordBytes": 22720
+    },
+    {
+      "name": "@deepseek-ai/cordis",
+      "files": 5,
+      "rawBytes": 75399,
+      "compressedBytes": 22228,
+      "recordBytes": 22589
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-agent-team",
+      "files": 5,
+      "rawBytes": 61849,
+      "compressedBytes": 21966,
+      "recordBytes": 22429
+    },
+    {
+      "name": "@deepseek-ai/dsh-typert-protocol",
+      "files": 4,
+      "rawBytes": 58028,
+      "compressedBytes": 21939,
+      "recordBytes": 22288
+    },
+    {
+      "name": "@deepseek-ai/dsh-cli-account",
+      "files": 4,
+      "rawBytes": 59031,
+      "compressedBytes": 21862,
+      "recordBytes": 22195
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-reference",
+      "files": 5,
+      "rawBytes": 59109,
+      "compressedBytes": 21682,
+      "recordBytes": 22140
+    },
+    {
+      "name": "@deepseek-ai/dsh-web-search-deepseek",
+      "files": 4,
+      "rawBytes": 58686,
+      "compressedBytes": 21759,
+      "recordBytes": 22124
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-auto-review",
+      "files": 5,
+      "rawBytes": 58976,
+      "compressedBytes": 21624,
+      "recordBytes": 22110
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-settings-subagent",
+      "files": 5,
+      "rawBytes": 67865,
+      "compressedBytes": 21565,
+      "recordBytes": 22063
+    },
+    {
+      "name": "saxes",
+      "files": 3,
+      "rawBytes": 91755,
+      "compressedBytes": 21887,
+      "recordBytes": 22063
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-jobs",
+      "files": 4,
+      "rawBytes": 57391,
+      "compressedBytes": 21588,
+      "recordBytes": 21913
+    },
+    {
+      "name": "fuzzysort",
+      "files": 5,
+      "rawBytes": 74278,
+      "compressedBytes": 21583,
+      "recordBytes": 21904
+    },
+    {
+      "name": "@deepseek-ai/dsh-cua-animations",
+      "files": 5,
+      "rawBytes": 54066,
+      "compressedBytes": 21414,
+      "recordBytes": 21847
+    },
+    {
+      "name": "keyv",
+      "files": 5,
+      "rawBytes": 89132,
+      "compressedBytes": 21453,
+      "recordBytes": 21748
+    },
+    {
+      "name": "@deepseek-ai/dsh-sandbox",
+      "files": 4,
+      "rawBytes": 56873,
+      "compressedBytes": 21306,
+      "recordBytes": 21623
+    },
+    {
+      "name": "chokidar",
+      "files": 5,
+      "rawBytes": 70047,
+      "compressedBytes": 21228,
+      "recordBytes": 21534
+    },
+    {
+      "name": "@deepseek-ai/dsh-api-job-controller",
+      "files": 7,
+      "rawBytes": 92891,
+      "compressedBytes": 20789,
+      "recordBytes": 21445
+    },
+    {
+      "name": "@deepseek-ai/dsh-native-command",
+      "files": 4,
+      "rawBytes": 59255,
+      "compressedBytes": 20915,
+      "recordBytes": 21260
+    },
+    {
+      "name": "@deepseek-ai/dsh-jobs-local",
+      "files": 4,
+      "rawBytes": 56872,
+      "compressedBytes": 20906,
+      "recordBytes": 21235
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-input-trigger",
+      "files": 5,
+      "rawBytes": 62295,
+      "compressedBytes": 20660,
+      "recordBytes": 21138
+    },
+    {
+      "name": "@deepseek-ai/dsh-terminal-bash",
+      "files": 4,
+      "rawBytes": 62632,
+      "compressedBytes": 20655,
+      "recordBytes": 20996
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-layout",
+      "files": 5,
+      "rawBytes": 57948,
+      "compressedBytes": 20457,
+      "recordBytes": 20900
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-speech-to-text-sensevoice",
+      "files": 5,
+      "rawBytes": 57201,
+      "compressedBytes": 20182,
+      "recordBytes": 20735
+    },
+    {
+      "name": "@deepseek-ai/dsh-file-reference",
+      "files": 6,
+      "rawBytes": 85502,
+      "compressedBytes": 19971,
+      "recordBytes": 20511
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-settings",
+      "files": 5,
+      "rawBytes": 59211,
+      "compressedBytes": 19840,
+      "recordBytes": 20293
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-telemetry-otel",
+      "files": 4,
+      "rawBytes": 54248,
+      "compressedBytes": 19876,
+      "recordBytes": 20253
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-file-drag",
+      "files": 5,
+      "rawBytes": 59311,
+      "compressedBytes": 19705,
+      "recordBytes": 20163
+    },
+    {
+      "name": "@deepseek-ai/dsh-http-proxy",
+      "files": 4,
+      "rawBytes": 49240,
+      "compressedBytes": 19739,
+      "recordBytes": 20068
+    },
+    {
+      "name": "@deepseek-ai/dsh-message-feedback",
+      "files": 6,
+      "rawBytes": 91835,
+      "compressedBytes": 19502,
+      "recordBytes": 20054
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-plan",
+      "files": 5,
+      "rawBytes": 55381,
+      "compressedBytes": 19550,
+      "recordBytes": 19983
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-product-analytics",
+      "files": 7,
+      "rawBytes": 73954,
+      "compressedBytes": 19150,
+      "recordBytes": 19848
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-translator",
+      "files": 4,
+      "rawBytes": 61695,
+      "compressedBytes": 19376,
+      "recordBytes": 19757
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-hmr",
+      "files": 7,
+      "rawBytes": 72068,
+      "compressedBytes": 19116,
+      "recordBytes": 19716
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-permission-presets",
+      "files": 5,
+      "rawBytes": 59098,
+      "compressedBytes": 19182,
+      "recordBytes": 19685
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-session-status",
+      "files": 7,
+      "rawBytes": 61492,
+      "compressedBytes": 18807,
+      "recordBytes": 19505
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-session-query",
+      "files": 4,
+      "rawBytes": 63091,
+      "compressedBytes": 18962,
+      "recordBytes": 19323
+    },
+    {
+      "name": "tslib",
+      "files": 5,
+      "rawBytes": 65497,
+      "compressedBytes": 19016,
+      "recordBytes": 19315
+    },
+    {
+      "name": "@deepseek-ai/dsh-sandbox-local",
+      "files": 4,
+      "rawBytes": 49711,
+      "compressedBytes": 18872,
+      "recordBytes": 19213
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-creation-recommendations",
+      "files": 5,
+      "rawBytes": 49775,
+      "compressedBytes": 18560,
+      "recordBytes": 19093
+    },
+    {
+      "name": "@deepseek-ai/dsh-plan-mode",
+      "files": 4,
+      "rawBytes": 49362,
+      "compressedBytes": 18448,
+      "recordBytes": 18773
+    },
+    {
+      "name": "@deepseek-ai/dsh-terminal-panel",
+      "files": 4,
+      "rawBytes": 51148,
+      "compressedBytes": 18166,
+      "recordBytes": 18511
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-todo",
+      "files": 4,
+      "rawBytes": 46172,
+      "compressedBytes": 18163,
+      "recordBytes": 18488
+    },
+    {
+      "name": "@deepseek-ai/dsh-web-fetch-http",
+      "files": 4,
+      "rawBytes": 44393,
+      "compressedBytes": 17968,
+      "recordBytes": 18313
+    },
+    {
+      "name": "@deepseek-ai/dsh-base",
+      "files": 5,
+      "rawBytes": 49621,
+      "compressedBytes": 17657,
+      "recordBytes": 18043
+    },
+    {
+      "name": "@earendil-works/pi-telemetry",
+      "files": 7,
+      "rawBytes": 53832,
+      "compressedBytes": 17440,
+      "recordBytes": 18033
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-message-feedback",
+      "files": 5,
+      "rawBytes": 47178,
+      "compressedBytes": 17229,
+      "recordBytes": 17722
+    },
+    {
+      "name": "@deepseek-ai/dsh-upstream-skills",
+      "files": 4,
+      "rawBytes": 44722,
+      "compressedBytes": 17360,
+      "recordBytes": 17709
+    },
+    {
+      "name": "fast-uri",
+      "files": 7,
+      "rawBytes": 66123,
+      "compressedBytes": 17126,
+      "recordBytes": 17568
+    },
+    {
+      "name": "@deepseek-ai/dsh-skill",
+      "files": 4,
+      "rawBytes": 48822,
+      "compressedBytes": 17122,
+      "recordBytes": 17431
+    },
+    {
+      "name": "undici",
+      "files": 7,
+      "rawBytes": 56073,
+      "compressedBytes": 16947,
+      "recordBytes": 17385
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-title",
+      "files": 4,
+      "rawBytes": 50454,
+      "compressedBytes": 16991,
+      "recordBytes": 17332
+    },
+    {
+      "name": "@deepseek-ai/dsh-util-values",
+      "files": 4,
+      "rawBytes": 49450,
+      "compressedBytes": 16994,
+      "recordBytes": 17327
+    },
+    {
+      "name": "@deepseek-ai/dsh-otel",
+      "files": 4,
+      "rawBytes": 47291,
+      "compressedBytes": 16696,
+      "recordBytes": 17001
+    },
+    {
+      "name": "long",
+      "files": 4,
+      "rawBytes": 68165,
+      "compressedBytes": 16770,
+      "recordBytes": 16998
+    },
+    {
+      "name": "sherpa-onnx-node",
+      "files": 19,
+      "rawBytes": 61221,
+      "compressedBytes": 15514,
+      "recordBytes": 16997
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-projection-cache",
+      "files": 4,
+      "rawBytes": 41736,
+      "compressedBytes": 16593,
+      "recordBytes": 16978
+    },
+    {
+      "name": "@deepseek-ai/dsh-pwsh-local",
+      "files": 4,
+      "rawBytes": 40385,
+      "compressedBytes": 16543,
+      "recordBytes": 16872
+    },
+    {
+      "name": "@deepseek-ai/dsh-util-file-operations",
+      "files": 4,
+      "rawBytes": 50692,
+      "compressedBytes": 16490,
+      "recordBytes": 16859
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-subagent-control",
+      "files": 4,
+      "rawBytes": 43224,
+      "compressedBytes": 16469,
+      "recordBytes": 16842
+    },
+    {
+      "name": "ajv",
+      "files": 9,
+      "rawBytes": 57257,
+      "compressedBytes": 16225,
+      "recordBytes": 16752
+    },
+    {
+      "name": "@deepseek-ai/cordis-plugin-loader",
+      "files": 4,
+      "rawBytes": 49788,
+      "compressedBytes": 16369,
+      "recordBytes": 16717
+    },
+    {
+      "name": "@deepseek-ai/dsh-storage-json",
+      "files": 4,
+      "rawBytes": 45871,
+      "compressedBytes": 16340,
+      "recordBytes": 16677
+    },
+    {
+      "name": "@deepseek-ai/dsh-fs-local",
+      "files": 4,
+      "rawBytes": 40494,
+      "compressedBytes": 16343,
+      "recordBytes": 16664
+    },
+    {
+      "name": "@deepseek-ai/dsh-subprocess",
+      "files": 5,
+      "rawBytes": 36403,
+      "compressedBytes": 16001,
+      "recordBytes": 16415
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-pwsh-persistent",
+      "files": 4,
+      "rawBytes": 45059,
+      "compressedBytes": 16005,
+      "recordBytes": 16374
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-goal",
+      "files": 4,
+      "rawBytes": 43203,
+      "compressedBytes": 15887,
+      "recordBytes": 16212
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-plugin-recommendations",
+      "files": 5,
+      "rawBytes": 43270,
+      "compressedBytes": 15630,
+      "recordBytes": 16153
+    },
+    {
+      "name": "@deepseek-ai/dsh-fs-patch",
+      "files": 5,
+      "rawBytes": 38772,
+      "compressedBytes": 15699,
+      "recordBytes": 16096
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-liveshare-protocol",
+      "files": 4,
+      "rawBytes": 44966,
+      "compressedBytes": 15620,
+      "recordBytes": 16033
+    },
+    {
+      "name": "@deepseek-ai/schemastery",
+      "files": 5,
+      "rawBytes": 58505,
+      "compressedBytes": 15569,
+      "recordBytes": 15963
+    },
+    {
+      "name": "@deepseek-ai/dsh-sdk-app",
+      "files": 5,
+      "rawBytes": 36634,
+      "compressedBytes": 15556,
+      "recordBytes": 15957
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-schedule",
+      "files": 4,
+      "rawBytes": 44495,
+      "compressedBytes": 15554,
+      "recordBytes": 15895
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-log-deepseek",
+      "files": 4,
+      "rawBytes": 39505,
+      "compressedBytes": 15521,
+      "recordBytes": 15890
+    },
+    {
+      "name": "@deepseek-ai/dsh-spill-local",
+      "files": 4,
+      "rawBytes": 40013,
+      "compressedBytes": 15542,
+      "recordBytes": 15875
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-context-menu",
+      "files": 5,
+      "rawBytes": 37917,
+      "compressedBytes": 15383,
+      "recordBytes": 15856
+    },
+    {
+      "name": "@deepseek-ai/dsh-host-directory-picker-native",
+      "files": 5,
+      "rawBytes": 38339,
+      "compressedBytes": 15324,
+      "recordBytes": 15828
+    },
+    {
+      "name": "@deepseek-ai/dsh-win32-process",
+      "files": 4,
+      "rawBytes": 44854,
+      "compressedBytes": 15452,
+      "recordBytes": 15793
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-directory-picker-browse",
+      "files": 5,
+      "rawBytes": 48262,
+      "compressedBytes": 15115,
+      "recordBytes": 15643
+    },
+    {
+      "name": "@deepseek-ai/dsh-file-reference-local",
+      "files": 4,
+      "rawBytes": 40809,
+      "compressedBytes": 15201,
+      "recordBytes": 15570
+    },
+    {
+      "name": "@deepseek-ai/dsh-credentials",
+      "files": 4,
+      "rawBytes": 37716,
+      "compressedBytes": 15157,
+      "recordBytes": 15490
+    },
+    {
+      "name": "@deepseek-ai/dsh-storage-domain",
+      "files": 4,
+      "rawBytes": 38218,
+      "compressedBytes": 15001,
+      "recordBytes": 15346
+    },
+    {
+      "name": "@deepseek-ai/dsh-sandbox-policy",
+      "files": 4,
+      "rawBytes": 38501,
+      "compressedBytes": 14916,
+      "recordBytes": 15261
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-bash-persistent",
+      "files": 4,
+      "rawBytes": 40851,
+      "compressedBytes": 14743,
+      "recordBytes": 15112
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-format-v1-to-v2",
+      "files": 4,
+      "rawBytes": 49977,
+      "compressedBytes": 14722,
+      "recordBytes": 15103
+    },
+    {
+      "name": "@deepseek-ai/dsh-command-feedback",
+      "files": 6,
+      "rawBytes": 42474,
+      "compressedBytes": 14543,
+      "recordBytes": 15095
+    },
+    {
+      "name": "@deepseek-ai/dsh-llm-deepseek-account",
+      "files": 4,
+      "rawBytes": 36038,
+      "compressedBytes": 14650,
+      "recordBytes": 15019
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-terminal",
+      "files": 4,
+      "rawBytes": 42431,
+      "compressedBytes": 14528,
+      "recordBytes": 14869
+    },
+    {
+      "name": "http-cache-semantics",
+      "files": 4,
+      "rawBytes": 49973,
+      "compressedBytes": 14364,
+      "recordBytes": 14656
+    },
+    {
+      "name": "@deepseek-ai/dsh-host-directory-picker-auto",
+      "files": 5,
+      "rawBytes": 34365,
+      "compressedBytes": 13988,
+      "recordBytes": 14481
+    },
+    {
+      "name": "@deepseek-ai/dsh-authorization",
+      "files": 4,
+      "rawBytes": 34306,
+      "compressedBytes": 14065,
+      "recordBytes": 14406
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-agent-team",
+      "files": 4,
+      "rawBytes": 36739,
+      "compressedBytes": 14004,
+      "recordBytes": 14353
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-api-speech-to-text",
+      "files": 6,
+      "rawBytes": 95011,
+      "compressedBytes": 13710,
+      "recordBytes": 14352
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-jobs",
+      "files": 5,
+      "rawBytes": 35223,
+      "compressedBytes": 13538,
+      "recordBytes": 13971
+    },
+    {
+      "name": "@deepseek-ai/dsh-host-plugin-inventory",
+      "files": 6,
+      "rawBytes": 35492,
+      "compressedBytes": 13370,
+      "recordBytes": 13952
+    },
+    {
+      "name": "tar",
+      "files": 2,
+      "rawBytes": 60188,
+      "compressedBytes": 13801,
+      "recordBytes": 13916
+    },
+    {
+      "name": "@deepseek-ai/dsh-exec-host-ssh-config",
+      "files": 4,
+      "rawBytes": 35303,
+      "compressedBytes": 13530,
+      "recordBytes": 13899
+    },
+    {
+      "name": "ipaddr.js",
+      "files": 4,
+      "rawBytes": 61171,
+      "compressedBytes": 13507,
+      "recordBytes": 13760
+    },
+    {
+      "name": "@deepseek-ai/dsh-sdk-preset",
+      "files": 6,
+      "rawBytes": 35587,
+      "compressedBytes": 13220,
+      "recordBytes": 13731
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-action-cards",
+      "files": 5,
+      "rawBytes": 31929,
+      "compressedBytes": 13135,
+      "recordBytes": 13608
+    },
+    {
+      "name": "ssh-config",
+      "files": 8,
+      "rawBytes": 49866,
+      "compressedBytes": 12765,
+      "recordBytes": 13307
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-slots",
+      "files": 5,
+      "rawBytes": 33592,
+      "compressedBytes": 12866,
+      "recordBytes": 13304
+    },
+    {
+      "name": "@deepseek-ai/dsh-terminal",
+      "files": 4,
+      "rawBytes": 34548,
+      "compressedBytes": 12980,
+      "recordBytes": 13301
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-secret-mask",
+      "files": 5,
+      "rawBytes": 32304,
+      "compressedBytes": 12818,
+      "recordBytes": 13286
+    },
+    {
+      "name": "@deepseek-ai/dsh-deepseek-auth",
+      "files": 4,
+      "rawBytes": 33304,
+      "compressedBytes": 12865,
+      "recordBytes": 13206
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-str-replace-editor",
+      "files": 4,
+      "rawBytes": 35355,
+      "compressedBytes": 12809,
+      "recordBytes": 13190
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-goal",
+      "files": 5,
+      "rawBytes": 35282,
+      "compressedBytes": 12715,
+      "recordBytes": 13148
+    },
+    {
+      "name": "yaml",
+      "files": 13,
+      "rawBytes": 41178,
+      "compressedBytes": 12325,
+      "recordBytes": 13103
+    },
+    {
+      "name": "@deepseek-ai/dsh-user-approval",
+      "files": 4,
+      "rawBytes": 31612,
+      "compressedBytes": 12748,
+      "recordBytes": 13089
+    },
+    {
+      "name": "@deepseek-ai/cordis-plugin-include",
+      "files": 4,
+      "rawBytes": 38732,
+      "compressedBytes": 12624,
+      "recordBytes": 12976
+    },
+    {
+      "name": "@deepseek-ai/dsh-atomic-write",
+      "files": 4,
+      "rawBytes": 29308,
+      "compressedBytes": 12584,
+      "recordBytes": 12921
+    },
+    {
+      "name": "@deepseek-ai/dsh-time-context",
+      "files": 4,
+      "rawBytes": 32695,
+      "compressedBytes": 12576,
+      "recordBytes": 12913
+    },
+    {
+      "name": "@deepseek-ai/dsh-mcp-account",
+      "files": 4,
+      "rawBytes": 35396,
+      "compressedBytes": 12567,
+      "recordBytes": 12900
+    },
+    {
+      "name": "formdata-polyfill",
+      "files": 7,
+      "rawBytes": 32075,
+      "compressedBytes": 12385,
+      "recordBytes": 12895
+    },
+    {
+      "name": "@img/colour",
+      "files": 4,
+      "rawBytes": 47262,
+      "compressedBytes": 12617,
+      "recordBytes": 12876
+    },
+    {
+      "name": "json-bigint",
+      "files": 6,
+      "rawBytes": 37345,
+      "compressedBytes": 12385,
+      "recordBytes": 12779
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-data-persisted",
+      "files": 4,
+      "rawBytes": 32308,
+      "compressedBytes": 12225,
+      "recordBytes": 12602
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-workspace-dependencies",
+      "files": 4,
+      "rawBytes": 31142,
+      "compressedBytes": 12160,
+      "recordBytes": 12557
+    },
+    {
+      "name": "@deepseek-ai/dsh-goal-round-driver",
+      "files": 4,
+      "rawBytes": 33750,
+      "compressedBytes": 12182,
+      "recordBytes": 12539
+    },
+    {
+      "name": "@deepseek-ai/dsh-bash-sandbox",
+      "files": 4,
+      "rawBytes": 30338,
+      "compressedBytes": 12143,
+      "recordBytes": 12480
+    },
+    {
+      "name": "@deepseek-ai/dsh-working-directory",
+      "files": 4,
+      "rawBytes": 33998,
+      "compressedBytes": 11948,
+      "recordBytes": 12305
+    },
+    {
+      "name": "@deepseek-ai/dsh-fs",
+      "files": 4,
+      "rawBytes": 26862,
+      "compressedBytes": 11990,
+      "recordBytes": 12287
+    },
+    {
+      "name": "@deepseek-ai/dsh-output-retention",
+      "files": 4,
+      "rawBytes": 28162,
+      "compressedBytes": 11857,
+      "recordBytes": 12210
+    },
+    {
+      "name": "@deepseek-ai/dsh-plugin-detail",
+      "files": 4,
+      "rawBytes": 29693,
+      "compressedBytes": 11847,
+      "recordBytes": 12188
+    },
+    {
+      "name": "@deepseek-ai/dsh-typert-loader",
+      "files": 4,
+      "rawBytes": 34527,
+      "compressedBytes": 11826,
+      "recordBytes": 12167
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-ask-user",
+      "files": 4,
+      "rawBytes": 31008,
+      "compressedBytes": 11777,
+      "recordBytes": 12118
+    },
+    {
+      "name": "restructure",
+      "files": 5,
+      "rawBytes": 52979,
+      "compressedBytes": 11753,
+      "recordBytes": 12077
+    },
+    {
+      "name": "unicode-trie",
+      "files": 6,
+      "rawBytes": 41313,
+      "compressedBytes": 11665,
+      "recordBytes": 12054
+    },
+    {
+      "name": "eventsource",
+      "files": 5,
+      "rawBytes": 39415,
+      "compressedBytes": 11719,
+      "recordBytes": 12049
+    },
+    {
+      "name": "@deepseek-ai/dsh-pwsh-sandbox",
+      "files": 4,
+      "rawBytes": 29167,
+      "compressedBytes": 11695,
+      "recordBytes": 12032
+    },
+    {
+      "name": "@deepseek-ai/dsh-settings",
+      "files": 4,
+      "rawBytes": 32617,
+      "compressedBytes": 11663,
+      "recordBytes": 11984
+    },
+    {
+      "name": "@deepseek-ai/dsh-spill-policy",
+      "files": 4,
+      "rawBytes": 29497,
+      "compressedBytes": 11602,
+      "recordBytes": 11939
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-brand-official",
+      "files": 5,
+      "rawBytes": 26345,
+      "compressedBytes": 11381,
+      "recordBytes": 11864
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-approval",
+      "files": 5,
+      "rawBytes": 32196,
+      "compressedBytes": 11378,
+      "recordBytes": 11831
+    },
+    {
+      "name": "@xterm/addon-serialize",
+      "files": 4,
+      "rawBytes": 35177,
+      "compressedBytes": 11382,
+      "recordBytes": 11712
+    },
+    {
+      "name": "@deepseek-ai/dsh-llm-retry",
+      "files": 4,
+      "rawBytes": 28525,
+      "compressedBytes": 11225,
+      "recordBytes": 11550
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-account-notifications",
+      "files": 5,
+      "rawBytes": 27519,
+      "compressedBytes": 10903,
+      "recordBytes": 11421
+    },
+    {
+      "name": "@deepseek-ai/dsh-harness-dev-context",
+      "files": 4,
+      "rawBytes": 27594,
+      "compressedBytes": 11007,
+      "recordBytes": 11372
+    },
+    {
+      "name": "@deepseek-ai/dsh-skill-office",
+      "files": 4,
+      "rawBytes": 25576,
+      "compressedBytes": 10876,
+      "recordBytes": 11213
+    },
+    {
+      "name": "@deepseek-ai/dsh-host-directory-picker-browse",
+      "files": 4,
+      "rawBytes": 24717,
+      "compressedBytes": 10779,
+      "recordBytes": 11180
+    },
+    {
+      "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+      "files": 4,
+      "rawBytes": 26547,
+      "compressedBytes": 10719,
+      "recordBytes": 11124
+    },
+    {
+      "name": "@deepseek-ai/dsh-sandbox-policy-git",
+      "files": 4,
+      "rawBytes": 28429,
+      "compressedBytes": 10748,
+      "recordBytes": 11109
+    },
+    {
+      "name": "@deepseek-ai/dsh-text-to-speech-deepseek",
+      "files": 4,
+      "rawBytes": 26447,
+      "compressedBytes": 10595,
+      "recordBytes": 10976
+    },
+    {
+      "name": "@deepseek-ai/dsh-llm-deepseek-api-key",
+      "files": 4,
+      "rawBytes": 25653,
+      "compressedBytes": 10586,
+      "recordBytes": 10955
+    },
+    {
+      "name": "@deepseek-ai/dsh-cmdline",
+      "files": 4,
+      "rawBytes": 24362,
+      "compressedBytes": 10538,
+      "recordBytes": 10855
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-format",
+      "files": 4,
+      "rawBytes": 32998,
+      "compressedBytes": 10487,
+      "recordBytes": 10832
+    },
+    {
+      "name": "@deepseek-ai/dsh-speech-to-text-deepseek",
+      "files": 4,
+      "rawBytes": 26299,
+      "compressedBytes": 10440,
+      "recordBytes": 10821
+    },
+    {
+      "name": "node-fetch",
+      "files": 2,
+      "rawBytes": 32155,
+      "compressedBytes": 10641,
+      "recordBytes": 10770
+    },
+    {
+      "name": "send",
+      "files": 4,
+      "rawBytes": 32200,
+      "compressedBytes": 10536,
+      "recordBytes": 10764
+    },
+    {
+      "name": "@deepseek-ai/dsh-fs-sandbox",
+      "files": 4,
+      "rawBytes": 26284,
+      "compressedBytes": 10367,
+      "recordBytes": 10696
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-session",
+      "files": 5,
+      "rawBytes": 30739,
+      "compressedBytes": 10116,
+      "recordBytes": 10564
+    },
+    {
+      "name": "@deepseek-ai/dsh-command-goal",
+      "files": 4,
+      "rawBytes": 25629,
+      "compressedBytes": 10212,
+      "recordBytes": 10549
+    },
+    {
+      "name": "@deepseek-ai/dsh-home-paths",
+      "files": 4,
+      "rawBytes": 26436,
+      "compressedBytes": 10198,
+      "recordBytes": 10527
+    },
+    {
+      "name": "@deepseek-ai/dsh-config-editor",
+      "files": 4,
+      "rawBytes": 28658,
+      "compressedBytes": 10136,
+      "recordBytes": 10477
+    },
+    {
+      "name": "semver",
+      "files": 5,
+      "rawBytes": 30869,
+      "compressedBytes": 10131,
+      "recordBytes": 10427
+    },
+    {
+      "name": "koffi",
+      "files": 7,
+      "rawBytes": 34619,
+      "compressedBytes": 9979,
+      "recordBytes": 10392
+    },
+    {
+      "name": "@deepseek-ai/dsh-fs-exec-host",
+      "files": 4,
+      "rawBytes": 25182,
+      "compressedBytes": 10035,
+      "recordBytes": 10372
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-entry-customization",
+      "files": 5,
+      "rawBytes": 25446,
+      "compressedBytes": 9851,
+      "recordBytes": 10359
+    },
+    {
+      "name": "minipass",
+      "files": 2,
+      "rawBytes": 29063,
+      "compressedBytes": 10138,
+      "recordBytes": 10263
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-call-timeout-policy",
+      "files": 4,
+      "rawBytes": 23333,
+      "compressedBytes": 9851,
+      "recordBytes": 10236
+    },
+    {
+      "name": "@deepseek-ai/dsh-shell-env",
+      "files": 4,
+      "rawBytes": 24381,
+      "compressedBytes": 9883,
+      "recordBytes": 10208
+    },
+    {
+      "name": "cacheable-request",
+      "files": 5,
+      "rawBytes": 33424,
+      "compressedBytes": 9830,
+      "recordBytes": 10189
+    },
+    {
+      "name": "dfa",
+      "files": 4,
+      "rawBytes": 48009,
+      "compressedBytes": 9932,
+      "recordBytes": 10159
+    },
+    {
+      "name": "@swc/helpers",
+      "files": 6,
+      "rawBytes": 48938,
+      "compressedBytes": 9691,
+      "recordBytes": 10114
+    },
+    {
+      "name": "@deepseek-ai/dsh-fs-observation-policy",
+      "files": 4,
+      "rawBytes": 22932,
+      "compressedBytes": 9710,
+      "recordBytes": 10083
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-session-control",
+      "files": 4,
+      "rawBytes": 23361,
+      "compressedBytes": 9523,
+      "recordBytes": 9892
+    },
+    {
+      "name": "@deepseek-ai/dsh-command-compact",
+      "files": 4,
+      "rawBytes": 22424,
+      "compressedBytes": 9528,
+      "recordBytes": 9877
+    },
+    {
+      "name": "@deepseek-ai/dsh-util-text-search",
+      "files": 4,
+      "rawBytes": 20860,
+      "compressedBytes": 9499,
+      "recordBytes": 9852
+    },
+    {
+      "name": "@deepseek-ai/dsh-mcp-resources",
+      "files": 4,
+      "rawBytes": 24219,
+      "compressedBytes": 9500,
+      "recordBytes": 9841
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-settings-shell",
+      "files": 5,
+      "rawBytes": 20637,
+      "compressedBytes": 9334,
+      "recordBytes": 9817
+    },
+    {
+      "name": "@deepseek-ai/dsh-storage",
+      "files": 4,
+      "rawBytes": 22332,
+      "compressedBytes": 9468,
+      "recordBytes": 9785
+    },
+    {
+      "name": "@deepseek-ai/dsh-plugin-market-index",
+      "files": 4,
+      "rawBytes": 24212,
+      "compressedBytes": 9393,
+      "recordBytes": 9758
+    },
+    {
+      "name": "eventsource-parser",
+      "files": 8,
+      "rawBytes": 28036,
+      "compressedBytes": 9163,
+      "recordBytes": 9752
+    },
+    {
+      "name": "@deepseek-ai/dsh-timeout",
+      "files": 4,
+      "rawBytes": 21656,
+      "compressedBytes": 9426,
+      "recordBytes": 9743
+    },
+    {
+      "name": "acorn-walk",
+      "files": 5,
+      "rawBytes": 38650,
+      "compressedBytes": 9364,
+      "recordBytes": 9687
+    },
+    {
+      "name": "@smithy/core",
+      "files": 15,
+      "rawBytes": 27386,
+      "compressedBytes": 8673,
+      "recordBytes": 9663
+    },
+    {
+      "name": "@deepseek-ai/dsh-sdk-minimal",
+      "files": 5,
+      "rawBytes": 23453,
+      "compressedBytes": 9172,
+      "recordBytes": 9593
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-title-all-prompts-llm",
+      "files": 4,
+      "rawBytes": 22547,
+      "compressedBytes": 9163,
+      "recordBytes": 9568
+    },
+    {
+      "name": "@deepseek-ai/dsh-latest-reminder",
+      "files": 4,
+      "rawBytes": 20687,
+      "compressedBytes": 9111,
+      "recordBytes": 9460
+    },
+    {
+      "name": "@deepseek-ai/dsh-host-frontend-static",
+      "files": 4,
+      "rawBytes": 20036,
+      "compressedBytes": 9078,
+      "recordBytes": 9447
+    },
+    {
+      "name": "@opentelemetry/api",
+      "files": 3,
+      "rawBytes": 22644,
+      "compressedBytes": 9222,
+      "recordBytes": 9436
+    },
+    {
+      "name": "fast-sha256",
+      "files": 5,
+      "rawBytes": 25956,
+      "compressedBytes": 9074,
+      "recordBytes": 9399
+    },
+    {
+      "name": "api",
+      "files": 3,
+      "rawBytes": 22644,
+      "compressedBytes": 9222,
+      "recordBytes": 9391
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-device-info",
+      "files": 5,
+      "rawBytes": 24294,
+      "compressedBytes": 8918,
+      "recordBytes": 9386
+    },
+    {
+      "name": "sdk-trace",
+      "files": 3,
+      "rawBytes": 28791,
+      "compressedBytes": 9120,
+      "recordBytes": 9307
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-turn-outline",
+      "files": 4,
+      "rawBytes": 20777,
+      "compressedBytes": 8818,
+      "recordBytes": 9187
+    },
+    {
+      "name": "hosted-git-info",
+      "files": 7,
+      "rawBytes": 28422,
+      "compressedBytes": 8675,
+      "recordBytes": 9171
+    },
+    {
+      "name": "@deepseek-ai/dsh-compaction-image-offload",
+      "files": 4,
+      "rawBytes": 21519,
+      "compressedBytes": 8770,
+      "recordBytes": 9155
+    },
+    {
+      "name": "rrule",
+      "files": 2,
+      "rawBytes": 28752,
+      "compressedBytes": 9034,
+      "recordBytes": 9153
+    },
+    {
+      "name": "json-schema-to-ts",
+      "files": 3,
+      "rawBytes": 30759,
+      "compressedBytes": 8928,
+      "recordBytes": 9139
+    },
+    {
+      "name": "zod",
+      "files": 7,
+      "rawBytes": 22860,
+      "compressedBytes": 8709,
+      "recordBytes": 9104
+    },
+    {
+      "name": "shell-quote",
+      "files": 6,
+      "rawBytes": 22362,
+      "compressedBytes": 8703,
+      "recordBytes": 9085
+    },
+    {
+      "name": "detect-libc",
+      "files": 7,
+      "rawBytes": 26001,
+      "compressedBytes": 8495,
+      "recordBytes": 8967
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-speech-to-text",
+      "files": 4,
+      "rawBytes": 22018,
+      "compressedBytes": 8476,
+      "recordBytes": 8873
+    },
+    {
+      "name": "negotiator",
+      "files": 9,
+      "rawBytes": 24407,
+      "compressedBytes": 8210,
+      "recordBytes": 8805
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-stats",
+      "files": 4,
+      "rawBytes": 20772,
+      "compressedBytes": 8402,
+      "recordBytes": 8743
+    },
+    {
+      "name": "fetch-blob",
+      "files": 7,
+      "rawBytes": 20732,
+      "compressedBytes": 8220,
+      "recordBytes": 8659
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-settings-agent-loop",
+      "files": 5,
+      "rawBytes": 17756,
+      "compressedBytes": 8145,
+      "recordBytes": 8653
+    },
+    {
+      "name": "safe-buffer",
+      "files": 4,
+      "rawBytes": 23363,
+      "compressedBytes": 8375,
+      "recordBytes": 8631
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-title-first-prompt-llm",
+      "files": 4,
+      "rawBytes": 20298,
+      "compressedBytes": 8013,
+      "recordBytes": 8422
+    },
+    {
+      "name": "@deepseek-ai/dsh-util-bwrap",
+      "files": 4,
+      "rawBytes": 18439,
+      "compressedBytes": 8077,
+      "recordBytes": 8406
+    },
+    {
+      "name": "gaxios",
+      "files": 3,
+      "rawBytes": 22376,
+      "compressedBytes": 8166,
+      "recordBytes": 8344
+    },
+    {
+      "name": "@opentelemetry/semantic-conventions",
+      "files": 3,
+      "rawBytes": 23612,
+      "compressedBytes": 7984,
+      "recordBytes": 8249
+    },
+    {
+      "name": "gcp-metadata",
+      "files": 3,
+      "rawBytes": 22039,
+      "compressedBytes": 8013,
+      "recordBytes": 8209
+    },
+    {
+      "name": "@deepseek-ai/dsh-plugin-package-inventory-deepseek",
+      "files": 4,
+      "rawBytes": 18315,
+      "compressedBytes": 7752,
+      "recordBytes": 8173
+    },
+    {
+      "name": "@deepseek-ai/dsh-host-product-telemetry-otel",
+      "files": 4,
+      "rawBytes": 16820,
+      "compressedBytes": 7761,
+      "recordBytes": 8158
+    },
+    {
+      "name": "@deepseek-ai/dsh-subagent-fork-in-process",
+      "files": 4,
+      "rawBytes": 18551,
+      "compressedBytes": 7764,
+      "recordBytes": 8149
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-checkpoint-policy",
+      "files": 4,
+      "rawBytes": 18200,
+      "compressedBytes": 7736,
+      "recordBytes": 8125
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-present",
+      "files": 4,
+      "rawBytes": 17946,
+      "compressedBytes": 7752,
+      "recordBytes": 8089
+    },
+    {
+      "name": "@deepseek-ai/dsh-mobile",
+      "files": 2,
+      "rawBytes": 30439,
+      "compressedBytes": 7841,
+      "recordBytes": 8003
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-format-catalog",
+      "files": 4,
+      "rawBytes": 19435,
+      "compressedBytes": 7580,
+      "recordBytes": 7957
+    },
+    {
+      "name": "@deepseek-ai/dsh-subagent-spawn-in-process",
+      "files": 4,
+      "rawBytes": 18049,
+      "compressedBytes": 7567,
+      "recordBytes": 7956
+    },
+    {
+      "name": "@deepseek-ai/dsh-text-to-speech",
+      "files": 4,
+      "rawBytes": 18676,
+      "compressedBytes": 7528,
+      "recordBytes": 7873
+    },
+    {
+      "name": "ts-algebra",
+      "files": 5,
+      "rawBytes": 26715,
+      "compressedBytes": 7550,
+      "recordBytes": 7872
+    },
+    {
+      "name": "node-addon-native-custom-loader",
+      "files": 4,
+      "rawBytes": 27711,
+      "compressedBytes": 7516,
+      "recordBytes": 7856
+    },
+    {
+      "name": "form-data-encoder",
+      "files": 3,
+      "rawBytes": 26362,
+      "compressedBytes": 7610,
+      "recordBytes": 7830
+    },
+    {
+      "name": "compression",
+      "files": 4,
+      "rawBytes": 20626,
+      "compressedBytes": 7566,
+      "recordBytes": 7822
+    },
+    {
+      "name": "@deepseek-ai/dsh-launch-environment",
+      "files": 4,
+      "rawBytes": 15819,
+      "compressedBytes": 7448,
+      "recordBytes": 7809
+    },
+    {
+      "name": "@aws-sdk/client-bedrock-runtime",
+      "files": 3,
+      "rawBytes": 25636,
+      "compressedBytes": 7513,
+      "recordBytes": 7766
+    },
+    {
+      "name": "@deepseek-ai/dsh-deepseek-llm-api-extensions",
+      "files": 4,
+      "rawBytes": 17514,
+      "compressedBytes": 7343,
+      "recordBytes": 7740
+    },
+    {
+      "name": "@aws-sdk/core",
+      "files": 8,
+      "rawBytes": 20498,
+      "compressedBytes": 7168,
+      "recordBytes": 7720
+    },
+    {
+      "name": "debug",
+      "files": 3,
+      "rawBytes": 24733,
+      "compressedBytes": 7540,
+      "recordBytes": 7715
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-resources",
+      "files": 5,
+      "rawBytes": 16312,
+      "compressedBytes": 7209,
+      "recordBytes": 7652
+    },
+    {
+      "name": "@deepseek-ai/dsh-working-directory-context",
+      "files": 4,
+      "rawBytes": 17701,
+      "compressedBytes": 7258,
+      "recordBytes": 7647
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-tool-worktree",
+      "files": 5,
+      "rawBytes": 17771,
+      "compressedBytes": 7129,
+      "recordBytes": 7625
+    },
+    {
+      "name": "@opentelemetry/sdk-logs",
+      "files": 3,
+      "rawBytes": 21626,
+      "compressedBytes": 7386,
+      "recordBytes": 7615
+    },
+    {
+      "name": "sdk-logs",
+      "files": 3,
+      "rawBytes": 21626,
+      "compressedBytes": 7386,
+      "recordBytes": 7570
+    },
+    {
+      "name": "lru-cache",
+      "files": 2,
+      "rawBytes": 20340,
+      "compressedBytes": 7372,
+      "recordBytes": 7499
+    },
+    {
+      "name": "cross-spawn",
+      "files": 6,
+      "rawBytes": 16795,
+      "compressedBytes": 6941,
+      "recordBytes": 7332
+    },
+    {
+      "name": "node-addon-api",
+      "files": 3,
+      "rawBytes": 25211,
+      "compressedBytes": 7114,
+      "recordBytes": 7317
+    },
+    {
+      "name": "sdk-metrics",
+      "files": 3,
+      "rawBytes": 20013,
+      "compressedBytes": 7056,
+      "recordBytes": 7249
+    },
+    {
+      "name": "@deepseek-ai/cosmokit",
+      "files": 4,
+      "rawBytes": 20390,
+      "compressedBytes": 6935,
+      "recordBytes": 7235
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-directory-picker-native",
+      "files": 5,
+      "rawBytes": 14962,
+      "compressedBytes": 6698,
+      "recordBytes": 7226
+    },
+    {
+      "name": "@deepseek-ai/dsh-util-code-language",
+      "files": 4,
+      "rawBytes": 14662,
+      "compressedBytes": 6839,
+      "recordBytes": 7200
+    },
+    {
+      "name": "@deepseek-ai/dsh-persona",
+      "files": 4,
+      "rawBytes": 15924,
+      "compressedBytes": 6869,
+      "recordBytes": 7186
+    },
+    {
+      "name": "@deepseek-ai/dsh-host-directory-picker",
+      "files": 4,
+      "rawBytes": 14963,
+      "compressedBytes": 6799,
+      "recordBytes": 7172
+    },
+    {
+      "name": "@babel/helper-validator-identifier",
+      "files": 6,
+      "rawBytes": 17695,
+      "compressedBytes": 6628,
+      "recordBytes": 7167
+    },
+    {
+      "name": "readdirp",
+      "files": 4,
+      "rawBytes": 18924,
+      "compressedBytes": 6809,
+      "recordBytes": 7053
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent-tool-presentation",
+      "files": 4,
+      "rawBytes": 15372,
+      "compressedBytes": 6657,
+      "recordBytes": 7038
+    },
+    {
+      "name": "human-signals",
+      "files": 3,
+      "rawBytes": 18578,
+      "compressedBytes": 6815,
+      "recordBytes": 7014
+    },
+    {
+      "name": "@joplin/turndown-plugin-gfm",
+      "files": 4,
+      "rawBytes": 19393,
+      "compressedBytes": 6633,
+      "recordBytes": 6975
+    },
+    {
+      "name": "otlp-exporter-base",
+      "files": 3,
+      "rawBytes": 21698,
+      "compressedBytes": 6728,
+      "recordBytes": 6942
+    },
+    {
+      "name": "@aws-sdk/credential-provider-node",
+      "files": 3,
+      "rawBytes": 19079,
+      "compressedBytes": 6663,
+      "recordBytes": 6922
+    },
+    {
+      "name": "@aws/lambda-invoke-store",
+      "files": 3,
+      "rawBytes": 19215,
+      "compressedBytes": 6688,
+      "recordBytes": 6920
+    },
+    {
+      "name": "@opentelemetry/api-logs",
+      "files": 3,
+      "rawBytes": 17554,
+      "compressedBytes": 6447,
+      "recordBytes": 6676
+    },
+    {
+      "name": "@deepseek-ai/dsh-acp-app",
+      "files": 5,
+      "rawBytes": 12241,
+      "compressedBytes": 6236,
+      "recordBytes": 6637
+    },
+    {
+      "name": "api-logs",
+      "files": 3,
+      "rawBytes": 17554,
+      "compressedBytes": 6447,
+      "recordBytes": 6631
+    },
+    {
+      "name": "google-logging-utils",
+      "files": 3,
+      "rawBytes": 17002,
+      "compressedBytes": 6384,
+      "recordBytes": 6604
+    },
+    {
+      "name": "otlp-transformer",
+      "files": 3,
+      "rawBytes": 19310,
+      "compressedBytes": 6352,
+      "recordBytes": 6560
+    },
+    {
+      "name": "@deepseek-ai/dsh-host-environment",
+      "files": 4,
+      "rawBytes": 15169,
+      "compressedBytes": 6193,
+      "recordBytes": 6546
+    },
+    {
+      "name": "@deepseek-ai/dsh-message-quotes",
+      "files": 5,
+      "rawBytes": 13818,
+      "compressedBytes": 6113,
+      "recordBytes": 6546
+    },
+    {
+      "name": "https-proxy-agent",
+      "files": 5,
+      "rawBytes": 17742,
+      "compressedBytes": 6041,
+      "recordBytes": 6415
+    },
+    {
+      "name": "@deepseek-ai/node-addon-system",
+      "files": 5,
+      "rawBytes": 12212,
+      "compressedBytes": 5986,
+      "recordBytes": 6413
+    },
+    {
+      "name": "clone",
+      "files": 4,
+      "rawBytes": 15424,
+      "compressedBytes": 6156,
+      "recordBytes": 6388
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-responsive",
+      "files": 5,
+      "rawBytes": 12836,
+      "compressedBytes": 5882,
+      "recordBytes": 6345
+    },
+    {
+      "name": "@deepseek-ai/dsh-skill-badge",
+      "files": 4,
+      "rawBytes": 13406,
+      "compressedBytes": 5990,
+      "recordBytes": 6323
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent-default-model",
+      "files": 4,
+      "rawBytes": 13744,
+      "compressedBytes": 5948,
+      "recordBytes": 6313
+    },
+    {
+      "name": "@smithy/types",
+      "files": 3,
+      "rawBytes": 16710,
+      "compressedBytes": 6028,
+      "recordBytes": 6227
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-settings-session-log",
+      "files": 5,
+      "rawBytes": 12558,
+      "compressedBytes": 5713,
+      "recordBytes": 6226
+    },
+    {
+      "name": "@opentelemetry/core",
+      "files": 3,
+      "rawBytes": 17278,
+      "compressedBytes": 5939,
+      "recordBytes": 6156
+    },
+    {
+      "name": "@deepseek-ai/dsh-util-ripgrep",
+      "files": 4,
+      "rawBytes": 12293,
+      "compressedBytes": 5796,
+      "recordBytes": 6133
+    },
+    {
+      "name": "@deepseek-ai/dsh-deliverable-file-references",
+      "files": 4,
+      "rawBytes": 11695,
+      "compressedBytes": 5734,
+      "recordBytes": 6131
+    },
+    {
+      "name": "core",
+      "files": 3,
+      "rawBytes": 17278,
+      "compressedBytes": 5939,
+      "recordBytes": 6111
+    },
+    {
+      "name": "@opentelemetry/resources",
+      "files": 3,
+      "rawBytes": 16467,
+      "compressedBytes": 5786,
+      "recordBytes": 6018
+    },
+    {
+      "name": "@deepseek-ai/dsh-shared-texture",
+      "files": 5,
+      "rawBytes": 12812,
+      "compressedBytes": 5564,
+      "recordBytes": 5997
+    },
+    {
+      "name": "retry",
+      "files": 5,
+      "rawBytes": 16138,
+      "compressedBytes": 5681,
+      "recordBytes": 5989
+    },
+    {
+      "name": "partial-json",
+      "files": 5,
+      "rawBytes": 17492,
+      "compressedBytes": 5650,
+      "recordBytes": 5986
+    },
+    {
+      "name": "resources",
+      "files": 3,
+      "rawBytes": 16467,
+      "compressedBytes": 5786,
+      "recordBytes": 5973
+    },
+    {
+      "name": "@aws-sdk/token-providers",
+      "files": 3,
+      "rawBytes": 15669,
+      "compressedBytes": 5656,
+      "recordBytes": 5888
+    },
+    {
+      "name": "http2-wrapper",
+      "files": 3,
+      "rawBytes": 14758,
+      "compressedBytes": 5569,
+      "recordBytes": 5768
+    },
+    {
+      "name": "serve-static",
+      "files": 4,
+      "rawBytes": 14335,
+      "compressedBytes": 5500,
+      "recordBytes": 5760
+    },
+    {
+      "name": "birpc",
+      "files": 4,
+      "rawBytes": 15771,
+      "compressedBytes": 5518,
+      "recordBytes": 5756
+    },
+    {
+      "name": "@aws-sdk/signature-v4-multi-region",
+      "files": 3,
+      "rawBytes": 15388,
+      "compressedBytes": 5461,
+      "recordBytes": 5723
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-registry-native",
+      "files": 4,
+      "rawBytes": 10978,
+      "compressedBytes": 5333,
+      "recordBytes": 5702
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-cot-translation-bundle",
+      "files": 5,
+      "rawBytes": 10901,
+      "compressedBytes": 5089,
+      "recordBytes": 5630
+    },
+    {
+      "name": "@stablelib/base64",
+      "files": 5,
+      "rawBytes": 16717,
+      "compressedBytes": 5249,
+      "recordBytes": 5623
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-cordis",
+      "files": 4,
+      "rawBytes": 11930,
+      "compressedBytes": 5275,
+      "recordBytes": 5608
+    },
+    {
+      "name": "@deepseek-ai/dsh-package-manifest",
+      "files": 4,
+      "rawBytes": 10843,
+      "compressedBytes": 5251,
+      "recordBytes": 5604
+    },
+    {
+      "name": "pkce-challenge",
+      "files": 6,
+      "rawBytes": 12576,
+      "compressedBytes": 5168,
+      "recordBytes": 5602
+    },
+    {
+      "name": "mime-types",
+      "files": 5,
+      "rawBytes": 12948,
+      "compressedBytes": 5282,
+      "recordBytes": 5600
+    },
+    {
+      "name": "http-errors",
+      "files": 4,
+      "rawBytes": 14970,
+      "compressedBytes": 5271,
+      "recordBytes": 5527
+    },
+    {
+      "name": "minisearch",
+      "files": 2,
+      "rawBytes": 14756,
+      "compressedBytes": 5376,
+      "recordBytes": 5505
+    },
+    {
+      "name": "ecdsa-sig-formatter",
+      "files": 3,
+      "rawBytes": 14418,
+      "compressedBytes": 5286,
+      "recordBytes": 5503
+    },
+    {
+      "name": "@deepseek-ai/dsh-error",
+      "files": 4,
+      "rawBytes": 10464,
+      "compressedBytes": 5192,
+      "recordBytes": 5501
+    },
+    {
+      "name": "@aws-sdk/credential-provider-ini",
+      "files": 3,
+      "rawBytes": 14810,
+      "compressedBytes": 5239,
+      "recordBytes": 5495
+    },
+    {
+      "name": "@aws-sdk/credential-provider-web-identity",
+      "files": 3,
+      "rawBytes": 14488,
+      "compressedBytes": 5187,
+      "recordBytes": 5470
+    },
+    {
+      "name": "@aws-sdk/credential-provider-sso",
+      "files": 3,
+      "rawBytes": 14475,
+      "compressedBytes": 5198,
+      "recordBytes": 5454
+    },
+    {
+      "name": "@aws-sdk/middleware-websocket",
+      "files": 3,
+      "rawBytes": 14363,
+      "compressedBytes": 5185,
+      "recordBytes": 5432
+    },
+    {
+      "name": "jwa",
+      "files": 4,
+      "rawBytes": 13986,
+      "compressedBytes": 5170,
+      "recordBytes": 5394
+    },
+    {
+      "name": "@aws-sdk/credential-provider-process",
+      "files": 3,
+      "rawBytes": 14264,
+      "compressedBytes": 5124,
+      "recordBytes": 5392
+    },
+    {
+      "name": "@aws-sdk/credential-provider-env",
+      "files": 3,
+      "rawBytes": 14221,
+      "compressedBytes": 5128,
+      "recordBytes": 5384
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-script-realm-iframe",
+      "files": 5,
+      "rawBytes": 11518,
+      "compressedBytes": 4880,
+      "recordBytes": 5373
+    },
+    {
+      "name": "@deepseek-ai/dsh-brand",
+      "files": 4,
+      "rawBytes": 10826,
+      "compressedBytes": 5034,
+      "recordBytes": 5343
+    },
+    {
+      "name": "@aws-sdk/xml-builder",
+      "files": 3,
+      "rawBytes": 14103,
+      "compressedBytes": 5122,
+      "recordBytes": 5342
+    },
+    {
+      "name": "@deepseek-ai/dsh-deque",
+      "files": 4,
+      "rawBytes": 10347,
+      "compressedBytes": 5022,
+      "recordBytes": 5331
+    },
+    {
+      "name": "@smithy/credential-provider-imds",
+      "files": 3,
+      "rawBytes": 14019,
+      "compressedBytes": 5052,
+      "recordBytes": 5308
+    },
+    {
+      "name": "@aws-sdk/eventstream-handler-node",
+      "files": 3,
+      "rawBytes": 13958,
+      "compressedBytes": 5034,
+      "recordBytes": 5293
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-forge-bundle",
+      "files": 5,
+      "rawBytes": 11120,
+      "compressedBytes": 4784,
+      "recordBytes": 5275
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent-preset",
+      "files": 4,
+      "rawBytes": 10609,
+      "compressedBytes": 4931,
+      "recordBytes": 5268
+    },
+    {
+      "name": "@smithy/fetch-http-handler",
+      "files": 3,
+      "rawBytes": 13851,
+      "compressedBytes": 4974,
+      "recordBytes": 5212
+    },
+    {
+      "name": "@smithy/node-http-handler",
+      "files": 3,
+      "rawBytes": 13683,
+      "compressedBytes": 4957,
+      "recordBytes": 5192
+    },
+    {
+      "name": "@smithy/signature-v4",
+      "files": 3,
+      "rawBytes": 13603,
+      "compressedBytes": 4942,
+      "recordBytes": 5162
+    },
+    {
+      "name": "js-tokens",
+      "files": 4,
+      "rawBytes": 10588,
+      "compressedBytes": 4823,
+      "recordBytes": 5071
+    },
+    {
+      "name": "@aws-sdk/middleware-eventstream",
+      "files": 3,
+      "rawBytes": 13510,
+      "compressedBytes": 4788,
+      "recordBytes": 5041
+    },
+    {
+      "name": "@deepseek-ai/dsh-chunked-list",
+      "files": 4,
+      "rawBytes": 9653,
+      "compressedBytes": 4676,
+      "recordBytes": 5013
+    },
+    {
+      "name": "open",
+      "files": 2,
+      "rawBytes": 14321,
+      "compressedBytes": 4890,
+      "recordBytes": 5006
+    },
+    {
+      "name": "@aws-sdk/types",
+      "files": 3,
+      "rawBytes": 13272,
+      "compressedBytes": 4763,
+      "recordBytes": 4965
+    },
+    {
+      "name": "@babel/runtime",
+      "files": 3,
+      "rawBytes": 42479,
+      "compressedBytes": 4680,
+      "recordBytes": 4882
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-voice-input-bundle",
+      "files": 5,
+      "rawBytes": 9315,
+      "compressedBytes": 4330,
+      "recordBytes": 4851
+    },
+    {
+      "name": "agent-base",
+      "files": 5,
+      "rawBytes": 11376,
+      "compressedBytes": 4503,
+      "recordBytes": 4829
+    },
+    {
+      "name": "on-finished",
+      "files": 4,
+      "rawBytes": 11814,
+      "compressedBytes": 4506,
+      "recordBytes": 4762
+    },
+    {
+      "name": "@deepseek-ai/dsh-util-crypto",
+      "files": 4,
+      "rawBytes": 8232,
+      "compressedBytes": 4423,
+      "recordBytes": 4756
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-inspector-profile",
+      "files": 5,
+      "rawBytes": 9171,
+      "compressedBytes": 4238,
+      "recordBytes": 4754
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-script-realm",
+      "files": 5,
+      "rawBytes": 8911,
+      "compressedBytes": 4225,
+      "recordBytes": 4683
+    },
+    {
+      "name": "@deepseek-ai/dsh-computer-use",
+      "files": 4,
+      "rawBytes": 9452,
+      "compressedBytes": 4287,
+      "recordBytes": 4624
+    },
+    {
+      "name": "@protobufjs/float",
+      "files": 4,
+      "rawBytes": 17835,
+      "compressedBytes": 4276,
+      "recordBytes": 4556
+    },
+    {
+      "name": "depd",
+      "files": 3,
+      "rawBytes": 13361,
+      "compressedBytes": 4360,
+      "recordBytes": 4531
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-session-search",
+      "files": 5,
+      "rawBytes": 8322,
+      "compressedBytes": 3941,
+      "recordBytes": 4442
+    },
+    {
+      "name": "base64-js",
+      "files": 5,
+      "rawBytes": 9463,
+      "compressedBytes": 4110,
+      "recordBytes": 4426
+    },
+    {
+      "name": "jws",
+      "files": 7,
+      "rawBytes": 9747,
+      "compressedBytes": 3864,
+      "recordBytes": 4291
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-terminal-bundle",
+      "files": 5,
+      "rawBytes": 7987,
+      "compressedBytes": 3705,
+      "recordBytes": 4211
+    },
+    {
+      "name": "@deepseek-ai/dsh-read-aloud-bundle",
+      "files": 5,
+      "rawBytes": 7879,
+      "compressedBytes": 3643,
+      "recordBytes": 4094
+    },
+    {
+      "name": "content-type",
+      "files": 4,
+      "rawBytes": 10504,
+      "compressedBytes": 3821,
+      "recordBytes": 4086
+    },
+    {
+      "name": "jose",
+      "files": 2,
+      "rawBytes": 15136,
+      "compressedBytes": 3962,
+      "recordBytes": 4079
+    },
+    {
+      "name": "cacheable-lookup",
+      "files": 3,
+      "rawBytes": 10222,
+      "compressedBytes": 3863,
+      "recordBytes": 4071
+    },
+    {
+      "name": "fresh",
+      "files": 4,
+      "rawBytes": 8445,
+      "compressedBytes": 3759,
+      "recordBytes": 3991
+    },
+    {
+      "name": "fast-deep-equal",
+      "files": 5,
+      "rawBytes": 8521,
+      "compressedBytes": 3651,
+      "recordBytes": 3990
+    },
+    {
+      "name": "@babel/code-frame",
+      "files": 4,
+      "rawBytes": 9540,
+      "compressedBytes": 3689,
+      "recordBytes": 3973
+    },
+    {
+      "name": "@deepseek-ai/dsh-lazy-require",
+      "files": 4,
+      "rawBytes": 7058,
+      "compressedBytes": 3631,
+      "recordBytes": 3968
+    },
+    {
+      "name": "http-proxy-agent",
+      "files": 4,
+      "rawBytes": 8776,
+      "compressedBytes": 3687,
+      "recordBytes": 3968
+    },
+    {
+      "name": "extend",
+      "files": 4,
+      "rawBytes": 8423,
+      "compressedBytes": 3707,
+      "recordBytes": 3943
+    },
+    {
+      "name": "etag",
+      "files": 4,
+      "rawBytes": 9077,
+      "compressedBytes": 3713,
+      "recordBytes": 3941
+    },
+    {
+      "name": "parseurl",
+      "files": 4,
+      "rawBytes": 9256,
+      "compressedBytes": 3640,
+      "recordBytes": 3884
+    },
+    {
+      "name": "xmlchars",
+      "files": 4,
+      "rawBytes": 11434,
+      "compressedBytes": 3629,
+      "recordBytes": 3876
+    },
+    {
+      "name": "@standard-schema/spec",
+      "files": 5,
+      "rawBytes": 10522,
+      "compressedBytes": 3462,
+      "recordBytes": 3842
+    },
+    {
+      "name": "mime-db",
+      "files": 4,
+      "rawBytes": 7840,
+      "compressedBytes": 3593,
+      "recordBytes": 3833
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-plugin-market-bundle",
+      "files": 5,
+      "rawBytes": 7180,
+      "compressedBytes": 3295,
+      "recordBytes": 3826
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-session-titles-bundle",
+      "files": 5,
+      "rawBytes": 6740,
+      "compressedBytes": 3271,
+      "recordBytes": 3807
+    },
+    {
+      "name": "statuses",
+      "files": 4,
+      "rawBytes": 9088,
+      "compressedBytes": 3557,
+      "recordBytes": 3801
+    },
+    {
+      "name": "tiny-inflate",
+      "files": 3,
+      "rawBytes": 10858,
+      "compressedBytes": 3593,
+      "recordBytes": 3788
+    },
+    {
+      "name": "range-parser",
+      "files": 4,
+      "rawBytes": 8050,
+      "compressedBytes": 3511,
+      "recordBytes": 3771
+    },
+    {
+      "name": "normalize-url",
+      "files": 2,
+      "rawBytes": 10351,
+      "compressedBytes": 3585,
+      "recordBytes": 3719
+    },
+    {
+      "name": "destroy",
+      "files": 4,
+      "rawBytes": 9018,
+      "compressedBytes": 3469,
+      "recordBytes": 3709
+    },
+    {
+      "name": "@protobufjs/codegen",
+      "files": 4,
+      "rawBytes": 8231,
+      "compressedBytes": 3374,
+      "recordBytes": 3662
+    },
+    {
+      "name": "vary",
+      "files": 4,
+      "rawBytes": 7955,
+      "compressedBytes": 3415,
+      "recordBytes": 3643
+    },
+    {
+      "name": "@keyv/serialize",
+      "files": 5,
+      "rawBytes": 7771,
+      "compressedBytes": 3264,
+      "recordBytes": 3614
+    },
+    {
+      "name": "on-headers",
+      "files": 4,
+      "rawBytes": 8248,
+      "compressedBytes": 3338,
+      "recordBytes": 3590
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-badge-skill-bundle",
+      "files": 5,
+      "rawBytes": 6246,
+      "compressedBytes": 3038,
+      "recordBytes": 3559
+    },
+    {
+      "name": "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+      "files": 5,
+      "rawBytes": 5900,
+      "compressedBytes": 2998,
+      "recordBytes": 3514
+    },
+    {
+      "name": "encodeurl",
+      "files": 4,
+      "rawBytes": 6980,
+      "compressedBytes": 3235,
+      "recordBytes": 3483
+    },
+    {
+      "name": "json-schema-traverse",
+      "files": 4,
+      "rawBytes": 7856,
+      "compressedBytes": 3116,
+      "recordBytes": 3408
+    },
+    {
+      "name": "@deepseek-ai/cordis-plugin-timer",
+      "files": 4,
+      "rawBytes": 7746,
+      "compressedBytes": 2961,
+      "recordBytes": 3305
+    },
+    {
+      "name": "@deepseek-ai/dsh-progress-updates",
+      "files": 4,
+      "rawBytes": 5802,
+      "compressedBytes": 2946,
+      "recordBytes": 3299
+    },
+    {
+      "name": "@sec-ant/readable-stream",
+      "files": 3,
+      "rawBytes": 9559,
+      "compressedBytes": 3014,
+      "recordBytes": 3246
+    },
+    {
+      "name": "@protobufjs/fetch",
+      "files": 4,
+      "rawBytes": 6657,
+      "compressedBytes": 2937,
+      "recordBytes": 3217
+    },
+    {
+      "name": "which-command",
+      "files": 3,
+      "rawBytes": 7766,
+      "compressedBytes": 2980,
+      "recordBytes": 3177
+    },
+    {
+      "name": "isexe",
+      "files": 6,
+      "rawBytes": 5937,
+      "compressedBytes": 2805,
+      "recordBytes": 3152
+    },
+    {
+      "name": "which",
+      "files": 4,
+      "rawBytes": 6323,
+      "compressedBytes": 2830,
+      "recordBytes": 3062
+    },
+    {
+      "name": "data-uri-to-buffer",
+      "files": 3,
+      "rawBytes": 6128,
+      "compressedBytes": 2780,
+      "recordBytes": 3000
+    },
+    {
+      "name": "@protobufjs/base64",
+      "files": 4,
+      "rawBytes": 6727,
+      "compressedBytes": 2675,
+      "recordBytes": 2959
+    },
+    {
+      "name": "ee-first",
+      "files": 4,
+      "rawBytes": 6259,
+      "compressedBytes": 2708,
+      "recordBytes": 2952
+    },
+    {
+      "name": "compressible",
+      "files": 4,
+      "rawBytes": 5379,
+      "compressedBytes": 2613,
+      "recordBytes": 2873
+    },
+    {
+      "name": "standardwebhooks",
+      "files": 4,
+      "rawBytes": 7138,
+      "compressedBytes": 2524,
+      "recordBytes": 2823
+    },
+    {
+      "name": "minizlib",
+      "files": 3,
+      "rawBytes": 5239,
+      "compressedBytes": 2521,
+      "recordBytes": 2705
+    },
+    {
+      "name": "@protobufjs/utf8",
+      "files": 4,
+      "rawBytes": 6093,
+      "compressedBytes": 2386,
+      "recordBytes": 2662
+    },
+    {
+      "name": "picocolors",
+      "files": 5,
+      "rawBytes": 5222,
+      "compressedBytes": 2267,
+      "recordBytes": 2599
+    },
+    {
+      "name": "@aws-sdk/nested-clients",
+      "files": 7,
+      "rawBytes": 5798,
+      "compressedBytes": 2057,
+      "recordBytes": 2598
+    },
+    {
+      "name": "resolve.exports",
+      "files": 3,
+      "rawBytes": 4821,
+      "compressedBytes": 2374,
+      "recordBytes": 2590
+    },
+    {
+      "name": "figures",
+      "files": 2,
+      "rawBytes": 8239,
+      "compressedBytes": 2467,
+      "recordBytes": 2589
+    },
+    {
+      "name": "bytes",
+      "files": 3,
+      "rawBytes": 5725,
+      "compressedBytes": 2405,
+      "recordBytes": 2579
+    },
+    {
+      "name": "wsl-utils",
+      "files": 3,
+      "rawBytes": 5902,
+      "compressedBytes": 2388,
+      "recordBytes": 2579
+    },
+    {
+      "name": "@protobufjs/eventemitter",
+      "files": 4,
+      "rawBytes": 5229,
+      "compressedBytes": 2255,
+      "recordBytes": 2563
+    },
+    {
+      "name": "toidentifier",
+      "files": 4,
+      "rawBytes": 4557,
+      "compressedBytes": 2301,
+      "recordBytes": 2561
+    },
+    {
+      "name": "pend",
+      "files": 5,
+      "rawBytes": 6015,
+      "compressedBytes": 2274,
+      "recordBytes": 2557
+    },
+    {
+      "name": "@types/node",
+      "files": 3,
+      "rawBytes": 7231,
+      "compressedBytes": 2311,
+      "recordBytes": 2504
+    },
+    {
+      "name": "node-domexception",
+      "files": 4,
+      "rawBytes": 4246,
+      "compressedBytes": 2202,
+      "recordBytes": 2482
+    },
+    {
+      "name": "yallist",
+      "files": 2,
+      "rawBytes": 6146,
+      "compressedBytes": 2346,
+      "recordBytes": 2469
+    },
+    {
+      "name": "@protobufjs/path",
+      "files": 4,
+      "rawBytes": 4843,
+      "compressedBytes": 2191,
+      "recordBytes": 2467
+    },
+    {
+      "name": "@isaacs/fs-minipass",
+      "files": 3,
+      "rawBytes": 4986,
+      "compressedBytes": 2230,
+      "recordBytes": 2447
+    },
+    {
+      "name": "resolve-alpn",
+      "files": 4,
+      "rawBytes": 4645,
+      "compressedBytes": 2181,
+      "recordBytes": 2441
+    },
+    {
+      "name": "@sindresorhus/merge-streams",
+      "files": 2,
+      "rawBytes": 7614,
+      "compressedBytes": 2260,
+      "recordBytes": 2422
+    },
+    {
+      "name": "@vscode/ripgrep",
+      "files": 4,
+      "rawBytes": 4341,
+      "compressedBytes": 2139,
+      "recordBytes": 2415
+    },
+    {
+      "name": "default-browser",
+      "files": 3,
+      "rawBytes": 4812,
+      "compressedBytes": 2160,
+      "recordBytes": 2367
+    },
+    {
+      "name": "inherits",
+      "files": 5,
+      "rawBytes": 3958,
+      "compressedBytes": 1986,
+      "recordBytes": 2304
+    },
+    {
+      "name": "node-addon-require-builtin",
+      "files": 4,
+      "rawBytes": 4167,
+      "compressedBytes": 1959,
+      "recordBytes": 2279
+    },
+    {
+      "name": "@protobufjs/aspromise",
+      "files": 4,
+      "rawBytes": 4142,
+      "compressedBytes": 1931,
+      "recordBytes": 2227
+    },
+    {
+      "name": "@protobufjs/pool",
+      "files": 4,
+      "rawBytes": 3788,
+      "compressedBytes": 1871,
+      "recordBytes": 2147
+    },
+    {
+      "name": "signal-exit",
+      "files": 2,
+      "rawBytes": 4999,
+      "compressedBytes": 2008,
+      "recordBytes": 2139
+    },
+    {
+      "name": "pretty-ms",
+      "files": 2,
+      "rawBytes": 5439,
+      "compressedBytes": 1937,
+      "recordBytes": 2063
+    },
+    {
+      "name": "p-limit",
+      "files": 2,
+      "rawBytes": 4923,
+      "compressedBytes": 1883,
+      "recordBytes": 2005
+    },
+    {
+      "name": "setprototypeof",
+      "files": 4,
+      "rawBytes": 3242,
+      "compressedBytes": 1617,
+      "recordBytes": 1885
+    },
+    {
+      "name": "yoctocolors",
+      "files": 3,
+      "rawBytes": 4468,
+      "compressedBytes": 1682,
+      "recordBytes": 1874
+    },
+    {
+      "name": "buffer-equal-constant-time",
+      "files": 4,
+      "rawBytes": 3643,
+      "compressedBytes": 1525,
+      "recordBytes": 1841
+    },
+    {
+      "name": "escape-html",
+      "files": 3,
+      "rawBytes": 2953,
+      "compressedBytes": 1496,
+      "recordBytes": 1688
+    },
+    {
+      "name": "execa",
+      "files": 2,
+      "rawBytes": 3850,
+      "compressedBytes": 1434,
+      "recordBytes": 1552
+    },
+    {
+      "name": "@types/http-cache-semantics",
+      "files": 3,
+      "rawBytes": 2550,
+      "compressedBytes": 1307,
+      "recordBytes": 1548
+    },
+    {
+      "name": "@types/retry",
+      "files": 3,
+      "rawBytes": 2512,
+      "compressedBytes": 1321,
+      "recordBytes": 1517
+    },
+    {
+      "name": "powershell-utils",
+      "files": 2,
+      "rawBytes": 3200,
+      "compressedBytes": 1355,
+      "recordBytes": 1495
+    },
+    {
+      "name": "undici-types",
+      "files": 3,
+      "rawBytes": 2737,
+      "compressedBytes": 1298,
+      "recordBytes": 1494
+    },
+    {
+      "name": "ms",
+      "files": 2,
+      "rawBytes": 3756,
+      "compressedBytes": 1358,
+      "recordBytes": 1470
+    },
+    {
+      "name": "got",
+      "files": 1,
+      "rawBytes": 3681,
+      "compressedBytes": 1399,
+      "recordBytes": 1458
+    },
+    {
+      "name": "decompress-response",
+      "files": 2,
+      "rawBytes": 3203,
+      "compressedBytes": 1304,
+      "recordBytes": 1450
+    },
+    {
+      "name": "byte-counter",
+      "files": 4,
+      "rawBytes": 2300,
+      "compressedBytes": 1154,
+      "recordBytes": 1417
+    },
+    {
+      "name": "unicorn-magic",
+      "files": 3,
+      "rawBytes": 2716,
+      "compressedBytes": 1214,
+      "recordBytes": 1414
+    },
+    {
+      "name": "p-cancelable",
+      "files": 2,
+      "rawBytes": 3363,
+      "compressedBytes": 1232,
+      "recordBytes": 1364
+    },
+    {
+      "name": "p-retry",
+      "files": 2,
+      "rawBytes": 2900,
+      "compressedBytes": 1238,
+      "recordBytes": 1360
+    },
+    {
+      "name": "@aws-sdk/credential-provider-login",
+      "files": 2,
+      "rawBytes": 2632,
+      "compressedBytes": 1159,
+      "recordBytes": 1336
+    },
+    {
+      "name": "brotli",
+      "files": 4,
+      "rawBytes": 2210,
+      "compressedBytes": 1063,
+      "recordBytes": 1307
+    },
+    {
+      "name": "@xterm/headless",
+      "files": 2,
+      "rawBytes": 2248,
+      "compressedBytes": 1155,
+      "recordBytes": 1294
+    },
+    {
+      "name": "mimic-response",
+      "files": 2,
+      "rawBytes": 2428,
+      "compressedBytes": 1117,
+      "recordBytes": 1253
+    },
+    {
+      "name": "@aws-sdk/credential-provider-http",
+      "files": 2,
+      "rawBytes": 2878,
+      "compressedBytes": 1065,
+      "recordBytes": 1240
+    },
+    {
+      "name": "proxy-agent-negotiate",
+      "files": 2,
+      "rawBytes": 2343,
+      "compressedBytes": 1032,
+      "recordBytes": 1187
+    },
+    {
+      "name": "yocto-queue",
+      "files": 2,
+      "rawBytes": 2436,
+      "compressedBytes": 1042,
+      "recordBytes": 1172
+    },
+    {
+      "name": "npm-run-path",
+      "files": 2,
+      "rawBytes": 2390,
+      "compressedBytes": 1030,
+      "recordBytes": 1162
+    },
+    {
+      "name": "quick-lru",
+      "files": 2,
+      "rawBytes": 2813,
+      "compressedBytes": 993,
+      "recordBytes": 1119
+    },
+    {
+      "name": "is-inside-container",
+      "files": 3,
+      "rawBytes": 1558,
+      "compressedBytes": 859,
+      "recordBytes": 1074
+    },
+    {
+      "name": "responselike",
+      "files": 2,
+      "rawBytes": 2022,
+      "compressedBytes": 935,
+      "recordBytes": 1067
+    },
+    {
+      "name": "is-wsl",
+      "files": 2,
+      "rawBytes": 1786,
+      "compressedBytes": 893,
+      "recordBytes": 1013
+    },
+    {
+      "name": "default-browser-id",
+      "files": 2,
+      "rawBytes": 1576,
+      "compressedBytes": 838,
+      "recordBytes": 982
+    },
+    {
+      "name": "is-docker",
+      "files": 3,
+      "rawBytes": 1466,
+      "compressedBytes": 788,
+      "recordBytes": 973
+    },
+    {
+      "name": "is-unicode-supported",
+      "files": 2,
+      "rawBytes": 1504,
+      "compressedBytes": 783,
+      "recordBytes": 931
+    },
+    {
+      "name": "run-applescript",
+      "files": 2,
+      "rawBytes": 1766,
+      "compressedBytes": 784,
+      "recordBytes": 922
+    },
+    {
+      "name": "parse-ms",
+      "files": 2,
+      "rawBytes": 1976,
+      "compressedBytes": 790,
+      "recordBytes": 914
+    },
+    {
+      "name": "strip-final-newline",
+      "files": 2,
+      "rawBytes": 1558,
+      "compressedBytes": 751,
+      "recordBytes": 897
+    },
+    {
+      "name": "is-stream",
+      "files": 2,
+      "rawBytes": 2178,
+      "compressedBytes": 723,
+      "recordBytes": 849
+    },
+    {
+      "name": "chownr",
+      "files": 2,
+      "rawBytes": 1680,
+      "compressedBytes": 722,
+      "recordBytes": 843
+    },
+    {
+      "name": "type-fest",
+      "files": 1,
+      "rawBytes": 1859,
+      "compressedBytes": 775,
+      "recordBytes": 840
+    },
+    {
+      "name": "require-from-string",
+      "files": 2,
+      "rawBytes": 1377,
+      "compressedBytes": 648,
+      "recordBytes": 794
+    },
+    {
+      "name": "bundle-name",
+      "files": 2,
+      "rawBytes": 1208,
+      "compressedBytes": 641,
+      "recordBytes": 771
+    },
+    {
+      "name": "define-lazy-prop",
+      "files": 2,
+      "rawBytes": 1296,
+      "compressedBytes": 617,
+      "recordBytes": 757
+    },
+    {
+      "name": "@sindresorhus/is",
+      "files": 1,
+      "rawBytes": 1499,
+      "compressedBytes": 681,
+      "recordBytes": 753
+    },
+    {
+      "name": "path-key",
+      "files": 2,
+      "rawBytes": 1065,
+      "compressedBytes": 596,
+      "recordBytes": 720
+    },
+    {
+      "name": "is-plain-obj",
+      "files": 2,
+      "rawBytes": 1054,
+      "compressedBytes": 550,
+      "recordBytes": 682
+    },
+    {
+      "name": "shebang-command",
+      "files": 2,
+      "rawBytes": 945,
+      "compressedBytes": 528,
+      "recordBytes": 666
+    },
+    {
+      "name": "lowercase-keys",
+      "files": 2,
+      "rawBytes": 906,
+      "compressedBytes": 501,
+      "recordBytes": 637
+    },
+    {
+      "name": "is-in-ssh",
+      "files": 2,
+      "rawBytes": 929,
+      "compressedBytes": 498,
+      "recordBytes": 624
+    },
+    {
+      "name": "get-stream",
+      "files": 1,
+      "rawBytes": 1211,
+      "compressedBytes": 552,
+      "recordBytes": 618
+    },
+    {
+      "name": "shebang-regex",
+      "files": 2,
+      "rawBytes": 624,
+      "compressedBytes": 345,
+      "recordBytes": 479
+    }
+  ]
+}
