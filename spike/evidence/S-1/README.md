@@ -9,6 +9,7 @@
 ## 0. 本目录其他 S-1 实测（与下方 dlopen 模板分开）
 
 - **2026-12-23 · t6 · x86_64 模拟器 WebView 兼容性冒烟**：[`webview-smoke/README.md`](webview-smoke/README.md)。在 `emulator-5554`（Android 15/API 35，WebView **124.0.6367.219**，软件渲染）实采原始 dist 与自构建官方 Host：资源全 200 无 404；CSS `:has()`/嵌套/`@container` 的 `CSS.supports` 与真实渲染对照通过；`wm size/density` 真改 320×568/360×640/412×915 三档，仅错误边界无横向溢出。**主链路未判定（Host 阻塞，非 WebView No-Go）**：裸 dist 缺 Host 注入是预期 boot 错误，自构建 Host 依赖不完整导致 4 个 required 客户端项未激活，产品首屏/会话流程/触控目标未到达；不能据此写 S-1 Go，也不是 WebView/React 不兼容的 No-Go；样本仅一个 WebView 版本，不能写兼容达标/不达标。**D-4 已由用户另行拍板 minSdk 31，不再由 t6/本模板决定；此记录保留当时「D-4 不出结论」的历史边界。** 证据/命令/边界全部见该结论件（已入仓 `1637829`）。下方 hello-addon 模板仍独立待真机执行，本卡未替其填值。
+- **2026-12-23 · t16 · CSS 能力双通道探针矩阵 + API 37 三档真实窄屏**：[`webview-matrix/README.md`](webview-matrix/README.md)。可复用 `css-probe.js` / `matrix-cdp.mjs` / `layout-metrics.mjs`；强调 `CSS.supports` 必须单参数、用注入 `@supports` 对照并带控制，列出两参数假阴性及 `at-rule(@property/@layer)` 误判反例。实测 WebView **124.0.6367.219** 与 **149.0.7827.5** 两样本：均 17/17 自洽、控制通过；`round()`/`text-autospace` 仅 124 缺失，其余被测项两端工作，含 `@property`/`@layer` 行为证据。API 37 真实 `wm size/density` 320×568、360×640、412×915 @160dpi 仅探针页无横向溢出/顶层重叠，随后两端恢复 1080×2400/420dpi。**仍只 2 个模拟器样本，API 31–34/36 与真机 OEM WebView 未采，不能定最低内核/D-4 下限，也不替代真实 Host 产品首屏；S-1 主链路仍按 t6 未判定。** 下方 hello-addon 模板独立待真机，本卡未填。
 
 ## 1. 目的
 

@@ -1,0 +1,1 @@
+﻿Starting: Intent { cmp=com.dsh.s1host/.MainActivity (has extras) }

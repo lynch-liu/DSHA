@@ -36,6 +36,26 @@ T001 在 Windows 构建机无法 dlopen Android arm64 ELF（无设备、无模�
 - **判定**：dlopen 成功（无 `ERR_DLOPEN_FAILED`/`dlopen failed`/`UnsatisfiedLinkError`）、运行期无 `cannot locate symbol`/`undefined symbol` 且 T001 导入清单中的 N-API 符号（版本查询如 `napi_get_version`/`napi_get_napi_version` 等，以实际导入清单为准）全部解析、`hello()` 返回 `world`、`version()` 返回 `napi <major>` 并记录实测版本、退出码 0 无原生崩溃 → 本用例 Go；**任一失败即本用例 No-Go**，保存 stderr/logcat/tombstone 回 T001 排查。数值/版本阈值留空待实测，模板不预设。
 - **边界**：只验证设备运行时能 dlopen 并调用 N-API addon，是 S-1/S-2 共用最小前置；**不等同于 S-1 WebView 主链路或 S-2 整引擎 hello-node**，其 Go 不自动放行 S-1/S-2。
 
+## CSS 能力双通道探针（M1 复用，t16）
+
+取证脚本与原始结果见 [`tools/s1-webview-host/`](tools/s1-webview-host/) 和 [`evidence/S-1/webview-matrix/README.md`](evidence/S-1/webview-matrix/README.md)。在目标 WebView 的 DevTools 上下文里，对**同一个完整条件**做两次判断：`CSS.supports(condition)` 与注入 `@supports <condition>` 后读取计算样式是否生效；两者不一致才记 anomaly。还必须带正/负控制（合法/非法声明或已知真/假选择器），否则“两边都 false”可能只是探针写法不对。
+
+```js
+// ✅ 单参数：一个完整的条件字符串
+CSS.supports('selector(:has(*))')
+CSS.supports('(container-type: inline-size)')
+CSS.supports('(width: 10cqi)')
+
+// ❌ 两参数不是 selector 查询的正确重载；124 与 149 实测全为 false（假阴性）
+CSS.supports('selector(:has(a))', 'a')
+CSS.supports('selector(:has(*))', '*')
+CSS.supports('selector(&)', 'a')
+```
+
+`at-rule(@property)` / `at-rule(@layer)` 也不是可靠的 `CSS.supports` 条件：124 实测返回 false，但 `@property`、`@layer` 的 CSSOM 解析与计算样式均生效。at-rule 类特性应校验行为（规则类型 + computed style），不要拿上述诊断值当不支持或降级依据。
+
+本卡两样本（Android 15 / WebView 124.0.6367.219，Android 17 / WebView 149.0.7827.5，均 x86_64 模拟器）控制全部通过、17/17 一致；`round()` 与 `text-autospace` 仅在 124 缺失，其余被测项两端工作。**这只是一张两行样本矩阵，不是完整 Chromium 门槛，不用于重开 D-4 minSdk 拍板，也不能推导最低内核版本。** 真实 Host 首屏/核心流程、API 31–34/36 与真机 OEM WebView、软键盘/触控目标仍未验收；t6 的“Host 阻塞，未判定”继续有效。
+
 ## 证据
 
 `spike/evidence/S-1/`：截屏（每步一张）、console 导出、WebView UA 版本、内核兼容矩阵与降级行为记录（D-4 拍板登记见 `docs/decisions/D-3-engine-delivery.md` §7）；hello-addon 设备用例按 [`evidence/S-1/README.md`](evidence/S-1/README.md) 归档（模板待填；2026-12-23 仅有主机侧替代，不等于真机运行）。

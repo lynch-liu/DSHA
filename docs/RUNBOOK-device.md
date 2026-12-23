@@ -122,6 +122,8 @@ $Out    = "$Repo\spike\evidence\S-2"   # 按阶段可改 S-3 / S-5；原始日�
 | A6 | SELinux | `getenforce` 回显合法状态并原样记录。零售默认应为 **`Enforcing`**；若为 `Permissive`/`Disabled`，标注「非零售默认 SELinux 状态」，后续结论只代表该设备状态 |
 | A7 | WebView | `dumpsys webviewupdate` 原样保存。应能看到 `Current WebView package (name, version): (<包名>, <版本>)`，且安装/启用状态为真（本机校验环境回显含 `Any WebView package installed: true` 与该包 `installed/enabled for all users`）。**记录包名 + versionName 原值**（例：版本形如 `124.0.6367.219`；本机模拟器回显仅作格式示例，不填入结果）。版本是否达到 PRD L544 的 WebView 内核 ≥120 目标，按 PRD 原文记「达/未达/待确认」；低版本按 PRD 走降级口径，不能据此改写已拍板的 minSdk 或自定门槛。原始输出喂 WebView/Chromium 兼容矩阵与降级策略（minSdk 已由用户定为 API 31，不再由版本数据决定） |
 
+> **兼容核对提示（t16，仅方法不改变 A7 判据）**：要确认某个 CSS 特性时用 `CSS.supports('<一个完整条件>')`，并与注入 `@supports <同一条件>` 的计算样式结果对照、带正负控制；`CSS.supports('selector(:has(*))', '*')` 两参数写法是错误重载（124/149 均返回 false 的假阴性），`at-rule(@property)` 在 124 也假阴性；`@property`/`@layer` 应查规则解析与行为。工具、矩阵与边界见 [`spike/evidence/S-1/webview-matrix/README.md`](../spike/evidence/S-1/webview-matrix/README.md)；当前仅两个模拟器样本，不能由 API level 推 WebView 内核或写兼容达标。
+
 ### 1.5 推入前的设备可写性与空间（只读探测）
 
 ```powershell

@@ -1,0 +1,70 @@
+﻿{
+  "url": "http://10.0.2.2:8790/matrix-probe.html",
+  "innerWidth": 412,
+  "innerHeight": 915,
+  "devicePixelRatio": 1,
+  "document": {
+    "clientWidth": 412,
+    "scrollWidth": 412,
+    "clientHeight": 915,
+    "scrollHeight": 1484
+  },
+  "body": {
+    "clientWidth": 364,
+    "scrollWidth": 364,
+    "clientHeight": 1436,
+    "scrollHeight": 1436
+  },
+  "horizontalOverflow": false,
+  "maxVisibleElementRight": 388,
+  "elementsExceedingViewportRight": [],
+  "topLevelBlocks": [
+    {
+      "tag": "h1",
+      "id": null,
+      "left": 24,
+      "top": 24,
+      "right": 388,
+      "bottom": 84,
+      "width": 364,
+      "height": 60,
+      "scrollWidth": 364,
+      "clientWidth": 364,
+      "whiteSpace": "normal",
+      "overflowWrap": "normal",
+      "wordBreak": "normal"
+    },
+    {
+      "tag": "p",
+      "id": "status",
+      "left": 24,
+      "top": 100,
+      "right": 388,
+      "bottom": 124,
+      "width": 364,
+      "height": 24,
+      "scrollWidth": 364,
+      "clientWidth": 364,
+      "whiteSpace": "normal",
+      "overflowWrap": "normal",
+      "wordBreak": "normal"
+    },
+    {
+      "tag": "pre",
+      "id": "summary",
+      "left": 24,
+      "top": 140,
+      "right": 388,
+      "bottom": 1460,
+      "width": 364,
+      "height": 1320,
+      "scrollWidth": 364,
+      "clientWidth": 364,
+      "whiteSpace": "pre-wrap",
+      "overflowWrap": "anywhere",
+      "wordBreak": "normal"
+    }
+  ],
+  "overlappingTopLevelBlocks": [],
+  "verticalScrollExpectedAtNarrowHeight": true
+}

@@ -1,0 +1,17 @@
+﻿serial=emulator-5556
+> wm size
+Physical size: 1080x2400
+> wm density
+Physical density: 420
+> getprop ro.build.version.release
+17
+> getprop ro.build.version.sdk
+37
+> getprop ro.build.version.security_patch
+2026-11-05
+> getprop ro.build.fingerprint
+google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys
+
+> dumpsys webviewupdate (selected lines)
+Current WebView package (name, version): (com.google.android.webview, 149.0.7827.5)
+Valid package com.google.android.webview (versionName: 149.0.7827.5, versionCode: 782700509, targetSdkVersion: 36) is  installed/enabled for all users

@@ -1,0 +1,84 @@
+{
+  "capturedAt": "2026-12-23T01:05:12.806Z",
+  "url": "http://10.0.2.2:8790/matrix-probe.html",
+  "cdpEventsPath": "repo\\spike\\evidence\\S-1\\webview-matrix\\02-api37-webview149\\matrix-cdp-events.jsonl",
+  "resultPath": "repo\\spike\\evidence\\S-1\\webview-matrix\\02-api37-webview149\\matrix-matrix.json",
+  "finalLastStatus": {
+    "href": "http://10.0.2.2:8790/matrix-probe.html",
+    "readyState": "complete",
+    "hasResult": true,
+    "error": null
+  },
+  "summary": {
+    "conditionCount": 17,
+    "agreements": 17,
+    "anomalies": [],
+    "controlsPassed": true,
+    "controlResults": [
+      {
+        "id": "controlIs",
+        "expected": true,
+        "direct": true,
+        "atSupports": true,
+        "passed": true
+      },
+      {
+        "id": "controlUnknownPseudo",
+        "expected": false,
+        "direct": false,
+        "atSupports": false,
+        "passed": true
+      },
+      {
+        "id": "controlGrid",
+        "expected": true,
+        "direct": true,
+        "atSupports": true,
+        "passed": true
+      },
+      {
+        "id": "controlBadValue",
+        "expected": false,
+        "direct": false,
+        "atSupports": false,
+        "passed": true
+      }
+    ],
+    "probeHealthy": true
+  },
+  "renderApplied": {
+    "has": true,
+    "nesting": true,
+    "container": true,
+    "cqi": true,
+    "textWrapBalance": true,
+    "dvh": true,
+    "svh": true,
+    "colorMix": true,
+    "round": true,
+    "fieldSizing": true,
+    "textAutospace": true,
+    "property": true,
+    "layer": true
+  },
+  "legacyTwoArgumentMisuse": [
+    {
+      "expression": "CSS.supports('selector(:has(a))', 'a')",
+      "result": false,
+      "error": null,
+      "validUsage": false
+    },
+    {
+      "expression": "CSS.supports('selector(:has(*))', '*')",
+      "result": false,
+      "error": null,
+      "validUsage": false
+    },
+    {
+      "expression": "CSS.supports('selector(&)', 'a')",
+      "result": false,
+      "error": null,
+      "validUsage": false
+    }
+  ]
+}

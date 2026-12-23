@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSH WebView CSS capability probe</title>
+  <style>
+    body { font: 16px/1.5 monospace; margin: 24px; color: #111; background: #fff; }
+    h1 { font-size: 20px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>DSH WebView CSS capability probe</h1>
+  <p id="status">running…</p>
+  <pre id="summary"></pre>
+  <script src="css-probe.js"></script>
+  <script>
+    (function () {
+      try {
+        var result = globalThis.dshCssProbe.run();
+        globalThis.__DSH_MATRIX_RESULT__ = result;
+        document.getElementById('status').textContent = 'complete';
+        document.getElementById('summary').textContent = JSON.stringify({
+          version: result.version,
+          summary: result.summary,
+          renderApplied: Object.fromEntries(Object.keys(result.render).filter(function (k) {
+            return result.render[k] && typeof result.render[k] === 'object' && 'applied' in result.render[k];
+          }).map(function (k) { return [k, result.render[k].applied]; })),
+        }, null, 2);
+      } catch (error) {
+        globalThis.__DSH_MATRIX_ERROR__ = String(error && error.stack || error);
+        document.getElementById('status').textContent = 'probe error: ' + error;
+      }
+    })();
+  </script>
+</body>
+</html>

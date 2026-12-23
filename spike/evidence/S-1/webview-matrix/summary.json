@@ -1,0 +1,1016 @@
+{
+  "schema": "dsh-s1-webview-matrix-summary/1",
+  "generatedAt": "2026-12-23T01:14:09.336Z",
+  "note": "Derived from raw captures; not a product/D-4 verdict. See README.md for scope and missing samples.",
+  "samples": [
+    {
+      "name": "api35-webview124",
+      "url": "http://10.0.2.2:8790/matrix-probe.html",
+      "screenshot": "01-api35-webview124/probe-screen.png",
+      "raw": "01-api35-webview124/matrix-matrix.json",
+      "chromeVersion": "Chrome/124.0.6367.219",
+      "userAgent": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+      "viewport": {
+        "innerWidth": 412,
+        "innerHeight": 915,
+        "devicePixelRatio": 2.625
+      },
+      "conditionCount": 17,
+      "agreements": 17,
+      "anomalies": [],
+      "controlsPassed": true,
+      "controlResults": [
+        {
+          "id": "controlIs",
+          "expected": true,
+          "direct": true,
+          "atSupports": true,
+          "passed": true
+        },
+        {
+          "id": "controlUnknownPseudo",
+          "expected": false,
+          "direct": false,
+          "atSupports": false,
+          "passed": true
+        },
+        {
+          "id": "controlGrid",
+          "expected": true,
+          "direct": true,
+          "atSupports": true,
+          "passed": true
+        },
+        {
+          "id": "controlBadValue",
+          "expected": false,
+          "direct": false,
+          "atSupports": false,
+          "passed": true
+        }
+      ],
+      "probeHealthy": true,
+      "conditions": {
+        "controlIs": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlUnknownPseudo": {
+          "direct": false,
+          "atSupports": false,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlGrid": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlBadValue": {
+          "direct": false,
+          "atSupports": false,
+          "agree": true,
+          "expectationMet": true
+        },
+        "has": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "nesting": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "containerType": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "cqi": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "textWrapBalance": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "dvh": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "svh": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "colorMix": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "round": {
+          "direct": false,
+          "atSupports": false,
+          "agree": true,
+          "expectationMet": null
+        },
+        "fieldSizing": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "textAutospace": {
+          "direct": false,
+          "atSupports": false,
+          "agree": true,
+          "expectationMet": null
+        },
+        "diagAtRuleProperty": {
+          "direct": false,
+          "atSupports": false,
+          "agree": true,
+          "expectationMet": null
+        },
+        "diagAtRuleLayer": {
+          "direct": false,
+          "atSupports": false,
+          "agree": true,
+          "expectationMet": null
+        }
+      },
+      "renderApplied": {
+        "has": true,
+        "nesting": true,
+        "container": true,
+        "cqi": true,
+        "textWrapBalance": true,
+        "dvh": true,
+        "svh": true,
+        "colorMix": true,
+        "round": false,
+        "fieldSizing": true,
+        "textAutospace": false,
+        "property": true,
+        "layer": true
+      },
+      "legacyTwoArgumentMisuse": [
+        {
+          "expression": "CSS.supports('selector(:has(a))', 'a')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        },
+        {
+          "expression": "CSS.supports('selector(:has(*))', '*')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        },
+        {
+          "expression": "CSS.supports('selector(&)', 'a')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        }
+      ]
+    },
+    {
+      "name": "api37-webview149",
+      "url": "http://10.0.2.2:8790/matrix-probe.html",
+      "screenshot": "02-api37-webview149/probe-screen.png",
+      "raw": "02-api37-webview149/matrix-matrix.json",
+      "chromeVersion": "Chrome/149.0.7827.5",
+      "userAgent": "Mozilla/5.0 (Linux; Android 17; sdk_gphone64_x86_64 Build/CE4A.260930.018; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/149.0.7827.5 Mobile Safari/537.36",
+      "viewport": {
+        "innerWidth": 411,
+        "innerHeight": 914,
+        "devicePixelRatio": 2.625
+      },
+      "conditionCount": 17,
+      "agreements": 17,
+      "anomalies": [],
+      "controlsPassed": true,
+      "controlResults": [
+        {
+          "id": "controlIs",
+          "expected": true,
+          "direct": true,
+          "atSupports": true,
+          "passed": true
+        },
+        {
+          "id": "controlUnknownPseudo",
+          "expected": false,
+          "direct": false,
+          "atSupports": false,
+          "passed": true
+        },
+        {
+          "id": "controlGrid",
+          "expected": true,
+          "direct": true,
+          "atSupports": true,
+          "passed": true
+        },
+        {
+          "id": "controlBadValue",
+          "expected": false,
+          "direct": false,
+          "atSupports": false,
+          "passed": true
+        }
+      ],
+      "probeHealthy": true,
+      "conditions": {
+        "controlIs": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlUnknownPseudo": {
+          "direct": false,
+          "atSupports": false,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlGrid": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlBadValue": {
+          "direct": false,
+          "atSupports": false,
+          "agree": true,
+          "expectationMet": true
+        },
+        "has": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "nesting": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "containerType": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "cqi": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "textWrapBalance": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "dvh": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "svh": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "colorMix": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "round": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "fieldSizing": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "textAutospace": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "diagAtRuleProperty": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "diagAtRuleLayer": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        }
+      },
+      "renderApplied": {
+        "has": true,
+        "nesting": true,
+        "container": true,
+        "cqi": true,
+        "textWrapBalance": true,
+        "dvh": true,
+        "svh": true,
+        "colorMix": true,
+        "round": true,
+        "fieldSizing": true,
+        "textAutospace": true,
+        "property": true,
+        "layer": true
+      },
+      "legacyTwoArgumentMisuse": [
+        {
+          "expression": "CSS.supports('selector(:has(a))', 'a')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        },
+        {
+          "expression": "CSS.supports('selector(:has(*))', '*')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        },
+        {
+          "expression": "CSS.supports('selector(&)', 'a')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        }
+      ]
+    }
+  ],
+  "API37NarrowProbePageOnly": [
+    {
+      "name": "01-320x568-d160",
+      "wmSize": "Physical size: 1080x2400\r\nOverride size: 320x568",
+      "wmDensity": "Physical density: 420\r\nOverride density: 160",
+      "screenshot": "03-api37-narrow/01-320x568-d160/probe-screen.png",
+      "raw": "03-api37-narrow/01-320x568-d160/matrix-matrix.json",
+      "chromeVersion": "Chrome/149.0.7827.5",
+      "userAgent": "Mozilla/5.0 (Linux; Android 17; sdk_gphone64_x86_64 Build/CE4A.260930.018; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/149.0.7827.5 Mobile Safari/537.36",
+      "viewport": {
+        "innerWidth": 320,
+        "innerHeight": 568,
+        "devicePixelRatio": 1
+      },
+      "conditionCount": 17,
+      "agreements": 17,
+      "anomalies": [],
+      "controlsPassed": true,
+      "controlResults": [
+        {
+          "id": "controlIs",
+          "expected": true,
+          "direct": true,
+          "atSupports": true,
+          "passed": true
+        },
+        {
+          "id": "controlUnknownPseudo",
+          "expected": false,
+          "direct": false,
+          "atSupports": false,
+          "passed": true
+        },
+        {
+          "id": "controlGrid",
+          "expected": true,
+          "direct": true,
+          "atSupports": true,
+          "passed": true
+        },
+        {
+          "id": "controlBadValue",
+          "expected": false,
+          "direct": false,
+          "atSupports": false,
+          "passed": true
+        }
+      ],
+      "probeHealthy": true,
+      "conditions": {
+        "controlIs": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlUnknownPseudo": {
+          "direct": false,
+          "atSupports": false,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlGrid": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlBadValue": {
+          "direct": false,
+          "atSupports": false,
+          "agree": true,
+          "expectationMet": true
+        },
+        "has": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "nesting": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "containerType": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "cqi": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "textWrapBalance": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "dvh": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "svh": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "colorMix": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "round": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "fieldSizing": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "textAutospace": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "diagAtRuleProperty": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "diagAtRuleLayer": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        }
+      },
+      "renderApplied": {
+        "has": true,
+        "nesting": true,
+        "container": true,
+        "cqi": true,
+        "textWrapBalance": true,
+        "dvh": true,
+        "svh": true,
+        "colorMix": true,
+        "round": true,
+        "fieldSizing": true,
+        "textAutospace": true,
+        "property": true,
+        "layer": true
+      },
+      "legacyTwoArgumentMisuse": [
+        {
+          "expression": "CSS.supports('selector(:has(a))', 'a')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        },
+        {
+          "expression": "CSS.supports('selector(:has(*))', '*')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        },
+        {
+          "expression": "CSS.supports('selector(&)', 'a')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        }
+      ],
+      "layout": {
+        "raw": "03-api37-narrow/01-320x568-d160/layout.json",
+        "innerWidth": 320,
+        "innerHeight": 568,
+        "devicePixelRatio": 1,
+        "document": {
+          "clientWidth": 320,
+          "scrollWidth": 320,
+          "clientHeight": 568,
+          "scrollHeight": 1556
+        },
+        "body": {
+          "clientWidth": 272,
+          "scrollWidth": 272,
+          "clientHeight": 1508,
+          "scrollHeight": 1508
+        },
+        "horizontalOverflow": false,
+        "maxVisibleElementRight": 296,
+        "elementsExceedingViewportRight": [],
+        "overlappingTopLevelBlocks": [],
+        "verticalScrollExpectedAtNarrowHeight": true
+      }
+    },
+    {
+      "name": "02-360x640-d160",
+      "wmSize": "Physical size: 1080x2400\r\nOverride size: 360x640",
+      "wmDensity": "Physical density: 420\r\nOverride density: 160",
+      "screenshot": "03-api37-narrow/02-360x640-d160/probe-screen.png",
+      "raw": "03-api37-narrow/02-360x640-d160/matrix-matrix.json",
+      "chromeVersion": "Chrome/149.0.7827.5",
+      "userAgent": "Mozilla/5.0 (Linux; Android 17; sdk_gphone64_x86_64 Build/CE4A.260930.018; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/149.0.7827.5 Mobile Safari/537.36",
+      "viewport": {
+        "innerWidth": 360,
+        "innerHeight": 640,
+        "devicePixelRatio": 1
+      },
+      "conditionCount": 17,
+      "agreements": 17,
+      "anomalies": [],
+      "controlsPassed": true,
+      "controlResults": [
+        {
+          "id": "controlIs",
+          "expected": true,
+          "direct": true,
+          "atSupports": true,
+          "passed": true
+        },
+        {
+          "id": "controlUnknownPseudo",
+          "expected": false,
+          "direct": false,
+          "atSupports": false,
+          "passed": true
+        },
+        {
+          "id": "controlGrid",
+          "expected": true,
+          "direct": true,
+          "atSupports": true,
+          "passed": true
+        },
+        {
+          "id": "controlBadValue",
+          "expected": false,
+          "direct": false,
+          "atSupports": false,
+          "passed": true
+        }
+      ],
+      "probeHealthy": true,
+      "conditions": {
+        "controlIs": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlUnknownPseudo": {
+          "direct": false,
+          "atSupports": false,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlGrid": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlBadValue": {
+          "direct": false,
+          "atSupports": false,
+          "agree": true,
+          "expectationMet": true
+        },
+        "has": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "nesting": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "containerType": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "cqi": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "textWrapBalance": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "dvh": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "svh": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "colorMix": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "round": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "fieldSizing": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "textAutospace": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "diagAtRuleProperty": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "diagAtRuleLayer": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        }
+      },
+      "renderApplied": {
+        "has": true,
+        "nesting": true,
+        "container": true,
+        "cqi": true,
+        "textWrapBalance": true,
+        "dvh": true,
+        "svh": true,
+        "colorMix": true,
+        "round": true,
+        "fieldSizing": true,
+        "textAutospace": true,
+        "property": true,
+        "layer": true
+      },
+      "legacyTwoArgumentMisuse": [
+        {
+          "expression": "CSS.supports('selector(:has(a))', 'a')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        },
+        {
+          "expression": "CSS.supports('selector(:has(*))', '*')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        },
+        {
+          "expression": "CSS.supports('selector(&)', 'a')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        }
+      ],
+      "layout": {
+        "raw": "03-api37-narrow/02-360x640-d160/layout.json",
+        "innerWidth": 360,
+        "innerHeight": 640,
+        "devicePixelRatio": 1,
+        "document": {
+          "clientWidth": 360,
+          "scrollWidth": 360,
+          "clientHeight": 640,
+          "scrollHeight": 1532
+        },
+        "body": {
+          "clientWidth": 312,
+          "scrollWidth": 312,
+          "clientHeight": 1484,
+          "scrollHeight": 1484
+        },
+        "horizontalOverflow": false,
+        "maxVisibleElementRight": 336,
+        "elementsExceedingViewportRight": [],
+        "overlappingTopLevelBlocks": [],
+        "verticalScrollExpectedAtNarrowHeight": true
+      }
+    },
+    {
+      "name": "03-412x915-d160",
+      "wmSize": "Physical size: 1080x2400\r\nOverride size: 412x915",
+      "wmDensity": "Physical density: 420\r\nOverride density: 160",
+      "screenshot": "03-api37-narrow/03-412x915-d160/probe-screen.png",
+      "raw": "03-api37-narrow/03-412x915-d160/matrix-matrix.json",
+      "chromeVersion": "Chrome/149.0.7827.5",
+      "userAgent": "Mozilla/5.0 (Linux; Android 17; sdk_gphone64_x86_64 Build/CE4A.260930.018; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/149.0.7827.5 Mobile Safari/537.36",
+      "viewport": {
+        "innerWidth": 412,
+        "innerHeight": 915,
+        "devicePixelRatio": 1
+      },
+      "conditionCount": 17,
+      "agreements": 17,
+      "anomalies": [],
+      "controlsPassed": true,
+      "controlResults": [
+        {
+          "id": "controlIs",
+          "expected": true,
+          "direct": true,
+          "atSupports": true,
+          "passed": true
+        },
+        {
+          "id": "controlUnknownPseudo",
+          "expected": false,
+          "direct": false,
+          "atSupports": false,
+          "passed": true
+        },
+        {
+          "id": "controlGrid",
+          "expected": true,
+          "direct": true,
+          "atSupports": true,
+          "passed": true
+        },
+        {
+          "id": "controlBadValue",
+          "expected": false,
+          "direct": false,
+          "atSupports": false,
+          "passed": true
+        }
+      ],
+      "probeHealthy": true,
+      "conditions": {
+        "controlIs": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlUnknownPseudo": {
+          "direct": false,
+          "atSupports": false,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlGrid": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": true
+        },
+        "controlBadValue": {
+          "direct": false,
+          "atSupports": false,
+          "agree": true,
+          "expectationMet": true
+        },
+        "has": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "nesting": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "containerType": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "cqi": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "textWrapBalance": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "dvh": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "svh": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "colorMix": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "round": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "fieldSizing": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "textAutospace": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "diagAtRuleProperty": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        },
+        "diagAtRuleLayer": {
+          "direct": true,
+          "atSupports": true,
+          "agree": true,
+          "expectationMet": null
+        }
+      },
+      "renderApplied": {
+        "has": true,
+        "nesting": true,
+        "container": true,
+        "cqi": true,
+        "textWrapBalance": true,
+        "dvh": true,
+        "svh": true,
+        "colorMix": true,
+        "round": true,
+        "fieldSizing": true,
+        "textAutospace": true,
+        "property": true,
+        "layer": true
+      },
+      "legacyTwoArgumentMisuse": [
+        {
+          "expression": "CSS.supports('selector(:has(a))', 'a')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        },
+        {
+          "expression": "CSS.supports('selector(:has(*))', '*')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        },
+        {
+          "expression": "CSS.supports('selector(&)', 'a')",
+          "result": false,
+          "error": null,
+          "validUsage": false
+        }
+      ],
+      "layout": {
+        "raw": "03-api37-narrow/03-412x915-d160/layout.json",
+        "innerWidth": 412,
+        "innerHeight": 915,
+        "devicePixelRatio": 1,
+        "document": {
+          "clientWidth": 412,
+          "scrollWidth": 412,
+          "clientHeight": 915,
+          "scrollHeight": 1484
+        },
+        "body": {
+          "clientWidth": 364,
+          "scrollWidth": 364,
+          "clientHeight": 1436,
+          "scrollHeight": 1436
+        },
+        "horizontalOverflow": false,
+        "maxVisibleElementRight": 388,
+        "elementsExceedingViewportRight": [],
+        "overlappingTopLevelBlocks": [],
+        "verticalScrollExpectedAtNarrowHeight": true
+      }
+    }
+  ]
+}
