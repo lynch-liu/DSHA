@@ -1,0 +1,7 @@
+# captured_local=2026-12-23 21:47:27
+# segment H MAIN (uncontended): [am force-stop; sleep 2; am start -W -n com.dsh.s1apk/.MainActivity; sleep 3] x3
+# contention check: ninja/clang/node processes at capture time = 
+---
+run1: TotalTime=476ms WaitTime=486ms
+run2: TotalTime=450ms WaitTime=454ms
+run3: TotalTime=490ms WaitTime=494ms

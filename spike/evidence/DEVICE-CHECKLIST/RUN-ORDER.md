@@ -115,3 +115,15 @@ adb version
 | F 完整建会话 | ☐ | | |
 | G 保活五厂 | ☐ | | |
 | H 性能组（最后） | ☐ | | contended 时注明 |
+| H 主数（t49 无竞争冷启动） | ✅ | 2026-12-23 21:47 | TotalTime 476/450/490 ms（见 `runs/segH-coldstarts-main.txt`） |
+
+## §7 真机口径勘误（t49 实测回填，2026-12-23）
+
+以下三处在真机（OnePlus 7T Pro / Android 12）上与模拟器口径不同，按实测修正执行：
+
+1. **aligned.apk 是未签名中间件**：`s1-apk-form/build/aligned.apk`（491,600,866 B）经 zipalign 后**未签名**（`apksigner verify` 回 `DOES NOT VERIFY / Missing META-INF/MANIFEST.MF`），直接 install 回 `INSTALL_PARSE_FAILED_NO_CERTIFICATES`。必须按 `build.ps1:252-268` 流程补签名：`apksigner sign --ks build/debug.keystore --ks-key-alias dsh --ks-pass pass:android --key-pass pass:android --out s1apk-form.apk aligned.apk`（v3 签名，CN=DSH S1 APK Form），**装 s1apk-form.apk**。t49 实测签名件 sha256 `a495476d40198f25aa41092bc80c3d4c5f27d4ac97618be03e2b0f862573d156`，15,333 ms streamed install 成功。
+2. **`pm clear` 在真机被拒**：adb shell（非 root）回 `java.lang.SecurityException: PID … does not have permission android.permission.CLEAR_APP_USER_DATA`。清理 app 数据改用 `uninstall`/`reinstall`（或 `am force-stop` + 删 `files/engine` via run-as）。模拟器上 pm clear 可用，勿照抄。
+3. **日志 tag 是 `s1apkform` 不是 `S1`**：`logcat -s S1:*` 在真机为空；app 进程 tag 实测为 `s1apkform`（引擎起服行 `I s1apkform: engine ready, loading http://127.0.0.1:8788/`）。lib 路径按 `pm path` 实际路径取——该 ROM 解包目录是 `lib/arm64/`（非模拟器的 `lib/arm64-v8a/`）。
+4. **首次授权是人工步骤**：新设备 adb 首次调用回 `device unauthorized`（RSA 对话框须人在手机上点「允许」）；t49 实测 21:10 unauthorized → 21:36 授权恢复。S-1 真机 runbook 首步骤须含「人点授权」环节。
+
+另：真机 `extractNativeLibs=true` 实测真实提取（libnode.so 落盘 `lib/arm64/`，138,701,472 B，与 prebuilt 逐位一致 sha256 `4673235487491a431ddc42dbd9f98503c16c50b14983194b0df944d2f47bfb5f`），无 SIGILL，CDP 求值 `EVAL 1+1 => 2`（详情与原始输出见 `README.md` 判定节与 `runs/`）。

@@ -24,7 +24,7 @@
 - 段E SIGILL：引擎运行窗口内 `logcat -d | grep -E "SIGILL|Fatal signal|SIGSEGV|UnsatisfiedLink|AndroidRuntime"` → `runs/segE-sigill.txt`（含 engine.log 全文）
 - 段F WebView 固化：`dumpsys package com.google.android.webview` → `runs/segF-webview.txt`
 - 段G 三次冷启动：`[force-stop; am start -W] ×3` → `runs/segG-coldstarts.txt`
-- 段H 并发争用：**待队长起 x86_64 重建 job 后复测**（见「遗留」）
+- 段H 性能组：主数（无竞争）已跑 `[force-stop; am start -W] ×3` → `runs/segH-coldstarts-main.txt`；contended 复测待 x86_64 job 起跑（见「遗留」）
 
 ## 原始输出（判定依据，均在 runs/）
 | 段 | 关键原始输出 | 判定 |
@@ -36,6 +36,7 @@
 | E | engine.log：`dsh web: http://127.0.0.1:8788/?token=<每次新 token>`（引擎真实起服）；signal_matches=**0**（无 SIGILL/Fatal signal/SIGSEGV/UnsatisfiedLink/AndroidRuntime）；非致命告警：otel/product-telemetry 模块缺可选依赖（ERR_MODULE_NOT_FOUND）、spill-local `/tmp` ENOENT——与模拟器已知非致命告警同型 | **无 SIGILL：libnode.so 在真机执行正常** |
 | F | WebView 159.0.8154.107（815410703）固化；targetSdk 36 app 跑在 targetSdk 37 WebView 上 | PASS（版本固化证据） |
 | G | 冷启动 TotalTime：488 / 482 / 483 ms（WaitTime 493/493/488） | PASS（数据） |
+| H 主数（无竞争） | 冷启动 TotalTime：476 / 450 / 490 ms（WaitTime 486/454/494）；采集时 ninja/clang/node 进程零 | PASS（主数数据；contended 待补） |
 
 ## 判定（t49 出口）
 1. **extractNativeLibs=true 在真机（OnePlus 7T Pro / Android 12）上真实提取**：libnode.so 落盘 `lib/arm64/`（注意：该 ROM 目录名是 `lib/arm64` 而非 `lib/arm64-v8a`，RUN-ORDER 的路径写法按模拟器习惯，真机需按 `pm path` 实际路径取），且**与 prebuilt 逐位一致**（sha256 相同）。
@@ -44,7 +45,7 @@
 4. 真机差异清单（相对模拟器）：① `pm clear` 权限被拒（SecurityException）→ 清理用 uninstall/reinstall；② lib 目录名 `arm64`；③ app tag 是 `s1apkform`；④ WebView 159.0.8154.107（模拟器 5556 用的版本以当时为准）。
 
 ## 遗留
-- **段H（并发争用）未跑**：RUN-ORDER 要求 x86_64 重建 job 作为争用源，队长 21:36 明示「x64 重建 job 我还没起，等 t30 计时让位」——job 起跑后需复测三段冷启动时序是否劣化，判定 contended 数据待补。
+- **段H 主数已跑（无竞争）**：TotalTime 476/450/490 ms（`runs/segH-coldstarts-main.txt`，21:47 采集，ninja/clang/node 进程零）。**contended 二级证据待补**：x86_64 重建 job 起跑后复测一次标 contended 作对比（基线主数 476/450/490 vs 段G 488/482/483）。
 - 配对流程（dsh-device-pairing）真机端到端未跑：需要第二台已登录设备配对，超出本卡范围（段D 只到页面渲染 + API 门禁 401）。
 - engine.log 的 otel/spill 告警为已知非致命项，如需根治属引擎打包线（可选依赖未打进 APK 的 node_modules）。
 - 设备授权对话框是人工步骤（队长点掉），自动化流程需文档化「首次授权」环节。
