@@ -1,0 +1,947 @@
+﻿--------- beginning of main
+12-23 23:55:07.349  2146 24906 I LOWI-9.0.0.63: [LOWI-Scan] lowi_close_record:Scan done in 24907312ms, 19 APs in scan results
+12-23 23:55:07.380  2816  3191 D WifiNetworkSelector: wifiAssistantStateTraker ignore wifi switch
+12-23 23:55:07.381   852   852 I android.system.suspend@1.0-service: mSuspendCounter=0 last release wakelock name=PowerManagerService.WakeLocks: Success
+12-23 23:55:07.386   852   852 I android.system.suspend@1.0-service: mSuspendCounter=1 first holding wakelock name=PowerManagerService.WakeLocks: Success
+12-23 23:55:07.390 26131 30169 I FrewleTileCacheManagerV: (REDACTED) Fetched %d AP models from cache
+12-23 23:55:07.391 26131 30169 I FrewleTileCacheManagerV: (REDACTED) Fetched %d AP models from cache
+12-23 23:55:07.391 26131 30169 I FrewleTileCacheManagerV: (REDACTED) Fetched %d AP models from cache
+12-23 23:55:07.392 26131 30169 I FrewleTileCacheManagerV: (REDACTED) Fetched %d AP models from cache
+12-23 23:55:07.392 26131 30169 I FrewleTileCacheManagerV: (REDACTED) Fetched %d AP models from cache
+12-23 23:55:07.412 26131 27083 W OplusExSystemServiceHelper: checkOplusExSystemService intent getComponent is null
+12-23 23:55:07.412 26131 26131 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.auth.service.START pkg=com.google.android.gms }
+12-23 23:55:07.412 26131 26131 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.auth.service.START pkg=com.google.android.gms }
+12-23 23:55:07.431 26131 27083 W OplusExSystemServiceHelper: checkOplusExSystemService intent getComponent is null
+12-23 23:55:07.712  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:07.695  1989  1989 W CodecLooper: type=1400 audit(0.0:34488): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:08.395 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:55:08.714  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:08.705  1989  1989 W CodecLooper: type=1400 audit(0.0:34489): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:08.999  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:55:09.000  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:55:09.001  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:55:09.009  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:55:09.011  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:55:09.011  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+--------- beginning of system
+12-23 23:55:09.012  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:55:09.708  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:55:09.716  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:09.705  1989  1989 W CodecLooper: type=1400 audit(0.0:34490): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:09.726  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:55:09.729  2816  2860 I OplusHansManager : unfreeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] reason: Broadcast scene: LcdOff
+12-23 23:55:09.731  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music, transition from Frozen to Middle, reason=Broadcast
+12-23 23:55:09.731  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F exit(), reason=Broadcast
+12-23 23:55:09.732  2816  5004 D OplusProxyWakeLock: remove uid: 10236 wiht all pids from wakelockUidInfo list
+12-23 23:55:09.732  2816  5004 D OplusProxyWakeLock: restore uid :10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})
+12-23 23:55:09.757  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:55:10.152  3703  3703 D SystemUi--: getDebugState, e = android.provider.Settings$SettingNotFoundException: systemui_internal_debug
+12-23 23:55:10.717  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:10.705  1989  1989 W CodecLooper: type=1400 audit(0.0:34491): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:11.719  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:11.715  1989  1989 W CodecLooper: type=1400 audit(0.0:34492): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:12.716  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-23 23:55:12.720  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:12.705  1989  1989 W CodecLooper: type=1400 audit(0.0:34493): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:13.502 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:55:13.722  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:13.715  1989  1989 W CodecLooper: type=1400 audit(0.0:34494): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:13.866  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:55:14.635 26523 26523 W ThreadPoolForeg: type=1400 audit(0.0:34495): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:55:14.722  1989 27164 I OplusFeedbackInfo: callingPid(3849) 0xf2e11780 OMX.qcom.video.decoder.avc 1088x2352 inputFps=0 outputFps=0 renderFps=0, discardFps=0
+12-23 23:55:14.723  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:14.705  1989  1989 W CodecLooper: type=1400 audit(0.0:34496): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:15.724  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:15.705  1989  1989 W CodecLooper: type=1400 audit(0.0:34497): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:16.093  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:55:16.105  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:55:16.112  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:55:16.726  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:16.715  1989  1989 W CodecLooper: type=1400 audit(0.0:34498): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:17.727  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:17.725  1989  1989 W CodecLooper: type=1400 audit(0.0:34499): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:17.907  8837  9270 I mars::stn: [longlink_connect_monitor.cc:557, OnHeartbeatAlarmReceived]:longlink_progress on_heartbeat_alarm, time: 24957768, is_noop_timeout:false
+12-23 23:55:17.963  2816  4686 E OplusCustomizeRestrictionManagerService: isBiometricDisabled start
+12-23 23:55:17.965  2816  4794 E OplusCustomizeRestrictionManagerService: isBiometricDisabled start
+12-23 23:55:17.981  8837 29731 I mars::stn: [longlink_connect_monitor.cc:551, OnHeartbeatAlarmSet]:longlink_progress on_heartbeat_set, time: 24957843, time interval:210000
+12-23 23:55:17.988  8837 29731 I mars::stn: [longlink_connect_monitor.cc:551, OnHeartbeatAlarmSet]:longlink_progress on_heartbeat_set, time: 24957849, time interval:210000
+12-23 23:55:17.990  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 4, port = 86870, caller_pid = -1, caller_uid = -1, target_pid = -1, target_uid = 10266, pkg_cmd = -1
+12-23 23:55:18.036  8837  8847 W System  : A resource failed to call close. 
+12-23 23:55:18.037  8837  8847 W System  : A resource failed to call close. 
+12-23 23:55:18.038  8837  8847 W System  : A resource failed to call close. 
+12-23 23:55:18.617 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:55:18.729  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:18.715  1989  1989 W CodecLooper: type=1400 audit(0.0:34500): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:19.026  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:55:19.026  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:55:19.032  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:55:19.035  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:55:19.035  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:55:19.732  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:19.725  1989  1989 W CodecLooper: type=1400 audit(0.0:34501): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:19.736  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music can transition from M to F
+12-23 23:55:19.736  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F enter()
+12-23 23:55:19.739  2816  3943 I OplusHansManager : freeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] scene: LcdOff
+12-23 23:55:19.742  2816  5004 I OplusProxyWakeLock: add uid: 10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})  heled by system to FroceReleaseWakeLock list
+12-23 23:55:19.747  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-23 23:55:20.725  1989  1989 W CodecLooper: type=1400 audit(0.0:34502): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:20.735  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:20.883  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 4, port = 86870, caller_pid = -1, caller_uid = -1, target_pid = -1, target_uid = 10266, pkg_cmd = -1
+12-23 23:55:20.889  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: Packet scene: LcdOff
+12-23 23:55:20.891  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=Packet
+12-23 23:55:20.892  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=Packet
+12-23 23:55:20.892  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:55:21.037  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:55:21.037  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:55:21.038  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:55:21.042  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 11576 reason= unfreezeForKernel: TransBinder
+12-23 23:55:21.725  1989  1989 W CodecLooper: type=1400 audit(0.0:34503): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:21.744  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10236, type = 0
+12-23 23:55:21.744  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10236, pkgCmd = PKG_CMD_MAX
+12-23 23:55:21.861  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:55:22.738  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:22.725  1989  1989 W CodecLooper: type=1400 audit(0.0:34504): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:23.581  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:55:23.727 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:55:23.739  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:23.725  1989  1989 W CodecLooper: type=1400 audit(0.0:34505): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:24.742  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:24.735  1989  1989 W CodecLooper: type=1400 audit(0.0:34506): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:25.743  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:25.725  1989  1989 W CodecLooper: type=1400 audit(0.0:34507): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:26.735  1989  1989 W CodecLooper: type=1400 audit(0.0:34508): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:26.745  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:27.619  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:55:27.747  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:27.745  1989  1989 W CodecLooper: type=1400 audit(0.0:34509): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:28.749  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:28.745  1989  1989 W CodecLooper: type=1400 audit(0.0:34510): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:28.852 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:55:28.867  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:55:29.750  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:29.735  1989  1989 W CodecLooper: type=1400 audit(0.0:34511): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:30.752  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:30.745  1989  1989 W CodecLooper: type=1400 audit(0.0:34512): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:30.899  2816  5004 I OplusHansManager : notify state machine event=LCD_OFF_ALARM to uids=[10266]
+12-23 23:55:30.906  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:55:30.906  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:55:30.911  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:55:30.913  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:55:30.913  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:55:31.754  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:31.745  1989  1989 W CodecLooper: type=1400 audit(0.0:34513): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:32.757  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:32.755  1989  1989 W CodecLooper: type=1400 audit(0.0:34514): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:32.916  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:55:32.916  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:55:32.917  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:55:32.925  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:55:32.927  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:55:32.928  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:55:32.929  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:55:33.760  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:33.755  1989  1989 W CodecLooper: type=1400 audit(0.0:34515): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:33.980 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:55:34.018  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:55:34.763  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:34.755  1989  1989 W CodecLooper: type=1400 audit(0.0:34516): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:34.795 26131 26131 W ThreadPoolForeg: type=1400 audit(0.0:34517): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:55:35.035  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-23 23:55:35.764  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:35.745  1989  1989 W CodecLooper: type=1400 audit(0.0:34518): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:36.767  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:36.765  1989  1989 W CodecLooper: type=1400 audit(0.0:34519): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:37.399 26131 26381 I cn_CronetUrlRequestContext: destroyNativeStreamLocked android.net.http.internal.org.chromium.net.impl.CronetBidirectionalStream@94388bf
+12-23 23:55:37.406 26131 30169 I GlsClientGrpc: Voilatile gRPC network failure [CONTEXT service_id=6 ]
+12-23 23:55:37.412 26131 30169 I FrewleTileCacheManagerV: (REDACTED) Fetched %d AP models from cache
+12-23 23:55:37.414 26131 30169 I FrewleTileCacheManagerV: (REDACTED) Fetched %d AP models from cache
+12-23 23:55:37.415 26131 30169 I FrewleTileCacheManagerV: (REDACTED) Fetched %d AP models from cache
+12-23 23:55:37.417 26131 30169 I FrewleTileCacheManagerV: (REDACTED) Fetched %d AP models from cache
+12-23 23:55:37.418 26131 30169 I FrewleTileCacheManagerV: (REDACTED) Fetched %d AP models from cache
+12-23 23:55:37.423   852   852 I android.system.suspend@1.0-service: mSuspendCounter=0 last release wakelock name=PowerManagerService.WakeLocks: Success
+12-23 23:55:37.769  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:37.765  1989  1989 W CodecLooper: type=1400 audit(0.0:34520): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:38.771  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:38.765  1989  1989 W CodecLooper: type=1400 audit(0.0:34521): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:39.086 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:55:39.294   852   852 I android.system.suspend@1.0-service: mSuspendCounter=1 first holding wakelock name=radio-interface: Success
+12-23 23:55:39.498   852   852 I android.system.suspend@1.0-service: mSuspendCounter=0 last release wakelock name=radio-interface: Success
+12-23 23:55:39.755  1989  1989 W CodecLooper: type=1400 audit(0.0:34522): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:39.772  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:39.794  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:55:39.899  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:55:40.773  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:40.765  1989  1989 W CodecLooper: type=1400 audit(0.0:34523): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:41.537   852   852 I android.system.suspend@1.0-service: mSuspendCounter=1 first holding wakelock name=radio-interface: Success
+12-23 23:55:41.741   852   852 I android.system.suspend@1.0-service: mSuspendCounter=0 last release wakelock name=radio-interface: Success
+12-23 23:55:41.776  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:41.765  1989  1989 W CodecLooper: type=1400 audit(0.0:34524): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:42.778  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:42.775  1989  1989 W CodecLooper: type=1400 audit(0.0:34525): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:42.942  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:55:42.942  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:55:42.947  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:55:42.950  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:55:42.950  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:55:43.779  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:43.775  1989  1989 W CodecLooper: type=1400 audit(0.0:34526): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:43.868  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:55:44.204 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:55:44.655 26523 26523 W ThreadPoolForeg: type=1400 audit(0.0:34527): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:55:44.780  1989 27164 I OplusFeedbackInfo: callingPid(3849) 0xf2e11780 OMX.qcom.video.decoder.avc 1088x2352 inputFps=0 outputFps=0 renderFps=0, discardFps=0
+12-23 23:55:44.781  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:44.765  1989  1989 W CodecLooper: type=1400 audit(0.0:34528): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:44.954  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:55:44.954  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:55:44.955  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:55:44.963  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:55:44.966  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:55:44.966  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:55:44.966  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:55:45.782  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:45.765  1989  1989 W CodecLooper: type=1400 audit(0.0:34529): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:46.017   852   852 I android.system.suspend@1.0-service: mSuspendCounter=1 first holding wakelock name=radio-interface: Success
+12-23 23:55:46.194  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:55:46.219   852   852 I android.system.suspend@1.0-service: mSuspendCounter=0 last release wakelock name=radio-interface: Success
+12-23 23:55:46.765  1989  1989 W CodecLooper: type=1400 audit(0.0:34530): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:46.783  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:47.775  1989  1989 W CodecLooper: type=1400 audit(0.0:34531): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:47.785  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:48.256   852   852 I android.system.suspend@1.0-service: mSuspendCounter=1 first holding wakelock name=radio-interface: Success
+12-23 23:55:48.458   852   852 I android.system.suspend@1.0-service: mSuspendCounter=0 last release wakelock name=radio-interface: Success
+12-23 23:55:48.786  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:48.775  1989  1989 W CodecLooper: type=1400 audit(0.0:34532): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:49.331 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:55:49.787  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:49.775  1989  1989 W CodecLooper: type=1400 audit(0.0:34533): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:50.495   852   852 I android.system.suspend@1.0-service: mSuspendCounter=1 first holding wakelock name=radio-interface: Success
+12-23 23:55:50.698   852   852 I android.system.suspend@1.0-service: mSuspendCounter=0 last release wakelock name=radio-interface: Success
+12-23 23:55:50.789  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:50.775  1989  1989 W CodecLooper: type=1400 audit(0.0:34534): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:51.602  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 4, port = 86870, caller_pid = -1, caller_uid = -1, target_pid = -1, target_uid = 10266, pkg_cmd = -1
+12-23 23:55:51.790  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:51.785  1989  1989 W CodecLooper: type=1400 audit(0.0:34535): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:51.974  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:55:52.792  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:52.775  1989  1989 W CodecLooper: type=1400 audit(0.0:34536): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:53.794  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:53.785  1989  1989 W CodecLooper: type=1400 audit(0.0:34537): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:54.439 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:55:54.795  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:54.785  1989  1989 W CodecLooper: type=1400 audit(0.0:34538): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:54.983  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:55:54.984  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:55:54.989  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:55:54.992  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:55:54.992  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:55:55.796  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:55.785  1989  1989 W CodecLooper: type=1400 audit(0.0:34539): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:56.237  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:55:56.798  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:56.795  1989  1989 W CodecLooper: type=1400 audit(0.0:34540): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:56.995  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:55:56.995  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:55:56.997  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:55:57.005  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:55:57.007  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:55:57.007  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:55:57.008  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:55:57.145 28424 28519 I PhenotypeProcessReaper: Memory state is: 200
+12-23 23:55:57.711  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:55:57.801  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:57.795  1989  1989 W CodecLooper: type=1400 audit(0.0:34541): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:57.833  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-23 23:55:58.802  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:58.785  1989  1989 W CodecLooper: type=1400 audit(0.0:34542): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:55:58.869  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:55:58.928  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:55:59.549 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:55:59.804  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:55:59.795  1989  1989 W CodecLooper: type=1400 audit(0.0:34543): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:00.722  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 4, port = 86870, caller_pid = -1, caller_uid = -1, target_pid = -1, target_uid = 10266, pkg_cmd = -1
+12-23 23:56:00.807  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:00.805  1989  1989 W CodecLooper: type=1400 audit(0.0:34544): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:01.349  2714  3683 E PlayCommon: [2253] Failed to connect to server for server timestamp: java.net.SocketTimeoutException: failed to connect to play.googleapis.com/172.217.116.4 (port 443) from /192.168.31.16 (port 39640) after 40000ms: isConnected failed: ETIMEDOUT (Connection timed out)
+12-23 23:56:01.359  2714  3683 I PlayCommon: [2253] Connecting to server: https://play.googleapis.com/play/log?format=raw&proto_v2=true
+12-23 23:56:01.808  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:01.795  1989  1989 W CodecLooper: type=1400 audit(0.0:34545): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:02.646   852   852 I android.system.suspend@1.0-service: mSuspendCounter=1 first holding wakelock name=PowerManagerService.WakeLocks: Success
+12-23 23:56:02.678   852   852 I android.system.suspend@1.0-service: mSuspendCounter=0 last release wakelock name=PowerManagerService.WakeLocks: Success
+12-23 23:56:02.810  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:02.805  1989  1989 W CodecLooper: type=1400 audit(0.0:34546): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:03.811  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:03.805  1989  1989 W CodecLooper: type=1400 audit(0.0:34547): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:04.123  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:04.659 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:56:04.812  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:04.795  1989  1989 W CodecLooper: type=1400 audit(0.0:34548): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:04.805 26131 26131 W ThreadPoolForeg: type=1400 audit(0.0:34549): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:56:05.813  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:05.795  1989  1989 W CodecLooper: type=1400 audit(0.0:34550): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:06.177   852   852 I android.system.suspend@1.0-service: mSuspendCounter=1 first holding wakelock name=radio-interface: Success
+12-23 23:56:06.379   852   852 I android.system.suspend@1.0-service: mSuspendCounter=0 last release wakelock name=radio-interface: Success
+12-23 23:56:06.816  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:06.805  1989  1989 W CodecLooper: type=1400 audit(0.0:34551): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:07.022  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:56:07.023  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:56:07.028  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:56:07.031  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:56:07.031  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:56:07.818  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:07.805  1989  1989 W CodecLooper: type=1400 audit(0.0:34552): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:08.821  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:08.815  1989  1989 W CodecLooper: type=1400 audit(0.0:34553): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:09.035  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:56:09.035  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:56:09.037  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:56:09.044  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:56:09.046  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:56:09.047  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:56:09.047  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:56:09.781 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:56:09.805  1989  1989 W CodecLooper: type=1400 audit(0.0:34554): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:09.822  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:09.864  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:10.824  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:10.805  1989  1989 W CodecLooper: type=1400 audit(0.0:34555): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:11.825  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:11.815  1989  1989 W CodecLooper: type=1400 audit(0.0:34556): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:12.552  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:12.829  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:12.825  1989  1989 W CodecLooper: type=1400 audit(0.0:34557): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:13.830  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:13.825  1989  1989 W CodecLooper: type=1400 audit(0.0:34558): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:13.872  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:56:14.695 26523 26523 W ThreadPoolForeg: type=1400 audit(0.0:34559): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:56:14.831  1989 27164 I OplusFeedbackInfo: callingPid(3849) 0xf2e11780 OMX.qcom.video.decoder.avc 1088x2352 inputFps=0 outputFps=0 renderFps=0, discardFps=0
+12-23 23:56:14.832  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:14.815  1989  1989 W CodecLooper: type=1400 audit(0.0:34560): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:14.904 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:56:15.620  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:15.833  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:15.815  1989  1989 W CodecLooper: type=1400 audit(0.0:34561): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:16.466  3703  3703 D SystemUi--: getDebugState, e = android.provider.Settings$SettingNotFoundException: systemui_internal_debug
+12-23 23:56:16.835  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:16.815  1989  1989 W CodecLooper: type=1400 audit(0.0:34562): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:17.837  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:17.835  1989  1989 W CodecLooper: type=1400 audit(0.0:34563): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:18.838  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:18.835  1989  1989 W CodecLooper: type=1400 audit(0.0:34564): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:19.063  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:56:19.063  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:56:19.069  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:56:19.071  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:56:19.071  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:56:19.840  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:19.835  1989  1989 W CodecLooper: type=1400 audit(0.0:34565): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:20.005 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:56:20.600  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:20.617  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:56:20.617  2816  2860 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: Broadcast scene: LcdOff
+12-23 23:56:20.620  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=Broadcast
+12-23 23:56:20.620  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=Broadcast
+12-23 23:56:20.621  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:56:20.625  2816  2860 I OplusHansManager : unfreeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] reason: Broadcast scene: LcdOff
+12-23 23:56:20.627  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music, transition from Frozen to Middle, reason=Broadcast
+12-23 23:56:20.627  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F exit(), reason=Broadcast
+12-23 23:56:20.628  2816  5004 D OplusProxyWakeLock: remove uid: 10236 wiht all pids from wakelockUidInfo list
+12-23 23:56:20.628  2816  5004 D OplusProxyWakeLock: restore uid :10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})
+12-23 23:56:20.632   852   852 I android.system.suspend@1.0-service: mSuspendCounter=1 first holding wakelock name=PowerManagerService.WakeLocks: Success
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: [Offline] pudl task[U-XwLzsUNF4pXB39k5UErw:prfZpn-gybw:master] failed to retrieve player response
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: wnt: java.util.concurrent.ExecutionException: tne
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at abrs.a(PG:31)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at absr.e(PG:270)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at absr.j(PG:15)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at aauu.run(PG:340)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at aatt.run(PG:19)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: Caused by: java.util.concurrent.ExecutionException: tne
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at ahfk.g(PG:21)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at ahfk.get(PG:385)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at abrs.a(PG:18)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	... 5 more
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: Caused by: tne
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at thx.d(PG:116)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at thx.c(PG:6)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at ci.aA(PG:5)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at tjh.onFailed(PG:14)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at agai.onFailed(PG:12)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at axtq.onFailed(PG:3)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at avnb.run(PG:66)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at ahgv.execute(PG:1)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at org.chromium.net.impl.CronetUrlRequest.onNativeAdapterDestroyed(PG:75)
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: Caused by: axtd: Exception in CronetUrlRequest: net::ERR_CONNECTION_TIMED_OUT, ErrorCode=6, InternalErrorCode=-118, Retryable=true
+12-23 23:56:20.635 15378 30031 E TransferTaskUtil: 	at org.chromium.net.impl.CronetUrlRequest.onError(PG:75)
+12-23 23:56:20.635 15378 30031 W OfflineVideoAdThumbnail: [Offline] pudl task cotn [ERPDyGSwLeGVUyzF]: Cannot retrieve player response from the server.
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: [Offline] Transfer failed due to retry-able error, transfer nonce = ERPDyGSwLeGVUyzF
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: aate: Cannot retrieve player response from the server.
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at aauu.run(PG:2191)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at aatt.run(PG:19)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: Caused by: wnt: java.util.concurrent.ExecutionException: tne
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at abrs.a(PG:31)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at absr.e(PG:270)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at absr.j(PG:15)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at aauu.run(PG:340)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	... 2 more
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: Caused by: java.util.concurrent.ExecutionException: tne
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at ahfk.g(PG:21)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at ahfk.get(PG:385)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at abrs.a(PG:18)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	... 5 more
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: Caused by: tne
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at thx.d(PG:116)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at thx.c(PG:6)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at ci.aA(PG:5)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at tjh.onFailed(PG:14)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at agai.onFailed(PG:12)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at axtq.onFailed(PG:3)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at avnb.run(PG:66)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at ahgv.execute(PG:1)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at org.chromium.net.impl.CronetUrlRequest.onNativeAdapterDestroyed(PG:75)
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: Caused by: axtd: Exception in CronetUrlRequest: net::ERR_CONNECTION_TIMED_OUT, ErrorCode=6, InternalErrorCode=-118, Retryable=true
+12-23 23:56:20.635 15378 30031 E DefaultTransfersExecuto: 	at org.chromium.net.impl.CronetUrlRequest.onError(PG:75)
+12-23 23:56:20.637 15378 30031 W DefaultTransfersRunner: [Offline] Transfer took 206511 ms
+12-23 23:56:20.640  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:56:20.655 26131 26131 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.potokens.service.START dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsApiService }
+12-23 23:56:20.656 15378 15519 W DefaultTransfersExecuto: [Offline] transfer retry U-XwLzsUNF4pXB39k5UErw:prfZpn-gybw:master, previous failure count: 8
+12-23 23:56:20.672  2816  4794 W ActivityManager: startForegroundService() not allowed due to mAllowStartForeground false: service com.google.android.apps.youtube.music/com.google.android.libraries.youtube.offline.transfer.service.OfflineKeepAliveService
+12-23 23:56:20.719 14912 14912 D PeriodicJobService: onStartJob updating location
+12-23 23:56:20.721  2637  2637 I Finsky  : [2] SCH: job service start with id 9548.
+12-23 23:56:20.730 14912 14912 D PeriodicJobService: onDestroy
+12-23 23:56:20.735  2637 30401 I Finsky  : [2703] SCH: Satisfied jobs for 9548 are: 12-1
+12-23 23:56:20.736  2637 30400 I Finsky  : [2702] SCH: Job 12-1 starting
+12-23 23:56:20.737  2637  2637 I Finsky  : [2] WM::SCH: Logging work start for 12-1
+12-23 23:56:20.737  2637  2637 I Finsky  : [2] [ContentSync] job started
+12-23 23:56:20.841  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:20.825  1989  1989 W CodecLooper: type=1400 audit(0.0:34566): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:20.869  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-23 23:56:20.992  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.mainline.primary.libs' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.050  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.tzdata3' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.074  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:56:21.074  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:56:21.075  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:56:21.078  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.permission' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.078  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 11576 reason= unfreezeForKernel: TransBinder
+12-23 23:56:21.311  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.media.swcodec' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.316  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.art' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.418  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.mediaprovider' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.461  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.adbd' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.463  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.resolv' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.470  5014  5035 E horae   : Entering notifyCallback, binder clients size 5
+12-23 23:56:21.474  5014  5035 E horae   : Notify thermal status: 4
+12-23 23:56:21.474  2816  8497 D HoraeHelper: mIThermalStatusListener info is:4
+12-23 23:56:21.475  5014  5035 E horae   : Notify thermal status: 4
+12-23 23:56:21.475  5014  5035 E horae   : Notify thermal status: 4
+12-23 23:56:21.475  2816  8497 D HoraeHelper: mIThermalStatusListener info is:4
+12-23 23:56:21.476  5014  5035 E horae   : Notify thermal status: 4
+12-23 23:56:21.476  2816  8497 D HoraeHelper: mIThermalStatusListener info is:4
+12-23 23:56:21.476  5014  5035 E horae   : Notify thermal status: 4
+12-23 23:56:21.478  4241  6029 W Battery : ThermalControlUtils: setHighTempSafetyState same.
+12-23 23:56:21.478  4241  6029 W Battery : ThermalControllHandler: MSG_THERMAL_CONTROL_TEMPGEAR_CHANGED,tempLevel=4,mTemp=32
+12-23 23:56:21.487  4241  6029 W Battery : ThermalControllHandler: tempLevel=4,userMode=2,gameUserMode=-1,appType=-1,envTempType=0,appStates=[]
+12-23 23:56:21.488  4241  6029 W Battery : ThermalControllerCenter: mSafetyState=10000
+12-23 23:56:21.489  4241  6029 W Battery : ThermalControllHandler: tempGear=4,configItemName=screen_off
+12-23 23:56:21.507  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.conscrypt' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.508  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.media' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.545  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.neuralnetworks' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.560  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.ipsec' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.636  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.sdkext' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.669  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.tethering' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.688  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.extservices' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.766  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.os.statsd' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.809  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.cellbroadcast' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.841  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:21.825  1989  1989 W CodecLooper: type=1400 audit(0.0:34567): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:21.878  2637  2637 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.scheduling' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-23 23:56:21.896  2637  2637 I Finsky  : [2] App states replicator found 38 unowned apps
+12-23 23:56:22.327  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 4, port = 86870, caller_pid = -1, caller_uid = -1, target_pid = -1, target_uid = 10266, pkg_cmd = -1
+12-23 23:56:22.478  4241  7324 W Battery : ThermalControlUtils: get temperature=32.9
+12-23 23:56:22.843  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:22.825  1989  1989 W CodecLooper: type=1400 audit(0.0:34568): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:23.070  1455  1455 E PerformanceService: nandswap: open /proc/nandswap_vnd/fn_enable fail
+12-23 23:56:23.844  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:23.835  1989  1989 W CodecLooper: type=1400 audit(0.0:34569): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:24.080  1455  1455 E PerformanceService: nandswap: open /proc/nandswap_vnd/fn_enable fail
+12-23 23:56:24.847  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:24.845  1989  1989 W CodecLooper: type=1400 audit(0.0:34570): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:25.116 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:56:25.636  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:25.651  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:56:25.684  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:56:25.849  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:25.835  1989  1989 W CodecLooper: type=1400 audit(0.0:34571): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:26.850  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:26.835  1989  1989 W CodecLooper: type=1400 audit(0.0:34572): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:27.851  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:27.835  1989  1989 W CodecLooper: type=1400 audit(0.0:34573): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:28.854  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:28.845  1989  1989 W CodecLooper: type=1400 audit(0.0:34574): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:28.873  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:56:28.884  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:28.899  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:56:28.903  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:56:29.857  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:29.855  1989  1989 W CodecLooper: type=1400 audit(0.0:34575): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:30.218 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:56:30.637  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:56:30.637  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:56:30.642  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:56:30.647  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:56:30.648  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:56:30.649  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music can transition from M to F
+12-23 23:56:30.649  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F enter()
+12-23 23:56:30.651  2816  3943 I OplusHansManager : freeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] scene: LcdOff
+12-23 23:56:30.653  2816  5004 I OplusProxyWakeLock: add uid: 10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})  heled by system to FroceReleaseWakeLock list
+12-23 23:56:30.657  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-23 23:56:30.859  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:30.855  1989  1989 W CodecLooper: type=1400 audit(0.0:34576): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:31.620  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:31.634  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:56:31.636  2816  2860 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: Broadcast scene: LcdOff
+12-23 23:56:31.639  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=Broadcast
+12-23 23:56:31.639  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=Broadcast
+12-23 23:56:31.640  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:56:31.642  2816  2860 I OplusHansManager : unfreeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] reason: Broadcast scene: LcdOff
+12-23 23:56:31.645  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music, transition from Frozen to Middle, reason=Broadcast
+12-23 23:56:31.645  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F exit(), reason=Broadcast
+12-23 23:56:31.645  2816  5004 D OplusProxyWakeLock: remove uid: 10236 wiht all pids from wakelockUidInfo list
+12-23 23:56:31.645  2816  5004 D OplusProxyWakeLock: restore uid :10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})
+12-23 23:56:31.667  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:56:31.861  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:31.855  1989  1989 W CodecLooper: type=1400 audit(0.0:34577): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:32.650  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:56:32.651  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:56:32.652  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:56:32.654  6835 16859 D IHansComunication: HansComunication::configCheckedUid-- 10236, type = 0
+12-23 23:56:32.654  6835 16859 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10236, pkgCmd = PKG_CMD_MAX
+12-23 23:56:32.658  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 11576 reason= unfreezeForKernel: TransBinder
+12-23 23:56:32.864  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:32.855  1989  1989 W CodecLooper: type=1400 audit(0.0:34578): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:33.866  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:33.855  1989  1989 W CodecLooper: type=1400 audit(0.0:34579): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:34.825 26131 26131 W ThreadPoolForeg: type=1400 audit(0.0:34580): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:56:34.855  1989  1989 W CodecLooper: type=1400 audit(0.0:34581): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:34.867  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:35.362 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:56:35.868  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:35.855  1989  1989 W CodecLooper: type=1400 audit(0.0:34582): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:36.582  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:36.666 26131 26131 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.potokens.service.START dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsApiService }
+12-23 23:56:36.870  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:36.865  1989  1989 W CodecLooper: type=1400 audit(0.0:34583): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:37.169 26523 26559 I id.gms.unstabl: Explicit concurrent copying GC freed 113KB AllocSpace bytes, 0(0B) LOS objects, 69% free, 5358KB/17MB, paused 265us,521us total 115.558ms
+12-23 23:56:37.871  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:37.865  1989  1989 W CodecLooper: type=1400 audit(0.0:34584): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:38.210 26131 30169 I gle.android.gm: Explicit concurrent copying GC freed 15MB AllocSpace bytes, 3(96KB) LOS objects, 50% free, 40MB/81MB, paused 415us,86us total 340.214ms
+12-23 23:56:38.873  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:38.865  1989  1989 W CodecLooper: type=1400 audit(0.0:34585): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:39.876  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:39.865  1989  1989 W CodecLooper: type=1400 audit(0.0:34586): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:40.481 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:56:40.878  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:40.875  1989  1989 W CodecLooper: type=1400 audit(0.0:34587): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:41.616  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:41.653  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:56:41.653  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:56:41.659  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:56:41.662  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:56:41.662  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:56:41.664  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music can transition from M to F
+12-23 23:56:41.664  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F enter()
+12-23 23:56:41.668  2816  3943 I OplusHansManager : freeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] scene: LcdOff
+12-23 23:56:41.670  2816  5004 I OplusProxyWakeLock: add uid: 10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})  heled by system to FroceReleaseWakeLock list
+12-23 23:56:41.674  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-23 23:56:41.881  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:41.875  1989  1989 W CodecLooper: type=1400 audit(0.0:34588): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:42.234  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-23 23:56:42.883  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:42.875  1989  1989 W CodecLooper: type=1400 audit(0.0:34589): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:43.668  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:56:43.668  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:56:43.669  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:56:43.670  6835 16859 D IHansComunication: HansComunication::configCheckedUid-- 10236, type = 0
+12-23 23:56:43.670  6835 16859 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10236, pkgCmd = PKG_CMD_MAX
+12-23 23:56:43.677  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:56:43.679  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:56:43.679  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:56:43.680  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:56:43.874  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:56:43.885  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:43.875  1989  1989 W CodecLooper: type=1400 audit(0.0:34590): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:44.695 26523 26523 W ThreadPoolForeg: type=1400 audit(0.0:34591): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:56:44.886  1989 27164 I OplusFeedbackInfo: callingPid(3849) 0xf2e11780 OMX.qcom.video.decoder.avc 1088x2352 inputFps=0 outputFps=0 renderFps=0, discardFps=0
+12-23 23:56:44.887  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:44.885  1989  1989 W CodecLooper: type=1400 audit(0.0:34592): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:45.209  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:45.617 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:56:45.889  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:45.885  1989  1989 W CodecLooper: type=1400 audit(0.0:34593): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:46.594  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:46.892  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:46.885  1989  1989 W CodecLooper: type=1400 audit(0.0:34594): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:47.895  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:47.885  1989  1989 W CodecLooper: type=1400 audit(0.0:34595): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:48.898  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:48.895  1989  1989 W CodecLooper: type=1400 audit(0.0:34596): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:49.900  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:49.895  1989  1989 W CodecLooper: type=1400 audit(0.0:34597): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:50.722 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:56:50.901  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:50.885  1989  1989 W CodecLooper: type=1400 audit(0.0:34598): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:51.620  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:51.903  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:51.895  1989  1989 W CodecLooper: type=1400 audit(0.0:34599): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:52.904  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:52.895  1989  1989 W CodecLooper: type=1400 audit(0.0:34600): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:53.694  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:56:53.694  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:56:53.699  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:56:53.702  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:56:53.702  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:56:53.906  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:53.895  1989  1989 W CodecLooper: type=1400 audit(0.0:34601): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:54.908  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:54.905  1989  1989 W CodecLooper: type=1400 audit(0.0:34602): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:55.706  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:56:55.706  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:56:55.707  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:56:55.714  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:56:55.717  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:56:55.717  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:56:55.718  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:56:55.836 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:56:55.909  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:55.895  1989  1989 W CodecLooper: type=1400 audit(0.0:34603): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:56.595  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:56.912  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:56.905  1989  1989 W CodecLooper: type=1400 audit(0.0:34604): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:57.913  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:57.895  1989  1989 W CodecLooper: type=1400 audit(0.0:34605): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:58.875  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:56:58.914  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:58.905  1989  1989 W CodecLooper: type=1400 audit(0.0:34606): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:56:58.928  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:56:59.918  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:56:59.915  1989  1989 W CodecLooper: type=1400 audit(0.0:34607): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:00.919  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:00.915  1989  1989 W CodecLooper: type=1400 audit(0.0:34608): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:00.937 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:57:01.533  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:01.626  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:01.922  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:01.915  1989  1989 W CodecLooper: type=1400 audit(0.0:34609): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:02.915  1989  1989 W CodecLooper: type=1400 audit(0.0:34610): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:02.925  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:03.928  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:03.925  1989  1989 W CodecLooper: type=1400 audit(0.0:34611): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:04.845 26131 26131 W ThreadPoolForeg: type=1400 audit(0.0:34612): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:57:04.932  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:04.925  1989  1989 W CodecLooper: type=1400 audit(0.0:34613): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:05.274  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-23 23:57:05.733  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:57:05.733  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:57:05.738  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:57:05.742  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:57:05.742  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:57:05.933  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:05.915  1989  1989 W CodecLooper: type=1400 audit(0.0:34614): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:06.079 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:57:06.593  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:06.841  1455  1455 D PerformanceService: memmonitor is exist
+12-23 23:57:06.934  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:06.915  1989  1989 W CodecLooper: type=1400 audit(0.0:34615): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:07.484 26131 26266 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-23 23:57:07.486 26131 30169 W SystemServiceRegistry: No service published for: wifirtt
+12-23 23:57:07.744  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:57:07.744  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:57:07.745  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:57:07.751  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:57:07.754  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:57:07.755  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:57:07.755  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:57:07.935  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:07.925  1989  1989 W CodecLooper: type=1400 audit(0.0:34616): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:08.936  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:08.925  1989  1989 W CodecLooper: type=1400 audit(0.0:34617): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:09.719  2816  4823 D WifiNl80211Manager: Scan result ready event
+12-23 23:57:09.720  2816  4823 D WifiNative: Scan result ready event
+12-23 23:57:09.721  2146 24906 I LOWI-9.0.0.63: [LOWI-Scan] lowi_close_record:Scan done in 25029684ms, 21 APs in scan results
+12-23 23:57:09.759  2816  3191 D WifiNetworkSelector: wifiAssistantStateTraker ignore wifi switch
+12-23 23:57:09.935  1989  1989 W CodecLooper: type=1400 audit(0.0:34618): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:09.938  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:10.941  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:10.935  1989  1989 W CodecLooper: type=1400 audit(0.0:34619): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:11.198 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:57:11.639  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:11.652  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:57:11.656  2816  2860 I OplusHansManager : unfreeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] reason: Broadcast scene: LcdOff
+12-23 23:57:11.659  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music, transition from Frozen to Middle, reason=Broadcast
+12-23 23:57:11.659  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F exit(), reason=Broadcast
+12-23 23:57:11.660  2816  5004 D OplusProxyWakeLock: remove uid: 10236 wiht all pids from wakelockUidInfo list
+12-23 23:57:11.660  2816  5004 D OplusProxyWakeLock: restore uid :10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})
+12-23 23:57:11.677  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:57:11.943  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:11.935  1989  1989 W CodecLooper: type=1400 audit(0.0:34620): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:12.935  1989  1989 W CodecLooper: type=1400 audit(0.0:34621): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:12.944  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:13.877  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:57:13.947  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:13.945  1989  1989 W CodecLooper: type=1400 audit(0.0:34622): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:14.735 26523 26523 W ThreadPoolForeg: type=1400 audit(0.0:34623): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:57:14.949  1989 27164 I OplusFeedbackInfo: callingPid(3849) 0xf2e11780 OMX.qcom.video.decoder.avc 1088x2352 inputFps=0 outputFps=0 renderFps=0, discardFps=0
+12-23 23:57:14.950  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:14.945  1989  1989 W CodecLooper: type=1400 audit(0.0:34624): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:15.951  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:15.935  1989  1989 W CodecLooper: type=1400 audit(0.0:34625): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:16.323 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:57:16.732  3703  3703 D SystemUi--: getDebugState, e = android.provider.Settings$SettingNotFoundException: systemui_internal_debug
+12-23 23:57:16.953  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:16.945  1989  1989 W CodecLooper: type=1400 audit(0.0:34626): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:17.711  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:17.725  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:57:17.761  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:57:17.761  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:57:17.763  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:57:17.766  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:57:17.768  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:57:17.768  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:57:17.860  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:17.956  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:17.945  1989  1989 W CodecLooper: type=1400 audit(0.0:34627): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:18.957  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:18.955  1989  1989 W CodecLooper: type=1400 audit(0.0:34628): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:19.771  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:57:19.772  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:57:19.773  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:57:19.781  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:57:19.783  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:57:19.783  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:57:19.783  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:57:19.959  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:19.945  1989  1989 W CodecLooper: type=1400 audit(0.0:34629): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:20.960  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:20.955  1989  1989 W CodecLooper: type=1400 audit(0.0:34630): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:21.422 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:57:21.666  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music can transition from M to F
+12-23 23:57:21.666  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F enter()
+12-23 23:57:21.669  2816  3943 I OplusHansManager : freeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] scene: LcdOff
+12-23 23:57:21.673  2816  5004 I OplusProxyWakeLock: add uid: 10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})  heled by system to FroceReleaseWakeLock list
+12-23 23:57:21.676  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-23 23:57:21.962  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:21.955  1989  1989 W CodecLooper: type=1400 audit(0.0:34631): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:22.468  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 4, port = 86870, caller_pid = -1, caller_uid = -1, target_pid = -1, target_uid = 10266, pkg_cmd = -1
+12-23 23:57:22.964  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:22.945  1989  1989 W CodecLooper: type=1400 audit(0.0:34632): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:23.675  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10236, type = 0
+12-23 23:57:23.676  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10236, pkgCmd = PKG_CMD_MAX
+12-23 23:57:23.965  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:23.955  1989  1989 W CodecLooper: type=1400 audit(0.0:34633): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:24.104  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:24.967  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:24.965  1989  1989 W CodecLooper: type=1400 audit(0.0:34634): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:25.969  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:25.965  1989  1989 W CodecLooper: type=1400 audit(0.0:34635): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:26.555 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:57:26.970  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:26.965  1989  1989 W CodecLooper: type=1400 audit(0.0:34636): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:27.515  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-23 23:57:27.973  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:27.965  1989  1989 W CodecLooper: type=1400 audit(0.0:34637): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:28.878  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:57:28.974  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:28.955  1989  1989 W CodecLooper: type=1400 audit(0.0:34638): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:29.790  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:57:29.790  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:57:29.795  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:57:29.798  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:57:29.798  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:57:29.841  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 4, port = 86870, caller_pid = -1, caller_uid = -1, target_pid = -1, target_uid = 10266, pkg_cmd = -1
+12-23 23:57:29.846  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: Packet scene: LcdOff
+12-23 23:57:29.849  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=Packet
+12-23 23:57:29.849  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=Packet
+12-23 23:57:29.849  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:57:29.883  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:29.976  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:29.965  1989  1989 W CodecLooper: type=1400 audit(0.0:34639): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:30.909  2816  5004 I OplusHansManager : notify state machine event=LCD_OFF_ALARM to uids=[10266]
+12-23 23:57:30.913  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:57:30.913  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:57:30.918  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:57:30.920  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:57:30.920  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:57:30.977  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:30.975  1989  1989 W CodecLooper: type=1400 audit(0.0:34640): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:31.474  5014  5037 E horae   : 0: back:32700,frame:32700,front:32700, 4, +(0), 0 ,32700
+12-23 23:57:31.651 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:57:31.800  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:57:31.800  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:57:31.801  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:57:31.808  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:57:31.810  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:57:31.810  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:57:31.811  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:57:31.980  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:31.975  1989  1989 W CodecLooper: type=1400 audit(0.0:34641): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:32.921  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:57:32.922  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:57:32.923  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:57:32.928  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 11576 reason= unfreezeForKernel: TransBinder
+12-23 23:57:32.982  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:32.965  1989  1989 W CodecLooper: type=1400 audit(0.0:34642): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:33.983  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:33.975  1989  1989 W CodecLooper: type=1400 audit(0.0:34643): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:34.195  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:34.855 26131 26131 W ThreadPoolForeg: type=1400 audit(0.0:34644): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:57:34.984  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:34.965  1989  1989 W CodecLooper: type=1400 audit(0.0:34645): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:35.634  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:35.985  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:35.975  1989  1989 W CodecLooper: type=1400 audit(0.0:34646): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:36.764 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:57:36.987  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:36.985  1989  1989 W CodecLooper: type=1400 audit(0.0:34647): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:37.988  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:37.985  1989  1989 W CodecLooper: type=1400 audit(0.0:34648): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:38.990  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:38.975  1989  1989 W CodecLooper: type=1400 audit(0.0:34649): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:39.991  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:39.975  1989  1989 W CodecLooper: type=1400 audit(0.0:34650): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:40.993  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:40.975  1989  1989 W CodecLooper: type=1400 audit(0.0:34651): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:41.264  2816  4823 I ActivityManager: Killing 23782:com.android.providers.downloads/u0a64 (adj 975): empty for 1801s
+12-23 23:57:41.270  2816  4823 I ActivityManager: Killing 23764:com.heytap.mcs:instant/1000 (adj 975): empty for 1801s
+12-23 23:57:41.274   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-23 23:57:41.275  2816  4823 I ActivityManager: Killing 23847:com.heytap.mcs:instant_provider/1000 (adj 975): empty for 1801s
+12-23 23:57:41.277   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-23 23:57:41.278  2816  4823 I ActivityManager: Killing 23742:com.google.android.documentsui/u0a68 (adj 985): empty for 1801s
+12-23 23:57:41.279   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-23 23:57:41.280  2816  4823 I ActivityManager: Killing 23698:com.google.android.apps.wellbeing/u0a96 (adj 925): empty for 1801s
+12-23 23:57:41.281  2816  2855 I libprocessgroup: Successfully killed process cgroup uid 10064 pid 23782 in 10ms
+12-23 23:57:41.281   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-23 23:57:41.282  2816  4823 I ActivityManager: Killing 22725:com.android.chrome/u0a144 (adj 985): empty for 1801s
+12-23 23:57:41.284   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-23 23:57:41.333   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-23 23:57:41.334  1255  1255 I Zygote  : Process 23742 exited due to signal 9 (Killed)
+12-23 23:57:41.341  1255  1255 I Zygote  : Process 22725 exited due to signal 9 (Killed)
+12-23 23:57:41.342  2816  3190 W system_server: Unknown chunk type '200'.
+12-23 23:57:41.346   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-23 23:57:41.346  2816  3190 W system_server: Unknown chunk type '200'.
+12-23 23:57:41.347  2816  3190 W system_server: Unknown chunk type '200'.
+12-23 23:57:41.347  2816  3190 W system_server: Unknown chunk type '200'.
+12-23 23:57:41.363  1255  1255 I Zygote  : Process 23782 exited due to signal 9 (Killed)
+12-23 23:57:41.363   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-23 23:57:41.366  2816  2855 I libprocessgroup: Successfully killed process cgroup uid 1000 pid 23764 in 0ms
+12-23 23:57:41.368   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-23 23:57:41.370  1255  1255 I Zygote  : Process 23847 exited due to signal 9 (Killed)
+12-23 23:57:41.373   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-23 23:57:41.377  1255  1255 I Zygote  : Process 23764 exited due to signal 9 (Killed)
+12-23 23:57:41.385  2816  2855 I libprocessgroup: Successfully killed process cgroup uid 1000 pid 23847 in 0ms
+12-23 23:57:41.386  2816  2855 I libprocessgroup: Successfully killed process cgroup uid 10068 pid 23742 in 0ms
+12-23 23:57:41.386  2816  2855 I libprocessgroup: Successfully killed process cgroup uid 10096 pid 23698 in 0ms
+12-23 23:57:41.411   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-23 23:57:41.412  1255  1255 I Zygote  : Process 23698 exited due to signal 9 (Killed)
+12-23 23:57:41.417  2816  2855 I libprocessgroup: Successfully killed process cgroup uid 10144 pid 22725 in 0ms
+12-23 23:57:41.821  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:57:41.821  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:57:41.826  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:57:41.829  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:57:41.829  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:57:41.868 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:57:41.994  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:41.975  1989  1989 W CodecLooper: type=1400 audit(0.0:34652): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:42.013  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:42.997  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:42.985  1989  1989 W CodecLooper: type=1400 audit(0.0:34653): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:43.832  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:57:43.832  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:57:43.834  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:57:43.841  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:57:43.844  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:57:43.844  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:57:43.845  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:57:43.879  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:57:43.998  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:43.995  1989  1989 W CodecLooper: type=1400 audit(0.0:34654): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:44.735 26523 26523 W ThreadPoolForeg: type=1400 audit(0.0:34655): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:57:44.999  1989 27164 I OplusFeedbackInfo: callingPid(3849) 0xf2e11780 OMX.qcom.video.decoder.avc 1088x2352 inputFps=0 outputFps=0 renderFps=0, discardFps=0
+12-23 23:57:44.985  1989  1989 W CodecLooper: type=1400 audit(0.0:34656): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:46.001  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:45.985  1989  1989 W CodecLooper: type=1400 audit(0.0:34657): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:46.980 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:57:47.002  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:46.985  1989  1989 W CodecLooper: type=1400 audit(0.0:34658): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:47.795  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:48.005  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:47.995  1989  1989 W CodecLooper: type=1400 audit(0.0:34659): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:49.008  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:49.005  1989  1989 W CodecLooper: type=1400 audit(0.0:34660): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:49.437  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-23 23:57:50.010  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:49.995  1989  1989 W CodecLooper: type=1400 audit(0.0:34661): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:50.527  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:51.011  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:51.005  1989  1989 W CodecLooper: type=1400 audit(0.0:34662): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:52.012  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:51.995  1989  1989 W CodecLooper: type=1400 audit(0.0:34663): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:52.100 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:57:53.016  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:53.005  1989  1989 W CodecLooper: type=1400 audit(0.0:34664): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:53.859  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:57:53.859  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:57:53.864  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:57:53.866  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:57:53.867  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:57:54.019  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:54.015  1989  1989 W CodecLooper: type=1400 audit(0.0:34665): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:54.201  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:55.021  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:55.005  1989  1989 W CodecLooper: type=1400 audit(0.0:34666): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:55.859  2637  3670 I PlayCommon: [2252] Preparing logs for uploading
+12-23 23:57:55.864  2637  3670 I PlayCommon: [2252] Connecting to server for timestamp: https://play.googleapis.com/play/log/timestamp
+12-23 23:57:55.869  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:57:55.869  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:57:55.870  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:57:55.877  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:57:55.881  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:57:55.881  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:57:55.882  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:57:56.024  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:56.015  1989  1989 W CodecLooper: type=1400 audit(0.0:34667): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:57.027  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:57.025  1989  1989 W CodecLooper: type=1400 audit(0.0:34668): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:57.226 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:57:58.030  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:58.025  1989  1989 W CodecLooper: type=1400 audit(0.0:34669): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:58.879  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:57:58.924  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:57:59.031  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:57:59.015  1989  1989 W CodecLooper: type=1400 audit(0.0:34670): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:57:59.938  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:58:00.032  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:58:00.015  1989  1989 W CodecLooper: type=1400 audit(0.0:34671): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:58:01.033  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:58:01.015  1989  1989 W CodecLooper: type=1400 audit(0.0:34672): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:58:02.035  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:58:02.025  1989  1989 W CodecLooper: type=1400 audit(0.0:34673): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:58:02.355 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:58:03.025  1989  1989 W CodecLooper: type=1400 audit(0.0:34674): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:58:03.037  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:58:04.038  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:58:04.025  1989  1989 W CodecLooper: type=1400 audit(0.0:34675): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:58:04.885 26131 26131 W ThreadPoolForeg: type=1400 audit(0.0:34676): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:58:05.039  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:58:05.025  1989  1989 W CodecLooper: type=1400 audit(0.0:34677): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:58:05.716  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:58:05.899  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:58:05.899  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:58:05.904  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:58:05.908  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:58:05.908  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:58:06.042  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:58:06.035  1989  1989 W CodecLooper: type=1400 audit(0.0:34678): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:58:06.843  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:58:07.044  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:58:07.035  1989  1989 W CodecLooper: type=1400 audit(0.0:34679): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:58:07.455 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '500' '*:*''
+12-23 23:58:07.575 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '900' '*:*''

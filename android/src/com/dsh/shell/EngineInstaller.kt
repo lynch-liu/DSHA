@@ -1,0 +1,202 @@
+package com.dsh.shell
+
+import android.content.Context
+import android.util.Log
+import java.io.File
+import java.io.FileOutputStream
+import java.security.MessageDigest
+import java.util.zip.ZipInputStream
+import kotlin.system.measureTimeMillis
+
+/**
+ * T103 引擎服务 · 首次装载状态机（定稿 D2 口径，D-3=A 内嵌）。
+ *
+ * 序列：assets/engine/engine.zip -> sha256 -> sha16
+ *   staging = files/engine-staging/<sha16>/ 逐文件解包 + fsync
+ *   -> .installed 最后写 -> 整树 rename 到 files/engine-<sha16>/
+ *   -> current 指针文件（tmp+fsync+rename，files/engine-current）
+ *   -> symlink files/engine -> files/engine-<sha16>
+ *   -> GC 保留 current + previous 两份
+ *
+ * 与 t103 原型（spike/tools/t103-install）同口径：rename 失败回滚 staging；
+ * 安装进程被杀（ActivityManager 自动重启）由「current 缺失但 staging 残留」自愈。
+ */
+object EngineInstaller {
+    private const val TAG = "EngineInstaller"
+    const val ASSETS_ZIP = "engine/engine.zip"
+    const val ENGINE_CURRENT = "engine-current"
+
+    /** @return 已装载引擎目录 files/engine/<sha16>/（symlink 目标）；失败返回 null。 */
+    fun ensure(context: Context): File? {
+        val filesDir = context.filesDir
+        // t29 修复：必须比对 APK 内 engine.zip 的 sha16 与 current——只信 current
+        // 会让新 APK 的新载荷永远不装（实测：7880d236 载荷装了却仍跑旧树 59051552）。
+        val assetSha16 = try {
+            context.assets.open(ASSETS_ZIP).use { it.readBytes() }
+                .let { MessageDigest.getInstance("SHA-256").digest(it) }
+                .take(8).joinToString("") { "%02x".format(it) }
+        } catch (e: Exception) {
+            Log.e(TAG, "read asset sha FAILED: ${e.message}")
+            return null
+        }
+        val current = readCurrent(filesDir)
+        if (current != null && current != assetSha16) {
+            Log.i(TAG, "payload changed: current=$current asset=$assetSha16 -> reinstall")
+            return install(context, filesDir, assetSha16)
+        }
+        if (current == null) return install(context, filesDir, assetSha16)
+        val engineDir = File(filesDir, "engine-$current")
+        if (engineDir.isDirectory && File(engineDir, ".installed").isFile) {
+            repointSymlink(filesDir, engineDir)
+            return File(filesDir, "engine").canonicalFile
+        }
+        // current 指向的目录缺失/不完整：重装（幂等，staging 残留先清）
+        Log.i(TAG, "current=$current incomplete -> reinstall")
+        return install(context, filesDir, assetSha16)
+    }
+
+    private fun install(context: Context, filesDir: File, assetSha16: String? = null): File? {
+        val t = measureTimeMillis {
+            val asset = context.assets.open(ASSETS_ZIP).use { it.readBytes() }
+            val sha256 = MessageDigest.getInstance("SHA-256").digest(asset)
+            val sha16 = sha256.take(8).joinToString("") { "%02x".format(it) }
+            if (assetSha16 != null && assetSha16 != sha16) {
+                Log.e(TAG, "asset sha mismatch during install: expected=$assetSha16 got=$sha16")
+                return null
+            }
+            Log.i(TAG, "engine.zip sha256=${sha256.joinToString("") { "%02x".format(it) }} sha16=$sha16")
+
+            val staging = File(filesDir, "engine-staging/$sha16").apply { mkdirs() }
+            // 自愈：残留 staging 从上次被杀的安装重来
+            staging.deleteRecursively()
+            staging.mkdirs()
+
+            val t0 = System.currentTimeMillis()
+            ZipInputStream(asset.inputStream()).use { zin ->
+                var entry = zin.nextEntry
+                var count = 0
+                while (entry != null) {
+                    val out = File(staging, entry.name)
+                    if (entry.isDirectory) {
+                        out.mkdirs()
+                    } else {
+                        out.parentFile?.mkdirs()
+                        FileOutputStream(out).use { fos ->
+                            val buf = ByteArray(64 * 1024)
+                            while (true) {
+                                val n = zin.read(buf)
+                                if (n < 0) break
+                                fos.write(buf, 0, n)
+                            }
+                        }
+                        // 无逐文件 fsync（t29 实测）：本机 f2fs 上 16.6k 条目逐文件
+                        // fsync 实测 ~28 files/s 且两次在 ~5k 条目处整进程 D 态卡死
+                        // （wchan=0、CPU 零推进、磁盘仍有 178G 空闲）。原子性由
+                        // .installed 最后写 + rename 保证（D-2 口径：不一致即重装，
+                        // 引擎树可从 APK 重新解包）。大文件（libnode.so）仍随 rename
+                        // 提交；掉电后部分文件损坏的场景由重装自愈覆盖。
+                        out.setExecutable(true, false)
+                    }
+                    zin.closeEntry()
+                    entry = zin.nextEntry
+                    count++
+                    if (count % 2000 == 0) Log.i(TAG, "unpack progress $count entries")
+                }
+                Log.i(TAG, "unpacked $count entries in ${System.currentTimeMillis() - t0} ms")
+            }
+            // .installed 最后写（原子切换的提交点）
+            File(staging, ".installed").writeText("installed at ${System.currentTimeMillis()}\n")
+
+            val finalDir = File(filesDir, "engine-$sha16")
+            if (!staging.renameTo(finalDir)) {
+                Log.e(TAG, "rename staging->final FAILED")
+                staging.deleteRecursively()
+                return null
+            }
+            writeCurrent(filesDir, sha16)
+            repointSymlink(filesDir, finalDir)
+            gcKeep(filesDir, sha16)
+            Log.i(TAG, "installed files/engine/$sha16")
+        }
+        Log.i(TAG, "install wall=${t} ms")
+        return File(filesDir, "engine").canonicalFile
+    }
+
+    private fun writeCurrent(filesDir: File, sha16: String) {
+        val cur = File(filesDir, ENGINE_CURRENT)
+        val tmp = File(filesDir, "$ENGINE_CURRENT.tmp")
+        tmp.writeText(sha16)
+        java.nio.channels.FileChannel.open(
+            tmp.toPath(), java.nio.file.StandardOpenOption.WRITE,
+        ).use { it.force(true) }
+        if (!tmp.renameTo(cur)) { tmp.delete() }
+    }
+
+    private fun repointSymlink(filesDir: File, target: File) {
+        val link = File(filesDir, "engine")
+        try {
+            // NOFOLLOW：悬空 symlink 时 File.exists() 跟随链接返回 false 而漏删
+            // （t29 实测：旧目录被清后残留悬空链接，createSymbolicLink 报 FAILED）。
+            val p = link.toPath()
+            if (java.nio.file.Files.isDirectory(p, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                link.deleteRecursively()
+            }
+            java.nio.file.Files.deleteIfExists(p)
+            java.nio.file.Files.createSymbolicLink(p, target.toPath())
+        } catch (e: Exception) {
+            Log.e(TAG, "symlink engine->${target.name} FAILED: ${e.message}")
+        }
+    }
+
+    /** GC：保留 current + previous 两份，其余 engine-* 清掉。 */
+    private fun gcKeep(filesDir: File, sha16: String) {
+        val keep = mutableSetOf(sha16)
+        val cur = readCurrent(filesDir) ?: return
+        val engineDirs = filesDir.listFiles { f -> f.name.startsWith("engine-") && !f.name.startsWith("engine-staging") && f.isDirectory }
+        engineDirs?.forEach { d ->
+            val name = d.name.removePrefix("engine-")
+            if (name != cur) keep.add(name)
+        }
+        filesDir.listFiles { f -> f.isDirectory && f.name.startsWith("engine-") && f.name != "engine-$sha16" }
+            ?.forEach { d ->
+                if (d.name.removePrefix("engine-") !in keep) {
+                    Log.i(TAG, "gc: removing ${d.name}")
+                    d.deleteRecursively()
+                }
+            }
+        File(filesDir, "engine-staging").listFiles { f -> f.isDirectory }?.forEach { d ->
+            if (d.name.removePrefix("engine-") != sha16) {
+                Log.i(TAG, "gc: removing staging/${d.name}")
+                d.deleteRecursively()
+            }
+        }
+    }
+
+    private fun readCurrent(filesDir: File): String? =
+        File(filesDir, ENGINE_CURRENT).takeIf { it.isFile }?.readText()?.trim()?.takeIf { it.isNotEmpty() }
+
+    /**
+     * DSH_HOME = files/dsh-home（PRD FR-ENG-3）。profile 模板随引擎载荷分发
+     * （files/dsh-home/，壳层附加件），首启一次性迁移到 app 私有目录并落标记，
+     * 之后引擎写会话数据都在 DSH_HOME 内、引擎目录保持按 sha16 不可变。
+     * 幂等：已迁移直接返回。
+     */
+    fun homeDir(filesDir: File): File {
+        val home = File(filesDir, "dsh-home")
+        if (File(home, ".home-migrated").isFile) return home
+        val engineDir = File(filesDir, "engine").canonicalFile
+        val src = File(engineDir, "files/dsh-home")
+        if (src.isDirectory) {
+            home.mkdirs()
+            src.copyRecursively(home, overwrite = true)
+            File(home, ".home-migrated").writeText("migrated at ${System.currentTimeMillis()}\n")
+            java.nio.channels.FileChannel.open(
+                File(home, ".home-migrated").toPath(), java.nio.file.StandardOpenOption.WRITE,
+            ).use { it.force(true) }
+            Log.i(TAG, "DSH_HOME migrated -> ${home.absolutePath}")
+        } else {
+            home.mkdirs()
+        }
+        return home
+    }
+}

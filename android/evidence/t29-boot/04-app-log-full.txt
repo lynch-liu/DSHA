@@ -1,0 +1,912 @@
+﻿--------- beginning of system
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50082, delta: -1
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10246, delta: -9097
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50137, delta: -6
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50158, delta: -13
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10089, delta: -17
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50124, delta: -3
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50179, delta: -9
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10110, delta: -15
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50200, delta: -1
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50111, delta: -3
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50022, delta: -22
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50077, delta: -18
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50132, delta: -8
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50276, delta: -85
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50187, delta: -3
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10118, delta: -8
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50009, delta: -7
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10084, delta: -6
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50208, delta: -11
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10139, delta: -1
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50119, delta: -2
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10194, delta: -14
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50174, delta: -13
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50085, delta: -10
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50140, delta: -9
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50051, delta: -13
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50195, delta: -11
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50106, delta: -8
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50250, delta: -105
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50161, delta: -11
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10092, delta: -8
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10202, delta: -10
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50237, delta: -12
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50004, delta: -12
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50148, delta: -1
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10134, delta: -7
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50169, delta: -4
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50080, delta: -9
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50135, delta: -21
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50101, delta: -26
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50156, delta: -4
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50211, delta: -9
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50177, delta: -12
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50088, delta: -13
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50054, delta: -16
+12-23 23:52:44.130  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50198, delta: -16
+12-23 23:52:44.131  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 1068, delta: -42
+12-23 23:52:44.131  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50219, delta: -22
+12-23 23:52:44.131  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50130, delta: -7
+12-23 23:52:44.131  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50007, delta: -14
+12-23 23:52:44.131  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50206, delta: -3
+12-23 23:52:44.131  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50117, delta: -2
+--------- beginning of main
+12-23 23:52:44.483  1989 27164 I OplusFeedbackInfo: callingPid(3849) 0xf2e11780 OMX.qcom.video.decoder.avc 1088x2352 inputFps=0 outputFps=0 renderFps=0, discardFps=0
+12-23 23:52:44.484  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:44.465  1989  1989 W CodecLooper: type=1400 audit(0.0:34167): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:52:44.535 26523 26523 W ThreadPoolForeg: type=1400 audit(0.0:34168): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:52:45.486  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:45.475  1989  1989 W CodecLooper: type=1400 audit(0.0:34169): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:52:46.487  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:46.485  1989  1989 W CodecLooper: type=1400 audit(0.0:34170): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:52:47.489  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:47.485  1989  1989 W CodecLooper: type=1400 audit(0.0:34171): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:52:47.635  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:52:48.491  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:48.485  1989  1989 W CodecLooper: type=1400 audit(0.0:34172): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:52:48.539 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '400' '*:*''
+12-23 23:52:48.659 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:ps -A | grep 'dsh.mjs''
+12-23 23:52:48.696  2816  5362 D UsageStatsService: User[0] type=0 b=1798040979702 e=1798041168694 cb=1798016410832 ce=1798041164069 disk=0 all=20
+12-23 23:52:49.073  2816  2849 I ActivityManager: Killing 25918:com.uneed.yuni:camera/u0a292 (adj 935): empty for 1804s
+12-23 23:52:49.075  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 3, port = 86870, caller_pid = 2816, caller_uid = 1000, target_pid = 25918, target_uid = 10292, pkg_cmd = -1
+12-23 23:52:49.078  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 3, port = 86870, caller_pid = 2816, caller_uid = 1000, target_pid = 25918, target_uid = 10292, pkg_cmd = -1
+12-23 23:52:49.080  2816  3953 I OplusHansManager : unfreeze uid: 10292 com.uneed.yuni pids: [12514, 25918, 12858] reason: Signal scene: LcdOff
+12-23 23:52:49.082  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25918 reason= unfreezeForKernel: Signal
+12-23 23:52:49.082  2816  3943 I OplusHansManager : uid=10292, pkg=com.uneed.yuni, transition from Frozen to Middle, reason=Signal
+12-23 23:52:49.082  2816  3943 I OplusHansManager : uid=10292, pkg=com.uneed.yuni F exit(), reason=Signal
+12-23 23:52:49.083   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-23 23:52:49.083 12514 13411 W push.DaemonEnv: startServiceMayBind: 要启动的服务类名DaemonPushService
+12-23 23:52:49.083  2816  5004 D OplusProxyWakeLock: remove uid: 10292 wiht all pids from wakelockUidInfo list
+12-23 23:52:49.086 12514 13411 D ComponentUtils: setComponentEnable: cls: DaemonPushService toeEnable: true  sourceEnable: true
+12-23 23:52:49.086 12514 13411 W push.DaemonEnv: startServiceSafely: 尝试启动指定的服务: i: DaemonPushService
+12-23 23:52:49.090  2816  8497 W ActivityManager: Background start not allowed: service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService } to com.uneed.yuni/com.uneed.push.server.DaemonPushService from pid=12514 uid=10292 pkg=com.uneed.yuni startFg?=false
+12-23 23:52:49.091 12514 13411 E push.DaemonEnv: startServiceSafely: 尝试启动指定的服务遇到异常Exception ignored: Not allowed to start service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService }: app is in background uid UidRecord{86d5204 u0a292 CEM  idle change:cached procs:0 seq(0,0,0)}
+12-23 23:52:49.091 12514 13411 W System.err: android.app.BackgroundServiceStartNotAllowedException: Not allowed to start service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService }: app is in background uid UidRecord{86d5204 u0a292 CEM  idle change:cached procs:0 seq(0,0,0)}
+12-23 23:52:49.091 12514 13411 W System.err: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1870)
+12-23 23:52:49.092 12514 13411 W System.err: 	at android.app.ContextImpl.startService(ContextImpl.java:1820)
+12-23 23:52:49.092 12514 13411 W System.err: 	at android.content.ContextWrapper.startService(ContextWrapper.java:786)
+12-23 23:52:49.092 12514 13411 W System.err: 	at com.uneed.daemon.DaemonEnv.startServiceSafely(DaemonEnv.kt:83)
+12-23 23:52:49.092 12514 13411 W System.err: 	at com.uneed.daemon.DaemonEnv.doStartServiceMayBind(DaemonEnv.kt:57)
+12-23 23:52:49.092 12514 13411 W System.err: 	at com.uneed.daemon.DaemonEnv.startServiceMayBind(DaemonEnv.kt:49)
+12-23 23:52:49.092 12514 13411 W System.err: 	at com.uneed.daemon.PushWatchDogService.lambda$onStart$0(PushWatchDogService.java:59)
+12-23 23:52:49.092 12514 13411 W System.err: 	at com.uneed.daemon.-$$Lambda$PushWatchDogService$Av2ovZny0TgybGc39xcx8hGTAFI.accept(lambda:2)
+12-23 23:52:49.092 12514 13411 W System.err: 	at io.reactivex.internal.subscribers.LambdaSubscriber.onNext(LambdaSubscriber.java:65)
+12-23 23:52:49.092 12514 13411 W System.err: 	at hu.akarnokd.rxjava2.debug.FlowableOnAssembly$OnAssemblySubscriber.onNext(FlowableOnAssembly.java:61)
+12-23 23:52:49.092 12514 13411 W System.err: 	at io.reactivex.internal.operators.flowable.FlowableInterval$IntervalSubscriber.run(FlowableInterval.java:93)
+12-23 23:52:49.092 12514 13411 W System.err: 	at io.reactivex.internal.schedulers.ScheduledDirectPeriodicTask.run(ScheduledDirectPeriodicTask.java:38)
+12-23 23:52:49.092 12514 13411 W System.err: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+12-23 23:52:49.092 12514 13411 W System.err: 	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:369)
+12-23 23:52:49.092 12514 13411 W System.err: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:324)
+12-23 23:52:49.092 12514 13411 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 23:52:49.092 12514 13411 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 23:52:49.092 12514 13411 W System.err: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 23:52:49.093  2816  2855 I libprocessgroup: Successfully killed process cgroup uid 10292 pid 25918 in 14ms
+12-23 23:52:49.093 12514 13411 W push.DaemonEnv: startServiceMayBind: 要启动的服务类名DaemonPushService
+12-23 23:52:49.093 12514 13411 D ComponentUtils: setComponentEnable: cls: DaemonPushService toeEnable: true  sourceEnable: true
+12-23 23:52:49.094 12514 13411 W push.DaemonEnv: startServiceSafely: 尝试启动指定的服务: i: DaemonPushService
+12-23 23:52:49.095  2816  8497 W ActivityManager: Background start not allowed: service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService } to com.uneed.yuni/com.uneed.push.server.DaemonPushService from pid=12514 uid=10292 pkg=com.uneed.yuni startFg?=false
+12-23 23:52:49.097 12514 13411 E push.DaemonEnv: startServiceSafely: 尝试启动指定的服务遇到异常Exception ignored: Not allowed to start service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService }: app is in background uid UidRecord{86d5204 u0a292 CEM  idle change:cached procs:0 seq(0,0,0)}
+12-23 23:52:49.097 12514 13411 W System.err: android.app.BackgroundServiceStartNotAllowedException: Not allowed to start service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService }: app is in background uid UidRecord{86d5204 u0a292 CEM  idle change:cached procs:0 seq(0,0,0)}
+12-23 23:52:49.097 12514 13411 W System.err: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1870)
+12-23 23:52:49.097 12514 13411 W System.err: 	at android.app.ContextImpl.startService(ContextImpl.java:1820)
+12-23 23:52:49.097 12514 13411 W System.err: 	at android.content.ContextWrapper.startService(ContextWrapper.java:786)
+12-23 23:52:49.097 12514 13411 W System.err: 	at com.uneed.daemon.DaemonEnv.startServiceSafely(DaemonEnv.kt:83)
+12-23 23:52:49.097 12514 13411 W System.err: 	at com.uneed.daemon.DaemonEnv.doStartServiceMayBind(DaemonEnv.kt:57)
+12-23 23:52:49.097 12514 13411 W System.err: 	at com.uneed.daemon.DaemonEnv.startServiceMayBind(DaemonEnv.kt:49)
+12-23 23:52:49.097 12514 13411 W System.err: 	at com.uneed.daemon.PushWatchDogService.lambda$onStart$0(PushWatchDogService.java:59)
+12-23 23:52:49.097 12514 13411 W System.err: 	at com.uneed.daemon.-$$Lambda$PushWatchDogService$Av2ovZny0TgybGc39xcx8hGTAFI.accept(lambda:2)
+12-23 23:52:49.097 12514 13411 W System.err: 	at io.reactivex.internal.subscribers.LambdaSubscriber.onNext(LambdaSubscriber.java:65)
+12-23 23:52:49.097 12514 13411 W System.err: 	at hu.akarnokd.rxjava2.debug.FlowableOnAssembly$OnAssemblySubscriber.onNext(FlowableOnAssembly.java:61)
+12-23 23:52:49.097 12514 13411 W System.err: 	at io.reactivex.internal.operators.flowable.FlowableInterval$IntervalSubscriber.run(FlowableInterval.java:93)
+12-23 23:52:49.097 12514 13411 W System.err: 	at io.reactivex.internal.schedulers.ScheduledDirectPeriodicTask.run(ScheduledDirectPeriodicTask.java:38)
+12-23 23:52:49.097 12514 13411 W System.err: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+12-23 23:52:49.097 12514 13411 W System.err: 	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:369)
+12-23 23:52:49.097 12514 13411 W System.err: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:324)
+12-23 23:52:49.097 12514 13411 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 23:52:49.097 12514 13411 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 23:52:49.097 12514 13411 W System.err: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 23:52:49.098 12858 13214 D EnvManager: getCurrentEnvConfig current: 0
+12-23 23:52:49.098 12858 13214 D NimoClient: apiUrl:  https://api.uneed.com  wireUrl: https://ap.uneed.com 
+12-23 23:52:49.105 12858 15338 W ApiExceptionInterceptor: intercept: url:  https://ap.uneed.com/v2/lobby/im/wire/1331685269463642112
+12-23 23:52:49.146 12514 12530 W need.yuni:watc: Reducing the number of considered missed Gc histogram windows from 1970 to 100
+12-23 23:52:49.174  2816  3222 D ConnectivityService: releasing NetworkRequest [ REQUEST id=1271, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10292 RequestorUid: 10292 RequestorPkg: com.uneed.yuni UnderlyingNetworks: Null] ] (release request)
+12-23 23:52:49.176   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-23 23:52:49.177  2816  4794 W ActivityManager: Scheduling restart of crashed service com.uneed.yuni/yuni.app.camera.EmptyCameraService in 1000ms for connection
+12-23 23:52:49.178  1255  1255 I Zygote  : Process 25918 exited due to signal 9 (Killed)
+12-23 23:52:49.254 12858 15338 D EnvManager: getCurrentEnvConfig current: 0
+12-23 23:52:49.254 12858 15338 D NimoClient: addr:  wss://sh.im.uneedx.com:443/v2/gas/nimo  wireUrl: null
+12-23 23:52:49.492  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:49.475  1989  1989 W CodecLooper: type=1400 audit(0.0:34173): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:52:49.528 12858 13213 E MessageDispatcher: dispatchMessage start
+12-23 23:52:49.528 12858 13211 E MessageDispatcher: dispatch start
+12-23 23:52:49.529 12858 13211 E MessageDispatcher: dispatch start
+12-23 23:52:49.529 12858 13211 E MessageDispatcher: dispatch start
+12-23 23:52:49.529 12858 13211 E MessageDispatcher: dispatch start
+12-23 23:52:49.529 12858 13211 E MessageDispatcher: dispatch start
+12-23 23:52:50.183  2816  2853 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10292; state: DISABLED
+12-23 23:52:50.184  2816  2853 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10292; state: DISABLED
+12-23 23:52:50.184  2816  2853 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10292; state: DISABLED
+12-23 23:52:50.184  2816  2853 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10292; state: ENABLED
+12-23 23:52:50.186  2816  2854 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10292; state: ENABLED
+12-23 23:52:50.193  1255  1255 I app_process64: PreZygoteFork(): stray_non_movable_objects_.size() = 7
+12-23 23:52:50.229  1255  1255 D Zygote  : Forked child process 29938
+12-23 23:52:50.232  2816  2854 W ActivityManager: Slow operation: 51ms so far, now at startProcess: returned from zygote!
+12-23 23:52:50.233  2816  2854 W ActivityManager: Slow operation: 52ms so far, now at startProcess: done updating battery stats
+12-23 23:52:50.233  2816  2854 W ActivityManager: Slow operation: 52ms so far, now at startProcess: building log message
+12-23 23:52:50.233  2816  2854 I ActivityManager: Start proc 29938:com.uneed.yuni:camera/u0a292 for service {com.uneed.yuni/yuni.app.camera.EmptyCameraService}
+12-23 23:52:50.233  2816  2854 W ActivityManager: Slow operation: 52ms so far, now at startProcess: starting to update pids map
+12-23 23:52:50.233  2816  2854 W ActivityManager: Slow operation: 52ms so far, now at startProcess: done updating pids map
+12-23 23:52:50.253 29938 29938 E eed.yuni:camer: Unknown bits set in runtime_flags: 0x40000000
+12-23 23:52:50.253 29938 29938 I eed.yuni:camer: Using generational CollectorTypeCC GC.
+12-23 23:52:50.265 29938 29938 D ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-23 23:52:50.269 29938 29938 I OneTrace: Mark active for pid=29938? true
+12-23 23:52:50.269 29938 29938 D cutils-dev: otrace_set_tracing_enabled? true
+12-23 23:52:50.270 29938 29951 D cutils-dev: properties changed in otrace_seq_number_changed!
+12-23 23:52:50.294 29938 29938 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10292; state: DISABLED
+12-23 23:52:50.294 29938 29938 I oplus.android.OplusFrameworkFactoryImpl: get feature:IOplusAutoResolutionFeature
+12-23 23:52:50.294 29938 29938 I oplus.android.OplusFrameworkFactoryImpl: getOplusAutoResolutionFeature
+12-23 23:52:50.295 29938 29938 D CompactWindowAppManager: initCompactApplicationInfo 
+12-23 23:52:50.326 29938 29938 I OplusFeatureCache: Milliseconds spent on init(): 16
+12-23 23:52:50.328 29938 29938 D LoadedApk: mApplicationInfo overrideDisplayId:null
+12-23 23:52:50.329 29938 29938 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-23 23:52:50.334 29938 29938 D nativeloader: Configuring clns-4 for other apk /system/framework/android.test.mock.jar. target_sdk_version=30, uses_libraries=ALL, library_path=/data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/lib/arm64:/data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.uneed.yuni
+12-23 23:52:50.334 29938 29938 D nativeloader: Extending system_exposed_libraries: libvraudio_client.qti.so:libbinauralrenderer_wrapper.qti.so:libhoaeffects.qti.so:libQOC.qti.so:libSloganJni.oplus.so:libsuperNight_mtk.oplus.so:libupdateprof.qti.so:libQOC.qti.so:libdiag_system.qti.so:libqape.qti.so:libqesdk_ndk_platform.qti.so:liblistenjni.qti.so
+12-23 23:52:50.336 29938 29938 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-23 23:52:50.339 29938 29938 D nativeloader: Configuring clns-5 for other apk /system/framework/android.test.runner.jar. target_sdk_version=30, uses_libraries=ALL, library_path=/data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/lib/arm64:/data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.uneed.yuni
+12-23 23:52:50.339 29938 29938 D nativeloader: Extending system_exposed_libraries: libvraudio_client.qti.so:libbinauralrenderer_wrapper.qti.so:libhoaeffects.qti.so:libQOC.qti.so:libSloganJni.oplus.so:libsuperNight_mtk.oplus.so:libupdateprof.qti.so:libQOC.qti.so:libdiag_system.qti.so:libqape.qti.so:libqesdk_ndk_platform.qti.so:liblistenjni.qti.so
+12-23 23:52:50.342 29938 29938 D nativeloader: Configuring clns-6 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=30, uses_libraries=ALL, library_path=/data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/lib/arm64:/data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.uneed.yuni
+12-23 23:52:50.342 29938 29938 D nativeloader: Extending system_exposed_libraries: libvraudio_client.qti.so:libbinauralrenderer_wrapper.qti.so:libhoaeffects.qti.so:libQOC.qti.so:libSloganJni.oplus.so:libsuperNight_mtk.oplus.so:libupdateprof.qti.so:libQOC.qti.so:libdiag_system.qti.so:libqape.qti.so:libqesdk_ndk_platform.qti.so:liblistenjni.qti.so
+12-23 23:52:50.348 29938 29938 I eed.yuni:camer: Could not load runtime generated app image: Boot image chunk count mismatch (0 != 1) in image /data/user/0/com.uneed.yuni/cache/oat_primary/arm64/base.art
+12-23 23:52:50.349 29938 29938 D nativeloader: Configuring clns-7 for other apk /data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/base.apk. target_sdk_version=30, uses_libraries=, library_path=/data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/lib/arm64:/data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.uneed.yuni
+12-23 23:52:50.349 29938 29938 D nativeloader: Extending system_exposed_libraries: libvraudio_client.qti.so:libbinauralrenderer_wrapper.qti.so:libhoaeffects.qti.so:libQOC.qti.so:libSloganJni.oplus.so:libsuperNight_mtk.oplus.so:libupdateprof.qti.so:libQOC.qti.so:libdiag_system.qti.so:libqape.qti.so:libqesdk_ndk_platform.qti.so:liblistenjni.qti.so
+12-23 23:52:50.353 29938 29938 E LoadedApk: Unable to instantiate appComponentFactory
+12-23 23:52:50.353 29938 29938 E LoadedApk: java.lang.ClassNotFoundException: Didn't find class "androidx.core.app.CoreComponentFactory" on path: DexPathList[[zip file "/data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/lib/arm64, /data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/base.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:248)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at android.app.LoadedApk.createAppFactory(LoadedApk.java:267)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at android.app.LoadedApk.createOrUpdateClassLoaderLocked(LoadedApk.java:990)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at android.app.LoadedApk.getClassLoader(LoadedApk.java:1080)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at android.app.LoadedApk.getResources(LoadedApk.java:1335)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at android.app.ContextImpl.createAppContext(ContextImpl.java:3045)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at android.app.ContextImpl.createAppContext(ContextImpl.java:3037)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6928)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at android.app.ActivityThread.access$1800(ActivityThread.java:254)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2184)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at android.os.Looper.loopOnce(Looper.java:233)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at android.os.Looper.loop(Looper.java:344)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at android.app.ActivityThread.main(ActivityThread.java:8212)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:584)
+12-23 23:52:50.353 29938 29938 E LoadedApk: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1034)
+12-23 23:52:50.373 29938 29938 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-23 23:52:50.373 29938 29938 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-23 23:52:50.395 29938 29938 W eed.yuni:camera: type=1400 audit(0.0:34174): avc: granted { execute } for path="/data/data/com.uneed.yuni/.jiagu/libjiagu_64.so" dev="dm-45" ino=10492483 scontext=u:r:untrusted_app:s0:c36,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c36,c257,c512,c768 tclass=file app=com.uneed.yuni
+12-23 23:52:50.395 29938 29938 W eed.yuni:camera: type=1400 audit(0.0:34175): avc: granted { execute } for path="/data/data/com.uneed.yuni/.jiagu/libjiagu_64.so" dev="dm-45" ino=10492483 scontext=u:r:untrusted_app:s0:c36,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c36,c257,c512,c768 tclass=file app=com.uneed.yuni
+12-23 23:52:50.405 29938 29938 W eed.yuni:camera: type=1400 audit(0.0:34176): avc: granted { execute } for path="/data/data/com.uneed.yuni/.jiagu/libjiagu_64.so" dev="dm-45" ino=10492483 scontext=u:r:untrusted_app:s0:c36,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c36,c257,c512,c768 tclass=file app=com.uneed.yuni
+12-23 23:52:50.415 29938 29938 D nativeloader: Load /data/data/com.uneed.yuni/.jiagu/libjiagu_64.so using class loader ns clns-7 (caller=/data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/base.apk): ok
+12-23 23:52:50.405 29938 29938 W eed.yuni:camera: type=1400 audit(0.0:34177): avc: granted { execute } for path="/data/data/com.uneed.yuni/.jiagu/libjiagu_64.so" dev="dm-45" ino=10492483 scontext=u:r:untrusted_app:s0:c36,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c36,c257,c512,c768 tclass=file app=com.uneed.yuni
+12-23 23:52:50.493  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:50.475  1989  1989 W CodecLooper: type=1400 audit(0.0:34178): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:52:51.495  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:51.485  1989  1989 W CodecLooper: type=1400 audit(0.0:34179): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:52:51.551 29938 29938 W eed.yuni:camer: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-23 23:52:51.568 29938 29938 W System.err: Warning: Using deprecated Element constructor. Do not use internal APIs, this constructor will be removed in the future.
+12-23 23:52:51.592 29938 29938 D nativeloader: Load /data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/lib/arm64/libjgdtc.so using class loader ns clns-7 (caller=/data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/base.apk): ok
+12-23 23:52:51.652 29938 29938 D YuniApp : 开始监听声明周期
+12-23 23:52:52.295 29938 29938 W Thread-3: type=1400 audit(0.0:34180): avc: denied { read } for name="drivers" dev="proc" ino=4026531853 scontext=u:r:untrusted_app:s0:c36,c257,c512,c768 tcontext=u:object_r:proc_tty_drivers:s0 tclass=file permissive=0 app=com.uneed.yuni
+12-23 23:52:52.305 29938 29938 W eed.yuni:camera: type=1400 audit(0.0:34181): avc: denied { ptrace } for scontext=u:r:zygote:s0 tcontext=u:r:untrusted_app:s0:c36,c257,c512,c768 tclass=process permissive=0 app=com.uneed.yuni
+12-23 23:52:52.305 29938 29938 W eed.yuni:camera: type=1400 audit(0.0:34182): avc: denied { ptrace } for scontext=u:r:zygote:s0 tcontext=u:r:untrusted_app:s0:c36,c257,c512,c768 tclass=process permissive=0 app=com.uneed.yuni
+12-23 23:52:52.305 29938 29938 W eed.yuni:camera: type=1400 audit(0.0:34183): avc: denied { ptrace } for scontext=u:r:zygote:s0 tcontext=u:r:untrusted_app:s0:c36,c257,c512,c768 tclass=process permissive=0 app=com.uneed.yuni
+12-23 23:52:52.497  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:53.161 29938 29938 E YuniAppApplication: onCreate: 应用启动 processName: com.uneed.yuni:camera
+12-23 23:52:53.173 29938 29938 D push.DaemonEnv: init daemon env!
+12-23 23:52:53.173 29938 29938 D YuniApp : onCreate 创建 AppStateProvider
+12-23 23:52:53.175 29938 29938 D nativeloader: Load /data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/lib/arm64/libynnative.so using class loader ns clns-7 (caller=/data/data/com.uneed.yuni/.jiagu/classes.dex!classes2.dex): ok
+12-23 23:52:53.176 29938 29938 I Fdsan   : setFdsan: android_fdsan_set_error_level
+12-23 23:52:53.190  2816  8497 D ConnectivityService: requestNetwork for uid/pid:10292/29938 activeRequest: null callbackRequest: 1293 [NetworkRequest [ REQUEST id=1294, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10292 RequestorUid: 10292 RequestorPkg: com.uneed.yuni UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOSING|LOST|UNAVAIL|NC|LP
+12-23 23:52:53.193  2816  3191 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=1294, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10292 RequestorUid: 10292 RequestorPkg: com.uneed.yuni UnderlyingNetworks: Null] ]
+12-23 23:52:53.193  2816  3191 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=1294, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10292 RequestorUid: 10292 RequestorPkg: com.uneed.yuni UnderlyingNetworks: Null] ]
+12-23 23:52:53.193  2816  3191 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=1294, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10292 RequestorUid: 10292 RequestorPkg: com.uneed.yuni UnderlyingNetworks: Null] ]
+12-23 23:52:53.194  2816  3222 D ConnectivityService: NetReassign [1294 : null → 102] [c 0] [a 1] [i 2]
+12-23 23:52:53.220 29938 29938 D Yuni    : process start com.uneed.yuni:camera yuni.mainapp.app.YuniAppApplication
+12-23 23:52:53.226 29938 29938 D Yuni    : process start com.uneed.yuni:camera yuni.mainapp.app.YuniAppApplication
+12-23 23:52:53.264 29938 29938 D nativeloader: Load /data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/lib/arm64/libBugly_Native.so using class loader ns clns-7 (caller=/data/data/com.uneed.yuni/.jiagu/classes.dex!classes7.dex): ok
+12-23 23:52:53.265 29938 29938 I eup     : register native abi method success
+12-23 23:52:53.373 29938 30011 W FeatureFlagsImplExport: java.lang.NoClassDefFoundError: Class not found using the boot class loader; no stack trace available
+12-23 23:52:53.376 29938 29938 E eed.yuni:camer: hiddenapi: Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setUseSessionTickets(Z)V (runtime_flags=CorePlatformApi, domain=core-platform, api=max-target-q,core-platform-api) from Lokhttp3/internal/platform/android/AndroidSocketAdapter; (domain=app, TargetSdkVersion=30) using reflection: denied
+12-23 23:52:53.377 29938 29938 W OkHttp  : unable to load android socket classes
+12-23 23:52:53.377 29938 29938 W OkHttp  : java.lang.NoSuchMethodException: com.android.org.conscrypt.OpenSSLSocketImpl.setUseSessionTickets [boolean]
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at java.lang.Class.getMethod(Class.java:2941)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at java.lang.Class.getDeclaredMethod(Class.java:2920)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at okhttp3.internal.platform.android.AndroidSocketAdapter.<init>(AndroidSocketAdapter.kt:34)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at okhttp3.internal.platform.android.StandardAndroidSocketAdapter.<init>(StandardAndroidSocketAdapter.kt:31)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at okhttp3.internal.platform.android.StandardAndroidSocketAdapter$Companion.buildIfSupported(StandardAndroidSocketAdapter.kt:57)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at okhttp3.internal.platform.android.StandardAndroidSocketAdapter$Companion.buildIfSupported$default(StandardAndroidSocketAdapter.kt:50)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at okhttp3.internal.platform.AndroidPlatform.<init>(AndroidPlatform.kt:44)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at okhttp3.internal.platform.AndroidPlatform$Companion.buildIfSupported(AndroidPlatform.kt:239)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at okhttp3.internal.platform.Platform$Companion.findPlatform(Platform.kt:211)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at okhttp3.internal.platform.Platform$Companion.access$findPlatform(Platform.kt:179)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at okhttp3.internal.platform.Platform.<clinit>(Platform.kt:180)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at okhttp3.internal.tls.CertificateChainCleaner$Companion.get(CertificateChainCleaner.kt:42)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at okhttp3.OkHttpClient$Builder.sslSocketFactory(OkHttpClient.kt:728)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at yuni.api.retrofit.RetrofitApiFactory.<init>(RetrofitApiFactory.java:68)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at yuni.api.Api.init(Api.java:72)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at yuni.YuniCameraDelegate.onCreate(YuniCameraDelegate.java:35)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at yuni.YuniApplication.onPrivateAccept(YuniApplication.java:141)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at yuni.YuniApplication.onCreate(YuniApplication.java:93)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at yuni.mainapp.app.YuniAppApplication.onCreate(YuniAppApplication.java:45)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at com.stub.StubApp.onCreate(SourceFile:134)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1226)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7046)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at android.app.ActivityThread.access$1800(ActivityThread.java:254)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2184)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at android.os.Looper.loopOnce(Looper.java:233)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at android.os.Looper.loop(Looper.java:344)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at android.app.ActivityThread.main(ActivityThread.java:8212)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:584)
+12-23 23:52:53.377 29938 29938 W OkHttp  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1034)
+12-23 23:52:53.406 29938 29938 D nativeloader: Load /data/app/~~SVpemkRJvPgGpzQNpiZrgg==/com.uneed.yuni-F-tVri2ro8eSp-DleUeVkQ==/lib/arm64/libconscrypt_jni.so using class loader ns clns-7 (caller=/data/data/com.uneed.yuni/.jiagu/classes.dex!classes10.dex): ok
+12-23 23:52:53.423 29938 29938 D EnvManager: getCurrentEnvConfig current: 0
+12-23 23:52:53.461 29938 29938 I RetrofitApiFactory: RetrofitApiFactory: 使用的 baseUrl ： https://api.uneed.com
+12-23 23:52:53.482 29938 29938 D EnvManager: getCurrentEnvConfig current: 0
+12-23 23:52:53.482 29938 29938 I RetrofitApiFactory: RetrofitApiFactory: 使用的 baseUrl ： https://api.uneed.com
+12-23 23:52:53.489  2816  8497 W ActivityManager: Unable to start service Intent { cmp=com.uneed.yuni/com.amazonaws.mobileconnectors.s3.transferutility.TransferService } U=0: not found
+12-23 23:52:53.493 29938 29938 E ANR_LOG : >>> msg's executing time is too long
+12-23 23:52:53.493 29938 29938 E ANR_LOG : Blocked msg = { when=-3s210ms what=110 target=android.app.ActivityThread$H obj=AppBindData{appInfo=ApplicationInfo{37cb885 com.uneed.yuni}} } , cost  = 3200 ms
+12-23 23:52:53.493 29938 29938 E ANR_LOG : >>>Current msg List is:
+12-23 23:52:53.494 29938 29938 E ANR_LOG : Current msg <1> = { when=-3s202ms what=114 target=android.app.ActivityThread$H obj=CreateServiceData{token=android.os.BinderProxy@83146da className=yuni.app.camera.EmptyCameraService packageName=com.uneed.yuni intent=null} }
+12-23 23:52:53.494 29938 29938 E ANR_LOG : Current msg <2> = { when=-3s202ms what=121 target=android.app.ActivityThread$H obj=BindServiceData{token=android.os.BinderProxy@83146da intent=Intent { cmp=com.uneed.yuni/yuni.app.camera.EmptyCameraService }} }
+12-23 23:52:53.494 29938 29938 E ANR_LOG : Current msg <3> = { when=-334ms what=164 target=android.app.ActivityThread$H obj=com.uneed.yuni }
+12-23 23:52:53.494 29938 29938 E ANR_LOG : Current msg <4> = { when=-227ms what=0 target=android.os.Handler callback=com.tencent.bugly.proguard.at$1 }
+12-23 23:52:53.494 29938 29938 E ANR_LOG : Current msg <5> = { when=-226ms what=0 target=android.os.Handler callback=com.tencent.bugly.proguard.bf }
+12-23 23:52:53.494 29938 29938 E ANR_LOG : Current msg <6> = { when=-217ms what=0 target=android.app.ActivityThread$H callback=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0 }
+12-23 23:52:53.494 29938 29938 E ANR_LOG : Current msg <7> = { when=+9s665ms what=132 target=android.app.ActivityThread$H }
+12-23 23:52:53.494 29938 29938 E ANR_LOG : >>>CURRENT MSG DUMP OVER<<<
+12-23 23:52:53.485  1989  1989 W CodecLooper: type=1400 audit(0.0:34231): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:52:53.497  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:53.652 29938 30019 D UneedDns: 请求 check alive 时返回的protocol：https://api.uneed.com  HTTP Code: 200
+12-23 23:52:53.659 29938 30019 D UneedDns: 异步探测更新可用host: https://api.uneed.com
+12-23 23:52:53.755  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-23 23:52:53.996  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:52:53.997  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:52:54.003  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:52:54.007  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:52:54.007  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:52:54.036  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:52:54.054  2816  2860 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: Broadcast scene: LcdOff
+12-23 23:52:54.054  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:52:54.057  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=Broadcast
+12-23 23:52:54.057  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=Broadcast
+12-23 23:52:54.058  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:52:54.062  2816  2860 I OplusHansManager : unfreeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] reason: Broadcast scene: LcdOff
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: [Offline] pudl task[U-XwLzsUNF4pXB39k5UErw:r6EBfbFiybI:master] failed to retrieve player response
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: wnt: java.util.concurrent.ExecutionException: tne
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at abrs.a(PG:31)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at absr.e(PG:270)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at absr.j(PG:15)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at aauu.run(PG:340)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at aatt.run(PG:19)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: Caused by: java.util.concurrent.ExecutionException: tne
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at ahfk.g(PG:21)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at ahfk.get(PG:385)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at abrs.a(PG:18)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	... 5 more
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: Caused by: tne
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at thx.d(PG:116)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at thx.c(PG:6)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at ci.aA(PG:5)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at tjh.onFailed(PG:14)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at agai.onFailed(PG:12)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at axtq.onFailed(PG:3)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at avnb.run(PG:66)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at ahgv.execute(PG:1)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at org.chromium.net.impl.CronetUrlRequest.onNativeAdapterDestroyed(PG:75)
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: Caused by: axtd: Exception in CronetUrlRequest: net::ERR_CONNECTION_TIMED_OUT, ErrorCode=6, InternalErrorCode=-118, Retryable=true
+12-23 23:52:54.067 15378 29100 E TransferTaskUtil: 	at org.chromium.net.impl.CronetUrlRequest.onError(PG:75)
+12-23 23:52:54.067  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music, transition from Frozen to Middle, reason=Broadcast
+12-23 23:52:54.067 15378 29100 W OfflineVideoAdThumbnail: [Offline] pudl task cotn [UV-2FiCyeevZkKmn]: Cannot retrieve player response from the server.
+12-23 23:52:54.067  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F exit(), reason=Broadcast
+12-23 23:52:54.068  2816  5004 D OplusProxyWakeLock: remove uid: 10236 wiht all pids from wakelockUidInfo list
+12-23 23:52:54.068  2816  5004 D OplusProxyWakeLock: restore uid :10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: [Offline] Transfer failed due to retry-able error, transfer nonce = UV-2FiCyeevZkKmn
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: aate: Cannot retrieve player response from the server.
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at aauu.run(PG:2191)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at aatt.run(PG:19)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: Caused by: wnt: java.util.concurrent.ExecutionException: tne
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at abrs.a(PG:31)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at absr.e(PG:270)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at absr.j(PG:15)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at aauu.run(PG:340)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	... 2 more
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: Caused by: java.util.concurrent.ExecutionException: tne
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at ahfk.g(PG:21)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at ahfk.get(PG:385)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at abrs.a(PG:18)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	... 5 more
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: Caused by: tne
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at thx.d(PG:116)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at thx.c(PG:6)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at ci.aA(PG:5)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at tjh.onFailed(PG:14)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at agai.onFailed(PG:12)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at axtq.onFailed(PG:3)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at avnb.run(PG:66)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at ahgv.execute(PG:1)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at org.chromium.net.impl.CronetUrlRequest.onNativeAdapterDestroyed(PG:75)
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: Caused by: axtd: Exception in CronetUrlRequest: net::ERR_CONNECTION_TIMED_OUT, ErrorCode=6, InternalErrorCode=-118, Retryable=true
+12-23 23:52:54.069 15378 29100 E DefaultTransfersExecuto: 	at org.chromium.net.impl.CronetUrlRequest.onError(PG:75)
+12-23 23:52:54.074 15378 29100 W DefaultTransfersRunner: [Offline] Transfer took 228039 ms
+12-23 23:52:54.080  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:52:54.088 13822 13844 I [0]DCS-StrategyManager: isNeedUpload: false, type: 2006, appID: 20120, logTag: CriticalLog, eventID: Theia
+12-23 23:52:54.089 13822 13844 W [0]DCS  : Record event failed. DCS reject event: [appId=20120,logTag=CriticalLog,eventId=Theia] . Pls check server config.
+12-23 23:52:54.094 15378 15522 W DefaultTransfersExecuto: [Offline] transfer retry U-XwLzsUNF4pXB39k5UErw:r6EBfbFiybI:master, previous failure count: 7
+12-23 23:52:54.101  1350  1350 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK ON
+12-23 23:52:54.101  1350  1350 D vendor.qti.bluetooth@1.0-wake_lock: Acquire wakelock is acquired 
+12-23 23:52:54.101  1350  1350 I vendor.qti.bluetooth@1.0-ibs_handler: DeviceWakeUp: Writing IBS_WAKE_IND
+12-23 23:52:54.105  1350  4653 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_WAKE_ACK: 0xFC
+12-23 23:52:54.106  1350  4653 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-23 23:52:54.106  1350  4653 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-23 23:52:54.109  2816  4686 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=24813969 mSleepTimeMs=3305407 mIdleTimeMs=20135691 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=1339849}
+12-23 23:52:54.115  2816  3897 W ActivityManager: startForegroundService() not allowed due to mAllowStartForeground false: service com.google.android.apps.youtube.music/com.google.android.libraries.youtube.offline.transfer.service.OfflineKeepAliveService
+12-23 23:52:54.133  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10103, delta: -3
+12-23 23:52:54.133  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10158, delta: -23
+12-23 23:52:54.133  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50138, delta: -8
+12-23 23:52:54.133  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50193, delta: -28
+12-23 23:52:54.133  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50248, delta: -25
+12-23 23:52:54.133  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10090, delta: -6
+12-23 23:52:54.133  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50070, delta: -9
+12-23 23:52:54.133  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50057, delta: -4
+12-23 23:52:54.133  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10221, delta: -26
+12-23 23:52:54.133  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50201, delta: -15
+12-23 23:52:54.133  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50112, delta: -9
+12-23 23:52:54.133  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50023, delta: -7
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50167, delta: -9
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50078, delta: -7
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50188, delta: -9
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50099, delta: -11
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10085, delta: -12
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50120, delta: -10
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10284, delta: -10
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50031, delta: -13
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10106, delta: -10
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10072, delta: -742
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50052, delta: -19
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50107, delta: -23
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50183, delta: -3
+12-23 23:52:54.125   852   852 W Binder:852_1: type=1400 audit(0.0:34232): avc: denied { read } for name="wakeup4" dev="sysfs" ino=58288 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=0
+12-23 23:52:54.125   852   852 W Binder:852_1: type=1400 audit(0.0:34233): avc: denied { read } for name="wakeup28" dev="sysfs" ino=79544 scontext=u:r:system_suspend:s0 tcontext=u:object_r:oplus_sys_motor_file:s0 tclass=dir permissive=0
+12-23 23:52:54.125   852   852 W Binder:852_1: type=1400 audit(0.0:34234): avc: denied { read } for name="wakeup26" dev="sysfs" ino=79074 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=0
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50005, delta: -2
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50060, delta: -14
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50204, delta: -8
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10135, delta: -52
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10190, delta: -5
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50170, delta: -35
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50081, delta: -4
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50225, delta: -1
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50136, delta: -12
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10067, delta: -23
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50246, delta: -23
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50068, delta: -4
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10198, delta: -7
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50178, delta: -7
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50089, delta: -13
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50233, delta: -23
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50199, delta: -10
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50076, delta: -1
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10117, delta: -36
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50097, delta: -9
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50063, delta: -11
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10104, delta: -11
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50228, delta: -5
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50139, delta: -7
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50016, delta: -10
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50160, delta: -3
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10091, delta: -27
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50071, delta: -10
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50215, delta: -13
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50126, delta: -1
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10201, delta: -1
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10167, delta: -14
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50291, delta: -29
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 1072, delta: -3
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50079, delta: -6
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50223, delta: -12
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10154, delta: -61
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50011, delta: -9
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50155, delta: -1
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10086, delta: -15
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50176, delta: -14
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10107, delta: -9
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50142, delta: -20
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10073, delta: -29
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50053, delta: -11
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10217, delta: -16
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50108, delta: -7
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50074, delta: -25
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50218, delta: -9
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10149, delta: -74
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50129, delta: -10
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50205, delta: -6
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50082, delta: -1
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10246, delta: -9097
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50137, delta: -6
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50158, delta: -13
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10089, delta: -17
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50124, delta: -3
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50179, delta: -9
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10110, delta: -15
+12-23 23:52:54.134  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50200, delta: -1
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50111, delta: -3
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50022, delta: -22
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50077, delta: -18
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50132, delta: -8
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50276, delta: -85
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50187, delta: -3
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10118, delta: -8
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50009, delta: -7
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10084, delta: -6
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50208, delta: -11
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10139, delta: -1
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50119, delta: -2
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10194, delta: -14
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50174, delta: -13
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50085, delta: -10
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50140, delta: -9
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50051, delta: -13
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50195, delta: -11
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50106, delta: -8
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50250, delta: -105
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50161, delta: -11
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10092, delta: -8
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10202, delta: -10
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50237, delta: -12
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50004, delta: -12
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50148, delta: -1
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10134, delta: -7
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50169, delta: -4
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50080, delta: -9
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50135, delta: -21
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50101, delta: -26
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50156, delta: -4
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50211, delta: -9
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50177, delta: -12
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50088, delta: -13
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50054, delta: -16
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50198, delta: -16
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 1068, delta: -42
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50219, delta: -22
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50130, delta: -7
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50007, delta: -14
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50206, delta: -3
+12-23 23:52:54.135  2816  2865 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50117, delta: -2
+12-23 23:52:54.140   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup4: Permission denied
+12-23 23:52:54.142   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup28: Permission denied
+12-23 23:52:54.144   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup26: Permission denied
+12-23 23:52:54.135   852   852 W Binder:852_1: type=1400 audit(0.0:34235): avc: denied { read } for name="wakeup24" dev="sysfs" ino=78382 scontext=u:r:system_suspend:s0 tcontext=u:object_r:vendor_sysfs_usbpd_device:s0 tclass=dir permissive=0
+12-23 23:52:54.147   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup24: Permission denied
+12-23 23:52:54.150   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup50: Permission denied
+12-23 23:52:54.150   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup12: Permission denied
+12-23 23:52:54.153   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup10: Permission denied
+12-23 23:52:54.155  1350  4653 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-23 23:52:54.156   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup27: Permission denied
+12-23 23:52:54.162   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup13: Permission denied
+12-23 23:52:54.486 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '400' '*:*''
+12-23 23:52:54.499  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:54.587 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:ps -A | grep 'dsh.mjs''
+12-23 23:52:55.105  1350  4659 I vendor.qti.bluetooth@1.0-ibs_handler: DeviceSleep: TX Awake, Sending SLEEP_IND
+12-23 23:52:55.106  1350  4659 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK OFF
+12-23 23:52:55.266  1350  4438 D vendor.qti.bluetooth@1.0-wake_lock: Release wakelock is released 
+12-23 23:52:55.501  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:55.495  1989  1989 W CodecLooper: type=1400 audit(0.0:34242): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:52:55.751  2637  3670 E PlayCommon: [2252] Failed to connect to server for log upload.
+12-23 23:52:56.011  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:52:56.012  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:52:56.013  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:52:56.022  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 11576 reason= unfreezeForKernel: TransBinder
+12-23 23:52:56.495  1989  1989 W CodecLooper: type=1400 audit(0.0:34243): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:52:56.628  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:52:57.504  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:57.485  1989  1989 W CodecLooper: type=1400 audit(0.0:34244): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:52:58.507  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:58.495  1989  1989 W CodecLooper: type=1400 audit(0.0:34245): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:52:58.856  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:52:58.927  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:52:59.089  2816  3943 I OplusHansManager : uid=10292, pkg=com.uneed.yuni can transition from M to F
+12-23 23:52:59.089  2816  3943 I OplusHansManager : uid=10292, pkg=com.uneed.yuni F enter()
+12-23 23:52:59.095  2816  3943 I OplusHansManager : freeze uid: 10292 com.uneed.yuni pids: [12514, 12858, 29938] scene: LcdOff
+12-23 23:52:59.508  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:52:59.495  1989  1989 W CodecLooper: type=1400 audit(0.0:34246): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:52:59.796  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:53:00.387 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '400' '*:*''
+12-23 23:53:00.478 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:ps -A | grep 'dsh.mjs''
+12-23 23:53:00.495  1989  1989 W CodecLooper: type=1400 audit(0.0:34247): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:00.509  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:01.100  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10292, type = 0
+12-23 23:53:01.100  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10292, pkgCmd = PKG_CMD_MAX
+12-23 23:53:01.510  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:01.505  1989  1989 W CodecLooper: type=1400 audit(0.0:34248): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:02.511  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:02.495  1989  1989 W CodecLooper: type=1400 audit(0.0:34249): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:02.666 26131 26266 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-23 23:53:02.670  2816  2816 I OplusHansManager : unfreeze uid: 10292 com.uneed.yuni pids: [12514, 12858, 29938] reason: Job scene: LcdOff
+12-23 23:53:02.672  2816  3943 I OplusHansManager : uid=10292, pkg=com.uneed.yuni, transition from Frozen to Middle, reason=Job
+12-23 23:53:02.672  2816  3943 I OplusHansManager : uid=10292, pkg=com.uneed.yuni F exit(), reason=Job
+12-23 23:53:02.673  2816  5004 D OplusProxyWakeLock: remove uid: 10292 wiht all pids from wakelockUidInfo list
+12-23 23:53:02.680 26131 30028 W SystemServiceRegistry: No service published for: wifirtt
+12-23 23:53:02.702  2816  8497 E OplusCustomizeRestrictionManagerService: isBiometricDisabled start
+12-23 23:53:02.703  2816  4823 E OplusCustomizeRestrictionManagerService: isBiometricDisabled start
+12-23 23:53:02.707  3973  3973 D ModemAciService: onReceive oplus.intent.action.INTERNAL_LOOP_UPDATE_ACTIVITYINFO_ALARM
+12-23 23:53:02.709 12514 12514 W push.JobSchedulerService: onStartJob: 唤醒了 JobSchedulerService
+12-23 23:53:02.710 12514 12514 W push.DaemonEnv: startServiceMayBind: 要启动的服务类名DaemonPushService
+12-23 23:53:02.710 12514 12514 D ComponentUtils: setComponentEnable: cls: DaemonPushService toeEnable: true  sourceEnable: true
+12-23 23:53:02.710 12514 12514 W push.DaemonEnv: startServiceSafely: 尝试启动指定的服务: i: DaemonPushService
+12-23 23:53:02.711  2816  3794 W ActivityManager: Background start not allowed: service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService } to com.uneed.yuni/com.uneed.push.server.DaemonPushService from pid=12514 uid=10292 pkg=com.uneed.yuni startFg?=false
+12-23 23:53:02.712  2816  3674 D SyncManagerExtImpl: isSyncValid: 
+12-23 23:53:02.713  2816  3674 D SyncManagerExtImpl: dispatchSyncOperation: pkg{com.tencent.android.qqdownloader} is not allow to do sync automatically, skip sync!!!
+12-23 23:53:02.715 12514 12514 E push.DaemonEnv: startServiceSafely: 尝试启动指定的服务遇到异常Exception ignored: Not allowed to start service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService }: app is in background uid UidRecord{86d5204 u0a292 TRNB idle change:uncached procs:0 seq(0,0,0)}
+12-23 23:53:02.715 12514 12514 W System.err: android.app.BackgroundServiceStartNotAllowedException: Not allowed to start service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService }: app is in background uid UidRecord{86d5204 u0a292 TRNB idle change:uncached procs:0 seq(0,0,0)}
+12-23 23:53:02.715 12514 12514 W System.err: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1870)
+12-23 23:53:02.715 12514 12514 W System.err: 	at android.app.ContextImpl.startService(ContextImpl.java:1820)
+12-23 23:53:02.715 12514 12514 W System.err: 	at android.content.ContextWrapper.startService(ContextWrapper.java:786)
+12-23 23:53:02.715 12514 12514 W System.err: 	at com.uneed.daemon.DaemonEnv.startServiceSafely(DaemonEnv.kt:83)
+12-23 23:53:02.715 12514 12514 W System.err: 	at com.uneed.daemon.DaemonEnv.doStartServiceMayBind(DaemonEnv.kt:57)
+12-23 23:53:02.715 12514 12514 W System.err: 	at com.uneed.daemon.DaemonEnv.startJobService(DaemonEnv.kt:125)
+12-23 23:53:02.715 12514 12514 W System.err: 	at com.uneed.daemon.DaemonEnv.startJob(DaemonEnv.kt:112)
+12-23 23:53:02.715 12514 12514 W System.err: 	at com.uneed.daemon.PushJobSchedulerService.onStartJob(PushJobSchedulerService.java:18)
+12-23 23:53:02.716 12514 12514 W System.err: 	at android.app.job.JobService$1.onStartJob(JobService.java:65)
+12-23 23:53:02.716 12514 12514 W System.err: 	at android.app.job.JobServiceEngine$JobHandler.handleMessage(JobServiceEngine.java:132)
+12-23 23:53:02.716 12514 12514 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 23:53:02.716 12514 12514 W System.err: 	at android.os.Looper.loopOnce(Looper.java:233)
+12-23 23:53:02.716 12514 12514 W System.err: 	at android.os.Looper.loop(Looper.java:344)
+12-23 23:53:02.716 12514 12514 W System.err: 	at android.app.ActivityThread.main(ActivityThread.java:8212)
+12-23 23:53:02.716 12514 12514 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 23:53:02.716 12514 12514 W System.err: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:584)
+12-23 23:53:02.716 12514 12514 W System.err: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1034)
+12-23 23:53:02.718 12514 12514 W push.DaemonEnv: startServiceMayBind: 要启动的服务类名DaemonPushService
+12-23 23:53:02.718 12514 12514 D ComponentUtils: setComponentEnable: cls: DaemonPushService toeEnable: true  sourceEnable: true
+12-23 23:53:02.718 12514 12514 W push.DaemonEnv: startServiceSafely: 尝试启动指定的服务: i: DaemonPushService
+12-23 23:53:02.720  2816  4794 W ActivityManager: Background start not allowed: service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService } to com.uneed.yuni/com.uneed.push.server.DaemonPushService from pid=12514 uid=10292 pkg=com.uneed.yuni startFg?=false
+12-23 23:53:02.721 12514 12514 E push.DaemonEnv: startServiceSafely: 尝试启动指定的服务遇到异常Exception ignored: Not allowed to start service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService }: app is in background uid UidRecord{86d5204 u0a292 TRNB idle change:uncached procs:0 seq(0,0,0)}
+12-23 23:53:02.721 12514 12514 W System.err: android.app.BackgroundServiceStartNotAllowedException: Not allowed to start service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService }: app is in background uid UidRecord{86d5204 u0a292 TRNB idle change:uncached procs:0 seq(0,0,0)}
+12-23 23:53:02.721 12514 12514 W System.err: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1870)
+12-23 23:53:02.721 12514 12514 W System.err: 	at android.app.ContextImpl.startService(ContextImpl.java:1820)
+12-23 23:53:02.721 12514 12514 W System.err: 	at android.content.ContextWrapper.startService(ContextWrapper.java:786)
+12-23 23:53:02.721 12514 12514 W System.err: 	at com.uneed.daemon.DaemonEnv.startServiceSafely(DaemonEnv.kt:83)
+12-23 23:53:02.721 12514 12514 W System.err: 	at com.uneed.daemon.DaemonEnv.doStartServiceMayBind(DaemonEnv.kt:57)
+12-23 23:53:02.721 12514 12514 W System.err: 	at com.uneed.daemon.DaemonEnv.startServiceMayBind(DaemonEnv.kt:49)
+12-23 23:53:02.721 12514 12514 W System.err: 	at com.uneed.daemon.PushJobSchedulerService.onStartJob(PushJobSchedulerService.java:19)
+12-23 23:53:02.721 12514 12514 W System.err: 	at android.app.job.JobService$1.onStartJob(JobService.java:65)
+12-23 23:53:02.721 12514 12514 W System.err: 	at android.app.job.JobServiceEngine$JobHandler.handleMessage(JobServiceEngine.java:132)
+12-23 23:53:02.721 12514 12514 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 23:53:02.721 12514 12514 W System.err: 	at android.os.Looper.loopOnce(Looper.java:233)
+12-23 23:53:02.721 12514 12514 W System.err: 	at android.os.Looper.loop(Looper.java:344)
+12-23 23:53:02.721 12514 12514 W System.err: 	at android.app.ActivityThread.main(ActivityThread.java:8212)
+12-23 23:53:02.721 12514 12514 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 23:53:02.722 12514 12514 W System.err: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:584)
+12-23 23:53:02.722 12514 12514 W System.err: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1034)
+12-23 23:53:03.513  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:03.495  1989  1989 W CodecLooper: type=1400 audit(0.0:34250): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:03.631  3703  3703 D SystemUi--: getDebugState, e = android.provider.Settings$SettingNotFoundException: systemui_internal_debug
+12-23 23:53:04.063  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:53:04.063  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:53:04.068  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:53:04.071  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:53:04.071  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:53:04.072  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music can transition from M to F
+12-23 23:53:04.073  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F enter()
+12-23 23:53:04.075  2816  3943 I OplusHansManager : freeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] scene: LcdOff
+12-23 23:53:04.076  2816  5004 I OplusProxyWakeLock: add uid: 10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})  heled by system to FroceReleaseWakeLock list
+12-23 23:53:04.079  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-23 23:53:04.514  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:04.495  1989  1989 W CodecLooper: type=1400 audit(0.0:34251): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:04.705 26131 26131 W ThreadPoolForeg: type=1400 audit(0.0:34252): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:53:04.874  2816  4686 D WifiNl80211Manager: Scan result ready event
+12-23 23:53:04.874  2816  4686 D WifiNative: Scan result ready event
+12-23 23:53:04.879  2146 24906 I LOWI-9.0.0.63: [LOWI-Scan] lowi_close_record:Scan done in 24784842ms, 17 APs in scan results
+12-23 23:53:04.917  2816  3191 D WifiNetworkSelector: wifiAssistantStateTraker ignore wifi switch
+12-23 23:53:05.515  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:05.505  1989  1989 W CodecLooper: type=1400 audit(0.0:34253): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:05.649  1350  1350 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK ON
+12-23 23:53:05.650  1350  1350 D vendor.qti.bluetooth@1.0-wake_lock: Acquire wakelock is acquired 
+12-23 23:53:05.650  1350  1350 I vendor.qti.bluetooth@1.0-ibs_handler: DeviceWakeUp: Writing IBS_WAKE_IND
+12-23 23:53:05.654  1350  4653 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_WAKE_ACK: 0xFC
+12-23 23:53:05.655  1350  4653 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-23 23:53:05.655  1350  4653 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-23 23:53:05.662  3682  4656 I bt_stack: [INFO:btm_ble_bgconn.cc(437)] Already connection initiated (or) No Pending connections(or) Resources of lcb are exhausted
+12-23 23:53:05.708  1350  4653 I vendor.qti.bluetooth@1.0-ibs_handler: ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-23 23:53:06.073  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:53:06.074  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:53:06.075  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:53:06.076  6835 16859 D IHansComunication: HansComunication::configCheckedUid-- 10236, type = 0
+12-23 23:53:06.076  6835 16859 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10236, pkgCmd = PKG_CMD_MAX
+12-23 23:53:06.083  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:53:06.087  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:53:06.088  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:53:06.088  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:53:06.190  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:53:06.204  2816  2860 I OplusHansManager : unfreeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] reason: Broadcast scene: LcdOff
+12-23 23:53:06.205  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:53:06.208  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music, transition from Frozen to Middle, reason=Broadcast
+12-23 23:53:06.208  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F exit(), reason=Broadcast
+12-23 23:53:06.209  2816  5004 D OplusProxyWakeLock: remove uid: 10236 wiht all pids from wakelockUidInfo list
+12-23 23:53:06.209  2816  5004 D OplusProxyWakeLock: restore uid :10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})
+12-23 23:53:06.239  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:53:06.414 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '400' '*:*''
+12-23 23:53:06.505  1989  1989 W CodecLooper: type=1400 audit(0.0:34254): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:06.509 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:ps -A | grep 'dsh.mjs''
+12-23 23:53:06.517  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:06.667  1350  4659 I vendor.qti.bluetooth@1.0-ibs_handler: DeviceSleep: TX Awake, Sending SLEEP_IND
+12-23 23:53:06.667  1350  4659 D vendor.qti.bluetooth@1.0-ibs_handler: SerialClockVote: vote for UART CLK OFF
+12-23 23:53:06.723  1455  1455 D PerformanceService: memmonitor is exist
+12-23 23:53:06.828  1350  4438 D vendor.qti.bluetooth@1.0-wake_lock: Release wakelock is released 
+12-23 23:53:07.519  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:07.505  1989  1989 W CodecLooper: type=1400 audit(0.0:34255): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:08.521  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:08.505  1989  1989 W CodecLooper: type=1400 audit(0.0:34256): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:09.522  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:09.505  1989  1989 W CodecLooper: type=1400 audit(0.0:34257): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:10.523  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:10.515  1989  1989 W CodecLooper: type=1400 audit(0.0:34258): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:10.564  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-23 23:53:11.515  1989  1989 W CodecLooper: type=1400 audit(0.0:34259): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:11.525  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:11.938  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:53:12.404 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '400' '*:*''
+12-23 23:53:12.516 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:ps -A | grep 'dsh.mjs''
+12-23 23:53:12.527  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:12.515  1989  1989 W CodecLooper: type=1400 audit(0.0:34260): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:12.683  2816  3943 I OplusHansManager : uid=10292, pkg=com.uneed.yuni can transition from M to F
+12-23 23:53:12.685  2816  3943 I OplusHansManager : uid=10292, pkg=com.uneed.yuni F enter()
+12-23 23:53:12.690  2816  3943 I OplusHansManager : freeze uid: 10292 com.uneed.yuni pids: [12514, 12858, 29938] scene: LcdOff
+12-23 23:53:12.939  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:53:13.528  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:13.525  1989  1989 W CodecLooper: type=1400 audit(0.0:34261): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:13.857  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:53:14.529  1989 27164 I OplusFeedbackInfo: callingPid(3849) 0xf2e11780 OMX.qcom.video.decoder.avc 1088x2352 inputFps=0 outputFps=0 renderFps=0, discardFps=0
+12-23 23:53:14.529  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:14.515  1989  1989 W CodecLooper: type=1400 audit(0.0:34262): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:14.565 26523 26523 W ThreadPoolForeg: type=1400 audit(0.0:34263): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:53:14.696  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10292, type = 0
+12-23 23:53:14.696  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10292, pkgCmd = PKG_CMD_MAX
+12-23 23:53:15.532  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:15.525  1989  1989 W CodecLooper: type=1400 audit(0.0:34264): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:15.755  2637  2673 I Finsky  : [2200] Stats for Executor: LightweightExecutor znd@c01f7ab[Running, pool size = 4, active threads = 0, queued tasks = 0, completed tasks = 575]
+12-23 23:53:15.795  2637  2673 I Finsky  : [2200] Stats for Executor: BlockingExecutor znd@3bbb123[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 447]
+12-23 23:53:15.795  2637  2673 I Finsky  : [2200] Stats for Executor: bgExecutor znd@2ce4c02[Running, pool size = 4, active threads = 0, queued tasks = 0, completed tasks = 2291]
+12-23 23:53:16.096  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:53:16.097  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:53:16.102  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:53:16.105  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:53:16.105  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:53:16.210  2714  2746 I Finsky:background: [2206] Stats for Executor: bgExecutor znd@c2b55fa[Running, pool size = 4, active threads = 0, queued tasks = 0, completed tasks = 126]
+12-23 23:53:16.212  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music can transition from M to F
+12-23 23:53:16.213  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F enter()
+12-23 23:53:16.216  2816  3943 I OplusHansManager : freeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] scene: LcdOff
+12-23 23:53:16.219  2816  5004 I OplusProxyWakeLock: add uid: 10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})  heled by system to FroceReleaseWakeLock list
+12-23 23:53:16.223  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-23 23:53:16.242  2714  2746 I Finsky:background: [2206] Stats for Executor: LightweightExecutor znd@fab5d49[Running, pool size = 4, active threads = 0, queued tasks = 0, completed tasks = 95]
+12-23 23:53:16.372  2714  2746 I Finsky:background: [2206] Stats for Executor: BlockingExecutor znd@18593ca[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 136]
+12-23 23:53:16.536  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:16.525  1989  1989 W CodecLooper: type=1400 audit(0.0:34265): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:17.537  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:17.535  1989  1989 W CodecLooper: type=1400 audit(0.0:34266): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:17.735  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:53:18.110  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:53:18.111  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:53:18.112  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:53:18.122  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:53:18.125  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:53:18.125  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:53:18.126  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:53:18.221  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10236, type = 0
+12-23 23:53:18.222  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10236, pkgCmd = PKG_CMD_MAX
+12-23 23:53:18.468 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '400' '*:*''
+12-23 23:53:18.538  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:18.525  1989  1989 W CodecLooper: type=1400 audit(0.0:34267): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:18.567 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:ps -A | grep 'dsh.mjs''
+12-23 23:53:19.539  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:19.525  1989  1989 W CodecLooper: type=1400 audit(0.0:34268): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:20.541  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:20.535  1989  1989 W CodecLooper: type=1400 audit(0.0:34269): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:21.359  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 4, port = 86870, caller_pid = -1, caller_uid = -1, target_pid = -1, target_uid = 10266, pkg_cmd = -1
+12-23 23:53:21.544  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:21.535  1989  1989 W CodecLooper: type=1400 audit(0.0:34270): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:22.546  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:22.535  1989  1989 W CodecLooper: type=1400 audit(0.0:34271): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:23.547  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:23.545  1989  1989 W CodecLooper: type=1400 audit(0.0:34272): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:24.141  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:53:24.502 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '400' '*:*''
+12-23 23:53:24.548  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:24.535  1989  1989 W CodecLooper: type=1400 audit(0.0:34273): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:24.610 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:ps -A | grep 'dsh.mjs''
+12-23 23:53:25.549  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:25.535  1989  1989 W CodecLooper: type=1400 audit(0.0:34274): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:25.916  2637  2673 I Finsky  : [2200] Stats for Executor: GrpcBackgroundExecutor znd@cd2aeba[Running, pool size = 1, active threads = 0, queued tasks = 0, completed tasks = 1]
+12-23 23:53:26.551  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:26.545  1989  1989 W CodecLooper: type=1400 audit(0.0:34275): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:27.554  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:27.545  1989  1989 W CodecLooper: type=1400 audit(0.0:34276): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:27.676  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-23 23:53:28.142  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:53:28.144  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:53:28.150  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:53:28.153  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:53:28.153  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:53:28.556  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:28.545  1989  1989 W CodecLooper: type=1400 audit(0.0:34277): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:28.858  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:53:29.285  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:53:29.557  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:29.545  1989  1989 W CodecLooper: type=1400 audit(0.0:34278): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:29.866  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:53:30.156  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:53:30.157  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:53:30.158  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:53:30.166  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:53:30.169  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:53:30.169  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:53:30.169  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:53:30.515 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '400' '*:*''
+12-23 23:53:30.557  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:30.545  1989  1989 W CodecLooper: type=1400 audit(0.0:34279): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:30.620 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:ps -A | grep 'dsh.mjs''
+12-23 23:53:30.886  2816  5004 I OplusHansManager : notify state machine event=LCD_OFF_ALARM to uids=[10266]
+12-23 23:53:30.890  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:53:30.890  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:53:30.894  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:53:30.896  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:53:30.897  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:53:31.559  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:31.545  1989  1989 W CodecLooper: type=1400 audit(0.0:34280): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:32.562  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:32.555  1989  1989 W CodecLooper: type=1400 audit(0.0:34281): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:32.899  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:53:32.900  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:53:32.902  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:53:32.911  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:53:32.914  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:53:32.914  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:53:32.914  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:53:33.563  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:33.555  1989  1989 W CodecLooper: type=1400 audit(0.0:34282): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:34.566  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:34.555  1989  1989 W CodecLooper: type=1400 audit(0.0:34283): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:34.715 26131 26131 W ThreadPoolForeg: type=1400 audit(0.0:34284): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:53:35.569  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:35.565  1989  1989 W CodecLooper: type=1400 audit(0.0:34285): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:35.632  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:53:36.212 26131 30094 E SemanticLocation: [GellerSyncMgr] Exception syncing personalized places from the Geller service.. [CONTEXT service_id=173 ]
+12-23 23:53:36.212 26131 30094 E SemanticLocation: knft: DEADLINE_EXCEEDED: CallOptions deadline exceeded after 59.983043698s. Name resolution delay 0.016236666 seconds. [closed=[], open=[[connecting_and_lb_delay=59984946227ns, was_still_waiting]]]
+12-23 23:53:36.212 26131 30094 E SemanticLocation: 	at kodh.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):41)
+12-23 23:53:36.212 26131 30094 E SemanticLocation: 	at knnp.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):21)
+12-23 23:53:36.212 26131 30094 E SemanticLocation: 	at knnr.h(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):14)
+12-23 23:53:36.212 26131 30094 E SemanticLocation: 	at knnr.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):6)
+12-23 23:53:36.212 26131 30094 E SemanticLocation: 	at knmj.h(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):1)
+12-23 23:53:36.212 26131 30094 E SemanticLocation: 	at knmg.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):28)
+12-23 23:53:36.212 26131 30094 E SemanticLocation: 	at knnb.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):7)
+12-23 23:53:36.212 26131 30094 E SemanticLocation: 	at knws.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):11)
+12-23 23:53:36.212 26131 30094 E SemanticLocation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 23:53:36.212 26131 30094 E SemanticLocation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 23:53:36.212 26131 30094 E SemanticLocation: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 23:53:36.267 26131 30094 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-23 23:53:36.268 26131 26131 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.semanticlocationhistory.deidentifieddata.storevisits.StoreVisitsProcessingService.ACTION_TASK_READY dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-23 23:53:36.312 26131 28205 E hkzi    : GddFileGroupPopulator: GDD Sync failed for corpus: GDD_ODLH_FA_REGIONS, configuration: GddOdlhFaRegions
+12-23 23:53:36.312 26131 28205 E hkzi    : hjxz: refresh failed [GDD_FAIL_IN_SYNC_RUNNER_PUBLIC]
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at hjxx.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):28)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at hley.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):29)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at ikcp.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):17)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at isud.d(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):3)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at isuf.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):126)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at bvfx.d(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):50)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at bvfx.c(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):5)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at bvfx.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):32)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at bvmc.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):8)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at java.lang.Thread.run(Thread.java:1571)
+12-23 23:53:36.312 26131 28205 E hkzi    : Caused by: hihw: Geller batch sync rpc call failed: DEADLINE_EXCEEDED: CallOptions deadline exceeded after 59.998342552s. Name resolution delay 0.000773594 seconds. [closed=[], open=[[connecting_and_lb_delay=59999185237ns, was_still_waiting]]]
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at hihv.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):29)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at higp.apply(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):65)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at ikcr.apply(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):17)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at isue.d(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):3)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	... 8 more
+12-23 23:53:36.312 26131 28205 E hkzi    : Caused by: knft: DEADLINE_EXCEEDED: CallOptions deadline exceeded after 59.998342552s. Name resolution delay 0.000773594 seconds. [closed=[], open=[[connecting_and_lb_delay=59999185237ns, was_still_waiting]]]
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at kodh.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):41)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at knnp.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):21)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at knnr.h(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):14)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at knnr.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):6)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at knmj.h(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):1)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at knmg.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):28)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at knnb.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):7)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at knws.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):11)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 23:53:36.312 26131 28205 E hkzi    : 	... 1 more
+12-23 23:53:36.371 26131 30093 I LocationHistory: [DataProvider] Opening SQLite [CONTEXT service_id=314 ]
+12-23 23:53:36.382 26131 30093 I hkzi    : (REDACTED) %s: Account was not provided, skipping private sync for corpus: %s, configuration: %s
+12-23 23:53:36.383 26131 30093 I hihv    : (REDACTED) Starting batch sync for corpora: %s
+12-23 23:53:36.401 26131 28205 I LocationHistory: [DataProvider] Opening SQLite [CONTEXT service_id=314 ]
+12-23 23:53:36.413 26131 30095 I hinr    : The GellerConfig is not present, returning null.
+12-23 23:53:36.413 26131 30095 I hinr    : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+12-23 23:53:36.415 26131 28205 I hihv    : (REDACTED) The syncToken for corpus %s is %s and the syncRequestReason is %s
+12-23 23:53:36.457 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '400' '*:*''
+12-23 23:53:36.553 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:ps -A | grep 'dsh.mjs''
+12-23 23:53:36.572  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:36.555  1989  1989 W CodecLooper: type=1400 audit(0.0:34286): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:37.575  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:37.565  1989  1989 W CodecLooper: type=1400 audit(0.0:34287): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:38.578  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:38.575  1989  1989 W CodecLooper: type=1400 audit(0.0:34288): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:39.580  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:39.565  1989  1989 W CodecLooper: type=1400 audit(0.0:34289): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:40.581  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:40.565  1989  1989 W CodecLooper: type=1400 audit(0.0:34290): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:41.583  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:41.575  1989  1989 W CodecLooper: type=1400 audit(0.0:34291): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:42.046  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:53:42.399 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '400' '*:*''
+12-23 23:53:42.496 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:ps -A | grep 'dsh.mjs''
+12-23 23:53:42.584  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:42.565  1989  1989 W CodecLooper: type=1400 audit(0.0:34292): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:42.929  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:53:42.931  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:53:42.936  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:53:42.938  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:53:42.938  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:53:43.586  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:43.575  1989  1989 W CodecLooper: type=1400 audit(0.0:34293): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:43.755  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-23 23:53:43.860  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:53:44.587  1989 27164 I OplusFeedbackInfo: callingPid(3849) 0xf2e11780 OMX.qcom.video.decoder.avc 1088x2352 inputFps=0 outputFps=0 renderFps=0, discardFps=0
+12-23 23:53:44.587  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:44.575  1989  1989 W CodecLooper: type=1400 audit(0.0:34294): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:44.585 26523 26523 W ThreadPoolForeg: type=1400 audit(0.0:34295): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:53:44.943  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:53:44.943  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:53:44.945  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:53:44.953  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:53:44.956  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:53:44.956  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:53:44.956  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:53:45.575  1989  1989 W CodecLooper: type=1400 audit(0.0:34296): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:45.588  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:45.606  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:53:46.590  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:46.585  1989  1989 W CodecLooper: type=1400 audit(0.0:34297): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:47.592  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:47.575  1989  1989 W CodecLooper: type=1400 audit(0.0:34298): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:47.781  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:53:48.403 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '400' '*:*''
+12-23 23:53:48.519 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:ps -A | grep 'dsh.mjs''
+12-23 23:53:48.593  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:53:48.575  1989  1989 W CodecLooper: type=1400 audit(0.0:34299): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:53:49.430 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '800' '*:*''

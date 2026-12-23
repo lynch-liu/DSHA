@@ -1,19 +1,64 @@
-# android/ · Kotlin 壳（M1 起填充）
+# DSH Mobile Shell（repo/android）
 
-WebView 宿主 + CapabilityHub + TriggerHub + EngineManager。
+M1 壳层工程（T103 引擎服务 / T107 WebView 壳 / T110 引导流 / T111 崩溃恢复口径 / T112 前台服务通知）。
+**dev 冒烟口径**：无 Gradle 管线（`build.ps1`：kotlinc → d8 → aapt2 → 手写 zip → zipalign → apksigner），
+正式构建链与正式签名件待壳层 keystore/CI 就绪（T102 出包线对齐）。
 
-M0 阶段不写 UI（Spike 优先）。S-1/S-2 拿到 Go 后按开发计划 M1 开工：
-T101 能力桥 → T103 WebView 壳 → T104/T105 权限页/引导 → T107 崩溃恢复 → 拆 webOnly 门禁。
+## 结构
 
-## 已拍板的构建基线（2026-12-23，用户决定；本目录尚无实现）
+| 路径 | 职责 |
+|---|---|
+| `AndroidManifest.xml` | D-4：minSdk 31 / targetSdk 36；`:engine` 前台服务（specialUse，T112）；回环明文仅 NSC 最小域 |
+| `res/xml/network_security_config.xml` | SECURITY.md 受控最小范围：仅 127.0.0.1/localhost 明文（引擎 webserver 随机端口） |
+| `jni/dshshell.c` | 进程内引擎宿主：dlopen libnode（先 RTLD_GLOBAL 预加载 libc++_shared）→ 守护线程 `node::Start(--expose-internals, --profile dsh-mobile --host 127.0.0.1 --port 0 --no-open)`；控制 write 端 dup2 到 fd 2；socketpair 以 `DSH_BRIDGE_FD` 交给引擎 |
+| `src/.../EngineInstaller.kt` | T103 首启装载状态机（定稿 D2，t29 修订）：assets `engine/engine.zip` → staging（无逐文件 fsync，见 §设备实测）→ `.installed` 最后写 → 整树 rename → current 指针（tmp+rename）→ symlink（NOFOLLOW 判断）→ GC 留 current+previous |
+| `src/.../EngineService.kt` | `:engine` 前台服务：ensure → 建 socketpair/pipe → JNI 拉起 → 控制通道回报 `android/host/listen` → 广播喂 WebView；START_STICKY（T111 退化口径） |
+| `src/.../ControlChannel.kt` | 控制副通道读端：换行分隔 JSON，`android/host/listen {port, protocol, entryUrl}` |
+| `src/.../CapabilityHub.kt` | T105 dev 桥：app 端 JSON-RPC，`capability/list` 返 T104 14 条描述符；`capability/invoke` dev stub（真实现 T105/T104） |
+| `src/.../MainActivity.kt` | T110 引导（首启装载进度）+ T107 WebView 壳（listen 后 loadUrl 真实产品首屏） |
 
-| 项 | 口径 | 落地状态 |
-|---|---|---|
-| 壳 APK 平台（D-4） | `defaultConfig.minSdk = 31`（Android 12）、`targetSdk = 36`；目标系统/兼容矩阵 Android 12–16（API 31–36）。WebView ≥120 的目标仍在，但系统 API ≥31 不保证内核 ≥120，低内核只读降级提示保留 | **未落代码**：目前只有本说明，无 Gradle 工程、`build.gradle.kts`、壳 APK；真机/模拟器验证未做 |
-| 引擎 native（与 D-4 分立） | `libnode.so` 等按 NDK 目标 **API 26** 编译（`engine/build-libnode.sh` 默认 `ANDROID_API=26`）；它是 native 编译参数，不是 APK 的 `minSdk`。T001/T001-X64 产物不作废、不因 D-4 重编；在 API 31+ 上可运行属平台常规预期，真机未验证（R4） | 仅构建机交叉编译/静态证据；运行期待真机 |
-| 引擎交付（D-3） | 首发引擎随 APK 内嵌：出厂 `engine.zip` 放 APK `assets`，首次启动校验/解压出厂包、整树原子切换、`.installed` 最后写、探针失败不切 `current`；**首启没有联网下载引擎阶段**。M3 OTA 升级/回滚不变；不要另造第二份可由壳热更的 dist | **未实现**：T102 正式出包、T103 首次装载/EngineManager、T110 引导均未开工；T102-PREP 仅为脚本干跑 |
-| 首发 ABI（U-1） | **待用户确认**：队长建议仅内嵌 arm64、x86_64 只作开发/CI（t14 主机实测双 ABI 均 strip 已超 220 MB 触发线，非成品 APK）；`x86_64` 不自动进首发包 | 不代拍板 |
+## t29 设备实测修订（2026-12-24，真机 OnePlus 7T Pro / Android 12 / arm64）
 
-> **运行期探针与 T107 传输输入（2026-12-23）**：`spike/evidence/R4-RUNNER/A-runner.md` 仅记录 t17 在既有 `emulator-5554` 上以实验 runner + 旧 baseline `libnode.so` + 临时 shim 得到的三档冒烟，不是本目录的壳实现，不填任何真机/性能/去 shim 结论。T107 的 APK 内 WebView 传输规范草案（选本机回环动态端口真实 HTTP，不用 `file:///android_asset/`、`content://` 或生产 `adb reverse`；明文只窄豁免 `127.0.0.1`）见 `spike/evidence/R4-RUNNER/TRANSPORT.md`，标 `[待 M1 实测]` 的条目仍未通过验收。
+1. **逐文件 fsync 风暴卡死**：16598 条目每文件 `force(true)` 在本机 f2fs 上 ~28 files/s，
+   进程在 ~5k 条目处整进程 D 态卡死（磁盘空间正常、dd 写 64M 仅 0.5s）。已删逐文件 fsync，
+   原子性改由 `.installed` 最后写 + rename 保证（不一致即重装自愈）。实测 unpack 16598 条目 21.9s 无卡死。
+2. **`files/engine` 悬空 symlink**：`File.exists()` 跟随链接返回 false 漏删 → `createSymbolicLink` 撞已存在。
+   `repointSymlink` 改 `NOFOLLOW_LINKS` 判断 + `deleteIfExists`。
+3. **spill-local 安卓适配**：`mkdtempSync(join(tmpdir(), …))` 在设备 ENOENT（Node `os.tmpdir()` 不看
+   TMPDIR env，实测 setenv 无效）。`privateRoot()` 加 try/catch 回落 `mkdirSync(cwd/spill-tmp)+mkdtempSync`，
+   且 import 须含 `mkdirSync`（首版漏 import → ReferenceError）。修复后未激活条目 2 → 1（仅剩 permission-presets 等服务型）。
+4. **argv 顺序**：`--expose-internals` 必须在脚本路径之前（Node 只把脚本前选项进 `process.execArgv`）。
+5. **listen 兜底**：t30 能力桥落地前，ControlChannel 解析 stdout `dsh web: http://…` 行喂 WebView。
+   实测全链：launch → engine listening ~4-5s → webview loadUrl → page finished ~3.5s。
+6. **20 轮启停（T111 退化口径）**：force-stop 后须唤醒+解 keyguard 才拿得到前台态，
+   否则服务启动被拒（测试脚本环境噪声，非产品缺陷）。
 
-上线前安全与体积约束以 [PRD §4.6](../docs/PRD-DSH-WebUI-Android.md)、[D-3 决策记录](../docs/decisions/D-3-engine-delivery.md) 与 [SECURITY](../docs/SECURITY.md) 为准；明文回环、权限、原生插件 `-lnode` 等实现项不因上述口径同步而视为已完成。
+## 构建
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File repo\android\build.ps1          # arm64（真机冒烟）
+powershell -NoProfile -ExecutionPolicy Bypass -File repo\android\build.ps1 -DualAbi  # arm64 + x86_64
+```
+
+输入产物（不重编）：`spike/evidence/T102/artifacts/engine.zip`（sha256 22ada28d0f500f2b…）、
+`engine/prebuilts/arm64-v8a/libnode.so.stripped`（112,194,968 B，t14 strip 口径）、NDK libc++_shared.so。
+**t29 载荷闭包补全**：`build.ps1 -CompletePayload` 用 t27 工程树 + r4-runner dist 的
+engine/node_modules（16570 条）+ t10 closure-extra 补缺 → 16598 文件（292.6 MB）；
+dsh-host-apiproxy 与 sherpa-onnx 两个包在任何参考源都不存在（闭包上限，未装，如实记录）。
+
+## 冒烟（真机 arm64）
+
+```
+adb install -r build/shell.apk
+adb shell am start -n com.dsh.shell/.MainActivity
+adb logcat -s DSHSHELL EngineService EngineInstaller ControlChannel CapabilityHub ShellActivity android-device
+```
+
+判定点：engine ensure（assets→files/engine/<sha16>）→ node::Start → `android/host/listen` →
+WebView 加载真实产品首屏 → `[android-device] device tools: 14 registered`（capability/list 注册冒烟）。
+
+## 状态
+
+- 2026-12-23：工程落地 + arm64 dev 冒烟构建（本卡 t29）。
+- 真 CapabilityHub（权限瀑布 + 真 invoke）、T111 退避/熔断/安全模式、T110 完整引导文案：后续卡。
+- 设备验收口径：真机（arm64）为主；x86_64 仅模拟器开发/CI（U-1 首发 ABI 待用户确认）。

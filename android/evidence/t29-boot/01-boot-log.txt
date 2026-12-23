@@ -1,0 +1,401 @@
+﻿--------- beginning of main
+12-23 23:47:02.636  3876 28322 D NetworkMonitor/102: PROBE_DNS conn-service-cn-05.allawntech.com 66ms OK 125.124.253.72,101.227.95.81,101.227.95.84,101.227.95.78,114.80.149.74,125.124.253.156,125.124.253.166,114.80.149.73,114.80.149.72
+--------- beginning of system
+12-23 23:47:02.636  2816  8558 E OplusCustomizeRestrictionManagerService: isBiometricDisabled start
+12-23 23:47:02.637  2816  5768 E OplusCustomizeRestrictionManagerService: isBiometricDisabled start
+12-23 23:47:02.639 26735 26735 I Process : Sending signal. PID: 26735 SIG: 9
+12-23 23:47:02.646  2816  3129 D SuspendControlHelper: interfaceToken:android.system.suspend.internal.ISuspendControlServiceInternal
+12-23 23:47:02.647   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup4: Permission denied
+12-23 23:47:02.635   852   852 W Binder:852_1: type=1400 audit(0.0:33574): avc: denied { read } for name="wakeup4" dev="sysfs" ino=58288 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=0
+12-23 23:47:02.635   852   852 W Binder:852_1: type=1400 audit(0.0:33575): avc: denied { read } for name="wakeup28" dev="sysfs" ino=79544 scontext=u:r:system_suspend:s0 tcontext=u:object_r:oplus_sys_motor_file:s0 tclass=dir permissive=0
+12-23 23:47:02.650   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup28: Permission denied
+12-23 23:47:02.635   852   852 W Binder:852_1: type=1400 audit(0.0:33576): avc: denied { read } for name="wakeup26" dev="sysfs" ino=79074 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=0
+12-23 23:47:02.645   852   852 W Binder:852_1: type=1400 audit(0.0:33577): avc: denied { read } for name="wakeup24" dev="sysfs" ino=78382 scontext=u:r:system_suspend:s0 tcontext=u:object_r:vendor_sysfs_usbpd_device:s0 tclass=dir permissive=0
+12-23 23:47:02.645   852   852 W Binder:852_1: type=1400 audit(0.0:33578): avc: denied { read } for name="wakeup50" dev="sysfs" ino=98260 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=0
+12-23 23:47:02.657  2816 15321 I ActivityManager: Process com.oplus.romupdate (pid 26735) has died: fg  SVC 
+12-23 23:47:02.657  2816  2855 I libprocessgroup: Successfully killed process cgroup uid 10159 pid 26735 in 0ms
+12-23 23:47:02.657  2816 15321 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1175 com.android.server.am.OplusExtraActivityManagerService.setKeyLockModeNormal:51 com.android.server.am.ActivityManagerServiceExtImpl.setKeyLockModeNormal:851 com.android.server.am.ActivityManagerService.appDiedLocked:3389 com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied:1531 
+12-23 23:47:02.657   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup50: Permission denied
+12-23 23:47:02.658   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup12: Permission denied
+12-23 23:47:02.658   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-23 23:47:02.658  1255  1255 I Zygote  : Process 26735 exited due to signal 9 (Killed)
+12-23 23:47:02.661  3876 28318 D NetworkMonitor/102: PROBE_HTTP http://www.google.cn/generate_204 time=61ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Wed, 23 Dec 2026 15:47:02 GMT], X-Android-Received-Millis=[1798040822660], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798040822621]}
+12-23 23:47:02.645   852   852 W Binder:852_1: type=1400 audit(0.0:33579): avc: denied { read } for name="wakeup12" dev="sysfs" ino=70866 scontext=u:r:system_suspend:s0 tcontext=u:object_r:vendor_sysfs_battery_supply:s0 tclass=dir permissive=0
+12-23 23:47:02.666   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup10: Permission denied
+12-23 23:47:02.669   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup27: Permission denied
+12-23 23:47:02.673   852   859 E android.system.suspend@1.0-service: Error opening kernel wakelock stats for: wakeup13: Permission denied
+12-23 23:47:02.676  2816  3129 D SuspendControlHelper: status:true
+12-23 23:47:02.677  2816  3129 D SuspendControlHelper: wlStats size:129
+12-23 23:47:02.677  2816  3129 D SuspendControlHelper: getWakeupStatsFromSystemSuspend
+12-23 23:47:02.677  2816  3129 D SuspendControlHelper: get service:suspend_control_internal code:4
+12-23 23:47:02.681  2816  3129 D SuspendControlHelper: interfaceToken:android.system.suspend.internal.ISuspendControlServiceInternal
+12-23 23:47:02.682  2816  3129 D SuspendControlHelper: status:true
+12-23 23:47:02.682  2816  3129 D SuspendControlHelper: wpStats size:16
+12-23 23:47:02.682  2816  3129 D SuspendControlHelper: getSuspendStats
+12-23 23:47:02.682  2816  3129 D SuspendControlHelper: get service:suspend_control_internal code:5
+12-23 23:47:02.683  2816  3129 D SuspendControlHelper: interfaceToken:android.system.suspend.internal.ISuspendControlServiceInternal
+12-23 23:47:02.683  2816  3129 D SuspendControlHelper: status:true
+12-23 23:47:02.683  2816  3129 D SuspendControlHelper: suspendInfo{sleepTimeMillis:7500, failedSuspendCount:14}
+12-23 23:47:02.683  2816  3129 D OplusPowerMonitor: getVirtualKeyInterrupts io exception:/proc/interrupts: open failed: EACCES (Permission denied)
+12-23 23:47:02.683  2816  3129 W OplusPowerMonitor: failed to getNetworkStatsDetail
+12-23 23:47:02.684  2816  3129 D OplusPowerMonitor: getTotalTrafficRxTxBytes rx = 3505761372,tx = 1387058747
+12-23 23:47:02.684  2816  3129 D OplusPowerMonitor: getTotalMobileTrafficRxTxBytes rx = 0,tx = 0
+12-23 23:47:02.684  2816  3129 D OplusTrafficMonitor: stopMonitor
+12-23 23:47:02.684  2816  3129 D OplusTrafficMonitor: clear all
+12-23 23:47:02.684  2816  3129 D OplusTrafficMonitor: startMonitor
+12-23 23:47:02.687  3876 28317 D NetworkMonitor/102: PROBE_HTTP http://conn-service-cn-04.allawntech.com/generate204 time=64ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Date=[Wed, 23 Dec 2026 15:47:02 GMT], Request-Id=[fd1f6b2becf67d7cd709622b1a639c2d], Server=[openresty], X-Android-Received-Millis=[1798040822687], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798040822667], X-IP-Source=[4cb2b356b598ca96d5297afa558bd372]}
+12-23 23:47:02.690  2816  3129 D OplusTrafficMonitor: updateTrafficStats  netType=1 mMonitoring=true
+12-23 23:47:02.695 26131 28205 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-23 23:47:02.696  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:47:02.698 26131 28328 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-23 23:47:02.699 26131 28330 I MdiSyncModule: (REDACTED) Dispatching task '%s'...
+12-23 23:47:02.703  2816  3129 D OplusTrafficMonitor: getEntireNetWorkConnedAveCurrent: 0.0 / 0
+12-23 23:47:02.703  2816  3129 D OplusTrafficMonitor: getEntireNetWorkDisconnedAveCurrent: 0.0 / 0
+12-23 23:47:02.704 26131 28016 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-23 23:47:02.704  2816  3129 D OplusPowerMonitor: getBatteryLevel readLine :100
+12-23 23:47:02.705  2816  3129 D OplusPowerMonitor: realtimeBatteryCapacity = 3443  BatteryLeveL=100 BatteryCapacity=1973
+12-23 23:47:02.705  2816  3129 D OplusPowerMonitor: batt jump file not exist
+12-23 23:47:02.705  2816  3129 D OplusPowerMonitor: mBatteryLevel = 100
+12-23 23:47:02.705  2816  3129 D OplusPowerMonitor: mBatteryCapacityScreenOff = 3443
+12-23 23:47:02.705  2816  3129 D OplusPowerMonitor: mBatteryJumpSocScreenOff = 0
+12-23 23:47:02.705  2816  3129 D OplusPowerMonitor: updateOplusRpmStatsScreenOff:/sys/power/system_sleep/oplus_rpmh_stats
+12-23 23:47:02.705  2816  3129 D OplusPowerMonitor: updateOplusRpmStatsScreenOff:/sys/power/rpmh_stats/oplus_rpmh_master_stats
+12-23 23:47:02.705  2816  3129 D OplusRpmStatsTracker: triggerUpdate waitUntilUpdated=true reason=screen_off UseRpmhHidlV20=true
+12-23 23:47:02.706  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: getPowerStateSubsystemSleepState list
+12-23 23:47:02.706  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: getPowerStateSubsystemSleepStateList tmpSubsystemState: ADSP 430 23747011
+12-23 23:47:02.706  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: putSubsystemSleepState key:ADSP  val:ADSP | 430 | 23747011
+12-23 23:47:02.706  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: putSubsystemSleepState update
+12-23 23:47:02.707  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: getPowerStateSubsystemSleepStateList tmpSubsystemState: ADSP 430 23747011
+12-23 23:47:02.707  1461  1461 E vendor.oplus.hardware.rpmh@2.0-service: get data from /sys/power/rpmh_stats/master_stats failed! res=
+12-23 23:47:02.707  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: getPowerStateSubsystemSleepStateList tmpSubsystemState: APSS 525760 6898042
+12-23 23:47:02.707  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: putSubsystemSleepState key:APSS  val:APSS | 525760 | 6898042
+12-23 23:47:02.707  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: putSubsystemSleepState update
+12-23 23:47:02.707  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: getPowerStateSubsystemSleepStateList tmpSubsystemState: CDSP 149 24434845
+12-23 23:47:02.707  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: putSubsystemSleepState key:CDSP  val:CDSP | 149 | 24434845
+12-23 23:47:02.707  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: putSubsystemSleepState update
+12-23 23:47:02.707  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: getPowerStateSubsystemSleepStateList tmpSubsystemState: MPSS 19896 3253531
+12-23 23:47:02.707  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: putSubsystemSleepState key:MPSS  val:MPSS | 19896 | 3253531
+12-23 23:47:02.707  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: putSubsystemSleepState update
+12-23 23:47:02.707  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: getPowerStateSubsystemSleepStateList tmpSubsystemState: SLPI 377609 23213018
+12-23 23:47:02.707  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: putSubsystemSleepState key:SLPI  val:SLPI | 377609 | 23213018
+12-23 23:47:02.707  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: putSubsystemSleepState update
+12-23 23:47:02.708  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: getPowerStateSubsystemSleepStateList tmpSubsystemState: SLPI_ISLAND 285905 23050776
+12-23 23:47:02.708  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: putSubsystemSleepState key:SLPI_ISLAND  val:SLPI_ISLAND | 285905 | 23050776
+12-23 23:47:02.708  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: putSubsystemSleepState update
+12-23 23:47:02.708  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: open /sys/power/soc_sleep/stats failed! err:No such file or directory
+12-23 23:47:02.708  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: open /sys/power/soc_sleep/stats failed! err:No such file or directory
+12-23 23:47:02.708  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: dumpSubsystemSleepState-->
+12-23 23:47:02.708  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: key:ADSP  val:ADSP | 430 | 23747011 
+12-23 23:47:02.708  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: key:APSS  val:APSS | 525760 | 6898042 
+12-23 23:47:02.708  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: key:CDSP  val:CDSP | 149 | 24434845 
+12-23 23:47:02.708  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: key:MPSS  val:MPSS | 19896 | 3253531 
+12-23 23:47:02.708  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: key:SLPI  val:SLPI | 377609 | 23213018 
+12-23 23:47:02.708  1461  1461 D vendor.oplus.hardware.rpmh@2.0-service: key:SLPI_ISLAND  val:SLPI_ISLAND | 285905 | 23050776 
+12-23 23:47:02.709  2816  3129 D a       : invoke method name:onValues
+12-23 23:47:02.709  2816  3129 D a       : Object:java.lang.Integer
+12-23 23:47:02.709  2816  3129 D a       : Object:java.util.ArrayList
+12-23 23:47:02.709  2816  3129 D OplusRpmStatsTracker: { APSS:1 MPSS:1 MODEM:1 ADSP:1 CDSP:1 TZ:0 SLPI:1 SLPI_ISLAND:1 VMIN:0 AOSD:0 VLOW:0 CXSD:0 26M:0 AP:1 MD:1  }
+12-23 23:47:02.710  2816  3129 D OplusRpmStatsTracker: time:2026-12-23 23:47:02 APSS:{525760:6898042} MPSS:{19896:3253531} ADSP:{430:23747011} CDSP:{149:24434845} TZ:{0:0} SLPI:{377609:23213018} SLPLAND:{285905:23050776} VMIN:{0:0} VLOW:{0:0} 
+12-23 23:47:02.710  2816  3129 D OplusPowerMonitor: /proc/wlan_wakeup_log not exists
+12-23 23:47:02.710  2816  3129 D OplusPowerMonitor: startMpssMonitor
+12-23 23:47:02.711  2816  3129 D WakeLockHelper: disable wakelock PowerMonior:work
+12-23 23:47:02.711  2816  3129 D NetworkDiagnostics: connectService
+12-23 23:47:02.715  2816  3129 D NetworkDiagnostics: success to bind nhs service
+12-23 23:47:02.715  2816  2816 D NetworkDiagnostics: onServiceConnected
+12-23 23:47:02.715  2816  3129 D WakeLockHelper: enable wakelock PowerMonior:work, timeout=500
+12-23 23:47:02.716  2816  3129 W libc    : Access denied finding property "vendor.mdlogger.Running"
+12-23 23:47:02.716  2816  3129 D OplusPowerMonitor: msg is :MSG_DETECT_MODEM_LOG_STATUS false
+12-23 23:47:02.716  2816  3129 W libc    : Access denied finding property "vendor.mdlogger.Running"
+12-23 23:47:02.716  2816  3129 W libc    : Access denied finding property "vendor.mdlogger.Running"
+12-23 23:47:02.716  2816  3129 D WakeLockHelper: disable wakelock PowerMonior:work
+12-23 23:47:02.717  2816  3129 D WakeLockHelper: enable wakelock PowerMonior:work, timeout=500
+12-23 23:47:02.717  2816  3129 D OplusDisplayStateMonitor: msg is :MSG_DETECT_AOD_STATUS
+12-23 23:47:02.717  2816  3129 D OplusDisplayStateMonitor: AodState is 1  AodCurvedDisplayOn is 0 , AodDurationSetted is 0 ,AodBegin: -1h-1min , AodEnd: -1h-1min ,AodDisplayModeAllDay:0 ,AodDisplayModePowerSave:2
+12-23 23:47:02.718  2816  3129 D WakeLockHelper: disable wakelock PowerMonior:work
+12-23 23:47:02.718  2816  3129 D WakeLockHelper: enable wakelock PowerMonior:work, timeout=500
+12-23 23:47:02.718  2816  3129 D WakeLockHelper: disable wakelock PowerMonior:work
+12-23 23:47:02.719  2816  3129 D WakeLockHelper: enable wakelock PowerMonior:work, timeout=500
+12-23 23:47:02.720  2816  3129 D OplusPowerMonitor: writeStringToFile write reset to /sys/kernel/wakelock_profiler/wakeup_stastisc_reset
+12-23 23:47:02.720  2816  3129 D OplusPowerMonitor: writeStringToFile write reset to /sys/kernel/wakelock_profiler/active_max
+12-23 23:47:02.721  2816  3129 D OplusPowerMonitor: writeStringToFile write reset to /sys/kernel/wakelock_profiler/kernel_time
+12-23 23:47:02.721  2816  3129 D WakeLockHelper: disable wakelock PowerMonior:work
+12-23 23:47:02.721  2816  3129 D NetworkDiagnostics: notifyStartMonitorScreenOff
+12-23 23:47:02.723  3876 28323 D NetworkMonitor/102: PROBE_HTTPS https://www.google.cn/generate_204 time=122ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Wed, 23 Dec 2026 15:47:02 GMT], X-Android-Received-Millis=[1798040822722], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798040822680]}
+12-23 23:47:02.724  3973  4359 I ModemAciService: LS changed:1
+12-23 23:47:02.726  3876 28314 D NetworkMonitor/102: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=161ms
+12-23 23:47:02.727  4103 14662 D PhoneInterfaceManager: [PhoneIntfMgr] QueryTelephonyChecker-getDataNetworkTypeForSubscriber: packageName = com.oplus.nhs, isGrant = true
+12-23 23:47:02.728  2816  3222 D ConnectivityService: [102 WIFI] validation passed
+12-23 23:47:02.730   790   790 E SELinux : avc:  denied  { find } for interface=vendor.oplus.hardware.charger::ICharger sid=u:r:radio:s0 pid=3973 scontext=u:r:radio:s0 tcontext=u:object_r:hal_charger_hwservice:s0 tclass=hwservice_manager permissive=0
+12-23 23:47:02.732  2816  3191 D WN_S    : notifyValidationStatus: status=1
+12-23 23:47:02.732  3973  3973 E ModemAciBatteryHidlUtils: CatchException init():java.lang.reflect.InvocationTargetException
+12-23 23:47:02.732  3973  3973 E ModemAciService: getPsyBatteryRm error, hidl unavailable!
+12-23 23:47:02.733  3876 28322 D NetworkMonitor/102: PROBE_HTTPS https://conn-service-cn-05.allawntech.com/generate204 time=96ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Date=[Wed, 23 Dec 2026 15:47:02 GMT], Request-Id=[95106b2becf67250085656728e77c1e8], Server=[openresty], X-Android-Received-Millis=[1798040822731], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798040822673], X-IP-Source=[4cb2b356b598ca96d5297afa558bd372]}
+12-23 23:47:02.733  3973  3973 I ModemAciService: UCF LO: OplusCommonInfo{ date=12-23 23:47:02.724 screenOnT=15948 duration=2815 power=100 networkType=WIFI dataNetworkType=0 signalStrength=-90 aodState=0 batteryCapacity=0 softAp=false charge=true simCount=0 defaultPhone=-1}
+12-23 23:47:02.734  2816  3222 E ConnectivityService: ERROR: cannot call explicitlySelected on already-connected network
+12-23 23:47:02.737  4103 14662 D PhoneInterfaceManager: [PhoneIntfMgr] QueryTelephonyChecker-getDataNetworkTypeForSubscriber: packageName = com.oplus.nhs, isGrant = true
+12-23 23:47:02.737  2816  3222 D ConnectivityService: NetReassign [no changes] [c 1] [a 0] [i 3]
+12-23 23:47:02.740   790   790 E SELinux : avc:  denied  { find } for interface=vendor.oplus.hardware.charger::ICharger sid=u:r:radio:s0 pid=3973 scontext=u:r:radio:s0 tcontext=u:object_r:hal_charger_hwservice:s0 tclass=hwservice_manager permissive=0
+12-23 23:47:02.741  3973  3973 E ModemAciBatteryHidlUtils: CatchException init():java.lang.reflect.InvocationTargetException
+12-23 23:47:02.741  3973  3973 E ModemAciService: getPsyBatteryRm error, hidl unavailable!
+12-23 23:47:02.741  3973  3973 I ModemAciService: UCF CH: OplusCommonInfo{ date=12-23 23:47:02.733 screenOnT=15948 duration=2815 power=100 networkType=WIFI dataNetworkType=0 signalStrength=-90 aodState=0 batteryCapacity=0 softAp=false charge=true simCount=0 defaultPhone=-1}
+12-23 23:47:02.744  4103 14662 D PhoneInterfaceManager: [PhoneIntfMgr] QueryTelephonyChecker-getDataNetworkTypeForSubscriber: packageName = com.oplus.nhs, isGrant = true
+12-23 23:47:02.747   790   790 E SELinux : avc:  denied  { find } for interface=vendor.oplus.hardware.charger::ICharger sid=u:r:radio:s0 pid=3973 scontext=u:r:radio:s0 tcontext=u:object_r:hal_charger_hwservice:s0 tclass=hwservice_manager permissive=0
+12-23 23:47:02.748  3973  3973 E ModemAciBatteryHidlUtils: CatchException init():java.lang.reflect.InvocationTargetException
+12-23 23:47:02.748  3973  3973 E ModemAciService: getPsyBatteryRm error, hidl unavailable!
+12-23 23:47:02.749  3973  3973 I ModemAciService: UCF LS: OplusCommonInfo{ date=12-23 23:47:02.741 screenOnT=15948 duration=0 power=100 networkType=WIFI dataNetworkType=0 signalStrength=-90 aodState=0 batteryCapacity=0 softAp=false charge=true simCount=0 defaultPhone=-1}
+12-23 23:47:02.750   790   790 E SELinux : avc:  denied  { find } for interface=vendor.oplus.hardware.rpmh::IRpmh sid=u:r:radio:s0 pid=3973 scontext=u:r:radio:s0 tcontext=u:object_r:hal_rpmh_hwservice:s0 tclass=hwservice_manager permissive=0
+12-23 23:47:02.751  3973  3973 W System.err: java.lang.reflect.InvocationTargetException
+12-23 23:47:02.751  3973  3973 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 23:47:02.751  3973  3973 W System.err: 	at com.oplus.nhs.pwr.ModemAci.a.d.f(SourceFile:73)
+12-23 23:47:02.751  3973  3973 W System.err: 	at com.oplus.nhs.pwr.ModemAci.a.d.a(SourceFile:46)
+12-23 23:47:02.751  3973  3973 W System.err: 	at com.oplus.nhs.pwr.ModemAci.a.J(SourceFile:3372)
+12-23 23:47:02.751  3973  3973 W System.err: 	at com.oplus.nhs.pwr.ModemAci.a.F(SourceFile:3262)
+12-23 23:47:02.751  3973  3973 W System.err: 	at com.oplus.nhs.pwr.ModemAci.a.m(SourceFile:79)
+12-23 23:47:02.751  3973  3973 W System.err: 	at com.oplus.nhs.pwr.ModemAci.a$2.handleMessage(SourceFile:1304)
+12-23 23:47:02.751  3973  3973 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 23:47:02.751  3973  3973 W System.err: 	at android.os.Looper.loopOnce(Looper.java:233)
+12-23 23:47:02.751  3973  3973 W System.err: 	at android.os.Looper.loop(Looper.java:344)
+12-23 23:47:02.751  3973  3973 W System.err: 	at android.app.ActivityThread.main(ActivityThread.java:8212)
+12-23 23:47:02.751  3973  3973 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 23:47:02.751  3973  3973 W System.err: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:584)
+12-23 23:47:02.751  3973  3973 W System.err: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1034)
+12-23 23:47:02.751  3973  3973 W System.err: Caused by: java.util.NoSuchElementException
+12-23 23:47:02.751  3973  3973 W System.err: 	at android.os.HwBinder.getService(Native Method)
+12-23 23:47:02.751  3973  3973 W System.err: 	at android.os.HwBinder.getService(HwBinder.java:81)
+12-23 23:47:02.751  3973  3973 W System.err: 	at vendor.oplus.hardware.rpmh.V2_0.IRpmh.getService(IRpmh.java:74)
+12-23 23:47:02.751  3973  3973 W System.err: 	at vendor.oplus.hardware.rpmh.V2_0.IRpmh.getService(IRpmh.java:84)
+12-23 23:47:02.751  3973  3973 W System.err: 	... 14 more
+12-23 23:47:02.751  3973  3973 E ModemAciService: rpm hidl2.0 server is not available, update failed!
+12-23 23:47:02.768 26131 28328 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-23 23:47:02.898  2816 28306 D OplusInternetProbeKit: Wifi Disconnected or http probed end
+12-23 23:47:02.910  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:03.360  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:47:03.471  2816 28305 D OplusInternetProbeKit: probed end and result is: 204
+12-23 23:47:03.471  2816 28305 D OplusInternetProbeKit: probed end latch countDown decrease once only. 
+12-23 23:47:03.500  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:47:03.514  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:47:03.543  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:47:03.559  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music can transition from M to F
+12-23 23:47:03.559  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F enter()
+12-23 23:47:03.562  2816  3943 I OplusHansManager : freeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] scene: LcdOff
+12-23 23:47:03.566  2816  5004 I OplusProxyWakeLock: add uid: 10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})  heled by system to FroceReleaseWakeLock list
+12-23 23:47:03.570  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-23 23:47:03.911  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:03.895  1989  1989 W CodecLooper: type=1400 audit(0.0:33588): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:04.193  4103  4119 W m.android.phon: Reducing the number of considered missed Gc histogram windows from 124 to 100
+12-23 23:47:04.495 26131 26131 W ThreadPoolForeg: type=1400 audit(0.0:33589): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:47:04.912  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:04.895  1989  1989 W CodecLooper: type=1400 audit(0.0:33590): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:05.571  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10236, type = 0
+12-23 23:47:05.571  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10236, pkgCmd = PKG_CMD_MAX
+12-23 23:47:05.913  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:05.895  1989  1989 W CodecLooper: type=1400 audit(0.0:33591): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:06.549  1455  1455 D PerformanceService: memmonitor is exist
+12-23 23:47:06.621  5738  5752 W om.oplus.athen: Reducing the number of considered missed Gc histogram windows from 109 to 100
+12-23 23:47:06.917  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:06.905  1989  1989 W CodecLooper: type=1400 audit(0.0:33592): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:06.937  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:47:06.937  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:47:06.942  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:47:06.945  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:47:06.946  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:47:06.949  2816  5004 I OplusProxyWakeLock: add uid: 10266 wakelock: PARTIAL_WAKE_LOCK              'VFS:M' (uid=10266 pid=8837)to FroceReleaseWakeLock list
+12-23 23:47:06.949  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-23 23:47:07.687 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '200' '*:*''
+12-23 23:47:07.918  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:07.915  1989  1989 W CodecLooper: type=1400 audit(0.0:33593): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:08.484  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:47:08.497  2816  2860 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: Broadcast scene: LcdOff
+12-23 23:47:08.498  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:47:08.500  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=Broadcast
+12-23 23:47:08.500  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=Broadcast
+12-23 23:47:08.501  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:47:08.502  2816  5004 D OplusProxyWakeLock: restore uid :10266  pid : 0 wakelock: PARTIAL_WAKE_LOCK              'VFS:M' (uid=10266 pid=8837)
+12-23 23:47:08.502  2816  2860 I OplusHansManager : unfreeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] reason: Broadcast scene: LcdOff
+12-23 23:47:08.508  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music, transition from Frozen to Middle, reason=Broadcast
+12-23 23:47:08.508  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F exit(), reason=Broadcast
+12-23 23:47:08.509  2816  5004 D OplusProxyWakeLock: remove uid: 10236 wiht all pids from wakelockUidInfo list
+12-23 23:47:08.509  2816  5004 D OplusProxyWakeLock: restore uid :10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})
+12-23 23:47:08.527  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:47:08.919  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:08.915  1989  1989 W CodecLooper: type=1400 audit(0.0:33594): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:08.948  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:47:08.948  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:47:08.949  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:47:08.954  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 11576 reason= unfreezeForKernel: TransBinder
+12-23 23:47:09.921  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:09.915  1989  1989 W CodecLooper: type=1400 audit(0.0:33595): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:10.922  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:10.905  1989  1989 W CodecLooper: type=1400 audit(0.0:33596): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:11.926  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:11.915  1989  1989 W CodecLooper: type=1400 audit(0.0:33597): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:12.806 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '200' '*:*''
+12-23 23:47:12.927  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:12.925  1989  1989 W CodecLooper: type=1400 audit(0.0:33598): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:13.515  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:47:13.529  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:47:13.537  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:47:13.757  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:47:13.817  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:47:13.929  1989 27164 I OplusFeedbackInfo: callingPid(3849) 0xf2e11780 OMX.qcom.video.decoder.avc 1088x2352 inputFps=0 outputFps=0 renderFps=0, discardFps=0
+12-23 23:47:13.930  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:13.925  1989  1989 W CodecLooper: type=1400 audit(0.0:33599): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:14.325 26523 26523 W ThreadPoolForeg: type=1400 audit(0.0:33600): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:47:14.915  1989  1989 W CodecLooper: type=1400 audit(0.0:33601): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:14.932  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:15.933  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:15.925  1989  1989 W CodecLooper: type=1400 audit(0.0:33602): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:16.935  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:16.925  1989  1989 W CodecLooper: type=1400 audit(0.0:33603): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:17.924 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '200' '*:*''
+12-23 23:47:17.936  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:17.925  1989  1989 W CodecLooper: type=1400 audit(0.0:33604): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:18.520  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:47:18.520  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:47:18.527  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:47:18.530  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:47:18.530  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:47:18.532  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music can transition from M to F
+12-23 23:47:18.533  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F enter()
+12-23 23:47:18.534  2816  5004 I OplusProxyWakeLock: add uid: 10266 wakelock: PARTIAL_WAKE_LOCK              'VFS:M' (uid=10266 pid=8837)to FroceReleaseWakeLock list
+12-23 23:47:18.534  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-23 23:47:18.534  2816  3943 I OplusHansManager : freeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] scene: LcdOff
+12-23 23:47:18.536  2816  5004 I OplusProxyWakeLock: add uid: 10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})  heled by system to FroceReleaseWakeLock list
+12-23 23:47:18.538  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-23 23:47:18.569  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:47:18.577  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:47:18.939  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:18.935  1989  1989 W CodecLooper: type=1400 audit(0.0:33605): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:19.942  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:19.935  1989  1989 W CodecLooper: type=1400 audit(0.0:33606): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:19.996  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-23 23:47:20.536  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:47:20.536  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:47:20.537  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:47:20.539  6835 16859 D IHansComunication: HansComunication::configCheckedUid-- 10236, type = 0
+12-23 23:47:20.539  6835 16859 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10236, pkgCmd = PKG_CMD_MAX
+12-23 23:47:20.546  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:47:20.549  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:47:20.550  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:47:20.550  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:47:20.550  2816  5004 D OplusProxyWakeLock: restore uid :10266  pid : 0 wakelock: PARTIAL_WAKE_LOCK              'VFS:M' (uid=10266 pid=8837)
+12-23 23:47:20.946  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:20.935  1989  1989 W CodecLooper: type=1400 audit(0.0:33607): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:21.947  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:21.945  1989  1989 W CodecLooper: type=1400 audit(0.0:33608): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:22.949  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:22.945  1989  1989 W CodecLooper: type=1400 audit(0.0:33609): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:23.044 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '200' '*:*''
+12-23 23:47:23.646  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:47:23.660  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:47:23.662  2816  2860 I OplusHansManager : unfreeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] reason: Broadcast scene: LcdOff
+12-23 23:47:23.665  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music, transition from Frozen to Middle, reason=Broadcast
+12-23 23:47:23.665  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F exit(), reason=Broadcast
+12-23 23:47:23.665  2816  5004 D OplusProxyWakeLock: remove uid: 10236 wiht all pids from wakelockUidInfo list
+12-23 23:47:23.665  2816  5004 D OplusProxyWakeLock: restore uid :10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})
+12-23 23:47:23.693  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:47:23.952  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:23.945  1989  1989 W CodecLooper: type=1400 audit(0.0:33610): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:24.953  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:24.935  1989  1989 W CodecLooper: type=1400 audit(0.0:33611): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:25.924  2816  3213 D OplusNetKit: interface name from LP: [wlan0]
+12-23 23:47:25.924  2816  3213 D OplusInternetProbeKit: Wlan0 Probe https over ipv4 start!!!
+12-23 23:47:25.928  2816 28372 D OplusInternetProbeKit: Probe http over netid: 102
+12-23 23:47:25.929  2816 28371 D OplusInternetProbeKit: Probe http over netid: 102
+12-23 23:47:25.929  2816 28374 D OplusInternetProbeKit: Start to handle if wifi disconnected 
+12-23 23:47:25.929  2816 28373 D OplusInternetProbeKit: Probe http over netid: 102
+12-23 23:47:25.954  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:25.935  1989  1989 W CodecLooper: type=1400 audit(0.0:33612): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:26.569  2816 28372 D OplusInternetProbeKit: probed end and result is: 204
+12-23 23:47:26.569  2816 28372 D OplusInternetProbeKit:  probed end and try to clear all latchCountDown. 
+12-23 23:47:26.569  2816 28372 D OplusInternetProbeKit:  probed end and try to clear all latchCountDown. 
+12-23 23:47:26.569  2816 28372 D OplusInternetProbeKit:  probed end and try to clear all latchCountDown. 
+12-23 23:47:26.569  2816 28372 D OplusInternetProbeKit: probed end latch countDown decrease once only. 
+12-23 23:47:26.569  2816  3213 D OplusInternetProbeKit: http threads are both destroied or timeout
+12-23 23:47:26.574  2816  3222 D ConnectivityService: reportNetworkConnectivity(102, false) by 1000
+12-23 23:47:26.576  3876 24911 D NetworkMonitor/102: Forcing reevaluation for UID 1000. Dns signal count: 0
+12-23 23:47:26.603  3876 28383 D NetworkMonitor/102: PROBE_DNS www.google.cn 23ms OK 180.163.151.43
+12-23 23:47:26.620  3876 28382 D NetworkMonitor/102: PROBE_DNS conn-service-cn-04.allawntech.com 39ms OK 125.124.253.166,114.80.149.74,101.227.95.78,125.124.253.72,101.227.95.84,101.227.95.81,125.124.253.156,114.80.149.73,114.80.149.72
+12-23 23:47:26.621  3876 28385 D NetworkMonitor/102: PROBE_DNS www.google.cn 40ms OK 180.163.151.43
+12-23 23:47:26.634  3876 28384 D NetworkMonitor/102: PROBE_DNS conn-service-cn-05.allawntech.com 53ms OK 125.124.253.72,101.227.95.81,101.227.95.84,101.227.95.78,114.80.149.74,125.124.253.156,125.124.253.166,114.80.149.73,114.80.149.72
+12-23 23:47:26.648  3876 28382 D NetworkMonitor/102: PROBE_HTTP http://conn-service-cn-04.allawntech.com/generate204 time=27ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Date=[Wed, 23 Dec 2026 15:47:26 GMT], Request-Id=[5f2e6b2bed0e65e37f79e79c5adea89a], Server=[openresty], X-Android-Received-Millis=[1798040846647], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798040846639], X-IP-Source=[4cb2b356b598ca96d5297afa558bd372]}
+12-23 23:47:26.668  3876 28383 D NetworkMonitor/102: PROBE_HTTP http://www.google.cn/generate_204 time=60ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Wed, 23 Dec 2026 15:47:26 GMT], X-Android-Received-Millis=[1798040846666], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798040846629]}
+12-23 23:47:26.728  3876 28384 D NetworkMonitor/102: PROBE_HTTPS https://conn-service-cn-05.allawntech.com/generate204 time=92ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Date=[Wed, 23 Dec 2026 15:47:26 GMT], Request-Id=[95476b2bed0e72502f1de815f9fe1d46], Server=[openresty], X-Android-Received-Millis=[1798040846726], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798040846671], X-IP-Source=[4cb2b356b598ca96d5297afa558bd372]}
+12-23 23:47:26.733  3876 28381 D NetworkMonitor/102: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=154ms
+12-23 23:47:26.736  2816  3222 D ConnectivityService: [102 WIFI] validation passed
+12-23 23:47:26.737  2816  3191 D WN_S    : notifyValidationStatus: status=1
+12-23 23:47:26.739  2816  3222 E ConnectivityService: ERROR: cannot call explicitlySelected on already-connected network
+12-23 23:47:26.744  3876 28385 D NetworkMonitor/102: PROBE_HTTPS https://www.google.cn/generate_204 time=121ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Wed, 23 Dec 2026 15:47:26 GMT], X-Android-Received-Millis=[1798040846740], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798040846698]}
+12-23 23:47:26.747  2816  3222 D ConnectivityService: NetReassign [no changes] [c 0] [a 1] [i 7]
+12-23 23:47:26.932  2816 28374 D OplusInternetProbeKit: Wifi Disconnected or http probed end
+12-23 23:47:26.955  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:26.935  1989  1989 W CodecLooper: type=1400 audit(0.0:33613): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:27.787  2816 28373 D OplusInternetProbeKit: probed end and result is: 204
+12-23 23:47:27.788  2816 28373 D OplusInternetProbeKit: probed end latch countDown decrease once only. 
+12-23 23:47:27.869  2816 28371 D OplusInternetProbeKit: probed end and result is: 204
+12-23 23:47:27.869  2816 28371 D OplusInternetProbeKit: probed end latch countDown decrease once only. 
+12-23 23:47:27.958  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:27.955  1989  1989 W CodecLooper: type=1400 audit(0.0:33614): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:28.151 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '200' '*:*''
+12-23 23:47:28.819  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-23 23:47:28.960  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:28.945  1989  1989 W CodecLooper: type=1400 audit(0.0:33615): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:29.961  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:29.955  1989  1989 W CodecLooper: type=1400 audit(0.0:33616): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:30.078  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:47:30.092  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:47:30.117  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:47:30.178  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:47:30.561  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-23 23:47:30.562  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-23 23:47:30.567  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOff
+12-23 23:47:30.570  6835 16859 D IHansComunication: HansComunication::addUid-- 10266
+12-23 23:47:30.570  6835 16859 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-23 23:47:30.574  2816  5004 I OplusProxyWakeLock: add uid: 10266 wakelock: PARTIAL_WAKE_LOCK              'VFS:M' (uid=10266 pid=8837)to FroceReleaseWakeLock list
+12-23 23:47:30.574  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-23 23:47:30.853  2816  5004 I OplusHansManager : notify state machine event=LCD_OFF_ALARM to uids=[10236]
+12-23 23:47:30.859  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music can transition from M to F
+12-23 23:47:30.859  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F enter()
+12-23 23:47:30.862  2816  3943 I OplusHansManager : freeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] scene: LcdOff
+12-23 23:47:30.864  2816  5004 I OplusProxyWakeLock: add uid: 10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})  heled by system to FroceReleaseWakeLock list
+12-23 23:47:30.867  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-23 23:47:30.963  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:30.945  1989  1989 W CodecLooper: type=1400 audit(0.0:33617): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:31.964  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:31.955  1989  1989 W CodecLooper: type=1400 audit(0.0:33618): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:32.573  6835 16859 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-23 23:47:32.573  6835 16859 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-23 23:47:32.575  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = 8837, caller_uid = 10266, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-23 23:47:32.582  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: TransBinder scene: LcdOff
+12-23 23:47:32.584  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=TransBinder
+12-23 23:47:32.584  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=TransBinder
+12-23 23:47:32.585  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-23 23:47:32.585  2816  5004 D OplusProxyWakeLock: restore uid :10266  pid : 0 wakelock: PARTIAL_WAKE_LOCK              'VFS:M' (uid=10266 pid=8837)
+12-23 23:47:32.796  2816  3129 I OplusPowerMonitor: getActiveAudioPids : 
+12-23 23:47:32.798  2816  3129 I OplusPowerMonitor: getActiveRecordPids : 
+12-23 23:47:32.864  6835 16859 D IHansComunication: HansComunication::configCheckedUid-- 10236, type = 0
+12-23 23:47:32.864  6835 16859 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10236, pkgCmd = PKG_CMD_MAX
+12-23 23:47:32.966  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:32.955  1989  1989 W CodecLooper: type=1400 audit(0.0:33619): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:33.260 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '200' '*:*''
+12-23 23:47:33.967  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:33.955  1989  1989 W CodecLooper: type=1400 audit(0.0:33620): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:34.505 26131 26131 W ThreadPoolForeg: type=1400 audit(0.0:33621): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-23 23:47:34.968  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:34.955  1989  1989 W CodecLooper: type=1400 audit(0.0:33622): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:35.961  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-23 23:47:35.955  1989  1989 W CodecLooper: type=1400 audit(0.0:33623): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:35.969  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:35.976  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-23 23:47:35.982  2816  2860 I OplusHansManager : unfreeze uid: 10236 com.google.android.apps.youtube.music pids: [15378] reason: Broadcast scene: LcdOff
+12-23 23:47:35.985  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music, transition from Frozen to Middle, reason=Broadcast
+12-23 23:47:35.985  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F exit(), reason=Broadcast
+12-23 23:47:35.986  2816  5004 D OplusProxyWakeLock: remove uid: 10236 wiht all pids from wakelockUidInfo list
+12-23 23:47:35.986  2816  5004 D OplusProxyWakeLock: restore uid :10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})
+12-23 23:47:36.003  3703  3703 D BatteryView: updateBatteryStatus: status BatteryStatus{mIsCharging = true, mIsFull = true, mLevel=100, mIsFastCharging= false}
+12-23 23:47:36.971  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:36.965  1989  1989 W CodecLooper: type=1400 audit(0.0:33624): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:37.973  1989 27164 W libc    : Access denied finding property "vendor.oplus.media.vpp.stutter"
+12-23 23:47:37.965  1989  1989 W CodecLooper: type=1400 audit(0.0:33625): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=11697 scontext=u:r:mediaserver:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0
+12-23 23:47:38.381 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '200' '*:*''
+12-23 23:47:38.494 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '400' '*:*''

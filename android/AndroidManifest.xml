@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DSH Mobile shell (M1 T103/T107/T110/T111/T112, dev smoke build).
+     D-4 拍板：minSdk 31 / targetSdk 36。无 Gradle 管线（build.ps1），
+     aapt2 link 直接吃 android-37.2 的 android.jar。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.dsh.shell"
+    android:versionCode="1"
+    android:versionName="0.1.0-dev">
+
+    <!-- WebView 加载引擎 webserver 的回环 HTTP 入口（SECURITY.md：仅回环最小范围） -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- T112：:engine 前台服务（special use = 引擎宿主） -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- T110/T112：安装/就绪通知通道（API 33+ 运行时申请，dev 冒烟走 notification manager 直发） -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:label="DSH Shell"
+        android:debuggable="true"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:allowBackup="false">
+
+        <!-- T110 引导 + T107 WebView 壳：一次性 Activity，引擎起来后加载真实产品首屏 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- T103 引擎服务：前台服务独占 :engine，进程内托管 libnode（dlopen + node::Start 守护线程） -->
+        <service
+            android:name=".EngineService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="dsh-mobile engine host: in-process libnode webserver + capability bridge (T103)" />
+        </service>
+    </application>
+</manifest>
