@@ -1,0 +1,224 @@
+﻿
+12-24 05:32:05.357 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:am force-stop com.dsh.shell'
+12-24 05:32:05.455  2816  5483 I ActivityManager: Force stopping com.dsh.shell appid=10301 user=0: from pid 8729
+12-24 05:32:05.459  2816  5004 I OplusHansManager : onUidGone(), 10301 com.dsh.shell exit SM
+12-24 05:32:05.461  2816  5483 I ActivityManager: Killing 8295:com.dsh.shell/u0a301 (adj 0): stop com.dsh.shell due to 
+from pid 8729
+12-24 05:32:05.480  2816  5483 W ActivityTaskManager: Force removing ActivityRecord{8b01600 u0 com.dsh.shell/.MainActiv
+ity t252 f}}: app died, no saved state
+12-24 05:32:05.506  2816  5483 V WindowManager: Changing focus from Window{7f1bd5f u0 com.dsh.shell/com.dsh.shell.MainA
+ctivity} to null,diplayid=0
+12-24 05:32:05.506  2816  5483 D CompactWindowManagerService: notifyCompactWindowState task: Task{4225483 #252 type=sta
+ndard A=10301:com.dsh.shell U=0 visible=false mode=fullscreen translucent=true sz=1}; hasFocus: false
+12-24 05:32:05.511  2816  5483 V OplusZoomWindowManagerService: onAnimationFinished:  r = ActivityRecord{8b01600 u0 com
+.dsh.shell/.MainActivity t252 f}}
+12-24 05:32:05.513  2816  5483 W InputManager-JNI: Input channel object '7f1bd5f com.dsh.shell/com.dsh.shell.MainActivi
+ty (client)' was disposed without first being removed with the input manager!
+12-24 05:32:05.527  2816  5483 I OplusScreenSecurityMask: onStackRemoved task = Task{4225483 #252 type=standard A=10301
+:com.dsh.shell U=0 visible=false mode=fullscreen translucent=true sz=0} record = null displayId = 0
+12-24 05:32:05.527  2816  5483 D CompactWindowManagerService: notifyCompactWindowState task: Task{4225483 #252 type=sta
+ndard A=10301:com.dsh.shell U=0 visible=false mode=fullscreen translucent=true sz=0}; hasFocus: true
+12-24 05:32:05.528  2816  5483 D TaskExtImpl: remove ActivityRecord{8b01600 u0 com.dsh.shell/.MainActivity t-1 f}} to m
+ActivityRecordSum = Counter{ }
+12-24 05:32:05.530  2816  5483 I OplusHansManager : front pkg: com.android.launcher, uid: 10176, prev pkg: com.dsh.shel
+l, prev uid: 10301
+12-24 05:32:05.532  2816  3960 I OplusResourcePreloadManager: resume pkg: com.android.launcher, uid:10176, prev pkg: co
+m.dsh.shell, prev uid: 10301
+12-24 05:32:05.533  1510  1510 D OplusLayer: ~Layer() sequence=8884, name=7f1bd5f com.dsh.shell/com.dsh.shell.MainActiv
+ity#0 0xb400007b4be7fd00
+12-24 05:32:05.536  2816  4252 D OplusEapManager: mTargetExitName :com.dsh.shell
+12-24 05:32:05.536  2816  4252 V DCSEX-AppSwitchManager: OnAppSwitchObserver: onAppExit, resuming = com.android.launche
+r, target = com.dsh.shell, is ResumingFirstStart =  false, is ResumingMultiApp =  false, extensionInfo =  Bundle[{taskI
+d=5, uid=10176}]
+12-24 05:32:05.536  2816  4252 D VRR [OPlusFrontAppManager]: OnAppSwitchObserver: onAppExit , info.targetName = com.dsh
+.shell
+12-24 05:32:05.536  2816  8899 D DCSEX-AppLaunchEventRecorder: onAppSwitch from = com.dsh.shell to = com.android.launch
+er
+12-24 05:32:05.536  2816  8899 D DCSEX-AppLaunchEventRecorder: recordExitApp = com.dsh.shell
+12-24 05:32:05.538  2816  2880 D VRR [OPlusExternalRefreshRateManager]: setFrontPackageName pkgName: com.android.launch
+er CurPkgName: com.dsh.shell
+12-24 05:32:05.541  2816  3286 I MotorManagerService: notifyActivityChanged: mBackgroudPkg = com.dsh.shell mFocusPkg = 
+com.android.launcher mBackActivity = com.dsh.shell.MainActivity mFocusActivity = com.android.launcher.Launcher
+12-24 05:32:05.556  1510  1510 D OplusLayer: ~Layer() sequence=8877, name=ActivityRecord{8b01600 u0 com.dsh.shell/.Main
+Activity#0 0xb400007b53830c40
+12-24 05:32:05.600  2816  3899 D OplusAppListInterceptManager: shouldFilterTask::packageName = com.dsh.shell
+12-24 05:32:05.601  2816  3899 D OplusAppListInterceptManager: shouldFilterTask::packageName = com.dsh.s1apk
+12-24 05:32:05.601  2816  3899 D OplusAppListInterceptManager: shouldFilterTask::packageName = com.dsh.t103
+12-24 05:32:05.610  2816 15321 D OplusAppListInterceptManager: shouldFilterTask::packageName = com.dsh.shell
+12-24 05:32:05.610  2816 15321 D OplusAppListInterceptManager: shouldFilterTask::packageName = com.dsh.s1apk
+12-24 05:32:05.610  2816 15321 D OplusAppListInterceptManager: shouldFilterTask::packageName = com.dsh.t103
+12-24 05:32:05.615  2816  5713 D InputMethodManagerService: isSecurity= false (  enable=false needShow=false inBlackLis
+t=false isExist=true )
+12-24 05:32:05.646  2816  3899 V ActivityManager: Got obituary of 8295:com.dsh.shell
+12-24 05:32:05.656  1510  1510 D OplusLayer: ~Layer() sequence=8885, name=com.dsh.shell/com.dsh.shell.MainActivity#0 0x
+b400007b53969b40
+12-24 05:32:05.660  3703  3856 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.dsh.shell
+12-24 05:32:07.655 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:monkey -p com.dsh.shell -c android.inte
+nt.category.LAUNCHER 1'
+12-24 05:32:08.199  8744  8744 W Monkey  : args: [-p, com.dsh.shell, -c, android.intent.category.LAUNCHER, 1]
+12-24 05:32:08.200  8744  8744 W Monkey  :  arg: "com.dsh.shell"
+12-24 05:32:08.200  8744  8744 W Monkey  : data="com.dsh.shell"
+12-24 05:32:08.306  2816  5713 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.cate
+gory.LAUNCHER] flg=0x10200000 cmp=com.dsh.shell/.MainActivity mCallingUid=2000} from uid 2000
+12-24 05:32:08.310  1400  1457 E ANDR-PERF-LM: GAMEOPT: getData() 987: isHeavy hint type 1 for app com.dsh.shell
+12-24 05:32:08.314  2816  5713 I OplusScreenSecurityMask: onStackAdded task = Task{4ef9023 #253 type=standard A=10301:c
+om.dsh.shell U=0 visible=false mode=fullscreen translucent=true sz=0} record = null displayId = 0
+12-24 05:32:08.316  2816  5713 D CompactWindowManagerService: onOriginListAdded child: ActivityRecord{5fd3920 u0 com.ds
+h.shell/.MainActivity t253}; parent: Task{4ef9023 #253 type=standard A=10301:com.dsh.shell U=0 visible=true mode=fullsc
+reen translucent=true sz=1}
+12-24 05:32:08.316  2816  5713 D TaskExtImpl: add ActivityRecord{5fd3920 u0 com.dsh.shell/.MainActivity t253} to mActiv
+ityRecordSum = Counter{ com.dsh.shell/.MainActivity(1) }
+12-24 05:32:08.318  2816  5713 D ActivityTaskManager: getStartingWindowType: newTask=true, taskSwitch=true, processRunn
+ing=false, allowTaskSnapshot=true, activityCreated=false, snapshot=null, record:ActivityRecord{5fd3920 u0 com.dsh.shell
+/.MainActivity t253}
+12-24 05:32:08.319  2816  5713 D OplusZoomWindowRUSConfigManager: isSupportZoomModeWithPolicyLocked: target = com.dsh.s
+hell/.MainActivity
+12-24 05:32:08.319  2816  5713 D OplusZoomWindowRUSConfigManager: targetPkg = com.dsh.shell
+12-24 05:32:08.323  3703  3838 D WindowManager: Add to mViews: android.widget.FrameLayout{567808f V.E...... ......I. 0,
+0-0,0},pkg= com.dsh.shell
+12-24 05:32:08.326  2816  5713 D OplusDisplayPolicy: com.dsh.shell, no change cutoutMode: 0
+12-24 05:32:08.331  2816  5713 D OplusSecurePayManager: resume secure pay app : com.dsh.shell
+12-24 05:32:08.331  2816  5713 I OplusHansManager : front pkg: com.dsh.shell, uid: 10301, prev pkg: com.android.launche
+r, prev uid: 10176
+12-24 05:32:08.332  2816  3960 I OplusResourcePreloadManager: resume pkg: com.dsh.shell, uid:10301, prev pkg: com.andro
+id.launcher, prev uid: 10176
+12-24 05:32:08.333  2816  2890 D OplusSecurePayManager: startSecurePayIntent,pkgName:com.dsh.shell UserHandle.CURRENT=U
+serHandle{-2}, mCurrentUserId=0
+12-24 05:32:08.336  2816  5719 D OplusDisplayPolicy: com.dsh.shell, no change cutoutMode: 0
+12-24 05:32:08.348  1510  1510 D OplusLayer: setBuffer sequence=8903, name=Splash Screen com.dsh.shell#0
+12-24 05:32:08.350  2816  2842 D CompactWindowManagerService: updateBackgroundSurface openingApp: ActivityRecord{5fd392
+0 u0 com.dsh.shell/.MainActivity t253}
+12-24 05:32:08.355  2816  2842 I WindowStateExtImpl: onSurfaceShowChange show = true mPackageName = com.dsh.shell paren
+tPkgName = com.dsh.shell
+12-24 05:32:08.376  2816  2854 I ActivityManager: Start proc 8762:com.dsh.shell/u0a301 for pre-top-activity {com.dsh.sh
+ell/com.dsh.shell.MainActivity}
+12-24 05:32:08.380  8762  8762 I com.dsh.shell: Late-enabling -Xcheck:jni
+12-24 05:32:08.395  8762  8762 E com.dsh.shell: Unknown bits set in runtime_flags: 0x40000000
+12-24 05:32:08.395  8762  8762 I com.dsh.shell: Using generational CollectorTypeCC GC.
+12-24 05:32:08.409  2816  3899 I OplusAppSwitchManagerService: appswitch hasProcess ActivityRecord{5fd3920 u0 com.dsh.s
+hell/.MainActivity t253}
+12-24 05:32:08.409  2816  4252 V DCSEX-AppSwitchManager: OnAppSwitchObserver: onAppExit, resuming = com.dsh.shell, targ
+et = com.android.launcher, is ResumingFirstStart =  true, is ResumingMultiApp =  false, extensionInfo =  Bundle[{taskId
+=253, uid=10301}]
+12-24 05:32:08.409  2816  8899 D DCSEX-AppLaunchEventRecorder: onAppSwitch from = com.android.launcher to = com.dsh.she
+ll
+12-24 05:32:08.410  2816  3899 I OplusAppSwitchManagerService: appswitch hasProcess ActivityRecord{5fd3920 u0 com.dsh.s
+hell/.MainActivity t253}
+12-24 05:32:08.410  2816  4252 D OplusEapManager: mTargetEnterName :com.dsh.shell
+12-24 05:32:08.410  2816  4252 V DCSEX-AppSwitchManager: OnAppSwitchObserver: onAppEnter, launchedFrom =  com.android.s
+hell, target =  com.dsh.shell, is firstStart =  true, is multiApp =  false, extensionInfo =  Bundle[{taskId=253, pid=87
+62, uid=10301}]
+12-24 05:32:08.410  2816  4252 D VRR [OPlusFrontAppManager]: OnAppSwitchObserver: onAppEnter , info.targetName = com.ds
+h.shell
+12-24 05:32:08.410  2816  4252 D VRR [OPlusFrontAppManager]: packageName: com.dsh.shell
+12-24 05:32:08.410  2816  3899 I InputDispatcher: setFocusedApplication displayId=0 ActivityRecord{5fd3920 u0 com.dsh.s
+hell/.MainActivity t253}
+12-24 05:32:08.410  2816  2880 D VRR [OPlusRefreshRateService]: handleFrontAppChange pkgName: com.dsh.shell
+12-24 05:32:08.410  2816  2880 D VRR [OPlusExternalRefreshRateManager]: setFrontPackageName pkgName: com.dsh.shell CurP
+kgName: null
+12-24 05:32:08.412  2816  2841 D OplusKeepAliveManager: TOP_APP is ProcessRecord{b3ab3e4 8762:com.dsh.shell/u0a301} uid
+ is 10301
+12-24 05:32:08.412  2816  2862 E OplusThermalStats: Error getting package info: com.dsh.shell
+12-24 05:32:08.411  4241  5335 W Battery : ThermalControlUtils: mForegroundPkg=com.dsh.shell
+12-24 05:32:08.415  2816  3286 I MotorManagerService: notifyActivityChanged: mBackgroudPkg = com.android.launcher mFocu
+sPkg = com.dsh.shell mBackActivity = com.android.launcher.Launcher mFocusActivity = com.dsh.shell.MainActivity
+12-24 05:32:08.433  2816 15321 D OplusAppListInterceptManager: shouldFilterTask::packageName = com.dsh.shell
+12-24 05:32:08.433  2816 15321 D OplusAppListInterceptManager: shouldFilterTask::packageName = com.dsh.s1apk
+12-24 05:32:08.475  8762  8762 D nativeloader: Configuring clns-4 for other apk /data/app/~~bkKppX6xNApR5c7x6Bua6A==/co
+m.dsh.shell-P-zlvwzLtx0dilugWRJGiQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~bkKppX6
+xNApR5c7x6Bua6A==/com.dsh.shell-P-zlvwzLtx0dilugWRJGiQ==/lib/arm64:/data/app/~~bkKppX6xNApR5c7x6Bua6A==/com.dsh.shell-P
+-zlvwzLtx0dilugWRJGiQ==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.dsh.shell
+12-24 05:32:08.496  8762  8762 V GraphicsEnvironment: ANGLE Developer option for 'com.dsh.shell' set to: 'default'
+12-24 05:32:08.626  2816  2842 V OplusZoomWindowManagerService: onAnimationFinished:  r = ActivityRecord{5fd3920 u0 com
+.dsh.shell/.MainActivity t253}
+12-24 05:32:08.626  2816  2842 I OplusAppSwitchManagerService:  handleAppVisible , r = ActivityRecord{5fd3920 u0 com.ds
+h.shell/.MainActivity t253}
+12-24 05:32:08.631  8762  8762 I com.dsh.shell: hiddenapi: Accessing hidden field Landroid/content/pm/ApplicationInfo;-
+>primaryCpuAbi:Ljava/lang/String; (runtime_flags=0, domain=platform, api=unsupported) from Lorg/chromium/android_webvie
+w/SystemStateUtil; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-24 05:32:08.634  2816  2854 I ActivityManager: Start proc 8806:com.google.android.webview:sandboxed_process0:org.chr
+omium.content.app.SandboxedProcessService0:0/u0i188 for  {com.dsh.shell/org.chromium.content.app.SandboxedProcessServic
+e0:0}
+12-24 05:32:08.725  8762  8762 I Quality : ActivityThread: activityStart delay 225 com.dsh.shell 8762
+12-24 05:32:08.737  8762  8762 D OplusSlideAnimOptHelper: com.dsh.shell scrollEffectOpt enable = false
+12-24 05:32:08.740  8762  8762 D WindowManager: Add to mViews: DecorView@5483b07[MainActivity],pkg= com.dsh.shell
+12-24 05:32:08.743  8762  8762 E com.dsh.shell: ofbOpen failed with error=No such file or directory
+12-24 05:32:08.743  8762  8762 E com.dsh.shell: sysOpen failed with error=No such file or directory
+12-24 05:32:08.748  2816 15321 D OplusDisplayPolicy: com.dsh.shell, no change cutoutMode: 0
+12-24 05:32:08.753  8762  8856 I CameraManagerExtImpl: packagename is com.dsh.shell
+12-24 05:32:08.753  8762  8856 I OplusCameraManager: saveOpPackageName, mOpPackageName: com.dsh.shell
+12-24 05:32:08.754  8762  8856 I OplusCameraManagerGlobal: setClientInfo, packageName: com.dsh.shell, uid: 10301, pid: 
+8762
+12-24 05:32:08.761  2816  2853 I OplusNotificationManagerServiceExtImpl: reportForegroundServiceUpdate notification=Not
+ification(channel=engine shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x0000000
+0 vis=PRIVATE) id=1 pkg=com.dsh.shell userId=0
+12-24 05:32:08.765  8762  8762 I Quality : Skipped: false 1 cost 17.235077 refreshRate 0 processName com.dsh.shell
+12-24 05:32:08.781  2816  5483 D OplusDisplayPolicy: com.dsh.shell, no change cutoutMode: 0
+12-24 05:32:08.783  2816  5483 V WindowManager: Changing focus from null to Window{a5ded70 u0 com.dsh.shell/com.dsh.she
+ll.MainActivity},diplayid=0
+12-24 05:32:08.783  2816  5483 D CompactWindowManagerService: notifyCompactWindowState task: Task{4ef9023 #253 type=sta
+ndard A=10301:com.dsh.shell U=0 visible=true mode=fullscreen translucent=false sz=1}; hasFocus: true
+12-24 05:32:08.783  2816  5483 D ActivityTaskManager: onWindowFocusChanged Task{4ef9023 #253 type=standard A=10301:com.
+dsh.shell U=0 visible=true mode=fullscreen translucent=false sz=1} would transfer to compact
+12-24 05:32:08.819  1510  1510 D OplusLayer: setBuffer sequence=8909, name=com.dsh.shell/com.dsh.shell.MainActivity#0
+12-24 05:32:08.825  2816  2842 D OplusStartingWindowManager: interceptRemoveStartingWindow activity.packageName=com.dsh
+.shell isSnapshot=false mStartingSurfaceRunnable=null
+12-24 05:32:08.826  8762  8762 I Quality : Skipped: false 4 cost 44.78153 refreshRate 0 processName com.dsh.shell
+12-24 05:32:08.827  2816  2842 I Quality : LaunchTime2.0: com.dsh.shell/.MainActivity 1 503
+12-24 05:32:08.830  2816  2838 I ActivityTaskManager: Displayed com.dsh.shell/.MainActivity: +522ms
+12-24 05:32:08.837  2816  5483 I FocusResolver: updateFocusedWindow, a5ded70 com.dsh.shell/com.dsh.shell.MainActivity o
+n display 0, reason: Window became focusable. Previous reason: NOT_VISIBLE, result:   FocusedWindows:
+12-24 05:32:08.837  2816  5483 I FocusResolver:     displayId=0, name='a5ded70 com.dsh.shell/com.dsh.shell.MainActivity
+'
+12-24 05:32:08.842  2816  5483 D InputMethodManagerService: isSecurity: attribute.packageName=com.dsh.shell mCurMethodI
+d=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+12-24 05:32:08.842  2816  5483 D InputMethodManagerService: isSecurity= false (  enable=false needShow=false inBlackLis
+t=false isExist=true )
+12-24 05:32:08.849 28424 28424 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1658 onStartInput(Ed
+itorInfo{EditorInfo{packageName=com.dsh.shell, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=
+false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelSt
+art=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=null, hintText=null, hintLo
+cales=[], initialToolType=-1}}, false)
+12-24 05:32:08.912  4241  4536 W AuthDialogHelper: checkNotificationSwitchFirst() called with: context = [com.oplus.not
+ification.NotificationCenterService@3c93c77], pkg = [com.dsh.shell], uid = [10301], userId = [0], init checker
+12-24 05:32:08.912  4241  4536 E AuthDialogHelper: CheckNotificationCanBeSetSecond: check com.dsh.shell , Notification 
+master switch on, unable to pop dialog
+12-24 05:32:08.969  8762  8858 I EngineService: engine dir=/data/data/com.dsh.shell/files/engine-913c1b5777642827
+12-24 05:32:08.969  8762  8858 D nativeloader: Load /data/app/~~bkKppX6xNApR5c7x6Bua6A==/com.dsh.shell-P-zlvwzLtx0dilug
+WRJGiQ==/lib/arm64/libdshshell.so using class loader ns clns-4 (caller=/data/app/~~bkKppX6xNApR5c7x6Bua6A==/com.dsh.she
+ll-P-zlvwzLtx0dilugWRJGiQ==/base.apk): ok
+12-24 05:32:08.979  8762  8858 I DSHSHELL: engine started: libnode=/data/app/~~bkKppX6xNApR5c7x6Bua6A==/com.dsh.shell-P
+-zlvwzLtx0dilugWRJGiQ==/lib/arm64/libnode.so engineDir=/data/data/com.dsh.shell/files/engine-913c1b5777642827 dshHome=/
+data/user/0/com.dsh.shell/files/dsh-home bridgeFd=180
+12-24 05:32:09.086  8762  8875 I ControlChannel: control: ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/f
+iles/engine-913c1b5777642827/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+12-24 05:32:09.110  2816  5483 W InputManager-JNI: Input channel object '323395 Splash Screen com.dsh.shell (client)' w
+as disposed without first being removed with the input manager!
+12-24 05:32:09.271  2816  2842 I WindowStateExtImpl: onSurfaceShowChange show = false mPackageName = com.dsh.shell pare
+ntPkgName = com.dsh.shell
+12-24 05:32:09.281  1510  1510 D OplusLayer: ~Layer() sequence=8914, name=Surface(name=323395 Splash Screen com.dsh.she
+ll)/@0xa9d7793 - animation-leash of window_animation#0 0xb400007b538e7080
+12-24 05:32:09.281  1510  1510 D OplusLayer: ~Layer() sequence=8902, name=323395 Splash Screen com.dsh.shell#0 0xb40000
+7b539b9000
+12-24 05:32:09.283  1510  1510 D OplusLayer: ~Layer() sequence=8903, name=Splash Screen com.dsh.shell#0 0xb400007b85bdb
+440
+12-24 05:32:11.578  8762  8875 I ControlChannel: control: dsh: warning: 1 entry did not activate
+12-24 05:32:11.578  8762  8875 I ControlChannel: control: permission (@deepseek-ai/dsh-permission-presets): pending (wa
+iting for service: shell)
+12-24 05:32:11.579  8762  8875 I ControlChannel: control: dsh web: http://127.0.0.1:43179/?token=JTLNQCCSv6lx0HjR6MUx-0
+NzuIHdk1B2rgoL6pCAdb8
+12-24 05:32:11.582  8762  8875 I EngineService: engine listening http://127.0.0.1:43179 entryUrl=http://127.0.0.1:43179
+/?token=JTLNQCCSv6lx0HjR6MUx-0NzuIHdk1B2rgoL6pCAdb8
+12-24 05:32:11.585  8762  8762 I ShellActivity: engine listening: http://127.0.0.1:43179/?token=JTLNQCCSv6lx0HjR6MUx-0N
+zuIHdk1B2rgoL6pCAdb8
+12-24 05:32:19.030  3703  3703 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.dsh.shell|1|null
+|10301
+12-24 05:32:19.031  3703  3703 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.dsh.shell|1|nu
+ll|10301
+12-24 05:32:19.031  3703  3703 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.dsh.shell|1|nu
+ll|10301
+12-24 05:32:19.032  3703  3856 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.dsh.shell
+12-24 05:32:19.082  3703  3703 D OPSystemUIWLBHelper: sendNotificationAddedBroadcast com.dsh.shell
+12-24 05:32:19.095 24693 24693 D WLBNotificationEntryManager: onNotificationAdded days 20810 pkgName com.dsh.shell
+
+

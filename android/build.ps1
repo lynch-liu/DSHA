@@ -128,6 +128,15 @@ if ($CompletePayload) {
 }
 Copy-Item (Join-Path $RepoRoot 'files\bundles\dsh-mobile') (Join-Path $PayloadSrc 'files\bundles\dsh-mobile') -Recurse -Force
 Copy-Item (Join-Path $RepoRoot 'files\dsh-home') (Join-Path $PayloadSrc 'files\dsh-home') -Recurse -Force
+# t33: capability-bridge plugin into payload (precondition for the device-side
+# capability/list 14-tool registration smoke). An id-less insert patch mounts it
+# into the profile top-level tree (cordis.patch.yml); the package travels with
+# node_modules. Idempotent per build (staging-reuse口径).
+$DevicePluginSrc = Join-Path $RepoRoot 'js\packages\plugin-device'
+$DevicePluginDst = Join-Path $PayloadSrc 'node_modules\@dsh-android\plugin-device'
+if (-not (Test-Path $DevicePluginSrc)) { throw "missing plugin-device source: $DevicePluginSrc" }
+if (Test-Path $DevicePluginDst) { Remove-Item $DevicePluginDst -Recurse -Force }
+Copy-Item $DevicePluginSrc $DevicePluginDst -Recurse -Force
 # Compress-Archive 在 Windows 上写反斜杠条目名（bin\dsh.mjs），设备端 ZipInputStream
 # 会按字面文件名落盘 → 全部平铺成反斜杠文件名，node require 全挂。改用 .NET
 # ZipFile，条目名强制正斜杠（与 T102 engine.zip 口径一致，deflate）。

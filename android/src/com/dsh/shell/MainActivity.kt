@@ -10,8 +10,12 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.webkit.ConsoleMessage
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.webkit.WebChromeClient
 import android.widget.LinearLayout
 import android.widget.TextView
 
@@ -73,11 +77,117 @@ class MainActivity : Activity() {
         webView = WebView(this).apply {
             settings.allowFileAccess = true
             settings.allowContentAccess = true
-            webViewClient = WebViewClient()
+            // t33 根因（设备实测）：脚本元素从未执行（内联/外部均不跑，eval/fetch 正常）
+            // ——javaScriptEnabled 未显式开启。显式打开，data: URL 探针证实修复口径。
+            settings.javaScriptEnabled = true
         }
         root.addView(status)
         root.addView(webView)
         setContentView(root)
+        // t33：dev/local 构建口径开启 WebView CDP 调试（真机验证 plugin bundle 加载）。
+        WebView.setWebContentsDebuggingEnabled(true)
+        // t33：WebView 侧 CSP 放行 loopback 多源（壳层可控，dev/local 构建口径）。
+        // t32 补跑 BLOCKED 根因：plugin bundle 以多源 URL（localhost/127.0.0.1/多端口）
+        // 加载，不满足 WebView 侧 script-src，SPA 未挂载、14 工具注册不可验证。
+        // 引擎响应头 csp=null、SPA 静态 index 无 CSP meta——壳层在主文档响应注入
+        // permissive CSP meta：script-src/connect-src 放行 loopback 多源。
+        webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView?,
+                request: WebResourceRequest,
+            ): WebResourceResponse? {
+                if (!request.isForMainFrame) return super.shouldInterceptRequest(view, request)
+                Log.i(TAG, "CSP intercept: main-frame ${request.url}")
+                // 1) 先走 super（命中缓存/已缓冲响应时直接拿到 body）
+                var body: String? = null
+                var contentType: String? = null
+                var resp: WebResourceResponse? = super.shouldInterceptRequest(view, request)
+                if (resp != null) {
+                    body = resp.data?.use { it.bufferedReader().use { r -> r.readText() } }
+                    contentType = resp.responseHeaders?.get("Content-Type")
+                }
+                // 2) super 返回 null（WebView 自行发请求——token URL 主文档即此路径）：
+                //    自取 URL，patch 后回造响应，否则 CSP 注入永远落不了地。
+                //    引擎 token 流：GET /?token=.. → 303 + Set-Cookie → ./（需带 Cookie），
+                //    HttpURLConnection 不带 cookie store，须手动两步（t33 设备实测）。
+                if (body.isNullOrEmpty() && resp == null) {
+                    var fetched = false
+                    for (attempt in 1..3) {
+                        try {
+                            val base = java.net.URL(request.url.toString())
+                            var conn = base.openConnection() as java.net.HttpURLConnection
+                            conn.connectTimeout = 5000
+                            conn.readTimeout = 10_000
+                            conn.instanceFollowRedirects = false
+                            conn.setRequestProperty("Accept", "text/html,application/xhtml+xml")
+                            val code = conn.responseCode
+                            var finalCode = code
+                            if (code in 300..399) {
+                                val cookie = conn.getHeaderField("Set-Cookie")?.substringBefore(';')
+                                val location = conn.getHeaderField("Location") ?: "./"
+                                conn.disconnect()
+                                // 拦截回造响应会短路 WebView 原生 303 流——auth cookie 须手动
+                                // 注入 CookieManager，否则后续同源子资源 401。
+                                if (cookie != null) {
+                                    android.webkit.CookieManager.getInstance().setCookie(base.toString(), cookie)
+                                    android.webkit.CookieManager.getInstance().flush()
+                                }
+                                val resolved = java.net.URL(base, location).toString()
+                                conn = java.net.URL(resolved).openConnection() as java.net.HttpURLConnection
+                                conn.connectTimeout = 5000
+                                conn.readTimeout = 10_000
+                                conn.setRequestProperty("Accept", "text/html,application/xhtml+xml")
+                                if (cookie != null) conn.setRequestProperty("Cookie", cookie)
+                                finalCode = conn.responseCode
+                            }
+                            contentType = conn.contentType
+                            body = if (finalCode in 200..299) {
+                                conn.inputStream.bufferedReader().use { it.readText() }
+                            } else {
+                                conn.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
+                            }
+                            conn.disconnect()
+                            fetched = body.isNotEmpty()
+                            if (fetched) break
+                        } catch (e: Exception) {
+                            Log.w(TAG, "CSP self-fetch attempt $attempt failed: ${e.javaClass.simpleName}: ${e.message}")
+                        }
+                        if (attempt < 3) Thread.sleep(500L)
+                    }
+                    if (!fetched) return super.shouldInterceptRequest(view, request)
+                }
+                if (body.isNullOrEmpty()) {
+                    Log.i(TAG, "CSP intercept: empty body for ${request.url}")
+                    return resp
+                }
+                val csp = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self' http://127.0.0.1:* http://localhost:* 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http://127.0.0.1:* http://localhost:*; connect-src 'self' http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:*\">"
+                val patched = if (body.contains("</head>")) {
+                    "${body.substring(0, body.indexOf("</head>"))}$csp</head>${body.substring(body.indexOf("</head>") + 7)}"
+                } else body
+                if (patched == body) {
+                    Log.i(TAG, "CSP intercept: no </head> marker for ${request.url}")
+                    return resp
+                }
+                Log.i(TAG, "CSP meta injected into main document (${patched.length} B)")
+                return WebResourceResponse(
+                    "text/html",
+                    "utf-8",
+                    200,
+                    "OK",
+                    java.util.HashMap<String, String>().apply {
+                        put("Content-Type", contentType ?: "text/html")
+                        put("Content-Security-Policy", csp)
+                    },
+                    patched.byteInputStream(),
+                )
+            }
+        }
+        webView.webChromeClient = object : WebChromeClient() {
+            override fun onConsoleMessage(consoleMessage: ConsoleMessage): Boolean {
+                Log.i(TAG, "console ${consoleMessage.messageLevel()}: ${consoleMessage.message()}")
+                return true
+            }
+        }
         registerReceiver(listenReceiver, IntentFilter(EngineService.ACTION_LISTEN))
     }
 

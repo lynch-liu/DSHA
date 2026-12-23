@@ -1,0 +1,7 @@
+﻿  Current WebView package (name, version): (com.google.android.webview, 159.0.8154.107)
+  WebView package dirty: false
+  Any WebView package installed: true
+  Preferred WebView package (name, version): (com.google.android.webview, 159.0.8154.107)
+  WebView packages:
+    Valid package com.google.android.webview (versionName: 159.0.8154.107, versionCode: 815410703, targetSdkVersion: 37) is  installed/enabled for all users
+

@@ -48,6 +48,7 @@ object EngineInstaller {
         val engineDir = File(filesDir, "engine-$current")
         if (engineDir.isDirectory && File(engineDir, ".installed").isFile) {
             repointSymlink(filesDir, engineDir)
+            seedProfilePatch(filesDir, engineDir)
             return File(filesDir, "engine").canonicalFile
         }
         // current 指向的目录缺失/不完整：重装（幂等，staging 残留先清）
@@ -115,6 +116,7 @@ object EngineInstaller {
             }
             writeCurrent(filesDir, sha16)
             repointSymlink(filesDir, finalDir)
+            seedProfilePatch(filesDir, finalDir)
             gcKeep(filesDir, sha16)
             Log.i(TAG, "installed files/engine/$sha16")
         }
@@ -146,6 +148,46 @@ object EngineInstaller {
         } catch (e: Exception) {
             Log.e(TAG, "symlink engine->${target.name} FAILED: ${e.message}")
         }
+    }
+
+    /**
+     * t33：DSH_HOME 的 profile patch 层必须随载荷走。homeDir() 只在首启迁移一次
+     * （.home-migrated 标记），之后载荷更新不会回灌——实测：payload 的
+     * cordis.patch.yml 更新为 android-device insert 后设备 DSH_HOME 仍是旧 []，
+     * 能力桥从未挂进 profile（"1 entry did not activate" 的真因之一）。
+     * 每次安装后把小文件 patch 幂等重播种到 DSH_HOME（壳层拥有该层，用户数据
+     * 不在此目录；profiles/dsh-mobile/cordis.yml 等仍由 homeDir 首启迁移管理）。
+     */
+    fun seedProfilePatch(filesDir: File, engineDir: File) {
+        runCatching {
+            val src = File(engineDir, "files/dsh-home/profiles/dsh-mobile/cordis.patch.yml")
+            if (!src.isFile) {
+                Log.i(TAG, "payload has no profile patch; nothing to seed")
+                return
+            }
+            val dst = File(File(filesDir, "dsh-home"), "profiles/dsh-mobile/cordis.patch.yml")
+            dst.parentFile?.mkdirs()
+            src.copyTo(dst, overwrite = true)
+            Log.i(TAG, "profile patch seeded -> ${dst.absolutePath}")
+            // t33 实测：patch 挂上的条目按 '@dsh-android/plugin-device' 裸包名导入，
+            // 解析锚在配置目录（DSH_HOME/profiles/dsh-mobile，resolveScope 找
+            // package.json 后以 import.meta.resolve 解析）——该目录没有 node_modules
+            // （桌面 profile 由 pnpm 落 node_modules，设备上没有）→ ModuleNotFoundError。
+            // 补 node_modules 符号链接指回引擎树（不可变、按 sha16 版本化）。
+            seedNodeModulesLink(filesDir, engineDir)
+        }.onFailure { Log.e(TAG, "seed profile patch FAILED: ${it.message}") }
+    }
+
+    private fun seedNodeModulesLink(filesDir: File, engineDir: File) {
+        runCatching {
+            val link = File(File(filesDir, "dsh-home"), "profiles/dsh-mobile/node_modules").toPath()
+            val target = File(engineDir, "node_modules").toPath()
+            if (java.nio.file.Files.exists(link, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                java.nio.file.Files.deleteIfExists(link)
+            }
+            java.nio.file.Files.createSymbolicLink(link, target)
+            Log.i(TAG, "node_modules link seeded -> ${link}")
+        }.onFailure { Log.e(TAG, "seed node_modules link FAILED: ${it.message}") }
     }
 
     /** GC：保留 current + previous 两份，其余 engine-* 清掉。 */
