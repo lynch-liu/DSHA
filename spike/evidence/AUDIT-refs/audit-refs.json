@@ -1,21 +1,24 @@
 {
-    "generatedAt":  "2026-12-23T02:25:11.9889992Z",
+    "generatedAt":  "2026-12-23T02:37:57.7132652Z",
     "filesScanned":  308,
     "pathRefs":  {
-                     "total":  401,
-                     "present":  191,
-                     "crossTree":  15,
                      "pseudo":  134,
-                     "missing":  61
+                     "crossTree":  20,
+                     "missing":  59,
+                     "total":  405,
+                     "present":  192
                  },
     "hashClaims":  {
-                       "total":  25,
-                       "pass":  21,
-                       "fail":  4
+                       "nonRepo":  6,
+                       "pass":  19,
+                       "repoChecked":  19,
+                       "fail":  0,
+                       "total":  25
                    },
     "lineClaims":  {
-                       "total":  51,
-                       "fail":  35
+                       "numericFail":  15,
+                       "sectionD":  1,
+                       "numeric":  54
                    },
     "missing":  [
                     {
@@ -114,10 +117,8 @@
                     {
                         "ref":  "base/cordis.patch.yml",
                         "sites":  [
-                                      "files/bundles/dsh-mobile/cordis.patch.yml:8",
                                       "spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:6",
-                                      "spike/evidence/S-3-prep/README.md:84",
-                                      "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:8"
+                                      "spike/evidence/S-3-prep/README.md:84"
                                   ],
                         "type":  "B",
                         "prio":  "P2",
@@ -452,31 +453,10 @@
                         "fix":  "register"
                     },
                     {
-                        "ref":  "presets/cordis.patch.yml",
-                        "sites":  [
-                                      "spike/evidence/S-3-prep/README.md:67"
-                                  ],
-                        "type":  "B",
-                        "prio":  "P2",
-                        "owner":  "T101/T102 (path qualification)",
-                        "fix":  "qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous"
-                    },
-                    {
-                        "ref":  "presets/ptc.patch.yml",
-                        "sites":  [
-                                      "spike/evidence/S-3-prep/README.md:67"
-                                  ],
-                        "type":  "B",
-                        "prio":  "P2",
-                        "owner":  "T101/T102 (path qualification)",
-                        "fix":  "qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous"
-                    },
-                    {
                         "ref":  "presets/standard.patch.yml",
                         "sites":  [
                                       "files/bundles/dsh-mobile/cordis.patch.yml:55",
                                       "spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:53",
-                                      "spike/evidence/S-3-prep/README.md:67",
                                       "spike/evidence/S-3-prep/README.md:84",
                                       "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:55"
                                   ],
@@ -735,8 +715,10 @@
                       {
                           "ref":  "dsh-src/packages/bundle/base/cordis.patch.yml",
                           "sites":  [
+                                        "files/bundles/dsh-mobile/cordis.patch.yml:8",
                                         "spike/evidence/S-3-prep/README.md:7",
-                                        "spike/evidence/S-3-prep/README.md:9"
+                                        "spike/evidence/S-3-prep/README.md:9",
+                                        "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:8"
                                     ]
                       },
                       {
@@ -748,9 +730,42 @@
                                     ]
                       },
                       {
+                          "ref":  "dsh-src/packages/bundle/web-app/cua.patch.yml",
+                          "sites":  [
+                                        "spike/evidence/S-3-prep/README.md:140",
+                                        "spike/evidence/T101-prep/README.md:48"
+                                    ]
+                      },
+                      {
                           "ref":  "dsh-src/packages/bundle/web-app/package.json",
                           "sites":  [
                                         "spike/evidence/S-3-prep/README.md:9"
+                                    ]
+                      },
+                      {
+                          "ref":  "dsh-src/packages/bundle/web-app/presets/chat.patch.yml",
+                          "sites":  [
+                                        "spike/evidence/T101-prep/README.md:73"
+                                    ]
+                      },
+                      {
+                          "ref":  "dsh-src/packages/bundle/web-app/presets/cordis.patch.yml",
+                          "sites":  [
+                                        "spike/evidence/S-3-prep/README.md:106",
+                                        "spike/evidence/S-3-prep/README.md:67"
+                                    ]
+                      },
+                      {
+                          "ref":  "dsh-src/packages/bundle/web-app/presets/ptc.patch.yml",
+                          "sites":  [
+                                        "spike/evidence/S-3-prep/README.md:106",
+                                        "spike/evidence/S-3-prep/README.md:67"
+                                    ]
+                      },
+                      {
+                          "ref":  "dsh-src/packages/bundle/web-app/presets/standard.patch.yml",
+                          "sites":  [
+                                        "spike/evidence/S-3-prep/README.md:67"
                                     ]
                       },
                       {
@@ -1721,11 +1736,6 @@
                             "type":  "PASS"
                         },
                         {
-                            "hash":  "7599293267e61ce67423f87848ff8219da09258b",
-                            "from":  "spike/evidence/EMU-1/README.md:59",
-                            "type":  "FAIL"
-                        },
-                        {
                             "hash":  "78c846d",
                             "from":  "spike/evidence/EMU-1/README.md:314",
                             "type":  "PASS"
@@ -1746,34 +1756,9 @@
                             "type":  "PASS"
                         },
                         {
-                            "hash":  "1e0e26a",
-                            "from":  "spike/evidence/S-2-EMU/README.md:7",
-                            "type":  "PASS"
-                        },
-                        {
-                            "hash":  "9fc18f3",
-                            "from":  "spike/evidence/S-2-EMU/README.md:7",
-                            "type":  "PASS"
-                        },
-                        {
                             "hash":  "9f1f000",
                             "from":  "spike/evidence/S-2-EMU/README.md:163",
                             "type":  "PASS"
-                        },
-                        {
-                            "hash":  "e63cab040c09d43ceef8cb35508c40044614e906",
-                            "from":  "spike/evidence/T001/README.md:10",
-                            "type":  "FAIL"
-                        },
-                        {
-                            "hash":  "e63cab040c09d43ceef8cb35508c40044614e906",
-                            "from":  "spike/evidence/T001-L/README.md:52",
-                            "type":  "FAIL"
-                        },
-                        {
-                            "hash":  "e63cab040c09d43ceef8cb35508c40044614e906",
-                            "from":  "spike/evidence/T001-L/README.md:52",
-                            "type":  "FAIL"
                         },
                         {
                             "hash":  "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
@@ -1781,218 +1766,50 @@
                             "type":  "PASS"
                         }
                     ],
+    "nonRepoHash":  [
+                        {
+                            "hash":  "7599293267e61ce67423f87848ff8219da09258b",
+                            "from":  "spike/evidence/EMU-1/README.md:59",
+                            "htype":  "checksum"
+                        },
+                        {
+                            "hash":  "1e0e26a",
+                            "from":  "spike/evidence/S-2-EMU/README.md:7",
+                            "htype":  "upstream"
+                        },
+                        {
+                            "hash":  "9fc18f3",
+                            "from":  "spike/evidence/S-2-EMU/README.md:7",
+                            "htype":  "upstream"
+                        },
+                        {
+                            "hash":  "e63cab040c09d43ceef8cb35508c40044614e906",
+                            "from":  "spike/evidence/T001/README.md:10",
+                            "htype":  "upstream"
+                        },
+                        {
+                            "hash":  "e63cab040c09d43ceef8cb35508c40044614e906",
+                            "from":  "spike/evidence/T001-L/README.md:52",
+                            "htype":  "upstream"
+                        },
+                        {
+                            "hash":  "e63cab040c09d43ceef8cb35508c40044614e906",
+                            "from":  "spike/evidence/T001-L/README.md:52",
+                            "htype":  "upstream"
+                        }
+                    ],
+    "secClaims":  [
+                      {
+                          "claim":  "docs/ENGINE-CONTRACT.md§2",
+                          "sites":  [
+                                        "docs/PRD-DSH-WebUI-Android.md:684"
+                                    ]
+                      }
+                  ],
     "lineResults":  [
                         {
-                            "claim":  "account.md§3",
-                            "sec":  true,
-                            "sites":  [
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:15"
-                                      ],
-                            "repo":  true,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "account.md§4",
-                            "sec":  true,
-                            "sites":  [
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:17"
-                                      ],
-                            "repo":  true,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "build-libnode.sh:29",
-                            "sec":  false,
-                            "sites":  [
-                                          "docs/M1-readiness.md:344",
-                                          "docs/PRD-DSH-WebUI-Android.md:291"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "cdp.mjs:99",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/S-1/webview-smoke/README.md:81"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "chat.patch.yml:10",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/T101-prep/README.md:73"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "cordis.patch.yml:1",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/S-3-prep/README.md:7",
-                                          "spike/evidence/T101-prep/README.md:29"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "cordis.patch.yml:155",
-                            "sec":  false,
-                            "sites":  [
-                                          "docs/M1-readiness.md:369"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "cordis.patch.yml:216",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/S-3-prep/README.md:76"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "cordis.patch.yml:25",
-                            "sec":  false,
-                            "sites":  [
-                                          "docs/M1-readiness.md:370",
-                                          "docs/RUNBOOK-device.md:241"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "cordis.patch.yml:250",
-                            "sec":  false,
-                            "sites":  [
-                                          "docs/M1-readiness.md:368",
-                                          "docs/RUNBOOK-device.md:242"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "cordis.patch.yml:38",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/S-3-prep/README.md:106",
-                                          "spike/evidence/S-3-prep/README.md:67"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "cua.patch.yml:3",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/S-3-prep/README.md:140"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "cua.patch.yml:5",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/T101-prep/README.md:48"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "dist-payload-plan.md:344",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:13"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "dist-payload-plan.md:345",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:14"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "dist-payload-plan.md:50",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/T101-prep/README.md:79"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "dist-payload-plan.md§11",
-                            "sec":  true,
-                            "sites":  [
-                                          "spike/evidence/T103-size-accounting/README.md:59",
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:29"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "ENGINE-CONTRACT.md§2",
-                            "sec":  true,
-                            "sites":  [
-                                          "docs/PRD-DSH-WebUI-Android.md:684"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "index.js:31",
-                            "sec":  false,
-                            "sites":  [
-                                          "docs/PRD-DSH-WebUI-Android.md:691"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "index.js:78",
-                            "sec":  false,
-                            "sites":  [
-                                          "docs/PRD-DSH-WebUI-Android.md:55",
-                                          "docs/PRD-DSH-WebUI-Android.md:690",
-                                          "spike/evidence/S-1-recon-0.3.0-rc.4.md:9"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "index-C_bn-9UN.js:84",
-                            "sec":  false,
+                            "claim":  "assets/index-C_bn-9UN.js:84",
+                            "sec":  null,
                             "sites":  [
                                           "spike/evidence/S-1/webview-smoke/README.md:51"
                                       ],
@@ -2001,11 +1818,295 @@
                             "lineOk":  true
                         },
                         {
-                            "claim":  "package.json:43",
-                            "sec":  false,
+                            "claim":  "attachment-local/package.json:43",
+                            "sec":  null,
                             "sites":  [
-                                          "docs/M1-readiness.md:369",
                                           "docs/RUNBOOK-device.md:243"
+                                      ],
+                            "repo":  false,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "bundle/web-app/lib/index.js:31",
+                            "sec":  null,
+                            "sites":  [
+                                          "docs/PRD-DSH-WebUI-Android.md:691"
+                                      ],
+                            "repo":  false,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "bundle/web-app/lib/index.js:78",
+                            "sec":  null,
+                            "sites":  [
+                                          "docs/PRD-DSH-WebUI-Android.md:690"
+                                      ],
+                            "repo":  false,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "cdp.mjs:99",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/S-1/webview-smoke/README.md:81"
+                                      ],
+                            "repo":  false,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "cordis.patch.yml:155",
+                            "sec":  null,
+                            "sites":  [
+                                          "docs/M1-readiness.md:369"
+                                      ],
+                            "repo":  false,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "docs/PRD-DSH-WebUI-Android.md:110",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:75"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "docs/PRD-DSH-WebUI-Android.md:112",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:72"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "docs/PRD-DSH-WebUI-Android.md:199",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:79"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "docs/PRD-DSH-WebUI-Android.md:374",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:76"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "docs/PRD-DSH-WebUI-Android.md:576",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:73",
+                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:77"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "docs/PRD-DSH-WebUI-Android.md:577",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:78"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "docs/RUNBOOK-device.md:110",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:79"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "docs/RUNBOOK-device.md:367",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:201"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "docs/RUNBOOK-device.md:65",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:79",
+                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:80"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "dsh-src/packages/bundle/base/cordis.patch.yml:1",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/S-3-prep/README.md:7"
+                                      ],
+                            "repo":  false,
+                            "dsh":  true,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "dsh-src/packages/bundle/web-app/cordis.patch.yml:1",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/S-3-prep/README.md:7"
+                                      ],
+                            "repo":  false,
+                            "dsh":  true,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "dsh-src/packages/bundle/web-app/cua.patch.yml:3",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/S-3-prep/README.md:140"
+                                      ],
+                            "repo":  false,
+                            "dsh":  true,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "dsh-src/packages/bundle/web-app/cua.patch.yml:5",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/T101-prep/README.md:48"
+                                      ],
+                            "repo":  false,
+                            "dsh":  true,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "dsh-src/packages/bundle/web-app/presets/chat.patch.yml:10",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/T101-prep/README.md:73"
+                                      ],
+                            "repo":  false,
+                            "dsh":  true,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "dsh-src/packages/bundle/web-app/presets/cordis.patch.yml:38",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/S-3-prep/README.md:106",
+                                          "spike/evidence/S-3-prep/README.md:67"
+                                      ],
+                            "repo":  false,
+                            "dsh":  true,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "dsh-src/packages/bundle/web-app/presets/ptc.patch.yml:35",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/S-3-prep/README.md:106",
+                                          "spike/evidence/S-3-prep/README.md:67"
+                                      ],
+                            "repo":  false,
+                            "dsh":  true,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "dsh-src/packages/bundle/web-app/presets/standard.patch.yml:37",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/S-3-prep/README.md:67"
+                                      ],
+                            "repo":  false,
+                            "dsh":  true,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "dsh-web-app/lib/index.js:78",
+                            "sec":  null,
+                            "sites":  [
+                                          "docs/PRD-DSH-WebUI-Android.md:55"
+                                      ],
+                            "repo":  false,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "engine/build-libnode.sh:29",
+                            "sec":  null,
+                            "sites":  [
+                                          "docs/M1-readiness.md:344",
+                                          "docs/PRD-DSH-WebUI-Android.md:291"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "engine/dist-payload-plan.md:344",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/T103-size-accounting/U-3-decision.md:13"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "engine/dist-payload-plan.md:345",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/T103-size-accounting/U-3-decision.md:14"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "engine/dist-payload-plan.md:50",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/T101-prep/README.md:79"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "lib/index.js:78",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/S-1-recon-0.3.0-rc.4.md:9"
+                                      ],
+                            "repo":  false,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "package.json:43",
+                            "sec":  null,
+                            "sites":  [
+                                          "docs/M1-readiness.md:369"
                                       ],
                             "repo":  false,
                             "dsh":  true,
@@ -2013,10 +2114,70 @@
                         },
                         {
                             "claim":  "package.json:58",
-                            "sec":  false,
+                            "sec":  null,
                             "sites":  [
                                           "docs/M1-readiness.md:368",
-                                          "docs/RUNBOOK-device.md:242",
+                                          "docs/RUNBOOK-device.md:242"
+                                      ],
+                            "repo":  false,
+                            "dsh":  true,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "packages/bundle/base/cordis.patch.yml:1",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/T101-prep/README.md:29"
+                                      ],
+                            "repo":  false,
+                            "dsh":  true,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "packages/bundle/base/cordis.patch.yml:216",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/S-3-prep/README.md:76"
+                                      ],
+                            "repo":  false,
+                            "dsh":  true,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "packages/bundle/base/cordis.patch.yml:250",
+                            "sec":  null,
+                            "sites":  [
+                                          "docs/M1-readiness.md:368",
+                                          "docs/RUNBOOK-device.md:242"
+                                      ],
+                            "repo":  false,
+                            "dsh":  true,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "packages/host/directory-picker/README.md:32",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/S-3-prep/README.md:100"
+                                      ],
+                            "repo":  false,
+                            "dsh":  true,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "packages/shell/bash-sandbox/README.md:86",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/S-3-prep/README.md:97"
+                                      ],
+                            "repo":  false,
+                            "dsh":  true,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "packages/subprocess/subprocess-local/package.json:58",
+                            "sec":  null,
+                            "sites":  [
                                           "spike/evidence/S-3-prep/README.md:49"
                                       ],
                             "repo":  false,
@@ -2024,122 +2185,18 @@
                             "lineOk":  true
                         },
                         {
-                            "claim":  "package.json:81",
-                            "sec":  false,
+                            "claim":  "pwsh-sandbox/README.md:32",
+                            "sec":  null,
                             "sites":  [
-                                          "docs/M1-readiness.md:369",
-                                          "docs/RUNBOOK-device.md:243"
-                                      ],
-                            "repo":  false,
-                            "dsh":  true,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "PRD-DSH-WebUI-Android.md:110",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:75"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "PRD-DSH-WebUI-Android.md:112",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:72"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "PRD-DSH-WebUI-Android.md:199",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:79"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "PRD-DSH-WebUI-Android.md:374",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:76"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "PRD-DSH-WebUI-Android.md:576",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:73",
-                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:77"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "PRD-DSH-WebUI-Android.md:577",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:78"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "ptc.patch.yml:35",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/S-3-prep/README.md:106",
-                                          "spike/evidence/S-3-prep/README.md:67"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "README.md:17",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:78"
-                                      ],
-                            "repo":  true,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "README.md:19",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:77"
-                                      ],
-                            "repo":  true,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "README.md:32",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/S-3-prep/README.md:100",
                                           "spike/evidence/S-3-prep/README.md:97"
                                       ],
-                            "repo":  true,
+                            "repo":  false,
                             "dsh":  false,
                             "lineOk":  true
                         },
                         {
                             "claim":  "README.md:33",
-                            "sec":  false,
+                            "sec":  null,
                             "sites":  [
                                           "spike/evidence/T103-size-accounting/U-3-decision.md:19"
                                       ],
@@ -2149,7 +2206,7 @@
                         },
                         {
                             "claim":  "README.md:43",
-                            "sec":  false,
+                            "sec":  null,
                             "sites":  [
                                           "spike/evidence/T103-size-accounting/U-3-decision.md:13",
                                           "spike/evidence/T103-size-accounting/U-3-decision.md:17"
@@ -2160,7 +2217,7 @@
                         },
                         {
                             "claim":  "README.md:47",
-                            "sec":  false,
+                            "sec":  null,
                             "sites":  [
                                           "spike/evidence/T103-size-accounting/U-3-decision.md:13"
                                       ],
@@ -2170,7 +2227,7 @@
                         },
                         {
                             "claim":  "README.md:48",
-                            "sec":  false,
+                            "sec":  null,
                             "sites":  [
                                           "spike/evidence/T103-size-accounting/U-3-decision.md:14"
                                       ],
@@ -2180,7 +2237,7 @@
                         },
                         {
                             "claim":  "README.md:55",
-                            "sec":  false,
+                            "sec":  null,
                             "sites":  [
                                           "spike/evidence/T103-size-accounting/U-3-decision.md:27"
                                       ],
@@ -2190,7 +2247,7 @@
                         },
                         {
                             "claim":  "README.md:56",
-                            "sec":  false,
+                            "sec":  null,
                             "sites":  [
                                           "spike/evidence/T103-size-accounting/U-3-decision.md:26"
                                       ],
@@ -2200,7 +2257,7 @@
                         },
                         {
                             "claim":  "README.md:57",
-                            "sec":  false,
+                            "sec":  null,
                             "sites":  [
                                           "spike/evidence/T103-size-accounting/U-3-decision.md:28"
                                       ],
@@ -2209,28 +2266,8 @@
                             "lineOk":  true
                         },
                         {
-                            "claim":  "README.md:86",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/S-3-prep/README.md:97"
-                                      ],
-                            "repo":  true,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "RUNBOOK-device.md:110",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:79"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
                             "claim":  "RUNBOOK-device.md:280",
-                            "sec":  false,
+                            "sec":  null,
                             "sites":  [
                                           "spike/evidence/R4-RUNNER/acceptance-checklist.md:206"
                                       ],
@@ -2240,7 +2277,7 @@
                         },
                         {
                             "claim":  "RUNBOOK-device.md:322",
-                            "sec":  false,
+                            "sec":  null,
                             "sites":  [
                                           "spike/evidence/R4-RUNNER/acceptance-checklist.md:271"
                                       ],
@@ -2249,18 +2286,8 @@
                             "lineOk":  true
                         },
                         {
-                            "claim":  "RUNBOOK-device.md:367",
-                            "sec":  false,
-                            "sites":  [
-                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:201"
-                                      ],
-                            "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
                             "claim":  "RUNBOOK-device.md:403",
-                            "sec":  false,
+                            "sec":  null,
                             "sites":  [
                                           "spike/evidence/R4-RUNNER/acceptance-checklist.md:202"
                                       ],
@@ -2270,7 +2297,7 @@
                         },
                         {
                             "claim":  "RUNBOOK-device.md:468",
-                            "sec":  false,
+                            "sec":  null,
                             "sites":  [
                                           "spike/evidence/R4-RUNNER/acceptance-checklist.md:275"
                                       ],
@@ -2279,31 +2306,52 @@
                             "lineOk":  true
                         },
                         {
-                            "claim":  "RUNBOOK-device.md:65",
-                            "sec":  false,
+                            "claim":  "spike/evidence/S-6/README.md:17",
+                            "sec":  null,
                             "sites":  [
-                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:79",
-                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:80"
+                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:78"
                                       ],
-                            "repo":  false,
+                            "repo":  true,
                             "dsh":  false,
                             "lineOk":  true
                         },
                         {
-                            "claim":  "S-2-bionic-engine.md:29",
-                            "sec":  false,
+                            "claim":  "spike/evidence/S-6/README.md:19",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/R4-RUNNER/acceptance-checklist.md:77"
+                                      ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "spike/S-2-bionic-engine.md:29",
+                            "sec":  null,
                             "sites":  [
                                           "spike/evidence/R4-RUNNER/acceptance-checklist.md:74"
                                       ],
+                            "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "spill-policy/package.json:81",
+                            "sec":  null,
+                            "sites":  [
+                                          "docs/M1-readiness.md:369",
+                                          "docs/RUNBOOK-device.md:243"
+                                      ],
                             "repo":  false,
                             "dsh":  false,
                             "lineOk":  true
                         },
                         {
-                            "claim":  "standard.patch.yml:37",
-                            "sec":  false,
+                            "claim":  "web-app/cordis.patch.yml:25",
+                            "sec":  null,
                             "sites":  [
-                                          "spike/evidence/S-3-prep/README.md:67"
+                                          "docs/M1-readiness.md:370",
+                                          "docs/RUNBOOK-device.md:241"
                                       ],
                             "repo":  false,
                             "dsh":  false,

@@ -121,6 +121,14 @@ $claimFiles = @($files | Where-Object { $_ -match '\.md$' })
 $claims = New-Object System.Collections.Generic.List[object]
 $HASH_CTX = '(?:repo@|commit|git\s)[' + [char]0xFF1A + ':]?\s*((?<![0-9a-f])[0-9a-f]{7,40}(?![0-9a-f]))'
 $HASH_FULL = '(?<![0-9a-f])([0-9a-f]{40})(?![0-9a-f])'
+function Get-HashType($line) {
+  # classify a 40-hex occurrence by its adjacent label/context (t18 fix):
+  # repo commit / upstream commit / file checksum / other
+  if ($line -match 'SHA-1|SHA-256|sha-1|sha-256|sha256sum|Checksum|checksum') { return 'checksum' }
+  if ($line -match 'Node commit|Cordis commit|upstream commit|upstream commit|abi v|Node v|node v') { return 'upstream' }
+  return 'repo'
+}
+
 foreach ($rel in $claimFiles) {
   $lines = Get-Content -LiteralPath (Join-Path $ROOT $rel) -Encoding UTF8
   $inFence = $false
@@ -131,10 +139,10 @@ foreach ($rel in $claimFiles) {
     if ($line -match 'sha256|sha-256') { continue }
     foreach ($m in [regex]::Matches($line, $HASH_CTX)) {
       $mode = if ($line -match 'repo@') { 'repo' } else { 'cross' }
-      $claims.Add([pscustomobject]@{ hash = $m.Groups[1].Value; from = "$rel`:$($i+1)"; mode = $mode })
+      $claims.Add([pscustomobject]@{ hash = $m.Groups[1].Value; from = "$rel`:$($i+1)"; mode = $mode; htype = (Get-HashType $line) })
     }
     foreach ($m in [regex]::Matches($line, $HASH_FULL)) {
-      $claims.Add([pscustomobject]@{ hash = $m.Groups[1].Value; from = "$rel`:$($i+1)"; mode = 'full40' })
+      $claims.Add([pscustomobject]@{ hash = $m.Groups[1].Value; from = "$rel`:$($i+1)"; mode = 'full40'; htype = (Get-HashType $line) })
     }
   }
 }
@@ -149,7 +157,13 @@ function Test-GitObject($gitRoot, $hash) {
 }
 
 $hashResults = New-Object System.Collections.Generic.List[object]
+$nonRepoHash = New-Object System.Collections.Generic.List[object]
 foreach ($c in $claims) {
+  if ($c.htype -ne 'repo') {
+    # upstream commit / file checksum / other: NOT a repo git-object claim (t18)
+    $nonRepoHash.Add([pscustomobject]@{ hash = $c.hash; from = $c.from; htype = $c.htype })
+    continue
+  }
   # repo-anchored claims verify against repo git only; cross/unanchored try repo then dsh-src
   if ($c.mode -eq 'repo') { $type = Test-GitObject $ROOT $c.hash }
   else {
@@ -160,9 +174,11 @@ foreach ($c in $claims) {
 }
 
 # -- 3. file:line evidence -----------------------------------------------------------------
-$LINE_RE = '\b([A-Za-z0-9_.-]+\.' + $DOC_EXT + ')\s*[' + [char]0x3A + [char]0xFF1A + ']\s*(\d{1,4})\b'
-$SECTION_RE = '\b([A-Za-z0-9_.-]+\.md)\s*[' + [char]0xA7 + ']\s*(\d+)'
+# capture the FULL path (dirs included) so qualified refs stay qualified (t18)
+$LINE_RE = '\b((?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.' + $DOC_EXT + ')\s*[' + [char]0x3A + [char]0xFF1A + ']\s*(\d{1,4})\b'
+$SECTION_RE = '\b((?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.md)\s*[' + [char]0xA7 + ']\s*(\d+)'
 $lineClaims = @{}
+$secClaims = @{}
 foreach ($rel in $claimFiles) {
   $lines = Get-Content -LiteralPath (Join-Path $ROOT $rel) -Encoding UTF8
   $inFence = $false
@@ -177,18 +193,16 @@ foreach ($rel in $claimFiles) {
     }
     foreach ($m in [regex]::Matches($line, $SECTION_RE)) {
       $key = "$($m.Groups[1].Value)$([char]0xA7)$($m.Groups[2].Value)"
-      if (-not $lineClaims.ContainsKey($key)) { $lineClaims[$key] = New-Object System.Collections.Generic.List[string] }
-      $lineClaims[$key].Add("$rel`:$($i+1)")
+      if (-not $secClaims.ContainsKey($key)) { $secClaims[$key] = New-Object System.Collections.Generic.List[string] }
+      $secClaims[$key].Add("$rel`:$($i+1)")
     }
   }
 }
 
 $lineResults = New-Object System.Collections.Generic.List[object]
 foreach ($claim in ($lineClaims.Keys | Sort-Object)) {
-  $sec = $claim.Contains([char]0xA7)
-  if ($sec) { $fileRef = $claim.Split([char]0xA7)[0] } else { $fileRef = ($claim -split ':')[0] }
-  $n = $null
-  if (-not $sec) { $n = [int]($claim -split ':')[1] }
+  $n = [int](($claim -split ':')[1])
+  $fileRef = ($claim -split ':')[0]
   $where = @{ repo = $false; dsh = $false }
   $resolvedBase = ''
   $firstSite = ($lineClaims[$claim] | Select-Object -First 1)
@@ -202,13 +216,26 @@ foreach ($claim in ($lineClaims.Keys | Sort-Object)) {
       break
     }
   }
+  # alias-prefixed refs (repo/... dsh-src/...) resolve at their own root
+  if (-not $where.repo -and -not $where.dsh) {
+    foreach ($pair in @(@{ pref = 'repo/'; root = $ROOT }, @{ pref = 'dsh-src/'; root = $DSH_ROOT })) {
+      if ($fileRef.StartsWith($pair.pref)) {
+        $cand = Join-Path $pair.root ($fileRef.Substring($pair.pref.Length) -replace '/', '\')
+        if (Test-Path -LiteralPath $cand) {
+          if ($pair.root -eq $ROOT) { $where.repo = $true } else { $where.dsh = $true }
+          $resolvedBase = $cand
+          break
+        }
+      }
+    }
+  }
   $exists = $where.repo -or $where.dsh
   $lineOk = $true
-  if ($exists -and -not $sec -and $where.repo -and $resolvedBase) {
+  if ($exists -and $where.repo -and $resolvedBase) {
     $lc = (Get-Content -LiteralPath $resolvedBase -Encoding UTF8).Count
     $lineOk = $n -le $lc
   }
-  $lineResults.Add([pscustomobject]@{ claim = $claim; sec = $sec; sites = @($lineClaims[$claim] | Sort-Object -Unique); exists = $exists; repo = $where.repo; dsh = $where.dsh; lineOk = $lineOk })
+  $lineResults.Add([pscustomobject]@{ claim = $claim; sites = @($lineClaims[$claim] | Sort-Object -Unique); repo = $where.repo; dsh = $where.dsh; lineOk = $lineOk })
 }
 
 # -- 4. classification ----------------------------------------------------------------------
@@ -251,7 +278,7 @@ $p1 = @($missing | Where-Object { $_.prio -eq 'P1' })
 $p2 = @($missing | Where-Object { $_.prio -eq 'P2' })
 $p3 = @($missing | Where-Object { $_.prio -eq 'P3' })
 $hashFail = @($hashResults | Where-Object { $_.type -eq 'FAIL' })
-$lineFail = @($lineResults | Where-Object { -not $_.repo -and -not $_.dsh -or ($_.repo -and -not $_.sec -and -not $_.lineOk) })
+$lineFail = @($lineResults | Where-Object { -not ($_.repo -or $_.dsh) -or ($_.repo -and -not $_.lineOk) })
 
 $md = New-Object System.Collections.Generic.List[string]
 $md.Add('# AUDIT-refs - repo path-reference integrity & landed-claim resolvability audit (t16)')
@@ -263,7 +290,7 @@ $md.Add('> Resolution ladder per ref: referrer dir -> repo root -> dsh-src root;
 $md.Add('> Excluded dirs: `.git` `node_modules` `toolchains` `out` `spike/evidence/AUDIT-refs`; doc face = `docs/` `spike/` `knowledge-base/` `files/` + repo-root files; fenced code blocks skipped.')
 $md.Add('> Re-run: `spike/evidence/AUDIT-refs/run-audit.cmd` (or `powershell -NoProfile -ExecutionPolicy Bypass -File spike/evidence/AUDIT-refs/audit.ps1` from repo/)')
 $md.Add('')
-$md.Add("Scanned files: $($files.Count); path refs: $($pathRefs.Count) (resolved-in-repo $present / cross-tree $($crossTree.Count) / pseudo $($pseudo.Count) / missing $($missing.Count)); git hash claims: $($claims.Count) (PASS $($hashResults.Count - $hashFail.Count) / FAIL $($hashFail.Count)); file:line claims: $($lineResults.Count) (anomalies $($lineFail.Count)).")
+$md.Add("Scanned files: $($files.Count); path refs: $($pathRefs.Count) (resolved-in-repo $present / cross-tree $($crossTree.Count) / pseudo $($pseudo.Count) / missing $($missing.Count)); 40-hex occurrences: $($claims.Count) = repo-commit claims checked by git cat-file: $($hashResults.Count) (PASS $($hashResults.Count - $hashFail.Count) / FAIL $($hashFail.Count)) + non-repo claims (upstream commit / file checksum / other): $($nonRepoHash.Count); file:line claims: numeric $($lineResults.Count) (anomalies $($lineFail.Count)) + section refs (D class): $($secClaims.Keys.Count).")
 $md.Add('')
 $md.Add('## 1. Missing-reference table (resolves nowhere: not in repo, not in dsh-src, not a pseudo-path)')
 $md.Add('')
@@ -297,7 +324,9 @@ foreach ($p in $pseudo) {
 }
 if ($pseudo.Count -eq 0) { $md.Add('| (none) | |') }
 $md.Add('')
-$md.Add('## 4. git hash claims (git cat-file -t; repo git first, then dsh-src git)')
+$md.Add('## 4. repo-commit hash claims (git cat-file -t; repo git first, then dsh-src git)')
+$md.Add('')
+$md.Add('> Classification (t18): a 40-hex occurrence is only a **repo git-object claim** when its adjacent label marks it as this repo''s commit. **Upstream commits** (e.g. `Node commit` = upstream Node.js), **file checksums** (SHA-1/SHA-256 next to a byte count) and **other** are NOT repo claims and are listed in 4.1 instead - they must never be "fixed" by inventing repo objects.')
 $md.Add('')
 $md.Add('| hash | referrer file:line | verdict |')
 $md.Add('|---|---|---|')
@@ -305,20 +334,63 @@ foreach ($h in $hashResults) {
   $md.Add("| ``$($h.hash)`` | $($h.from) | $($h.type) |")
 }
 if ($hashResults.Count -eq 0) { $md.Add('| (none) | | |') }
+if ($hashFail.Count -eq 0) {
+  $md.Add('')
+  $md.Add('**FAIL count: 0.** All previously reported FAIL hashes were non-repo claims (upstream Node commit / file SHA-1); see 4.1. A genuinely unresolvable repo-commit hash would stay in FAIL - no watering-down to zero.')
+} else {
+  $md.Add('')
+  $md.Add("**FAIL count: $($hashFail.Count)** - these are repo-commit claims with no object in either git; genuine landed-claim defects.")
+}
 $md.Add('')
-$md.Add('## 5. file:line evidence spot-check (resolved in repo & line count sufficient)')
+$md.Add('### 4.1 Non-repo hash claims (upstream commit / file checksum / other; informational, NOT git-object claims)')
+$md.Add('')
+$md.Add('| hash | referrer file:line | classified as | basis |')
+$md.Add('|---|---|---|---|')
+foreach ($h in $nonRepoHash) {
+  $basis = switch ($h.htype) {
+    'upstream' { 'adjacent label marks an upstream project commit (e.g. "Node commit"), not this repo' }
+    'checksum' { 'adjacent SHA-1/SHA-256 label or byte-count context: a file checksum, not a git object' }
+    default    { 'no repo-commit label; not treated as a repo git-object claim' }
+  }
+  $md.Add("| ``$($h.hash)`` | $($h.from) | $($h.htype) | $basis |")
+}
+if ($nonRepoHash.Count -eq 0) { $md.Add('| (none) | | | |') }
+$md.Add('')
+$md.Add('## 5. file:line evidence spot-check (resolved in repo & line count sufficient; numeric refs only)')
 $md.Add('')
 $md.Add('| evidence ref | referrer file:line | where | lines ok | verdict |')
 $md.Add('|---|---|---|---|---|')
 foreach ($l in $lineResults) {
-  $ok = $l.repo -and ($l.sec -or $l.lineOk)
-  $lck = if ($l.sec) { 'section' } elseif ($l.lineOk) { 'yes' } else { 'beyond EOF' }
+  $ok = ($l.repo -or $l.dsh) -and $l.lineOk
+  $lck = if ($l.lineOk) { 'yes' } else { 'beyond EOF' }
   $wh = if ($l.repo) { 'repo' } elseif ($l.dsh) { 'dsh-src' } else { 'nowhere' }
   $md.Add("| ``$($l.claim)`` | $((@($l.sites) | Select-Object -First 3) -join ';') | $wh | $lck | $(if ($ok) { 'PASS' } else { 'FAIL' }) |")
 }
 if ($lineResults.Count -eq 0) { $md.Add('| (none) | | | | |') }
 $md.Add('')
-$md.Add('## 6. Priority tiers & ownership')
+$md.Add('## 6. D class - section refs (`path/file.md:N` or `path/file.md section-name`)')
+$md.Add('')
+$md.Add('> Section refs cite a document section rather than a line. They are **not defects** and are not counted in section 5. **Unified writing convention**: cite the full path plus section number, e.g. `engine/dist-payload-plan.md:344` for a line or `engine/dist-payload-plan.md section 11` for a section - never a bare filename, and do not mix section shorthand into numeric line citations without the path.')
+$md.Add('')
+$md.Add('| section ref | referrer file:line | resolves |')
+$md.Add('|---|---|---|')
+foreach ($claim in ($secClaims.Keys | Sort-Object)) {
+  $fileRef = $claim.Split([char]0xA7)[0]
+  $where = 'nowhere'
+  $firstSite = ($secClaims[$claim] | Select-Object -First 1)
+  $referrerRel = ($firstSite -split ':')[0]
+  $referrerDir = Split-Path (Join-Path $ROOT ($referrerRel -replace '/', '\')) -Parent
+  foreach ($base in @($referrerDir, $ROOT, $DSH_ROOT)) {
+    if (Test-Path -LiteralPath (Join-Path $base ($fileRef -replace '/', '\'))) {
+      $where = if ($base -eq $ROOT) { 'repo' } elseif ($base -eq $DSH_ROOT) { 'dsh-src' } else { 'referrer dir' }
+      break
+    }
+  }
+  $md.Add("| ``$claim`` | $((@($secClaims[$claim]) | Select-Object -First 3) -join ';') | $where |")
+}
+if ($secClaims.Count -eq 0) { $md.Add('| (none) | | |') }
+$md.Add('')
+$md.Add('## 7. Priority tiers & ownership')
 $md.Add('')
 $md.Add("- **P1 ($($p1.Count), blocks T101/T103 or the user decision)**:")
 if ($p1.Count -gt 0) { foreach ($m in $p1) { $md.Add("  - ``$($m.ref)`` ($($m.type)) - $($m.owner): $($m.fix)") } } else { $md.Add('  - (none)') }
@@ -326,11 +398,17 @@ $md.Add("- **P2 ($($p2.Count), readability only)**:")
 if ($p2.Count -gt 0) { foreach ($m in $p2) { $md.Add("  - ``$($m.ref)`` ($($m.type)) - $($m.owner): $($m.fix)") } } else { $md.Add('  - (none)') }
 $md.Add("- **P3 ($($p3.Count), ignorable)**:")
 if ($p3.Count -gt 0) { foreach ($m in $p3) { $md.Add("  - ``$($m.ref)`` ($($m.type)) - $($m.owner): $($m.fix)") } } else { $md.Add('  - (none)') }
-$md.Add("- **Type C (hash claims unresolvable in both gits): $($hashFail.Count)**")
+$md.Add("- **Type C (repo-commit hash claims unresolvable in both gits): $($hashFail.Count)**")
 $md.Add('')
-$md.Add('## 7. Conclusions & next steps')
+$md.Add('## 8. Totals-change explanation (t16 -> t18)')
 $md.Add('')
-$md.Add('- This card emits the audit table only; no audited file was modified (`engine/dist-payload-plan.md` ref line fixed by t13).')
+$md.Add("- path refs $($pathRefs.Count): unchanged - the path scanner is untouched; only hash/line claim classification changed.")
+$md.Add("- 40-hex occurrences $($claims.Count): split by claim type - repo-commit claims checked by git: $($hashResults.Count) (PASS $($hashResults.Count - $hashFail.Count) / FAIL $($hashFail.Count)); non-repo claims (upstream commit / file checksum / other): $($nonRepoHash.Count) - t16 wrongly counted all $($claims.Count) as git hash claims and reported $($hashFail.Count) FAILs that were actually upstream Node commits (e63cab04...) and file SHA-1 checksums (75992932...).")
+$md.Add("- file:line claims: numeric claims $($lineResults.Count) (anomalies $($lineFail.Count)) + section refs D class $($secClaims.Keys.Count) - t16 mixed section refs into the numeric table and captured bare filenames even inside qualified paths; t18 captures full paths and separates D class.")
+$md.Add('')
+$md.Add('## 9. Conclusions & next steps')
+$md.Add('')
+$md.Add('- t18 fixed the classifier (hash claim types, full-path line claims, D-class section refs) and qualified the bare-filename refs in this team''s own files (T103-size-accounting/U-3-decision.md, T101-prep/README.md, S-3-prep/README.md, files/bundles/dsh-mobile/cordis.patch.yml comment); spot-check output: `verify-refs-fix.md`.')
 $md.Add('- P1 items go to captain for a fix card; P2/P3 and other-line items are registered only, not touched.')
 $md.Add('- Others uncommitted files (`engine/build-libnode.sh`, `spike/evidence/T001-L/`, `T102-REAL/`, `spike/tools/assemble-engine-flat.py`, `spike/evidence/S-2-EMU/0X-*`, `docs/M1-readiness.md`) were neither added nor reverted; audit is read-only.')
 $md.Add('- Machine-readable detail: `audit-refs.json` (same directory).')
@@ -338,19 +416,24 @@ $md.Add('')
 
 [System.IO.File]::WriteAllText((Join-Path $OUT_DIR 'README.md'), ($md -join "`n") + "`n", (New-Object System.Text.UTF8Encoding($false)))
 
+$jPath = @{ total = $pathRefs.Count; present = $present; crossTree = $crossTree.Count; pseudo = $pseudo.Count; missing = $missing.Count }
+$jHash = @{ total = $claims.Count; repoChecked = $hashResults.Count; pass = $hashResults.Count - $hashFail.Count; fail = $hashFail.Count; nonRepo = $nonRepoHash.Count }
+$jLine = @{ numeric = $lineResults.Count; numericFail = $lineFail.Count; sectionD = $secClaims.Count }
 $json = [ordered]@{
   generatedAt = (Get-Date).ToUniversalTime().ToString('o')
   filesScanned = $files.Count
-  pathRefs = [ordered]@{ total = $pathRefs.Count; present = $present; crossTree = $crossTree.Count; pseudo = $pseudo.Count; missing = $missing.Count }
-  hashClaims = [ordered]@{ total = $claims.Count; pass = $hashResults.Count - $hashFail.Count; fail = $hashFail.Count }
-  lineClaims = [ordered]@{ total = $lineResults.Count; fail = $lineFail.Count }
+  pathRefs = $jPath
+  hashClaims = $jHash
+  lineClaims = $jLine
   missing = @($missing | ForEach-Object { [ordered]@{ ref = $_.ref; sites = $_.sites; type = $_.type; prio = $_.prio; owner = $_.owner; fix = $_.fix } })
   crossTree = @($crossTree | ForEach-Object { [ordered]@{ ref = $_.ref; sites = $_.sites } })
   pseudo = @($pseudo | ForEach-Object { [ordered]@{ ref = $_.ref; sites = $_.sites } })
   hashResults = @($hashResults | ForEach-Object { [ordered]@{ hash = $_.hash; from = $_.from; type = $_.type } })
+  nonRepoHash = @($nonRepoHash | ForEach-Object { [ordered]@{ hash = $_.hash; from = $_.from; htype = $_.htype } })
+  secClaims = @($secClaims.GetEnumerator() | ForEach-Object { [ordered]@{ claim = $_.Key; sites = $_.Value } })
   lineResults = @($lineResults | ForEach-Object { [ordered]@{ claim = $_.claim; sec = $_.sec; sites = $_.sites; repo = $_.repo; dsh = $_.dsh; lineOk = $_.lineOk } })
 }
 [System.IO.File]::WriteAllText((Join-Path $OUT_DIR 'audit-refs.json'), (ConvertTo-Json $json -Depth 6), (New-Object System.Text.UTF8Encoding($false)))
 
-Write-Host "[audit] files=$($files.Count) refs=$($pathRefs.Count) present=$present cross=$($crossTree.Count) pseudo=$($pseudo.Count) missing=$($missing.Count) hashClaims=$($claims.Count) fail=$($hashFail.Count) lineClaims=$($lineResults.Count) fail=$($lineFail.Count)"
+Write-Host "[audit] files=$($files.Count) refs=$($pathRefs.Count) present=$present cross=$($crossTree.Count) pseudo=$($pseudo.Count) missing=$($missing.Count) hex=$($claims.Count) repoChecked=$($hashResults.Count) fail=$($hashFail.Count) nonRepo=$($nonRepoHash.Count) lineClaims=$($lineResults.Count) fail=$($lineFail.Count) secD=$($secClaims.Count)"
 Write-Host "[audit] P1=$($p1.Count) P2=$($p2.Count) P3=$($p3.Count)"

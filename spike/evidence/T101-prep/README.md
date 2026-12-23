@@ -45,7 +45,7 @@ office 渲染链（`office-kit` / `skill-office` / `ui-sidebar-documentpreview`�
 **与补丁池去重**（不重复禁用/不改）：06-ripgrep-from-path、09-sharp-wasm-android、12-spill-sweep、01-flock、13-attachment 已覆盖项；保留行 `subprocess`/`ptc-runtime`/`sandbox`/`sandbox-policy`/`fs-sandbox`（PTC 与 fs 工具依赖 + 安全层），理由注在补丁文件 :139-142。
 
 ### 3.3 本卡增量：cua 8 行全部显式钉死
-推导稿原方案是"依赖上游门、只留注释"。落位时确认官方 web-app bundle 的 `dsh.bundle.patch` 清单**包含 `./cua.patch.yml`**（`packages/bundle/web-app/package.json`），8 行必然进栈、无法"不列即剥离"；其中 5 行无门或门在安卓求值为启用（`cua.patch.yml:5,9,24,27,30`）。故 8 行全部 `disabled: true`，其中 3 行（`ui-cua`/`cua-macos`/`cua-windows`）上游门在安卓本已禁用，钉死仅作兜底（注释已区分）。
+推导稿原方案是"依赖上游门、只留注释"。落位时确认官方 web-app bundle 的 `dsh.bundle.patch` 清单**包含 `./cua.patch.yml`**（`packages/bundle/web-app/package.json`），8 行必然进栈、无法"不列即剥离"；其中 5 行无门或门在安卓求值为启用（`dsh-src/packages/bundle/web-app/cua.patch.yml:5,9,24,27,30`）。故 8 行全部 `disabled: true`，其中 3 行（`ui-cua`/`cua-macos`/`cua-windows`）上游门在安卓本已禁用，钉死仅作兜底（注释已区分）。
 
 ## 4. 主机侧实测（本卡唯一"实测"，范围=行组合终态）
 
@@ -56,9 +56,9 @@ office 渲染链（`office-kit` / `skill-office` / `ui-sidebar-documentpreview`�
 - **owner 头计数**：顶层行 `# == …, patched by @deepseek-ai/dsh-mobile` 共 18 个；cua 嵌套 6 行随 `cua-runtime`/`ui-cua` 组头计入。两处"同值钉死"不改变现值故 owner 头不带 dsh-mobile（`tool-bash` 终态由 web-app 层 `wa:607-608` 已置 true、`pwsh-sandbox` 非 win32 门已 true）——我们的行是对上游回改的兜底，终态正确性以 dump 为准。
 - **⚠ 实测边界**：`--dump-config` 是离线组合 + dump，**不求值 `!!js` 表达式**（`apps/cli/src/dump-config.ts` 头注）、不装载插件、不启服务。禁用行在运行时被跳过的行为、以及被禁插件的调用方回退语义，全部属于 §6 真机复核。
 
-### 4.1 KNOWN GAP（本卡新发现，t6 §5 存疑项定案）
+### 4.2 KNOWN GAP（本卡新发现，t6 §5 存疑项定案）
 `preset-standard` / `preset-ptc` / `preset-cordis` 行的 `config.plugins` 是**插件配置数据**而非补丁树组行——顶层 `- id: tool-schedule` 类补丁**不可达**它（dump 实测：内嵌 `tool-bash` 仍带 `!!js process.platform === 'win32'` 门=安卓求值启用；`tool-schedule`/`tool-document` 无 `disabled` 键=启用）。后果：preset 挂载这些工具，而其 host 侧依赖（`bash-sandbox`、顶层 `schedule` 行、office 链）已禁 → 模型工具面出现必败工具。处置选项（T101 真机卡决策）：
-- **A（推荐）**：本层整段重述三个 preset 行的 `config`（照抄 `packages/bundle/web-app/presets/{standard,ptc,cordis}.patch.yml` 并把这三类 tools 条目摘除）——语义精确，代价是复制 ~3×40 行 config，上游 preset 变更需同步；
+- **A（推荐）**：本层整段重述三个 preset 行的 `config`（照抄 `dsh-src/packages/bundle/web-app/presets/{standard,ptc,cordis}.patch.yml` 并把这三类 tools 条目摘除）——语义精确，代价是复制 ~3×40 行 config，上游 preset 变更需同步；
 - **B**：`agent-preset-registry` 改挂 `minimal` preset——一行改动，但砍掉 web-app 工具面整体形态，需产品确认；
 - **C**：接受 tools 挂载后运行时报错——违反 S-3"语义化错误而非白屏"口径的精神，仅作过渡。
 ### 4.0 KNOWN GAP 问题复现（t11 收口）
@@ -69,14 +69,14 @@ office 渲染链（`office-kit` / `skill-office` / `ui-sidebar-documentpreview`�
 
 ### 4.1 KNOWN GAP 处置（t11 已选定方案 A 并落地）
 
-- **A（选定）**：本层整段重述 preset 行的 `config`（照抄 `packages/bundle/web-app/presets/{standard,ptc,cordis,minimal}.patch.yml` 并摘除安卓必败条目）——语义精确，代价是复制 config，上游 preset 变更需同步。
-- **摘除集**（安卓必败且宿主依赖已禁）：`tool-bash`（依赖已禁 `bash-sandbox` + node-pty 无 bionic 移植）、`tool-schedule`（依赖已禁 `schedule` 行）、`tool-document`（依赖已禁 `office-kit`）；minimal preset 的 `terminal-bash`/`persistent-bash` 同 terminal 依赖。**保留** `tool-pwsh`/`persistent-pwsh`（上游 `!!js process.platform !== 'win32'` 门在安卓已禁）与其余全部条目逐字保留；chat preset（chat.patch.yml:10-41）无 bash/schedule/document 条目，不受影响。
+- **A（选定）**：本层整段重述 preset 行的 `config`（照抄 `dsh-src/packages/bundle/web-app/presets/{standard,ptc,cordis,minimal}.patch.yml` 并摘除安卓必败条目）——语义精确，代价是复制 config，上游 preset 变更需同步。
+- **摘除集**（安卓必败且宿主依赖已禁）：`tool-bash`（依赖已禁 `bash-sandbox` + node-pty 无 bionic 移植）、`tool-schedule`（依赖已禁 `schedule` 行）、`tool-document`（依赖已禁 `office-kit`）；minimal preset 的 `terminal-bash`/`persistent-bash` 同 terminal 依赖。**保留** `tool-pwsh`/`persistent-pwsh`（上游 `!!js process.platform !== 'win32'` 门在安卓已禁）与其余全部条目逐字保留；chat preset（`dsh-src/packages/bundle/web-app/presets/chat.patch.yml:10-41`）无 bash/schedule/document 条目，不受影响。
 - **未选 B/C 的理由**：B 改挂 minimal 砍掉 web-app 工具面整体形态，需产品确认；C 接受运行时报错违反 S-3"语义化错误而非白屏"精神。A 是唯一既闭合 GAP 又不改产品形态的方案。
 - **验证**（t11 实测，主机侧静态组合）：`run-dump.ps1 -Tag gapfix` → `dump-config.gapfix.out` 49,821 B、stderr 0；`verify-dump.gapfix.out` `RESULT: ALL PASS / 35 targets + 23 gap assertions`（原 35 项零退化 + 23 项新增 gap 断言全过：14 项摘除确认 + 9 项保留确认）。证据归档于本目录。
 
 ## 5. (d) engine-manifest 的 profile 字段约定（提案，供 T102 `build-engine.sh` / T501 采纳）
 
-现状：t4 卡 failed 无产出；`dist-payload-plan.md:50` 只锚定"字段名由 T102/T501 定"且清单必带 `dist.version/dist.sha256/dist.sha8`。本卡定义（建议追加到引擎 `<sha16>/engine-manifest.json` 根级）：
+现状：t4 卡 failed 无产出；`engine/dist-payload-plan.md:50` 只锚定"字段名由 T102/T501 定"且清单必带 `dist.version/dist.sha256/dist.sha8`。本卡定义（建议追加到引擎 `<sha16>/engine-manifest.json` 根级）：
 
 ```json
 "profile": {

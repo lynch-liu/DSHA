@@ -64,7 +64,7 @@
 
 ### 2.6 `schedule`
 
-- **行坐标**：L153-154 `- id: schedule`（`@deepseek-ai/dsh-schedule`）；模型侧工具行在 presets：`presets/standard.patch.yml:37-38`、`presets/ptc.patch.yml:35-36`、`presets/cordis.patch.yml:38-39`（`tool-schedule`）；UI 行 L515 `ui-schedule`。
+- **行坐标**：L153-154 `- id: schedule`（`@deepseek-ai/dsh-schedule`）；模型侧工具行在 presets：`dsh-src/packages/bundle/web-app/presets/standard.patch.yml:37-38`、`dsh-src/packages/bundle/web-app/presets/ptc.patch.yml:35-36`、`dsh-src/packages/bundle/web-app/presets/cordis.patch.yml:38-39`（`tool-schedule`）；UI 行 L515 `ui-schedule`。
 - **机制证据**：
   - `packages/schedule/tool-schedule/src/index.ts:36,358` — `name='tool-schedule'`，`ctx.inject(['schedule'], registerScheduleTools)`；`:372-439` 注册 4 条 schedule 工具。
   - `packages/schedule/schedule/src/runtime.ts:1` — 「delivery driven by observations and time callbacks」；`packages/schedule/schedule/src/index.ts:121,228-235` — 送达目标是 Session 内 follow-up（依赖引擎进程存活与 `ctx.sessions.flush()` 回执）。
@@ -103,7 +103,7 @@
 **C. preset 层的平台门反转（最易漏）**
 
 - std:23-25 `tool-bash` `disabled: !!js process.platform === 'win32'` — 与 base:301-303 同门：安卓推导为**启用**。wa 尾层（wa:607-608）禁的只是宿主面行（wa:589-596 头注：Web surface 禁宿主行、由 **preset 每会话挂载**）。→ mobile 必须在 preset 层剔除 `tool-bash`/`tool-schedule`/`tool-document`，覆盖机制见 §5-4。
-- std:37-38 `tool-schedule` 无门（§2.6 已列）；ptc.patch.yml:35-36、cordis.patch.yml:38-39 同。
+- std:37-38 `tool-schedule` 无门（§2.6 已列）；`dsh-src/packages/bundle/web-app/presets/ptc.patch.yml:35-36`、`dsh-src/packages/bundle/web-app/presets/cordis.patch.yml:38-39` 同。
 
 **D. 遥测同类补充（出端信息，非 OTLP）**
 
@@ -137,7 +137,7 @@
 
 ## 5. 需真机复核的推导项
 
-1. `process.platform` 在安卓 libnode 上的实际值（推导 `linux`）——牵动 base:271/303/307、std:25/28、cua.patch.yml:3 所有平台门的联动结果。
+1. `process.platform` 在安卓 libnode 上的实际值（推导 `linux`）——牵动 base:271/303/307、std:25/28、`dsh-src/packages/bundle/web-app/cua.patch.yml:3` 所有平台门的联动结果。
 2. `dsh --dump-config` 下四个遥测行的最终 enabled/disabled 与 §2.7 门推导是否一致（依赖 `profileContext.name`）。
 3. 禁 `session-log-deepseek` 后 `llm-deepseek` 请求链是否完好（§2.8-D 契约件风险）。
 4. profile 补丁对 **preset 组内嵌行**能否按 id 直接覆盖 `disabled`；不能则整段重述 `preset-standard` 或经 `agent-preset-registry`（wa:700-703）改挂 `minimal`。

@@ -5,7 +5,7 @@
 #   dsh-mobile）自带的补丁层（dsh.bundle.patch，装载见 app-boot/src/profile.ts
 #   :768-804）。层序 = 后写覆盖：本层排在 web-app 之后、profile 用户层与
 #   $DSH_HOME 层之前，因此钉死上游任何一行。行按 id 寻址；补丁替换目标行的整个
-#   config 键，不做键级合并（base/cordis.patch.yml:1-13 头注），因此只有
+#   config 键，不做键级合并（dsh-src/packages/bundle/base/cordis.patch.yml:1-13 头注），因此只有
 #   `disabled: true` 是行级安全操作；改一个 config 键必须整段重述该行（见
 #   web-runtime）。上游平台门是 `disabled: !!js process.platform ...` 表达式
 #   （如 base:271,277），本层用布尔 true 静态覆盖，不依赖运行时求值。
@@ -158,7 +158,7 @@
 #   同 terminal 依赖（node-pty 无 bionic 移植），且其平台门只排 win32——
 #   安卓下默认启用。保留 tool-pwsh/persistent-pwsh（平台门在安卓已求值禁用）
 #   与其余全部条目：只摘死工具，不动可用工具面。照抄基准
-#   packages/bundle/web-app/presets/{standard,ptc,cordis,minimal}.patch.yml，
+#   dsh-src/packages/bundle/web-app/presets/{standard,ptc,cordis,minimal}.patch.yml，
 #   上游 preset 变更时须同步重抄（README §4.1 代价注）。
 - id: preset-standard
   name: '@deepseek-ai/dsh-agent-preset'

@@ -56,4 +56,4 @@ node account.mjs --out <dir>   # 单跑，写 account.json + account.md
 - x86_64 strip 三档无产物（t9/t10 未落）→ 双 ABI strip 档只有上界与代理下界。
 - 壳层 S 为规划假设（1–3 MB），待 M1 壳实测替换。
 - `extractNativeLibs` 两档、首启解包耗时、app 进程 dlopen libnode 是否仍需
-  liblog shim——均待真机/成品实测（对照见 dist-payload-plan.md §11.3）。
+  liblog shim——均待真机/成品实测（对照见 engine/dist-payload-plan.md section 11.3）。
