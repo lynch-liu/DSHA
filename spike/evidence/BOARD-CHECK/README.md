@@ -206,3 +206,6 @@ JSON 里以 `invariant` 字段固化。
 - **TEST 2（STALE-HEAD 复验）**：行 HEAD 改 `1111111` ⇒ `STALE-HEAD` / `registry latest row audited HEAD: 1111111 ; report header: 0e6457f ; live git HEAD (context only): 0659d28` + exit 1；恢复后 OK（t37 已验，本轮复跑确认新断言未破坏旧路径）。
 - **t38 附带修掉的两个隐藏缺陷（负面测试逼出来的）**：① 全表列数本不一致——表头 11 列（hex PASS/hex FAIL 两列并标）而 t34 起数据行 12 列（hex/PASS/FAIL 分列），t33 与「未登记」历史行 11 列；t38 把表头改为 12 列（hex | PASS | FAIL）并给 t33/未登记行补上缺失的 PASS 单元格，全表列数一致。② cross-check 的行选择器与 `$cols` 计算顺序有 stale 风险——首跑 TEST 1 时选择器已选中互换行、但 `$cols` 仍是上一行的细胞，检查静默跑在旧行上（输出打印新行、判定用旧行）；修正为「最终选择器之后再算 `$cols`」，并把选择器从「只认 `**hex` 开头」放宽为「`**` 开头或未登记占位」，使坏行被校验而不是被跳过（t36「latest 选择器」同族坑的镜像）。
 ③ t38 自身编辑使扫描声称数上升（相对 t37 行的 535/508/0）：新增 hex 提及（改正值、t38 行 HEAD、口径行引用的原错值）多为真提交（PASS）；**FAIL 位全部是 §9 负面测试转录用到的假哈希**（本轮两个测试各引用一次）——如实保留，不清零（自产物面照旧实校；数字以本表 t38 行为准）。
+## 10. t40 登记：产物可得性声称口径缺陷（只登记不改写）
+
+`c9f9772`（t2 提交）提交语写「x86_64 产物 140,568,104B/b497c3cc **入 prebuilts** + SHA256SUMS(66 files)」。t40 实测：`engine/.gitignore:3` = `prebuilts/`（真忽略规则）、`git ls-files engine/prebuilts` = 0（磁盘 194 文件）、`SHA256SUMS.json` 全仓 tracked = 0。**偏差**：「入 prebuilts」按字面是磁盘放置（属实），但易被读作「已提交入库」——产物与校验和均**不在版本控制内**。登记为声称口径缺陷（他线提交语只登记不改写）；看板 §五 t2 行「产物已落仓 c9f9772」的「落仓」一词同样易误读，已在 `BOARD-SYNC/README.md` §4 提请队长斟酌改为「产物落盘（gitignored）」。详见 `repo/spike/evidence/BOARD-SYNC/README.md`。
