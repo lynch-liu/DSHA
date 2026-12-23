@@ -3,7 +3,22 @@
 > **窗口**：2026-12-23 21:40 后起，约 8 小时，可能中途断电/掉线。**可打断、可交接**：每段结束在 §6 检查点打勾 + 时间戳；新会话从第一个未勾段续跑，不重跑已勾段。
 > **纪律**：真机实测值只进 `spike/evidence/DEVICE-CHECKLIST/runs/`（kit 与本序共用该目录，kit 写 `item-NN.txt`，本序写 `segX-*`，不重名）；模拟器数字不得写入真机结论；不写主任务看板；不伪造未发生的采集。
 > **引用口径**：队外产出写「看板 §五 tN（commit xxx）」，**无裸 tN**。关键已定案：队外 t23（commit `70d7728a79e84086498a0af61f96e7dd8e8c543e`）S-1 APK 形态模拟器口径 Go；队内 t15（`de29b4d`）APK 应用进程 dlopen 全绿零 shim；队内 t23 真机四项缺口由队内 t48（`e4a9ae2790d72971e68a62569d519b4de69cf819`）登记；U-3 已拍 C＝AAB per-abi split stored（队内 t44，`748b50b`）；app 域 exec 被 SELinux 拒、装载对象＝engine.zip **+ closure-extra**（`spike/evidence/S-1/apk-form/README.md:5,13`，队外 t23 实测）。
-> **主机自检（本卡实测）**：adb 1.0.41 / 37.0.3-16887417，`adb help install(-multiple)` 子命令存在；设备侧命令（getprop/dumpsys/wm）标「待设备」。
+> **主机自检（本卡实测）**：adb 1.0.41 / 37.0.3-16887417，`adb help install(-multiple)` 子命令存在；**PATH 前置块见 §0**（本机 adb/llvm-readelf 均不在 PATH）；设备侧命令（getprop/dumpsys/wm）标「待设备」。
+
+## §0 主机侧 PATH 前置块（**整段粘贴后再跑 §1**；本机实测 adb/llvm-readelf 均不在 PATH，件在位）
+
+```powershell
+# PATH 前置块：platform-tools 供 adb；NDK llvm 供 llvm-readelf/llvm-objdump/llvm-nm（build-tools 37.0.0 只有 zipalign/aapt2，无 readelf 系）
+$env:PATH += ';C:\Users\ishan\AppData\Local\Android\Sdk\platform-tools;C:\Users\ishan\AppData\Local\Android\Sdk\ndk\android-ndk-r30\toolchains\llvm\prebuilt\windows-x86_64\bin'
+
+# 版本自检（两条都应回出版本串；本卡实测 adb.exe 8,659,608 B、llvm-readelf.exe 7,249,048 B）
+adb version
+& 'C:\Users\ishan\AppData\Local\Android\Sdk\ndk\android-ndk-r30\toolchains\llvm\prebuilt\windows-x86_64\bin\llvm-readelf.exe' --version
+```
+
+- **执行策略**：PowerShell 一律带 `-ExecutionPolicy Bypass`（如 `powershell -NoProfile -ExecutionPolicy Bypass -File ...`）。
+- **段B 的 `llvm-readelf -l` 从 NDK 路径取**（PATH 块已覆盖）；build-tools 37.0.0 **无** readelf/llvm-objdump/apkanalyzer。
+- **单 APK 变体页对齐**：验的是 `.so` 本体，先 `unzip -p <apk> lib/arm64-v8a/libnode.so > $env:TEMP\libnode.so` 再对 TEMP 文件跑 readelf——直接对 apk 跑 readelf 无效（apk 是 zip 容器）。
 
 ## §1 开跑前 3 分钟基线块（**必须在任何安装、重启、发热之前**）
 
@@ -32,7 +47,7 @@
 
 **段B pm 校验 stored/对齐（目的：验 U-3=C stored 落盘口径）**
 - 命令：`shell ls -l /data/app/<pkg>/lib/arm64/`；`shell dumpsys package <pkg> \| grep -iE "extractNativeLibs\|legacy"`。
-- 判定：stored 口径下 lib/ 无解包副本（或为 apk 内引用）；`llvm-readelf -l` 页对齐 0x4000（16 KB）。
+- 判定：stored 口径下 lib/ 无解包副本（或为 apk 内引用）；`llvm-readelf -l` 页对齐 0x4000（16 KB）。**readelf 取自 NDK 路径**（§0 PATH 块）；单 APK 变体页对齐验 `.so` 本体：先 `unzip -p <apk> lib/arm64-v8a/libnode.so > $env:TEMP\libnode.so` 再验，直接对 apk 跑 readelf 无效。
 - 证据：`runs/segB-stored/`。若失败：落盘解包（legacy deflate）→ 两档实测值回填 `DEVICE-CHECKLIST` §2 #15（U-3 口径档证据），不判死。
 
 **段C mmap 直读（目的：stored 语义＝libnode 从 apk 页对齐 mmap）**
@@ -63,7 +78,10 @@
 **段H 性能组（目的：S-2/S-6 三档——**必须最后跑**）**
 - ⚠️ 前面任何步骤都会污染性能组（安装缓存、进程驻留、发热、Doze 态）。**若主机侧 x86_64 重建 job 在跑：性能组要么延后、要么标 contended**（标注污染来源与时间窗）。
 - 命令：清场后冷启动录屏计时（首帧）；`shell dumpsys meminfo <pkg>`（RSS 峰值含子进程）；`shell dumpsys batterystats <pkg>`（功耗）。
-- 判定：PRD §8 口径——APK ≤180 MB 目标 / `:engine` 堆 ≤768 MB / RSS 峰值 ≤1.2 GB（`spike/evidence/S-6/README.md:17`）；冷启动首帧计时记原始值。
+- 判定（三档并列，**不得混写、不得自行放宽**，出处逐条带 `文件:行`）：
+  - **APK 体积**：手册初版首包 **≤120MB**（`spike/evidence/S-6/README.md:17`，双口径与 PRD §8 校准并列）｜ PRD 目标 **≤180MB**（`docs/PRD-DSH-WebUI-Android.md:577`）｜ **>220MB 触发复评**（`spike/evidence/S-6/README.md:17` / `spike/evidence/R4-RUNNER/acceptance-checklist.md:78`）；低于 200MB 可用空间阻止升级、建议预留 500MB（`docs/PRD-DSH-WebUI-Android.md:578`）。
+  - **内存**：手册冷启动 RSS **≤350MB**（`spike/evidence/R4-RUNNER/acceptance-checklist.md:77` T6 行）｜ PRD **`:engine` 堆上限 768MB + 全状态 RSS 峰值（含 pnpm 子进程）≤1.2GB**（`docs/PRD-DSH-WebUI-Android.md:576`）；**同时登记 PSS**（T6 行要求）。
+  - **今晚判定线取 PRD §8 档**（手册档更严、只作登记不放宽；>220MB 复评线与 200MB 存储阻止线不受判定线影响，照常触发）；冷启动首帧计时记原始值。
 - 证据：`runs/segH-perf/`。若失败：数值如实记 No-Go（预算未达），不放宽阈值。
 
 ## §3 止损序（跑不完时按此砍）
