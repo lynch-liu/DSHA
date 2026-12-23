@@ -1,0 +1,874 @@
+{
+  "ok": true,
+  "candidate": "0.3.0-rc.4",
+  "base": "0.2.2-rc.5",
+  "at": "2026-12-23T01:52:27.803Z",
+  "stage": "C:\\LOCAL\\DSHA\\repo\\toolchains\\out\\ledger-stage",
+  "patches": [
+    {
+      "name": "01-flock-android.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "flock addon 以 libdsh_flock.so 形式从 nativeLibraryDir dlopen；目标包版本线独立，改 pin 时要复核"
+    },
+    {
+      "name": "02-require-builtin-expose-internals.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "require 内置模块，配合 --expose-internals"
+    },
+    {
+      "name": "04-shell-system-bin-sh.patch",
+      "keep": false,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "retired",
+      "why": "disposed：保留原始上游补丁作来源记录，不应用于 0.3。rc4 已删除 dsh-bash-local 的 execute(spec) 挂点（包改为 dsh-terminal-bash，shell 由配置选择）；改由 profile 的 shellPath/dialect 配置承担，不能把旧 hunk 当已移植代码。"
+    },
+    {
+      "name": "05-hardlink-copy-fallback.patch",
+      "keep": false,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "retired",
+      "why": "disposed：保留原始上游补丁作来源记录，不应用于 0.3。rc4 的 dsh-fs-local 已改用 dsh-util-file-operations 的暂存写+原子替换，不再通过硬链接发布，原补丁的 link()/EXDEV 挂点消失；附件存储的 link 是另一条去重路径，不等同于本补丁。"
+    },
+    {
+      "name": "06-ripgrep-from-path.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "rg 以 librg.so + files/bin 符号链接提供"
+    },
+    {
+      "name": "07-android-profile-template.patch",
+      "keep": false,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "retired",
+      "why": "本项目自带 profile 模板（首次启动写 files/dsh-home/profiles/dsh-mobile），不再往 dsh-official-bundles 塞模板"
+    },
+    {
+      "name": "09-sharp-wasm-android.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "sharp 走 wasm 构建，避免原生 addon"
+    },
+    {
+      "name": "10-sdk-extension-methods.patch",
+      "keep": false,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "retired",
+      "why": "SDK stdio 通道相关：AD-3 之下壳不再是 SDK 客户端"
+    },
+    {
+      "name": "11-sdk-prompt-time-zone.patch",
+      "keep": false,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "retired",
+      "why": "同上；时区注入改由 plugin-guard 的 prompt section 承担（对齐 0.3 time-context）"
+    },
+    {
+      "name": "12-spill-sweep-android.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "spill 清扫适配应用私有目录"
+    },
+    {
+      "name": "13-attachment-dir-sync-android.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "附件目录 fsync 只碰应用拥有的目录。已按 0.3.0-rc.4 的 ensureDurableHome / ensureDurableDirectory / syncDirectory 重锚入池"
+    },
+    {
+      "name": "14-llm-lite-transport-cause.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "第三方模型适配器：传输失败保留并展示底层根因与目标地址（直连回退见 24）"
+    },
+    {
+      "name": "15-http-proxy-exclusion-globs.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "NO_PROXY 通配语义照搬 Android；回环恒直连"
+    },
+    {
+      "name": "16-llm-lite-usage-null-parse-errors.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "usage:null 帧与畸形 JSON 容错"
+    },
+    {
+      "name": "17-llm-lite-reasoning-echo-gateway-compat.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "推理内容回显的网关兼容"
+    },
+    {
+      "name": "18-llm-lite-route-headers-model-access.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "路由头与模型访问"
+    },
+    {
+      "name": "19-tool-command-owners.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "插件 / 命令归属。已在 0.3.0-rc.4 作用域注册表上重写：commands/tools 按有效注册解析返回 Loader entry 身份，工具归属随 ToolLayer 遮蔽、限制、释放与 include 保留"
+    },
+    {
+      "name": "20-plugin-market-fetch-hook.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "市场抓取镜像兜底"
+    },
+    {
+      "name": "21-sdk-prompt-steer.patch",
+      "keep": false,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "retired",
+      "why": "SDK 插话：Web 前端自己管运行中插话"
+    },
+    {
+      "name": "22-llm-lite-declared-reasoning.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "自定义模型声明推理档位"
+    },
+    {
+      "name": "23-llm-lite-responses-encrypted-reasoning.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "openai-responses 加密推理项原样回传"
+    },
+    {
+      "name": "24-proxy-direct-fallback.patch",
+      "keep": true,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "applies",
+      "rej": [],
+      "why": "代理失败回退直连"
+    },
+    {
+      "name": "25-sdk-query-plugin-commands.patch",
+      "keep": false,
+      "failed": 0,
+      "drift": 0,
+      "missing": [],
+      "verdict": "retired",
+      "why": "SDK session/query：不走 SDK 通道"
+    }
+  ],
+  "guides": {
+    "total": 283,
+    "inRange": 83,
+    "missing": [],
+    "decided": [
+      {
+        "since": "v0.3.0-rc.2",
+        "id": "chat-tools",
+        "title": "Chat mode tools and working directory context",
+        "zh": "内置聊天预设省略工作目录提示，只提供网页搜索和抓取工具。",
+        "path": "v0.3.0-rc.2/chat-tools/guide.md"
+      },
+      {
+        "since": "v0.3.0-rc.2",
+        "id": "computer-use-skill",
+        "title": "Computer Use offers the `computer-use` skill by default",
+        "zh": "原生电脑操作提供方默认注册内置的 computer-use 技能，可能会覆盖同名技能。",
+        "path": "v0.3.0-rc.2/computer-use-skill/guide.md"
+      },
+      {
+        "since": "v0.3.0-rc.2",
+        "id": "cua-default-enabled",
+        "title": "Computer use is on by default",
+        "zh": "自动电脑操作在 macOS 和 Windows 上默认开启，未设置 ui-cua.enabled 的配置会开始加载其工具与窗口预览。",
+        "path": "v0.3.0-rc.2/cua-default-enabled/guide.md"
+      },
+      {
+        "since": "v0.3.0-rc.2",
+        "id": "cua-native-cleanup",
+        "title": "Remove old CUA build output when `make clean` stops",
+        "zh": "自动电脑操作相关包移出实验组后，旧目录里的原生构建产物可能导致 make clean 中止。",
+        "path": "v0.3.0-rc.2/cua-native-cleanup/guide.md"
+      },
+      {
+        "since": "v0.3.0-rc.1",
+        "id": "cua-bundle-retired",
+        "title": "Computer use is a built-in plugin setting",
+        "zh": "自动电脑操作从可选组合包移入内置插件配置，开关按 profile 保存。",
+        "path": "v0.3.0-rc.1/cua-bundle-retired/guide.md"
+      },
+      {
+        "since": "v0.3.0-alpha.1",
+        "id": "client-ui-rewind-removed",
+        "title": "`@deepseek-ai/dsh-client-ui-rewind` removed",
+        "zh": "实验性的 `@deepseek-ai/dsh-client-ui-rewind` bundle、`ctx.rewind` 服务与 `rewind` Remote 以及已发送消息下的撤回控件已移除。",
+        "path": "v0.3.0-alpha.1/client-ui-rewind-removed/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "agent-creation-registry",
+        "title": "Agent creation and launcher identities move to `ctx.agents`",
+        "zh": "`@deepseek-ai/dsh-agent-loop` 不再公开工厂创建方法或启动器配置的 agent 标识上下文值；请改用 `ctx.agents`。",
+        "path": "v0.2.3-alpha.4/agent-creation-registry/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "app-cast-frame-rate",
+        "title": "Live app-cast previews refresh at 15 frames per second by default",
+        "zh": "app-cast 的 frameRate 默认值由 30 降为 15，实时窗口预览的刷新频率最多只有原来的一半。",
+        "path": "v0.2.3-alpha.4/app-cast-frame-rate/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "cua-macos-window-watches",
+        "title": "macOS Computer Use window watches",
+        "zh": "macOS Computer Use 使用 recentActivityWindowMs 设置一次性窗口监视的时长。",
+        "path": "v0.2.3-alpha.4/cua-macos-window-watches/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "cua-windows-user-active",
+        "title": "Windows desktop actions can return USER_ACTIVE",
+        "zh": "用户正在使用电脑时，Windows Computer Use 可以跳过桌面动作。",
+        "path": "v0.2.3-alpha.4/cua-windows-user-active/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "declarative-agent-config",
+        "title": "Declarative agent config is removed from `dsh-agent-loop`",
+        "zh": "`@deepseek-ai/dsh-agent-loop` 不再接受 `config.agents`，也不再发出 `agent-loop/config-start-failed`；请通过 `ctx.agents` 创建和恢复 Agent。",
+        "path": "v0.2.3-alpha.4/declarative-agent-config/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "deepseek-chat-import-bundle-retired",
+        "title": "DeepSeek chat import bundle removed",
+        "zh": "“DeepSeek 会话导入”可选 bundle 已移除；Web 组合自行挂载它的行，导入入口从“新建会话”旁的按钮改到“设置 → 通用设置”。",
+        "path": "v0.2.3-alpha.4/deepseek-chat-import-bundle-retired/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "exec-host-rename",
+        "title": "Tool execution environment renamed to execution host",
+        "zh": "工具执行环境相关的包、Cordis 服务、持久化 `workspace-root/change` 字段及默认远程 SSH 守护进程路径改名为执行主机（`exec-host`）与 `daemon`。",
+        "path": "v0.2.3-alpha.4/exec-host-rename/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "exec-host-ssh-bootstrap-settings",
+        "title": "SSH ripgrep download settings move under `bootstrap`",
+        "zh": "SSH 执行主机的顶层 ripgrep 下载设置移入 `bootstrap`。",
+        "path": "v0.2.3-alpha.4/exec-host-ssh-bootstrap-settings/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "exec-host-ssh-node-runtime",
+        "title": "SSH execution hosts provision Node by default",
+        "zh": "除非指定目标机器上已有的 Node 可执行文件，否则 SSH 执行主机会准备受管理的 Node 可执行文件。",
+        "path": "v0.2.3-alpha.4/exec-host-ssh-node-runtime/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "forge-tool-missing-failure",
+        "title": "`ForgeFailure.code` and `ForgeReadiness.state` gain `tool-missing`",
+        "zh": "ForgeFailure.code 和 ForgeReadiness.state 新增 tool-missing，forge-github 和 forge-gitlab 在找不到 gh 或 glab 时返回它，对这两个联合类型做穷尽 switch 的代码因此无法通过编译。",
+        "path": "v0.2.3-alpha.4/forge-tool-missing-failure/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "forge-viewer-list-queries",
+        "title": "Forge viewer lists are read for one state, order, and author",
+        "zh": "ForgeViewerQuery 新增必填的 state、order 和 author，ChangeRequestSummary 新增必填的 state 和 createdAt，Forge 提供方的登录用户列表以及 listForViewer 的每个调用方都要修改。",
+        "path": "v0.2.3-alpha.4/forge-viewer-list-queries/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "pi-ai-1-9-model-catalog",
+        "title": "pi-ai 1.9.0 model catalog changes",
+        "zh": "pi-ai 1.9.0 目录移除了 22 个聊天模型 ID，其中包括两条 Qwen Token Plan 普通路由各 3 个，并降低了部分 OpenRouter 模型的容量。",
+        "path": "v0.2.3-alpha.4/pi-ai-1-9-model-catalog/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "projection-cache-cached-snapshot-options",
+        "title": "`sessionProjections.getProjectionsFromCache` replaces `cachedPredecessorTitle` on the projection cache",
+        "zh": "`ctx.sessionProjectionCache.cachedPredecessorTitle(header)` 已移除；`ctx.sessionProjections.getProjectionsFromCache(header, keys, { acceptLowerFormatVersion: true })` 读取 header 的 Session 格式版本或更低版本写下的记录。",
+        "path": "v0.2.3-alpha.4/projection-cache-cached-snapshot-options/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "ptc-bootstrap-protocol",
+        "title": "PTC bootstrap protocol 6",
+        "zh": "通过 launch.bootstrapPath 配置的自定义 Node PTC bootstrap 必须从协议 5 升级到协议 6。",
+        "path": "v0.2.3-alpha.4/ptc-bootstrap-protocol/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "session-data-service-binding",
+        "title": "Array Session data is constructed with the `sessionData` service it binds",
+        "zh": "`ArraySessionData` 与 `ReadonlyArraySessionData` 的构造函数新增第二个参数——创建它们的 `sessionData` 服务；服务实例随其插件过期，此后 `create`、`open` 与其数据的 `fork` 在触及存储之前拒绝。",
+        "path": "v0.2.3-alpha.4/session-data-service-binding/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "session-panel-activities-api",
+        "title": "Update Session panel activity registrations and client type imports",
+        "zh": "`sessionActivities` 服务重命名为 `sessionPanelActivities` 并更新注册方法与条目类型，客户端入口移除了内部面板与分栏组件属性类型的重导出。",
+        "path": "v0.2.3-alpha.4/session-panel-activities-api/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "session-projection-publication",
+        "title": "Projection change feeds publish per driven event",
+        "zh": "投影变更通知对每个被驱动事件发布一帧、以其值反映到的日志 watermark 标记，并在客户端可见单元首次被驱动时发布一次。",
+        "path": "v0.2.3-alpha.4/session-projection-publication/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "session-projection-stopped-units",
+        "title": "Projection reads report a stopped unit instead of throwing",
+        "zh": "投影单元的 `apply` 抛错时停在它已接受的事件处，不再让读取与驱动失败；`ProjectionSnapshot` 通过新增的 `meta` 与 `error` 字段报告它。",
+        "path": "v0.2.3-alpha.4/session-projection-stopped-units/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "session-state-map",
+        "title": "Session state is registered and read through `ctx.sessionData`",
+        "zh": "注册的 Session 状态从投影注册表迁入 `ctx.sessionData`；`evaluateState`、投影的 checkpoint 方法与投影缓存的读取门面被删除。",
+        "path": "v0.2.3-alpha.4/session-state-map/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "subagent-continuable-provider",
+        "title": "Declare local subagent providers continuable",
+        "zh": "本地 subagent 提供方以 continuable 声明代替 prepareContinuable()，由 subagent 管理器选定子级继承的父级历史。",
+        "path": "v0.2.3-alpha.4/subagent-continuable-provider/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "unrecorded-session-preset",
+        "title": "Sessions without a recorded preset record one on their first Web turn",
+        "zh": "没有 Agent 预设记录的会话在 Web 或桌面端 profile 中开始一轮时会记录预设，headless 的一次性运行此后拒绝接管它。",
+        "path": "v0.2.3-alpha.4/unrecorded-session-preset/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.4",
+        "id": "working-directory-context-plugin",
+        "title": "`Current working directory` moves to `@deepseek-ai/dsh-working-directory-context`",
+        "zh": "@deepseek-ai/dsh-working-directory 不再向模型请求加入 Current working directory 一行，也不再在每次请求之前检查目录；改由新的 @deepseek-ai/dsh-working-directory-context 插件完成。",
+        "path": "v0.2.3-alpha.4/working-directory-context-plugin/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "chat-node-presentation-hook",
+        "title": "Chat node renderers receive `usePresentation` from the slot",
+        "zh": "Chat 节点 renderer 改由节点槽位提供 usePresentation，导出类型 PresentationInjected 被删除。",
+        "path": "v0.2.3-alpha.3/chat-node-presentation-hook/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "cordis-emit-error-isolation",
+        "title": "`ctx.emit()` isolates listener errors",
+        "zh": "`ctx.emit()` 现在会运行全部监听器，把它们的同步错误合并为一个 `AggregateError` 抛出，并把被拒绝的监听器 promise 记录到日志而不是任其逃逸。",
+        "path": "v0.2.3-alpha.3/cordis-emit-error-isolation/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "cordis-listener-removal-snapshot",
+        "title": "A removed listener no longer runs in an active dispatch",
+        "zh": "活跃 dispatch 中在其轮次之前被注销的监听器不再执行；各分发模式都会跳过它，`waterfall` 链继续到下一个监听器。",
+        "path": "v0.2.3-alpha.3/cordis-listener-removal-snapshot/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "cua-application-authorization",
+        "title": "Computer Use application authorization",
+        "zh": "macOS 和 Windows 自动电脑操作辅助程序在原生 getApp 授权记录中省略 persistable 字段。",
+        "path": "v0.2.3-alpha.3/cua-application-authorization/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "cua-macos-other-spaces",
+        "title": "macOS Computer Use handles windows on other Spaces",
+        "zh": "macOS Computer Use 在窗口所在的桌面原位显示其他桌面的窗口，activate 只在实际发出请求时报告已派发，辅助功能未暴露的其他桌面窗口读树返回 WINDOW_ON_OTHER_SPACE。",
+        "path": "v0.2.3-alpha.3/cua-macos-other-spaces/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "cua-macos-window-obscured",
+        "title": "macOS Computer Use reports obscured pointer targets",
+        "zh": "macOS Computer Use 把所选窗口内被遮挡点上的系统指针输入报告为 WINDOW_OBSCURED，不再报告为 FOREGROUND_REQUIRED。",
+        "path": "v0.2.3-alpha.3/cua-macos-window-obscured/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "cua-system-input-default",
+        "title": "Explicit system input requires opt-in",
+        "zh": "Computer Use 现在默认禁止请求使用系统鼠标和键盘。",
+        "path": "v0.2.3-alpha.3/cua-system-input-default/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "desktop-files-remote",
+        "title": "Migrate native desktop file actions",
+        "zh": "桌面文件操作迁至 desktopFiles Remote 命名空间并改用新方法名，nativeOpen 配置迁至 workspace-files。",
+        "path": "v0.2.3-alpha.3/desktop-files-remote/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "desktop-three-channels",
+        "title": "Desktop adds a public Development channel",
+        "zh": "桌面版公开开发版渠道，将每日构建独立为隐藏选项，并限制官网只能发布正式版构建。",
+        "path": "v0.2.3-alpha.3/desktop-three-channels/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "directory-picker-composition",
+        "title": "Directory-picker surfaces are always-registered Factories",
+        "zh": "自适应目录选择器只挂载 Host 后端；两个浏览器 surface 都是常驻注册的 Component Factory，GUI 组合不再通过组合包行来固定交互方式。",
+        "path": "v0.2.3-alpha.3/directory-picker-composition/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "environment-protocol-1",
+        "title": "Execution environment daemons speak protocol 1.0",
+        "zh": "执行环境改用线协议 1.0，并把 SSH 守护进程安装在以协议 major 命名的路径，因此整数协议 3 的守护进程会被拒绝，而不是被替换。",
+        "path": "v0.2.3-alpha.3/environment-protocol-1/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "liveshare-plugin-offer-waits-for-bundles",
+        "title": "LiveShare plugin methods wait for the plugin manager's bundle list",
+        "zh": "LiveShare 在插件管理器报告 bundle 列表之前不向分享读者开放任何插件方法，并且从不开放核心 profile bundle 的组件。",
+        "path": "v0.2.3-alpha.3/liveshare-plugin-offer-waits-for-bundles/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "macos-cua-foreground-input",
+        "title": "Handle user input during foreground actions on macOS",
+        "zh": "用户操作 Mac 时，Computer Use 可能拒绝需要前台的动作。",
+        "path": "v0.2.3-alpha.3/macos-cua-foreground-input/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "message-feedback-live-sessions",
+        "title": "List, rate, and retract message feedback through live Sessions",
+        "zh": "消息反馈操作现在需要活跃 Session；冷反馈写入、冷读取、feedback/committed 事件与冷遥测上传均已移除。",
+        "path": "v0.2.3-alpha.3/message-feedback-live-sessions/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "models-remote",
+        "title": "Update model catalog and default-model calls",
+        "zh": "客户端和访问策略必须通过 models Remote namespace 读取模型目录和初始化登录后的默认模型。",
+        "path": "v0.2.3-alpha.3/models-remote/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "pi-ai-model-catalog",
+        "title": "pi-ai 1.8.0 model catalog changes",
+        "zh": "pi-ai 1.8.0 目录移除了 310 个模型 ID，降低了部分模型容量，并更换了 Qwen Token Plan 的端点。",
+        "path": "v0.2.3-alpha.3/pi-ai-model-catalog/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "pi-ai-request-defaults",
+        "title": "pi-ai 1.8.0 request default changes",
+        "zh": "pi-ai 1.8.0 改变了提供商请求的默认系统角色、空工具列表、Anthropic 消息线程和 HTTP 413 的分类。",
+        "path": "v0.2.3-alpha.3/pi-ai-request-defaults/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "ptc-state-loss",
+        "title": "State-loss notifications from persistent PTC providers",
+        "zh": "自定义持久 PTC 提供方需要报告环境失效，模型才能在宿主重置后收到提醒。",
+        "path": "v0.2.3-alpha.3/ptc-state-loss/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "session-construction-data",
+        "title": "Construct Sessions from Session data",
+        "zh": "Session 构造消费可写 Session 数据；旧静态工厂与 SessionStore 创建/fork 重载被移除。",
+        "path": "v0.2.3-alpha.3/session-construction-data/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "session-data-package",
+        "title": "Agent sessions are created, opened, and forked through Session data",
+        "zh": "会话数据迁入新的库包 `@deepseek-ai/dsh-session-data`；会话经 `ctx.sessionData` 创建、恢复、读取与 fork，该服务由插件 `@deepseek-ai/dsh-session-data-persisted` 提供。",
+        "path": "v0.2.3-alpha.3/session-data-package/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "session-empty-seed",
+        "title": "An empty seed creates a fresh Session",
+        "zh": "以显式为空的 seed 创建没有 fork lineage 的 Session 时不再追加 `session/end-seed`；结果与省略 seed 创建的全新 Session 相同。",
+        "path": "v0.2.3-alpha.3/session-empty-seed/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "session-panel-indicator-removed",
+        "title": "Report on the Session panel toggle without indicators",
+        "zh": "`conversation.session.panel.indicator` 插槽已移除，会话面板开关上不再渲染角标。",
+        "path": "v0.2.3-alpha.3/session-panel-indicator-removed/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "session-store-package",
+        "title": "Mount `@deepseek-ai/dsh-session-store` to provide `ctx.sessions`",
+        "zh": "`@deepseek-ai/dsh-session` 不再是插件：组合改为挂载 `@deepseek-ai/dsh-session-store`，该包还导出 `Session` 与 `SessionStore` 类以及随之迁移的其他名称。",
+        "path": "v0.2.3-alpha.3/session-store-package/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.3",
+        "id": "tool-call-parent",
+        "title": "Read the enclosing execution's token from `parent.token`",
+        "zh": "ToolExecutionInput.parent 现在是一个对象，包含外层执行的 token 与目标，不再是 token 本身。",
+        "path": "v0.2.3-alpha.3/tool-call-parent/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "apply-patch-default-on",
+        "title": "`apply_patch` follows `edit` by default",
+        "zh": "tool-fs.applyPatch 现在默认取 edit 的值，因此每个保留 edit 且未写 applyPatch 的 tool-fs 行都会提供 apply_patch。",
+        "path": "v0.2.3-alpha.2/apply-patch-default-on/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "bundle-row-package-selection",
+        "title": "Bundle plugin rows load their bundle's package",
+        "zh": "安装进 profile 的包不再替换 bundle 以同名插入的插件行所加载的包。",
+        "path": "v0.2.3-alpha.2/bundle-row-package-selection/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "client-packages-dynamic-plugins",
+        "title": "Three Client packages become `immediately` dynamic plugin packages",
+        "zh": "ui-slots、ui-primitives、ui-dockkit 改为带 immediately: true 的动态插件包：推荐写法是 `<包名>/client`，包根在 Node 中是空的 Host 入口，完整 Web 组合必须列出它们的 row。",
+        "path": "v0.2.3-alpha.2/client-packages-dynamic-plugins/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "conversation-focus-kinds",
+        "title": "Conversation View focus values",
+        "zh": "Conversation View 焦点改为以 kind 区分的值，View Definition 改为列出接受的类型，不再转换 id。",
+        "path": "v0.2.3-alpha.2/conversation-focus-kinds/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "cordis-inspect-providers-host-runner",
+        "title": "Host inspect providers move into `cordis-host-runner`",
+        "zh": "@deepseek-ai/dsh-tool-cordis/host 插件入口被移除，改由 cordis-host-runner 注册 Host 检查提供方。",
+        "path": "v0.2.3-alpha.2/cordis-inspect-providers-host-runner/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "cua-macos-show",
+        "title": "Showing a macOS app or window",
+        "zh": "macOS CUA 的 show() 区分显示应用和恢复指定窗口。",
+        "path": "v0.2.3-alpha.2/cua-macos-show/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "cua-windows-partial-observations",
+        "title": "Windows accessibility reads can return partial trees",
+        "zh": "读取期间有后代元素消失时，Windows getState 返回部分辅助功能树，并标记未读到的位置。",
+        "path": "v0.2.3-alpha.2/cua-windows-partial-observations/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "desktop-channel-convergence",
+        "title": "Desktop update channels default to stable and require explicit unlock",
+        "zh": "Desktop 升级会将无版本的 settings.json 迁移至版本 1，在未解锁前隐藏“更新渠道”并将无版本 nightly 偏好重置为 stable，同时将打包与发布工作流改为默认 stable 与显式渠道复选框。",
+        "path": "v0.2.3-alpha.2/desktop-channel-convergence/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "factory-content-roots",
+        "title": "DOM roots for Component Factories",
+        "zh": "Component Factory 现在用 DOM 元素包裹自身输出和调用方选中的局部组件，直接子元素选择器和空元素选择器的匹配结果随之改变。",
+        "path": "v0.2.3-alpha.2/factory-content-roots/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "forge-local-changes-head",
+        "title": "The local changes reads of the Forge panel name the branch they show",
+        "zh": "forgePanel.diffBases 与 forgePanel.localCommits 在 Session 之后新增 head 参数。",
+        "path": "v0.2.3-alpha.2/forge-local-changes-head/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "forge-review-lists-host-scope",
+        "title": "The review page's lists name a repository's host and a host's sign-in command",
+        "zh": "forgePanel.reviewLists 的仓库参数要带主机，ForgeReviewHost 新增必填的 signIn。",
+        "path": "v0.2.3-alpha.2/forge-review-lists-host-scope/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "forge-viewer-list-rows",
+        "title": "Forge viewer list rows no longer carry closing issues",
+        "zh": "ChangeRequestSummary 去掉 closingIssues 与 closingIssuesTruncated。",
+        "path": "v0.2.3-alpha.2/forge-viewer-list-rows/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "general-settings-group-slots",
+        "title": "Built-in General Settings rows use group item slots",
+        "zh": "第三方替换通用设置内置行时，必须改为注册到该行所属分组的设置行 slot，而不是 settings.general.item。",
+        "path": "v0.2.3-alpha.2/general-settings-group-slots/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "headless-session-preset",
+        "title": "Resuming a Session from a custom headless profile",
+        "zh": "自定义 headless profile 按 ID 恢复 Session 时需要 agent preset 注册表。",
+        "path": "v0.2.3-alpha.2/headless-session-preset/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "hoc-slot-children-outlet",
+        "title": "DOM selectors for hoc slot children",
+        "zh": "Web Client 的 hoc 层转发的 children 现在位于一个 DOM 元素内，影响直接子元素与兄弟元素选择器。",
+        "path": "v0.2.3-alpha.2/hoc-slot-children-outlet/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "invalid-tool-arguments-code",
+        "title": "Invalid tool arguments error code",
+        "zh": "pi-ai 和 DeepSeek Messages 路由返回的无效工具参数改为以 INVALID_TOOL_ARGUMENTS 而不是 MALFORMED_RESPONSE 失败，默认重试策略会重试它。",
+        "path": "v0.2.3-alpha.2/invalid-tool-arguments-code/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "list-item-roots",
+        "title": "DOM selectors for list slot items",
+        "zh": "list slot 的输出现在位于行根内，直接子元素选择器、兄弟关系和空态判断都会受到影响。",
+        "path": "v0.2.3-alpha.2/list-item-roots/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "office-tools-renamed-document",
+        "title": "`dsh-tool-office` becomes `dsh-tool-document` with `document_*` tools",
+        "zh": "dsh-tool-office 包及其 office_render、office_convert、office_recalculate 工具改名为 dsh-tool-document 和 document_render、document_convert、document_recalculate。",
+        "path": "v0.2.3-alpha.2/office-tools-renamed-document/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "react-19-client-runtime",
+        "title": "Client plugins run on React 19",
+        "zh": "Web 与 Desktop 客户端由 React 18 改为运行 React 19，客户端插件从浏览器模块表拿到 React 19，并按 React 19 的类型编译。",
+        "path": "v0.2.3-alpha.2/react-19-client-runtime/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "responsive-standard-props",
+        "title": "Responsive and document standard props",
+        "zh": "手工构造 Web Client Slot props 时必须提供响应式钩子和文档钩子。",
+        "path": "v0.2.3-alpha.2/responsive-standard-props/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "sdk-cordis-inspect",
+        "title": "SDK runtime inspection tool",
+        "zh": "SDK profile 新增 cordis_inspect 运行时检查工具。",
+        "path": "v0.2.3-alpha.2/sdk-cordis-inspect/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "session-panel-indicators",
+        "title": "Draw indicators on the Session panel toggle",
+        "zh": "原先依靠会话面板开关把输出元素画成圆点的插件，升级后需要自行设置角标样式。",
+        "path": "v0.2.3-alpha.2/session-panel-indicators/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "slot-class-name-props",
+        "title": "Class names removed from the menu button and the hero brand mark",
+        "zh": "contextMenu.button Factory 与 conversation.hero.brand.mark slot 不再接受调用方传入的 className；菜单按钮改为接受 size。",
+        "path": "v0.2.3-alpha.2/slot-class-name-props/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "sqlite-event-rows",
+        "title": "SQLite Session store with one row per event",
+        "zh": "需手动启用的 SQLite Session 存储改为每个事件一行：frameEvents 设置已移除，现有数据库在首次打开时升级，且早期版本无法再打开。",
+        "path": "v0.2.3-alpha.2/sqlite-event-rows/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "theme-standard-prop",
+        "title": "`useTheme` standard prop",
+        "zh": "每个 Slot 组件现在都会收到必需的 useTheme 标准 prop，手工构造的完整 props 需要补上它，插件也不再注入私有主题源。",
+        "path": "v0.2.3-alpha.2/theme-standard-prop/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "time-context-reminder",
+        "title": "Time-context reminder records",
+        "zh": "time-context 的日志文本加上 system-reminder 外框。",
+        "path": "v0.2.3-alpha.2/time-context-reminder/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "tool-registry-roots",
+        "title": "Tool executors become root tool registries",
+        "zh": "工具执行器包改为根注册表，ctx.tools 以其为送达目标；步骤时的工具条件改由提供方为每个 Agent 添加的工具取代。",
+        "path": "v0.2.3-alpha.2/tool-registry-roots/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "voice-input-cloud-default",
+        "title": "Voice input recognizes in the cloud by default",
+        "zh": "语音输入 Bundle 的识别服务默认值由本地 SenseVoice 改为“自动”：有 DeepSeek 账号或 API Key 时使用 DeepSeek 云端识别。",
+        "path": "v0.2.3-alpha.2/voice-input-cloud-default/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "windows-cua-identities",
+        "title": "Windows application permissions",
+        "zh": "Windows 自动电脑操作在报告共同 AUMID 或可执行文件路径的选择之间共享应用授权，不改变应用 ID。",
+        "path": "v0.2.3-alpha.2/windows-cua-identities/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.2",
+        "id": "workspace-changes-timeout",
+        "title": "Workspace changes give up a git command after 3 seconds",
+        "zh": "workspace-changes.timeoutMs 默认值由 30000 改为 3000，单条 git 命令超过 3 秒的轮次不再显示改动文件卡片。",
+        "path": "v0.2.3-alpha.2/workspace-changes-timeout/guide.md"
+      },
+      {
+        "since": "v0.2.3-alpha.1",
+        "id": "node-24-22-3",
+        "title": "Node.js 24.22.3 or 26.13.1 is required",
+        "zh": "DSH 要求 24.x 系列中的 Node.js 24.22.3 或更高版本，或 Node.js 26.13.1 或更高版本，不再支持更早的 Node.js 24 与 26 版本。",
+        "path": "v0.2.3-alpha.1/node-24-22-3/guide.md"
+      }
+    ],
+    "vague": []
+  },
+  "staging": [
+    {
+      "pkg": "@deepseek-ai/node-addon-system",
+      "staged": "undefined（offline 解包）"
+    },
+    {
+      "pkg": "node-addon-require-builtin",
+      "staged": "undefined（offline 解包）"
+    },
+    {
+      "pkg": "@deepseek-ai/dsh-util-ripgrep",
+      "staged": "undefined（offline 解包）"
+    },
+    {
+      "pkg": "sharp",
+      "staged": "undefined（offline 解包）"
+    },
+    {
+      "pkg": "@deepseek-ai/dsh-spill-local",
+      "staged": "undefined（offline 解包）"
+    },
+    {
+      "pkg": "@deepseek-ai/dsh-attachment-local",
+      "staged": "undefined（offline 解包）"
+    },
+    {
+      "pkg": "@snnh/dsh-llm-service-lite",
+      "vendored": "3 个文件（不用 npm 现取）"
+    },
+    {
+      "pkg": "@deepseek-ai/dsh-http-proxy",
+      "staged": "undefined（offline 解包）"
+    },
+    {
+      "pkg": "@deepseek-ai/dsh-commands",
+      "staged": "undefined（offline 解包）"
+    },
+    {
+      "pkg": "@deepseek-ai/dsh-tools",
+      "staged": "undefined（offline 解包）"
+    },
+    {
+      "pkg": "@deepseek-ai/dsh-plugin-market",
+      "staged": "undefined（offline 解包）"
+    }
+  ],
+  "summary": {
+    "applies": 16,
+    "drift": 0,
+    "broken": [],
+    "known": [],
+    "retired": 7
+  }
+}
