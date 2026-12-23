@@ -433,6 +433,8 @@
 
 **D-5/D-6/D-7 仍待拍板**（不卡 M1 alpha 出口，见 §6 原表）；**U-1 首发双 ABI 已由用户拍板（m01236）**，连带 U-3 仍待拍板。
 
+> **t44 更正（2026-12-23 13:42，只增不改）**：上表 U-3 行「推荐 C＝AAB per-abi split（stored 档），待用户拍板」**已过时**——**用户已拍板 U-3＝C（AAB per-abi split，stored 档）**（用户 2026-12-23 13:42 指示，经队长转达；看板主表由队长登记）。仍连带未定两问：**交付通道（重建 vs 带外发布）**与 **D-7 发布渠道**——**不代拍**。拍板登记全文见 [`spike/evidence/T103-size-accounting/U-3-decision.md`](../spike/evidence/T103-size-accounting/U-3-decision.md)「拍板登记」节（t44，LF 口径）。
+
 ### 10.3 测量口径与命令（本卡全部 LF 口径）
 
 > **口径声明**：Windows PowerShell 5.1 的 `Get-Content` 不带 `-Encoding UTF8` 读无 BOM 中文 UTF-8 会按 CP936 解码并吞 LF 少计行数（陷阱实测四组见 `spike/evidence/BOARD-SYNC/README.md` §5 @`dbeb99d`）。**本卡所有行数/字节测量一律 LF 口径**（字节级 LF 计数），命令如下：
