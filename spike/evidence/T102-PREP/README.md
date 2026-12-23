@@ -77,7 +77,7 @@ bash engine/build-engine.sh --dry-run-fixture --allow-reference-dist \
 | 产物 | 字节 | SHA-256 |
 | --- | ---: | --- |
 | `engine.zip` | 511,321 | `967efffcc920aedb47e2805409e74d6362414f21c724cd7bfbb1be9b71f85def` |
-| `engine-manifest.json` | 4,997 | `2da6f2a3e29cb634195292ba3fe6e594ee0fe5bdfe6f6f1cd2b525d4ed245d33` |
+| `engine-manifest.json` | 5,242 | `9a13eb611f5b7564732a6a3ebd0eb5fd20841fc219bc941333d9a8b561a44293` |
 | `engine-size-report.json` | 2,364 | `626f287920b48a6e57f934d0a5ad9aa4b053d963e558aeefb4174ca30f57fd50` |
 | `engine-size-report.md` | 2,515 | `151d49296c34c2f29eaea2ae9d2e3218ff284afce78abf32b918ffcb7096877f` |
 | `engine.sha256` | 77 | 内容：`967efffc…71f85def  engine.zip`；同目录 `sha256sum -c engine.sha256` → `engine.zip: OK` |
@@ -94,6 +94,7 @@ bash engine/build-engine.sh --dry-run-fixture --allow-reference-dist \
 schemaVersion=1 kind=engine-manifest profile=dry-run-fixture releaseEligible=false
 engineVersion=0.0.0-dryrun dshVersion=0.3.0-rc.4 nodeVersion=v24.22.3
 nodeCommit=e63cab040c09d43ceef8cb35508c40044614e906 abi=arm64-v8a
+nodeAbiTag=arm64-v8a-v24.22.3 format=engine-zip-1 keyId=null（干跑；release 模式必须由 ENGINE_SIGN_KEY_ID 注入，缺失即失败）
 ledger={candidate:0.3.0-rc.4, base:0.2.2-rc.5, ok:true}
 dist={version:0.3.0-rc.4, sha256:287aa4e571de298d2e14e14025e1fb4d9df9bee874c61d47edefae2789cbf5c2,
       sha8:287aa4e5, artifact:web-dist-0.3.0-rc.4-287aa4e5,
@@ -108,6 +109,19 @@ payload={algorithm:sha256, files:31, bytes:940027, digest:fe36a81f2402f97dfd56ec
 archive={name:engine.zip, bytes:511321, sha256:967efffc…71f85def, entries:31, zip64:false,
          mtime:"1980-01-01T00:00:00Z (DOS date 0x0021, time 0x0000)", fileMode:"0100644", flags:"0x0800", extraFields:"none"}
 ```
+
+### attempt 3 补强（2026-12-23）：manifest 字段补齐与 keyId 门禁
+
+任务口径要求 manifest 含 `version / abi / nodeAbiTag / format / sha256 / size / dist.sha8 / keyId`。
+attempt 1/2 的 manifest 已有 version(engineVersion)/abi/sha256(engineSha256 + archive.sha256)/
+size(archive.bytes)/dist.sha8，但缺 `nodeAbiTag`、`format`、`keyId` 三项。本轮在
+`engine/tools/engine-pack.mjs` manifest 构造处补齐（`nodeAbiTag = <abi>-<nodeVersion>`，
+源自 prebuilts SHA256SUMS.json，对齐 plan.html:326 的「native/ 产物标签」；`format =
+engine-zip-1`；`keyId` 干跑为 null、release 模式读 `ENGINE_SIGN_KEY_ID`，缺失即抛错
+不产出 zip），并复跑两次全新构建验证：engine.zip 仍为 `967efffc…71f85def`（manifest
+不入 zip，归档不受影响），manifest 哈希由 `2da6f2a3…` 变为 `9a13eb61…`，两次运行一致；
+外部 zipfile 校验再次 PASS。attempt 3 起 manifest 字节随本次字段补齐固定为
+`9a13eb61…`，此前产物（`2da6f2a3…`）为字段补齐前版本，两者都不可发布。
 
 ### 体积报告
 

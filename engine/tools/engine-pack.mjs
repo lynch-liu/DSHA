@@ -852,6 +852,15 @@ function main() {
       nodeVersion: pre.nodeVersion,
       nodeCommit: pre.nodeCommit,
       abi: pre.abi,
+      // nodeAbiTag：native 产物标签（plan.html §4 引擎清单字段，:326）：abi + Node 版本，
+      // 由 prebuilts SHA256SUMS.json 派生；壳侧用它判断「引擎要求的 native 是否需 APK 更新」。
+      // native/ 产物标签的精确格式由 t9/t2 定稿后统一，发布侧与壳侧必须同格式。
+      nodeAbiTag: `${pre.abi}-${pre.nodeVersion}`,
+      // format：engine.zip 归档格式标识（plan.html :359 前置判定字段之一）。
+      format: 'engine-zip-1',
+      // keyId：发布签名密钥 id（T501）。release 模式必须由环境注入，缺失即失败；
+      // 干跑无签名概念，固定 null。
+      keyId: release ? (process.env.ENGINE_SIGN_KEY_ID?.trim() || null) : null,
       engineSha256,
       engineSha16,
       ledger: { candidate: ledger.candidate, base: ledger.base, ok: ledger.ok },
@@ -903,6 +912,9 @@ function main() {
         sizeJson: 'engine-size-report.json',
         sizeMarkdown: 'engine-size-report.md',
       },
+    }
+    if (release && !manifest.keyId) {
+      throw new Error('release 模式缺少 ENGINE_SIGN_KEY_ID：发布件 engine-manifest.keyId 必须由发布环境注入（T501 签名密钥 id），缺失即失败，不产出 engine.zip')
     }
     const sizeReport = buildSizeReport(manifest, zip, zip.perEntry)
     const sizeMarkdown = renderSizeMarkdown(sizeReport, manifest)
