@@ -1,0 +1,10 @@
+#!/usr/bin/env node
+// T103/T29 shell entry — this file IS the main module (node::Start argv[1]).
+// bin.js's `import.meta.main` guard is FALSE when imported, so importing it
+// alone silently exits 0 without booting cordis (t29 debug: node::Start rc=0
+// with zero output). Call runCli() explicitly instead.
+// S-2-EMU 07 argv口径: --expose-internals --profile dsh-mobile --host 127.0.0.1 --port 0 --no-open
+import { runCli } from "../node_modules/@deepseek-ai/dsh/lib/bin.js";
+// t29 debug: ground-truth process.argv under node::Start (embedded argv, not CLI).
+console.error("ARGV " + JSON.stringify(process.argv));
+await runCli();
