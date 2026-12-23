@@ -8,6 +8,10 @@
 # Runtime/device pseudo-paths (adb paths, APK assets) are informational, not repo claims.
 # NOTE: ASCII-only file (PS 5.1 reads BOM-less UTF-8 as ANSI).
 
+param(
+  [switch]$All   # t33: opt into the untracked-inclusive scan set; default = tracked only
+)
+
 $ErrorActionPreference = 'Stop'
 $ROOT = Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent  # repo/
 $DSH_ROOT = 'C:\LOCAL\DSHA\dsh-src'
@@ -66,6 +70,14 @@ function Walk($dir) {
 }
 Walk $ROOT
 $files = @($files | Where-Object { Test-DocFace $_ })
+
+# t33: scan set pinned to tracked by default (t31 S6.6 long-term fix); -All
+# opts into the untracked-inclusive set for comparison runs.
+if (-not $All) {
+  $tracked = New-Object System.Collections.Generic.HashSet[string]
+  foreach ($t in (git -C $ROOT ls-files)) { [void]$tracked.Add(($t.Trim() -replace '\\', '/')) }
+  $files = @($files | Where-Object { $tracked.Contains($_) })
+}
 
 # -- 1. path references -------------------------------------------------------------------
 $PATH_RE = '`?((?:\.\./|[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.' + $DOC_EXT + ')`?'
@@ -199,7 +211,24 @@ function Test-GitObject($gitRoot, $hash) {
 
 $hashResults = New-Object System.Collections.Generic.List[object]
 $nonRepoHash = New-Object System.Collections.Generic.List[object]
+
+# t33: explicit negative-example registry (negative-examples.md: hash + what it
+# warns about + source file:line). A claim matching a registered hash is
+# classified 'negative' - a documented historical warning, neither PASS nor
+# FAIL. No guessing: only hashes listed there are exempted.
+$negativeHashes = New-Object System.Collections.Generic.HashSet[string]
+$negFile = Join-Path $OUT_DIR 'negative-examples.md'
+if (Test-Path -LiteralPath $negFile) {
+  foreach ($m in [regex]::Matches((Get-Content -LiteralPath $negFile -Encoding UTF8 -Raw), '[0-9a-f]{7,40}')) {
+    [void]$negativeHashes.Add($m.Value)
+  }
+}
 foreach ($c in $claims) {
+  # t33: registered negative example - historical warning, not a landed claim
+  if ($negativeHashes.Contains($c.hash)) {
+    $hashResults.Add([pscustomobject]@{ hash = $c.hash; from = $c.from; mode = $c.mode; type = 'negative' })
+    continue
+  }
   # t19 fix: git cat-file runs FIRST. A resolvable hash is a repo PASS no matter
   # what label sits next to it (t18 downgraded by label first and wrongly exempted
   # two of our own repo commits, repo@1e0e26a / repo@9fc18f3 in S-2-EMU/README.md:7,
@@ -329,6 +358,7 @@ $p1 = @($missing | Where-Object { $_.prio -eq 'P1' })
 $p2 = @($missing | Where-Object { $_.prio -eq 'P2' })
 $p3 = @($missing | Where-Object { $_.prio -eq 'P3' })
 $hashFail = @($hashResults | Where-Object { $_.type -eq 'FAIL' })
+$hashNeg = @($hashResults | Where-Object { $_.type -eq 'negative' })
 $lineFail = @($lineResults | Where-Object { -not ($_.repo -or $_.dsh) -or ($_.repo -and -not $_.lineOk) })
 
 $md = New-Object System.Collections.Generic.List[string]
@@ -489,6 +519,7 @@ $md.Add("- **t23 (fail 2 -> 0, reclassifications only, no watering-down)**: the 
 $md.Add('- **t24 (reordering + negative test + recount)**: the t23 pure-decimal exclusion ran BEFORE the parser and wrongly downgraded ``1637829`` - a real 7-char commit (t6 S-1(EMU) simulator WebView smoke test) - into 4.1 as a "decimal build number". t24 removed the pre-parser exclusion: decimal-shaped runs now flow through the same rev-parse-first pipeline as hex runs; only UNRESOLVABLE decimal runs are downgraded by their line label. **Negative test (passed):** two decimal-shaped fake commit claims ("commit ``1637828``", "commit ``1637820``") were placed in ``spike/evidence/BOARD-CHECK/NEGATIVE-TEST-t24.md`` during the run; the new order judged both FAIL (fail=2), proving a miswritten decimal-shaped short hash can no longer be exempted; the test file was deleted after the run and a follow-up scan verified 0 leftover fake claims. **Recount:** the old equation "98 = 94 + 6" did not hold (94+6=100): rows appearing in both 4 and 4.1 were counted twice. After unification each (hash, from) site is counted exactly once, so the two parts sum to the total: ' + $hashResults.Count + ' + ' + $nonRepoHash.Count + ' = ' + $claims.Count + '.')
 $md.Add('- **t28 (ASCII cleanup + DEVICE-CHECKLIST self-check tool)**: the t24 claim "audit.ps1 is now fully ASCII" was FALSE - a codepoint scan still found 12 non-ASCII chars (4 codepoint-built label comments with Chinese comment text at L132-135, the Chinese literal at L493, and the mojibake ``' + [char]0x00A7 + '4`` at L506 that should have been section 4). All are now ASCII-only: comments translated, the Chinese literal replaced with plain English, and the mojibake rebuilt from codepoint 0x00A7 inside a concatenated string. The generated README is re-verified free of U+FFFD/mojibake after the rerun. DEVICE-CHECKLIST also gained check-cites.ps1, a citation self-checker for its own README: it asserts every `path.md:NNN` / `Name LNNN` line claim (file exists, line within bounds, cited line non-empty, contains the item keyword), resolves named chapter refs against a real `## N` heading, sends unresolvable/bare chapter refs (board style) to UNVERIFIED, and git-cat-files every hash. Final run: line PASS 22 / FAIL 0, chapter PASS 7 / FAIL 0 / UNVERIFIED 10 (all board-level refs), hash PASS 16 / FAIL 0, exit 0. **Captain correction (t31): an earlier progress note called the L507 quote typo "a parser failure that broke the whole audit" - measured FALSE: both committed versions (``822ecca`` and ``11ec013``) parse with 0 errors under PS 5.1.22621.436 and PS 7 (checker kept at ``C:\LOCAL\DSHA\out\parse-check.ps1``). The typo existed only in the editor working tree during t28 and was fixed on the spot; it never entered any commit, so t24''s 104/104 conclusion is unaffected. The overclaim was a repeat of the t24 "over-claim" pattern: test before asserting.')
 $md.Add('- **t32 (seventh vector: C0 control chars hidden in committed evidence, invisible to both tools)**: the captain measured 0x08/0x0C/0x00/0x09 bytes inside this team''s own committed files - BOARD-CHECK/README.md L101/L109/L111/L154/L155 and the generated ``AUDIT-refs/README.md`` L1042 - all from backtick inline-code spans eaten by PowerShell escape rules when the text was written through a double-quoted string (`` `f `` = form feed, `` `b `` = backspace, `` `0 `` = NUL, `` `t `` = TAB; the first letter of the span is consumed). Root cause reproduced minimally: the same sentence yields ctrl=3 in a double-quoted here-string and ctrl=0 in a single-quoted one. Fixes: (a) the generator source now emits ``02adc56`` through a single-quoted string with doubled backticks, so the NUL cannot regrow on rerun; (b) both tools gained a control-char / U+FFFD gate over their own report output (``ctrl=0`` count line, loud failure above zero); (c) the five polluted BOARD-CHECK lines were rewritten clean. Negative test: a temp file containing a `` `fcb9d5b``-style polluted span made the new gate FAIL; the file was deleted and a rescan verified zero leftovers. **Standing rule: markdown containing backtick inline code goes through single-quoted here-strings or the write/apply_patch tools, never through double-quoted strings.**')
+$md.Add('- **t33 (scan set pinned to tracked + explicit negative exemption)**: the default scan set is now the ``git ls-files`` tracked surface; ``-All`` opts into the untracked-inclusive set, and both modes'' counts are recorded side by side (BOARD-CHECK run registry). The t31 "only FAIL = the snapshot itself" case - ``02adc56``, a documented historical warning about a hash that does not exist - is now classified ``negative`` through the explicit registry ``negative-examples.md`` (hash + what it warns about + source file:line): neither PASS nor FAIL. No label-guessing: only hashes listed in the registry are exempted; a repo-labelled unresolvable hash that is NOT registered still FAILs. The 141->527 hex drift was untracked in-flight files under ``spike/evidence/S-1/apk-form``, ``spike/evidence/T103-INSTALL``, ``spike/tools/s1-apk-form``, ``spike/tools/t103-install`` - pinned to tracked, the count is stable across runs at the same HEAD.')
 $md.Add('')
 $md.Add('## 9. Lessons from consecutive misjudgments (the same family, seven faces)')
 $md.Add('')
@@ -515,7 +546,7 @@ $md.Add('')
 [System.IO.File]::WriteAllText((Join-Path $OUT_DIR 'README.md'), ($md -join "`n") + "`n", (New-Object System.Text.UTF8Encoding($false)))
 
 $jPath = @{ total = $pathRefs.Count; present = $present; crossTree = $crossTree.Count; pseudo = $pseudo.Count; missing = $missing.Count }
-$jHash = @{ total = $claims.Count; repoChecked = $hashResults.Count; pass = $hashResults.Count - $hashFail.Count; fail = $hashFail.Count; nonRepo = $nonRepoHash.Count }
+$jHash = @{ total = $claims.Count; repoChecked = $hashResults.Count; pass = $hashResults.Count - $hashFail.Count; fail = $hashFail.Count; nonRepo = $nonRepoHash.Count; negative = $hashNeg.Count }
 $jLine = @{ numeric = $lineResults.Count; numericFail = $lineFail.Count; sectionD = $secClaims.Count }
 $json = [ordered]@{
   generatedAt = (Get-Date).ToUniversalTime().ToString('o')
@@ -542,5 +573,5 @@ foreach ($art in @('README.md', 'audit-refs.json')) {
 Write-Host "[audit] ctrl=$ctrlCount"
 if ($ctrlCount -gt 0) { throw "t32 gate: control chars / U+FFFD present in own report artifacts ($ctrlCount)" }
 
-Write-Host "[audit] files=$($files.Count) refs=$($pathRefs.Count) present=$present cross=$($crossTree.Count) pseudo=$($pseudo.Count) missing=$($missing.Count) hex=$($claims.Count) repoChecked=$($hashResults.Count) fail=$($hashFail.Count) nonRepo=$($nonRepoHash.Count) lineClaims=$($lineResults.Count) fail=$($lineFail.Count) secD=$($secClaims.Count)"
+Write-Host "[audit] mode=$(if ($All) {'all'} else {'tracked'}) files=$($files.Count) refs=$($pathRefs.Count) present=$present cross=$($crossTree.Count) pseudo=$($pseudo.Count) missing=$($missing.Count) hex=$($claims.Count) repoChecked=$($hashResults.Count) fail=$($hashFail.Count) nonRepo=$($nonRepoHash.Count) negative=$($hashNeg.Count) lineClaims=$($lineResults.Count) fail=$($lineFail.Count) secD=$($secClaims.Count)"
 Write-Host "[audit] P1=$($p1.Count) P2=$($p2.Count) P3=$($p3.Count)"

@@ -1,19 +1,20 @@
 {
-    "generatedAt":  "2026-12-23T04:22:23.5280282Z",
-    "filesScanned":  351,
+    "generatedAt":  "2026-12-23T04:28:57.1484636Z",
+    "filesScanned":  320,
     "pathRefs":  {
                      "pseudo":  136,
                      "crossTree":  20,
                      "missing":  88,
-                     "total":  473,
-                     "present":  229
+                     "total":  472,
+                     "present":  228
                  },
     "hashClaims":  {
-                       "nonRepo":  24,
-                       "pass":  505,
-                       "repoChecked":  507,
-                       "fail":  2,
-                       "total":  531
+                       "negative":  35,
+                       "fail":  0,
+                       "pass":  509,
+                       "total":  531,
+                       "repoChecked":  509,
+                       "nonRepo":  22
                    },
     "lineClaims":  {
                        "numericFail":  31,
@@ -38,8 +39,7 @@
                                       "files/bundles/dsh-mobile/cordis.patch.yml:74",
                                       "spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:71",
                                       "spike/evidence/S-3-prep/README.md:9",
-                                      "spike/evidence/T101-prep/README.md:48",
-                                      "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:74"
+                                      "spike/evidence/T101-prep/README.md:48"
                                   ],
                         "type":  "A",
                         "prio":  "P3",
@@ -60,6 +60,24 @@
                         "ref":  "./index.cjs",
                         "sites":  [
                                       "spike/tools/assemble-engine-flat.py:185"
+                                  ],
+                        "type":  "A",
+                        "prio":  "P3",
+                        "owner":  "TBD",
+                        "fix":  "register"
+                    },
+                    {
+                        "ref":  "./node-runner.sh",
+                        "sites":  [
+                                      "spike/evidence/R4-RUNNER/A-runner.md:142",
+                                      "spike/evidence/R4-RUNNER/A-runner.md:155",
+                                      "spike/evidence/R4-RUNNER/A-runner.md:170",
+                                      "spike/evidence/R4-RUNNER/raw/A1-tier1-version.txt:1",
+                                      "spike/evidence/R4-RUNNER/raw/A2-tier2-addon.txt:1",
+                                      "spike/evidence/R4-RUNNER/raw/A3-runtime-env.txt:1",
+                                      "spike/evidence/R4-RUNNER/raw/A4-sqlite.txt:1",
+                                      "spike/evidence/R4-RUNNER/raw/A5-node-pty.txt:1",
+                                      "spike/evidence/R4-RUNNER/raw/A6-sharp.txt:1"
                                   ],
                         "type":  "A",
                         "prio":  "P3",
@@ -142,8 +160,7 @@
                         "ref":  "bash-sandbox/README.md",
                         "sites":  [
                                       "files/bundles/dsh-mobile/cordis.patch.yml:128",
-                                      "spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:114",
-                                      "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:128"
+                                      "spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:114"
                                   ],
                         "type":  "B",
                         "prio":  "P2",
@@ -160,10 +177,7 @@
                                       "spike/evidence/R4-RUNNER/raw/A-manifest.txt:3",
                                       "spike/evidence/S-2-EMU/README.md:161",
                                       "spike/evidence/S-2-EMU/README.md:170",
-                                      "spike/evidence/S-2-EMU/README.md:192",
-                                      "spike/tools/r4-runner/fixture/bin/dsh.js:5",
-                                      "spike/tools/s1-apk-form/build/apk/assets/engine/node-runner.sh:20",
-                                      "spike/tools/s1-apk-form/build/apk/assets/engine/node-runner.sh:6"
+                                      "spike/evidence/S-2-EMU/README.md:192"
                                   ],
                         "type":  "B",
                         "prio":  "P2",
@@ -173,9 +187,7 @@
                     {
                         "ref":  "bin/dsh.mjs",
                         "sites":  [
-                                      "spike/evidence/S-1/apk-form/README.md:15",
-                                      "spike/evidence/S-2-EMU/07-real-engine-boot.txt:34",
-                                      "spike/tools/s1-apk-form/build.ps1:51"
+                                      "spike/evidence/S-2-EMU/07-real-engine-boot.txt:34"
                                   ],
                         "type":  "B",
                         "prio":  "P2",
@@ -442,8 +454,7 @@
                         "ref":  "host/directory-picker/README.md",
                         "sites":  [
                                       "files/bundles/dsh-mobile/cordis.patch.yml:126",
-                                      "spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:112",
-                                      "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:126"
+                                      "spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:112"
                                   ],
                         "type":  "B",
                         "prio":  "P2",
@@ -582,8 +593,7 @@
                         "sites":  [
                                       "files/bundles/dsh-mobile/cordis.patch.yml:55",
                                       "spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:53",
-                                      "spike/evidence/S-3-prep/README.md:84",
-                                      "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:55"
+                                      "spike/evidence/S-3-prep/README.md:84"
                                   ],
                         "type":  "B",
                         "prio":  "P2",
@@ -595,8 +605,7 @@
                         "sites":  [
                                       "files/bundles/dsh-mobile/cordis.patch.yml:130",
                                       "spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:116",
-                                      "spike/evidence/S-3-prep/README.md:97",
-                                      "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:130"
+                                      "spike/evidence/S-3-prep/README.md:97"
                                   ],
                         "type":  "B",
                         "prio":  "P2",
@@ -617,16 +626,6 @@
                         "ref":  "README.md/audit-refs.json",
                         "sites":  [
                                       "spike/evidence/BOARD-CHECK/README.md:144"
-                                  ],
-                        "type":  "A",
-                        "prio":  "P3",
-                        "owner":  "TBD",
-                        "fix":  "register"
-                    },
-                    {
-                        "ref":  "repo/spike/evidence/R4-RUNNER/README.md",
-                        "sites":  [
-                                      "spike/tools/s1-apk-form/build/apk/assets/engine/node-runner.sh:16"
                                   ],
                         "type":  "A",
                         "prio":  "P3",
@@ -834,8 +833,7 @@
                         "ref":  "subprocess-local/package.json",
                         "sites":  [
                                       "files/bundles/dsh-mobile/cordis.patch.yml:44",
-                                      "spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:42",
-                                      "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:44"
+                                      "spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:42"
                                   ],
                         "type":  "B",
                         "prio":  "P2",
@@ -1015,8 +1013,7 @@
                           "sites":  [
                                         "files/bundles/dsh-mobile/cordis.patch.yml:8",
                                         "spike/evidence/S-3-prep/README.md:7",
-                                        "spike/evidence/S-3-prep/README.md:9",
-                                        "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:8"
+                                        "spike/evidence/S-3-prep/README.md:9"
                                     ]
                       },
                       {
@@ -1074,8 +1071,7 @@
                                         "files/bundles/dsh-mobile/cordis.patch.yml:18",
                                         "spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:16",
                                         "spike/evidence/S-3-prep/README.md:84",
-                                        "spike/evidence/T101-prep/README.md:29",
-                                        "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:18"
+                                        "spike/evidence/T101-prep/README.md:29"
                                     ]
                       },
                       {
@@ -1083,8 +1079,7 @@
                           "sites":  [
                                         "files/bundles/dsh-mobile/cordis.patch.yml:17",
                                         "spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:15",
-                                        "spike/evidence/S-3-prep/README.md:84",
-                                        "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:17"
+                                        "spike/evidence/S-3-prep/README.md:84"
                                     ]
                       },
                       {
@@ -1092,8 +1087,7 @@
                           "sites":  [
                                         "files/bundles/dsh-mobile/cordis.patch.yml:18",
                                         "spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:16",
-                                        "spike/evidence/S-3-prep/README.md:55",
-                                        "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:18"
+                                        "spike/evidence/S-3-prep/README.md:55"
                                     ]
                       },
                       {
@@ -1346,9 +1340,7 @@
                    {
                        "ref":  "deepseek-ai/dsh/lib/bin.js",
                        "sites":  [
-                                     "spike/evidence/S-1/apk-form/README.md:15",
-                                     "spike/tools/assemble-engine-flat.py:246",
-                                     "spike/tools/s1-apk-form/build/apk/assets/engine/bin/dsh.mjs:3"
+                                     "spike/tools/assemble-engine-flat.py:246"
                                  ]
                    },
                    {
@@ -1356,10 +1348,7 @@
                        "sites":  [
                                      "files/bundles/dsh-mobile/cordis.patch.yml:196",
                                      "files/bundles/dsh-mobile/cordis.patch.yml:309",
-                                     "files/bundles/dsh-mobile/cordis.patch.yml:496",
-                                     "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:196",
-                                     "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:309",
-                                     "spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:496"
+                                     "files/bundles/dsh-mobile/cordis.patch.yml:496"
                                  ]
                    },
                    {
@@ -2358,7 +2347,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:7",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "bb5d49c",
@@ -2368,12 +2357,12 @@
                         {
                             "hash":  "02adc56",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:7",
-                            "type":  "FAIL"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:7",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "9f1f000",
@@ -2473,7 +2462,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:10",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "ca07cb9",
@@ -2483,7 +2472,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:10",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "680f434",
@@ -2498,7 +2487,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:16",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "f6ac004",
@@ -2688,7 +2677,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:92",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "f6ac004",
@@ -2763,7 +2752,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:106",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "f6ac004",
@@ -2898,7 +2887,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:131",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "9d5d721",
@@ -2963,7 +2952,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "ca07cb9",
@@ -3028,7 +3017,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:154",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "ca07cb9",
@@ -3063,7 +3052,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:162",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "ca07cb9",
@@ -3168,7 +3157,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:180",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "9f1f000",
@@ -3473,7 +3462,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "730e8dc",
@@ -3488,7 +3477,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "c9f9772",
@@ -3531,9 +3520,14 @@
                             "type":  "PASS"
                         },
                         {
+                            "hash":  "02adc56",
+                            "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189",
+                            "type":  "negative"
+                        },
+                        {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "bb5d49c",
@@ -3543,17 +3537,22 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189",
-                            "type":  "PASS"
+                            "type":  "negative"
+                        },
+                        {
+                            "hash":  "02adc56",
+                            "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189",
+                            "type":  "negative"
                         },
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "730e8dc",
@@ -3628,7 +3627,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "d670498",
@@ -3653,7 +3652,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "d670498",
@@ -3743,7 +3742,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "ca07cb9",
@@ -3773,7 +3772,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:204",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "730e8dc",
@@ -3783,7 +3782,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:205",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "f6ac004",
@@ -3883,7 +3882,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:238",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "5f4a1b3",
@@ -3968,7 +3967,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "ca07cb9",
@@ -3998,7 +3997,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "f6ac004",
@@ -4128,7 +4127,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "f6ac004",
@@ -4193,7 +4192,7 @@
                         {
                             "hash":  "02adc56",
                             "from":  "spike/evidence/BOARD-CHECK/README.md:155",
-                            "type":  "FAIL"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "1e0e26a",
@@ -4208,7 +4207,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:61",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "d670498",
@@ -4243,7 +4242,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:68",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "d670498",
@@ -4288,7 +4287,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:5",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "d670498",
@@ -4323,7 +4322,7 @@
                         {
                             "hash":  "de29b4d",
                             "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:15",
-                            "type":  "PASS"
+                            "type":  "negative"
                         },
                         {
                             "hash":  "d670498",
@@ -4554,16 +4553,6 @@
                         },
                         {
                             "hash":  "353ca94",
-                            "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189",
-                            "htype":  "checksum"
-                        },
-                        {
-                            "hash":  "02adc56",
-                            "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189",
-                            "htype":  "checksum"
-                        },
-                        {
-                            "hash":  "02adc56",
                             "from":  "spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189",
                             "htype":  "checksum"
                         },

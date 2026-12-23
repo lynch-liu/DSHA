@@ -155,3 +155,17 @@ t31 重跑 audit.ps1 的数字与队长跑次（files=347/hex=141/fail=0）大�
 - 本轮唯一 FAIL = 本快照自身：`board-snapshot-t31.md` L54 的 `` `02adc56` `` 警告句是 ㊣ 前文的历史纠错记录（t21 时队长实测该哈希不存在）——它现在被审计器判 FAIL，因为它引用的哈希确实不在仓里。判定如实保留：这是历史纠错条目，不是落仓声称错误。
 
 ⇒ 政策补一条：**审计扫描集应钉在 tracked 面（git ls-files）或显式声明含 untracked**；「FAIL=0」在有在飞件的工作树上永远只是快照结论。两条都登记为长期修法（另卡），本轮不动扫描逻辑（改它会让历史跑次数字不可比）。
+
+## 7. 跑次登记表（t33 建，今后每轮 append 一行）
+
+口径：同一 HEAD 下 tracked / all 两组并录；「FAIL=0」一律读作该 HEAD + 模式的快照结论，跨 HEAD/跨模式引用必须带全列。工具版本列记 audit.ps1 的当轮形态。
+
+| 被审计 HEAD | 模式 | files | refs | hex PASS | hex FAIL | nonRepo | negative | lineClaims (fail) | ctrl | 工具版本 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| （回溯）t28 期间 | all（含自身产物） | 339→347 | — | 111→141 | 0 | — | — | 18→19 | — | audit.ps1 40-hex 版 |
+| （回溯）t31 队长跑次 | all | 347 | — | 141 | 0 | — | — | 19 | — | audit.ps1 t21 加宽版 |
+| （回溯）t31 我方 12:22 | all | 351 | 473 | 527（repoChecked 503） | 1 | 24 | — | 80 (31) | 0 | audit.ps1 t23/t24 版 |
+| **t33 本轮 tracked** | **tracked（默认，git ls-files）** | **320** | **472** | **509** | **0** | **22** | **35** | **80 (31)** | **0** | audit.ps1 t33（param -All + negative 登记） |
+| **t33 本轮 all** | **all（-All 开关）** | **351** | **473** | **509** | **0** | **22** | **35** | **80 (31)** | **0** | 同上 |
+
+差值归因（141→527 的解释，t33 ①）：12:22 的 all 跑次比队长 11:0x 跑次多出的文件全部来自**未跟踪在飞目录**——`spike/evidence/S-1/apk-form/`、`spike/evidence/T103-INSTALL/`、`spike/tools/s1-apk-form/`、`spike/tools/t103-install/`（native1/host2 在飞件）。钉到 tracked 后（320 vs 351）：在飞 31 个文件对 hex/line 声称**零贡献**（它们以截图/数据为主），两组声称计数相同；refs 差 1、files 差 31。**今后跑次数字可比的前提 = 模式列必填。**
