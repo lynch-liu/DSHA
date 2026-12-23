@@ -16,6 +16,7 @@
   - 第二波已落仓的 **T101-PREP**（`c343ef9`）：bundle/profile 草案 + 主机侧 `--dump-config` 35/35 校验——只证明主机上 profile 组合语义正确，**PREP ≠ T101，非安卓实测**。
 - **总体判定：🔴 M1 未就绪，尚不能进入出口验收。**
   1. **唯一硬缺口 R4：没有 ≥1 台 arm64 安卓真机**（§5）。「真机跑通」、G1 的 30 秒首启对话、G3 的逐项截图与国产 ROM 体检都拿不到证据。
+  > **t42 更正注（2026-12-23 午后，只增不改）**：「唯一硬缺口 R4」是 t7/t12 时点口径。**t15（`de29b4d`）已把 R4 的应用进程语义面实测关闭**（APK 应用进程 dlopen 全绿零 shim，见 §10.1-A1），R4 剩余缺口已细化为「真机性能/ROM/内存 + U-2 设备来源」残余项清单。**三分类重算见 §10.1**；本节历史断言保留作 t7/t12 时点记录。
   2. **M1 主体实现尚未开工**：`repo/android/` 只有占位 `README.md`，仓库内没有 Kotlin 壳、WebView 壳、能力桥、权限页实现，也**没有任何 APK 产物**；T101 真机验收、T102 正式出包、T103–T113、T115 均未完成。这是工作量/投入缺口，不是外部阻塞。
   3. **D-3、D-4 已由用户拍板（2026-12-23），不再是未决项；落地实现仍未完成**：**D-3＝引擎内嵌 APK**（不是首启下载）——T102 最终包形态、T103/T110 首启流程按内嵌方向实现，S-6 变体口径待负责人按拍板收敛；**D-4＝minSdk Android 12 / API 31**（推翻 t4 时「待 S-1 Chromium 数据」的旧状态）。拍板不等于代码已具备：T102 正式出包、T103 首次装载/解压出厂包、T110 首启引导仍未实现/未验收；内嵌×体积预算收紧、双 ABI 使包体翻倍的新冲突见 §8.3。D-5/D-6/D-7 仍未决、不在 M1 关键路径，见 §6。
 - **模拟器路线不关闭 R4（t7 更新）**：t4 时「EMU-1 未实测、不判 Go」已过时。**t1 EMU-1 已完成并实测落仓（native1，2026-12-23 08:03，repo `ad8fc42`）**：重建官方 emulator 37.3.10 + x86_64-35_r09 系统镜像 + AVD 后非沙箱冷启动 **+69 s `sys.boot_completed=1`**，WHPX 10.0.22622 usable，`adb devices -l` 见 `emulator-5554 device`，Android 15/API 35，WebView `124.0.6367.219`；`-gpu auto` 实际为 **GLES SwiftShader + Vulkan Lavapipe 软件渲染**（非 host，`-gpu host` 未测）。**判定 Go 仅功能口径；性能/硬件 GPU 口径不成立**，不作 S-6 依据。证据 `repo/spike/evidence/EMU-1/README.md` §4.3/§5.2、`emu1_boot.ps1`。x86_64 模拟器可承担 S-1-EMU（前端冒烟/主链路/窄屏/Chromium 数据，供兼容矩阵；**t6 webjs3 🚧 进行中**）与 S-2-EMU（需 t2 T001-X64 第二 ABI 产物；**t2 native1 🚧 进行中**，截至 t7 快照未落仓，S-2-EMU ⏸ 待 t2）；**arm64 运行期、国产 ROM 保活、多档位体积内存仍必须 arm64 真机**。t5 R4 探针（ledger3 🚧）在查 x86_64 模拟器跑 arm64 翻译的可行性与边界，**未出结论前不改判、不松动 R4**（见 §8.4、§8.5）。
@@ -222,6 +223,8 @@
 
 ## 5. 唯一硬缺口 R4：arm64 安卓真机
 
+> **t42 更正注（2026-12-23 午后，只增不改）**：本节标题与表格是 t7/t12 时点口径。t15（`de29b4d`）已实测关闭 R4 的**应用进程语义面**（dlopen 全绿零 shim），R4 从「唯一硬缺口」降级为具体残余项清单：**仍必须真机**的项（arm64 原生 bionic 运行期性能/ROM/内存、S-5 深链与国产 ROM 体检、S-6 多档体积内存、G1 30s 首启与 14 条工具真机跑通、M5 矩阵）与 **U-2 设备来源**（待用户）。**三分类完整重算与逐条反查依据见 §10.1**；本节历史正文保留。
+
 | 项 | 内容 |
 |---|---|
 | 缺什么 | **≥1 台可用的 arm64 安卓真机**（可接 adb / 开启调试；或等效的 ARM64 云真机实测通道）。t4 时本机 USB 无 ADB 设备、无线调试 5555 扫描无应答；宿主 AMD64，不能直接跑 arm64 guest。**t7 用户尚未答复设备来源，R4 仍开放**。M5 原矩阵口径为 ≥8 台 × Android 10–16；**D-4 已由用户拍板 minSdk Android 12（API 31），目标设备口径为 Android 12–16（API 31–36）**，M1 至少先有 1 台 arm64 真机起步 |
@@ -385,5 +388,73 @@
 - **不做的事**：本节不据此改 M1 出口判定（仍 G1–G6 未通过、R4 唯一硬缺口）；不替用户/队长决定终端/图像功能是否砍范围；模拟器结论不外推真机。
 
 *R7 初查完（t21）· 实测：node:sqlite 可用（SQLite 3.54.1）、node-pty/sharp 未改包不可加载（翻译层+baseline+shim 口径）；推断：两者均懒加载且有降级路径、node-pty 缺失疑为 bionic libc 合并所致未验证；M1 SQLite 利好、终端/图像功能未决。*
+
+## 10. t42 增补（2026-12-23 午后）：M0/M1 边界重算——硬缺口三分类与决策表更新
+
+> **性质**：本节为**增量增补**，只增不改写历史小节正文（§0/§5 的旧断言按 §8.5「到哪张卡落仓，改哪两句」惯例已就地加 t42 更正注并指向本节）。吸收 t15/t17/t19/t25/t26/t27/t29/t38 定案，重算 §5 硬缺口与 §6 决策表。**不替用户拍板，不填未实测数值。**
+
+### 10.1 §5 硬缺口重算（三分类，逐条反查依据）
+
+**A. 模拟器已关闭的项**（证据均为模拟器/主机口径，不外推真机）：
+
+| # | 项 | 反查依据（commit + 入库件） |
+|---|---|---|
+| A1 | **R4 应用进程语义面**：APK 应用进程 dlopen 语义全绿零 shim（loadLibrary/dlopen RTLD_GLOBAL/dlsym `__android_log_print`/t9 重链 addon/`node::Start` 全过）；R4 shell 域缺陷**不迁移到应用进程**；`DT_NEEDED: libnode.so` 升为**已验证硬规范**；新发现 **`libc++_shared.so` 必须内嵌 APK** | `de29b4d`（t15，S-2-EMU）；证据 `spike/evidence/S-2-EMU/` |
+| A2 | **x86_64 产物身份复核**：sha256 `b497c3cc5e40…97d6` 独立复核一致（ELF64/EM_X86_64、ANDROID_API 26 与 APK_MIN_SDK 31 分立、elf_alignment 3×16384、SHA256SUMS.json **files=93 条**，卡面 66 以实测为准）；strip 三档实测：strip 116,864,568 B / strip-unneeded 116,865,312 B（差 744 B 等价）/ xz-9e 26,314,648 B；**双 ABI strip 合计 229,059,536 B，超 plan 220 MB 触发线 9.06 MB**（U-3 stored 口径实测补强）；arm64 基线 `0cde2414…` 未动 | `9f3173c`（t17）；证据 `spike/evidence/T001-X64-t17/README.md`（LF=59） |
+| A3 | **S-1 真实 Host × WebView 首屏开发桥**：23/24 激活根因＝node_modules 安装不完整；WebView149 真实首屏 + 会话创建交互全通、console error=0；**APK 形态判定留待 t10 出包后复跑**（开发桥口径 Go） | `ca07cb9`（t19）；证据 `spike/evidence/S-1/real-host/`（README + probe/cdp-events/screencap） |
+| A4 | **RUNPATH×hash 后缀冲突 symlink**：两台模拟器四组合全通、原子切换语义保住（D1 口径限定：源码零补丁 + NARB shim 注入）；app 私有目录（app_data_file 域）symlink×SELinux **Enforcing** 实测 Go（两台、AVC granted 零 denied）；对照修正：direct 变体 RUNPATH 改正为真实版本目录后两台 PASS（可加载性不依赖 symlink，symlink＝版本指针） | `fcb9d5b`（t25）、`f3664d7`（t26）、`880027a`（t29）；证据 `spike/evidence/T001-RUNPATH/`（LF=75）、`T001-RUNPATH-APP/`（LF=87） |
+
+**B. 仍必须真机的项**（模拟器/翻译层不能替代）：
+
+| # | 项 | 为什么必须真机 |
+|---|---|---|
+| B1 | **arm64 原生 bionic 运行期**：性能、硬件 GPU、国产 ROM 行为 | 模拟器是 x86_64 宿主 + 翻译层 + SwiftShader/Lavapipe 软件渲染（EMU-1/R4-PROBE 边界）；t5 判定 B「部分可用」仅功能口径 |
+| B2 | **S-5 权限深链与国产 ROM 体检**（G3 判据「国产 ROM 体检覆盖」） | 需真 ROM；ROM 保活/省电白名单行为无法模拟 |
+| B3 | **S-6 多档体积/内存** | 需不同档位真机实测 |
+| B4 | **G1 30 秒首启对话、14 条工具真机跑通、G2/G3 真机验收** | 出口判据字面要求真机；模拟器口径不计入 |
+| B5 | **M5 真机矩阵**（≥8 台 × Android 12–16，ROM 覆盖按 PRD） | 设备来源依赖 U-2 |
+
+**C. 已被定案改为实施约束的项**（不再算「缺口」，算「规范」）：
+
+| # | 项 | 定案依据 |
+|---|---|---|
+| C1 | `DT_NEEDED: libnode.so` 硬规范（插件声明 libnode 依赖） | t15 `de29b4d` 已验证（应用进程 dlopen 全绿） |
+| C2 | `libc++_shared.so` 必须内嵌 APK | t15 `de29b4d` 新发现 |
+| C3 | U-2 设备来源 → 真机到位即可执行的合并验证清单（22 项 + 2 条两线矛盾） | `822ecca`（t27）；`spike/evidence/DEVICE-CHECKLIST/`（LF=79） |
+
+### 10.2 §6 决策表更新（t42 时点）
+
+| 决策 | t42 时点状态 | 依据 |
+|---|---|---|
+| **U-2**（真机来源：采购/借用/云真机通道） | **待用户**。合并版真机验证清单已备好（22 项 + 2 矛盾），真机到位即可执行；清单内 #21 直接对应 R4 设备来源 | `822ecca`；`spike/evidence/DEVICE-CHECKLIST/` §2 #21 |
+| **U-3**（装配通道：stored / legacy-deflate / AAB per-abi split） | **推荐 C＝AAB per-abi split（stored 档），待用户拍板，不得代拍**。三选项体积算术不受产物可得性影响；退路 A（单 ABI stored）保 mmap | `spike/evidence/T103-size-accounting/U-3-decision.md`（t40 终稿，LF=48；推荐段 L42–46） |
+| **产物可得性（新事实一）** | `engine/.gitignore:3 = prebuilts/`；`git ls-files engine/prebuilts` = **0**；SHA256SUMS 全仓 tracked = **0** ⇒ **新克隆须重建引擎产物**，不能靠 clone 取产物。基准：x86_64 产物 **140,568,104 B** / `b497c3cc5e40ce914098db5fc10df5a40c89ea77e1ecd7d4d3a6975269b897d6`（t17 `9f3173c` 复核一致） | 本卡实测（命令见 10.3）；`engine/.gitignore:3`；`9f3173c` |
+| **证据审计线（新事实二）** | **已关闭 @`2831df5`**（t38 十向量关闭：resolvability/line-number back-trace/byte gates/exemption safety rail/cross-piece consistency/dual-face counts/temporal anchoring/encoding round-trip/MALFORMED-ROW column order/exemption face）。此后缺陷附交付卡，**不再开审计套审计** | `2831df5`；`spike/evidence/AUDIT-refs/`、`BOARD-CHECK/` |
+
+**D-5/D-6/D-7 仍待拍板**（不卡 M1 alpha 出口，见 §6 原表）；**U-1 首发双 ABI 已由用户拍板（m01236）**，连带 U-3 仍待拍板。
+
+### 10.3 测量口径与命令（本卡全部 LF 口径）
+
+> **口径声明**：Windows PowerShell 5.1 的 `Get-Content` 不带 `-Encoding UTF8` 读无 BOM 中文 UTF-8 会按 CP936 解码并吞 LF 少计行数（陷阱实测四组见 `spike/evidence/BOARD-SYNC/README.md` §5 @`dbeb99d`）。**本卡所有行数/字节测量一律 LF 口径**（字节级 LF 计数），命令如下：
+
+```powershell
+# 本卡前文档基线（与卡面一致）
+[System.IO.File]::ReadAllBytes('docs/M1-readiness.md').Length        # => 78498 B
+[System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes('docs/M1-readiness.md')).Split("`n").Count - 1   # => 389 LF
+# 产物可得性
+git ls-files engine/prebuilts | Measure-Object                     # => 0 tracked
+git check-ignore -v engine/prebuilts/libnode.so                    # => engine/.gitignore:3:prebuilts/
+git ls-files | Select-String 'SHA256SUMS'                           # => 0 tracked
+```
+
+本卡前实测：`docs/M1-readiness.md` = **78,498 B / LF 389**（与 t42 卡面「LF 389 行 / 78,498 B」一致，测量工具已校准）；最后一次提交 `0e88b37`（t21）确认（`git log --follow -- docs/M1-readiness.md`）。
+
+### 10.4 旧哈希/行号声称复扫（§6.5 三戳口径）
+
+- **哈希声称**：全文唯一 hex token 22 个，**17 个可解析为 repo commit（PASS）**；5 个非仓对象（arm64 libnode sha256 `0cde2414…`、t14 截断 sha256 `0d203947…`、dist-sha8 `287aa4e5`、T102-PREP 夹具 sha256 `967effff…`、上游补丁 HEAD `f826020`）按 t18 分类器口径（`spike/evidence/AUDIT-refs/`）属文件校验和/上游提交，**不算 FAIL**。
+- **行号声称**：全文无裸 `文件:行` 声称（S-3-prep 的逐条行号在其自身证据件内）；§1/§2 各行引用均为 commit 或证据目录路径，可反查。
+- **三戳**：被审计 HEAD = `dbeb99d`（本卡 docs commit 前）；工具 = 本卡无新审计工具（复扫用 `git cat-file -t` 逐 token）；树状态 = 仅本卡改动 `docs/M1-readiness.md`。
+
+*§10 t42 增补完（2026-12-23 午后）· 硬缺口三分类：模拟器已关闭 4 项（t15/t17/t19/t25-29）、仍必须真机 5 项、已定案改实施约束 3 项；R4 降级为残余项清单 + U-2 设备来源；U-3 推荐 C 待用户拍板；产物可得性与证据审计线关闭两事实入表。*
 
 *简报完（t4 历史基线 + t7 就地增补 + t12 拍板口径同步 + t21 R7 初查）· 总状态：M1 未就绪——唯一硬缺口 R4 arm64 真机；M1 主体未开工（14 条工具真机跑通与 G1/G2/G3/G6 均未通过）；D-3＝首发内嵌 APK、D-4＝minSdk Android 12/API 31 已由用户拍板并已由 t12 落 PRD 与 D-3 简报（实现仍未做）；U-1＝首发双 ABI（arm64+x86_64）已由用户拍板（m01236），连带 U-3「安装后磁盘占用」口径档待 t14 出数后提请用户（t21 登记，不代拍）；D-5/D-6/D-7 仍待拍板；t14 主机实测双 ABI 内嵌 stored 档 + ≤220 MB 不成立（224,391,424 B 超线 4.39 MB），成品 APK/引擎 JS 包体积仍无实测。R7（t21 初查）：node:sqlite 模拟器可用（利好 M1 SQLite）；node-pty/sharp 未改包不可加载，均懒加载且有降级路径，node-pty 缺失疑为 bionic libc 合并所致（未验证），终端/图像功能是否受影响待 Android 化验证。本文不替用户拍板，不含任何未实测数值。*
