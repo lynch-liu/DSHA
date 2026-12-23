@@ -34,26 +34,23 @@ node account.mjs --out <dir>   # 单跑，写 account.json + account.md
 | libc++_shared arm64 | `out/t14/runtime-libs/arm64-v8a/libc++_shared.so` | 9,485,032 | `7466ed097631…` |
 | libc++_shared x86_64 | `out/t14/runtime-libs/x86_64/libc++_shared.so` | 9,091,400 | `7918ebd0b807…` |
 
-注：`engine/prebuilts/arm64-v8a/libnode.so` 现为 t9 新构建（sha256 `46732354…`，未落仓），
-与本账输入（`0cde2414…` baseline 线）不同——t9 落仓后须按新件重跑本脚本。
+注：`engine/prebuilts/arm64-v8a/libnode.so` 现为 t9 新构建（sha256 `46732354…`，已落仓），t19 起本账主口径取 t9 件（strip 112,194,968 B）；t14 件（`271b6cc7…`）仅作 pack2 对照，两者相差 744 B。
 
-## 结论速览（decimal MB = 1e6 B；native = libnode + libc++，不含壳 S 1–3 MB 规划假设与引擎 JS X）
+## 结论速览（decimal MB = 1e6 B；native = libnode + libc++；APK 估 = native + X(24,108,644 B 实测) + 壳 S 1–3 MB）
 
 - pack2/t14 数字**逐项复现成立**（16/16 一致），无差异。
-- **双 ABI stored（strip-unneeded）实测上界 271,340,248 B（123.3% 硬线）**，
-  pack2 代理下界（2×arm64）243,361,488 B（110.6%）——双 ABI 内嵌 + ≤220 MB
-  不成立，且真实值比 pack2 代理更爆（x86_64 未 strip 140,568,104 B > arm64
-  138,701,472 B；x86_64 strip 后实测缺失，真实值介于代理下界与实测上界之间）。
-- 单 ABI stored strip-unneeded 121,680,744 B（55.3% 硬线、67.6% 软线）可行；
-  单 ABI legacy-deflate 42,863,470 B（19.5%）余量最大。
-- **双 ABI + 体积兼得的唯一解是 AAB per-abi split**（每包 = 单 ABI 档数字）。
+- **X 已实测（t10，t19 复核 PASS）**：engine.zip 24,108,644 B（载荷原始 88,154,452 B）——t12 留空项落定。
+- **双 ABI stored（strip-unneeded）APK 估 296.4–298.4 MB（134.3%–135.6% 硬线）**——双 ABI 内嵌 + ≤220 MB 不成立（native 本体 271,339,504 B = arm64 strip 112,194,968 + libc++ 9,485,032 + x86_64 未 strip 140,568,104 + libc++ 9,091,400）。
+- 单 ABI stored strip-unneeded APK 估 146.8–148.8 MB（66.3%–67.6% 硬线、81.0%–82.7% 软线）可行，保 mmap。
+- 单 ABI legacy-deflate APK 估 68.0–70.0 MB 余量最大；**双 ABI legacy-deflate APK 估 115.4–117.4 MB（t19 新：计入实测 X 后仍在双线内）**——体积可行但丢 mmap。
+- **双 ABI + 体积 + mmap 兼得的唯一解是 AAB per-abi split**（每包 = 单 ABI 档数字）。
 - U-3（stored / legacy-deflate / AAB split 三选一 + 安装后磁盘口径）**不代拍**，
-  提请单见 `U-3-decision.md`（本目录，一页纸三选项对照），请用户拍板。
+  提请单见 `U-3-decision.md`（本目录，一页纸三选项对照，真数版），请用户拍板。
 
 ## 未实测项（诚实边界，不估算充数）
 
-- X（引擎 JS 包）未实测——不进本账数字。
-- x86_64 strip 三档无产物（t9/t10 未落）→ 双 ABI strip 档只有上界与代理下界。
+- ~~X（引擎 JS 包）未实测~~ → t10 已实测（24,108,644 B），t19 独立复核 20 项全 PASS。
+- x86_64 strip 三档无产物（t9 只落 arm64）→ 双 ABI 数的 x86_64 侧按未 strip 计，真实值只会更小。
 - 壳层 S 为规划假设（1–3 MB），待 M1 壳实测替换。
-- `extractNativeLibs` 两档、首启解包耗时、app 进程 dlopen libnode 是否仍需
-  liblog shim——均待真机/成品实测（对照见 engine/dist-payload-plan.md section 11.3）。
+- `extractNativeLibs` 两档、首启解包耗时——待真机/成品实测（对照见 engine/dist-payload-plan.md section 11.3）。
+- ~~app 进程 dlopen libnode 是否仍需 liblog shim~~ → **S-2-EMU 已实测销项**：APK 应用进程零 shim 全绿（de29b4d，`../S-2-EMU/APP-PROCESS-DLOPEN.md`）。

@@ -1,24 +1,24 @@
 {
-    "generatedAt":  "2026-12-23T02:37:57.7132652Z",
-    "filesScanned":  308,
+    "generatedAt":  "2026-12-23T02:54:39.1052825Z",
+    "filesScanned":  320,
     "pathRefs":  {
                      "pseudo":  134,
                      "crossTree":  20,
                      "missing":  59,
-                     "total":  405,
-                     "present":  192
+                     "total":  409,
+                     "present":  196
                  },
     "hashClaims":  {
-                       "nonRepo":  6,
-                       "pass":  19,
-                       "repoChecked":  19,
+                       "nonRepo":  4,
+                       "pass":  21,
+                       "repoChecked":  21,
                        "fail":  0,
                        "total":  25
                    },
     "lineClaims":  {
-                       "numericFail":  15,
+                       "numericFail":  18,
                        "sectionD":  1,
-                       "numeric":  54
+                       "numeric":  48
                    },
     "missing":  [
                     {
@@ -60,24 +60,6 @@
                         "ref":  "./index.cjs",
                         "sites":  [
                                       "spike/tools/assemble-engine-flat.py:185"
-                                  ],
-                        "type":  "A",
-                        "prio":  "P3",
-                        "owner":  "TBD",
-                        "fix":  "register"
-                    },
-                    {
-                        "ref":  "./node-runner.sh",
-                        "sites":  [
-                                      "spike/evidence/R4-RUNNER/A-runner.md:142",
-                                      "spike/evidence/R4-RUNNER/A-runner.md:155",
-                                      "spike/evidence/R4-RUNNER/A-runner.md:170",
-                                      "spike/evidence/R4-RUNNER/raw/A1-tier1-version.txt:1",
-                                      "spike/evidence/R4-RUNNER/raw/A2-tier2-addon.txt:1",
-                                      "spike/evidence/R4-RUNNER/raw/A3-runtime-env.txt:1",
-                                      "spike/evidence/R4-RUNNER/raw/A4-sqlite.txt:1",
-                                      "spike/evidence/R4-RUNNER/raw/A5-node-pty.txt:1",
-                                      "spike/evidence/R4-RUNNER/raw/A6-sharp.txt:1"
                                   ],
                         "type":  "A",
                         "prio":  "P3",
@@ -147,7 +129,9 @@
                                       "spike/evidence/R4-RUNNER/raw/A-manifest.txt:3",
                                       "spike/evidence/S-2-EMU/README.md:161",
                                       "spike/evidence/S-2-EMU/README.md:170",
-                                      "spike/tools/r4-runner/fixture/bin/dsh.js:5"
+                                      "spike/tools/r4-runner/fixture/bin/dsh.js:5",
+                                      "spike/tools/s1-apk-form/build/apk/assets/engine/node-runner.sh:20",
+                                      "spike/tools/s1-apk-form/build/apk/assets/engine/node-runner.sh:6"
                                   ],
                         "type":  "B",
                         "prio":  "P2",
@@ -477,6 +461,16 @@
                         "prio":  "P2",
                         "owner":  "T101/T102 (path qualification)",
                         "fix":  "qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous"
+                    },
+                    {
+                        "ref":  "repo/spike/evidence/R4-RUNNER/README.md",
+                        "sites":  [
+                                      "spike/tools/s1-apk-form/build/apk/assets/engine/node-runner.sh:16"
+                                  ],
+                        "type":  "A",
+                        "prio":  "P3",
+                        "owner":  "TBD",
+                        "fix":  "register"
                     },
                     {
                         "ref":  "S-3/README.md",
@@ -887,7 +881,8 @@
                        "sites":  [
                                      "spike/evidence/S-1/webview-smoke/static-host-curl.txt:20",
                                      "spike/evidence/T102-REAL/dist-manifest.json:13",
-                                     "spike/evidence/T102-REAL/engine-manifest.json:37"
+                                     "spike/evidence/T102-REAL/engine-manifest.json:37",
+                                     "spike/evidence/T102-REAL/verify-captain/verify-report.md:25"
                                  ]
                    },
                    {
@@ -897,7 +892,8 @@
                                      "spike/evidence/S-1/webview-smoke/static-host-curl.txt:14",
                                      "spike/evidence/S-1/webview-smoke/static-host-curl.txt:15",
                                      "spike/evidence/T102-REAL/dist-manifest.json:33",
-                                     "spike/evidence/T102-REAL/engine-manifest.json:57"
+                                     "spike/evidence/T102-REAL/engine-manifest.json:57",
+                                     "spike/evidence/T102-REAL/verify-captain/verify-report.md:25"
                                  ]
                    },
                    {
@@ -1046,7 +1042,8 @@
                    {
                        "ref":  "deepseek-ai/dsh/lib/bin.js",
                        "sites":  [
-                                     "spike/tools/assemble-engine-flat.py:246"
+                                     "spike/tools/assemble-engine-flat.py:246",
+                                     "spike/tools/s1-apk-form/build/apk/assets/engine/bin/dsh.mjs:3"
                                  ]
                    },
                    {
@@ -1093,37 +1090,37 @@
                    {
                        "ref":  "dsh-client-ui-primitives/lib/client.js",
                        "sites":  [
-                                     "spike/evidence/T102-REAL/README.md:85"
+                                     "spike/evidence/T102-REAL/README.md:87"
                                  ]
                    },
                    {
                        "ref":  "dsh-client-ui-sidebar-documentpreview/lib/client.excel.js",
                        "sites":  [
-                                     "spike/evidence/T102-REAL/README.md:83"
+                                     "spike/evidence/T102-REAL/README.md:85"
                                  ]
                    },
                    {
                        "ref":  "dsh-client-ui-sidebar-documentpreview/lib/client.pdf.js",
                        "sites":  [
-                                     "spike/evidence/T102-REAL/README.md:82"
+                                     "spike/evidence/T102-REAL/README.md:84"
                                  ]
                    },
                    {
                        "ref":  "dsh-client-ui-sidebar-documentpreview/lib/client.source-preview.js",
                        "sites":  [
-                                     "spike/evidence/T102-REAL/README.md:84"
+                                     "spike/evidence/T102-REAL/README.md:86"
                                  ]
                    },
                    {
                        "ref":  "dsh-experimental-client-ui-forge/lib/client.js",
                        "sites":  [
-                                     "spike/evidence/T102-REAL/README.md:86"
+                                     "spike/evidence/T102-REAL/README.md:88"
                                  ]
                    },
                    {
                        "ref":  "dsh-web-app/cua.patch.yml",
                        "sites":  [
-                                     "spike/evidence/T102-REAL/README.md:27"
+                                     "spike/evidence/T102-REAL/README.md:29"
                                  ]
                    },
                    {
@@ -1756,13 +1753,23 @@
                             "type":  "PASS"
                         },
                         {
+                            "hash":  "1e0e26a",
+                            "from":  "spike/evidence/S-2-EMU/README.md:7",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "9fc18f3",
+                            "from":  "spike/evidence/S-2-EMU/README.md:7",
+                            "type":  "PASS"
+                        },
+                        {
                             "hash":  "9f1f000",
                             "from":  "spike/evidence/S-2-EMU/README.md:163",
                             "type":  "PASS"
                         },
                         {
                             "hash":  "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
-                            "from":  "spike/evidence/T102-REAL/README.md:23",
+                            "from":  "spike/evidence/T102-REAL/README.md:25",
                             "type":  "PASS"
                         }
                     ],
@@ -1771,16 +1778,6 @@
                             "hash":  "7599293267e61ce67423f87848ff8219da09258b",
                             "from":  "spike/evidence/EMU-1/README.md:59",
                             "htype":  "checksum"
-                        },
-                        {
-                            "hash":  "1e0e26a",
-                            "from":  "spike/evidence/S-2-EMU/README.md:7",
-                            "htype":  "upstream"
-                        },
-                        {
-                            "hash":  "9fc18f3",
-                            "from":  "spike/evidence/S-2-EMU/README.md:7",
-                            "htype":  "upstream"
                         },
                         {
                             "hash":  "e63cab040c09d43ceef8cb35508c40044614e906",
@@ -1862,6 +1859,17 @@
                             "sec":  null,
                             "sites":  [
                                           "docs/M1-readiness.md:369"
+                                      ],
+                            "repo":  false,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "dist-payload-plan.md:43",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/T102-REAL/README.md:18",
+                                          "spike/evidence/T102-REAL/verify-captain/verify-report.md:39"
                                       ],
                             "repo":  false,
                             "dsh":  false,
@@ -2063,32 +2071,34 @@
                             "lineOk":  true
                         },
                         {
-                            "claim":  "engine/dist-payload-plan.md:344",
-                            "sec":  null,
-                            "sites":  [
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:13"
-                                      ],
-                            "repo":  true,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "engine/dist-payload-plan.md:345",
-                            "sec":  null,
-                            "sites":  [
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:14"
-                                      ],
-                            "repo":  true,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
                             "claim":  "engine/dist-payload-plan.md:50",
                             "sec":  null,
                             "sites":  [
                                           "spike/evidence/T101-prep/README.md:79"
                                       ],
                             "repo":  true,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "engine-apk-embed.mjs:224",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/T102-REAL/README.md:19",
+                                          "spike/evidence/T102-REAL/verify-captain/verify-report.md:5"
+                                      ],
+                            "repo":  false,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "engine-pack.mjs:843",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/T102-REAL/README.md:19",
+                                          "spike/evidence/T102-REAL/verify-captain/verify-report.md:5"
+                                      ],
+                            "repo":  false,
                             "dsh":  false,
                             "lineOk":  true
                         },
@@ -2191,77 +2201,6 @@
                                           "spike/evidence/S-3-prep/README.md:97"
                                       ],
                             "repo":  false,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "README.md:33",
-                            "sec":  null,
-                            "sites":  [
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:19"
-                                      ],
-                            "repo":  true,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "README.md:43",
-                            "sec":  null,
-                            "sites":  [
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:13",
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:17"
-                                      ],
-                            "repo":  true,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "README.md:47",
-                            "sec":  null,
-                            "sites":  [
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:13"
-                                      ],
-                            "repo":  true,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "README.md:48",
-                            "sec":  null,
-                            "sites":  [
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:14"
-                                      ],
-                            "repo":  true,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "README.md:55",
-                            "sec":  null,
-                            "sites":  [
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:27"
-                                      ],
-                            "repo":  true,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "README.md:56",
-                            "sec":  null,
-                            "sites":  [
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:26"
-                                      ],
-                            "repo":  true,
-                            "dsh":  false,
-                            "lineOk":  true
-                        },
-                        {
-                            "claim":  "README.md:57",
-                            "sec":  null,
-                            "sites":  [
-                                          "spike/evidence/T103-size-accounting/U-3-decision.md:28"
-                                      ],
-                            "repo":  true,
                             "dsh":  false,
                             "lineOk":  true
                         },

@@ -159,18 +159,24 @@ function Test-GitObject($gitRoot, $hash) {
 $hashResults = New-Object System.Collections.Generic.List[object]
 $nonRepoHash = New-Object System.Collections.Generic.List[object]
 foreach ($c in $claims) {
+  # t19 fix: git cat-file runs FIRST. A resolvable hash is a repo PASS no matter
+  # what label sits next to it (t18 downgraded by label first and wrongly exempted
+  # two of our own repo commits, repo@1e0e26a / repo@9fc18f3 in S-2-EMU/README.md:7,
+  # because the same line mentions Node v24.22.3). Only a hash unresolvable in
+  # BOTH gits is downgraded by label; a repo-labelled unresolvable hash stays FAIL.
+  $t1 = Test-GitObject $ROOT $c.hash
+  if ($t1 -ne 'PASS') { $t1 = Test-GitObject $DSH_ROOT $c.hash }
+  if ($t1 -eq 'PASS') {
+    $hashResults.Add([pscustomobject]@{ hash = $c.hash; from = $c.from; mode = $c.mode; type = 'PASS' })
+    continue
+  }
   if ($c.htype -ne 'repo') {
-    # upstream commit / file checksum / other: NOT a repo git-object claim (t18)
+    # unresolvable + non-repo label: upstream commit / file checksum / other (informational)
     $nonRepoHash.Add([pscustomobject]@{ hash = $c.hash; from = $c.from; htype = $c.htype })
     continue
   }
-  # repo-anchored claims verify against repo git only; cross/unanchored try repo then dsh-src
-  if ($c.mode -eq 'repo') { $type = Test-GitObject $ROOT $c.hash }
-  else {
-    $t1 = Test-GitObject $ROOT $c.hash
-    if ($t1 -eq 'PASS') { $type = 'PASS' } else { $type = Test-GitObject $DSH_ROOT $c.hash }
-  }
-  $hashResults.Add([pscustomobject]@{ hash = $c.hash; from = $c.from; mode = $c.mode; type = $type })
+  # repo-labelled but unresolvable in both gits: genuine landed-claim defect, stays FAIL
+  $hashResults.Add([pscustomobject]@{ hash = $c.hash; from = $c.from; mode = $c.mode; type = 'FAIL' })
 }
 
 # -- 3. file:line evidence -----------------------------------------------------------------
@@ -400,15 +406,16 @@ $md.Add("- **P3 ($($p3.Count), ignorable)**:")
 if ($p3.Count -gt 0) { foreach ($m in $p3) { $md.Add("  - ``$($m.ref)`` ($($m.type)) - $($m.owner): $($m.fix)") } } else { $md.Add('  - (none)') }
 $md.Add("- **Type C (repo-commit hash claims unresolvable in both gits): $($hashFail.Count)**")
 $md.Add('')
-$md.Add('## 8. Totals-change explanation (t16 -> t18)')
+$md.Add('## 8. Totals-change explanation (t16 -> t18 -> t19)')
 $md.Add('')
 $md.Add("- path refs $($pathRefs.Count): unchanged - the path scanner is untouched; only hash/line claim classification changed.")
-$md.Add("- 40-hex occurrences $($claims.Count): split by claim type - repo-commit claims checked by git: $($hashResults.Count) (PASS $($hashResults.Count - $hashFail.Count) / FAIL $($hashFail.Count)); non-repo claims (upstream commit / file checksum / other): $($nonRepoHash.Count) - t16 wrongly counted all $($claims.Count) as git hash claims and reported $($hashFail.Count) FAILs that were actually upstream Node commits (e63cab04...) and file SHA-1 checksums (75992932...).")
+$md.Add("- 40-hex occurrences $($claims.Count): split by claim type - repo-commit claims checked by git: $($hashResults.Count) (PASS $($hashResults.Count - $hashFail.Count) / FAIL $($hashFail.Count)); non-repo claims (upstream commit / file checksum / other): $($nonRepoHash.Count) - t16 wrongly counted all $($claims.Count) as git hash claims; t18 split by label; **t19 fixed the order: git cat-file runs FIRST - any resolvable hash is a repo PASS regardless of adjacent label; only unresolvable hashes are downgraded by label** (t18's label-first classifier wrongly exempted our own repo commits repo@1e0e26a / repo@9fc18f3 in S-2-EMU/README.md:7 because the same line mentions Node v24.22.3). A repo-labelled unresolvable hash still stays FAIL - no watering-down.")
 $md.Add("- file:line claims: numeric claims $($lineResults.Count) (anomalies $($lineFail.Count)) + section refs D class $($secClaims.Keys.Count) - t16 mixed section refs into the numeric table and captured bare filenames even inside qualified paths; t18 captures full paths and separates D class.")
 $md.Add('')
 $md.Add('## 9. Conclusions & next steps')
 $md.Add('')
 $md.Add('- t18 fixed the classifier (hash claim types, full-path line claims, D-class section refs) and qualified the bare-filename refs in this team''s own files (T103-size-accounting/U-3-decision.md, T101-prep/README.md, S-3-prep/README.md, files/bundles/dsh-mobile/cordis.patch.yml comment); spot-check output: `verify-refs-fix.md`.')
+$md.Add('- **t19 fixed the classifier order** (cat-file first, label downgrade only when unresolvable): repo@1e0e26a / repo@9fc18f3 in S-2-EMU/README.md:7 are back to repo PASS rows; ﾧ4 FAIL count stays 0 because no genuinely unresolvable repo claim exists - the t16 FAILs were upstream/checksum values all along.')
 $md.Add('- P1 items go to captain for a fix card; P2/P3 and other-line items are registered only, not touched.')
 $md.Add('- Others uncommitted files (`engine/build-libnode.sh`, `spike/evidence/T001-L/`, `T102-REAL/`, `spike/tools/assemble-engine-flat.py`, `spike/evidence/S-2-EMU/0X-*`, `docs/M1-readiness.md`) were neither added nor reverted; audit is read-only.')
 $md.Add('- Machine-readable detail: `audit-refs.json` (same directory).')

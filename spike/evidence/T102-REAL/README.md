@@ -15,6 +15,8 @@
 4. **台账门**：`node tools/dsh-upgrade-ledger.mjs --candidate 0.3.0-rc.4 --base 0.2.2-rc.5 --offline --write-report` exit 0（applies=16 drift=0 broken=[] retired=7）。
 5. **manifest sha16 对账**：`apk-embed-manifest.archive.sha16 = 22ada28d0f500f2b` 与 assets/engine/engine.zip 实际 sha256 前 16 位一致；`abis[].libs[].sha256` 与 lib/ 落盘文件逐一复核一致（首启解包校验依据成立）。
 6. **引用版本记录（重要）**：arm64 `libnode.so` 现为 **t9 重链产物 sha256 `4673235487491a431ddc42dbd9f98503c16c50b14983194b0df944d2f47bfb5f`**（138,701,472 B；t2 基线 `0cde2414…` 已由 t9 换下，原件保留在 `engine/prebuilts/arm64-v8a/baseline/`）；x86_64 为 **t2 产物 `b497c3cc5e40ce914098db5fc10df5a40c89ea77e1ecd7d4d3a6975269b897d6`**（140,568,104 B，未变）。本卡**只读引用、未改动 engine/prebuilts 任何文件**（arm64 目录当时处于 t9 写入中，`libnode.so.stripped` 未入其 SHA256SUMS.json；为过 engine-pack 的目录一致性门禁，在 out/t10 副本快照中剔除该件——快照哈希见 §四）。
+7. **t19 独立复核（ledger3，不读 native 自述直接算）**：`verify-captain/verify-report.md` **20 项全 PASS**——engine.zip sha256/长度/3260 条目/88,154,452 B 载荷/规范摘要 `dd62ba67…`、两次出包逐字节一致、engine.sha256、apk-embed manifest sha256 与 archive.sha16、arm64/x86_64 libnode sha、t9 stripped 件存在、manifest JSON 合法（UTF-8 无 BOM，须按 UTF-8 读）、4 件 staged lib（apk-embed-dual/lib/）sha+字节与 manifest 一致、dist 14 件逐文件 sha256、dist digest、台账门字段、engine-manifest 三处摘要。**libnode 不在 zip 内得证**：zip 载荷 88,154,452 B < 单件 arm64 libnode 138,701,472 B，native 走 APK lib/ 通道（engine/dist-payload-plan.md:43/:329/:360 的 D1 分工成立）。
+8. **`releaseEligible: true` 的语义判定（t19）**：它是**构建门禁在 release profile 下通过的结论，不是「可发布到设备」**。依据：`engine/tools/engine-pack.mjs:843` 把 manifest 的 `releaseEligible` 直接写成 release 旗标值；`:588` 写 size report 同值；`:624` **只在 false 时**渲染警告；`engine/tools/engine-apk-embed.mjs:224` 交叉校验 manifest 真值。⇒ 该字段对「U-2 真机未到 / R4 未关 / S-1 APK 形态未判 / 双 ABI stored 295.4 MB 超线」**不表态**——发布判定仍属 U-3/用户，不因该字段自动成立。
 
 ---
 

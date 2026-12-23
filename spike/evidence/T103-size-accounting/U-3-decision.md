@@ -1,38 +1,34 @@
-# U-3 提请单 · APK 装配通道三选一（stored / legacy-deflate / AAB per-abi split）
+# U-3 体积口径提请单（真数版 · 待用户拍板）
 
-> **口径（先说清楚）**：PRD 只定义了 **APK ≤220 MB 触发线 / ≤180 MB 目标**两档，**未定义「安装后磁盘占用」档**——
-> U-3 由此而来：装配通道不仅决定 APK 体积，也决定安装后磁盘与 mmap 能力，但 PRD 没有给磁盘口径，
-> 这一档必须由用户拍板，本卡不代拍。
-> 全部数字为主机侧 zlib 测量与算术（`account.mjs`，Node v24.22.3），**不是 APK/设备/Play 实测**；
-> 出处标注为 `README.md:行` / `account.md:节`（本目录入库文件）或 `dist-payload-plan.md:行`。
+> **口径置顶**：PRD 只定义了「APK ≤220 MB 触发 / ≤180 MB 目标」，**没有「安装后磁盘占用」档位**——本单第三列按 native 全字节陈述，不代拍口径。**t19 更新：全部数字已换真数账**——X（引擎 JS 包）由 t10 实测落定（engine.zip 24,108,644 B，载荷原始 88,154,452 B，t19 独立复核 20 项全 PASS），native 取 t9/t10 落仓件；本单全部数字为主机侧 zlib 测量与算术，**不是 APK/设备/Play 实测**。
 
-## 一张表（三选项）
+## 选项对照表（strip-unneeded 推荐档；decimal MB；APK 估 = native + X 24.11 MB + 壳 S 1–3 MB）
 
-| 选项 | APK 下载体积 | 安装后磁盘占用 | 是否保留 mmap | 对用户的代价 | 双 ABI 是否可行 |
-|---|---|---|---|---|---|
-| **A. stored**（`useLegacyPackaging=false`） | 单 ABI strip-unneeded **121,680,744 B**（122.7–124.7 MB，README.md:47）；双 ABI **爆线**（见下） | native 落盘 ≈ native 全字节（双 ABI strip 后 ≥243,361,488 B 代理下界 / 实测上界 271,340,248 B） | ✅ linker 直接从 APK 页对齐 mmap，零落盘（`engine/dist-payload-plan.md:344`，官方口径未实测本产品） | 双 ABI 超 220 MB 硬线 **23,361,488 B 起（代理下界）/ 51,340,248 B（实测上界）**——双 ABI 用户装不上 | ❌ 双 ABI stored 实测上界 271,340,248 B（123.3% 硬线，README.md:43-45）超线 |
-| **B. legacy-deflate**（`useLegacyPackaging=true`） | 单 ABI strip-unneeded **42,863,470 B**（43.9–45.9 MB，README.md:48）；双 ABI 90,340,644 B（91.3–93.3 MB） | 安装时解包到 `/data/app`，仍占 native 全字节（压缩只救下载/APK，**不救磁盘**） | ❌ 需 `extractNativeLibs=true` 安装解包，mmap 直读 APK 内压缩段不可用（`engine/dist-payload-plan.md:345`，未实测） | 丢 mmap；安装耗时增加（解包百 MB 级）；Android 10 以下另有 dex2oat 注意 | ✅ 双 ABI deflate 90,340,644 B（41.1% 硬线）在 220 MB 内 |
-| **C. AAB per-abi split** | 每包 = 单 ABI 档数字（stored 每包 144.5–146.5 MB / deflate 每包 65.7–67.7 MB，spike/evidence/T103-size-accounting/account.md section 3，本目录入库快照） | 只落当前设备 ABI 的那包（≈单 ABI 档磁盘） | ✅/❌ 随所选档（stored 保 mmap，deflate 不保） | 双 ABI 用户各下一包，下载总量 = 双 ABI 总和；需 AAB 发布渠道（Play 分发形态变化） | ✅ 每包单 ABI 数字，天然过线 |
+| 选项 | APK/下载体积 | 安装后磁盘 | mmap | 代价 |
+|---|---|---|---|---|
+| **A. stored**（useLegacyPackaging=false） | 单 ABI **146.8–148.8 MB** ✅ 双线内；双 ABI **296.4–298.4 MB** ❌ 爆线（134.3%–135.6%） | native 落盘 = native 字节（双 ABI strip 后 271.3 MB） | ✅ linker 直接从 APK 页对齐 mmap，零落盘 | 双 ABI 超硬线 76.4 MB 起 |
+| **B. legacy-deflate**（useLegacyPackaging=true） | 单 ABI **68.0–70.0 MB** ✅；**双 ABI 115.4–117.4 MB ✅（t19 新：计入实测 X 后仍在双线内）** | 安装时解包到 /data/app，仍占 native 全字节 | ❌ 需 extractNativeLibs=true 安装解包，mmap 直读 APK 内压缩段不可用 | 丢 mmap；安装耗时增加（解包百 MB 级） |
+| **C. AAB per-abi split** | 每包 = 单 ABI 档（stored 146.8–148.8 MB / deflate 68.0–70.0 MB） | 只装当前设备 ABI 的那包 | ✅/❌ 随所选档 | 双 ABI 用户各下一包，下载量 = 双 ABI 总和；需 AAB 发布渠道 |
 
-## 算术结论（脚本算死，README.md:43-49 + spike/evidence/T103-size-accounting/account.md section 4，本目录入库快照）
+**判定**（220 硬线 / 180 软线）：
+- A 单 ABI：146.8–148.8 MB → **✅ 双线内**（硬线 66.3%–67.6%，软线 81.0%–82.7%）
+- A 双 ABI：296.4–298.4 MB → **❌ 爆硬线**
+- B 单 ABI：68.0–70.0 MB → **✅ 双线内**（硬线 30.4%–31.8%）
+- B 双 ABI：115.4–117.4 MB → **✅ 双线内**（硬线 52.0%–53.4%，软线 63.6%–65.2%）——**t19 新结论**：双 ABI deflate 体积可行，代价是丢 mmap
+- C：每包 = 单 ABI 档 → **✅ 双线内**（随档）
 
-- **双 ABI stored 实测上界 271,340,248 B（123.3% 硬线）**——x86_64 未 strip libnode 140,568,104 B 实测在盘（README.md:33），比 arm64 138,701,472 B 更大；
-- **代理下界 243,361,488 B（110.6%）**——pack2 按 2×arm64 strip-unneeded 估，同样超线 23,361,488 B；
-- **单 ABI stored strip-unneeded 121,680,744 B（55.3% 硬线、67.6% 软线）可行**；
-- **双 ABI + ≤220 MB 的唯一解是 AAB per-abi split**（每包 = 单 ABI 档数字，天然过线）。
+**算术结论**（真数账，t19）：双 ABI stored 296.4 MB 起爆线；双 ABI deflate 115.4 MB 起在线（丢 mmap）；单 ABI stored 146.8 MB 起在线（保 mmap）；**双 ABI + 体积 + mmap 兼得的唯一解仍是 AAB per-abi split**。
 
-## 未实测项（不补估）
+**安装后磁盘口径**：stored 档双 ABI 安装后 271.3 MB（native 全字节）；deflate 档安装后磁盘同 native 全字节（压缩只救下载/APK，不救磁盘）；split 档只落当前 ABI。PRD 未定义此档位——**口径档位请用户拍板，本卡不代拍**。
 
-- **x86_64 strip 三档无产物**（t9/t10 未落仓，README.md:56）——双 ABI strip 档真实值介于代理下界 243,361,488 B 与实测上界 271,340,248 B 之间，**不许补估**；
-- X（引擎 JS 包）未实测，不进本账数字（README.md:55）；
-- 壳层 S 为规划假设 1–3 MB（README.md:57）；
-- `extractNativeLibs` 两档、首启解包耗时、dlopen libnode 是否仍需 liblog shim——均待真机/成品实测（`engine/dist-payload-plan.md` section 11.3）。
+## 未实测项（诚实边界）
 
-## 推荐项
+- ~~X（引擎 JS 包）未实测~~ → **t10 已实测**（24,108,644 B），t19 复核 PASS
+- x86_64 strip 三档无产物（t9 只落 arm64）——双 ABI 数的 x86_64 侧按未 strip 140,568,104 B 计，真实值只会更小
+- 壳层 S 仍为规划假设（1–3 MB）
+- extractNativeLibs 两档设备实测
+- ~~app 进程 dlopen libnode 是否仍需 liblog shim~~ → **S-2-EMU 已实测销项**：APK 应用进程零 shim 全绿（de29b4d，`spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md`）
 
-**推荐 C（AAB per-abi split，stored 档）**：它是唯一同时满足「双 ABI 全覆盖 + ≤220 MB 硬线 + 保留 mmap」的选项，
-且每包数字即单 ABI stored 档（121,680,744 B，余量充足）；代价仅是双 ABI 用户下载两包与 AAB 发布渠道。
-若发布渠道必须是单 APK（不经 Play 的 AAB 分发），则退而取 **A（stored，单 ABI）**——单 ABI 数字可行且保 mmap，
-但放弃另一半 ABI 用户。
+## 推荐（提请，非决定）
 
-**待用户拍板，本卡不代拍**——尤其「安装后磁盘占用」PRD 未定义口径，需用户先补口径再定档。
+**推荐 C（AAB per-abi split，stored 档）**：唯一同时保住 mmap 与双线内体积的形态；**退路 A**（单 ABI stored）保 mmap、单 ABI 体积在线，但放弃 x86_64 设备。B 双 ABI 现为体积可行选项，若用户接受「丢 mmap + 安装解包」可作第四案。**待用户拍板，本卡不代拍。**
