@@ -11,8 +11,10 @@
 | 文件 | 作用 |
 |---|---|
 | `account.mjs` | 体积账主脚本：读 6 个输入件 → zlib 三档压缩测量 → pack2 16 项对照 → 三档×strip 档体积表 → 算术结论 → 写 account.json/account.md |
+| `account.md` | account.mjs 运行产物的**入库快照**（数值表 + 算术结论 + U-3 对照；重跑可复现） |
 | `verify.mjs` | 验收脚本：跑两遍 account.mjs（不同输出目录）比对确定性 + 与 pack2 `out/t14/compress-matrix.json` 逐字节对点（raw/deflate/gzip/brotli + inputSha256） |
-| `out/run-*`、`out/verify-*` | 运行产物（gitignore 的 `out/` 下，不入库） |
+| `U-3-decision.md` | U-3 一页纸提请单（stored / legacy-deflate / AAB split 三选项对照，呈用户拍板） |
+| `out/run-*`、`out/verify-*` | 运行产物（gitignore 的 `out/` 下，不入库；account.md 为其快照入库） |
 
 ## 复跑
 
@@ -46,7 +48,7 @@ node account.mjs --out <dir>   # 单跑，写 account.json + account.md
   单 ABI legacy-deflate 42,863,470 B（19.5%）余量最大。
 - **双 ABI + 体积兼得的唯一解是 AAB per-abi split**（每包 = 单 ABI 档数字）。
 - U-3（stored / legacy-deflate / AAB split 三选一 + 安装后磁盘口径）**不代拍**，
-  选项对照表与算术见 account.md §5，请用户拍板。
+  提请单见 `U-3-decision.md`（本目录，一页纸三选项对照），请用户拍板。
 
 ## 未实测项（诚实边界，不估算充数）
 

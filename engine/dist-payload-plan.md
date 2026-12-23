@@ -347,7 +347,7 @@ D 用例证明最小清单的两个导出项缺一不可；C 证明不注入就�
 
 ### 11.4 与体积账的关系
 
-体积结论见 `spike/evidence/T103-size-accounting/account.md`（可重算）：双 ABI stored 超 220 MB 硬线（实测上界 271,340,248 B / 123.3%，代理下界 243,361,488 B / 110.6%）；单 ABI stored strip-unneeded 121,680,744 B 可行。**双 ABI + 体积兼得的唯一解是 AAB per-abi split**——装载布局本身两档通用，差异只在 APK 装配通道（stored vs deflate），由 U-3 拍板。
+体积结论见 `spike/evidence/T103-size-accounting/account.md`（可重算，`account.mjs` 重跑出账、入库快照）：双 ABI stored 超 220 MB 硬线（实测上界 271,340,248 B / 123.3%，代理下界 243,361,488 B / 110.6%）；单 ABI stored strip-unneeded 121,680,744 B 可行。**双 ABI + 体积兼得的唯一解是 AAB per-abi split**——装载布局本身两档通用，差异只在 APK 装配通道（stored vs deflate），由 U-3 拍板（提请单：`spike/evidence/T103-size-accounting/U-3-decision.md`）。
 
 ## 12. build-engine 接口变更点（T103 · 字段级，对着 t4 产物）
 
