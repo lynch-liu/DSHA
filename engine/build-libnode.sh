@@ -18,6 +18,11 @@
 #   T001_WORK_DIR=/c/LOCAL/DSHA/.build-repro bash repo/engine/build-libnode.sh --clean
 # Reusing a work directory resumes already-produced object files. No binary in
 # engine/prebuilts or this script is edited by hand between steps.
+# t61 real mtime incremental build (needs a complete existing build state):
+#   bash repo/engine/build-libnode.sh x86_64 --incremental
+# recompiles only tasks whose sources are newer than their objects, then re-links;
+# the output is byte-identical to the full build. Without the flag the historical
+# state-based no-op re-run is kept unchanged.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -40,17 +45,27 @@ JOBS="${T001_JOBS:-14}"
 PREBUILTS_DIR="${LIBNODE_PREBUILTS:-$REPO_ROOT/engine/prebuilts}"
 RECONFIGURE=0
 CLEAN=0
+INCREMENTAL=0
 SKIP_HELLO="${T001_SKIP_HELLO:-0}"
 ABI="arm64-v8a"
 ABI_EXPLICIT=0
 
 usage() {
   cat <<'EOF'
-Usage: bash repo/engine/build-libnode.sh [arm64-v8a|x86_64] [--reconfigure] [--clean] [--skip-hello]
+Usage: bash repo/engine/build-libnode.sh [arm64-v8a|x86_64] [--reconfigure] [--clean] [--skip-hello] [--incremental]
   ABI            target Android ABI; default arm64-v8a (x86_64 is the second ABI)
   --reconfigure  re-run configure.py and re-extract the Ninja command list
   --clean        remove out/Release + executor state, then reconfigure
   --skip-hello   stop after staging (diagnostics only; not a DoD pass)
+  --incremental  t61: real mtime incremental build — recompile only tasks whose
+                 sources (dep-file aware, headers included) are newer than their
+                 object files, then re-run ar/link/gen. Requires an existing
+                 work directory with complete build state; with --clean it is
+                 meaningless (full rebuild happens anyway). The produced
+                 libnode.so is byte-identical to the full build (deterministic
+                 pipeline; see spike/evidence/T001-INCREMENTAL/). Default off:
+                 without the flag the historical state-based no-op re-run is
+                 kept unchanged.
 Environment overrides: T001_WORK_DIR (must be per-ABI; defaults .build for
   arm64-v8a and .build-x86_64 for x86_64), T001_JOBS, ANDROID_NDK_ROOT,
   ANDROID_API, PYTHON, MINGW_BIN, NINJA_EXE, GIT_USR_BIN, LIBNODE_PREBUILTS,
@@ -78,6 +93,7 @@ for arg in "$@"; do
   case "$arg" in
     --reconfigure) RECONFIGURE=1 ;;
     --clean) CLEAN=1; RECONFIGURE=1 ;;
+    --incremental) INCREMENTAL=1 ;;
     --skip-hello) SKIP_HELLO=1 ;;
     -h|--help) usage; exit 0 ;;
     arm64-v8a|arm64|aarch64|x86_64|x86_64-linux-android)
@@ -91,6 +107,9 @@ for arg in "$@"; do
   esac
 done
 if [ "$SKIP_HELLO" != 0 ]; then SKIP_HELLO=1; fi
+if [ "$INCREMENTAL" = 1 ] && [ "$CLEAN" = 1 ]; then
+  echo "[build] note: --incremental with --clean is meaningless (full rebuild); running full" >&2
+fi
 case "$ABI" in
   arm64-v8a) TARGET_CPU=arm64; DEFAULT_WORK_DIR="$WORKSPACE_ROOT/.build"; EVIDENCE_NAME=T001 ;;
   x86_64)    TARGET_CPU=x64;   DEFAULT_WORK_DIR="$WORKSPACE_ROOT/.build-x86_64"; EVIDENCE_NAME=T001-X64 ;;
@@ -177,13 +196,18 @@ if [ "$RECONFIGURE" = 1 ]; then PREP_ARGS+=(--reconfigure); fi
 
 echo "== [2/4] compile + link via libnode_exec.py (direct argv; Ninja only supplied the graph) =="
 echo "    LIBNODE_LINK_LOG=${LIBNODE_LINK_LOG:-1} (1 = link -llog -> DT_NEEDED liblog.so)"
+if [ "$INCREMENTAL" = 1 ]; then
+  echo "    INCREMENTAL=1: recompile only source-newer tasks (dep-file aware); default off = state-based no-op re-run"
+fi
 EXEC_LOG="$WORK_DIR/t001-exec.log"
 if [ "$ABI" = x86_64 ]; then EXEC_LOG="$WORK_DIR/t001-x64-exec.log"; fi
-set +e
-"$PY" -u "$TOOLS/libnode_exec.py" --commands "$NINJA_FILE" --out "$NODE_SRC/out/Release" \
+EXEC_ARGS=(--commands "$NINJA_FILE" --out "$NODE_SRC/out/Release" \
   --jobs "$JOBS" --log "$EXEC_LOG" --faildir "$WORK_DIR/t001_failures" \
   --mingw "$MINGW_BIN" --ndk-bin "$NDK_ROOT/toolchains/llvm/prebuilt/windows-x86_64/bin" \
-  --git-usr-bin "$GIT_USR_BIN" --api "$ANDROID_API" --abi "$ABI"
+  --git-usr-bin "$GIT_USR_BIN" --api "$ANDROID_API" --abi "$ABI")
+if [ "$INCREMENTAL" = 1 ]; then EXEC_ARGS+=(--incremental); fi
+set +e
+"$PY" -u "$TOOLS/libnode_exec.py" "${EXEC_ARGS[@]}"
 rc=$?
 set -e
 if [ "$rc" != 0 ]; then

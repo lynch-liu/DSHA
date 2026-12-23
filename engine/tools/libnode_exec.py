@@ -3,7 +3,7 @@
 job server / shell quoting layer.  Commands are consumed in ninja's topological
 order.  Consecutive compilations run in parallel; archive, link and generator
 barriers run in order and are checked before the next group starts."""
-import argparse, concurrent.futures, json, os, re, shutil, subprocess, sys, threading, time
+import argparse, concurrent.futures, hashlib, json, os, re, shutil, subprocess, sys, threading, time
 
 ROOT_ENV = {
     'MINGW': r'C:\LOCAL\DSHA\.build\mingw64\bin',
@@ -83,13 +83,19 @@ def kind(l):
     return 'other'
 
 class Build:
-    def __init__(self, cmds, root, jobs, logpath, faildir, skip_existing=True):
+    def __init__(self, cmds, root, jobs, logpath, faildir, skip_existing=True,
+                 incremental=False):
         self.cmds=cmds; self.root=root; self.jobs=jobs; self.logpath=logpath; self.faildir=faildir
         self.env=make_env(); self.start=time.time(); self.lock=threading.Lock()
         self.counts={'ran':0,'skipped':0,'rebuilt_quoted':0,'failed':0}
         self.logf=open(logpath,'w',encoding='utf-8',buffering=1,newline='\n')
         os.makedirs(faildir,exist_ok=True)
         self.skip_existing=skip_existing
+        self.incremental=incremental
+        if incremental:
+            self.log('INCREMENTAL mode ON: compile tasks are re-evaluated by '
+                     'source mtime vs object mtime (dep-file aware); non-compile '
+                     'stages (ar/link/gen/touch) still run every invocation')
         # Objects produced by the old driver lost embedded quotes in a handful
         # of string macros. Rebuild those once; keep a timestamp so a restart
         # does not repeat the whole forced rebuild.
@@ -147,6 +153,67 @@ class Build:
         if out is None: raise ValueError('compile without -o')
         return k,argv,out,dep
 
+    def _resolve(self,p,bases):
+        """Resolve a path that may be absolute, root-relative or relative to one
+        of the candidate base directories (out dir / depfile dir)."""
+        if os.path.isabs(p): return os.path.normpath(p)
+        for b in bases:
+            q=os.path.normpath(os.path.join(b,p))
+            if os.path.exists(q): return q
+        return os.path.normpath(os.path.join(self.root,p))
+
+    def _sources_of(self,argv,dep):
+        """Source list for a compile task: explicit source arguments plus the
+        -MMD dependency file when it exists. Returns [] when no source can be
+        identified (the caller then keeps the conservative full-rebuild path)."""
+        srcs=[]
+        for t in argv[1:]:
+            if t.startswith('-'): continue
+            if os.path.splitext(t)[1].lower() in ('.cc','.cpp','.c','.cxx','.S','.s','.asm'):
+                srcs.append(t)
+        if dep:
+            dp=os.path.join(self.root,dep)
+            if os.path.exists(dp):
+                try:
+                    with open(dp,encoding='utf-8',errors='replace') as f:
+                        # gcc dep files escape newlines with a trailing backslash
+                        buf=[]
+                        for line in f:
+                            line=line.rstrip('\n\r')
+                            if line.endswith('\\'):
+                                buf.append(line[:-1]); continue
+                            buf.append(line)
+                            joined=' '.join(buf); buf=[]
+                            for tok in joined.split():
+                                if tok and not tok.startswith('#'):
+                                    srcs.append(tok)
+                except OSError:
+                    pass
+        return srcs
+
+    def _sources_newer_than_obj(self,outp,dep,argv):
+        """True when any source (or header) is newer than the object file.
+        Conservative: a missing dep file or unreadable source list means
+        'cannot prove staleness' -> treat as stale and recompile."""
+        try:
+            obj_mtime=os.path.getmtime(outp)
+        except OSError:
+            return True
+        bases=[self.root]
+        if dep:
+            bases.append(os.path.dirname(os.path.join(self.root,dep)))
+        srcs=self._sources_of(argv,dep)
+        if not srcs:
+            return True
+        for s in srcs:
+            p=self._resolve(s,bases)
+            try:
+                if os.path.getmtime(p)>obj_mtime:
+                    return True
+            except OSError:
+                continue
+        return False
+
     def compile_task(self,idx,l,out,dep,argv,force):
         outp=os.path.join(self.root,out)
         if out.lower().startswith('obj.host\\deps\\uv\\src\\unix\\'):
@@ -165,7 +232,14 @@ class Build:
             force=False
         if is_host and valid and '-DV8_TARGET_ARCH_ARM64' in l and os.path.getmtime(outp)<self.host_v8_cutoff:
             force=True
-        if os.path.exists(outp) and os.path.getsize(outp)>0 and not force:
+        stale=False
+        if self.incremental and not force and os.path.exists(outp) and os.path.getsize(outp)>0:
+            # t61: real mtime incremental mode. The default path (incremental off)
+            # keeps the historical state-based no-op re-run untouched.
+            stale=self._sources_newer_than_obj(outp,dep,argv)
+            if stale:
+                self.log('INCR[%d] %s -> recompiling (source newer than object)'%(idx,os.path.basename(outp)))
+        if os.path.exists(outp) and os.path.getsize(outp)>0 and not force and not stale:
             return idx,None,0.0,'skipped'
         for p in (outp,os.path.join(self.root,dep) if dep else None):
             if p: os.makedirs(os.path.dirname(p),exist_ok=True)
@@ -503,6 +577,55 @@ class Build:
         self.log('LINK TOC entries=%d soname=%s'%(len(toc),son))
         return True,detail
 
+    def _gen_targets(self,raw=''):
+        """Files a generator command can rewrite: everything under out/Release/gen
+        plus the outputs declared on this command line (--stamp/--startup_src/
+        --embedded_src; torque's -o directory contents live under gen/)."""
+        out=[]
+        base=os.path.join(self.root,'gen')
+        if os.path.isdir(base):
+            for dp,_,fns in os.walk(base):
+                out.extend(os.path.join(dp,fn) for fn in fns)
+        wd=self.root
+        pre=re.match(r'cd\s+([^&]+?)\s*&&\s*',raw)
+        if pre: wd=os.path.normpath(os.path.join(self.root,pre.group(1)))
+        for m in re.finditer(r'--(?:stamp|startup_src|embedded_src)\s+("[^"]+"|\S+)',raw):
+            p=collapse(m.group(1).strip('"'))
+            if not os.path.isabs(p): p=os.path.normpath(os.path.join(wd,p))
+            out.append(p)
+        return out
+
+    def _gen_snapshot(self,raw=''):
+        """restat basis: {normcase(path): (mtime, size, sha256)} for generator
+        outputs, taken before the command runs (t61 incremental mode)."""
+        snap={}
+        for p in self._gen_targets(raw):
+            try:
+                st=os.stat(p)
+                with open(p,'rb') as f: h=hashlib.sha256(f.read()).hexdigest()
+                snap[os.path.normcase(p)]=(st.st_mtime,st.st_size,h)
+            except OSError: pass
+        return snap
+
+    def _restat_gen(self,before,raw=''):
+        """ninja restat semantics for generator outputs: a rewrite that leaves
+        content byte-identical must not make downstream compile tasks stale.
+        Restore the pre-run mtime of such files (t61 incremental mode)."""
+        restored=0
+        for p in self._gen_targets(raw):
+            k=os.path.normcase(p)
+            old=before.get(k)
+            if not old: continue
+            try: st=os.stat(p)
+            except OSError: continue
+            if st.st_size!=old[1] or st.st_mtime==old[0]: continue
+            try:
+                with open(p,'rb') as f: h=hashlib.sha256(f.read()).hexdigest()
+            except OSError: continue
+            if h==old[2]:
+                os.utime(p,(old[0],old[0])); restored+=1
+        return restored
+
     def run(self):
         self.out('executor start root=%s commands=%d jobs=%d'%(self.root,len(self.cmds),self.jobs))
         self.log('executor start root=%s commands=%d jobs=%d'%(self.root,len(self.cmds),self.jobs))
@@ -531,7 +654,14 @@ class Build:
             elif k in ('host-link','target-link'):
                 ok,detail=self.do_link(idx,l,k)
             elif k in ('cmd-python','cmd-other','cmd-copy'):
+                snap=None
+                if self.incremental:
+                    snap=self._gen_snapshot(l)
                 ok,detail=self.do_cmd(idx,l,k)
+                if ok and snap is not None:
+                    n=self._restat_gen(snap,l)
+                    self.log('RESTAT[%d] %s restored=%d'%(idx,k,n))
+                    detail+=' restat_restored=%d'%n
             elif k=='sh-link':
                 ok,detail=self.do_shlink(idx,l)
             else:
@@ -563,11 +693,13 @@ def main():
     ap.add_argument('--git-usr-bin',default=os.environ.get('GIT_USR_BIN',ROOT_ENV['GITBIN']),help='Git for Windows usr/bin directory')
     ap.add_argument('--api',default=os.environ.get('ANDROID_API',ROOT_ENV['API']),help='Android API level')
     ap.add_argument('--abi',default=os.environ.get('LIBNODE_ABI','arm64-v8a'),choices=sorted(TARGETS),help='target ABI (and prebuilt directory name)')
+    ap.add_argument('--incremental',action='store_true',
+                    help='t61: recompile only tasks whose sources (dep-file aware) are newer than their object; default off keeps the state-based no-op re-run')
     a=ap.parse_args()
     for key in ('commands','out','log','faildir'):
         setattr(a,key,os.path.abspath(getattr(a,key)))
     ROOT_ENV.update(MINGW=os.path.abspath(a.mingw),NDK=os.path.abspath(a.ndk_bin),GITBIN=os.path.abspath(a.git_usr_bin),API=a.api,ABI=a.abi,TRIPLE=TARGETS[a.abi]['triple'])
     cmds=open(a.commands,encoding='utf-8').read().splitlines()
-    sys.exit(Build(cmds,a.out,a.jobs,a.log,a.faildir).run())
+    sys.exit(Build(cmds,a.out,a.jobs,a.log,a.faildir,incremental=a.incremental).run())
 if __name__=='__main__':
     main()

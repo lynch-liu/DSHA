@@ -132,6 +132,16 @@ t39 验收要求：Git Bash 干净重建 x86_64 libnode → 与盘上基准（`e
 - **正式发布**：走 **②**（带外通道 + 清单校验），但 T501/发布签名未实现，属 D-7 条件触发项，本卡不代做。
 - **口径**：以上为实测数字整理 + 整理者倾向，**不是结论**——选哪条通路、如何发布，请队长与用户按 U-3/M1 交付线需要定夺。
 
+## 7.5 t61 · 构建脚本真实增量模式（2026-12-24 03:00–03:20）
+
+> 卡号：t61（承接 t59 的「状态制 no-op 重跑」缺口）。改动仅 `engine/build-libnode.sh`（可选开关 `--incremental`，默认行为不变）与 `engine/tools/libnode_exec.py`（mtime 增量 + gen 产物 restat）；产物零改动（x64 `2f47aa12…` / arm64 `196caf28…` 全程逐位不变）。详证见 **`t61-incremental.md`（本卡交付文档）**。
+
+- **x64 实测（Run2）**：touch `node_os.cc`（mtime 03:12:05）后 `--incremental` → **ran=1**（只重编受影响 TU，dep-file 感知、headers 计入）+ 重 ar/link，wall 89.8s（vs 全量 ≈55.5min，≈37×），staged sha256 **`2f47aa129452e5e387d6d2e0f18e47d03531221555555cc9a70104ec1219005e`（140,568,104 B）与全量构建逐位一致**；hello-addon OK。
+- **默认路径回归（Run3）**：touch `node_buffer.cc`（mtime 03:14:52）后**不带开关**重跑 → ran=0（状态制 no-op 重跑，31.9s），产物 sha256 逐位不变——**默认行为一字未动**。
+- **restat 机制**：gen 阶段命令（node_js2c/torque/mksnapshot/icupkg/genccode/cp）执行后若产物 size 变而 sha256 相同 → 还原旧 mtime（日志 `RESTAT[idx] restored=N` 可审计），避免假更新级联触发下游重编——这是增量产物与全量逐位一致的关键。
+- **arm64 回归（Run4）**：见 `t61-incremental.md` §6 与 `repo/out/t61-arm64-incr-run4.log`（不入库）。
+- **边界**：增量模式前提 = 工作目录已有完整构建状态；dep-file 缺失时保守重编（宁可多编不漏编）；`--clean` 全量路径不受影响。
+
 ## 8. 文件表（本目录入库件）
 
 | 文件 | 大小 | 作用 |
@@ -154,6 +164,7 @@ t39 验收要求：Git Bash 干净重建 x86_64 libnode → 与盘上基准（`e
 | `arm64-incremental.md` | 见文件 | **t54 交付**：arm64 增量实测（109.6s / 零重编译 / 三处 sha256 逐位一致） |
 | `arm64-incremental-raw.txt` | 见文件 | t54 增量跑原始日志摘录（runner 落盘于 .build/t54-arm64-incremental.log 的副本） |
 | `x64-same-source.md` | 见文件 | **t55 交付**：x64 同源二次干净构建（executor 3241.8s，与 2f47aa12 逐位一致，双 ABI 全绿） |
+| `t61-incremental.md` | 见文件 | **t61 交付**：构建脚本真实增量模式（--incremental：touch 后 ran=1 只重编受影响 TU，产物与全量逐位一致；默认路径回归 no-op 不变） |
 | `variance/`（旧件+新件副本+diff 原始输出） | 见文件 | t52 字节级比对取证件（二进制不入库，见 `variance/README.md`） |
 
 `out/`（不入库）登记：`build-raw.txt`（58,312 B，attempt#2）、`build-raw-attempt1-TRANSIENT-FAIL.txt`（12,491 B，attempt#1）、`t001-x64-exec-attempt1.log`（17,362 B）、`t001_failures-attempt1/`（13 .rsp + fail-02207.txt 1,518 B）。

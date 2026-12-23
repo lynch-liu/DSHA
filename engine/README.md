@@ -45,6 +45,11 @@ bash repo/engine/build-libnode.sh
   既有构建；`T001_JOBS` 默认 14。脚本可续跑，已有目标产物会跳过。
 - `--reconfigure` 重新生成图；`--clean` 清掉工作目录的 `out/Release` 与导出状态后
   全量重建；`--skip-hello` 仅供排障，不算产物验证通过。
+- `--incremental`（t61）：**真实 mtime 增量**——只重编「源（含头，dep 文件感知）比
+  对应 `.o` 新」的任务，随后照常重跑归档/链接/生成。产物与全量构建**逐位一致**
+  （确定性管线，回归断言见 `spike/evidence/T001-INCREMENTAL/`）。**开关默认关闭**：
+  不加该参数时，维持既有的「状态制 no-op 重跑」（产物齐全即全跳过，与源 mtime 无关）。
+  需要已完整构建过的工作目录；`--clean` 场景下该参数无意义（本就全量重建）。
 
 所有依赖和脚本在仓库中；没有“先手工改某台机器的 Ninja/GYP 输出再继续”的步骤。
 新目录冷启动的从零 clone→configure→命令导出验证记录见 evidence；正式产物与
