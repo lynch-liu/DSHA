@@ -23,11 +23,19 @@ const KNOWN_ABIS = ['arm64-v8a', 'x86_64']
 // libm/libdl/libc 由系统提供；liblog 的链接期修复由 t9/t15 原生线完成，本脚本不夹带 liblog shim。
 const REQUIRED_RUNTIME_LIBS = { 'arm64-v8a': ['libc++_shared.so'], x86_64: ['libc++_shared.so'] }
 
+// U-3 定案（t43 实测，2026-12-23，证据 spike/evidence/T103-split/）：
+//   候选 A 单 ABI / B 双 ABI / C per-ABI split（AAB per-abi split）。
+//   C 每包实测：arm64 split 190,428,131 B（sha256 c4f9a22b…）、x86_64 split 191,902,679 B（ae1b54db…），
+//   均过硬线 220 MB（86.4% / 87.2%），压软线 182 MB 约 5%。比 t17 草案预测（146.8–148.8 MB）大 ~43 MB，
+//   差因 = t10 engine.zip 闭包缺 13,311 文件（23 个 @deepseek-ai 包等），closure-extra.zip 补齐后
+//   完整性优先于软线。B（双 ABI 一体）≈ 两包之和 382 MB 爆硬线，出局。
+//   split 构建器：spike/tools/t103-split/build.ps1（stored libnode + zipalign -p 4 + v3 签名）。
+
 const BOOLEAN_KEYS = new Set(['release', 'dry-run-fixture', 'allow-reference-dist', 'help'])
 const VALUE_KEYS = new Set([
   'engine-tree', 'dist-bundle', 'ledger-report', 'expected-dsh-version', 'engine-version', 'out',
   'expect-dist-digest', 'expect-artifact-name', 'expect-upstream-commit', 'github-output',
-  'abis', 'prebuilts-root', 'runtime-libs', 'stripped-root',
+  'abis', 'prebuilts-root', 'runtime-libs', 'stripped-root', 'from-staging',
 ])
 
 const HELP = `用法（T14 内嵌形态草案；入口 engine/build-engine.sh --layout apk-embed）
@@ -36,7 +44,10 @@ const HELP = `用法（T14 内嵌形态草案；入口 engine/build-engine.sh --
     [--abis arm64-v8a[,x86_64]]       # 规范顺序输出；默认 arm64-v8a；x86_64 需 engine/prebuilts/x86_64 就绪
     [--prebuilts-root <目录>]          # 默认 engine/prebuilts；每个 ABI 取 <root>/<abi>/SHA256SUMS.json
     [--runtime-libs <目录>]            # 含 <abi>/libc++_shared.so；未给时回退到预编译目录内同名普通文件
-    [--stripped-root <目录>]           # 含 <abi>/libnode.so.stripped（t9/t27 strip 产物）；给了则 lib/<abi>/libnode.so 用 strip 版，未给保持未 strip（干跑口径）
+  [--stripped-root <目录>]           # 含 <abi>/libnode.so.stripped（t9/t27 strip 产物）；给了则 lib/<abi>/libnode.so 用 strip 版，未给保持未 strip（干跑口径）
+  [--split --from-staging <目录>]    # per-abi split 模式（U-3=C）：按 ABI 各出一套暂存树 <out>/split/<abi>/（每包只含该 ABI 的 lib/<abi>，
+                                     # assets/engine 载荷与 ABI 无关，两包共用同一份）；--from-staging 复用既有双 ABI 暂存树
+                                     # （engine-pack 输入不可全量复跑时的口径），不带则走完整 engine-pack 链；输出 apk-embed-split-manifest.json
 
   沿用 engine-pack 的全部输入/发布语义参数（--engine-tree、--dist-bundle、--ledger-report、
   --expected-dsh-version、--engine-version、--expect-dist-digest、--expect-artifact-name、
@@ -166,6 +177,15 @@ function main() {
   for (const k of required) if (!o[k]) throw err(`缺少必需参数 --${k}`)
 
   const abis = normalizeAbis(o.abis)
+  const splitMode = !!o.split
+  const fromStaging = o['from-staging'] ? resolve(o['from-staging']) : null
+  if (splitMode) {
+    if (fromStaging) {
+      if (!existsSync(join(fromStaging, 'assets', 'engine'))) throw err(`--from-staging 缺少 assets/engine：${fromStaging}`)
+      for (const abi of abis) if (!existsSync(join(fromStaging, 'lib', abi))) throw err(`--from-staging 缺少 lib/${abi}：${join(fromStaging, 'lib', abi)}`)
+    }
+    if (fromStaging && isInside(engineRoot, fromStaging)) throw err('--from-staging 不能位于 --engine-tree 内')
+  }
   const engineRoot = resolve(o['engine-tree'])
   const prebuiltsRoot = resolve(o['prebuilts-root'] ?? join(ENGINE_DIR, 'prebuilts'))
   if (!existsSync(engineRoot)) throw err(`--engine-tree 不存在：${engineRoot}`)
@@ -222,49 +242,92 @@ function main() {
         }
       }
       const workOut = join(workRoot, abi)
-      const childArgs = []
-      for (const k of ['release', 'dry-run-fixture', 'allow-reference-dist']) if (o[k]) childArgs.push(`--${k}`)
-      for (const k of ['engine-tree', 'dist-bundle', 'ledger-report', 'expected-dsh-version', 'engine-version', 'expect-dist-digest', 'expect-artifact-name', 'expect-upstream-commit']) {
-        if (o[k] !== undefined) childArgs.push(`--${k}`, o[k])
+      if (splitMode && fromStaging) {
+        // split + --from-staging：复用既有双 ABI 暂存树（engine-pack 全量输入在本机不可复跑时的口径）。
+        // 仍逐枚跑 ELF/16KB 自检与运行时库定位；engine.zip 直接取来源树，哈希与清单交叉核对。
+        const dualAssets = join(fromStaging, 'assets', 'engine')
+        const zipFile = join(dualAssets, 'engine.zip')
+        const zst = existsSync(zipFile) ? lstatSync(zipFile) : null
+        if (!zst || zst.isSymbolicLink() || !zst.isFile() || zst.size === 0) throw err(`--from-staging 缺少 assets/engine/engine.zip（ABI ${abi}）`)
+        const zipBytes = zst.size
+        const zipSha = shaFile(zipFile)
+        const manifestFile = join(fromStaging, 'apk-embed-manifest.json')
+        let prevManifest = null
+        if (existsSync(manifestFile)) {
+          try { prevManifest = JSON.parse(readFileSync(manifestFile, 'utf8')) } catch { prevManifest = null }
+        }
+        if (prevManifest && prevManifest.archive && prevManifest.archive.sha256 && prevManifest.archive.sha256 !== zipSha) {
+          throw err(`--from-staging 的 apk-embed-manifest.json 与 engine.zip 哈希不符（ABI ${abi}）`)
+        }
+        runs.push({ abi, prebuiltDir, runtimeLibs, libnodeSrc, libnodeVariant: 'unstripped', libnodeElf, recorded, workOut: fromStaging, manifest: prevManifest, zipFile, zipBytes, zipSha, packStdout: '' })
+      } else {
+        const childArgs = []
+        for (const k of ['release', 'dry-run-fixture', 'allow-reference-dist']) if (o[k]) childArgs.push(`--${k}`)
+        for (const k of ['engine-tree', 'dist-bundle', 'ledger-report', 'expected-dsh-version', 'engine-version', 'expect-dist-digest', 'expect-artifact-name', 'expect-upstream-commit']) {
+          if (o[k] !== undefined) childArgs.push(`--${k}`, o[k])
+        }
+        childArgs.push('--prebuilts', prebuiltDir, '--expected-abi', abi, '--out', workOut)
+        const env = { ...process.env }
+        delete env.GITHUB_OUTPUT // 由本包装器统一写一次 outputs，避免每个 ABI 重复追加
+        const r = spawnSync(process.execPath, [PACK, ...childArgs], { encoding: 'utf8', env, maxBuffer: 8 * 1024 * 1024 })
+        if (r.error) throw err(`无法启动 engine-pack：${r.error.message}`)
+        if (r.status !== 0) {
+          const detail = `${r.stdout ?? ''}${r.stderr ?? ''}`.trim().split(/\r?\n/).slice(-8).join('\n')
+          throw err(`engine-pack 在 ABI ${abi} 失败（exit ${r.status}）：\n${detail}`)
+        }
+        const manifestFile = join(workOut, 'engine-manifest.json')
+        const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'))
+        if (manifest.kind !== 'engine-manifest' || manifest.abi !== abi || manifest.releaseEligible !== release) throw err(`engine-pack 产物元数据异常（ABI ${abi}）`)
+        if (manifest.archive.name !== 'engine.zip' || !/^[0-9a-f]{64}$/.test(manifest.archive.sha256)) throw err(`engine-pack archive 清单异常（ABI ${abi}）`)
+        const zipFile = join(workOut, 'engine.zip')
+        const zipBytes = lstatSync(zipFile).size
+        const zipSha = shaFile(zipFile)
+        if (zipSha !== manifest.archive.sha256 || zipBytes !== manifest.archive.bytes) throw err(`engine.zip 字节/哈希与清单不符（ABI ${abi}）`)
+        if (manifest.libnode.abi !== abi) throw err(`engine-manifest libnode.abi 不符（ABI ${abi}）`)
+        runs.push({ abi, prebuiltDir, runtimeLibs, libnodeSrc, libnodeVariant, libnodeElf, recorded, workOut, manifest, zipFile, zipBytes, zipSha, packStdout: r.stdout ?? '' })
       }
-      childArgs.push('--prebuilts', prebuiltDir, '--expected-abi', abi, '--out', workOut)
-      const env = { ...process.env }
-      delete env.GITHUB_OUTPUT // 由本包装器统一写一次 outputs，避免每个 ABI 重复追加
-      const r = spawnSync(process.execPath, [PACK, ...childArgs], { encoding: 'utf8', env, maxBuffer: 8 * 1024 * 1024 })
-      if (r.error) throw err(`无法启动 engine-pack：${r.error.message}`)
-      if (r.status !== 0) {
-        const detail = `${r.stdout ?? ''}${r.stderr ?? ''}`.trim().split(/\r?\n/).slice(-8).join('\n')
-        throw err(`engine-pack 在 ABI ${abi} 失败（exit ${r.status}）：\n${detail}`)
-      }
-      const manifestFile = join(workOut, 'engine-manifest.json')
-      const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'))
-      if (manifest.kind !== 'engine-manifest' || manifest.abi !== abi || manifest.releaseEligible !== release) throw err(`engine-pack 产物元数据异常（ABI ${abi}）`)
-      if (manifest.archive.name !== 'engine.zip' || !/^[0-9a-f]{64}$/.test(manifest.archive.sha256)) throw err(`engine-pack archive 清单异常（ABI ${abi}）`)
-      const zipFile = join(workOut, 'engine.zip')
-      const zipBytes = lstatSync(zipFile).size
-      const zipSha = shaFile(zipFile)
-      if (zipSha !== manifest.archive.sha256 || zipBytes !== manifest.archive.bytes) throw err(`engine.zip 字节/哈希与清单不符（ABI ${abi}）`)
-      if (manifest.libnode.abi !== abi) throw err(`engine-manifest libnode.abi 不符（ABI ${abi}）`)
-      runs.push({ abi, prebuiltDir, runtimeLibs, libnodeSrc, libnodeVariant, libnodeElf, recorded, workOut, manifest, zipFile, zipBytes, zipSha, packStdout: r.stdout ?? '' })
     }
     const primary = runs[0]
-    for (const r of runs.slice(1)) {
-      if (r.zipSha !== primary.zipSha) throw err(`多 ABI 的 engine.zip 不一致：${primary.abi}=${primary.zipSha} vs ${r.abi}=${r.zipSha}（纯 JS 引擎载荷应与 ABI 无关，拒绝产出混合件）`)
-      if (r.manifest.dshVersion !== primary.manifest.dshVersion || r.manifest.engineVersion !== primary.manifest.engineVersion || r.manifest.dist.sha256 !== primary.manifest.dist.sha256) throw err(`多 ABI 的 engine-manifest 核心版本/dist 不一致：${r.abi}`)
+    if (!splitMode) {
+      for (const r of runs.slice(1)) {
+        if (r.zipSha !== primary.zipSha) throw err(`多 ABI 的 engine.zip 不一致：${primary.abi}=${primary.zipSha} vs ${r.abi}=${r.zipSha}（纯 JS 引擎载荷应与 ABI 无关，拒绝产出混合件）`)
+        if (r.manifest.dshVersion !== primary.manifest.dshVersion || r.manifest.engineVersion !== primary.manifest.engineVersion || r.manifest.dist.sha256 !== primary.manifest.dist.sha256) throw err(`多 ABI 的 engine-manifest 核心版本/dist 不一致：${r.abi}`)
+      }
     }
 
     // 在 out 内暂存，全部算完后才搬到正式位置；任何失败由 cleanup 清掉本次暂存与半成品。
-    const assetDir = join(staging, 'assets', 'engine')
-    mkdirSync(assetDir, { recursive: true })
+    // split 模式（U-3=C）：每个 ABI 各一套暂存树，写入 <out>/split/<abi>/；载荷与 ABI 无关，两包共用同一 engine.zip。
     const assetFiles = []
-    for (const name of ['engine.zip', 'engine-manifest.json', 'engine.sha256', 'engine-size-report.json', 'engine-size-report.md']) {
-      const src = join(primary.workOut, name)
-      const dst = join(assetDir, name)
-      copyFileSync(src, dst)
-      const bytes = lstatSync(dst).size
-      assetFiles.push({ path: `assets/engine/${name}`, bytes, sha256: shaFile(dst) })
+    const collectAssetFiles = (srcRoot) => {
+      const files = []
+      for (const name of ['engine.zip', 'engine-manifest.json', 'engine.sha256', 'engine-size-report.json', 'engine-size-report.md']) {
+        const src = join(srcRoot, name)
+        if (!existsSync(src)) continue
+        files.push({ path: `assets/engine/${name}`, src, bytes: lstatSync(src).size, sha256: shaFile(src) })
+      }
+      return files
     }
-    if (assetFiles.find((f) => f.path.endsWith('/engine.zip')).sha256 !== primary.zipSha) throw err('暂存后 engine.zip 哈希漂移')
+    if (splitMode) {
+      for (const r of runs) {
+        // engine-pack 产物的载荷在 workOut 顶层；--from-staging 的载荷在 assets/engine 下。
+        const assetRoot = fromStaging ? join(fromStaging, 'assets', 'engine') : r.workOut
+        const abiAssetFiles = collectAssetFiles(assetRoot)
+        if (!abiAssetFiles.length) throw err(`split 模式缺 assets/engine 载荷（ABI ${r.abi}）`)
+        if (abiAssetFiles.find((f) => f.path.endsWith('/engine.zip')).sha256 !== r.zipSha) throw err(`split 树 engine.zip 哈希漂移（ABI ${r.abi}）`)
+        assetFiles.push(...abiAssetFiles)
+      }
+    } else {
+      const assetDir = join(staging, 'assets', 'engine')
+      mkdirSync(assetDir, { recursive: true })
+      for (const name of ['engine.zip', 'engine-manifest.json', 'engine.sha256', 'engine-size-report.json', 'engine-size-report.md']) {
+        const src = join(primary.workOut, name)
+        const dst = join(assetDir, name)
+        copyFileSync(src, dst)
+        const bytes = lstatSync(dst).size
+        assetFiles.push({ path: `assets/engine/${name}`, bytes, sha256: shaFile(dst) })
+      }
+      if (assetFiles.find((f) => f.path.endsWith('/engine.zip')).sha256 !== primary.zipSha) throw err('暂存后 engine.zip 哈希漂移')
+    }
     assetFiles.sort((a, b) => utf8Compare(a.path, b.path))
 
     const abiRows = []
@@ -298,6 +361,75 @@ function main() {
     abiRows.sort((a, b) => utf8Compare(a.abi, b.abi))
     const archiveSha16 = primary.zipSha.slice(0, 16)
     const artifactName = release ? `apk-embed-${archiveSha16}` : `apk-embed-dryrun-fixture-${archiveSha16}`
+    if (splitMode) {
+      // split 清单：每包独立条目（libs 只含本 ABI），archive 载荷两包共用同一份。
+      const splitManifest = {
+        schemaVersion: 1,
+        kind: 'apk-embed-split',
+        profile: release ? 'release' : 'dry-run-fixture',
+        releaseEligible: release,
+        decision: 'U-3=C（AAB per-abi split，stored 档）：每包 lib/ 只含本 ABI，assets/engine 载荷与 ABI 无关',
+        engineVersion: primary.manifest?.engineVersion ?? null,
+        dshVersion: primary.manifest?.dshVersion ?? null,
+        abis: abiRows.map((row) => ({
+          abi: row.abi,
+          tree: `split/${row.abi}`,
+          libs: row.libs,
+          libnodeVariant: row.libnodeVariant,
+          recordedAlignment: row.recordedAlignment,
+        })),
+        archive: {
+          name: 'assets/engine/engine.zip',
+          bytes: primary.zipBytes,
+          sha256: primary.zipSha,
+          sha16: archiveSha16,
+          abiIndependent: true,
+        },
+        assets: {
+          root: 'assets/engine',
+          unpackAtRuntime: true,
+          reason: 'assets 为 APK 内只读流，Node 的 fs/require 与 native addon 不能直接在 ZIP 上执行；壳首次启动流式解包并校验整树后启用。',
+          files: assetFiles,
+        },
+        pageSize16k: {
+          policy: '每枚随 APK 交付的 .so 的每个 PT_LOAD p_align 必须 ≥16384 且为 2 的幂；不满足则本脚本 fail closed',
+          checked: abiRows.flatMap((r) => r.libs.map((l) => ({ path: l.path, machine: l.elf.machine, loadAlignments: l.elf.loadAlignments, minLoadAlign: l.elf.minLoadAlign, compatible16k: l.elf.compatible16k }))),
+        },
+        install: {
+          nativeLibs: abiRows.flatMap((r) => r.libs.map((l) => l.path)),
+          assetDir: 'assets/engine',
+          runtimeDir: 'files/engine/<engine.zip sha256 前 16 位>/',
+          extraction: 'first-launch-copy-or-extract-then-verify-then-atomic-rename',
+        },
+      }
+      const splitRoot = join(outAbs, 'split')
+      rmSync(splitRoot, { recursive: true, force: true })
+      for (const row of abiRows) {
+        const abiRoot = join(splitRoot, row.abi)
+        mkdirSync(join(abiRoot, 'assets', 'engine'), { recursive: true })
+        for (const f of assetFiles) copyFileSync(f.src, join(abiRoot, 'assets', 'engine', basename(f.path)))
+        for (const l of row.libs) {
+          const dst = join(abiRoot, 'lib', row.abi, l.name)
+          mkdirSync(dirname(dst), { recursive: true })
+          copyFileSync(l.src, dst)
+          const st = lstatSync(dst)
+          if (st.size !== l.bytes || shaFile(dst) !== l.sha256) throw err(`split 树 lib/${row.abi}/${l.name} 与源清单不符`)
+        }
+      }
+      const splitManifestText = `${JSON.stringify(splitManifest, null, 2)}\n`
+      const splitManifestSha = hex(Buffer.from(splitManifestText, 'utf8'))
+      writeFileSync(join(splitRoot, 'apk-embed-split-manifest.json'), splitManifestText, 'utf8')
+      writeFileSync(join(splitRoot, 'apk-embed-split.sha256'), `${splitManifestSha}  apk-embed-split-manifest.json\n`, 'utf8')
+      rmSync(staging, { recursive: true, force: true }); rmSync(workRoot, { recursive: true, force: true })
+      console.log('')
+      console.log(`[engine-apk-embed] layout=apk-embed-split profile=${splitManifest.profile}（per-abi 各出一包，U-3=C）`)
+      for (const row of abiRows) for (const l of row.libs) console.log(`[engine-apk-embed] split/${row.abi}/${l.path}: ${l.bytes} B sha256=${l.sha256} ELF64 ${l.elf.machine} PT_LOAD p_align=[${l.elf.loadAlignments.join(',')}] min>=16384 PASS`)
+      console.log(`[engine-apk-embed] split/assets/engine/engine.zip: ${primary.zipBytes} B sha256=${primary.zipSha}（两包共用同一份载荷）`)
+      console.log(`[engine-apk-embed] apk-embed-split-manifest.json: ${Buffer.byteLength(splitManifestText)} B sha256=${splitManifestSha}`)
+      console.log(`[engine-apk-embed] 输出目录: ${splitRoot}（per-abi 暂存树；未构建 APK/未签名）`)
+      console.log('[engine-apk-embed] PASS')
+      return
+    }
     const manifest = {
       schemaVersion: 1,
       kind: 'apk-embed-bundle',

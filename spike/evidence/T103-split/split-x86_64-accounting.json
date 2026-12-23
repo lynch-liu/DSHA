@@ -1,0 +1,33 @@
+﻿{
+    "abi":  "x86_64",
+    "apk":  {
+                "path":  "spike/evidence/T103-split/split-x86_64.apk",
+                "bytes":  191902679,
+                "sha256":  "ae1b54db1843219b4b4d885b1ffd0cb3c3e58c587ee28dc79f652e8b186e934b"
+            },
+    "libnode":  {
+                    "storedBytes":  140568104,
+                    "rawBytes":  140568104,
+                    "sha256":  "b497c3cc5e40ce914098db5fc10df5a40c89ea77e1ecd7d4d3a6975269b897d6"
+                },
+    "bridge":  {
+                   "bytes":  7680,
+                   "sha256":  "46e83aa695eaa64eac5f2d76fe28ee8eea451dbb90861ca7c37f73726d0cf6ce"
+               },
+    "logshim":  {
+                    "bytes":  6112
+                },
+    "cxxShared":  {
+                      "bytes":  9091400
+                  },
+    "closureExtraZip":  {
+                            "bytes":  21337260,
+                            "sha256":  "88b95f10156ecb0f8a119496f826d5174c8a5f80e9545d7742da7008dee15968",
+                            "filesCopied":  13311
+                        },
+    "engineZip":  {
+                      "bytes":  24108644,
+                      "sha256":  "22ada28d0f500f2bbdb7f81a462261839db5469ab8941e4e1d8f1c802f8800bb"
+                  },
+    "entryCount":  14
+}
