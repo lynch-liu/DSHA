@@ -96,7 +96,49 @@ undefined imported N-API symbols: 4; missing from libnode.so exports: 0
 
 ## 6. 遗留
 
-1. **x64 增量路径未测**（t54 只测了 arm64 增量）：x64 同工作目录不 --clean 再跑一遍 ≈110s 量级的补测未在本卡执行，arm64 的增量结论不能直接外推到 x64（命令图 5961 vs 5968 不同），如需全绿口径可另开小卡。
+1. ~~**x64 增量路径未测**~~ → **已由 t59 补测（2026-12-24 02:13–02:17）**，结论见 §7：executor 的重跑路径是**状态制 no-op 重跑**（源文件 touch 不触发重编），非 mtime 增量编译。arm64 的 t54「增量」同为此机制（commands=5968 全 ran=0），两 ABI 口径一致。
 2. **跨机可复现性未测**：本卡与 t52/t54 均在同一台 Windows 构建机；干净 Linux runner（CI 口径）的逐位可复现性属 T102-CI 范围。
 3. **产物可得性三条通路代价账**：本卡实测补齐了重建时长数据（全量干净构建 wall ≈55.5min，其中 executor 3241.8s），落 README 的「产物可得性」小节由 **t56** 承担（本卡不越界）。
 4. **基准件处置已落定**（队长 `e64ed0a`）：b497c3cc 保留为历史对账锚，operative = 2f47aa12，本卡与 t52 的证据均按此口径书写。
+
+## 7. t59 · x64 增量路径补测（2026-12-24 02:13–02:17）
+
+> 卡号：t59（补 t55 遗留）。两次跑次均在 `C:/LOCAL/DSHA/.build-x86_64`（不 --clean），原始日志 `repo/out/build-raw-t59-x64-incremental.log`（Run A）与 `build-raw-t59-x64-incremental-touched.log`（Run B）。
+
+### 7.1 Run A · 空跑重跑（紧接 t55 全量构建之后）
+
+```
+[build] work dir   : C:/LOCAL/DSHA/.build-x86_64
+[prepare] configured command list exists; reusing it
+[   +0.0s] executor start root=C:\LOCAL\DSHA\.build-x86_64\node-src\out\Release commands=5961 jobs=14
+[  +41.9s] DONE counts={'ran': 0, 'skipped': 5831, 'rebuilt_quoted': 4365, 'failed': 0} elapsed=41.9s
+staged C:\LOCAL\DSHA\repo\engine\prebuilts\x86_64: libnode.so 140568104 bytes sha256=2f47aa129452e5e387d6d2e0f18e47d03531221555555cc9a70104ec1219005e; 93 headers
+hello-addon (x86_64): 9784 bytes, sha256 3ab8e5e7348d6bd96c2033a69981e84d1763226344772c98179ab34ab76c6a30
+[build] PASS (host-side)
+```
+
+wall ≈114s（02:13:00→02:14:54），rc=0。产物 sha256 不变（2f47aa12…）。
+
+### 7.2 Run B · touch 源文件后重跑（02:15:10 touch `node_os.cc`，mtime 02:15:11 实测确认生效）
+
+```
+[  +31.1s] DONE counts={'ran': 0, 'skipped': 5831, 'rebuilt_quoted': 4365, 'failed': 0} elapsed=31.1s
+[  +31.1s] ok[5960] sh-link elapsed=0.3s
+staged C:\LOCAL\DSHA\repo\engine\prebuilts\x86_64: libnode.so 140568104 bytes sha256=2f47aa129452e5e387d6d2e0f18e47d03531221555555cc9a70104ec1219005e; 93 headers
+```
+
+wall ≈103s（02:15:10→02:16:53），rc=0。**touch 生效但 executor ran=0——被 touch 的 `node_os.cc` 没有触发重编译**。
+
+### 7.3 判定（本卡真正的交付发现）
+
+**executor 的重跑路径是「状态制 no-op 重跑」，不是 mtime 增量编译**：
+
+- 两次跑次 executor `ran=0 / skipped=5831 / failed=0`——重建状态（`out/Release` 产物 + executor 状态文件）完整时，重跑**全部跳过**，无论源文件 mtime 是否更新；
+- 源文件 touch（Run B 实测 mtime 02:15:11 生效）后重跑仍 ran=0 ⇒ 增量判定**不看源 mtime**，只看「目标产物 + 状态」是否齐全；只有 `--clean`（清 `out/Release` + 导出状态）或产物缺失才会全量/部分重编；
+- 因此「x64 增量路径」的实测口径 = **no-op 重跑**：executor 31.1–41.9s、wall ≈103–114s（大头是 140MB stage 拷贝 + hello-addon 重编 + python 开销），产物 sha256 逐位不变（2f47aa12…），**确定性口径反而更强**（重跑连字节都不动）；
+- arm64 的 t54「增量」同为此机制（commands=5968 全 ran=0，109.6s），两 ABI 口径一致——t54 的「增量」表述实为「无改动重跑」，本卡予以澄清；
+- 代价：若改源码后想只重编受影响 TU，**当前脚本做不到**（会全 skip 或需 --clean 全量）；「快速迭代」的真实代价是每次全量 ≈55.5min（x64）。这是脚本能力边界，不是构建不确定性。
+
+### 7.4 对 §5 判定的影响
+
+无影响——§5「同源码状态逐位一致」由全量构建（t52/t55）与 no-op 重跑（t59）共同背书；§7 只是把「增量」的真实语义钉死：**状态制 no-op 重跑，产物字节级不变**。

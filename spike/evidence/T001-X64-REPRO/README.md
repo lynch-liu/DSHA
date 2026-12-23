@@ -94,6 +94,7 @@ t39 验收要求：Git Bash 干净重建 x86_64 libnode → 与盘上基准（`e
 8. **t54 arm64 增量实测已入档（2026-12-24 01:09–01:12）**：同工作目录 `C:/LOCAL/DSHA/.build` 不 --clean 再跑一遍 arm64-v8a——wall **109.6s**（干净全量 3421.4s，≈31.2×），executor commands=5968 全部 `ran=0`（sum skipped=81,687，零重编译连 link 都未重跑）；增量 re-stage 产物 sha256 `196caf28…`（138,701,472 B）与干净重建产物、盘上 prebuilt **三处逐位一致** ⇒ arm64「同源可复现」双路径（全量/增量）均成立。详见 **`arm64-incremental.md`**。
 9. **t55 x64 同源二次干净构建已入档（2026-12-24 01:13–02:09）**：同源码状态（含 730e8dc）`--clean` 全量重建 x86_64——executor elapsed=3241.8s（ran=5826/skipped=5/failed=0），wall ≈55.5min；新产物 sha256 **`2f47aa129452e5e387d6d2e0f18e47d03531221555555cc9a70104ec1219005e`（140,568,104 B）与 operative 产物逐位一致** ⇒ 「prebuilt = 当前源码状态的确定性函数」**arm64+x64 双 ABI 全绿**（arm64 双路径背书 + x64 同源二次构建正证）。详见 **`x64-same-source.md`**。
 10. **t56 产物可得性代价账已入档（2026-12-24 02:10）**：三条通路（① 源码重建 / ② 带外发布 / ③ stripped+xz 入库）的实测代价与推荐整理于 **§7**，属**提请项**——结论归队长与用户（D-7 条件触发），本卡只整理既有实测数字、不新增实验、不写成「已解决」。
+11. **t59 x64 增量路径补测已入档（2026-12-24 02:13–02:17）**：两次不 --clean 重跑（空跑 + touch `node_os.cc` 后）executor **ran=0 / skipped=5831**——**executor 重跑路径是状态制 no-op 重跑，非 mtime 增量编译**（源 touch 不触发重编）；wall ≈103–114s（stage 拷贝+addon 重编为主），产物 sha256 逐位不变。arm64 t54「增量」同为此机制（5968 全 ran=0），两 ABI 口径一致；真实增量（只重编受影响 TU）当前脚本做不到，迭代代价 = 每次全量 ≈55.5min。详见 **`x64-same-source.md` §7**。
 
 ## 7. 产物可得性三条通路代价账（t56 · 提请项）
 
@@ -105,8 +106,8 @@ t39 验收要求：Git Bash 干净重建 x86_64 libnode → 与盘上基准（`e
 | --- | --- | --- |
 | x64 全量干净构建 | executor **3993.6s**（t52 重建）/ **3241.8s**（t55 二次），wall ≈55.5–66.6min | t52 / t55 |
 | arm64 全量干净构建 | executor **3421.4s**（≈57min） | t54 通报 |
-| arm64 增量（不 --clean） | wall **109.6s**（≈31.2×），零重编译 | t54 |
-| x64 增量 | **未测**（t55 遗留 #1；arm64 结论不可直接外推，命令图 5961 vs 5968 不同） | — |
+| arm64 no-op 重跑（不 --clean） | wall **109.6s**（≈31.2×），零重编译（同 x64：状态制 no-op 重跑，t59 澄清口径） | t54 |
+| x64 no-op 重跑（不 --clean） | executor **31.1–41.9s**（ran=0/skipped=5831），wall ≈103–114s；产物 sha256 逐位不变（**状态制 no-op 重跑，非 mtime 增量**——源 touch 不触发重编，t59 实测） | t59 |
 | 磁盘（工作目录） | x64 `.build-x86_64` **2.69 GB** / arm64 `.build` **4.41 GB**（out/Release 为主） | 本卡现测 |
 | 依赖 | Python 3.12.10 / Git / PowerShell（系统装）；NDK r30（`ANDROID_NDK_ROOT`）；MinGW-w64 GCC + Ninja 1.13.2（`bootstrap_host_tools.py` 固定 URL + SHA-256 下载，或 `T001_TOOL_CACHE` 复用）；**无 JDK 依赖**（libnode 交叉编译不需要 Java） | `engine/README` |
 | 单命令 | `bash engine/build-libnode.sh x86_64 --clean`（arm64 同理，`T001_WORK_DIR` 按 ABI 分离） | — |
