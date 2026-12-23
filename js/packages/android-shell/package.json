@@ -1,0 +1,17 @@
+{
+  "name": "@dsh-android/android-shell",
+  "version": "0.1.0",
+  "description": "DSHA android shell executor: ctx.shell over /system/bin/sh (toybox ash) for the dsh-mobile combination tree. Declares the honest Android sandbox posture (no kernel confinement; approval policy is the real gate) so permission-presets composes without misconfiguration.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "package.json", "README.md"],
+  "engines": {
+    "dsh": "0.3.0-rc.4"
+  }
+}

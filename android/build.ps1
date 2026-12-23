@@ -126,8 +126,14 @@ if ($CompletePayload) {
     New-Item -ItemType Directory -Force -Path (Join-Path $PayloadSrc 'bin') | Out-Null
     Copy-Item (Join-Path $RepoRoot 'out\t27\inputs\engine-tree\bin\dsh.mjs') (Join-Path $PayloadSrc 'bin\dsh.mjs') -Force
 }
-Copy-Item (Join-Path $RepoRoot 'files\bundles\dsh-mobile') (Join-Path $PayloadSrc 'files\bundles\dsh-mobile') -Recurse -Force
-Copy-Item (Join-Path $RepoRoot 'files\dsh-home') (Join-Path $PayloadSrc 'files\dsh-home') -Recurse -Force
+# t35 修复：Copy-Item -Recurse -Force 对已存在的同名文件实测不覆盖（staging 里
+# files/dsh-home 停留在 t33 旧版，profile 补丁层改动静默不出包）。改为先删后拷，
+# 与 plugin-device/android-shell 的 staging 口径一致。
+foreach ($pair in @(@('files\bundles\dsh-mobile'), @('files\dsh-home'))) {
+    $dst = Join-Path $PayloadSrc $pair[0]
+    if (Test-Path $dst) { Remove-Item $dst -Recurse -Force }
+    Copy-Item (Join-Path $RepoRoot $pair[0]) $dst -Recurse -Force
+}
 # t33: capability-bridge plugin into payload (precondition for the device-side
 # capability/list 14-tool registration smoke). An id-less insert patch mounts it
 # into the profile top-level tree (cordis.patch.yml); the package travels with
@@ -137,6 +143,15 @@ $DevicePluginDst = Join-Path $PayloadSrc 'node_modules\@dsh-android\plugin-devic
 if (-not (Test-Path $DevicePluginSrc)) { throw "missing plugin-device source: $DevicePluginSrc" }
 if (Test-Path $DevicePluginDst) { Remove-Item $DevicePluginDst -Recurse -Force }
 Copy-Item $DevicePluginSrc $DevicePluginDst -Recurse -Force
+# t35: android-shell executor package into payload (precondition for the
+# permission-presets activation fix: the combination tree gains a ctx.shell row
+# with sandboxMode='danger-full-access', so the preset plugin activates instead
+# of staying pending (waiting for service: shell)).
+$ShellPluginSrc = Join-Path $RepoRoot 'js\packages\android-shell'
+$ShellPluginDst = Join-Path $PayloadSrc 'node_modules\@dsh-android\android-shell'
+if (-not (Test-Path $ShellPluginSrc)) { throw "missing android-shell source: $ShellPluginSrc" }
+if (Test-Path $ShellPluginDst) { Remove-Item $ShellPluginDst -Recurse -Force }
+Copy-Item $ShellPluginSrc $ShellPluginDst -Recurse -Force
 # Compress-Archive 在 Windows 上写反斜杠条目名（bin\dsh.mjs），设备端 ZipInputStream
 # 会按字面文件名落盘 → 全部平铺成反斜杠文件名，node require 全挂。改用 .NET
 # ZipFile，条目名强制正斜杠（与 T102 engine.zip 口径一致，deflate）。
