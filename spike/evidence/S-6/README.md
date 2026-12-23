@@ -4,6 +4,8 @@
 > 对应手册：[`spike/S-6-size-memory.md`](../../S-6-size-memory.md) · 前置：[S-2 evidence](../S-2/README.md) 判 Go（真实引擎 + libnode 产物）
 > **填写规则**：`（待填）` 替换为实测值/实际命令；先保存原始数据（存本目录），再填表判定。未执行前不要勾选 Go/No-Go；不要把估算值或 S-1a 的 dist 实测写成本项结果。**S-6 只提供数据，不代替用户拍板**（简报见 [`docs/decisions/D-3-engine-delivery.md`](../../../docs/decisions/D-3-engine-delivery.md)）。
 >
+> **2026-12-24 · t60 · 真机 S-6 基线实测（本目录 [`真机/`](真机/README.md)）**：d25353bb（OnePlus 7T Pro / Android 12 / arm64-native）——变体 A split APK 181.6 MiB超手册 ≤120MB、贴线超 PRD ≤180MB、未触发 220MB 复评线；内存三档 PSS 230–398 MB / RSS 352–461 MB（超手册冷启 ≤350MB、在 PRD ≤1.2GB 内；对照 t25 模拟器 RSS 108 MB，真机 3.26–3.97×）；engine ready 冷启 ≈7.2 s（单样本超 P50≤5s 目标）；合成负载 CPU ≈9% 单核。综合判定 **部分通过/待阈值校准**（数据齐、阈值落两口径之间，交负责人统一口径）。弱网/首屏探针/功耗档/多样本未做，如实记遗留。
+>
 > **t12 拍板同步（2026-12-23，用户已定，优先于下方旧口径）**：**D-3＝A，首发引擎随 APK 内嵌**（不是首启下载）；**D-4＝APK `minSdk = 31`（Android 12）/`targetSdk = 36`**（引擎 native 的 NDK 目标 API 26 是编译参数，不重编）。本模板仍是**待填的实测模板**，尚无 S-6 实测；按 D-3 A 以**变体 A（含 `assets/engine.zip`）为发布验收对象**，变体 B/下载包作对照与越线复评，不再等 D-3 二选一；弱网下载只属 M3 OTA 或对照包，不是首启路径、不属 M1 首发。D-3/D-4 拍板、t14 主机 libnode 数据（非成品 APK）均不是 S-6 结果，不填入下表。**U-1 首发 ABI 仍待用户确认**，不预设只 arm64 或双 ABI。
 
 ## 1. 目的
