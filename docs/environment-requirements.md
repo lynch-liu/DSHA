@@ -16,7 +16,7 @@
 | 环境变量 | ✅ 已设（用户级） | JAVA_HOME、ANDROID_HOME、ANDROID_SDK_ROOT、ANDROID_SDK_HOME、ANDROID_NDK_HOME/ROOT |
 | PATH 追加 | ✅ | JDK bin、Python(+Scripts)、node bin、pnpm bin、platform-tools、cmake bin、build-tools 37 |
 | 真机 | ❌ | 设备未接（S-2..S-6 需要；arm64 运行期只有真机可覆盖，见 §6） |
-| **安卓模拟器** | 🔶 **部分可用** | emulator 37.1.12 + android-35 google_apis **x86_64** 镜像 + AVD `dsh_x86_64` 已就位（2026-12-23 EMU-1）；WHPX 实测可用；**冷启动实测待沙箱外一次执行**，见 §6 |
+| **安卓模拟器** | ✅ **Go（功能口径）** | emulator 37.1.12 + android-35 google_apis **x86_64** 镜像 + AVD `dsh_x86_64`：2026-12-23 07:58 非沙箱冷启动成功，`sys.boot_completed=1` 于 **+69 s**；`accel-check` = WHPX usable；adb 见 `emulator-5554`（sdk_gphone64_x86_64，Android 15/API 35）；**GPU 为软件渲染**（GLES SwiftShader Indirect + Vulkan Lavapipe，`-gpu host` 未测）。**功能口径可用（S-1-EMU/S-2-EMU 已按此开工）；硬件 GPU 性能与原生 arm64 ABI 不在其内**，见 §6 |
 
 **唯一剩余**：真机（≥1 台安卓设备 + OEM USB 驱动）。NDK r30 × Node 24 兼容性在 T001 产物线首跑时验证（r30 偏新，必要时降 r27/r28）。
 
@@ -87,22 +87,22 @@
 | Python 3.12 + OpenSSL 直连 `dl.google.com` | ✅ TLSv1.3，实测 ~9–11 MB/s；已取 `emulator_windows_x64-17269585.zip`(105 MB/21 s)、`sys-img/google_apis/x86_64-35_r09.zip`(1658 MB) |
 | 元数据 | `repository2-3.xml`、`sys-img/google_apis/sys-img2-3.xml` 可正则解析（`sdkmanager` 需 `JAVA_HOME=C:\Users\ishan\tools\jdk21\jdk-21.0.13.1+2`，PATH 上无 java） |
 
-### 6.3 x86_64 模拟器（路径①：沙箱内 NoGo / 沙箱外条件性 Go）
+### 6.3 x86_64 模拟器（路径①：✅ Go 功能口径，2026-12-23 07:58 非沙箱冷启动实测闭合）
 
 | 组件 | 现状 |
 |---|---|
 | emulator | ✅ 37.1.12 (build_id 17269585) → `C:\LOCAL\DSHA\tools\asdk\emulator\`（工作区内，另有 `tools\aroot\sdk\emulator`） |
 | system-images | ✅ `system-images;android-35;google_apis;x86_64` → `C:\LOCAL\DSHA\tools\asdk\system-images\android-35\google_apis\x86_64\`（2048 MB，`abi.type=x86_64`） |
 | AVD | ✅ `dsh_x86_64`（`avdmanager create avd -d pixel_6 -c 80M -p 512M`）→ `C:\Users\ishan\.android\avd\`；另有历史 `dsh_spike_x86_64` |
-| 启动 | 🔶 **未在沙箱内跑通**：`emulator -accel-check` FATAL —— `Failed to prepare emulator temporary directory ... 拒绝访问`，即沙箱拒绝 emulator 打开/加固其临时目录（`icacls /reset` 亦返回 5）。与虚拟化、镜像、磁盘无关 |
-| **解除动作** | 普通 PowerShell（非沙箱、免管理员）跑：`powershell -NoProfile -ExecutionPolicy Bypass -File "C:\LOCAL\DSHA\repo\spike\evidence\EMU-1\emu1_boot.ps1"`（本机有效执行策略为 Restricted，必须带 `-ExecutionPolicy Bypass`；`pwsh.exe` 不在 PATH）。产出 `accel-check.txt` / `emulator-boot.log` / `boot-timing.txt` / `device-info.txt` / `screen.png` |
-| 待补实测 | `sys.boot_completed`、冷启动耗时（阈值 ≤300 s）、`adb devices` 可见性、GPU 模式（host 还是 `swiftshader_indirect`）、WebView 版本、`ro.product.cpu.abilist` |
+| 启动 | ✅ **实测通过（非沙箱冷启动）**：`emulator -accel-check` exit 0 —— `WHPX(10.0.22622) is installed and usable.`；`sys.boot_completed=1` 于 **+69 s**（07:58:37 起，07:59:46 观测；设备 online +28 s）；`adb devices -l` 见 `emulator-5554 device product:sdk_gphone64_x86_64`。**历史受阻记录**：DSH workspace-write 沙箱内 emulator FATAL 于临时目录准备（`Failed to prepare emulator temporary directory ... 拒绝访问`），与虚拟化/镜像/磁盘无关；解除动作即"沙箱外跑一次"，现已执行 |
+| GPU / WebView / ABI | **软件渲染**：请求 `-gpu auto` 实落 GLES `swiftshader`（SwiftShader Indirect，OpenGL ES 3.0 SwiftShader 4.0.0.1）+ Vulkan `lavapipe`；`-gpu host` 未测，**不作硬件 GPU 结论**。WebView 提供方 `com.google.android.webview` **124.0.6367.219**（Chromium 124，另有 `com.android.chrome`）。`ro.product.cpu.abilist = x86_64,arm64-v8a`（含 ARM 翻译名单，见 §6.4）。显示 1080x2400 / density 420 |
+| **复现命令** | `powershell -NoProfile -ExecutionPolicy Bypass -File "C:\LOCAL\DSHA\repo\spike\evidence\EMU-1\emu1_boot.ps1"`（本机有效执行策略 Restricted，必须带 `-ExecutionPolicy Bypass`；`pwsh.exe` 不在 PATH）。原始产出：`accel-check.txt` / `emulator-boot.log` / `boot-timing.txt` / `device-info.txt` / `screen.png` |
 
 ### 6.4 arm64 guest 与远程设备（路径②③：NoGo）
 
 | 路径 | 判定 | 依据 / 替代 |
 |---|---|---|
-| ② arm64 模拟器 | ⛔ NoGo（确定） | 宿主 AMD64，Google 的 arm64 guest 仅在 Windows on ARM（`emulator_windows_aarch64` 包）+ Arm64 Hyper-V；x86_64 宿主无 arm64 guest 路径。**⇒ S-2（arm64 libnode 运行期）与 T001 arm64 产物验证必须真机**；x86_64 镜像的 ARM 翻译（libndk_translation）能否 dlopen arm64 addon 属**未证实假设**，列为 EMU-1 遗留 O3，随冷启动脚本采集 abilist 后再判 |
+| ② arm64 模拟器（原生 guest） | ⛔ NoGo（确定） | 宿主 AMD64，Google 的 arm64 guest 仅在 Windows on ARM（`emulator_windows_aarch64` 包）+ Arm64 Hyper-V；x86_64 宿主无原生 arm64 guest 路径。**但 x86_64 镜像的 ARM 翻译已实测可用**（`ndk_translation`：`abilist` 含 `arm64-v8a`；探针实测 T001 arm64 `libnode.so` dlopen 成功、`node::Start` 打印 **24.22.3** 且返回 0，N-API 端到端可跑——`1e0e26a`，功能口径）。**⇒ S-2 可先按模拟器口径开工（无需 T001-X64 第二 ABI）；原生 arm64 ABI 验收与性能结论仍须真机** |
 | ③ 远程 / 外接 adb | ⛔ 当前 NoGo | 无 USB ADB 设备、无 OEM 驱动；`adb devices` 空；/24 全段 5555 无应答。**若用户提供手机**：开发者选项 → 打开 USB 调试 → 插线并允许授权（国产 ROM 另装 OEM USB 驱动）；或无线调试（Android 11+：配对码 `adb pair <ip>:<配对端口>` 后 `adb connect <ip>:<调试端口>`；注意新版端口是随机的，需 mDNS `_adb-tls-connect._tcp` 发现，静态 5555 仅老设备/已开 root 调试） |
 | 云真机（补充替代） | 未评估 | 若真机短期拿不到：阿里云手机/华为云测等可跑 S-1 主链路与 S-2（arm64 实例），但需评估外网、装包与数据合规 |
 
