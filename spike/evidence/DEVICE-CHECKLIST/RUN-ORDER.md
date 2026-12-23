@@ -114,8 +114,8 @@ adb version
 | E 首屏/窄屏 | ☐ | | |
 | F 完整建会话 | ☐ | | |
 | G 保活五厂 | ☐ | | |
-| H 性能组（最后） | ☐ | | contended 时注明 |
-| H 主数（t49 无竞争冷启动） | ✅ | 2026-12-23 21:47 | TotalTime 476/450/490 ms（见 `runs/segH-coldstarts-main.txt`） |
+| H 性能组（最后） | ✅ | 2026-12-23 21:47 / 22:28 | 主数（无竞争）TotalTime 476/450/490 ms（`runs/segH-coldstarts-main.txt`）；contended（x64 重建 job pwsh-6612331a0ee04395 进行中，ninja 14 jobs）TotalTime 491/457/467 ms（`runs/segH-coldstarts-contended.txt`）——两组同量级，无可辨劣化 |
+
 
 ## §7 真机口径勘误（t49 实测回填，2026-12-23）
 

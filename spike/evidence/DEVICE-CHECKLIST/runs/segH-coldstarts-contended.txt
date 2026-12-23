@@ -1,0 +1,9 @@
+# captured_local=2026-12-23 22:28:17
+# segment H SECONDARY (CONTENDED): [am force-stop; sleep 2; am start -W -n com.dsh.s1apk/.MainActivity; sleep 3] x3
+# contention source: x86_64 rebuild job pwsh-6612331a0ee04395 started 22:27 (ninja 14 jobs, executor commands=5961)
+# contention processes at capture: ninja/clang/node (see print above)
+# main baseline (uncontended, 21:47): TotalTime 476/450/490 ms
+---
+run1: TotalTime=491ms WaitTime=498ms
+run2: TotalTime=457ms WaitTime=464ms
+run3: TotalTime=467ms WaitTime=472ms
