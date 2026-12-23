@@ -91,6 +91,7 @@ t39 验收要求：Git Bash 干净重建 x86_64 libnode → 与盘上基准（`e
 5. PS 5.1 坑（工具链已绕开，记录备查）：PowerShell 5.1 把无 BOM 的 UTF-8 .ps1 按 ANSI 解码，CJK 注释可吞掉后随引号炸解析器（全部工具件 ASCII-only）；PS 侧 `*>>` 重定向曾产出 UTF-16LE/ErrorRecord 混合文件——故 `run-repro.sh` 把重定向放进 bash 内部做字节精确。
 6. `01-pre-addon-artifacts.txt`（581 B，13:46:13）：跑前登记的既有 hello-addon 三件身份（`engine/tools/hello-addon/hello-addon-x86_64.so` 9,784 B `3ab8e5e7…`、`spike/evidence/T001-X64/hello-addon/hello-addon-x86_64.so` 6,536 B `5f7b5d7c…`、`-x86_64-dtneeded.so` 9,784 B `51dda411…`），供 [4/4] 单跑后比对。
 7. **t52 差异溯源已入档（2026-12-24）**：重建件 `2f47aa12…` vs 基准 `b497c3cc…` 的差异根因 = **源码漂移**（两次构建之间落了 730e8dc 的 `-llog` 默认链接开关，DT_NEEDED 多 liblog.so），**非构建不确定性**；对 §5 判定与 0e9dc47 决策档的勘误、同源可复现性正证安排，见 **`variance-sourcing.md`**（本目录）。
+8. **t54 arm64 增量实测已入档（2026-12-24 01:09–01:12）**：同工作目录 `C:/LOCAL/DSHA/.build` 不 --clean 再跑一遍 arm64-v8a——wall **109.6s**（干净全量 3421.4s，≈31.2×），executor commands=5968 全部 `ran=0`（sum skipped=81,687，零重编译连 link 都未重跑）；增量 re-stage 产物 sha256 `196caf28…`（138,701,472 B）与干净重建产物、盘上 prebuilt **三处逐位一致** ⇒ arm64「同源可复现」双路径（全量/增量）均成立。详见 **`arm64-incremental.md`**。
 
 ## 7. 文件表（本目录入库件）
 
@@ -109,7 +110,10 @@ t39 验收要求：Git Bash 干净重建 x86_64 libnode → 与盘上基准（`e
 | `tools/check-arm64.ps1` | 2,896 B | arm64 基线守卫（对比 00-pre-arm64-v8a.txt，mtime 漂移单列） |
 | `tools/compare.ps1` | 4,024 B | 逐位对账（暂存树 vs 00-pre-x86_64.txt；mtime 不参与判定） |
 | `tools/inventory.ps1` | 1,958 B | 只读清单器（relpath\|bytes\|sha256\|mtime；-Base 不存在退出码 2） |
+| `tools/run-arm64-incremental.sh` | 见文件 | t54 增量 runner（bash 侧，字节精确重定向；cd 深度已修正） |
 | `variance-sourcing.md` | 见文件 | **t52 交付**：两版产物差异溯源（DT_NEEDED/源码漂移 730e8dc 根因 + 对 0e9dc47 的勘误） |
-| `variance/`（旧件+新件副本+diff 原始输出） | 见文件 | t52 字节级比对取证件（不入库件见 `variance/` 内说明） |
+| `arm64-incremental.md` | 见文件 | **t54 交付**：arm64 增量实测（109.6s / 零重编译 / 三处 sha256 逐位一致） |
+| `arm64-incremental-raw.txt` | 见文件 | t54 增量跑原始日志摘录（runner 落盘于 .build/t54-arm64-incremental.log 的副本） |
+| `variance/`（旧件+新件副本+diff 原始输出） | 见文件 | t52 字节级比对取证件（二进制不入库，见 `variance/README.md`） |
 
 `out/`（不入库）登记：`build-raw.txt`（58,312 B，attempt#2）、`build-raw-attempt1-TRANSIENT-FAIL.txt`（12,491 B，attempt#1）、`t001-x64-exec-attempt1.log`（17,362 B）、`t001_failures-attempt1/`（13 .rsp + fail-02207.txt 1,518 B）。

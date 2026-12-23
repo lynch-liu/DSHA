@@ -1,0 +1,60 @@
+[t54-incremental] start 2026-12-24 01:09:44
+[t54-incremental] work_dir=C:/LOCAL/DSHA/.build
+[t54-incremental] prebuilts=C:/LOCAL/DSHA/repo/engine/prebuilts
+[build] repository : C:/LOCAL/DSHA/repo
+[build] work dir   : C:/LOCAL/DSHA/.build
+[build] target     : Node v24.22.3 / Android arm64-v8a (--dest-cpu=arm64) / API 26 (native) / APK_MIN_SDK 31 (manifest only)
+[build] python     : /c/Users/ishan/AppData/Local/Programs/Python/Python312/python.exe
+[build] ndk        : C:/Android/ndk/android-ndk-r30
+[build] mingw      : C:/LOCAL/DSHA/.build/mingw64/bin
+[build] ninja      : C:/LOCAL/DSHA/.build/ninja-new/ninja.exe (1.13.2.git.kitware.jobserver-pipe-1)
+[build] jobs       : 14
+[prepare] source v24.22.3 @ e63cab040c09d43ceef8cb35508c40044614e906
+[prepare] node-v24.22.3-mingw-host.patch already applied
+[prepare] node-v24.22.3-win-path-identifiers.patch already applied
+[prepare] node-v24.22.3-x64-win-host.patch already applied
+[prepare] configured command list exists; reusing it
+[prepare] NDK cpufeatures archive: 6298 bytes
+[prepare] OK; build metadata -> C:\LOCAL\DSHA\.build\build-meta.json
+[   +0.0s]   before[4]cmd-ar 4/4 ran=0 skipped=4 rate=262.0/s elapsed=0s
+[   +0.1s]   before[47]cmd-ar 25/42 ran=0 skipped=25 rate=1423.9/s elapsed=0s
+[   +0.1s]   before[47]cmd-ar 42/42 ran=0 skipped=42 rate=1742.2/s elapsed=0s
+[   +0.8s]   before[255]cmd-ar 25/202 ran=0 skipped=25 rate=769.4/s elapsed=0s
+[   +0.8s]   before[255]cmd-ar 50/202 ran=0 skipped=50 rate=1111.0/s elapsed=0s
+[   +0.9s]   before[255]cmd-ar 75/202 ran=0 skipped=75 rate=1292.6/s elapsed=0s
+[   +0.9s]   before[255]cmd-ar 100/202 ran=0 skipped=100 rate=1417.7/s elapsed=0s
+[   +0.9s]   before[255]cmd-ar 125/202 ran=0 skipped=125 rate=1570.8/s elapsed=0s
+[   +0.9s]   before[255]cmd-ar 150/202 ran=0 skipped=150 rate=1611.3/s elapsed=0s
+[   +0.9s]   before[255]cmd-ar 175/202 ran=0 skipped=175 rate=1657.0/s elapsed=0s
+[   +0.9s]   before[255]cmd-ar 200/202 ran=0 skipped=200 rate=1712.9/s elapsed=0s
+[   +0.9s]   before[255]cmd-ar 202/202 ran=0 skipped=202 rate=1730.0/s elapsed=0s
+[   +1.2s]   before[737]cmd-ar 25/481 ran=0 skipped=25 rate=421.7/s elapsed=0s
+[   +1.2s]   before[737]cmd-ar 50/481 ran=0 skipped=50 rate=696.4/s elapsed=0s
+[   +1.2s]   before[737]cmd-ar 75/481 ran=0 skipped=75 rate=879.1/s elapsed=0s
+[   +1.2s]   before[737]cmd-ar 100/481 ran=0 skipped=100 rate=986.4/s elapsed=0s
+[   +1.2s]   before[737]cmd-ar 125/481 ran=0 skipped=125 rate=1092.7/s elapsed=0s
+[   +1.2s]   before[737]cmd-ar 150/481 ran=0 skipped=150 rate=1172.8/s elapsed=0s
+[   +1.2s]   before[737]cmd-ar 175/481 ran=0 skipped=175 rate=1282.9/s elapsed=0s
+[   +1.2s]   before[737]cmd-ar 200/481 ran=0 skipped=200 rate=1338.2/s elapsed=0s
+[   +1.3s]   before[737]cmd-ar 225/481 ran=0 skipped=225 rate=1385.0/s elapsed=0s
+[   +1.3s]   before[737]cmd-ar 250/481 ran=0 skipped=250 rate=1422.4/s elapsed=0s
+[   +1.3s]   before[737]cmd-ar 275/481 ran=0 skipped=275 rate=1452.9/s elapsed=0s
+[   +1.3s]   before[737]cmd-ar 300/481 ran=0 skipped=300 rate=1512.7/s elapsed=0s
+[   +1.3s]   before[737]cmd-ar 325/481 ran=0 skipped=325 rate=1538.0/s elapsed=0s
+[   +1.3s]   before[737]cmd-ar 350/481 ran=0 skipped=350 rate=1542.8/s elapsed=0s
+[   +1.3s]   before[737]cmd-ar 375/481 ran=0 skipped=375 rate=1543.9/s elapsed=0s
+[   +1.4s]   before[737]cmd-ar 400/481 ran=0 skipped=400 rate=1556.9/s elapsed=0s
+[   +1.4s]   before[737]cmd-ar 425/481 ran=0 skipped=425 rate=1571.5/s elapsed=0s
+[   +1.4s]   before[737]cmd-ar 450/481 ran=0 skipped=450 rate=1607.4/s elapsed=0s
+[   +1.4s]   before[737]cmd-ar 475/481 ran=0 skipped=475 rate=1627.0/s elapsed=0s
+[   +1.4s]   before[737]cmd-ar 481/481 ran=0 skipped=481 rate=1625.1/s elapsed=0s
+[   +1.8s]   before[741]host-link 2/2 ran=0 skipped=2 rate=442.9/s elapsed=0s
+[   +3.2s]   before[748]cmd-ar 1/1 ran=0 skipped=1 rate=83.4/s elapsed=0s
+[   +3.6s]   before[1932]cmd-ar 25/1182 ran=0 skipped=25 rate=114.8/s elapsed=0s
+[   +3.6s]   before[1932]cmd-ar 50/1182 ran=0 skipped=50 rate=215.1/s elapsed=0s
+[   +3.6s]   before[1932]cmd-ar 75/1182 ran=0 skipped=75 rate=306.2/s elapsed=0s
+[   +3.7s]   before[1932]cmd-ar 100/1182 ran=0 skipped=100 rate=385.9/s elapsed=0s
+[   +3.7s]   before[1932]cmd-ar 125/1182 ran=0 skipped=125 rate=465.3/s elapsed=0s
+[   +3.7s]   before[1932]cmd-ar 150/1182 ran=0 skipped=150 rate=527.8/s elapsed=0s
+[   +3.7s]   before[1932]cmd-ar 175/1182 ran=0 skipped=175 rate=583.9/s elapsed=0s
+[   +3.7s]   before[1932]cmd-ar 200/1182 ran=0 skipped=200 rate=614.4/s elapsed=0s
