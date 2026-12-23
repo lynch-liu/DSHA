@@ -1,0 +1,85 @@
+﻿# R4 runtime probes: raw rerun output captured from emulator-5554 (NDK translation 0.2.3).
+# Binaries are scratch artifacts under repo/out/r4-probe/bin (not releases).
+
+## A. Static AArch64 hello-static: plain adb exec (no shell wrapper)
+$ adb -s emulator-5554 shell "/data/local/tmp/r4-probe/hello-static"
+adb-process-exit=139
+
+## B. Static AArch64 hello-static: through device sh, capture remote exit
+$ adb -s emulator-5554 shell "/data/local/tmp/r4-probe/hello-static; echo REMOTE_EXIT:$?"
+REMOTE_EXIT:139
+Segmentation fault 
+
+## C. Dynamic AArch64 PIE hello-pie: real stdout+stderr, exit
+$ adb -s emulator-5554 shell "/data/local/tmp/r4-probe/hello-pie; echo REMOTE_EXIT:$?"
+hello-arm64: stderr-marker
+hello-arm64: uname.sysname=Linux machine=x86_64 release=6.6.50-android15-8-g8adecb593e9b-ab12525588
+hello-arm64: stdout-marker pid=6742 argc=1
+REMOTE_EXIT:0
+
+## D. Dynamic AArch64 PIE hello-pie with arguments: argc check
+$ adb -s emulator-5554 shell "/data/local/tmp/r4-probe/hello-pie one two; echo REMOTE_EXIT:$?"
+hello-arm64: stderr-marker
+hello-arm64: uname.sysname=Linux machine=x86_64 release=6.6.50-android15-8-g8adecb593e9b-ab12525588
+hello-arm64: stdout-marker pid=6746 argc=3
+REMOTE_EXIT:0
+
+## E. probe-dlopen baseline: nonexistent libnode path
+$ adb -s emulator-5554 shell "/data/local/tmp/r4-probe/probe-dlopen /data/local/tmp/r4-probe/absent/libnode.so; echo REMOTE_EXIT:$?"
+probe-dlopen: pointer-bits=64
+probe-dlopen: global-default symbol=napi_create_string_utf8 addr=0x0 nonnull=false dlerror=undefined symbol: napi_create_string_utf8
+probe-dlopen: target=/data/local/tmp/r4-probe/absent/libnode.so
+probe-dlopen: handle=0x0 nonnull=false dlerror=dlopen failed: library "/data/local/tmp/r4-probe/absent/libnode.so" not found
+REMOTE_EXIT:3
+
+## F. Unmodified libnode.so: only libc++_shared.so preloaded -> __android_log_print unresolved
+$ adb -s emulator-5554 shell "/data/local/tmp/r4-probe/probe-dlopen /data/local/tmp/r4-probe/libc++_shared.so /data/local/tmp/r4-probe/libnode.so; echo REMOTE_EXIT:$?"
+probe-dlopen: pointer-bits=64
+probe-dlopen: preload[1]=/data/local/tmp/r4-probe/libc++_shared.so
+probe-dlopen: preload-handle=0x4e9649acc05693a9 nonnull=true dlerror=(null)
+probe-dlopen: global-default symbol=napi_create_string_utf8 addr=0x0 nonnull=false dlerror=undefined symbol: napi_create_string_utf8
+probe-dlopen: target=/data/local/tmp/r4-probe/libnode.so
+probe-dlopen: handle=0x0 nonnull=false dlerror=dlopen failed: cannot locate symbol "__android_log_print" referenced by "/data/local/tmp/r4-probe/libnode.so"...
+REMOTE_EXIT:3
+
+## G. Unmodified libnode.so: preload libc++ + real system /system/lib64/liblog.so (RTLD_GLOBAL) -> handles nonnull, dlsym sees __android_log_print, relocation still fails
+$ adb -s emulator-5554 shell "PROBE_SYMBOL=__android_log_print /data/local/tmp/r4-probe/probe-dlopen-linked /data/local/tmp/r4-probe/libc++_shared.so /system/lib64/liblog.so /data/local/tmp/r4-probe/libnode.so; echo REMOTE_EXIT:$?"
+probe-dlopen: pointer-bits=64
+probe-dlopen: preload[1]=/data/local/tmp/r4-probe/libc++_shared.so
+probe-dlopen: preload-handle=0xcaaecb9a55a9891d nonnull=true dlerror=(null)
+probe-dlopen: preload[2]=/system/lib64/liblog.so
+probe-dlopen: preload-handle=0xa3d2efd683a7df6b nonnull=true dlerror=(null)
+probe-dlopen: global-default symbol=__android_log_print addr=0x742be56cd710 nonnull=true dlerror=(null)
+probe-dlopen: target=/data/local/tmp/r4-probe/libnode.so
+probe-dlopen: handle=0x0 nonnull=false dlerror=dlopen failed: cannot locate symbol "__android_log_print" referenced by "/data/local/tmp/r4-probe/libnode.so"...
+REMOTE_EXIT:3
+## H. Experimental log shim preloaded RTLD_GLOBAL by linked probe, then unmodified libnode: dlsym(RTLD_DEFAULT) sees symbol, relocation still fails
+$ adb -s emulator-5554 shell "PROBE_SYMBOL=__android_log_print /data/local/tmp/r4-probe/probe-dlopen-linked /data/local/tmp/r4-probe/liblogshim.so /data/local/tmp/r4-probe/libc++_shared.so /data/local/tmp/r4-probe/libnode.so; echo REMOTE_EXIT:$?"
+probe-dlopen: pointer-bits=64
+probe-dlopen: preload[1]=/data/local/tmp/r4-probe/liblogshim.so
+probe-dlopen: preload-handle=0x2845def8be892a3b nonnull=true dlerror=(null)
+probe-dlopen: preload[2]=/data/local/tmp/r4-probe/libc++_shared.so
+probe-dlopen: preload-handle=0x16ce4f75610196ed nonnull=true dlerror=(null)
+probe-dlopen: global-default symbol=__android_log_print addr=0x75edacd0f710 nonnull=true dlerror=(null)
+probe-dlopen: target=/data/local/tmp/r4-probe/libnode.so
+probe-dlopen: handle=0x0 nonnull=false dlerror=dlopen failed: cannot locate symbol "__android_log_print" referenced by "/data/local/tmp/r4-probe/libnode.so"...
+REMOTE_EXIT:3
+
+## I. Linked scratch DSO libneedlog-dep.so (DT_NEEDED liblogshim.so): dlopen + dlsym succeeds; its dependency closure supplies the symbol
+$ adb -s emulator-5554 shell "PROBE_SYMBOL=probe_call_log /data/local/tmp/r4-probe/probe-dlopen /data/local/tmp/r4-probe/libneedlog-dep.so; echo REMOTE_EXIT:$?"
+probe-dlopen: pointer-bits=64
+probe-dlopen: global-default symbol=probe_call_log addr=0x0 nonnull=false dlerror=undefined symbol: probe_call_log
+probe-dlopen: target=/data/local/tmp/r4-probe/libneedlog-dep.so
+probe-dlopen: handle=0x20784f8c325891d nonnull=true dlerror=(null)
+probe-dlopen: symbol=probe_call_log addr=0x76836d94d630 nonnull=true dlerror=(null)
+REMOTE_EXIT:0
+
+## J. SUCCESS: linked libnode_loader.so DT_NEEDED libnode.so/liblogshim.so/libc++_shared.so drives unmodified libnode.so constructors and exports
+$ adb -s emulator-5554 shell "/data/local/tmp/r4-probe/probe-dlopen /data/local/tmp/r4-probe/libnode_loader.so; echo REMOTE_EXIT:$?"
+probe-dlopen: pointer-bits=64
+probe-dlopen: global-default symbol=napi_create_string_utf8 addr=0x0 nonnull=false dlerror=undefined symbol: napi_create_string_utf8
+probe-dlopen: target=/data/local/tmp/r4-probe/libnode_loader.so
+libnode-loader: constructor reached (dependencies initialized)
+probe-dlopen: handle=0xe79882be6051c185 nonnull=true dlerror=(null)
+probe-dlopen: symbol=napi_create_string_utf8 addr=0x7c6fe747cedc nonnull=true dlerror=(null)
+REMOTE_EXIT:0

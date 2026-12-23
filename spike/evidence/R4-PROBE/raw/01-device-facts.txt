@@ -1,0 +1,141 @@
+﻿# R4 device facts (raw adb output; UTC capture 
+$ adb devices -l
+List of devices attached
+emulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
+
+
+$ adb -s emulator-5554 shell getprop ro.build.version.release
+15
+$ adb -s emulator-5554 shell getprop ro.build.version.sdk
+35
+$ adb -s emulator-5554 shell "getprop | grep -E 'abi|abilist|native.bridge|ndk_translation|ro.zygote|ro.build.fingerprint|ro.debuggable|ro.kernel.qemu|ro.dalvik.vm.isa'"
+[ro.build.fingerprint]: [google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys]
+[ro.dalvik.vm.isa.arm]: [x86]
+[ro.dalvik.vm.isa.arm64]: [x86_64]
+[ro.dalvik.vm.native.bridge]: [libndk_translation.so]
+[ro.debuggable]: [1]
+[ro.enable.native.bridge.exec]: [1]
+[ro.kernel.qemu]: [1]
+[ro.ndk_translation.version]: [0.2.3]
+[ro.product.cpu.abi]: [x86_64]
+[ro.product.cpu.abilist]: [x86_64,arm64-v8a]
+[ro.product.cpu.abilist32]: []
+[ro.product.cpu.abilist64]: [x86_64,arm64-v8a]
+[ro.system.product.cpu.abilist]: [x86_64,arm64-v8a]
+[ro.system.product.cpu.abilist32]: []
+[ro.system.product.cpu.abilist64]: [x86_64,arm64-v8a]
+[ro.vendor.product.cpu.abilist]: [x86_64,arm64-v8a]
+[ro.vendor.product.cpu.abilist32]: []
+[ro.vendor.product.cpu.abilist64]: [x86_64,arm64-v8a]
+[ro.zygote]: [zygote64]
+[ro.zygote.disable_gl_preload]: [1]
+
+$ adb -s emulator-5554 shell "id; getenforce; uname -a; uname -m; getprop ro.product.cpu.abilist; getprop ro.product.cpu.abilist32; getprop ro.product.cpu.abilist64; getprop ro.vendor.product.cpu.abilist64"
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+Enforcing
+Linux localhost 6.6.50-android15-8-g8adecb593e9b-ab12525588 #1 SMP PREEMPT Fri Oct 18 23:59:20 UTC 2024 x86_64 Toybox
+x86_64
+abilist=x86_64,arm64-v8a
+abilist32=
+abilist64=x86_64,arm64-v8a
+vendor64=x86_64,arm64-v8a
+
+$ adb -s emulator-5554 shell pm list features (full raw)
+feature:reqGlEsVersion=0x30000
+feature:android.hardware.audio.output
+feature:android.hardware.biometrics.face
+feature:android.hardware.bluetooth
+feature:android.hardware.bluetooth_le
+feature:android.hardware.camera
+feature:android.hardware.camera.any
+feature:android.hardware.camera.autofocus
+feature:android.hardware.camera.capability.manual_post_processing
+feature:android.hardware.camera.capability.manual_sensor
+feature:android.hardware.camera.capability.raw
+feature:android.hardware.camera.concurrent
+feature:android.hardware.camera.flash
+feature:android.hardware.camera.front
+feature:android.hardware.camera.level.full
+feature:android.hardware.faketouch
+feature:android.hardware.fingerprint
+feature:android.hardware.hardware_keystore=300
+feature:android.hardware.identity_credential=202301
+feature:android.hardware.keystore.app_attest_key
+feature:android.hardware.location
+feature:android.hardware.location.gps
+feature:android.hardware.location.network
+feature:android.hardware.microphone
+feature:android.hardware.ram.normal
+feature:android.hardware.reboot_escrow
+feature:android.hardware.screen.landscape
+feature:android.hardware.screen.portrait
+feature:android.hardware.security.model.compatible
+feature:android.hardware.sensor.accelerometer
+feature:android.hardware.sensor.ambient_temperature
+feature:android.hardware.sensor.barometer
+feature:android.hardware.sensor.compass
+feature:android.hardware.sensor.gyroscope
+feature:android.hardware.sensor.light
+feature:android.hardware.sensor.proximity
+feature:android.hardware.sensor.relative_humidity
+feature:android.hardware.telephony
+feature:android.hardware.telephony.calling
+feature:android.hardware.telephony.data
+feature:android.hardware.telephony.gsm
+feature:android.hardware.telephony.ims
+feature:android.hardware.telephony.messaging
+feature:android.hardware.telephony.radio.access
+feature:android.hardware.telephony.subscription
+feature:android.hardware.touchscreen
+feature:android.hardware.touchscreen.multitouch
+feature:android.hardware.touchscreen.multitouch.distinct
+feature:android.hardware.touchscreen.multitouch.jazzhand
+feature:android.hardware.vulkan.compute
+feature:android.hardware.vulkan.level=1
+feature:android.hardware.vulkan.version=4206592
+feature:android.hardware.wifi
+feature:android.hardware.wifi.direct
+feature:android.hardware.wifi.passpoint
+feature:android.software.activities_on_secondary_displays
+feature:android.software.adoptable_storage
+feature:android.software.app_enumeration
+feature:android.software.app_widgets
+feature:android.software.autofill
+feature:android.software.backup
+feature:android.software.cant_save_state
+feature:android.software.companion_device_setup
+feature:android.software.controls
+feature:android.software.credentials
+feature:android.software.cts
+feature:android.software.device_admin
+feature:android.software.device_lock
+feature:android.software.erofs
+feature:android.software.file_based_encryption
+feature:android.software.home_screen
+feature:android.software.incremental_delivery=2
+feature:android.software.input_methods
+feature:android.software.ipsec_tunnel_migration
+feature:android.software.ipsec_tunnels
+feature:android.software.live_wallpaper
+feature:android.software.managed_users
+feature:android.software.midi
+feature:android.software.opengles.deqp.level=132645633
+feature:android.software.picture_in_picture
+feature:android.software.print
+feature:android.software.secure_lock_screen
+feature:android.software.securely_removes_users
+feature:android.software.telecom
+feature:android.software.verified_boot
+feature:android.software.virtualization_framework
+feature:android.software.voice_recognizers
+feature:android.software.vulkan.deqp.level=132645633
+feature:android.software.webview
+feature:android.software.window_magnification
+feature:com.google.android.apps.dialer.SUPPORTED
+feature:com.google.android.feature.EXCHANGE_6_2
+feature:com.google.android.feature.GOOGLE_BUILD
+feature:com.google.android.feature.GOOGLE_EXPERIENCE
+feature:com.google.android.feature.PERSONAL_SAFETY
+feature:com.google.android.feature.WELLBEING
+
+# Note: pm list features output above: check whether any feature mentions ABI/native bridge; feature list alone is not an ABI capability proof.

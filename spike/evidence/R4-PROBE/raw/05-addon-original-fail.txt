@@ -1,0 +1,29 @@
+﻿# R4 original T001 prebuilt addon.so required unchanged by arm64 Node (emulator-5554).
+# Captured from adb process stdout/stderr directly (no PowerShell ErrorRecord wrapper).
+$ adb -s emulator-5554 shell "
+/data/local/tmp/r4-probe/node-runner /data/local/tmp/r4-probe/addon-test.js; echo REMOTE_EXIT:$?
+"
+REMOTE_EXIT:1
+# adb stderr:
+node-runner: entering node::Start argc=2
+[logshim prio=6 tag=nodejs] node:internal/modules/cjs/loader:2087
+  return process.dlopen(module, path.toNamespacedPath(filename));
+                 ^
+
+Error: dlopen failed: cannot locate symbol "napi_create_function" referenced by "/data/local/tmp/r4-probe/hello-addon.node"...
+    at Module._extensions..node (node:internal/modules/cjs/loader:2087:18)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/data/local/tmp/r4-probe/addon-test.js:3:15)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32) {
+  code: 'ERR_DLOPEN_FAILED'
+}
+
+[logshim prio=6 tag=nodejs] 
+Node.js v24.22.3
+# adb-exit=0

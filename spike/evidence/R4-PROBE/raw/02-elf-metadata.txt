@@ -1,0 +1,43 @@
+﻿# R4 ELF metadata (host llvm-readelf/nm on the exact files used; original prebuilts are read-only).
+
+## Original T001 prebuilt hashes and sizes
+0cde2414d82e53822e93db7ed3f48f81797a4ae80d2039479294a786dd30519c  138701472 bytes  C:\LOCAL\DSHA\repo\engine\prebuilts\arm64-v8a\libnode.so
+486ceda94beaa0b3d5c0ff853f106e2d251afeed134506006fe1f006edc9142a  7056 bytes  C:\LOCAL\DSHA\repo\engine\tools\hello-addon\hello-addon.so
+
+## libnode.so ELF header / dynamic tags (filtered)
+$ llvm-readelf -h libnode.so | grep Class/Machine/Type
+Class:                             ELF64
+Data:                              2's complement, little endian
+OS/ABI:                            UNIX - System V
+Type:                              DYN (Shared object file)
+Machine:                           AArch64
+$ llvm-readelf -d libnode.so | grep NEEDED/SONAME
+0x0000000000000001 (NEEDED)       Shared library: [libc++_shared.so]
+0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+0x000000000000000e (SONAME)       Library soname: [libnode.so]
+$ llvm-readelf --dyn-syms --wide libnode.so | grep -E "UND.*(__android_log|@LIBC)" | head -n 8
+1: 0000000000000000     0 FUNC    GLOBAL DEFAULT   UND __cxa_finalize@LIBC
+2: 0000000000000000     0 FUNC    GLOBAL DEFAULT   UND __cxa_atexit@LIBC
+3: 0000000000000000     0 FUNC    GLOBAL DEFAULT   UND __register_atfork@LIBC
+7: 0000000000000000     0 FUNC    GLOBAL DEFAULT   UND memmove@LIBC
+11: 0000000000000000     0 FUNC    GLOBAL DEFAULT   UND abort@LIBC
+12: 0000000000000000     0 FUNC    GLOBAL DEFAULT   UND memcpy@LIBC
+14: 0000000000000000     0 FUNC    GLOBAL DEFAULT   UND snprintf@LIBC
+15: 0000000000000000     0 FUNC    GLOBAL DEFAULT   UND memcmp@LIBC
+$ llvm-readelf --dyn-syms --wide libnode.so | grep -E "napi_create_function$|napi_create_string_utf8$|napi_get_version$|napi_set_named_property$|node_module_register$|_ZN4node5StartEiPPc"
+3465: 0000000003c0c024   548 FUNC    GLOBAL DEFAULT    12 napi_set_named_property
+5494: 0000000003c0dedc   224 FUNC    GLOBAL DEFAULT    12 napi_create_string_utf8
+8994: 0000000003c15300    72 FUNC    GLOBAL DEFAULT    12 napi_get_version
+18472: 0000000003c31dc0   140 FUNC    GLOBAL DEFAULT    12 node_module_register
+28250: 0000000003c0a3a0   704 FUNC    GLOBAL DEFAULT    12 napi_create_function
+43039: 0000000003c2829c   844 FUNC    GLOBAL DEFAULT    12 _ZN4node5StartEiPPc
+$ llvm-readelf -r libnode.so | grep __android_log_print
+0000000006ab4828  0000003f00000402 R_AARCH64_JUMP_SLOT    0000000000000000 __android_log_print + 0
+
+## Original hello-addon.so (T001 prebuilt, unmodified)
+$ llvm-readelf -h hello-addon.so | grep Class/Machine/Type
+$ llvm-readelf -d hello-addon.so | grep NEEDED/SONAME
+$ llvm-readelf --dyn-syms --wide hello-addon.so | grep -E "napi_|hello|version"
+C:/Android/ndk/android-ndk-r30/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-readelf.exe: error: 'C:\LOCAL\DSHA\repo\engine\prebuilts\arm64-v8a\hello-addon\hello-addon.so': No such file or directory

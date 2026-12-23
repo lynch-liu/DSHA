@@ -1,0 +1,17 @@
+﻿# R4 Node/N-API runtime from emulator-5554 (scratch binaries under repo/out/r4-probe/bin; not distribution).
+# node-runner is a tiny arm64 PIE linked DT_NEEDED libnode.so, liblogshim.so, libc++_shared.so; calls node::Start(argc,argv).
+# liblogshim.so is an experiment-only 4.8KB logger shim supplying __android_log_print to libnode.so; original libnode.so bytes are unmodified.
+
+## A. node-runner --version
+$ adb -s emulator-5554 shell "/data/local/tmp/r4-probe/node-runner --version; echo REMOTE_EXIT:$?"
+node-runner: entering node::Start argc=2
+v24.22.3
+node-runner: node::Start returned rc=0
+REMOTE_EXIT:0
+
+## B. node-runner scripts/env.js (V8/JS/libuv/OS inspection)
+$ adb -s emulator-5554 shell "/data/local/tmp/r4-probe/node-runner /data/local/tmp/r4-probe/env.js; echo REMOTE_EXIT:$?"
+node-runner: entering node::Start argc=2
+{"version":"v24.22.3","arch":"arm64","platform":"android","osMachine":"x86_64","osRelease":"6.6.50-android15-8-g8adecb593e9b-ab12525588","osArch":"arm64","modulesAbi":"137","napi":"10","v8":"13.6.233.17-node.63","execPath":"/data/local/tmp/r4-probe/node-runner","uname":"x86_64"}
+node-runner: node::Start returned rc=0
+REMOTE_EXIT:0
