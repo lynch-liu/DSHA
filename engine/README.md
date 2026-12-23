@@ -21,6 +21,8 @@
 
 `prebuilts/` 供后续 Android 集成与 CI 取用。构建记录、工具链版本与 hello-addon
 对照证据在 [`spike/evidence/T001/`](../spike/evidence/T001/README.md)。
+**产物可得性三条通路代价账（重建 / 带外发布 / stripped+xz 入库，实测数字 + 提请推荐）**
+在 [`spike/evidence/T001-X64-REPRO/README.md`](../spike/evidence/T001-X64-REPRO/README.md) §7（t56提请，结论归队长与用户）。
 
 ### 一条命令重跑
 
