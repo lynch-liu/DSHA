@@ -1,5 +1,5 @@
 {
-    "generatedAt":  "2026-12-23T04:15:48.0740426Z",
+    "generatedAt":  "2026-12-23T04:22:23.5280282Z",
     "filesScanned":  351,
     "pathRefs":  {
                      "pseudo":  136,
@@ -1346,6 +1346,7 @@
                    {
                        "ref":  "deepseek-ai/dsh/lib/bin.js",
                        "sites":  [
+                                     "spike/evidence/S-1/apk-form/README.md:15",
                                      "spike/tools/assemble-engine-flat.py:246",
                                      "spike/tools/s1-apk-form/build/apk/assets/engine/bin/dsh.mjs:3"
                                  ]

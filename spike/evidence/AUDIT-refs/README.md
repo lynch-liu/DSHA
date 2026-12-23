@@ -163,7 +163,7 @@ Scanned files: 351; path refs: 473 (resolved-in-repo 229 / cross-tree 20 / pseud
 | `data/local/tmp/r4-runner/probes/node_modules/node-pty-android64-alias/lib/index.js` | spike/evidence/R4-RUNNER/raw/A5-node-pty.txt:16 |
 | `data/local/tmp/r4-runner/probes/node_modules/node-pty-android64-alias/lib/utils.js` | spike/evidence/R4-RUNNER/raw/A5-node-pty.txt:16 |
 | `data/user/0/com.dsh.s2emu/files/s2emu/node-script.js` | spike/evidence/S-2-EMU/02-loadlibrary-logcat.txt:11;spike/evidence/S-2-EMU/05c-webview-logcat.txt:15 |
-| `deepseek-ai/dsh/lib/bin.js` | spike/tools/assemble-engine-flat.py:246;spike/tools/s1-apk-form/build/apk/assets/engine/bin/dsh.mjs:3 |
+| `deepseek-ai/dsh/lib/bin.js` | spike/evidence/S-1/apk-form/README.md:15;spike/tools/assemble-engine-flat.py:246;spike/tools/s1-apk-form/build/apk/assets/engine/bin/dsh.mjs:3 |
 | `deepseek-ai/dsh-agent-preset/package.json` | files/bundles/dsh-mobile/cordis.patch.yml:196;files/bundles/dsh-mobile/cordis.patch.yml:309;files/bundles/dsh-mobile/cordis.patch.yml:496 |
 | `deepseek-ai/dsh-host-webserver/lib/index.js` | spike/evidence/S-1-recon-0.3.0-rc.4.md:36 |
 | `deepseek-ai/dsh-web-app/lib/index.js` | spike/evidence/S-1-recon-0.3.0-rc.4.md:34 |
