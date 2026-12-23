@@ -165,7 +165,25 @@ t31 重跑 audit.ps1 的数字与队长跑次（files=347/hex=141/fail=0）大�
 | （回溯）t28 期间 | all（含自身产物） | 339→347 | — | 111→141 | 0 | — | — | 18→19 | — | audit.ps1 40-hex 版 |
 | （回溯）t31 队长跑次 | all | 347 | — | 141 | 0 | — | — | 19 | — | audit.ps1 t21 加宽版 |
 | （回溯）t31 我方 12:22 | all | 351 | 473 | 527（repoChecked 503） | 1 | 24 | — | 80 (31) | 0 | audit.ps1 t23/t24 版 |
-| **t33 本轮 tracked** | **tracked（默认，git ls-files）** | **320** | **472** | **509** | **0** | **22** | **35** | **80 (31)** | **0** | audit.ps1 t33（param -All + negative 登记） |
-| **t33 本轮 all** | **all（-All 开关）** | **351** | **473** | **509** | **0** | **22** | **35** | **80 (31)** | **0** | 同上 |
+| **t33 本轮 tracked** | **tracked（默认，git ls-files）** | **320** | **472** | **509** ⚠️ | **0** | **22** | **35** | **80 (31)** | **0** | audit.ps1 t33（param -All + negative 登记） |
+| **t33 本轮 all** | **all（-All 开关）** | **351** | **473** | **509** ⚠️ | **0** | **22** | **35** | **80 (31)** | **0** | 同上 |
+| **t34 本轮 tracked** | **tracked（默认，git ls-files）** | **321** | **480** | **506** | **0** | **22** | **4** | **95 (35)** | **0** | audit.ps1 t34（表格列读取 + PASS 扣 negative + 安全栅） |
+
+⚠️ **t33 两行的「509」含未校验豁免位**：t34 修口前 `pass = repoChecked - fail` 把
+`type=negative` 的 35 行也算进 PASS——**那 35 个 `de29b4d` 位一次 `git cat-file` 都没跑**。
+修后 PASS=506：35 位退回实校（`de29b4d` 是真提交 ⇒ 全 PASS），negative=4（只剩真正登记的
+`02adc56`）。**等式：PASS + FAIL + nonRepo + negative = hex 总数（506+0+22+4 = 532）✓**，
+JSON 里以 `invariant` 字段固化。
+
+差值归因（t34 更正，t33 原归因「漂移来自在飞未跟踪件」**不准确**）：在飞四目录只贡献 refs
+差（472 vs 473）与 1 个文件；**hex 漂移的大头是审计件自身**——队长实测 tracked md 的 hex
+形状 token 共 **1371**：`AUDIT-refs/README.md` **685** + `board-snapshot-t31.md` **375** =
+**77%**（`BOARD-CHECK/README.md` 再 54）。**钉 tracked 只让计数稳定，不消除自引用膨胀**
+（报告件本身就是 tracked）；「稳定」≠「度量的是对外声称」。把「对外声称 / 审计自产物」分成
+两个面另卡实现，本轮不动扫描面。
 
 差值归因（141→527 的解释，t33 ①）：12:22 的 all 跑次比队长 11:0x 跑次多出的文件全部来自**未跟踪在飞目录**——`spike/evidence/S-1/apk-form/`、`spike/evidence/T103-INSTALL/`、`spike/tools/s1-apk-form/`、`spike/tools/t103-install/`（native1/host2 在飞件）。钉到 tracked 后（320 vs 351）：在飞 31 个文件对 hex/line 声称**零贡献**（它们以截图/数据为主），两组声称计数相同；refs 差 1、files 差 31。**今后跑次数字可比的前提 = 模式列必填。**
+
+> **t34 自纠**：上一段「漂移全部来自在飞未跟踪件」**归因不准确**——在飞件只贡献 refs 差
+> 与 1 个文件；hex 漂移的大头是审计件自身（`AUDIT-refs/README.md` 685 + `board-snapshot-t31.md`
+> 375 = 1371 个 tracked hex token 的 77%）。以 L178–183 更正段为准。
