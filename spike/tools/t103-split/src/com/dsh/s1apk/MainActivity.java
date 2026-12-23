@@ -15,6 +15,7 @@ import java.io.InputStream;
 import java.security.MessageDigest;
 import java.util.Locale;
 import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
 
 /**
@@ -75,8 +76,18 @@ public class MainActivity extends Activity {
 
     void extractAssetZip(String asset, File dest) throws Exception {
         dest.mkdirs();
-        try (InputStream in = getAssets().open(asset);
-             ZipInputStream zin = new ZipInputStream(in)) {
+        InputStream in;
+        try {
+            in = getAssets().open(asset);
+        } catch (java.io.FileNotFoundException missing) {
+            // t63: the t30-payload build (-SkipClosure) ships no closure-extra.zip;
+            // engine.zip already carries the full closure, so a missing extra
+            // asset is the t30 shape, not an error.
+            Log.i(TAG, "asset absent, skipping: " + asset);
+            return;
+        }
+        try (InputStream in2 = in;
+             ZipInputStream zin = new ZipInputStream(in2)) {
             ZipEntry e;
             byte[] buf = new byte[1 << 16];
             while ((e = zin.getNextEntry()) != null) {
@@ -108,6 +119,25 @@ public class MainActivity extends Activity {
         }
     }
 
+    // t63: pull the APK-bundled native libs out of the APK zip into files.
+    // extractNativeLibs=false leaves the .so entries inside the split APK
+    // (readable via ZipFile) without installing them; the bridge dlopens the
+    // extracted copies so libnode is never mapped from base.apk 闂?the
+    // x86_64 ndk_translation x APK-mmap combination t53 proved fatal.
+    void extractApkNativeLib(String entry, File dest) throws Exception {
+        dest.getParentFile().mkdirs();
+        try (ZipFile zf = new ZipFile(getApplicationInfo().sourceDir)) {
+            ZipEntry e = zf.getEntry(entry);
+            if (e == null) throw new Exception("apk entry missing: " + entry);
+            try (InputStream in = zf.getInputStream(e);
+                 FileOutputStream out = new FileOutputStream(dest)) {
+                byte[] buf = new byte[1 << 16];
+                int n;
+                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            }
+        }
+    }
+
     class EngineStarter implements Runnable {
         final String url;
         final WebView web;
@@ -133,6 +163,19 @@ public class MainActivity extends Activity {
                 // asset and extracts over the same root.
                 extractAssetZip(EXTRA_ASSET, engineRoot);
                 Log.i(TAG, "engine extracted: " + engineRoot);
+                // t63: stage the APK-bundled native libs as files and load
+                // libnode from the file mapping (t53-safe path).
+                String abi = android.os.Build.SUPPORTED_ABIS[0];
+                File nativeDir = new File(engineRoot, "native/" + abi);
+                extractApkNativeLib("lib/" + abi + "/libnode.so",
+                        new File(nativeDir, "libnode.so"));
+                extractApkNativeLib("lib/" + abi + "/libc++_shared.so",
+                        new File(nativeDir, "libc++_shared.so"));
+                if (EngineBridge.ensureLibnode(files.getAbsolutePath(), abi) != 0) {
+                    Log.e(TAG, "ensureLibnode failed");
+                    finishWithError(web, "native lib staging failed");
+                    return;
+                }
             } catch (Exception e) {
                 Log.e(TAG, "engine setup failed", e);
                 finishWithError(web, "engine setup failed: " + e);

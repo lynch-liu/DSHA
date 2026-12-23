@@ -1,0 +1,744 @@
+﻿--------- beginning of system
+12-24 04:43:19.818   610  3185 I ActivityManager: Force stopping com.dsh.s1apk appid=10243 user=0: from pid 28897
+12-24 04:43:19.820   610   656 D DisplayManagerService: Drop pending events for gone uid 10243
+12-24 04:43:19.821   610  3185 I ActivityManager: Killing 28691:com.dsh.s1apk/u0a243 (adj 0): stop com.dsh.s1apk due to from pid 28897
+--------- beginning of main
+12-24 04:43:19.822   610   785 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-24 04:43:19.822 28720 28720 I cr_ChildProcessService: Destroying ChildProcessService pid=28720
+12-24 04:43:19.823   610  3185 W ActivityTaskManager: Force removing ActivityRecord{1c4cc54 u0 com.dsh.s1apk/.MainActivity t375 f}}: app died, no saved state
+12-24 04:43:19.823   610   785 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-24 04:43:19.823   610   785 D InetDiagMessage: Destroyed live tcp sockets for uids={10243} in 2ms
+12-24 04:43:19.823   610   785 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-24 04:43:19.823   869   989 V WindowManagerShell: Transition requested (#1750): android.os.BinderProxy@3f29bc TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=375 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.dsh.s1apk/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.dsh.s1apk/com.dsh.s1apk.MainActivity} numActivities=0 lastActiveTime=25518747 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d043d45} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 1750 }
+12-24 04:43:19.824   610   785 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-24 04:43:19.824   610   785 D InetDiagMessage: Destroyed live tcp sockets for uids={20243} in 1ms
+12-24 04:43:19.824 28720 28720 I ocessService0:0: System.exit called, status: 0
+12-24 04:43:19.824 28720 28720 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-24 04:43:19.828   610  3185 I ActivityManager: Killing 28720:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a243i24 (adj 0): isolated not needed
+12-24 04:43:19.829   610  1125 I AppWidgetServiceImpl: startListening() 0
+12-24 04:43:19.832  1292  1292 D StatsLog: LAUNCHER_ONRESUME
+12-24 04:43:19.833   869   989 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=true, height=527
+12-24 04:43:19.833   610  3185 I AppsFilter: interaction: PackageSetting{538c3ff com.android.microdroid.empty_payload/10185} -> PackageSetting{ddd6e94 com.dsh.s1apk/10243} BLOCKED
+12-24 04:43:19.833   610  3185 I AppsFilter: interaction: PackageSetting{369e015 com.dsh.t26/10212} -> PackageSetting{ddd6e94 com.dsh.s1apk/10243} BLOCKED
+12-24 04:43:19.835  1292  1292 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=6}
+12-24 04:43:19.835   464   464 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-24 04:43:19.836  1292  1316 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-24 04:43:19.836   610  1479 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-24 04:43:19.841  1292  1680 D OneSearchSuggestProvider: 	... 8 more
+12-24 04:43:19.842  1292  1680 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=i1{delegate=f{logId=179, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=l2.Z@6e9af45
+12-24 04:43:19.846   610   813 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-24 04:43:19.846   610   813 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10243 package com.dsh.s1apk isStopped true
+12-24 04:43:19.846   979   979 I Zygote  : Process 28720 exited cleanly (0)
+12-24 04:43:19.847  1002  1002 D CarrierSvcBindHelper: onHandleForceStop: [com.dsh.s1apk]
+--------- beginning of kernel
+12-24 04:43:19.824     0     0 I binder  : undelivered transaction 3079139, process died.
+12-24 04:43:19.851  1441  1641 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-24 04:43:19.851  1441  1641 I AiAiEcho: EchoTargets: 
+12-24 04:43:19.851  1441  1641 I AiAiEcho: Filtered by AiAi flag check: 
+12-24 04:43:19.851  1441  1641 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-24 04:43:19.851  1441  1641 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-24 04:43:19.851  1441  1641 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-24 04:43:19.851  1441  1641 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-24 04:43:19.853  1292  1292 D BaseDepthController: setSurface:
+12-24 04:43:19.853  1292  1292 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-24 04:43:19.853  1292  1292 D BaseDepthController: 	mSurface: Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity)/@0x24ab797
+12-24 04:43:19.853   406   462 I netd    : tetherGetStats() -> {[]} <3.59ms>
+12-24 04:43:19.853   610   659 W ActivityTaskManager: Unable to send transaction to client proc com.dsh.s1apk: no app thread
+12-24 04:43:19.858  1002  1002 D CarrierSvcBindHelper: No carrier app for: 0
+12-24 04:43:19.863   610   656 D DisplayManagerService: Drop pending events for gone uid 99024
+12-24 04:43:19.863   610  1826 V ActivityManager: Got obituary of 28691:com.dsh.s1apk
+12-24 04:43:19.863   610   992 I WindowManager: WIN DEATH: Window{50e9b5b u0 com.dsh.s1apk/com.dsh.s1apk.MainActivity}
+12-24 04:43:19.864   610   995 I ImeTracker: com.dsh.s1apk:5eb2d2c1: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+12-24 04:43:19.864   610   995 I ImeTracker: com.dsh.s1apk:5eb2d2c1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 04:43:19.864   610   679 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu3/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-24 04:43:19.864   610   679 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu2/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-24 04:43:19.864   610   992 W InputManager-JNI: Input channel object '50e9b5b com.dsh.s1apk/com.dsh.s1apk.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 04:43:19.864   610   679 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu1/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-24 04:43:19.865   610   679 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-24 04:43:19.865   610   679 D KernelCpuUidUserSysTimeReader: Removing uids 10239-10239
+12-24 04:43:19.869 25647 25647 I A       : (REDACTED) Created gRPC endpoint for service %s
+12-24 04:43:19.871 25328 25328 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-24 04:43:19.871   610   672 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10243/pid_28691
+12-24 04:43:19.871   610   672 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_99024/pid_28720
+12-24 04:43:19.873   407   407 I Zygote  : Process 28691 exited due to signal 9 (Killed)
+12-24 04:43:19.878   610   658 W ActivityManager: setHasOverlayUi called on unknown pid: 28691
+12-24 04:43:19.893  1292  1292 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=279, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity }
+12-24 04:43:19.894  1292  1292 D SsBaseTemplateCard: No text view can be set up
+12-24 04:43:19.894  1292  1292 D SsBaseTemplateCard: Passed-in item info is null
+12-24 04:43:19.894  1292  1292 D SsBaseTemplateCard: Passed-in item info is null
+12-24 04:43:19.894  1292  1292 D SsBaseTemplateCard: Passed-in item info is null
+12-24 04:43:19.894  1292  1292 I SsBaseTemplateCard: Secondary card pane is null
+12-24 04:43:19.901   869  1072 V WindowManagerShell: onTransitionReady(transaction=2619930073191)
+12-24 04:43:19.907   869   989 V WindowManagerShell: onTransitionReady (#1750) android.os.BinderProxy@3f29bc: {id=1750 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@84d9866} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xdd74c9a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@25d27a7} m=CLOSE f=NONE leash=Surface(name=Task=375)/@0x71eb9cb sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{c2ded20 token=android.os.Binder@f629423})/@0x2b325a8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-24 04:43:19.908   869   989 V WindowManagerShell: Playing animation for (#1750) android.os.BinderProxy@3f29bc@0
+12-24 04:43:19.908   869   989 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@26319d8
+12-24 04:43:19.908   869   989 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@b220131
+12-24 04:43:19.908   869   989 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@6bda016
+12-24 04:43:19.908   869   989 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@c880d97
+12-24 04:43:19.908   869   989 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@3dbfb84
+12-24 04:43:19.908   869   989 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-24 04:43:19.908   869   989 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@7647f6d
+12-24 04:43:19.908   869   989 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@feba7a2
+12-24 04:43:19.908   869   989 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=1750 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@84d9866} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xdd74c9a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@25d27a7} m=CLOSE f=NONE leash=Surface(name=Task=375)/@0x71eb9cb sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{c2ded20 token=android.os.Binder@f629423})/@0x2b325a8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-24 04:43:19.908   869   989 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=undefined independent=true modes=[OPEN,TO_FRONT] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null},{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@fc66a99, appThread = android.app.IApplicationThread$Stub$Proxy@74c315e, debugName = OverlaySwipeBack }}
+12-24 04:43:19.908   869   989 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f2fd93f, appThread = android.app.IApplicationThread$Stub$Proxy@14ae20c, debugName = LauncherToDream }}
+12-24 04:43:19.908   869   989 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f0a1755, appThread = android.app.IApplicationThread$Stub$Proxy@b26056a, debugName = QuickstepLaunchHome }}
+12-24 04:43:19.909   869   989 D RemoteTransitionHandler: Found filterPair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f0a1755, appThread = android.app.IApplicationThread$Stub$Proxy@b26056a, debugName = QuickstepLaunchHome }}
+12-24 04:43:19.909   869   989 V WindowManagerShell:  Delegate animation for (#1750) to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f0a1755, appThread = android.app.IApplicationThread$Stub$Proxy@b26056a, debugName = QuickstepLaunchHome }
+12-24 04:43:19.915  1292  1292 D StateManager: createAtomicAnimation - fromState: Background, toState: Normal, partial trace:
+12-24 04:43:19.915  1292  1292 D StateManager: 	at com.android.quickstep.util.StaggeredWorkspaceAnim.prepareToAnimate(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:22)
+12-24 04:43:19.915  1292  1292 D StateManager: 	at com.android.quickstep.util.StaggeredWorkspaceAnim.<init>(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:4)
+12-24 04:43:19.915  1292  1292 D StateManager: 	at com.android.quickstep.util.StaggeredWorkspaceAnim.<init>(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:1)
+12-24 04:43:19.915   610   655 V WindowManager: Sent Transition (#1750) createdAt=12-24 04:43:19.823 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=375 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.dsh.s1apk/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.dsh.s1apk/com.dsh.s1apk.MainActivity} numActivities=0 lastActiveTime=25518747 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{211b1ab Task{404c7fd #375 type=standard A=10243:com.dsh.s1apk}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 1750 }
+12-24 04:43:19.916   610   655 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-24 04:43:19.916   610   655 V WindowManager:     info={id=1750 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-24 04:43:19.916   610   655 V WindowManager:         {WCT{RemoteToken{ffdbcd3 Task{3e0f32c #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x4e5c9f8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+12-24 04:43:19.916   610   655 V WindowManager:         {WCT{RemoteToken{211b1ab Task{404c7fd #375 type=standard A=10243:com.dsh.s1apk}}} m=CLOSE f=NONE leash=Surface(name=Task=375)/@0x1bdba25 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+12-24 04:43:19.916   610   655 V WindowManager:         {null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{c2ded20 token=android.os.Binder@f629423})/@0x9e4ac28 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}
+12-24 04:43:19.916   610   655 V WindowManager:     ]}
+12-24 04:43:19.931   869   989 V WindowManagerShell:  animated by com.android.wm.shell.transition.RemoteTransitionHandler@feba7a2
+12-24 04:43:19.931   610   969 W UserManagerService: Requested status bar icon for non-badged user 0
+12-24 04:43:19.933   610   750 I ImeTracker: com.google.android.apps.nexuslauncher:daecac52: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-24 04:43:19.933   610   750 I ImeTracker: com.google.android.apps.nexuslauncher:daecac52: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 04:43:19.940  1372  1372 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157 
+12-24 04:43:19.942  1372  1372 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-24 04:43:19.942  1372  1372 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-24 04:43:19.943  1372  1372 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-24 04:43:19.943   610   659 W ActivityTaskManager: Unable to send transaction to client proc com.dsh.s1apk: no app thread
+12-24 04:43:19.944  1372  1372 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-24 04:43:19.944   610   708 W PackageConfigPersister: App-specific configuration not found for packageName: com.google.android.apps.nexuslauncher and userId: 0
+12-24 04:43:19.958   406 28907 I resolv  : GetAddrInfoHandler::run: {101 262245 101 983141 10144 0}
+12-24 04:43:19.961   406 28909 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-24 04:43:19.961   406 28909 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77ff53815a60
+12-24 04:43:19.961   406 28909 I resolv  : doQuery: rcode=0, ancount=1, return value=48
+12-24 04:43:19.963   406 28908 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-24 04:43:19.963   406 28908 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77fdf38190d0
+12-24 04:43:19.963   406 28908 I resolv  : doQuery: rcode=0, ancount=1, return value=60
+12-24 04:43:19.980  1292  1541 D EGL_emulation: app_time_stats: avg=4086.57ms min=1.45ms max=93404.24ms count=23
+12-24 04:43:20.231   464   692 W VsyncModulator: setTransactionSchedule: Unexpected EarlyEnd
+12-24 04:43:20.374   913 28878 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-24 04:43:20.369     0     0 I logd    : logdr: UID=0 GID=0 PID=28910 b tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-24 04:43:20.520   869   989 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#1750) android.os.BinderProxy@3f29bc@0
+12-24 04:43:20.523   610   655 V WindowManager: Finish Transition (#1750): created at 12-24 04:43:19.823 collect-started=0.014ms request-sent=0.043ms started=5.415ms ready=74.525ms sent=77.212ms finished=698.69ms
+12-24 04:43:20.525   610   708 E IPCThreadState: Binder transaction failure. id: 3080102, BR_*: 29189, error: -22 (Invalid argument)
+12-24 04:43:20.525   610   708 W ActivityManager: pid 610 system sent binder code 7 with flags 1 to frozen apps and got error -32
+12-24 04:43:20.526   610   708 W WindowManager: Exception thrown during dispatchAppVisibility Window{50e9b5b u0 com.dsh.s1apk/com.dsh.s1apk.MainActivity EXITING}
+12-24 04:43:20.526   610   708 W WindowManager: android.os.DeadObjectException
+12-24 04:43:20.526   610   708 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-24 04:43:20.526   610   708 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+12-24 04:43:20.526   610   708 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:553)
+12-24 04:43:20.526   610   708 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3253)
+12-24 04:43:20.526   610   708 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1289)
+12-24 04:43:20.526   610   708 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:403)
+12-24 04:43:20.526   610   708 W WindowManager: 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:7166)
+12-24 04:43:20.526   610   708 W WindowManager: 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5881)
+12-24 04:43:20.526   610   708 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5823)
+12-24 04:43:20.526   610   708 W WindowManager: 	at com.android.server.wm.Transition.finishTransition(Transition.java:1286)
+12-24 04:43:20.526   610   708 W WindowManager: 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:937)
+12-24 04:43:20.526   610   708 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:494)
+12-24 04:43:20.526   610   708 W WindowManager: 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:289)
+12-24 04:43:20.526   610   708 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:204)
+12-24 04:43:20.526   610   708 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+12-24 04:43:20.526   610   708 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1444)
+12-24 04:43:20.526   610   708 W Process : Unable to open /proc/28691/status
+12-24 04:43:20.503     0     0 I binder  : 708:610 cannot find target node
+12-24 04:43:20.504     0     0 I binder  : 610:708 transaction async to 0:0 failed 3080102/29189/-22, size 64-0 line 3344
+12-24 04:43:20.536   869   989 V WindowManagerShell: Track 0 became idle
+12-24 04:43:20.536   869   989 V WindowManagerShell: All active transition animations finished
+12-24 04:43:20.559  1292  1292 I TopTaskTracker: onTaskRemoved: taskId=375
+12-24 04:43:20.559  1292  1292 I TopTaskTracker: onTaskRemoved: taskId=375
+12-24 04:43:20.561   610   995 W UserManagerService: Requested status bar icon for non-badged user 0
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed App frame:UNKNOWN: 76, 430570, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 76, 430570, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missing HWUI jank callback for vsyncId: 430570, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed App frame:UNKNOWN: 72, 430585, 53157822, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed App frame:UNKNOWN: 76, 430608, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 76, 430608, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missing HWUI jank callback for vsyncId: 430608, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed App frame:UNKNOWN: 76, 430637, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 76, 430637, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missing HWUI jank callback for vsyncId: 430637, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 68, 430652, 77517564, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed App frame:UNKNOWN: 76, 430675, 65521002, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 76, 430675, 65521002, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed App frame:UNKNOWN: 76, 430691, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 76, 430691, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missing HWUI jank callback for vsyncId: 430691, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed App frame:UNKNOWN: 72, 430706, 80077471, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed App frame:UNKNOWN: 88, 430729, 67818980, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 88, 430729, 67818980, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed App frame:UNKNOWN: 88, 430751, 51576138, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 88, 430751, 51576138, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 80, 430780, 34821114, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 80, 430788, 34835943, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 80, 430803, 30841766, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed App frame:UNKNOWN: 88, 430811, 38009650, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 88, 430811, 38009650, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 80, 430819, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missing HWUI jank callback for vsyncId: 430819, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 80, 430828, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missing HWUI jank callback for vsyncId: 430828, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed App frame:UNKNOWN: 72, 430836, 51399519, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed App frame:UNKNOWN: 88, 430844, 60056453, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 88, 430844, 60056453, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 80, 430852, 46047423, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 80, 430860, 31527123, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 80, 430868, 30141304, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 80, 430876, 30012220, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 80, 430884, 30224527, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 80, 430892, 30411329, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 80, 430900, 34979122, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.563  1292  1292 W FrameTracker: Missed SF frame:UNKNOWN: 80, 430908, 34802493, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-24 04:43:20.572  1292  1308 V PerfettoTrigger: Not triggering com.android.telemetry.interaction-jank-monitor-9 - not enough time since last trigger
+12-24 04:43:20.572   464   464 E BpTransactionCompletedListener: Failed to transact (-32)
+12-24 04:43:20.576   610   995 W UserManagerService: Requested status bar icon for non-badged user 0
+12-24 04:43:20.875   913 28878 D NetworkMonitor/101: PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception javax.net.ssl.SSLHandshakeException: connection closed
+12-24 04:43:20.877   913 28877 D NetworkMonitor/101: isCaptivePortal: isSuccessful()=false isPortal()=false RedirectUrl=null isPartialConnectivity()=true Time=5703ms
+12-24 04:43:20.880   610   785 D ConnectivityService: [101 WIFI] validation failed
+12-24 04:43:20.920   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:20.920   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:20.920   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:20.920   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:20.920   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:20.920  1485  2094 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[ffbd436e-cbf4]>Handler" thread_id=61 ]
+12-24 04:43:20.921  1485  1877 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=54 ]
+12-24 04:43:20.923  1084 22684 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-24 04:43:20.923  1084 22684 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-24 04:43:20.928  1485  2094 I BugleRcsEngine: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist() [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=61 ]
+12-24 04:43:21.157 25647 26063 E chromium: [1224/044321.157574:ERROR:ssl_client_socket_impl.cc(878)] handshake failed; returned -1, SSL error code 1, net_error -100
+12-24 04:43:21.665 25647 26063 E chromium: [1224/044321.665747:ERROR:ssl_client_socket_impl.cc(878)] handshake failed; returned -1, SSL error code 1, net_error -100
+12-24 04:43:21.907 25647 25698 W A       : CompleteServer request has failed and can't show offline suggestions.
+12-24 04:43:21.907 25647 25698 W A       : kotlinx.coroutines.dt: Timed out waiting for 2000 ms
+12-24 04:43:21.907 25647 25698 W A       : 	at kotlinx.coroutines.du.run(PG:42)
+12-24 04:43:21.907 25647 25698 W A       : 	at com.google.apps.tiktok.f.y.run(PG:3)
+12-24 04:43:21.907 25647 25698 W A       : 	at com.google.apps.tiktok.tracing.fl.run(PG:24)
+12-24 04:43:21.907 25647 25698 W A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-24 04:43:21.907 25647 25698 W A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-24 04:43:21.907 25647 25698 W A       : 	at com.google.common.n.c.c.run(PG:50)
+12-24 04:43:21.907 25647 25698 W A       : 	at com.google.android.libraries.k.e.run(PG:8)
+12-24 04:43:21.907 25647 25698 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-24 04:43:21.907 25647 25698 W A       : 	at com.google.android.libraries.k.d.b.run(PG:74)
+12-24 04:43:21.911  1292 28905 E OneSearchSuggestProvider: Unable to get suggestions from AGA
+12-24 04:43:21.911  1292 28905 E OneSearchSuggestProvider: io.grpc.StatusRuntimeException: CANCELLED
+12-24 04:43:21.911  1292 28905 E OneSearchSuggestProvider: 	at k3.e.a(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:77)
+12-24 04:43:21.911  1292 28905 E OneSearchSuggestProvider: 	at i3.l.b(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:43)
+12-24 04:43:21.911  1292 28905 E OneSearchSuggestProvider: 	at i3.l.a(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:27)
+12-24 04:43:21.911  1292 28905 E OneSearchSuggestProvider: 	at i3.z.run(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:7)
+12-24 04:43:21.911  1292 28905 E OneSearchSuggestProvider: 	at i3.m2.run(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:19)
+12-24 04:43:21.911  1292 28905 E OneSearchSuggestProvider: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 04:43:21.911  1292 28905 E OneSearchSuggestProvider: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 04:43:21.911  1292 28905 E OneSearchSuggestProvider: 	at java.lang.Thread.run(Thread.java:1012)
+12-24 04:43:21.913  1292  1292 D SearchTargetUtil: query= size=0
+12-24 04:43:22.213   610  3185 W ActivityTaskManager: callingPackage for (uid=0, pid=28915) has no WPC
+12-24 04:43:22.217   610  3185 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+12-24 04:43:22.217   610  3185 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+12-24 04:43:22.217   610  3185 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+12-24 04:43:22.218   610  3185 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10243, packageName = null, attributionTag = null, token = android.os.Binder@4fd38c1, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-24 04:43:22.218   610  3185 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+12-24 04:43:22.218   610  3185 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+12-24 04:43:22.228   610  3185 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.dsh.s1apk/.MainActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-24 04:43:22.228   869   989 V WindowManagerShell: Transition requested (#1751): android.os.BinderProxy@fb86ef9 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=376 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.dsh.s1apk/.MainActivity } baseActivity=ComponentInfo{com.dsh.s1apk/com.dsh.s1apk.MainActivity} topActivity=ComponentInfo{com.dsh.s1apk/com.dsh.s1apk.MainActivity} origActivity=null realActivity=ComponentInfo{com.dsh.s1apk/com.dsh.s1apk.MainActivity} numActivities=1 lastActiveTime=25614777 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@ed4e3e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{4d5649f com.dsh.s1apk.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 1751 }
+12-24 04:43:22.229  1292  1292 W SplitSelectStateCtor: Missing session instanceIds
+12-24 04:43:22.229  1292  1292 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-24 04:43:22.230   869  1050 D SplashScreenView: Build android.window.SplashScreenView{57e79ec V.E...... ......ID 0,0-0,0}
+12-24 04:43:22.230   869  1050 D SplashScreenView: Icon: view: android.widget.ImageView{88801b5 V.ED..... ......I. 0,0-0,0 #1020504 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@96c104a size: 420
+12-24 04:43:22.230   869  1050 D SplashScreenView: Branding: view: android.view.View{335abbb G.ED..... ......I. 0,0-0,0 #1020503 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-24 04:43:22.233   610   658 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10243, packageName = null, attributionTag = null, token = android.os.Binder@4fd38c1, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-24 04:43:22.233   610   708 I AppsFilter: interaction: PackageSetting{538c3ff com.android.microdroid.empty_payload/10185} -> PackageSetting{88f1851 com.dsh.s1apk/10243} BLOCKED
+12-24 04:43:22.233   610   708 I AppsFilter: interaction: PackageSetting{369e015 com.dsh.t26/10212} -> PackageSetting{88f1851 com.dsh.s1apk/10243} BLOCKED
+12-24 04:43:22.235   514  9766 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:22.239  1292  1292 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=376, baseIntent=Intent { flg=0x10000000 cmp=com.dsh.s1apk/.MainActivity }
+12-24 04:43:22.241   869   989 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=false, height=527
+12-24 04:43:22.252   464   464 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-24 04:43:22.252   610   813 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-24 04:43:22.252   610   813 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10243 package com.dsh.s1apk isStopped false
+12-24 04:43:22.256   610   995 D CoreBackPreview: Window{998d524 u0 Splash Screen com.dsh.s1apk}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@78fa4bc, mPriority=0, mIsAnimationCallback=false}
+12-24 04:43:22.256   407   407 D Zygote  : Forked child process 28918
+12-24 04:43:22.257   610   671 I ActivityManager: Start proc 28918:com.dsh.s1apk/u0a243 for next-top-activity {com.dsh.s1apk/com.dsh.s1apk.MainActivity}
+12-24 04:43:22.268 28918 28918 I com.dsh.s1apk: Late-enabling -Xcheck:jni
+12-24 04:43:22.281   406   462 I netd    : tetherGetStats() -> {[]} <10.12ms>
+12-24 04:43:22.312   610   655 V WindowManager: Sent Transition (#1751) createdAt=12-24 04:43:22.218 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=376 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.dsh.s1apk/.MainActivity } baseActivity=ComponentInfo{com.dsh.s1apk/com.dsh.s1apk.MainActivity} topActivity=ComponentInfo{com.dsh.s1apk/com.dsh.s1apk.MainActivity} origActivity=null realActivity=ComponentInfo{com.dsh.s1apk/com.dsh.s1apk.MainActivity} numActivities=1 lastActiveTime=25614777 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{3623b66 Task{85587ea #376 type=standard A=10243:com.dsh.s1apk}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{5d08ea7 com.dsh.s1apk.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 1751 }
+12-24 04:43:22.313   610   655 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-24 04:43:22.314  1292  1541 D EGL_emulation: app_time_stats: avg=78.94ms min=3.52ms max=1761.91ms count=29
+12-24 04:43:22.314   869  3617 V WindowManagerShell: onTransitionReady(transaction=2619930073226)
+12-24 04:43:22.314   610   655 V WindowManager:     info={id=1751 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-24 04:43:22.314   610   655 V WindowManager:         {WCT{RemoteToken{3623b66 Task{85587ea #376 type=standard A=10243:com.dsh.s1apk}}} m=OPEN f=NONE leash=Surface(name=Task=376)/@0xdd7bf9a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+12-24 04:43:22.314   610   655 V WindowManager:         {WCT{RemoteToken{ffdbcd3 Task{3e0f32c #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x4e5c9f8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}
+12-24 04:43:22.314   610   655 V WindowManager:     ]}
+12-24 04:43:22.316   869   989 V WindowManagerShell: onTransitionReady (#1751) android.os.BinderProxy@fb86ef9: {id=1751 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@70a361c} m=OPEN f=NONE leash=Surface(name=Task=376)/@0xb160869 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@17dc225} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x927c2ee sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+12-24 04:43:22.316   869   989 V WindowManagerShell: Playing animation for (#1751) android.os.BinderProxy@fb86ef9@0
+12-24 04:43:22.317   869   989 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@26319d8
+12-24 04:43:22.317   869   989 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@b220131
+12-24 04:43:22.317   869   989 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@6bda016
+12-24 04:43:22.317   869   989 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@c880d97
+12-24 04:43:22.317   869   989 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@3dbfb84
+12-24 04:43:22.317   869   989 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-24 04:43:22.317   869   989 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@7647f6d
+12-24 04:43:22.317   869   989 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@feba7a2
+12-24 04:43:22.317   869   989 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=1751 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@70a361c} m=OPEN f=NONE leash=Surface(name=Task=376)/@0xb160869 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@17dc225} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x927c2ee sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+12-24 04:43:22.317   869   989 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=undefined independent=true modes=[OPEN,TO_FRONT] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null},{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@fc66a99, appThread = android.app.IApplicationThread$Stub$Proxy@74c315e, debugName = OverlaySwipeBack }}
+12-24 04:43:22.317   869   989 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f2fd93f, appThread = android.app.IApplicationThread$Stub$Proxy@14ae20c, debugName = LauncherToDream }}
+12-24 04:43:22.317   869   989 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f0a1755, appThread = android.app.IApplicationThread$Stub$Proxy@b26056a, debugName = QuickstepLaunchHome }}
+12-24 04:43:22.317   869   989 V WindowManagerShell:  Delegate animation for (#1751) to null
+12-24 04:43:22.317   869   989 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@2b2f25
+12-24 04:43:22.317   869   989 V WindowManagerShell: start default transition animation, info = {id=1751 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@70a361c} m=OPEN f=NONE leash=Surface(name=Task=376)/@0xb160869 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@17dc225} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x927c2ee sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1}]}
+12-24 04:43:22.317   869   989 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@1511ffa animAttr=0x13 type=OPEN isEntrance=false
+12-24 04:43:22.317   869   989 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@ca4f9ab animAttr=0x12 type=OPEN isEntrance=true
+12-24 04:43:22.330   869   989 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@2b2f25
+12-24 04:43:22.330 28918 28918 I com.dsh.s1apk: Using CollectorTypeCMC GC.
+12-24 04:43:22.331 28918 28918 W com.dsh.s1apk: Unexpected CPU variant for x86: x86_64.
+12-24 04:43:22.331 28918 28918 W com.dsh.s1apk: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-24 04:43:22.335   610   995 W UserManagerService: Requested status bar icon for non-badged user 0
+12-24 04:43:22.336 25328 25336 I adbd    : jdwp connection from 28918
+12-24 04:43:22.342 28918 28918 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-24 04:43:22.372   869  1070 D EGL_emulation: app_time_stats: avg=17652.08ms min=17652.08ms max=17652.08ms count=1
+12-24 04:43:22.414 28918 28918 W ziparchive: Unable to open '/data/app/~~D8Wj6HNcnNCO7vgE44JClg==/com.dsh.s1apk-ngTquK8BpBD-AA9fLO2dOg==/base.dm': No such file or directory
+12-24 04:43:22.415 28918 28918 W ziparchive: Unable to open '/data/app/~~D8Wj6HNcnNCO7vgE44JClg==/com.dsh.s1apk-ngTquK8BpBD-AA9fLO2dOg==/base.dm': No such file or directory
+12-24 04:43:22.420 28918 28918 D nativeloader: Configuring clns-7 for other apk /data/app/~~D8Wj6HNcnNCO7vgE44JClg==/com.dsh.s1apk-ngTquK8BpBD-AA9fLO2dOg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~D8Wj6HNcnNCO7vgE44JClg==/com.dsh.s1apk-ngTquK8BpBD-AA9fLO2dOg==/lib/x86_64:/data/app/~~D8Wj6HNcnNCO7vgE44JClg==/com.dsh.s1apk-ngTquK8BpBD-AA9fLO2dOg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.dsh.s1apk
+12-24 04:43:22.433  1292  1541 D EGL_emulation: app_time_stats: avg=132.35ms min=1.74ms max=2029.04ms count=18
+12-24 04:43:22.447 28918 28918 V GraphicsEnvironment: Currently set values for:
+12-24 04:43:22.448 28918 28918 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-24 04:43:22.448 28918 28918 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-24 04:43:22.448 28918 28918 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-24 04:43:22.448 28918 28918 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-24 04:43:22.462   610   708 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ENABLE_FAKE_FOCUS
+12-24 04:43:22.574 28918 28918 I WebViewFactory: Loading com.google.android.webview version 124.0.6367.219 (code 636771938)
+12-24 04:43:22.585 28918 28918 V ResourcesManager: The following library key has been added: ResourcesKey{ mHash=b17e1b39 mResDir=null mSplitDirs=[] mOverlayDirs=[/product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk,/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk] mLibDirs=[/data/app/~~0k7VUFJf7Cm-Mj9xnXJE_g==/com.google.android.webview-YZmMiSoQ8z_MSmI16KPM_Q==/WebViewGoogle.apk,/data/app/~~kiHT6fjNZcm1Vf-BUjgRdQ==/com.google.android.trichromelibrary_636771938-JiU4EHW10CmUpQTimq5Nww==/TrichromeLibrary.apk,/system_ext/framework/androidx.window.extensions.jar] mDisplayId=0 mOverrideConfig=v35 mCompatInfo={420dpi always-compat} mLoaders=[]}
+12-24 04:43:22.589 28918 28918 W ziparchive: Unable to open '/data/app/~~kiHT6fjNZcm1Vf-BUjgRdQ==/com.google.android.trichromelibrary_636771938-JiU4EHW10CmUpQTimq5Nww==/TrichromeLibrary.dm': No such file or directory
+12-24 04:43:22.589 28918 28918 W ziparchive: Unable to open '/data/app/~~kiHT6fjNZcm1Vf-BUjgRdQ==/com.google.android.trichromelibrary_636771938-JiU4EHW10CmUpQTimq5Nww==/TrichromeLibrary.dm': No such file or directory
+12-24 04:43:22.589 28918 28918 W com.dsh.s1apk: Entry not found
+12-24 04:43:22.591 28918 28918 D nativeloader: Configuring clns-8 for other apk /data/app/~~kiHT6fjNZcm1Vf-BUjgRdQ==/com.google.android.trichromelibrary_636771938-JiU4EHW10CmUpQTimq5Nww==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~0k7VUFJf7Cm-Mj9xnXJE_g==/com.google.android.webview-YZmMiSoQ8z_MSmI16KPM_Q==/lib/x86_64:/data/app/~~0k7VUFJf7Cm-Mj9xnXJE_g==/com.google.android.webview-YZmMiSoQ8z_MSmI16KPM_Q==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~kiHT6fjNZcm1Vf-BUjgRdQ==/com.google.android.trichromelibrary_636771938-JiU4EHW10CmUpQTimq5Nww==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 04:43:22.604 28918 28918 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-24 04:43:22.632   869  1044 W Looper  : Slow dispatch took 30ms wmshell.anim h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@2829d1a m=0
+12-24 04:43:22.635 28918 28918 D nativeloader: Configuring clns-9 for other apk /data/app/~~0k7VUFJf7Cm-Mj9xnXJE_g==/com.google.android.webview-YZmMiSoQ8z_MSmI16KPM_Q==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~0k7VUFJf7Cm-Mj9xnXJE_g==/com.google.android.webview-YZmMiSoQ8z_MSmI16KPM_Q==/lib/x86_64:/data/app/~~0k7VUFJf7Cm-Mj9xnXJE_g==/com.google.android.webview-YZmMiSoQ8z_MSmI16KPM_Q==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~kiHT6fjNZcm1Vf-BUjgRdQ==/com.google.android.trichromelibrary_636771938-JiU4EHW10CmUpQTimq5Nww==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 04:43:22.635   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{9ea81b4 com.android.cts.priv.ctsshim/10207} BLOCKED
+12-24 04:43:22.635   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{19641dd com.google.android.youtube/10167} BLOCKED
+12-24 04:43:22.635   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{3e8d278 com.android.internal.display.cutout.emulation.corner/10003} BLOCKED
+12-24 04:43:22.635   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{b125d51 com.android.internal.display.cutout.emulation.double/10082} BLOCKED
+12-24 04:43:22.635   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{2f99152 com.google.android.googlequicksearchbox/10144} BLOCKED
+12-24 04:43:22.635   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{5f60c23 com.google.android.onetimeinitializer/10128} BLOCKED
+12-24 04:43:22.635   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{7880520 com.google.android.ext.shared/10117} BLOCKED
+12-24 04:43:22.635   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{d3a1ed9 com.android.virtualmachine.res/10184} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{63a9b42 com.android.managedprovisioning.auto_generated_rro_product__/10023} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{94e6753 com.android.carrierconfig.auto_generated_rro_vendor__/10088} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{bfb709e com.google.android.server.deviceconfig.resources/10205} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{7b26589 com.android.systemui.emulation.pixel_3_xl/10043} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{2db298e com.android.systemui.emulation.pixel_4_xl/10068} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{fce25af com.android.systemui.emulation.pixel_fold/10022} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{e9b8dbc com.android.providers.telephony.auto_generated_characteristics_rro/10018} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{8d2d145 com.android.simappdialog.auto_generated_rro_product__/10013} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{e93477f com.android.htmlviewer/10116} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{fb8534c com.google.android.health.connect.backuprestore/10189} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{471c9a8 com.android.systemui.auto_generated_rro_product__/10041} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{3a4cf95 com.google.android.apps.messaging/10140} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{6a9f8aa com.google.android.soundpicker/10164} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{2971ba7 com.google.android.marvin.talkbackoverlay/10085} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{d9edc9b com.google.android.configupdater/10135} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{826e3fd com.android.internal.emulation.pixel_3a_xl/10025} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{4b458f2 com.android.internal.emulation.pixel_6_pro/10067} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{10fcb43 com.android.internal.emulation.pixel_7_pro/10074} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{c7a25c0 com.android.internal.emulation.pixel_8_pro/10050} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{a02c2f9 com.android.internal.emulation.pixel_9_pro/10019} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{2b123e com.android.internal.emulation.pixel_3a/10009} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{bd9d89f com.android.internal.emulation.pixel_4a/10046} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{5bbddec com.android.internal.emulation.pixel_6a/10078} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{f2395b5 com.android.internal.emulation.pixel_7a/10073} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{8c2144a com.android.internal.emulation.pixel_8a/10008} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{80d5fbb com.google.android.overlay.googlewebview/10049} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{ebd5838 com.google.android.apps.safetyhub/10129} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{369e015 com.dsh.t26/10212} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{acfd011 com.google.android.hotspot2.osulogin/10198} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{a06f576 com.android.simappdialog/10120} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{a283c97 com.android.internal.display.cutout.emulation.hole/10052} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{961fe84 com.android.internal.display.cutout.emulation.tall/10006} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{85dc66d com.android.internal.systemui.navbar.threebutton/10064} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{304a777 com.android.camera2/10156} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{6aa0b33 com.android.internal.ranchu.commonoverlay/10054} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{2427ef0 com.android.systemui.auto_generated_rro_vendor__/10089} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{10bbfe4 com.google.android.deskclock/10148} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{55e86ee com.android.internal.systemui.navbar.twobutton/10004} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{4d05c4d com.google.android.as/10137} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{964f302 com.google.android.gm/10163} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{7924413 com.android.compos.payload/10206} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{43023fa com.android.systemui.emulation.pixel_3/10033} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{d1adab com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{9733c08 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{88b2fa1 com.android.systemui.emulation.pixel_6/10038} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{34c85c6 com.android.systemui.emulation.pixel_7/10036} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{57b7987 com.android.systemui.emulation.pixel_8/10055} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{a0410b4 com.android.systemui.emulation.pixel_9/10035} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{3b6f650 com.android.printspooler/10126} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{b7b3852 com.google.android.connectivity.resources.goldfish.overlay/10086} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{5d37049 com.android.dreams.basic/10113} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{12b8420 com.google.android.networkstack.tethering.emulator/10032} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{28931d9 com.android.providers.settings.auto_generated_rro_product__/10080} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{8b33d4e com.google.android.as.oss/10130} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{9530e6f com.example.r4armprobe/10210} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{994c24c com.android.traceur.auto_generated_rro_product__/10031} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{a521295 com.android.internal.emulation.pixel_9_pro_fold/10056} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{f9d277c com.google.android.devicelockcontroller/10201} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{dd9c805 com.google.android.dialer/10131} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{b71b738 com.android.internal.emulation.pixel_3/10016} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{28e4311 com.android.internal.emulation.pixel_4/10058} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{f27ec76 com.android.internal.emulation.pixel_5/10061} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{74fd277 com.android.internal.emulation.pixel_6/10028} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{e270ee4 com.android.internal.emulation.pixel_7/10017} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{582ff4d com.android.internal.emulation.pixel_8/10030} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{51e5a02 com.android.internal.emulation.pixel_9/10059} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{989e05a com.google.android.captiveportallogin/10119} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{8b83550 android.auto_generated_characteristics_rro/10053} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{1ac228b com.google.android.appsearch.apk/10194} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{b533f68 com.android.musicfx/10094} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{233df81 com.google.android.apps.docs/10162} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{2e833e6 com.google.android.apps.maps/10150} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{cf5a826 com.google.android.markup/10152} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{1385c67 com.google.android.rkpdapp/10200} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{fd0ea14 com.google.android.contacts/10158} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{d1f5d8b com.android.server.telecom.auto_generated_rro_product__/10042} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{95d5e68 com.android.phone.auto_generated_characteristics_rro/10021} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{bf51281 com.google.android.overlay.googleconfig/10079} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{2bdf2bd com.android.chrome/10145} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{244767 com.android.bips.auto_generated_rro_product__/10048} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{60420b2 com.google.android.apps.customization.pixel/10149} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{d645803 com.google.android.tag/10099} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{26547b2 com.google.android.overlay.permissioncontroller/10060} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{bdc9380 com.google.android.partnersetup/10132} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{6dbfdb9 com.google.android.apps.wallpaper.nexus/10159} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{90f95fe com.google.android.apps.nexuslauncher/10180} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{7dc2cfe com.android.theme.font.notoserifsource/10047} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{bca715f com.google.android.safetycenter.resources/10202} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{4f756ac com.android.internal.display.cutout.emulation.waterfall/10029} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{ec07f75 com.android.internal.systemui.navbar.transparent/10069} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{23767ac com.google.android.connectivity.resources/10191} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{f86bf7b com.android.providers.contacts.auto_generated_rro_product__/10010} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{e35bc75 com.google.android.feedback/10173} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{3cb140a com.google.android.printservice.recommendation/10121} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{74ec47b com.google.android.apps.photos/10168} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{597301a com.google.android.calendar/10161} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{e895298 com.google.android.documentsui/10096} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{bfbcf44 com.android.systemui.emulation.pixel_3a_xl/10081} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{5f6282d com.android.systemui.emulation.pixel_6_pro/10040} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{9db0162 com.android.systemui.emulation.pixel_7_pro/10063} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{77a2f3 com.android.systemui.emulation.pixel_8_pro/10075} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{1889bb0 com.android.systemui.emulation.pixel_9_pro/10024} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{ba1a29 com.android.carrierconfig.auto_generated_rro_product__/10007} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{7ebd1ae com.android.devicediagnostics.auto_generated_rro_product__/10065} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{132aaf1 com.android.providers.partnerbookmarks/10114} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{a0e66d6 com.android.wallpaper.livepicker/10097} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{b12fe5 com.android.providers.telephony.auto_generated_rro_product__/10034} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{8275aba com.android.phone.auto_generated_rro_vendor__/10090} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{afb2d57 com.android.imsserviceentitlement/10138} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{64830c8 com.android.internal.emulation.pixel_9_pro_xl/10012} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{d0d0044 com.google.android.healthconnect.controller/10188} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{3606886 com.android.internal.emulation.pixel_2_xl/10000} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{d898547 com.android.internal.emulation.pixel_3_xl/10083} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{6139174 com.android.internal.emulation.pixel_4_xl/10039} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{5e769d com.android.internal.emulation.pixel_fold/10015} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{d36052d com.dsh.s2emu/10211} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{3621a62 com.android.bookmarkprovider/10112} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{39250e0 com.google.android.overlay.pixelconfigcommon/10005} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{730df99 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10044} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{d46025e com.android.systemui.emulation.pixel_3a/10077} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{e3bd63f com.android.systemui.emulation.pixel_4a/10045} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{e7b9b0c com.android.systemui.emulation.pixel_6a/10076} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{b26dc55 com.android.systemui.emulation.pixel_7a/10084} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{56be66a com.android.systemui.emulation.pixel_8a/10072} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{e9b47f3 com.google.android.settings.intelligence/10139} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{7c8c37a com.google.android.projection.gearhead/10134} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{fbdcb0 com.google.android.uwb.resources/10196} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{666972b com.android.cts.ctsshim/10208} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{89ac729 com.dsh.s1host/10209} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{54b7aae com.google.android.wifi.resources/10197} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{118704f com.google.android.wifi.dialog/10199} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{5ba13dc com.android.wallpaper/10177} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{538c3ff com.android.microdroid.empty_payload/10185} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{a6face5 com.google.android.apps.wallpaper/10175} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{65893ba com.google.android.odad/10133} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{1d996d3 com.android.settings.auto_generated_rro_product__/10062} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{fcbb210 com.android.systemui.emulation.pixel_9_pro_xl/10027} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{25be109 com.android.companiondevicemanager.auto_generated_characteristics_rro/10057} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{5a5bf0e com.android.internal.systemui.navbar.gestural/10014} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{c95c26b com.google.android.apps.youtube.music/10157} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{6c291c8 com.android.bluetoothmidiservice/10115} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{75884c5 com.android.storagemanager.auto_generated_rro_product__/10020} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{1f33261 com.google.android.cellbroadcastreceiver/10190} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{5b30d4b com.android.phone.auto_generated_rro_product__/10011} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{e4bb328 com.android.systemui.emulation.pixel_9_pro_fold/10026} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{fc1a841 android.auto_generated_rro_product__/10001} BLOCKED
+12-24 04:43:22.636   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{5ec3186 com.google.android.inputmethod.latin/10154} BLOCKED
+12-24 04:43:22.637   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{4a33327 android.auto_generated_rro_vendor__/10087} BLOCKED
+12-24 04:43:22.637   610   708 I AppsFilter: interaction: PackageSetting{88f1851 com.dsh.s1apk/10243} -> PackageSetting{4c1a47 com.google.android.apps.restore/10136} BLOCKED
+12-24 04:43:22.689   869   989 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#1751) android.os.BinderProxy@fb86ef9@0
+12-24 04:43:22.695   610   655 V WindowManager: Finish Transition (#1751): created at 12-24 04:43:22.218 collect-started=0.764ms request-sent=8.574ms started=21.002ms ready=90.282ms sent=91.129ms finished=475.81ms
+12-24 04:43:22.700  1292  1292 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-24 04:43:22.711   869   989 V WindowManagerShell: Track 0 became idle
+12-24 04:43:22.712   869   989 V WindowManagerShell: All active transition animations finished
+12-24 04:43:22.716   610   708 W UserManagerService: Requested status bar icon for non-badged user 0
+12-24 04:43:22.718   610   708 W UserManagerService: Requested status bar icon for non-badged user 0
+12-24 04:43:22.732  1292  1292 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+12-24 04:43:22.842 28918 28918 I cr_WVCFactoryProvider: Loaded version=124.0.6367.219 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-24 04:43:22.883 28918 28918 D nativeloader: Load /data/app/~~kiHT6fjNZcm1Vf-BUjgRdQ==/com.google.android.trichromelibrary_636771938-JiU4EHW10CmUpQTimq5Nww==/TrichromeLibrary.apk!/lib/x86_64/libmonochrome_64.so using ns clns-9 from class loader (caller=/data/app/~~0k7VUFJf7Cm-Mj9xnXJE_g==/com.google.android.webview-YZmMiSoQ8z_MSmI16KPM_Q==/WebViewGoogle.apk): ok
+12-24 04:43:22.885 28918 28918 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~0k7VUFJf7Cm-Mj9xnXJE_g==/com.google.android.webview-YZmMiSoQ8z_MSmI16KPM_Q==/WebViewGoogle.apk): ok
+12-24 04:43:22.900 28918 28941 I chromium: [1224/044322.900140:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-24 04:43:22.901 28918 28941 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.dsh.s1apk/app_webview/variations_seed_new"
+12-24 04:43:22.919 28918 28918 I cr_LibraryLoader: Successfully loaded native library
+12-24 04:43:22.920 28918 28918 I cr_CachingUmaRecorder: Flushed 6 samples from 6 histograms, 0 samples were dropped.
+12-24 04:43:22.928 28918 28918 I cr_VariationsUtils: Loaded seed with age 23118s
+12-24 04:43:22.932 28918 28918 I cr_CombinedPProvider: #registerProvider() provider:WV.V7@d4d0327 isPolicyCacheEnabled:false policyProvidersSize:0
+12-24 04:43:22.935 28918 28918 I cr_PolicyProvider: #setManagerAndSource() 0
+12-24 04:43:22.957   610   995 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 99025, packageName = null, attributionTag = null, token = android.os.Binder@4fd38c1, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-24 04:43:22.962 28918 28918 I cr_CombinedPProvider: #linkNativeInternal() 1
+12-24 04:43:22.962   979   979 D Zygote  : Forked child process 28945
+12-24 04:43:22.965 28918 28918 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-24 04:43:22.968 28918 28918 I cr_PolicyProvider: #notifySettingsAvailable() 0
+12-24 04:43:22.968 28918 28918 I cr_CombinedPProvider: #onSettingsAvailable() 0
+12-24 04:43:22.968 28918 28918 I cr_CombinedPProvider: #flushPolicies()
+12-24 04:43:22.972 28945 28945 I ocessService0:0: Using CollectorTypeCMC GC.
+12-24 04:43:22.973 28945 28945 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+12-24 04:43:22.973 28945 28945 W ocessService0:0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-24 04:43:22.982 28945 28945 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+12-24 04:43:22.988 28945 28945 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-24 04:43:22.996   610   995 D ActivityManager: sync unfroze 21413 com.google.android.gms for 6
+12-24 04:43:22.999   610   995 W ProcessStats: Tracking association SourceState{6e14308 com.dsh.s1apk/10243 BTop #19548} whose proc state 2 is better than process ProcessState{8e39e72 com.google.android.gms/10143 pkg=com.google.android.gms} proc state 14 (1 skipped)
+12-24 04:43:23.003   610   995 I ActivityManager: Start proc 28945:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i25 for  {com.dsh.s1apk/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 04:43:23.013 28945 28945 D CompatChangeReporter: Compat change id reported: 242716250; UID 99025; state: ENABLED
+12-24 04:43:23.018 21413 21413 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.safetynet.service.START pkg=com.google.android.gms }
+12-24 04:43:23.018 21413 21413 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.safetynet.service.START pkg=com.google.android.gms }
+12-24 04:43:23.020 28945 28945 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-24 04:43:22.999     0     0 W servicemanager: Isolated app with UID 99025 requested 'network_management', but the service is not allowed for isolated apps.
+12-24 04:43:23.031 28918 28956 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-24 04:43:23.006     0     0 W servicemanager: Isolated app with UID 99025 requested 'connectivity', but the service is not allowed for isolated apps.
+12-24 04:43:23.032 28945 28945 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-24 04:43:23.032 28945 28945 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 04:43:23.040 28945 28945 I cr_ChildProcessService: Creating new ChildProcessService pid=28945
+12-24 04:43:23.017     0     0 W servicemanager: Isolated app with UID 99025 requested 'content_capture', but the service is not allowed for isolated apps.
+12-24 04:43:23.064   610  3185 D ActivityManager: sync unfroze 3110 com.google.android.webview:webview_service for 6
+12-24 04:43:23.140 28918 28918 W HWUI    : Unknown dataspace 0
+12-24 04:43:23.163   610  3185 D CoreBackPreview: Window{a4080bd u0 com.dsh.s1apk/com.dsh.s1apk.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@91b6bfe, mPriority=0, mIsAnimationCallback=false}
+12-24 04:43:23.180 28918 28934 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-24 04:43:23.184 28918 28934 I EGL_emulation: Opening libGLESv2_emulation.so
+12-24 04:43:23.202 28918 28934 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-24 04:43:23.213     0     0 I servicemanager: Caller(pid=28918,uid=10243,sid=u:r:untrusted_app:s0:c243,c256,c512,c768) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 04:43:23.236   185   185 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 04:43:23.236 28918 28934 I Gralloc4: mapper 4.x is not supported
+12-24 04:43:23.393   610   655 W ziparchive: Unable to open '/data/app/~~D8Wj6HNcnNCO7vgE44JClg==/com.dsh.s1apk-ngTquK8BpBD-AA9fLO2dOg==/base.dm': No such file or directory
+12-24 04:43:23.394   610   655 I ActivityTaskManager: Displayed com.dsh.s1apk/.MainActivity for user 0: +1s180ms
+12-24 04:43:23.412   406   462 I netd    : tetherGetStats() -> {[]} <0.30ms>
+12-24 04:43:23.424  1292  1292 D BaseDepthController: setSurface:
+12-24 04:43:23.424  1292  1292 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-24 04:43:23.424  1292  1292 D BaseDepthController: 	mSurface: null
+12-24 04:43:23.425  1292  1292 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+12-24 04:43:23.428  1292  1292 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+12-24 04:43:23.428  1292  1292 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:4)
+12-24 04:43:23.428  1292  1292 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:1)
+12-24 04:43:23.428  1292  1292 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:34)
+12-24 04:43:23.429  1292  1292 D StatsLog: LAUNCHER_ONSTOP
+12-24 04:43:23.436   610  3185 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-24 04:43:23.440  1292  1680 D OneSearchSuggestProvider: Shut down the binder channel
+12-24 04:43:23.441  1292  1292 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-24 04:43:23.442  1292  2251 I IPCThreadState: oneway function results for code 2 on binder at 0x72607b525f30 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-24 04:43:23.463   610   750 I ImeTracker: com.dsh.s1apk:8d18e049: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-24 04:43:23.483   610   750 I ImeTracker: com.dsh.s1apk:8d18e049: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 04:43:23.507  1372  1372 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157 
+12-24 04:43:23.509  1372  1372 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-24 04:43:23.525  1372  1372 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.dsh.s1apk, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-24 04:43:23.528  1372  1372 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-24 04:43:23.528  1372  1372 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-24 04:43:23.529   610  3185 W PackageConfigPersister: App-specific configuration not found for packageName: com.dsh.s1apk and userId: 0
+12-24 04:43:23.784   514   582 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:23.795   869  1049 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@35c1a84
+12-24 04:43:23.800   610  3185 W InputManager-JNI: Input channel object '998d524 Splash Screen com.dsh.s1apk (client)' was disposed without first being removed with the input manager!
+12-24 04:43:23.803   610   995 D CoreBackPreview: Window{998d524 u0 Splash Screen com.dsh.s1apk EXITING}: Setting back callback null
+12-24 04:43:23.845   869  1049 W FrameTracker: Missed App frame:UNKNOWN: 10, 431486, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.845   869  1049 W FrameTracker: Missed SF frame:UNKNOWN: 10, 431486, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.845   869  1049 W FrameTracker: Missing HWUI jank callback for vsyncId: 431486, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.845   869  1049 W FrameTracker: Missed App frame:UNKNOWN: 88, 431501, 41366519, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.845   869  1049 W FrameTracker: Missed SF frame:UNKNOWN: 88, 431501, 41366519, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.845   869  1049 W FrameTracker: Missed App frame:UNKNOWN: 88, 431516, 50532463, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.845   869  1049 W FrameTracker: Missed SF frame:UNKNOWN: 88, 431516, 50532463, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.845   869  1049 W FrameTracker: Missed SF frame:UNKNOWN: 66, 431524, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.845   869  1049 W FrameTracker: Missing HWUI jank callback for vsyncId: 431524, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.845   869  1049 W FrameTracker: Missed App frame:UNKNOWN: 74, 431546, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.845   869  1049 W FrameTracker: Missed SF frame:UNKNOWN: 74, 431546, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.845   869  1049 W FrameTracker: Missing HWUI jank callback for vsyncId: 431546, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.845   869  1049 W FrameTracker: Missed App frame:UNKNOWN: 88, 431554, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.845   869  1049 W FrameTracker: Missed SF frame:UNKNOWN: 88, 431554, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missing HWUI jank callback for vsyncId: 431554, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missed SF frame:UNKNOWN: 66, 431601, 42409288, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missed App frame:UNKNOWN: 74, 431608, 53243291, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missed SF frame:UNKNOWN: 74, 431608, 53243291, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missed App frame:UNKNOWN: 88, 431616, 54987540, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missed SF frame:UNKNOWN: 88, 431616, 54987540, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missed SF frame:UNKNOWN: 66, 431624, 67876887, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missed App frame:UNKNOWN: 88, 431632, 68126036, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missed SF frame:UNKNOWN: 88, 431632, 68126036, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missed SF frame:UNKNOWN: 66, 431640, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missing HWUI jank callback for vsyncId: 431640, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missed App frame:UNKNOWN: 74, 431649, 39854345, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missed SF frame:UNKNOWN: 74, 431649, 39854345, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missed App frame:UNKNOWN: 88, 431657, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missed SF frame:UNKNOWN: 88, 431657, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1049 W FrameTracker: Missing HWUI jank callback for vsyncId: 431657, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-24 04:43:23.847   869  1042 V PerfettoTrigger: Not triggering com.android.telemetry.interaction-jank-monitor-39 - not enough time since last trigger
+12-24 04:43:23.933  1084  2052 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-24 04:43:23.934  1084  2052 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-24 04:43:23.935  1485  1877 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=54 ]
+12-24 04:43:23.936  1485  2094 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[ffbd436e-cbf4]>Handler" thread_id=61 ]
+12-24 04:43:23.940   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:23.940   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:23.943   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:23.957  1485  2094 I BugleRcsEngine: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist() [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=61 ]
+12-24 04:43:24.002   869  1070 D EGL_emulation: app_time_stats: avg=178.42ms min=10.34ms max=1438.91ms count=9
+12-24 04:43:24.549   610  1509 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-24 04:43:24.701 28918 28923 I com.dsh.s1apk: Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
+12-24 04:43:24.775 28918 28934 D EGL_emulation: app_time_stats: avg=461.96ms min=29.51ms max=1292.10ms count=3
+12-24 04:43:26.954   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:26.954   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:26.956  1485  2094 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[ffbd436e-cbf4]>Handler" thread_id=61 ]
+12-24 04:43:26.958   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:26.958  1485  2094 I BugleRcsEngine: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist() [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=61 ]
+12-24 04:43:26.963  1485  1877 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=54 ]
+12-24 04:43:26.969  1084  2052 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-24 04:43:26.969  1084  2052 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-24 04:43:28.408   610   785 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-24 04:43:28.409   610   785 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-24 04:43:28.409   610   785 D InetDiagMessage: Destroyed live tcp sockets for uids={10151} in 1ms
+12-24 04:43:28.409   610   785 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-24 04:43:28.411   610   785 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-24 04:43:28.411   610   785 D InetDiagMessage: Destroyed live tcp sockets for uids={20151} in 2ms
+12-24 04:43:28.882   913 28988 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-24 04:43:28.882   913 28989 D TrafficStats: tagSocket(121) with statsTag=0xffffff81, statsUid=-1
+12-24 04:43:28.887   913 28988 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-24 04:43:28.887   913 28989 D TrafficStats: tagSocket(121) with statsTag=0xffffff81, statsUid=-1
+12-24 04:43:28.896   406 28990 I resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-24 04:43:28.896   406 28991 I resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-24 04:43:28.896   406 28991 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77ff338242b0
+12-24 04:43:28.897   406 28990 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77fdf38190d0
+12-24 04:43:28.899   406 28992 I resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-24 04:43:28.899   406 28992 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77ff53815a60
+12-24 04:43:28.899   913   913 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-24 04:43:28.899   406 28993 I resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-24 04:43:28.899   406 28993 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77ff33825f90
+12-24 04:43:28.900   913   913 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-24 04:43:28.902   913   913 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-24 04:43:28.902   913 28988 D NetworkMonitor/101: PROBE_DNS www.google.com 20ms OK 104.244.42.197,2001::1
+12-24 04:43:28.904   913   913 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-24 04:43:28.909   913 28989 D NetworkMonitor/101: PROBE_DNS connectivitycheck.gstatic.com 27ms OK 220.181.174.34,240e:983:1a04:6::1002
+12-24 04:43:28.915   406 28994 I resolv  : GetAddrInfoHandler::run: {101 983141 101 983141 1073 1}
+12-24 04:43:28.918   406 28995 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-24 04:43:28.919   406 28996 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-24 04:43:28.919   406 28995 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77fdf38190d0
+12-24 04:43:28.919   406 28995 I resolv  : doQuery: rcode=0, ancount=1, return value=60
+12-24 04:43:28.919   406 28996 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77ff53815a60
+12-24 04:43:28.919   406 28996 I resolv  : doQuery: rcode=0, ancount=1, return value=48
+12-24 04:43:28.922   913 28988 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-24 04:43:28.931   406 28997 I resolv  : GetAddrInfoHandler::run: {101 983141 101 983141 1073 1}
+12-24 04:43:28.933   406 28998 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-24 04:43:28.933   406 28999 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-24 04:43:28.934   406 28998 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77ff338242b0
+12-24 04:43:28.934   406 28998 I resolv  : doQuery: rcode=0, ancount=1, return value=75
+12-24 04:43:28.935   406 28999 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77ff33825f90
+12-24 04:43:28.935   406 28999 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-24 04:43:28.941   913 28989 D TrafficStats: tagSocket(84) with statsTag=0xffffff81, statsUid=-1
+12-24 04:43:29.343   913 28989 D NetworkMonitor/101: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=427ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Cross-Origin-Resource-Policy=[cross-origin], Date=[Wed, 23 Dec 2026 20:43:29 GMT], X-Android-Received-Millis=[1798058609342], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798058608959]}
+12-24 04:43:29.963  1084  2052 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-24 04:43:29.963  1084  2052 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-24 04:43:29.975   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:29.975   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:29.981  1485  2094 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[ffbd436e-cbf4]>Handler" thread_id=61 ]
+12-24 04:43:29.982   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:29.983  1485  1877 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=54 ]
+12-24 04:43:29.999  1485  2094 I BugleRcsEngine: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist() [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=61 ]
+12-24 04:43:31.896   406 29001 I resolv  : GetAddrInfoHandler::run: {101 983141 101 983141 1073 1}
+12-24 04:43:31.902   406 29002 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-24 04:43:31.903   406 29002 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77fdf38190d0
+12-24 04:43:31.903   406 29002 I resolv  : doQuery: rcode=0, ancount=1, return value=60
+12-24 04:43:31.904   406 29003 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-24 04:43:31.904   406 29003 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77ff53815a60
+12-24 04:43:31.904   406 29003 I resolv  : doQuery: rcode=0, ancount=1, return value=48
+12-24 04:43:31.926   913 28987 D TrafficStats: tagSocket(84) with statsTag=0xffffff81, statsUid=-1
+12-24 04:43:32.399   913 28987 D NetworkMonitor/101: PROBE_FALLBACK http://www.google.com/gen_204 time=511ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Security-Policy=[object-src 'none';base-uri 'self';script-src 'nonce-uuudYJXNbebaXCmHbxx0iw' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other], Content-Type=[text/html; charset=UTF-8], Date=[Wed, 23 Dec 2026 20:43:32 GMT], Permissions-Policy=[unload=()], Server=[gws], Set-Cookie=[__Secure-STRP=ABNhA6gMW8ZGFGvNuZncN11uuvfkiPFB1QJX0t-LNc2FDUjk0Xh8iUSGIyQjbTpkr7h_3B8yxk-MG8Iof4Sf9mkv8knD30hkkBMz; expires=Wed, 23-Dec-2026 20:48:32 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=strict, SEARCH_SAMESITE=CgQIyqIB; expires=Mon, 21-Jun-2027 20:43:32 GMT; path=/; domain=.google.com; SameSite=strict], X-Android-Received-Millis=[1798058612399], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798058611933], X-Frame-Options=[SAMEORIGIN], X-Xss-Protection=[0]}
+12-24 04:43:32.409 28918 28926 W com.dsh.s1apk: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~0k7VUFJf7Cm-Mj9xnXJE_g==/com.google.android.webview-YZmMiSoQ8z_MSmI16KPM_Q==/WebViewGoogle.apk' with 2 weak references
+12-24 04:43:32.968  1084  1096 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-24 04:43:32.969  1084  1096 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-24 04:43:32.969   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:32.969   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:32.972   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:32.975  1485  2094 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[ffbd436e-cbf4]>Handler" thread_id=61 ]
+12-24 04:43:32.980  1485  2094 I BugleRcsEngine: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist() [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=61 ]
+12-24 04:43:32.987  1485  1877 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=54 ]
+12-24 04:43:33.082  1372  1377 I putmethod.latin: Background concurrent mark compact GC freed 8084KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 8272KB/16MB, paused 78us,2.456ms total 108.865ms
+12-24 04:43:33.083  1372  1377 W putmethod.latin: Reducing the number of considered missed Gc histogram windows from 889 to 100
+12-24 04:43:33.446   610   731 D ActivityManager: freezing 3110 com.google.android.webview:webview_service
+12-24 04:43:33.450   610   785 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-24 04:43:33.451   610   785 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-24 04:43:33.452   610   785 D InetDiagMessage: Destroyed live tcp sockets for uids={10151} in 4ms
+12-24 04:43:34.128   913 28988 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-24 04:43:34.631   913 28988 D NetworkMonitor/101: PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception javax.net.ssl.SSLHandshakeException: connection closed
+12-24 04:43:34.632   913 28987 D NetworkMonitor/101: isCaptivePortal: isSuccessful()=false isPortal()=false RedirectUrl=null isPartialConnectivity()=true Time=5752ms
+12-24 04:43:34.635   610   785 D ConnectivityService: [101 WIFI] validation failed
+12-24 04:43:34.690 28918 28977 I s1apkform: engine extracted: /data/user/0/com.dsh.s1apk/files/engine
+12-24 04:43:34.993 28918 28977 D nativeloader: Load /data/app/~~D8Wj6HNcnNCO7vgE44JClg==/com.dsh.s1apk-ngTquK8BpBD-AA9fLO2dOg==/base.apk!/lib/x86_64/libnode-runner-bridge.so using ns clns-7 from class loader (caller=/data/app/~~D8Wj6HNcnNCO7vgE44JClg==/com.dsh.s1apk-ngTquK8BpBD-AA9fLO2dOg==/base.apk): ok
+12-24 04:43:34.989 28918 28918 W Thread-3: type=1400 audit(0.0:1806): avc:  granted  { execute } for  path="/data/data/com.dsh.s1apk/files/engine/native/x86_64/libc++_shared.so" dev="dm-46" ino=558844 scontext=u:r:untrusted_app:s0:c243,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c243,c256,c512,c768 tclass=file app=com.dsh.s1apk
+12-24 04:43:34.993 28918 28918 W Thread-3: type=1400 audit(0.0:1807): avc:  granted  { execute } for  path="/data/data/com.dsh.s1apk/files/engine/native/x86_64/libnode.so" dev="dm-46" ino=558842 scontext=u:r:untrusted_app:s0:c243,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c243,c256,c512,c768 tclass=file app=com.dsh.s1apk
+12-24 04:43:35.008 28918 28977 E s1apkform: ensureLibnode failed
+12-24 04:43:35.020 28918 28964 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-24 04:43:35.023 28918 28964 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-24 04:43:35.049 28945 28966 I cr_LibraryLoader: Successfully loaded native library
+12-24 04:43:35.050 28945 28966 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms, 0 samples were dropped.
+12-24 04:43:35.067 28945 28966 W SystemServiceRegistry: No service published for: uimode
+12-24 04:43:35.046     0     0 W servicemanager: Isolated app with UID 99025 requested 'uimode', but the service is not allowed for isolated apps.
+12-24 04:43:35.078 28945 28966 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-24 04:43:35.106  1084 22684 I FontLog : Received query name=Google Sans&weight=700&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-24 04:43:35.106  1084 22684 I FontLog : Query [name=Google Sans&weight=700&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-24 04:43:35.108  1084 22684 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-24 04:43:35.109  1084 22684 I FontLog : Fetch {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-24 04:43:35.113  1084 22684 I FontLog : Pulling font file for id = 46, cache size = 6 [CONTEXT service_id=132 ]
+12-24 04:43:35.120  1084 22684 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-24 04:43:35.121  1084 22684 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-24 04:43:35.126  1084 22684 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-24 04:43:35.135  1084 22684 I FontLog : Pulling font file for id = 47, cache size = 7 [CONTEXT service_id=132 ]
+12-24 04:43:35.152  1084 22684 I FontLog : Received query name=Google Sans&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-24 04:43:35.152  1084 22684 I FontLog : Query [name=Google Sans&weight=400&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-24 04:43:35.158  1084 22684 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-24 04:43:35.159  1084 22684 I FontLog : Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-24 04:43:35.162  1084 22684 I FontLog : Pulling font file for id = 48, cache size = 6 [CONTEXT service_id=132 ]
+12-24 04:43:35.166  1084 22684 I FontLog : Received query name=Google Sans&weight=500&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-24 04:43:35.166  1084 22684 I FontLog : Query [name=Google Sans&weight=500&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-24 04:43:35.168  1084 22684 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-24 04:43:35.169  1084 22684 I FontLog : Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-24 04:43:35.173  1084 22684 I FontLog : Pulling font file for id = 49, cache size = 7 [CONTEXT service_id=132 ]
+12-24 04:43:35.187 28945 29013 E chromium: [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 04:43:35.187 28945 29013 E chromium: [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 04:43:35.218 28918 28934 D EGL_emulation: app_time_stats: avg=651.85ms min=8.84ms max=10189.58ms count=16
+12-24 04:43:35.966   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:35.966   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:35.969   610   785 W IPCThreadState: Sending oneway calls to frozen process.
+12-24 04:43:35.975  1485  2094 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[ffbd436e-cbf4]>Handler" thread_id=61 ]
+12-24 04:43:35.975  1084  2052 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-24 04:43:35.975  1084  2052 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-24 04:43:35.976  1485  1877 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=54 ]
+12-24 04:43:35.978  1485  2094 I BugleRcsEngine: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist() [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=61 ]
+12-24 04:43:36.175     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-24 04:43:38.270 21413 21413 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.safetynet.service.START pkg=com.google.android.gms }
+12-24 04:43:38.300   406   462 I netd    : tetherGetStats() -> {[]} <0.62ms>
+12-24 04:43:41.248   406   462 I netd    : tetherGetStats() -> {[]} <0.40ms>

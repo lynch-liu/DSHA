@@ -79,15 +79,20 @@ Copy-Item (Join-Path $EngineTree "bin\dsh.mjs") "$Staging\assets\engine\bin\dsh.
 # runner staging tree; platform payloads pruned. The x86_64 twin shim is
 # written here (the arm64 twin already rides engine.zip from t10's D1 inject).
 $ExtraZip = Join-Path $Staging "assets\engine\closure-extra.zip"
-if ($SkipClosure) {
-    Write-Output "closure-extra SKIPPED (-SkipClosure): t30 口径 payload"
-} elseif ($StubClosure) {
-    # matrix cell C-stub: empty closure-extra.zip asset so the s1apk MainActivity
-    # asset-extraction path still runs while the payload stays t30-equivalent
+if ($SkipClosure -or $StubClosure) {
+    # t63: a split APK with NO assets/engine/ entry at all failed device-side
+    # cert collection on emulator-5554 (INSTALL_PARSE_FAILED_NO_CERTIFICATES
+    # "Attempt to get length of null array") while the t43-era arm64 split
+    # (closure-extra.zip present, written before classes.dex) installs cleanly.
+    # Keep the asset present (stub payload) so the zip shape matches the known-
+    # good layout; -SkipClosure only swaps the payload, never the shape.
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $zxEmpty = [System.IO.Compression.ZipFile]::Open($ExtraZip, 'Create')
-    $zxEmpty.Dispose()
-    Write-Output "closure-extra STUBBED (-StubClosure): empty zip"
+    try {
+        $zxEmpty.CreateEntry('closure-stub.txt', [System.IO.Compression.CompressionLevel]::NoCompression) | Out-Null
+    } finally { $zxEmpty.Dispose() }
+    if ($SkipClosure) { Write-Output "closure-extra STUBBED (-SkipClosure): stub-entry zip, t30 口径 payload" }
+    else { Write-Output "closure-extra STUBBED (-StubClosure): stub-entry zip" }
 } else {
 $Extra = Join-Path $Build "closure-extra"
 New-Item -ItemType Directory -Force -Path $Extra | Out-Null
@@ -180,11 +185,17 @@ New-Item -ItemType Directory -Force -Path $JniDir | Out-Null
     (Join-Path $RepoRoot "spike\tools\r4-runner\src\logshim.c")
 if ($LASTEXITCODE -ne 0) { throw "logshim build failed: $LASTEXITCODE" }
 $BridgeSo = Join-Path $JniDir "libnode-runner-bridge.so"
+# t63: the bridge no longer DT_NEEDEDs libnode.so / libc++_shared.so.
+# With extractNativeLibs=false the linker would map libnode straight out of
+# base.apk, and t53's matrix proved x86_64 ndk_translation x that APK-mmap
+# combination fatal (FORTIFY destroyed-mutex abort). libnode.so +
+# libc++_shared.so still ride this split's lib/ so the Java side can extract
+# them out of the APK zip; ensureLibnode() then dlopens the extracted files.
 & $Clang --target=$Triple -shared -fPIC -DNODE_ABI=$Abi -o $BridgeSo `
     (Join-Path $Tool "native\engine-bridge.c") `
     '-Wl,-soname,libnode-runner-bridge.so' `
-    "-L$JniDir" "-L$LibDir" `
-    -llogshim -lnode -lc++_shared
+    "-L$JniDir" `
+    -llogshim
 if ($LASTEXITCODE -ne 0) { throw "bridge build failed: $LASTEXITCODE" }
 New-Item -ItemType Directory -Force -Path "$Staging\lib\$Abi" | Out-Null
 Copy-Item "$LibDir\libnode.so" "$Staging\lib\$Abi\libnode.so" -Force

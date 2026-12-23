@@ -1,0 +1,40 @@
+﻿pid: 26736
+--- segments containing 0x72631540xxxx region / base.apk ---
+726022f1b000-726022f30000 r--p 00000000 fe:2d 64                         /apex/com.android.art/lib64/libjavacore.so
+726022f30000-726022f33000 ---p 00000000 00:00 0                          [page size compat]
+726022f33000-726022f61000 r-xp 00018000 fe:2d 64                         /apex/com.android.art/lib64/libjavacore.so
+726022f61000-726022f63000 ---p 00000000 00:00 0                          [page size compat]
+726022f63000-726022f64000 r--p 00048000 fe:2d 64                         /apex/com.android.art/lib64/libjavacore.so
+726022f64000-726022f67000 ---p 00000000 00:00 0 
+726022f67000-726022f69000 rw-p 0004c000 fe:2d 64                         /apex/com.android.art/lib64/libjavacore.so
+726022fa6000-726022fa7000 r--p 00000000 fe:2d 51                         /apex/com.android.art/lib64/libandroidio.so
+726022fa7000-726022faa000 ---p 00000000 00:00 0                          [page size compat]
+726022faa000-726022fab000 r-xp 00004000 fe:2d 51                         /apex/com.android.art/lib64/libandroidio.so
+726022fab000-726022fae000 ---p 00000000 00:00 0                          [page size compat]
+726022fae000-726022faf000 r--p 00008000 fe:2d 51                         /apex/com.android.art/lib64/libandroidio.so
+726022faf000-726022fb2000 ---p 00000000 00:00 0 
+726022fb2000-726022fb3000 rw-p 00000000 00:00 0                          [anon:.bss]
+726022fc4000-726022fcf000 r--p 00000000 fe:2d 63                         /apex/com.android.art/lib64/libexpat.so
+726022fcf000-726022fd0000 ---p 00000000 00:00 0                          [page size compat]
+726022fd0000-726022fee000 r-xp 0000c000 fe:2d 63                         /apex/com.android.art/lib64/libexpat.so
+726022fee000-726022ff0000 ---p 00000000 00:00 0                          [page size compat]
+726022ff0000-726022ff2000 r--p 0002c000 fe:2d 63                         /apex/com.android.art/lib64/libexpat.so
+726315229000-726315400000 ---p 00000000 00:00 0 
+726315400000-726315402000 rw-p 00c00000 fe:05 2182                       /system/lib64/libhwui.so
+726315402000-72631540b000 rw-p 00000000 00:00 0                          [anon:.bss]
+726315413000-726315414000 ---p 00000000 00:00 0 
+726315414000-72631544b000 rw-p 00000000 00:00 0                          [anon:scudo:secondary]
+72631544b000-72631544c000 ---p 00000000 00:00 0 
+72631544c000-726315454000 r--p 00000000 fe:05 2378                       /system/lib64/libstagefright_bufferqueue_helper.so
+726315454000-726315461000 r-xp 00008000 fe:05 2378                       /system/lib64/libstagefright_bufferqueue_helper.so
+726315461000-726315464000 ---p 00000000 00:00 0                          [page size compat]
+726315464000-726315465000 r--p 00018000 fe:05 2378                       /system/lib64/libstagefright_bufferqueue_helper.so
+72631546b000-72631548b000 r--s 00000000 00:12 370                        /dev/__properties__/u:object_r:vndk_prop:s0
+72631548b000-7263154af000 r--p 00000000 fe:05 1753                       /system/lib64/android.hardware.drm@1.0.so
+7263154af000-7263154f3000 r-xp 00024000 fe:05 1753                       /system/lib64/android.hardware.drm@1.0.so
+7263154f3000-7263154fa000 r--p 00068000 fe:05 1753                       /system/lib64/android.hardware.drm@1.0.so
+7263154fa000-7263154fb000 ---p 00000000 00:00 0 
+7263154fb000-7263154fc000 rw-p 00070000 fe:05 1753                       /system/lib64/android.hardware.drm@1.0.so
+72631b643000-72631b644000 r--s 00000000 fe:2e 245767                     /data/app/~~FFiW8QeU6RNhNE7FNjxRrQ==/com.dsh.s1apk-tBtXrfutPRQLxg2H_9X2-A==/base.apk
+72631b644000-72631b645000 r--s 0b705000 fe:2e 245767                     /data/app/~~FFiW8QeU6RNhNE7FNjxRrQ==/com.dsh.s1apk-tBtXrfutPRQLxg2H_9X2-A==/base.apk
+--- FORTIFY ---

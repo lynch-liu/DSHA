@@ -25,9 +25,11 @@ def main(base_apk, dex, assets_dir, abi, lib_dir, out_apk):
             zi = zipfile.ZipInfo(name)
             zi.compress_type = zipfile.ZIP_STORED if store else zipfile.ZIP_DEFLATED
             z.writestr(zi, base_data[name])
-        # classes.dex - DEFLATE
-        z.write(dex, "classes.dex", zipfile.ZIP_DEFLATED)
         # assets - DEFLATE (skip ones aapt2 -A already wrote into the base APK)
+        # Written BEFORE classes.dex: the device's cert collector chokes on a
+        # dex-first layout (INSTALL_PARSE_FAILED_NO_CERTIFICATES "Attempt to get
+        # length of null array" observed on emulator-5554, t63); the t43-era
+        # arm64 split (assets first) installs cleanly. Order is load-bearing.
         for root, _, files in os.walk(assets_dir):
             for f in files:
                 p = os.path.join(root, f)
@@ -35,6 +37,8 @@ def main(base_apk, dex, assets_dir, abi, lib_dir, out_apk):
                 if ("assets/engine/" + arc) in base_names:
                     continue
                 z.write(p, "assets/engine/" + arc, zipfile.ZIP_DEFLATED)
+        # classes.dex - DEFLATE
+        z.write(dex, "classes.dex", zipfile.ZIP_DEFLATED)
         # lib - STORED (entries prefixed lib/<abi>/)
         for root, _, files in os.walk(lib_dir):
             for f in files:

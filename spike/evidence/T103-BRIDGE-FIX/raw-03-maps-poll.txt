@@ -1,0 +1,7 @@
+﻿no libnode mapping captured
+--- FORTIFY ---
+12-24 04:25:47.403 26432 26498 I s1apkform: engine thread started
+12-24 04:25:47.893 26432 26503 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x726315402ab8)
+12-24 04:25:47.893 26432 26502 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x726315402ab8)
+12-24 04:25:47.908 26432 26450 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x726315404880)
+12-24 04:25:47.935   610  1869 I ActivityManager: Process com.dsh.s1apk (pid 26432) has died: fg  TOP 
