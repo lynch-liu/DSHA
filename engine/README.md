@@ -143,6 +143,9 @@ libnode.so 的动态导出表中有定义。**设备侧运行时验证（adb pus
 - 每条先以 zlib level 9 / memLevel 8 / windowBits 15 尝试 deflate；压缩后不更小
   则 store。CRC32 自行计算，封包后立即用内置解析器逐条回读校验。
 - `engine-manifest.json` 记录：引擎版本、dsh 候选版本、Node 版本/commit、ABI、
+  `nodeAbiTag`（`<abi>-<nodeVersion>` native 产物标签，plan.html:326）、`format`
+  （`engine-zip-1`）、`keyId`（T501 签名密钥 id；release 模式必须由
+  `ENGINE_SIGN_KEY_ID` 注入、缺失即失败，干跑固定 null）、
   `engineSha256`/`engineSha16`（prebuilts 清单规范行 + 注入后的 dist 文件清单
   规范行的 SHA-256，取前 16 位作目录指纹草案）、台账结论、`dist` 的 sha256/
   sha8/artifact/upstreamCommit/文件清单、`libnode.so` 的 sha256/字节数与 TOC
