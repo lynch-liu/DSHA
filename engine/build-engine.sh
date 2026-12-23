@@ -4,7 +4,9 @@
 # 用法：
 #   bash engine/build-engine.sh --release        [参数...]   # 真机前/发布线可用；需完整真实暂存树与预编译产物
 #   bash engine/build-engine.sh --dry-run-fixture [参数...]  # 本机干跑（合成夹具亦可）；产物不可发布
-#   完整参数：bash engine/build-engine.sh --help
+#   bash engine/build-engine.sh --release|--dry-run-fixture --layout apk-embed --abis arm64-v8a[,x86_64] [参数...]
+#                                                            # T14 内嵌暂存树（assets/engine + lib/<abi>）；默认 --layout zip 完全沿用 t3 产物
+#   完整参数：bash engine/build-engine.sh --help（内嵌：bash engine/build-engine.sh --layout apk-embed --help）
 #
 # 本脚本只做“收口打包”：验证台账报告/预编译清单/前端 dist → 注入前端锚点并静态自检
 # → 确定性 engine.zip + engine-manifest.json + engine.sha256 + 体积报告。
@@ -19,7 +21,10 @@ REPO_DIR="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 MODE=""
 OUT_ARG=""
 HELP_ONLY=""
+LAYOUT=""
+APK_ONLY_SEEN=""
 ARGS=()
+APK_ARGS=()
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -39,6 +44,50 @@ while [[ $# -gt 0 ]]; do
       ;;
     -h|--help)
       HELP_ONLY="1"
+      shift
+      ;;
+    --layout)
+      if [[ $# -lt 2 ]]; then
+        echo "[build-engine] 错误: --layout 缺少取值（zip 或 apk-embed）" >&2
+        exit 2
+      fi
+      if [[ -n "$LAYOUT" && "$LAYOUT" != "$2" ]]; then
+        echo "[build-engine] 错误: --layout 只能指定一次" >&2
+        exit 2
+      fi
+      LAYOUT="$2"
+      shift 2
+      ;;
+    --layout=*)
+      LAYOUT_VALUE="${1#--layout=}"
+      if [[ -z "$LAYOUT_VALUE" ]]; then
+        echo "[build-engine] 错误: --layout= 不能为空（zip 或 apk-embed）" >&2
+        exit 2
+      fi
+      if [[ -n "$LAYOUT" && "$LAYOUT" != "$LAYOUT_VALUE" ]]; then
+        echo "[build-engine] 错误: --layout 只能指定一次" >&2
+        exit 2
+      fi
+      LAYOUT="$LAYOUT_VALUE"
+      shift
+      ;;
+    --abis|--prebuilts-root|--runtime-libs)
+      if [[ $# -lt 2 ]]; then
+        echo "[build-engine] 错误: $1 缺少取值" >&2
+        exit 2
+      fi
+      APK_ONLY_SEEN="1"
+      APK_ARGS+=("$1" "$2")
+      shift 2
+      ;;
+    --abis=*|--prebuilts-root=*|--runtime-libs=*)
+      APK_VALUE="${1#*=}"
+      if [[ -z "$APK_VALUE" ]]; then
+        echo "[build-engine] 错误: ${1%%=*} 不能为空" >&2
+        exit 2
+      fi
+      APK_ONLY_SEEN="1"
+      APK_ARGS+=("$1")
       shift
       ;;
     --out)
@@ -66,6 +115,18 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+if [[ -z "$LAYOUT" ]]; then
+  LAYOUT="zip"
+fi
+if [[ "$LAYOUT" != "zip" && "$LAYOUT" != "apk-embed" ]]; then
+  echo "[build-engine] 错误: 不支持的 --layout=$LAYOUT（仅 zip 或 apk-embed）" >&2
+  exit 2
+fi
+if [[ "$LAYOUT" == "zip" && -n "$APK_ONLY_SEEN" ]]; then
+  echo "[build-engine] 错误: --abis / --prebuilts-root / --runtime-libs 只用于 --layout apk-embed" >&2
+  exit 2
+fi
+
 NODE_EXE="${NODE:-${NODE_BIN:-node}}"
 
 if [[ "$NODE_EXE" == */* || "$NODE_EXE" == *\\* ]]; then
@@ -90,6 +151,9 @@ if ! [[ "$NODE_MAJOR" =~ ^[0-9]+$ ]] || [[ "$NODE_MAJOR" -lt 22 ]]; then
 fi
 
 if [[ -n "$HELP_ONLY" ]]; then
+  if [[ "$LAYOUT" == "apk-embed" ]]; then
+    exec "$NODE_EXE" "$SCRIPT_DIR/tools/engine-apk-embed.mjs" --help
+  fi
   exec "$NODE_EXE" "$SCRIPT_DIR/tools/engine-pack.mjs" --help
 fi
 if [[ "$MODE" == "" ]]; then
@@ -106,8 +170,12 @@ if [[ -z "$OUT_ARG" ]]; then
   if [[ -n "${OUT_DIR:-}" ]]; then
     echo "[build-engine] 输出目录（来自 OUT_DIR）: $OUT_DIR"
   else
-    echo "[build-engine] 输出目录（默认）: $REPO_DIR/out/engine"
-  fi
+  echo "[build-engine] 输出目录（默认）: $REPO_DIR/out/engine"
+fi
+fi
+if [[ "$LAYOUT" == "apk-embed" ]]; then
+  echo "[build-engine] layout: apk-embed（T14 内嵌暂存树草案；只产 assets/engine + lib/<abi> + 清单，不构建/签名 APK）"
+  exec "$NODE_EXE" "$SCRIPT_DIR/tools/engine-apk-embed.mjs" "${ARGS[@]}" "${APK_ARGS[@]}"
 fi
 
 exec "$NODE_EXE" "$SCRIPT_DIR/tools/engine-pack.mjs" "${ARGS[@]}"
