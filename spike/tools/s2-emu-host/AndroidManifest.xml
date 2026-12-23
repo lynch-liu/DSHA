@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  S-2-EMU (t15) minimal WebView host for the R4 follow-up.
+
+  Purpose: prove the *app-process* dlopen semantics that the R4 shell-domain
+  probe could not answer (see spike/evidence/R4-PROBE/README.md):
+    - System.loadLibrary("node") loads libnode.so from the APK's
+      nativeLibraryDir into the app's linker namespace;
+    - a DT_NEEDED libnode.so addon then dlopens cleanly without the
+      liblogshim.so workaround;
+    - node::Start actually runs (real Node, real addon) inside the app process.
+
+  Deliberately minimal: no engine, no Shizuku, no persistence. minSdk is 31
+  (the product's D-4 floor) and cleartext is declared because the WebView
+  loads an http://10.0.2.2:8787 page from the host service (S-1/S-2 pattern).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.dsh.s2emu">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:label="S2EMU"
+        android:usesCleartextTraffic="true"
+        android:extractNativeLibs="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="standard">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

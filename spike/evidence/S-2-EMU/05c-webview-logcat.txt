@@ -1,0 +1,22 @@
+﻿--------- beginning of main
+12-23 10:13:49.041  9263  9298 I chromium: [1223/101349.039147:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-23 10:13:49.092  9263  9318 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-23 10:13:49.121  9263  9323 E chromium: [ERROR:simple_backend_impl.cc(762)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/com.dsh.s2emu/cache/WebView/Default/HTTP Cache/Code Cache/wasm
+12-23 10:13:49.123  9263  9328 E chromium: [ERROR:disk_cache.cc(208)] Unable to create cache
+12-23 10:13:49.277  9263  9263 I S2EMU   : LOADLIBRARY_NODE=OK
+12-23 10:13:49.278  9263  9263 I S2EMU   : LOADLIBRARY_S2EMU=OK
+12-23 10:13:49.279  9263  9263 I S2EMU   : ASSET_COPIED addons/hello-addon-linked.node -> /data/user/0/com.dsh.s2emu/files/s2emu/hello-addon-linked.node (10600 bytes)
+12-23 10:13:49.279  9263  9263 I S2EMU   : ASSET_COPIED addons/hello-addon-std.node -> /data/user/0/com.dsh.s2emu/files/s2emu/hello-addon-std.node (7024 bytes)
+12-23 10:13:49.281  9263  9263 I S2EMU   : PROBE P1 libnode dlopen OK (app namespace satisfied relocations)
+12-23 10:13:49.282  9263  9263 I S2EMU   : s2emu-relocation-ok
+12-23 10:13:49.282  9263  9263 I S2EMU   : PROBE P2 __android_log_print call rc=1
+12-23 10:13:49.283  9263  9263 I S2EMU   : PROBE P3_addon_linked dlopen OK, napi_register_module_v1=true
+12-23 10:13:49.284  9263  9263 I S2EMU   : PROBE P4_addon_std dlopen FAILED: dlopen failed: cannot locate symbol "napi_create_function" referenced by "/data/data/com.dsh.s2emu/files/s2emu/hello-addon-std.node"...
+12-23 10:13:49.284  9263  9263 I S2EMU   : PROBE P5 node::Start launching script /data/user/0/com.dsh.s2emu/files/s2emu/node-script.js
+12-23 10:13:50.399  9263  9263 I S2EMU   : PROBE P5 node::Start returned rc=0
+12-23 10:13:50.399  9263  9263 I S2EMU   : PROBES_JSON={"P1_libnode":{"dlopen":"ok"}"P2_log_print":{"sym":true,"call_rc":1}"P3_addon_linked":{"dlopen":"ok","napi_register_module_v1":true}"P4_addon_std":{"dlopen_error":"dlopen failed: cannot locate symbol "napi_create_function" referenced by "/data/data/com.dsh.s2emu/files/s2emu/hello-addon-std.node"..."}"P5_node_start":{"rc":0}}
+12-23 10:13:50.400  9263  9263 I S2EMU   : NODE_RESULT={"version":"v24.22.3","arch":"arm64","platform":"android","addon":{"hello":"world","version":"napi 10"},"addonStd":null,"addonStdError":"Error: dlopen failed: cannot locate symbol \"napi_create_function\" referenced by \"/data/data/com.dsh.s2emu/files/s2emu/hello-addon-std.node\"..."}
+12-23 10:13:50.401  9263  9263 I S2EMU   : LOAD_URL=http://10.0.2.2:8787/index.html
+12-23 10:13:50.428  9302  9324 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-23 10:13:51.887  9263  9263 I S2EMU   : PAGE_FINISHED url=http://10.0.2.2:8787/index.html
+12-23 10:14:15.592  9263  9263 I S2EMU   : PAGE_FINISHED url=http://10.0.2.2:8787/index.html

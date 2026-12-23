@@ -85,7 +85,7 @@ dsh Web 平面拥有 shell、任意文件读写与全部设备工具（读屏、
 |---|---|
 | 依赖获取 | dsh / pnpm / 依赖全来自 npm，lockfile 精确锁定 + sha512 校验（复用 `js/scripts/fetch-locked.mjs` 思路） |
 | engine.zip | CI 用 `scripts/make-zip.py` 确定性打包（排序、固定 mtime、拒绝符号链接）；升级清单 **Ed25519 签名**，公钥内置 APK 且可随 APK 轮换（PRD §7.3）。**D-3 A**：首发出厂包随 APK `assets` 内嵌，首次装载仍做完整性校验（`.installed` 最后写、整树原子切换、失败不切换 `current`），不实现首启下载分支；M3 OTA 下载/验签/回滚保持。出厂包尚待 T102/T103 实现与验证 |
-| 原生产物 | libnode/librg/libdshengine 走「预编译 + 哈希校验」（复用 DSH-Android `native/prebuilt.sh fetch`），标签 = Node 版本 + 全部原生补丁哈希。**当前 T001 自建产物线**：NDK 目标 API 26（native 编译参数，不因 APK minSdk 31 重编），真机运行仍待 R4；原生 N-API 插件必须正确声明对 libnode 的链接依赖（如 `-lnode` / `DT_NEEDED: libnode.so`），不得交付像 T001 临时 `hello-addon.so` 那样缺依赖的产品插件；修复/规范归 T001-L，未验证前不写成已解决 |
+| 原生产物 | libnode/librg/libdshengine 走「预编译 + 哈希校验」（复用 DSH-Android `native/prebuilt.sh fetch`），标签 = Node 版本 + 全部原生补丁哈希。**当前 T001 自建产物线**：NDK 目标 API 26（native 编译参数，不因 APK minSdk 31 重编），真机运行仍待 R4；原生 N-API 插件必须正确声明对 libnode 的链接依赖（如 `-lnode` / `DT_NEEDED: libnode.so`），不得交付像 T001 临时 `hello-addon.so` 那样缺依赖的产品插件；**t15 已验证（模拟器应用进程，证据 `spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md`）：DT_NEEDED 形态 dlopen 全绿、无需 shim，标准形态在应用进程同样 `cannot locate symbol "napi_create_function"` 失败——该规范从"未验证"升为"已验证"，构建期断言（`build-addon.ps1` 强制 `-lnode`）保持** |
 | 内置 Shizuku APK | 构建期 `tools/fetch-shizuku.sh` 下载 + 校验哈希与签名（Apache-2.0，许可声明保留） |
 | 插件安装 | Web-only 门禁拆除后（FR-SET-7）只拦原生模块插件；坏插件致引擎启动失败 → 崩溃归因 + 安全模式（暂停三方插件，FR-SET-8） |
 

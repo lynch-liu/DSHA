@@ -97,7 +97,7 @@ EngineManager.ensure()
 |---|---|---|---|
 | dsh 本体 + Web 平面 bundle + 前端 dist + 我们的 JS 插件 + 构建期补丁 | `engine.zip`（扁平 npm 树，无符号链接）；**首发版本随 APK `assets` 内嵌出厂**（D-3 A） | ✅（仅 M3 升级链路；首启不下载） | 解压后 ≈60–90MB、zip 约 25–35MB 是 PRD **估值**，真实 `engine.zip` 尚无成品实测；T102-PREP 夹具 zip 511,321 B 不是真实引擎包。dist 仍随整个 `<sha16>` 树同源同版、整树原子切换（`engine/dist-payload-plan.md`） |
 | 三方 dsh 插件 | profile 目录下 pnpm 安装 | ✅（dsh 插件管理器） | 装在引擎目录之外，升级不影响 |
-| **Node 运行时 / librg / libdshengine** | APK `nativeLibraryDir` | ❌ 随 APK 更新 | Android 14+ 不可从应用目录 dlopen；Node 大版本变更时引导升 APK |
+| **Node 运行时 / librg / libdshengine** | APK `nativeLibraryDir` | ❌ 随 APK 更新 | Android 14+ 不可从应用目录 dlopen；**t15 已在应用进程实测（模拟器，证据 `spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md`）：`System.loadLibrary("node")` 与 DT_NEEDED libnode 插件 dlopen 全绿、无需 shim（shell 域缺陷不迁移）；libnode 的 `libc++_shared.so` 依赖 APK 必须内嵌（否则 clns-* 命名空间解析失败）；Node 大版本变更时引导升 APK |
 | profile 模板 / 能力桥协议 / 控制副通道 | APK `assets` + Kotlin | ❌ 随 APK 更新 | 清单声明 `bridgeCompat`、`minShellVersion` 版本矩阵保护 |
 
 **结论：引擎热更新只更纯 JS；`.so` 随 APK。** 升级失败可回滚且会话不丢（`DSH_HOME`、三方插件、工作区文件不受升级影响，FR-UPG-4）。

@@ -1,0 +1,125 @@
+{
+  "href": "http://10.0.2.2:8787/index.html",
+  "title": "S2-EMU",
+  "readyState": "complete",
+  "viewport": {
+    "innerWidth": 496,
+    "innerHeight": 1103,
+    "devicePixelRatio": 2.625,
+    "screenW": 412,
+    "screenH": 915
+  },
+  "ua": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+  "platform": "Linux x86_64",
+  "languages": [
+    "en-US"
+  ],
+  "rootChildren": 0,
+  "rootInnerText": "{\"app\":{\"abi\":\"aarch64\",\"loadLibrary\":\"{\\\"P1_libnode\\\":{\\\"dlopen\\\":\\\"ok\\\"}\\\"P2_log_print\\\":{\\\"sym\\\":true,\\\"call_rc\\\":1}\\\"P3_addon_linked\\\":{\\\"dlopen\\\":\\\"ok\\\",\\\"napi_register_module_v1\\\":true}\\\"P4_addon_std\\\":{\\\"dlopen_error\\\":\\\"dlopen failed: cannot locate symbol \\\"napi_create_function\\\" referenced by \\\"/data/data/com.dsh.s2emu/files/s2emu/hello-addon-std.node\\\"...\\\"}\\\"P5_node_start\\\":{\\\"rc\\\":0}}\"},\"engine\":{\"http\":200,\"body\":\"{\\\"service\\\": \\\"s2emu-host\\\", \\\"ts\\\": \\\"2026-12-23T10:14:15+0800\\\", \\\"path\\\": \\\"/api/engine-pong\\\"}\"}}",
+  "bodyInnerText": "{\"app\":{\"abi\":\"aarch64\",\"loadLibrary\":\"{\\\"P1_libnode\\\":{\\\"dlopen\\\":\\\"ok\\\"}\\\"P2_log_print\\\":{\\\"sym\\\":true,\\\"call_rc\\\":1}\\\"P3_addon_linked\\\":{\\\"dlopen\\\":\\\"ok\\\",\\\"napi_register_module_v1\\\":true}\\\"P4_addon_std\\\":{\\\"dlopen_error\\\":\\\"dlopen failed: cannot locate symbol \\\"napi_create_function\\\" referenced by \\\"/data/data/com.dsh.s2emu/files/s2emu/hello-addon-std.node\\\"...\\\"}\\\"P5_node_start\\\":{\\\"rc\\\":0}}\"},\"engine\":{\"http\":200,\"body\":\"{\\\"service\\\": \\\"s2emu-host\\\", \\\"ts\\\": \\\"2026-12-23T10:14:15+0800\\\", \\\"path\\\": \\\"/api/engine-pong\\\"}\"}}",
+  "domSummary": [
+    {
+      "tag": "HTML",
+      "cls": "",
+      "w": 412,
+      "h": 221,
+      "text": "S2-EMU\n\n\n{\"app\":{\"abi\":\"aarch64\",\"loadLibrary\":\"{\\\"P1_libnode\\\":{\\\"dlopen\\\":\\\"ok"
+    },
+    {
+      "tag": "BODY",
+      "cls": "",
+      "w": 396,
+      "h": 205,
+      "text": "{\"app\":{\"abi\":\"aarch64\",\"loadLibrary\":\"{\\\"P1_libnode\\\":{\\\"dlopen\\\":\\\"ok\\\"}\\\"P2_l"
+    },
+    {
+      "tag": "DIV",
+      "cls": "",
+      "w": 396,
+      "h": 205,
+      "text": "{\"app\":{\"abi\":\"aarch64\",\"loadLibrary\":\"{\\\"P1_libnode\\\":{\\\"dlopen\\\":\\\"ok\\\"}\\\"P2_l"
+    }
+  ],
+  "horizontalOverflow": {
+    "docScrollWidth": 496,
+    "docClientWidth": 412,
+    "bodyScrollWidth": 489,
+    "innerWidth": 496,
+    "overflowElements": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollWidth": 496,
+        "clientWidth": 412,
+        "text": "S2-EMU\n\n\n{\"app\":{\"abi\":\"aarch64\",\"loadLibrary\":\"{\\\"P1_libnod"
+      },
+      {
+        "tag": "BODY",
+        "cls": "",
+        "scrollWidth": 489,
+        "clientWidth": 396,
+        "text": "{\"app\":{\"abi\":\"aarch64\",\"loadLibrary\":\"{\\\"P1_libnode\\\":{\\\"dl"
+      },
+      {
+        "tag": "DIV",
+        "cls": "",
+        "scrollWidth": 489,
+        "clientWidth": 396,
+        "text": "{\"app\":{\"abi\":\"aarch64\",\"loadLibrary\":\"{\\\"P1_libnode\\\":{\\\"dl"
+      }
+    ]
+  },
+  "styles": [],
+  "resources": [
+    {
+      "name": "http://10.0.2.2:8787/f6d4c6b14039bfcd9331dd7501a6a7ea5639d76688c9ea7c6fb02fcdf0a6250e.js",
+      "initiatorType": "script",
+      "duration": 509,
+      "transferSize": 943,
+      "encodedBodySize": 643,
+      "decodedBodySize": 643
+    }
+  ],
+  "nav": [
+    {
+      "name": "http://10.0.2.2:8787/index.html",
+      "domContentLoaded": 1371,
+      "load": 1371,
+      "responseStatus": 200
+    }
+  ],
+  "dsh": {
+    "hasModuleLoader": false,
+    "hasBoot": false,
+    "hasBootReady": false,
+    "hasTransport": false,
+    "hasDesktopBoot": false
+  },
+  "localKeys": [],
+  "css": {
+    "supportsCornerShape": false,
+    "supportsAutospace": false,
+    "supportsNesting": true,
+    "supportsNestingDescendant": true,
+    "supportsHas": true,
+    "supportsHasChild": true,
+    "supportsContainerQueries": true,
+    "supportsSubgrid": true,
+    "supportsDvh": true,
+    "supportsSvh": true,
+    "supportsBackdrop": true,
+    "supportsColorMix": true,
+    "supportsAnchorPositioning": false
+  },
+  "cssRendered": {
+    "ruleCount": 6,
+    "hasPositiveOutlineStyle": "solid",
+    "hasMatched": true,
+    "hasNegativeOutlineColor": "rgb(0, 0, 0)",
+    "hasNegativeNotApplied": true,
+    "nestingChildColor": "rgb(4, 5, 6)",
+    "nestingApplied": true,
+    "containerQueryChildColor": "rgb(10, 20, 30)",
+    "containerQueryApplied": true
+  }
+}

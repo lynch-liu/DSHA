@@ -1,0 +1,18 @@
+<!doctype html>
+<!--
+  S-2-EMU page (t15). Served by serve.py from the assets/ root, so the page
+  and its hashed script are siblings: the script tag is patched to
+  ./<sha256>.js by build.ps1 (hashed-name asset loaded over the WebView).
+  T103 hard-assertion shape: a <div id="root"> mount point the JS fills,
+  plus a hashed resource that must load with 200.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>S2-EMU</title>
+</head>
+<body>
+<div id="root">loading...</div>
+<script src="./f6d4c6b14039bfcd9331dd7501a6a7ea5639d76688c9ea7c6fb02fcdf0a6250e.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+{
+  "href": "http://10.0.2.2:8787/index.html",
+  "title": "Error response",
+  "readyState": "complete",
+  "viewport": {
+    "innerWidth": 412,
+    "innerHeight": 915,
+    "devicePixelRatio": 2.625,
+    "screenW": 412,
+    "screenH": 915
+  },
+  "ua": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+  "platform": "Linux x86_64",
+  "languages": [
+    "en-US"
+  ],
+  "rootChildren": -1,
+  "rootInnerText": null,
+  "bodyInnerText": "Error response\n\nError code: 404\n\nMessage: File not found.\n\nError code explanation: 404 - Nothing matches the given URI.",
+  "domSummary": [
+    {
+      "tag": "HTML",
+      "cls": "",
+      "w": 412,
+      "h": 203,
+      "text": "Error response\n    \n    \n        Error response\n        Error code: 404\n        "
+    },
+    {
+      "tag": "BODY",
+      "cls": "",
+      "w": 396,
+      "h": 166,
+      "text": "Error response\n        Error code: 404\n        Message: File not found.\n        "
+    },
+    {
+      "tag": "H1",
+      "cls": "",
+      "w": 396,
+      "h": 38,
+      "text": "Error response"
+    },
+    {
+      "tag": "P",
+      "cls": "",
+      "w": 396,
+      "h": 19,
+      "text": "Error code: 404"
+    },
+    {
+      "tag": "P",
+      "cls": "",
+      "w": 396,
+      "h": 19,
+      "text": "Message: File not found."
+    },
+    {
+      "tag": "P",
+      "cls": "",
+      "w": 396,
+      "h": 37,
+      "text": "Error code explanation: 404 - Nothing matches the given URI."
+    }
+  ],
+  "horizontalOverflow": {
+    "docScrollWidth": 412,
+    "docClientWidth": 412,
+    "bodyScrollWidth": 396,
+    "innerWidth": 412,
+    "overflowElements": []
+  },
+  "styles": [],
+  "resources": [],
+  "nav": [
+    {
+      "name": "http://10.0.2.2:8787/index.html",
+      "domContentLoaded": 56,
+      "load": 56,
+      "responseStatus": 404
+    }
+  ],
+  "dsh": {
+    "hasModuleLoader": false,
+    "hasBoot": false,
+    "hasBootReady": false,
+    "hasTransport": false,
+    "hasDesktopBoot": false
+  },
+  "localKeys": [],
+  "css": {
+    "supportsCornerShape": false,
+    "supportsAutospace": false,
+    "supportsNesting": true,
+    "supportsNestingDescendant": true,
+    "supportsHas": true,
+    "supportsHasChild": true,
+    "supportsContainerQueries": true,
+    "supportsSubgrid": true,
+    "supportsDvh": true,
+    "supportsSvh": true,
+    "supportsBackdrop": true,
+    "supportsColorMix": true,
+    "supportsAnchorPositioning": false
+  },
+  "cssRendered": {
+    "ruleCount": 6,
+    "hasPositiveOutlineStyle": "solid",
+    "hasMatched": true,
+    "hasNegativeOutlineColor": "rgb(0, 0, 0)",
+    "hasNegativeNotApplied": true,
+    "nestingChildColor": "rgb(4, 5, 6)",
+    "nestingApplied": true,
+    "containerQueryChildColor": "rgb(10, 20, 30)",
+    "containerQueryApplied": true
+  }
+}

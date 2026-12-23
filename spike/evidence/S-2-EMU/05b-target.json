@@ -1,0 +1,9 @@
+﻿[ {
+   "description": "{\"attached\":true,\"empty\":false,\"height\":2400,\"never_attached\":false,\"screenX\":0,\"screenY\":0,\"visible\":true,\"width\":1080}",
+   "devtoolsFrontendUrl": "https://chrome-devtools-frontend.appspot.com/serve_internal_file/@7741f71cbce3b7dfe3eb5890976d2596364b0733/inspector.html?ws=127.0.0.1:9222/devtools/page/96DBF2E5B76A0DB1AA146E0E52F23B1F",
+   "id": "96DBF2E5B76A0DB1AA146E0E52F23B1F",
+   "title": "S2-EMU",
+   "type": "page",
+   "url": "http://10.0.2.2:8787/index.html",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:9222/devtools/page/96DBF2E5B76A0DB1AA146E0E52F23B1F"
+} ]

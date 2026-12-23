@@ -1,0 +1,4 @@
+﻿12-23 10:13:49.277  9263  9263 I S2EMU   : LOADLIBRARY_NODE=OK
+12-23 10:13:49.278  9263  9263 I S2EMU   : LOADLIBRARY_S2EMU=OK
+12-23 10:13:50.399  9263  9263 I S2EMU   : PROBES_JSON={"P1_libnode":{"dlopen":"ok"}"P2_log_print":{"sym":true,"call_rc":1}"P3_addon_linked":{"dlopen":"ok","napi_register_module_v1":true}"P4_addon_std":{"dlopen_error":"dlopen failed: cannot locate symbol "napi_create_function" referenced by "/data/data/com.dsh.s2emu/files/s2emu/hello-addon-std.node"..."}"P5_node_start":{"rc":0}}
+12-23 10:13:50.400  9263  9263 I S2EMU   : NODE_RESULT={"version":"v24.22.3","arch":"arm64","platform":"android","addon":{"hello":"world","version":"napi 10"},"addonStd":null,"addonStdError":"Error: dlopen failed: cannot locate symbol \"napi_create_function\" referenced by \"/data/data/com.dsh.s2emu/files/s2emu/hello-addon-std.node\"..."}

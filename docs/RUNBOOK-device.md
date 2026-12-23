@@ -675,7 +675,17 @@ $EngineProc = "${PKG}:engine"
 
 ---
 
-## 6. 总结果登记与状态
+## 6. R4 后续：dlopen 语义与模拟器边界（t15，2026-12-23）
+
+R4 探针（repo@1e0e26a）证明 arm64 翻译可执行但仅 uid=2000 shell 域功能口径；t15 用最小 APK 在**应用进程**补测（模拟器 emulator-5554，证据 `spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md`）：
+
+- **应用进程 dlopen 语义**：`System.loadLibrary("node")` → libnode（APK nativeLibraryDir）与 DT_NEEDED libnode 插件 dlopen **全绿、无需 shim**——shell 域的 `__android_log_print` 缺陷不迁移（t9 libnode 的 DT_NEEDED 已含 liblog.so）。`node::Start()` 进程内 rc=0，插件 `hello()==world`。
+- **静态 arm64 SIGSEGV(139) / 动态 PIE 正常**：静态 arm64 执行体在翻译桥下段错误，**必须动态 PIE**（R4 判定 B 的补充，真机同此判据）。
+- **标准形态插件在应用进程同样失败**：不 DT_NEEDED libnode 的插件 `cannot locate symbol "napi_create_function"`（与 shell 域一致）——`DT_NEEDED: libnode.so` 是硬规范，构建期断言（`engine/tools/hello-addon/build-addon.ps1` 强制 `-lnode`）。
+- **打包硬断言**：libnode 的 `libc++_shared.so` 依赖 APK 必须内嵌（否则应用命名空间 clns-* 解析失败：`library "libc++_shared.so" not found`）。
+- **模拟器跑通 ≠ 验收**：以上只答 dlopen 语义；性能/功耗、16 KB 真机加载、OEM 保活、国产 ROM 杀进程仍只能真机回答（见真机验收清单）。
+
+## 7. 总结果登记与状态
 
 | 阶段 | 当前状态（2026-12-23 定稿时） | 设备接入后执行结果（空） | 证据目录 |
 |---|---|---|---|
