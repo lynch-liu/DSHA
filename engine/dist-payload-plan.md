@@ -13,7 +13,7 @@
 
 | # | 问题 | 决定 |
 |---|---|---|
-| **D1** | dist 根注入方式（dsh 如何读到打包后的 `web/`） | **不是运行时注入，而是把 dist 作为真实 npm 包目录落在上游解析锚点**：`engine/<sha16>/node_modules/@deepseek-ai/dsh-web-frontend/`（最小 `package.json` + `dist/**`）。`dsh-web-app` 原有的 `require.resolve('@deepseek-ai/dsh-web-frontend/package.json')` 直接命中；dsh 源码零补丁、无环境变量、无启动参数。初稿的 `DSH_WEB_FRONTEND_DIST` 在 0.3.0-rc.4 源码中不存在，废弃；引擎根目录的独立 `web/` 目录取消。 |
+| **D1** | dist 根注入方式（dsh 如何读到打包后的 `web/`） | **不是运行时注入，而是把 dist 作为真实 npm 包目录落在上游解析锚点**：`engine/<sha16>/node_modules/@deepseek-ai/dsh-web-frontend/`（最小 `package.json` + `dist/**`）。`dsh-web-app` 原有的 `require.resolve('@deepseek-ai/dsh-web-frontend/package.json')` 直接命中；dsh 源码零补丁、无环境变量、无启动参数。**口径限定（2026-12-23，t25）**：「零补丁」指 **dsh 上游源码零补丁**；组装期 `spike/tools/assemble-engine-flat.py` L168-201 另有一处 **NARB CJS shim 注入产物载荷**（`node-addin-require-builtin-android-arm64@0.0.0-spike-shim`：`mode 33188` / product `require-builtin` / backend `nodeabi` / abi `node-v<modules>` / execArgv `--expose-internals`，证据 `spike/evidence/S-2/07-real-engine-boot.txt` §3）——即「源码零补丁 ＋ 一处组装期 shim 注入」，不是绝对零改动；该注入是 NARB 在 bionic 上的装载必需，不进 dsh 源码面。初稿的 `DSH_WEB_FRONTEND_DIST` 在 0.3.0-rc.4 源码中不存在，废弃；引擎根目录的独立 `web/` 目录取消。 |
 | **D2** | staging 原子移动 | **是**。dist 在解包阶段就写入 `files/engine-staging/<sha16>/node_modules/@deepseek-ai/dsh-web-frontend/dist/`，随整个 `<sha16>/` 目录一次同分区 `rename` 原子移入 `files/engine/`，**不单独搬运、不二次拷贝**；`fsync` 后 rename，`.installed` 在 rename 之后最后写；`current` 采用普通记录文件、临时文件 + rename 原子替换。 |
 | **D3** | CI job 归属 | **本仓库发布工作流 `.github/workflows/release-engine.yml` 内的独立 job `build-dsh-web-dist`**，不是台账 job 的一部分，也不塞进引擎组装 job 内部。它产出 `web-dist-<dsh-version>-<dist-sha8>` artifact 与 `dist-manifest.json`；`build-engine` 以 `needs: [ledger, build-dsh-web-dist]` 依赖台账与 dist 两个 job，下载 artifact、复核版本与摘要后注入再打 engine.zip。 |
 
@@ -115,6 +115,8 @@ files/engine/<sha16>/                       # engine.zip 解压后的引擎根�
 **`"./package.json"` 导出项是硬要求**：`exports` 存在时未列出的子路径被 Node 拒绝（实测 `ERR_PACKAGE_PATH_NOT_EXPORTED`），上游 `resolveDistIndex` 的 `catch` 会把它变成启动期 `web-app: @deepseek-ai/dsh-web-frontend is not resolvable from this composition`。
 
 运行时流向（无壳参与）：libnode 启动 dsh → `dsh-web-app` 的 `resolveDistIndex()` 从 `node_modules/@deepseek-ai/dsh-web-app/lib/index.js` 出发，按 Node `node_modules` 向上查找 → 命中 `<sha16>/node_modules/@deepseek-ai/dsh-web-frontend/package.json` → `distIndex = <该目录>/dist/index.html` → `FrontendStatic` 以 `dist/` 为 `distRoot` 服务；`/` 返回注入了 `<base href="./">` 的 index，`./assets/…` 相对 URL 落在同一 `distRoot`。壳层与启动器**不传任何新环境变量或参数**，也不感知 dist 存在。
+
+> **「零补丁」口径限定（2026-12-23，t25 入文）**：本方案对 dsh 上游源码零补丁，但组装期 `spike/tools/assemble-engine-flat.py:168-201` 注入一处 NARB CJS shim 产物载荷 `node-addin-require-builtin-android-arm64@0.0.0-spike-shim`（`mode 33188`、product `require-builtin`、backend `nodeabi`、abi `node-v<modules>`、execArgv `--expose-internals`；证据 `spike/evidence/S-2/07-real-engine-boot.txt` §3）。「零补丁」应读作「**源码零补丁 ＋ 一处组装期 shim 注入**」：该注入是 NARB 在 bionic 上的装载必需件，落在引擎包载荷侧、不改 dsh 源码面，也不影响上方「壳不传 env/参数」的边界。
 
 ### 3.2 依据
 

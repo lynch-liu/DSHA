@@ -1,0 +1,17 @@
+=== T001-RUNPATH raw/03 · SELinux 两态对照（emulator-5554，symlink 用例）===
+$ setenforce 0; getenforce
+Permissive
+$ cd /data/local/tmp/rp_test/engine-a1b2c3d4e5f6a7b8 && ./rp_runner ./test_symlink.so
+PASS test_value=43
+rc=0
+
+$ setenforce 1; getenforce
+Enforcing
+$ cd /data/local/tmp/rp_test/engine-a1b2c3d4e5f6a7b8 && ./rp_runner ./test_symlink.so
+PASS test_value=43
+rc=0
+
+$ getprop ro.dalvik.vm.native.bridge
+libndk_translation.so
+$ getprop ro.dalvik.vm.isa.arm64
+x86_64

@@ -1,0 +1,24 @@
+=== T001-RUNPATH raw/02 · 原子切换演示（emulator-5554）===
+# v1 目录 dep 返回 42，v2 目录 dep 返回 43；symlink 初始指向 v1
+
+$ ls -l /data/local/tmp/rp_test/engine
+lrwxrwxrwx 1 root root 23 2026-12-23 11:32 /data/local/tmp/rp_test/engine -> engine-a1b2c3d4e5f6a7b8
+
+$ cd /data/local/tmp/rp_test/engine-e5f6a7b8c9d0e1f2 && ./rp_runner2 ./test_symlink.so
+PASS first=43 second=43 same_handle=yes
+rc=0
+# 说明：test_value = dep_value+1 = 43（v1 的 dep=42）；同进程双 dlopen 返回同一句柄（引用计数）
+
+# 原子切换：symlink 重指向 v2
+$ ln -sfn engine-e5f6a7b8c9d0e1f2 /data/local/tmp/rp_test/engine
+$ ls -l /data/local/tmp/rp_test/engine
+lrwxrwxrwx 1 root root 23 2026-12-23 11:33 /data/local/tmp/rp_test/engine -> engine-e5f6a7b8c9d0e1f2
+
+# 新进程重跑：fresh dlopen 解析到 v2（dep=43 → test_value=44）
+$ cd /data/local/tmp/rp_test/engine-e5f6a7b8c9d0e1f2 && ./rp_runner2 ./test_symlink.so
+PASS first=44 second=44 same_handle=yes
+rc=0
+
+# 切回 v1（收尾）
+$ ln -sfn engine-a1b2c3d4e5f6a7b8 /data/local/tmp/rp_test/engine
+lrwxrwxrwx 1 root root 23 2026-12-23 11:33 /data/local/tmp/rp_test/engine -> engine-a1b2c3d4e5f6a7b8

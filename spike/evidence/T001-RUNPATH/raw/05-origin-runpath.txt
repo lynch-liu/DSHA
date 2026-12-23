@@ -1,0 +1,10 @@
+=== T001-RUNPATH raw/05 · $ORIGIN RUNPATH 变体（emulator-5554，arm64 翻译）===
+$ clang --target=aarch64-linux-android26 -shared -fPIC test.c -o test_origin.so -L. -ldep -Wl,-rpath,$ORIGIN/../engine
+$ llvm-readelf -d test_origin.so | grep RUNPATH
+0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN/../engine]
+
+$ cd /data/local/tmp/rp_test/engine-a1b2c3d4e5f6a7b8 && ./rp_runner ./test_origin.so
+PASS test_value=43
+rc=0
+# 结论：本机 bionic（API 35 + libndk_translation）下 $ORIGIN 正常展开；
+# host2「$ORIGIN 在 ndk_translation 下不展开」不适用于此 build/布局——runner 编译参数决定。

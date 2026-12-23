@@ -222,4 +222,37 @@
 | S-6 证据模板 | [`spike/evidence/S-6/README.md`](../../spike/evidence/S-6/README.md) | 两变体体积/内存/弱网测量口径与「待阈值校准」规则；本简报 §4.2 的回填槽与之对应 |
 | S-1a 实测（背景） | [`spike/evidence/S-1a/build.md`](../../spike/evidence/S-1a/build.md)、[`dist-manifest.txt`](../../spike/evidence/S-1a/dist-manifest.txt) | 上游前端 dist 构建已完成与文件字节（原始 20 文件 4,027,494 B；定稿筛选后发布载荷参考 14 文件 857,748 B）；不是 APK/engine.zip 实测 |
 
-*简报完（§0–§6 为决策前基线，已保留；§7 为拍板登记） · 状态：✅ 已拍板（2026-12-23，用户选 A：首发包内嵌 engine.zip）· 实测、落地与超限复评条件见 §5.2、§7；拍板不等于实测通过。*
+---
+
+## 9. RUNPATH × engineDir hash 后缀冲突：symlink 跟随性实测（2026-12-23，t25）
+
+### 9.1 冲突
+
+定稿 D2 要求引擎按 `files/engine/<sha16>/` **整树原子切换/回滚**（hash 后缀 = 版本目录名）；而 runner（`node-runner`）的 `DT_RUNPATH` 是**编译期写死的固定绝对路径**（host2 实测：`/data/user/0/<pkg>/files/engine/...` 形态），`$ORIGIN` 在其构建下不展开。若 engineDir 带 hash 后缀，RUNPATH 与「目录名随版本变」直接相冲——切换后 runner 按旧 RUNPATH 找库，链接失败。
+
+### 9.2 三候选
+
+| 候选 | 机制 | 原子性 |
+|---|---|---|
+| **A** | `files/engine/engine` 作 symlink → `files/engine/<sha16>`，runner DT_RUNPATH 指 symlink 路径 | 理论上保住（symlink 重指 = 原子切换） |
+| B | 每个发布重编 runner（RUNPATH 写死当次 `<sha16>`） | 不破坏原子性但重编成本高 |
+| C | `LD_LIBRARY_PATH` + unsafe-dlopen | 进程级 env 状态，违背 D1「壳不传新环境变量」边界 |
+
+### 9.3 实测（两台模拟器，可控最小探针；证据 [`spike/evidence/T001-RUNPATH/`](../../spike/evidence/T001-RUNPATH/README.md)）
+
+| 用例 | 结果 |
+|---|---|
+| RUNPATH 经 symlink（**候选 A**） | **PASS**（arm64 翻译 × SELinux Enforcing/Permissive × x86_64 原生，四组合全通） |
+| RUNPATH 直接版本目录（对照） | PASS |
+| symlink＋尾斜杠 | PASS |
+| RUNPATH=`$ORIGIN/../engine` | **PASS**（本机 API 35 + libndk_translation 下 `$ORIGIN` 正常展开——host2「不展开」结论不适用于此 build/布局） |
+| **原子切换演示**（symlink v1→v2 后新进程重 dlopen） | **新解析立即跟随切换**（44 vs 43）；同进程双 dlopen `same_handle=yes`（已驻留库不受切换影响）——**原子性语义保住** |
+| RUNPATH 指向不存在目录（失败报文原文） | `dlopen failed: library "libdep.so" not found: needed by … in namespace (default)` |
+
+### 9.4 结论与落地口径
+
+- **候选 A 实测 Go**：symlink 在 DT_RUNPATH 中被 bionic 跟随，原子切换后新 dlopen 解析新版本目录——与 D2 整树切换兼容，**无需每版重编 runner（候选 B 不必要）、无需 unsafe dlopen（候选 C 不采纳）**。
+- **附带发现**：`$ORIGIN` 在本环境可用。若 runner 与 libnode 同放 `<sha16>/` 内，`DT_RUNPATH=$ORIGIN` 直接免 symlink；若 runner 固定在 `files/engine/node-runner`，`$ORIGIN/../engine` ＋ symlink 同验通过。**T103/T301 按壳的目录设计二选一**，约束是 runner 与 engine 目录的相对位置固定。
+- **未冒充已测**：本实验在 `/data/local/tmp`（tmpfs 域）做；**真实应用沙盒目录内 symlink 的 SELinux 放行（`app_data_file`/`apk_data_file` 的 search 权限）留 T103 落地时实测**，本卡不预填。
+
+*简报完（§0–§6 为决策前基线，已保留；§7 为拍板登记；§9 为 t25 RUNPATH 实测增补） · 状态：✅ 已拍板（2026-12-23，用户选 A：首发包内嵌 engine.zip）· 实测、落地与超限复评条件见 §5.2、§7、§9；拍板不等于实测通过。*

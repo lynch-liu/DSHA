@@ -1,0 +1,18 @@
+=== T001-RUNPATH raw/06 · RUNPATH/NEEDED 原始串（llvm-readelf -d，arm64）===
+$ llvm-readelf -d test_symlink.so
+0x000000000000001d (RUNPATH)      Library runpath: [/data/local/tmp/rp_test/engine]
+0x0000000000000001 (NEEDED)       Shared library: [libdep.so]
+0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+
+$ llvm-readelf -d test_symlink_slash.so
+0x000000000000001d (RUNPATH)      Library runpath: [/data/local/tmp/rp_test/engine/]
+
+$ llvm-readelf -d test_direct.so
+0x000000000000001d (RUNPATH)      Library runpath: [/data/local/tmp/rp_test/engine-a1b2c3d4e5f6a7b8]
+
+$ llvm-readelf -d test_missing.so
+0x000000000000001d (RUNPATH)      Library runpath: [/data/local/tmp/rp_test/engine-nope]
+
+$ llvm-readelf -d test_origin.so
+0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN/../engine]
