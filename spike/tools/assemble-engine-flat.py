@@ -96,7 +96,19 @@ def resolve(name, spec=""):
     return resolve_external(name, spec)
 
 closed = {}
-queue = [("@deepseek-ai/dsh", "")]
+# Seed with the CLI, the profile-boot dynamic import graph (workspace packages
+# pulled in at runtime, not from the CLI's static deps), and the profile's
+# bundle layers (dsh-mobile profile bundles: dsh-base, dsh-web-app, dsh-mobile).
+queue = [("@deepseek-ai/dsh", ""),
+         ("@deepseek-ai/dsh-app-boot", ""),
+         ("@deepseek-ai/dsh-official-bundles", ""),
+         ("@deepseek-ai/dsh-home-paths", ""),
+         ("@deepseek-ai/dsh-http-proxy", ""),
+         ("@deepseek-ai/dsh-launch-environment", ""),
+         ("@deepseek-ai/dsh-cmdline", ""),
+         ("@deepseek-ai/dsh-base", ""),
+         ("@deepseek-ai/dsh-web-app", ""),
+         ("@deepseek-ai/dsh-mobile", "")]
 while queue:
     name, spec = queue.pop(0)
     if name in closed:
@@ -107,7 +119,16 @@ while queue:
         continue
     closed[name] = src
     try:
-        deps = pkg_json(src).get("dependencies", {}) or {}
+        pj = pkg_json(src)
+        deps = {}
+        for key in ("dependencies", "optionalDependencies"):
+            for dep, dspec in (pj.get(key) or {}).items():
+                deps.setdefault(dep, dspec)
+        # peerDependencies: only workspace: ones are guaranteed present in the
+        # flat tree (external peers may be provided by the host profile).
+        for dep, dspec in (pj.get("peerDependencies") or {}).items():
+            if str(dspec).startswith("workspace:"):
+                deps.setdefault(dep, dspec)
     except Exception as e:
         print("WARN no package.json:", name, e)
         continue
@@ -127,9 +148,14 @@ def slim_copy(src, dst):
     for entry in os.listdir(src):
         s = os.path.join(src, entry)
         if os.path.isdir(s):
-            if entry in KEEP_DIRS:
-                slim_copy(s, os.path.join(dst, entry))
-        elif entry in KEEP_FILES or entry.endswith(".cjs") or entry.endswith(".mjs"):
+            # Skip nested node_modules: workspace packages in dsh-src carry
+            # symlinked dep trees that must not be flattened here (the flat
+            # tree resolves deps itself). External .pnpm packages keep their
+            # deps as siblings, so nothing is lost.
+            if entry == "node_modules":
+                continue
+            slim_copy(s, os.path.join(dst, entry))
+        elif entry in KEEP_FILES or entry.endswith((".js", ".cjs", ".mjs", ".json", ".patch.yml")):
             shutil.copy2(s, os.path.join(dst, entry))
             total += os.path.getsize(os.path.join(dst, entry))
 
@@ -138,6 +164,46 @@ os.makedirs(NM_OUT, exist_ok=True)
 for name, src in sorted(closed.items()):
     dst = os.path.join(NM_OUT, *name.split("/"))
     slim_copy(src, dst)
+
+# ---- NARB android shim (EMU-1 finding) ----
+# Upstream ships no node-addon-require-builtin-android-arm64 optional package and
+# no prebuilt require_builtin.node, so cordis-plugin-loader / dsh-app-boot /
+# the profile worker die in loadEntry() with "No usable native binding". The
+# loader package itself already prefers `createRequire(...)(id)` under
+# --expose-internals; the shim synthesizes the optional-package binding the
+# same way, satisfying node-addon-native-custom-loader's validation contract
+# (requireBuiltin / isAllowedInternalId / getNativeBindingInfo). The engine
+# must therefore be started with --expose-internals.
+narb_shim = os.path.join(NM_OUT, "node-addon-require-builtin-android-arm64")
+if os.path.isdir(narb_shim):
+    shutil.rmtree(narb_shim)
+os.makedirs(narb_shim, exist_ok=True)
+with open(os.path.join(narb_shim, "package.json"), "w", encoding="utf-8") as f:
+    json.dump({
+        "name": "node-addon-require-builtin-android-arm64",
+        "version": "0.0.0-spike-shim",
+        "main": "./index.cjs",
+    }, f, indent=2)
+with open(os.path.join(narb_shim, "index.cjs"), "w", encoding="utf-8") as f:
+    f.write(
+        "const { createRequire } = require(\"node:module\");\n"
+        "const nodeRequire = createRequire(__filename);\n"
+        "exports.requireBuiltin = function requireBuiltin(id) {\n"
+        "  if (process.execArgv.includes(\"--expose-internals\")) return nodeRequire(id);\n"
+        "  throw new Error(`internal module ${id} requires --expose-internals`);\n"
+        "};\n"
+        "exports.isAllowedInternalId = function isAllowedInternalId(id) {\n"
+        "  return typeof id === \"string\" && id.startsWith(\"internal/\");\n"
+        "};\n"
+        "exports.getNativeBindingInfo = function getNativeBindingInfo() {\n"
+        "  return {\n"
+        "    mode: \"33188\",\n"
+        "    product: \"require-builtin\",\n"
+        "    backend: \"nodeabi\",\n"
+        "    abi: `node-v${process.versions.modules}`,\n"
+        "  };\n"
+        "};\n"
+    )
 
 # ---- frontend anchor (D1) ----
 fe = os.path.join(NM_OUT, "@deepseek-ai", "dsh-web-frontend")
@@ -177,7 +243,8 @@ os.makedirs(os.path.dirname(wrapper), exist_ok=True)
 with open(wrapper, "w", encoding="utf-8") as f:
     f.write("#!/usr/bin/env node\n")
     f.write("// S-2-EMU real engine entry: delegates to the flat tree's dsh CLI.\n")
-    f.write("import \"../node_modules/@deepseek-ai/dsh/lib/bin.js\";\n")
+    f.write("import { runCli } from \"../node_modules/@deepseek-ai/dsh/lib/bin.js\";\n")
+    f.write("await runCli();\n")
 total += os.path.getsize(wrapper)
 
 print("payload bytes:", total)

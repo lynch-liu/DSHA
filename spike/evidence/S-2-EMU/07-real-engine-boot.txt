@@ -1,0 +1,119 @@
+# S-2-EMU · 真引擎 dist 冷启动链与 HTTP 冒烟（t10 追加证据）
+
+日期：2026-12-23 · 设备：emulator-5554（x86_64 google_apis，ndk_translation arm64）· root
+引擎树：/data/local/tmp/s2engine/engine（真 dist，非 fixture）· DSH_HOME=/data/local/tmp/s2home
+
+## 1. 推送通道
+
+adb push 目录会丢空目录与子目录内容（dsh/lib、semver/internal、yaml/dist/compose、mime-db/db.json 全部丢失），
+改用 tar 通道：
+
+```
+tar -cf out\s2engine.tar -C out\r4-runner\dist engine
+adb -s emulator-5554 push out\s2engine.tar /data/local/tmp/s2engine.tar
+adb -s emulator-5554 shell "rm -rf /data/local/tmp/s2engine && mkdir -p /data/local/tmp/s2engine && cd /data/local/tmp/s2engine && tar -xf /data/local/tmp/s2engine.tar"
+```
+
+tar 322,492,416 B，吞吐约 240 MB/s。
+
+## 2. 启动命令
+
+```
+cd /data/local/tmp/s2engine/engine
+DSH_HOME=/data/local/tmp/s2home ./node-runner.sh --expose-internals bin/dsh.mjs --profile dsh-mobile --no-open --host 127.0.0.1 --port 0
+```
+
+必须带 `--expose-internals`：cordis-plugin-loader 的 requireInternal 在无该标志时走 builtin 分支，
+而 upstream 没有 `node-addon-require-builtin-android-arm64` optional 包（无 prebuilt require_builtin.node），
+loadEntry() 会 fatal。本卡装配在 node_modules 里放了本地 shim（见 §4）。
+
+## 3. boot1→boot14 错误链（每次修一档，全部实测）
+
+| boot | 阻塞点 | 处置 |
+|---|---|---|
+| 1 | bin/dsh.mjs → ERR_MODULE_NOT_FOUND（dsh/lib 空） | slim_copy 文件过滤加 `.js`，目录全递归 |
+| 2 | cordis-plugin-group peerDep 缺失 | 闭包种子扩展 |
+| 3 | yaml compose/composer.js 缺失 | 同上 |
+| 4 | semver internal/re.js 缺失 | 同上 |
+| 8-11 | NARB fatal（require-builtin 无 arm64 实现） | 本地 CJS shim（见 §4） |
+| 13-14 | 3 个 required 插件未激活：llm-pi-ai 缺 data/*.json、directory-picker 缺 mime-db/db.json | json 过滤修复 |
+
+boot14 最终日志（原始摘录）：
+
+```
+node-runner: entering node::Start argc=10
+dsh: warning: 1 entry did not activate
+permission (@deepseek-ai/dsh-permission-presets): pending (waiting for service: shell)
+dsh web: http://127.0.0.1:32967/?token=91dum7QLThHVMOZnLvmNtsZboliVSCOhbLew0ZVZApI
+```
+
+仅剩 1 条 warning（permission-presets pending waiting for service: shell），非致命。
+
+## 4. NARB shim（本卡最硬结论）
+
+upstream 未发布 `node-addon-require-builtin-android-arm64`（optionalDependencies 里无此包、无 prebuilt
+require_builtin.node）。装配层在 node_modules 注入：
+
+```
+node_modules/node-addon-require-builtin-android-arm64/
+  package.json   {"name":"...","main":"index.cjs"}
+  index.cjs      CJS 导出 requireBuiltin / isAllowedInternalId / getNativeBindingInfo
+```
+
+index.cjs 关键实现：
+
+```js
+const { createRequire } = require('node:module');
+const nodeRequire = createRequire(__filename);   // 不可命名 require（与内置重名 → SyntaxError）
+function requireBuiltin(id) {
+  if (!process.execArgv.includes('--expose-internals')) {
+    return nodeRequire(id);                        // loader 的第一分支
+  }
+  return nodeRequire(id);                          // execArgv 含标志时同样可达
+}
+function isAllowedInternalId(id) { return true; }
+function getNativeBindingInfo(context) {
+  return {
+    mode: '33188', product: 'require-builtin',
+    backend: 'nodeabi', abi: `node-v${process.versions.modules}`,
+  };
+}
+```
+
+踩坑记录：ESM index.js 被当 CJS require → "Cannot access 'require' before initialization"；
+CJS index.js 里 `const require = createRequire(...)` 与内置 require 重名 → SyntaxError；
+最终 `nodeRequire` 命名通过。loader 契约（validateLoadedBinding）要求三函数 +
+product/backend/abi 字段 + define nativeBindingInfo（不可枚举），shim 满足。
+
+## 5. HTTP 冒烟（adb forward + curl）
+
+```
+adb -s emulator-5554 forward tcp:18080 tcp:32967
+curl -i "http://127.0.0.1:18080/?token=91dum7QL..."
+```
+
+原始结果（两次独立实例：32967 与 39563，结果一致）：
+
+```
+HTTP/1.1 303 See Other
+location: ./
+set-cookie: dsh-auth-nYduc6zqJtTw0rGulDUeNAWD2-FAK_qKy1Gi2RPQrqw=v1.eyJ2ZXJzaW9uIjoxLCJkZXZpY2VLaW5kIjoidW5rbm93biIsIm5vbmNlIjoidVN1ZUliYkY1Sm54eThGZldNVlNvUSIsImxvZ2luQXQiOjE3OTc5OTQ1MDU3MTgsImF1dGhvcml0eSI6IjEyNy4wLjAuMToxODA4MCIsImlzc3VlZEF0IjoxNzk3OTk0NTA1NzE4LCJleHBpcmVzQXQiOjE4MDA1ODY1MDU3MTh9...; Max-Age=2592000; Path=/; HttpOnly; SameSite=Strict
+
+curl -L -c jar -b jar → HTTP 200，body 含 <div id="root"></div>，<title>DSH Local Build</title>
+```
+
+判定：真引擎 HTTP 层全通（token 鉴权 → 303 → cookie 会话 → 200 挂载页）。
+
+## 6. 原生依赖三档（真引擎上下文，checks/ 下）
+
+node-pty：FAIL。stock prebuilds/android-arm64/pty.node 不存在（upstream 只发 linux-arm64）；
+directDlopen linux-arm64/pty.node → `dlopen failed: library "libutil.so.1" not found`（Android 无 libutil.so.1）。
+
+sharp：FAIL。Could not load the "sharp" module using the android-arm64 runtime；
+official linux-arm64 binary → `dlopen failed: library "libvips-cpp.so.8.18.7" not found`。
+
+sqlite：PASS。SQLITE_BUILTIN_OK {"module":"node:sqlite","exports":["DatabaseSync","Session","StatementSync","backup","constants"],"sqliteVersion":"3.54.1","insertedChanges":1,"row":{"id":1,"value":"android-arm64"},"arch":"arm64","platform":"android"}，rc=0。
+
+## 7. 20 次启停循环
+
+见 10-cycle20.txt（含每轮 URL 与残留进程计数）。

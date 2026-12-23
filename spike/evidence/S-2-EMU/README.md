@@ -175,7 +175,18 @@ version()=napi 10
 | # | 事项 |
 |---|---|
 | Q1 | `napi_get_version` 经 dlsym 返回 1 的成因（见 §4.1） |
-| Q2 | 真引擎 dist（非夹具）在译制层的启动耗时、内存峰值、20 次启停残留 |
-| Q3 | `node-pty` / `sharp` / `sqlite` 三类生产原生依赖在 ndk_translation 下能否加载（R4-RUNNER 只在 arm64 宿主镜像上测过部分档位） |
-| Q4 | 译制层的长期稳定性与磁盘占用（本卡最长单次 node 进程 3.3 s） |
+| ~~Q2~~ | ~~真引擎 dist（非夹具）在译制层的启动耗时、内存峰值、20 次启停残留~~ → **已实测关闭**（t10 追加证据）：20 次启停全 OK、kill 后残留进程 0，见 `10-cycle20.txt`；启动链与 HTTP 冒烟见 `07-real-engine-boot.txt`；原生依赖三档见 `09-native-deps.txt` |
+| ~~Q3~~ | ~~`node-pty` / `sharp` / `sqlite` 三类生产原生依赖在 ndk_translation 下能否加载~~ → **已实测关闭**（真引擎上下文）：node-pty FAIL（linux prebuild 依赖 `libutil.so.1`）、sharp FAIL（依赖 `libvips-cpp.so.8.18.7`）、sqlite PASS（内置模块），见 `09-native-deps.txt` |
+| Q4 | 译制层的长期稳定性与磁盘占用（本卡最长单次 node 进程 3.3 s）→ 20 次循环已覆盖短期稳定性；长期稳定性仍未测 |
 | Q5 | `-gpu host` 硬件 GPU（EMU-1 O1）与本卡无关，仍未测 |
+
+## 8. t10 追加证据索引（真引擎 dist 冷启动链，2026-12-23）
+
+| 文件 | 内容 |
+|---|---|
+| `07-real-engine-boot.txt` | 推送通道（tar）、启动命令、boot1→boot14 错误链与逐档修复、NARB shim 实现与踩坑、HTTP 冒烟原始输出（303 → cookie → 200，`<div id="root">` + `DSH Local Build`） |
+| `09-native-deps.txt` | `checks/{node-pty,sharp,sqlite}.js` 三档原始输出与判定 |
+| `10-cycle20.txt` | 20 次启停循环原始日志：`SUMMARY: ok=20 fail=0`，每轮 URL + residual=0 |
+
+口径：本节全部为**真引擎 dist**（`out/r4-runner/dist/engine` 装配后推送到设备）上下文，
+不是 §2 的合成探针；`bin/dsh.js` 夹具口径仍以 §2–§5 为准。

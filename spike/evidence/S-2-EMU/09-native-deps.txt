@@ -1,0 +1,86 @@
+# S-2-EMU · 真引擎上下文原生依赖三档实测（t10 追加证据）
+
+日期：2026-12-23 · 设备：emulator-5554（x86_64 guest + ndk_translation arm64）·
+probes 目录：/data/local/tmp/s2engine/probes（node-pty / sharp 的 node_modules 实验输入）
+
+命令（每档一条，node-runner.sh --expose-internals 走真引擎 dist）：
+
+```
+cd /data/local/tmp/s2engine/engine
+DSH_HOME=/data/local/tmp/s2home exec ./node-runner.sh --expose-internals checks/node-pty.js
+DSH_HOME=/data/local/tmp/s2home exec ./node-runner.sh --expose-internals checks/sharp.js
+DSH_HOME=/data/local/tmp/s2home exec ./node-runner.sh --expose-internals checks/sqlite.js
+```
+
+## node-pty.js（FAIL）
+
+```
+NODE_PTY_PROBE {
+  "runtime": { "platform": "android", "arch": "arm64" },
+  "stockRequire": {
+    "loaded": false,
+    "name": "Error",
+    "message": "Failed to load native module: pty.node, checked: build/Release, build/Debug, prebuilds/android-arm64: Error: Cannot find module './prebuilds/android-arm64/pty.node'\nRequire stack:\n- /data/local/tmp/s2engine/probes/node_modules/node-pty/lib/utils.js\n- /data/local/tmp/s2engine/probes/node_modules/node-pty/lib/index.js\n- /data/local/tmp/s2engine/engine/checks/node-pty.js"
+  },
+  "linuxArm64ElfUnderAndroidDir": {
+    "loaded": false,
+    "name": "Error",
+    "message": "Failed to load native module: pty.node, checked: build/Release, build/Debug, prebuilds/android-arm64: Error: Cannot find module './prebuilds/android-arm64/pty.node'\nRequire stack:\n- /data/local/tmp/s2engine/probes/node_modules/node-pty-android64-alias/lib/utils.js\n- /data/local/tmp/s2engine/probes/node_modules/node-pty-android64-alias/lib/index.js\n- /data/local/tmp/s2engine/engine/checks/node-pty.js"
+  },
+  "directDlopenLinuxArm64": {
+    "loaded": false,
+    "name": "Error",
+    "code": "ERR_DLOPEN_FAILED",
+    "message": "dlopen failed: library \"libutil.so.1\" not found: needed by /data/local/tmp/s2engine/probes/node_modules/node-pty/prebuilds/linux-arm64/pty.node in namespace (default)"
+  },
+  "note": "second attempt is an experiment-only directory alias; upstream prebuild is linux-arm64/pty.node"
+}
+node-runner: node::Start returned rc=1
+```
+
+判定：FAIL。upstream node-pty 只发 linux-arm64 prebuild（无 android-arm64 目录）；linux prebuild 的
+DT_NEEDED 含 libutil.so.1，Android bionic 无此库，dlopen 直接失败。
+
+## sharp.js（FAIL）
+
+```
+SHARP_PROBE {
+  "runtime": { "platform": "android", "arch": "arm64" },
+  "stockRequire": {
+    "loaded": false,
+    "name": "Error",
+    "message": "Could not load the \"sharp\" module using the android-arm64 runtime\nPossible solutions:\n- Manually install libvips >= 8.18.7\n    See https://sharp.pixelplumbing.com/install#building-from-source\n- Add WebAssembly-based dependencies:\n    npm install sharp @img/sharp-wasm32\n- Consult the installation documentation:\n    See https://sharp.pixelplumbing.com/install"
+  },
+  "officialLinuxArm64Binary": {
+    "loaded": false,
+    "name": "Error",
+    "code": "ERR_DLOPEN_FAILED",
+    "message": "dlopen failed: library \"libvips-cpp.so.8.18.7\" not found: needed by /data/local/tmp/s2engine/probes/node_modules/@img/sharp-linux-arm64/lib/sharp-linux-arm64-0.35.5.node in namespace (default)"
+  },
+  "note": "official optional packages are scratch-only experiment inputs; neither is a production addon for Android"
+}
+node-runner: node::Start returned rc=1
+```
+
+判定：FAIL。sharp 的 arm64 原生件依赖 libvips-cpp.so.8.18.7，Android 无 libvips。
+
+## sqlite.js（PASS）
+
+```
+SQLITE_BUILTIN_OK {"module":"node:sqlite","exports":["DatabaseSync","Session","StatementSync","backup","constants"],"sqliteVersion":"3.54.1","insertedChanges":1,"row":{"id":1,"value":"android-arm64"},"arch":"arm64","platform":"android"}
+node-runner: node::Start returned rc=0
+```
+
+判定：PASS。node:sqlite 为 Node 内置模块（无需原生 addon），在 ndk_translation arm64 下
+建库/插入/读取全通，sqliteVersion 3.54.1。
+
+## 汇总
+
+| 依赖 | 结果 | 根因 |
+|---|---|---|
+| node-pty | FAIL | upstream 无 android-arm64 prebuild；linux prebuild 依赖 libutil.so.1（Android 无） |
+| sharp | FAIL | 原生件依赖 libvips-cpp.so.8.18.7（Android 无 libvips） |
+| sqlite | PASS | 内置模块，无原生件 |
+
+与 R4-RUNNER 在 arm64 宿主镜像上的结论一致：生产原生依赖在 Android 上必须 NDK 自编并
+按 bionic 依赖面裁剪，不能直接复用 linux prebuild。
