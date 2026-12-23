@@ -1,0 +1,4 @@
+URL=http://127.0.0.1:34573
+TOKEN=BjcL9J9W3N6hcg9CXKbxcNK25MHMKeN4x84vpN-0zIE
+DEVICE=emulator-5554
+ENGINE_TREE=/data/local/tmp/s2engine/engine (real dist, not fixture)

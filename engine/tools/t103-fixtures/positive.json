@@ -1,0 +1,8 @@
+{
+  "_comment": "T103′ 正例期望集（t62）。index_markers：挂载页必须包含的标记；min_assets：./assets/ 引用下限（0=该段记 SKIP 口径由调用方处理，骨架默认 1）。",
+  "index_markers": [
+    "<div id=\"root\">",
+    "<base href=\"./\">"
+  ],
+  "min_assets": 1
+}

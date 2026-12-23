@@ -1,0 +1,7 @@
+{
+  "_comment": "T103′ 负例期望集（t62）。每条定义「该红必须红」的口径：no_token_status=无 token GET / 必须不是 200（实测引擎 401）；missing_asset_status=不存在的 ./assets/ URL 必须 404；marker_mismatch=喂错误期望集时 fixture 依赖断言（index contains / index references）必须全部红，链断言不依赖 fixture 不计；wrong_chain=无 token 直接 GET / 不得满足 303 链。",
+  "no_token_status": "not_200",
+  "missing_asset_status": "404",
+  "marker_mismatch": "fixture_dep_all_red",
+  "wrong_chain": "no_303"
+}
