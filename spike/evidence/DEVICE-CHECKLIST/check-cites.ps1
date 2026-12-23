@@ -254,7 +254,17 @@ $md.Add("- hash claims: PASS $(($hashRows | Where-Object {$_.verdict -eq 'PASS'}
 $md.Add('')
 if ($fail.Count -gt 0 -or $chapFail.Count -gt 0) { $md.Add('**FAIL is non-zero - fix citations before committing.**') } else { $md.Add('**FAIL = 0.**') }
 
+$md.Add('- t32 gate: control chars / U+FFFD scanned over this report itself (C0 excl CR/LF/TAB + DEL + FFFD); a polluted span fails the run.')
+$md.Add('')
+
 [System.IO.File]::WriteAllText($Report, ($md -join "`n") + "`n", (New-Object System.Text.UTF8Encoding($false)))
+
+# t32 gate: control chars / U+FFFD in this tool's own report artifact
+$ctrlPattern = '[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFD]'
+$ctrlCount = ([regex]::Matches([System.IO.File]::ReadAllText($Report), $ctrlPattern)).Count
+Write-Output ("[check-cites] ctrl={0}" -f $ctrlCount)
+if ($ctrlCount -gt 0) { throw "t32 gate: control chars / U+FFFD present in own report artifact ($ctrlCount)" }
+
 Write-Output ("[check-cites] line PASS={0} FAIL={1} chapPASS={2} chapFAIL={3} UNVERIFIED={4} hashPASS={5} hashFAIL={6}" -f $pass.Count, $fail.Count, $chapPass.Count, $chapFail.Count, $unv.Count, ($hashRows | Where-Object {$_.verdict -eq 'PASS'}).Count, ($hashRows | Where-Object {$_.verdict -eq 'FAIL'}).Count)
 if ($fail.Count -gt 0) { foreach ($r in $fail) { Write-Output ("  FAIL: {0} (item {1}) {2}" -f $r.cite, $r.item, $r.why) } }
 if ($chapFail.Count -gt 0) { foreach ($r in $chapFail) { Write-Output ("  chapFAIL: {0} (item {1}) {2}" -f $r.cite, $r.item, $r.why) } }

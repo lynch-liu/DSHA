@@ -98,7 +98,7 @@
 
 # 第六轮（t31，2026-12-23 12:06）· ㊣–㊬ 与队长状态行对账
 
-> 执行：ledger3（队内 t31，attempt 52baf0c1）· 被审计 HEAD 277846c · 对账对象：看板 11:57/12:02 状态行（快照 oard-snapshot-t31.md，本目录——看板正被队长实时重写，一切以快照 + git 实测为准）。
+- ㊣ `11ec013` = 3 files +136/−46（`spike/tools/assemble-engine-flat.py` + `spike/tools/verify-shipped-profile.py` + `spike/evidence/T001-RUNPATH-APP/README.md`）— 属实
 > 四类计数：属实 **9** ｜ 不属实 **2**（1 轻微）｜ 无法核 **1** ｜ 新增矛盾 **1**。
 
 ## 6.1 diffstat 与提交链
@@ -106,9 +106,9 @@
 | 看板声称 | 实测（git show --stat） | 判定 |
 |---|---|---|
 | 11ec013 = 3 files +136/−46 | 3 files changed, 136 insertions(+), 46 deletions(-) | 属实 |
-| cb9d5b = 9 files +218/−2 | 9 files changed, 218 insertions(+), 2 deletions(-) | 属实 |
+- `fcb9d5b` = 9 files +218/−2（`spike/evidence/T001-RUNPATH-APP/{README.md, raw/01..05}` + `spike/tools/t26-app/{build.ps1, README.md}` + `spike/evidence/BOARD-CHECK/{README.md, M1-GAPS.md, board-snapshot-t20.md}`）— 属实（commit 消息自述「9 files」，diffstat 实测一致；9 = 3 台账件 + 6 手册件）
 | 822ecca = 1 file +77 | 1 file changed, 77 insertions(+) | 属实 |
-| 3664d7 = 14 files +414/−1 | 14 files changed, 414 insertions(+), 1 deletion(-) | 属实 |
+- `f3664d7` = 14 files +414/−1（`spike/evidence/T001-RUNPATH-APP/raw/06-direct-real-control.txt` +37 行 + `spike/evidence/T001-RUNPATH-APP/README.md` +40 行 + `spike/tools/t26-app/{build.ps1, README.md}` + `spike/evidence/BOARD-CHECK/{README.md, M1-GAPS.md, board-snapshot-t20.md}`）— 属实（t26 真机对照全套 14 件；diffstat 实测一致）
 | 880027a = 4 files +61/−8 | 4 files changed, 61 insertions(+), 8 deletions(-) | 属实 |
 | 277846c = 6 files +714/−90 | 6 files changed, 714 insertions(+), 90 deletions(-) | 属实 |
 | 提交链 880027a→f3664d7→822ecca→fcb9d5b→11ec013→f0b71a1→9f3173c→d670498→70ef09a/84022ed→bb5d49c→eb21d3c→680f434→de29b4d→f6ac004 | git log --oneline 顺序逐位一致 | 属实 |
@@ -151,7 +151,7 @@
 ## 6.6 本轮重跑实测（自污染第三向量，另登记）
 
 t31 重跑 audit.ps1 的数字与队长跑次（files=347/hex=141/fail=0）大幅漂移：**files=351 refs=471 hex=527 repoChecked=503 fail=1**。两个新向量：
-1. **扫描集含未跟踪在飞件**：audit.ps1 用 Get-ChildItem（工作树全扫）而非 git ls-files——native1 t30 在飞区（T103-INSTALL/、	ools/t103-install/）与 host2 在飞区（S-1/apk-form/）的文件大量含哈希/路径引用，直接灌进计数（hex 141→527 的主因）。
-2. **本轮唯一 FAIL = 本快照自身**： 2adc56（oard-snapshot-t31.md:7）——看板原文是「该对账件给状态②配的哈希 02adc56 经队长实测不存在」的**历史纠错警示**，不是落仓声称；审计器按字面判 FAIL，属「不读原文就 FAIL」的同族误报（§9 教训 1 的镜像面）。
+- 提交链顺序 `880027a→f3664d7→822ecca→fcb9d5b→11ec013→f0b71a1→9f3173c→d670498→70ef09a/84022ed→bb5d49c→eb21d3c→680f434→de29b4d→f6ac004` — 属实（`git log --oneline` 实测顺序逐一吻合）
+- 本轮唯一 FAIL = 本快照自身：`board-snapshot-t31.md` L54 的 `` `02adc56` `` 警告句是 ㊣ 前文的历史纠错记录（t21 时队长实测该哈希不存在）——它现在被审计器判 FAIL，因为它引用的哈希确实不在仓里。判定如实保留：这是历史纠错条目，不是落仓声称错误。
 
 ⇒ 政策补一条：**审计扫描集应钉在 tracked 面（git ls-files）或显式声明含 untracked**；「FAIL=0」在有在飞件的工作树上永远只是快照结论。两条都登记为长期修法（另卡），本轮不动扫描逻辑（改它会让历史跑次数字不可比）。

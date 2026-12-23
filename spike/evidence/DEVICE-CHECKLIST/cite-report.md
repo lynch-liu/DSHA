@@ -1,6 +1,6 @@
 # CITE-REPORT - DEVICE-CHECKLIST citation self-check (check-cites.ps1)
 
-- generated: 2026-12-23T12:07:32.5427834+08:00
+- generated: 2026-12-23T12:15:59.7193152+08:00
 - README: spike/evidence/DEVICE-CHECKLIST/README.md
 - rules: table rows (a)(b)(c)(d) with item keyword; prose (a)(b)(c); chapter refs file-resolves + heading exists else UNVERIFIED/FAIL; hashes git cat-file
 
@@ -81,3 +81,5 @@
 - hash claims: PASS 16 / FAIL 0
 
 **FAIL = 0.**
+- t32 gate: control chars / U+FFFD scanned over this report itself (C0 excl CR/LF/TAB + DEL + FFFD); a polluted span fails the run.
+

@@ -1,19 +1,19 @@
 {
-    "generatedAt":  "2026-12-23T04:07:31.5049363Z",
+    "generatedAt":  "2026-12-23T04:15:48.0740426Z",
     "filesScanned":  351,
     "pathRefs":  {
                      "pseudo":  136,
                      "crossTree":  20,
-                     "missing":  87,
-                     "total":  471,
-                     "present":  228
+                     "missing":  88,
+                     "total":  473,
+                     "present":  229
                  },
     "hashClaims":  {
                        "nonRepo":  24,
-                       "pass":  502,
-                       "repoChecked":  503,
-                       "fail":  1,
-                       "total":  527
+                       "pass":  505,
+                       "repoChecked":  507,
+                       "fail":  2,
+                       "total":  531
                    },
     "lineClaims":  {
                        "numericFail":  31,
@@ -173,7 +173,7 @@
                     {
                         "ref":  "bin/dsh.mjs",
                         "sites":  [
-                                      "spike/evidence/S-1/apk-form/README.md:14",
+                                      "spike/evidence/S-1/apk-form/README.md:15",
                                       "spike/evidence/S-2-EMU/07-real-engine-boot.txt:34",
                                       "spike/tools/s1-apk-form/build.ps1:51"
                                   ],
@@ -808,6 +808,16 @@
                         "prio":  "P2",
                         "owner":  "another-line (S-6 card)",
                         "fix":  "register; fix refs when artifact lands"
+                    },
+                    {
+                        "ref":  "spike/tools/verify-shipped-profile.py",
+                        "sites":  [
+                                      "spike/evidence/BOARD-CHECK/README.md:101"
+                                  ],
+                        "type":  "A",
+                        "prio":  "P3",
+                        "owner":  "TBD",
+                        "fix":  "register"
                     },
                     {
                         "ref":  "spill-policy/package.json",
@@ -4163,6 +4173,26 @@
                             "hash":  "eb21d3c",
                             "from":  "spike/evidence/BOARD-CHECK/M1-GAPS.md:3",
                             "type":  "PASS"
+                        },
+                        {
+                            "hash":  "11ec013",
+                            "from":  "spike/evidence/BOARD-CHECK/README.md:101",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "fcb9d5b",
+                            "from":  "spike/evidence/BOARD-CHECK/README.md:109",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "f3664d7",
+                            "from":  "spike/evidence/BOARD-CHECK/README.md:111",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "02adc56",
+                            "from":  "spike/evidence/BOARD-CHECK/README.md:155",
+                            "type":  "FAIL"
                         },
                         {
                             "hash":  "1e0e26a",
