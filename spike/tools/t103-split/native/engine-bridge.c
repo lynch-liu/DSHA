@@ -10,6 +10,7 @@
  * the extracted engine root; cwd becomes the engine root.
  */
 #include <jni.h>
+#include <dlfcn.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -80,6 +81,14 @@ Java_com_dsh_s1apk_EngineBridge_startNode(JNIEnv *env, jclass cls, jstring engin
         (*env)->ReleaseStringUTFChars(env, js, cs);
     }
 
+    // S-2 P5 parity: promote the DT_NEEDED-loaded libnode to global scope
+    // before node::Start (the working s2emu probe used RTLD_GLOBAL on its
+    // dlopen; link-time DT_NEEDED alone leaves the app-local namespace).
+    dlopen("libnode.so", RTLD_NOLOAD | RTLD_GLOBAL);
+
+    fprintf(stderr, "BRIDGE: entering node_start argc=%d argv0=%s argv1=%s\n",
+            (int)(n + 2), argv[0], argv[1]);
+    fflush(stderr);
     int rc = node_start((int)(n + 2), argv);
 
     for (jsize i = 0; i < n; i++) free(argv[i + 2]);

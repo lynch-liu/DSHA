@@ -2,4 +2,4 @@ U napi_create_function <- libnode.so:True
 U napi_create_string_utf8 <- libnode.so:True
 U napi_get_version <- libnode.so:True
 U napi_set_named_property <- libnode.so:True
-libnode.so sha256: b497c3cc5e40ce914098db5fc10df5a40c89ea77e1ecd7d4d3a6975269b897d6
+libnode.so sha256: 2f47aa129452e5e387d6d2e0f18e47d03531221555555cc9a70104ec1219005e

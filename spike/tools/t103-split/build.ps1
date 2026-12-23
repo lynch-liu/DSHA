@@ -31,6 +31,7 @@ $Platform    = Join-Path $AndroidSdk "platforms\android-37.2\android.jar"
 $NdkHome     = "C:\Android\ndk\android-ndk-r30"
 $KeyTool     = Join-Path $JdkHome "bin\keytool.exe"
 $ZipAlign    = Join-Path $BuildTools "zipalign.exe"
+$Py          = "C:\Users\ishan\AppData\Local\Programs\Python\Python312\python.exe"
 $ApkSigner   = Join-Path $BuildTools "apksigner.bat"
 $Aapt2       = Join-Path $BuildTools "aapt2.exe"
 $Java        = Join-Path $JdkHome "bin\java.exe"
@@ -105,33 +106,35 @@ Write-Output ("closure-extra files copied: {0}" -f $Copied)
 
 $Shim = Join-Path $Extra "node_modules\node-addon-require-builtin-android-$($Abi -replace 'x86_64','x64' -replace 'arm64-v8a','arm64')"
 New-Item -ItemType Directory -Force -Path $Shim | Out-Null
-@(
-    'const { createRequire } = require("node:module");',
-    'const nodeRequire = createRequire(__filename);',
-    '// Desktop parity: the native require-builtin addon is the unrestricted',
-    '// variant by design; the JS shim mirrors that exactly (no flag gate).',
-    'exports.requireBuiltin = function requireBuiltin(id) {',
-    '  return nodeRequire(id);',
-    '};',
-    'exports.isAllowedInternalId = function isAllowedInternalId(id) {',
-    '  return typeof id === "string" && id.startsWith("internal/");',
-    '};',
-    'exports.getNativeBindingInfo = function getNativeBindingInfo() {',
-    '  return {',
-    '    mode: "33188",',
-    '    product: "require-builtin",',
-    '    backend: "nodeabi",',
-    '    abi: `node-v${process.versions.modules}`,',
-    '  };',
-    '};'
-) | Set-Content -Path (Join-Path $Shim "index.cjs") -Encoding ascii
-@(
-    '{',
-    '  "name": "node-addon-require-builtin-android-' + $($Abi -replace 'x86_64','x64' -replace 'arm64-v8a','arm64') + '",',
-    '  "version": "0.0.0-spike-shim",',
-    '  "main": "./index.cjs"',
-    '}'
-) | Set-Content -Path (Join-Path $Shim "package.json") -Encoding ascii
+# Write both shim files as single strings: Set-Content on a concatenated array
+# element corrupted the x64 package.json mid-string (literal newline inside
+# the JSON string -> ERR_INVALID_PACKAGE_CONFIG on device); WriteAllText is
+# deterministic and keeps LF-only output.
+$abiSuffix = if ($Abi -eq 'arm64-v8a') { 'arm64' } else { 'x64' }
+$shimName = "node-addon-require-builtin-android-$abiSuffix"
+$indexCjs = @"
+const { createRequire } = require("node:module");
+const nodeRequire = createRequire(__filename);
+// Desktop parity: the native require-builtin addon is the unrestricted
+// variant by design; the JS shim mirrors that exactly (no flag gate).
+exports.requireBuiltin = function requireBuiltin(id) {
+  return nodeRequire(id);
+};
+exports.isAllowedInternalId = function isAllowedInternalId(id) {
+  return typeof id === "string" && id.startsWith("internal/");
+};
+exports.getNativeBindingInfo = function getNativeBindingInfo() {
+  return {
+    mode: "33188",
+    product: "require-builtin",
+    backend: "nodeabi",
+    abi: `node-v${process.versions.modules}`,
+  };
+};
+"@
+$pkgJson = "{`n  `"name`": `"$shimName`",`n  `"version`": `"0.0.0-spike-shim`",`n  `"main`": `"./index.cjs`"`n}`n"
+[IO.File]::WriteAllText((Join-Path $Shim "index.cjs"), $indexCjs)
+[IO.File]::WriteAllText((Join-Path $Shim "package.json"), $pkgJson)
 
 $ExtraZip = Join-Path $Staging "assets\engine\closure-extra.zip"
 Compress-Archive -Path (Join-Path $Extra "node_modules") -DestinationPath $ExtraZip -Force
@@ -169,6 +172,9 @@ if ($LASTEXITCODE -ne 0) { throw "bridge build failed: $LASTEXITCODE" }
 New-Item -ItemType Directory -Force -Path "$Staging\lib\$Abi" | Out-Null
 Copy-Item "$LibDir\libnode.so" "$Staging\lib\$Abi\libnode.so" -Force
 Copy-Item "$LibDir\libc++_shared.so" "$Staging\lib\$Abi\libc++_shared.so" -Force
+# bridge + logshim ride along in the lib dir so zip_stored.py walks them too
+Copy-Item $BridgeSo "$Staging\lib\$Abi\libnode-runner-bridge.so" -Force
+Copy-Item (Join-Path $JniDir "liblogshim.so") "$Staging\lib\$Abi\liblogshim.so" -Force
 
 # --- classes.dex -------------------------------------------------------------
 $SrcRoot = Join-Path $Tool "src"
@@ -208,24 +214,20 @@ foreach ($bad in $toFix) {
     $ne = $zip.CreateEntry($good, [System.IO.Compression.CompressionLevel]::Optimal)
     $ns = $ne.Open(); $ms.Position = 0; $ms.CopyTo($ns); $ns.Close()
 }
-function Add-ZipEntry($z, $name, $path, $store) {
-    $l = $z.GetEntry($name)
-    if ($l) { $l.Delete() }
-    $o = if ($store) { [System.IO.Compression.CompressionLevel]::NoCompression } else { [System.IO.Compression.CompressionLevel]::Optimal }
-    [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z, $path, $name, $o) | Out-Null
-}
-Add-ZipEntry $zip "classes.dex" (Join-Path $Build "dex\classes.dex") $false
-Add-ZipEntry $zip "lib/$Abi/libnode.so" "$Staging\lib\$Abi\libnode.so" $true
-Add-ZipEntry $zip "lib/$Abi/libc++_shared.so" "$Staging\lib\$Abi\libc++_shared.so" $true
-Add-ZipEntry $zip "lib/$Abi/libnode-runner-bridge.so" $BridgeSo $true
-Add-ZipEntry $zip "lib/$Abi/liblogshim.so" (Join-Path $JniDir "liblogshim.so") $true
+# Final APK assembly is done by python (zip_stored.py): PowerShell's
+# CreateEntryFromFile/CreateEntry overload binding silently drops the
+# compression level (measured: libnode.so came out DEFLATE instead of
+# STORED), so the stored-16KB-alignable .so entries are written there.
 $zip.Dispose()
+$Aligned = Join-Path $Build "aligned.apk"
+& $Py (Join-Path $PSScriptRoot "zip_stored.py") $BaseApk (Join-Path $Build "dex\classes.dex") (Join-Path $Staging "assets\engine") $Abi (Join-Path $Staging "lib\$Abi") $Aligned
+if ($LASTEXITCODE -ne 0) { throw "zip_stored.py failed: $LASTEXITCODE" }
 
 # --- align + sign ---------------------------------------------------------------
 $env:JAVA_HOME = $JdkHome
-$Aligned = Join-Path $Build "aligned.apk"
-& $ZipAlign -p -f 4 $BaseApk $Aligned
+& $ZipAlign -f -P 16 4 $Aligned (Join-Path $Build "aligned-final.apk")
 if ($LASTEXITCODE -ne 0) { throw "zipalign failed: $LASTEXITCODE" }
+Move-Item (Join-Path $Build "aligned-final.apk") $Aligned -Force
 $KeyStore = Join-Path $Build "debug.keystore"
 if (-not (Test-Path $KeyStore)) {
     & $KeyTool -genkeypair -alias dsh -keyalg RSA -keysize 2048 -validity 10000 `

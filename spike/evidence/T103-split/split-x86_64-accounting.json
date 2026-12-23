@@ -2,8 +2,8 @@
     "abi":  "x86_64",
     "apk":  {
                 "path":  "spike/evidence/T103-split/split-x86_64.apk",
-                "bytes":  191902679,
-                "sha256":  "ae1b54db1843219b4b4d885b1ffd0cb3c3e58c587ee28dc79f652e8b186e934b"
+                "bytes":  191910871,
+                "sha256":  "63d00e414141afe219adbb351e4c87a908573af4e39e2c147ed01bf843a882d4"
             },
     "libnode":  {
                     "storedBytes":  140568104,
@@ -11,8 +11,8 @@
                     "sha256":  "b497c3cc5e40ce914098db5fc10df5a40c89ea77e1ecd7d4d3a6975269b897d6"
                 },
     "bridge":  {
-                   "bytes":  7680,
-                   "sha256":  "46e83aa695eaa64eac5f2d76fe28ee8eea451dbb90861ca7c37f73726d0cf6ce"
+                   "bytes":  8400,
+                   "sha256":  "b5bf17571c9b70c84d36fb83bb8490d037161416ba0c93004c8bb7c9c2a704e1"
                },
     "logshim":  {
                     "bytes":  6112
@@ -21,8 +21,8 @@
                       "bytes":  9091400
                   },
     "closureExtraZip":  {
-                            "bytes":  21337260,
-                            "sha256":  "88b95f10156ecb0f8a119496f826d5174c8a5f80e9545d7742da7008dee15968",
+                            "bytes":  21337227,
+                            "sha256":  "08851781f80575301b58f7c9c410dbb000644ed0e59fc1ea405cc0e6e046c97c",
                             "filesCopied":  13311
                         },
     "engineZip":  {
