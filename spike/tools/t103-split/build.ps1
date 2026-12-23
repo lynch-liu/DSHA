@@ -125,13 +125,16 @@ New-Item -ItemType Directory -Force -Path $Shim | Out-Null
 # deterministic and keeps LF-only output.
 $abiSuffix = if ($Abi -eq 'arm64-v8a') { 'arm64' } else { 'x64' }
 $shimName = "node-addon-require-builtin-android-$abiSuffix"
-$indexCjs = @"
+# Single-quoted here-string: backticks stay literal (the double-quoted form
+# escaped the template literal -> `abi: \node-v,` syntax-broke the shim and
+# the loader rejected it as "No usable native binding found" on device).
+# Content mirrors t10's proven shim verbatim (assemble-engine-flat.py L168-201).
+$indexCjs = @'
 const { createRequire } = require("node:module");
 const nodeRequire = createRequire(__filename);
-// Desktop parity: the native require-builtin addon is the unrestricted
-// variant by design; the JS shim mirrors that exactly (no flag gate).
 exports.requireBuiltin = function requireBuiltin(id) {
-  return nodeRequire(id);
+  if (process.execArgv.includes("--expose-internals")) return nodeRequire(id);
+  throw new Error(`internal module ${id} requires --expose-internals`);
 };
 exports.isAllowedInternalId = function isAllowedInternalId(id) {
   return typeof id === "string" && id.startsWith("internal/");
@@ -144,7 +147,7 @@ exports.getNativeBindingInfo = function getNativeBindingInfo() {
     abi: `node-v${process.versions.modules}`,
   };
 };
-"@
+'@
 $pkgJson = "{`n  `"name`": `"$shimName`",`n  `"version`": `"0.0.0-spike-shim`",`n  `"main`": `"./index.cjs`"`n}`n"
 [IO.File]::WriteAllText((Join-Path $Shim "index.cjs"), $indexCjs)
 [IO.File]::WriteAllText((Join-Path $Shim "package.json"), $pkgJson)

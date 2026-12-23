@@ -66,12 +66,59 @@ liblog.so from /system/lib64 into files/engine/, t30 run.ps1 [2] 口径).
   owning thread already released, consistent with a bridge callback
   racing engine-thread teardown.
 
-## Leftover / handoff to t53
+## t53 follow-up (2026-12-24 01:04–01:14): libnode 构建件不是变量 + twin shim 缺陷修复 + 真机免疫
 
-- Reproduce on the real device (t53's OnePlus 7T Pro) with the same stub
-  APK to confirm the APK-side variable holds on arm64-native.
-- Minimal repro candidate: engine thread start + immediate process exit
-  (the bridge mutex outlives the engine thread).
+### 实验③: cell C × b497c3cc 旧 libnode (captain 授权, 换件可逆)
+
+`engine/prebuilts/x86_64/libnode.so` 2f47aa12 ↔ `out/t17-x64-audit/libnode.so` b497c3cc
+(同尺寸 140,568,104 B)，5554 cell C 三次启动全部照崩（00:48:48 / 00:52:15 / 01:04:52，
+地址 0x726315402ab8 双线程同现 + 0x726022f68570 / 0x726315404880 同签名）。跑完换回
+2f47aa12（RESTORE OK 校验）。⇒ **libnode 构建漂移不是变量**（两版都崩）。
+
+### cell D 复跑 × fixed shim × 当前 libnode —— 仍崩
+
+01:13:38 cell D（shim 已修、libnode 2f47aa12）同签名崩溃。⇒ 与 twin shim、closure
+载荷、libnode 构建均无关。
+
+### twin shim 语法缺陷（真机 full closure 首跑失败根因，已修）
+
+`build.ps1` 双引号 here-string `@"..."@` 把模板字面量转义坏：`abi: \`node-v${...}\``
+落盘成 `abi: \node-v,`（642→630 B，JS 语法坏）→ loader 报
+`No usable native binding found for node-addon-require-builtin-android-arm64 (auto)`
+→ dsh-app-boot fatal。修复：改单引号 here-string `@'...'@`（build.ps1 L128-147），
+shim 与 t10 assemble-engine-flat.py L168-201 逐字一致（641 B，模板字面量完好）。
+修复后真机 full closure 直达 engine ready。
+
+### 真机 d25353bb (arm64-native) —— 免疫
+
+- stub closure (cell C 口径, cd01c2f1…)：engine extracted → thread started →
+  bridge ok → node::Start 进入 → ERR_MODULE_NOT_FOUND（stub 预期）→ rc=1 干净退出。零 FORTIFY。
+- **full closure (099893544cd9…, fixed shim)：engine extracted → thread started →
+  bridge ok → `engine ready, loading http://127.0.0.1:8788/` → dsh web 服务器在 app 内
+  起来（`dsh web: http://127.0.0.1:8788/?token=…`）→ WebView 起 sandboxed_process0
+  载页。进程存活，零 FORTIFY。full S-1 前端×WebView 冒烟在真机走通。**
+
+### 最终矩阵（t53 收口口径）
+
+| 变量 | 取值 | 5554 x86_64 译制 | d25353bb arm64-native |
+|---|---|---|---|
+| libnode 构建 | b497c3cc 旧 | 崩 ×3 | — |
+| libnode 构建 | 2f47aa12 当前 | 崩 (C/D/复跑) | 不崩 (full closure 直达 engine ready) |
+| closure | stub | 崩 | 不崩 (rc=1 干净退出) |
+| closure | full | 崩 (fixed shim 复跑仍崩) | 不崩 (engine ready + web server) |
+| libnode 加载路径 | APK 内 mmap (split) | **崩** | 不崩 |
+| libnode 加载路径 | files 提取 + dlopen (t30/t50 口径) | 不崩 (t30 全绿) | 不崩 (t50 全绿) |
+
+**判定：崩溃 = x86_64 ndk_translation 译制 × APK 内 mmap libnode 的组合产物**；
+与 libnode 构建漂移、closure 载荷、twin shim 无关。arm64-native 真机免疫（full
+closure 全链路走通）。t30/t50（files 提取 + dlopen）两条线从不崩 —— 佐证
+「APK 内 mmap × 译制」是唯一崩点组合。原始输出：raw/t53-matrix.txt。
+
+## Leftover / handoff
+
+- t53 修复方向据此收窄：不需要 libnode 重建（arm64 同源可复现已由 t54 正证）；
+  x86_64 译制下的 APK 内 mmap 崩溃若要 dev-loop 便利，可沿用 t30/t50 的
+  files 提取 + dlopen 口径（已证不崩），或单列模拟器译制专项。
 - t43 deliverables (split APKs, U-3 accounting, build.ps1 switches) are
-  unaffected: both APKs build and install; the crash is a runtime defect
-  tracked under t53.
+  unaffected: both APKs build and install; the runtime crash is scoped to
+  x86_64 emulation + in-APK mmap and tracked under t53.

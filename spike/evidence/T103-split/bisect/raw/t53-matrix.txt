@@ -1,0 +1,66 @@
+# t53 崩溃根因矩阵 —— 原始输出摘录
+
+日期: 2026-12-24 01:04–01:14 · 设备: 模拟器 5554 (x86_64, ndk_translation) + 真机 d25353bb (OnePlus 7T Pro, arm64-native)
+
+## 实验③: cell C 换 b497c3cc 旧 libnode (5554)
+
+prebuilt 交换: engine/prebuilts/x86_64/libnode.so 2f47aa12 (140,568,104 B) ↔
+out/t17-x64-audit/libnode.so b497c3cc (140,568,104 B)，跑完换回（RESTORE OK 校验 sha=2f47aa12）。
+
+cell C (stub closure) × 旧 libnode × 5554 —— 三次启动全部照崩：
+
+    12-24 00:48:48.141  13762 13846 I s1apkform: engine extracted: /data/user/0/com.dsh.s1apk/files/engine
+    12-24 00:48:48.142  13762 13846 I s1apkform: engine thread started
+    12-24 00:48:49.096  13762 13858 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x726315402ab8)
+    12-24 00:48:49.096  13762 13857 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x726315402ab8)
+    12-24 00:48:49.152  13762 13846 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x726022f68570)
+    (同模式 × 3: 00:52:15 / 01:04:52 — 地址 0x726315402ab8 双线程同现 + 0x726022f68570 / 0x726315404880)
+
+## cell D 复跑 (fixed shim + 当前 libnode 2f47aa12, 5554)
+
+    12-24 01:13:38.751  15884 15964 I s1apkform: engine extracted: ...
+    12-24 01:13:38.752  15884 15964 I s1apkform: engine thread started
+    12-24 01:13:39.216  15884 15975 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x726315402ab8)
+    12-24 01:13:39.216  15884 15976 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x726315402ab8)
+    12-24 01:13:39.232  15884 15904 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x726315404880)
+
+## 真机 d25353bb (arm64-native) × full closure × fixed shim —— 不崩
+
+    12-24 01:12:11.960  17406 17542 I s1apkform: engine extracted: /data/user/0/com.dsh.s1apk/files/engine
+    12-24 01:12:11.962  17406 17542 I s1apkform: engine thread started
+    12-24 01:12:12.013  17406 17554 D nativeloader: Load .../base.apk!/lib/arm64-v8a/libnode-runner-bridge.so using class loader ns clns-4 ...: ok
+    12-24 01:12:23.080  17406 17542 I s1apkform: engine ready, loading http://127.0.0.1:8788/
+    dsh web: http://127.0.0.1:8788/?token=4SknyGWF48uZuLBGxBtst8LYG9VvEWiDS-SWAfgxLtE
+    (进程存活 pid 17406; 无 FORTIFY; WebView 起 sandboxed_process0; engine.log 尾:
+    product-analytics pending (waiting for service: productTelemetry) —— 非致命 pending 插件警告)
+
+## 真机 × stub closure (cell C 口径, 171,807,715 B cd01c2f1) —— 不崩 (t53 首跑)
+
+    engine extracted → engine thread started → bridge ok → node::Start 进入
+    (engine.log: BRIDGE: entering node_start argc=10 argv0=node argv1=--expose-internals)
+    → ERR_MODULE_NOT_FOUND @deepseek-ai/cordis-plugin-group (stub 预期) → rc=1 干净退出; 零 FORTIFY
+
+## twin shim 缺陷发现 (真机 full closure 首跑失败根因)
+
+    build.ps1 双引号 here-string @"..."@ 把模板字面量转义坏:
+    `abi: \`node-v${process.versions.modules}\`,` → 落盘成 `abi: \node-v,` (642→630 B,
+    语法坏) → loader 拒绝: "No usable native binding found for
+    node-addon-require-builtin-android-arm64 (auto)" → dsh-app-boot fatal。
+    修复: 改单引号 here-string @'...'@ (build.ps1 L128-147), shim 与 t10
+    assemble-engine-flat.py L168-201 逐字一致 (641 B, 模板字面量完好)。
+    修复后真机 full closure 直达 engine ready (见上)。
+
+## 矩阵结论
+
+| 变量 | 取值 | 5554 x86_64 译制 | d25353bb arm64-native |
+|---|---|---|---|
+| libnode 构建 | b497c3cc 旧 | 崩 (×3) | — |
+| libnode 构建 | 2f47aa12 当前 | 崩 (cell C/D/首跑) | 不崩 (full closure 直达 engine ready) |
+| closure | stub (cell C) | 崩 | 不崩 (rc=1 干净退出) |
+| closure | full (cell D) | 崩 (fixed shim 复跑仍崩) | 不崩 (engine ready + web server) |
+| libnode 加载路径 | APK 内 mmap (split) | 崩 | 不崩 |
+| libnode 加载路径 | files 提取 + dlopen (t30 口径) | 不崩 (t30 全绿) | 不崩 (t50 全绿) |
+
+崩溃 = x86_64 ndk_translation 译制 × APK 内 mmap libnode 的组合产物;
+与 libnode 构建漂移、closure 载荷、twin shim 均无关。arm64-native 真机免疫。
+t30/t50 (files 提取 + dlopen) 两条线从不崩 —— 佐证「APK 内 mmap × 译制」是唯一崩点组合。
