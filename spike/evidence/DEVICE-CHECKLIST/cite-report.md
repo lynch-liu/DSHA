@@ -1,6 +1,6 @@
 # CITE-REPORT - DEVICE-CHECKLIST citation self-check (check-cites.ps1)
 
-- generated: 2026-12-23T11:56:40.9983527+08:00
+- generated: 2026-12-23T12:07:32.5427834+08:00
 - README: spike/evidence/DEVICE-CHECKLIST/README.md
 - rules: table rows (a)(b)(c)(d) with item keyword; prose (a)(b)(c); chapter refs file-resolves + heading exists else UNVERIFIED/FAIL; hashes git cat-file
 

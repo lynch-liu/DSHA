@@ -7,7 +7,7 @@
 > Excluded dirs: `.git` `node_modules` `toolchains` `out` `spike/evidence/AUDIT-refs`; doc face = `docs/` `spike/` `knowledge-base/` `files/` + repo-root files; fenced code blocks skipped.
 > Re-run: `spike/evidence/AUDIT-refs/run-audit.cmd` (or `powershell -NoProfile -ExecutionPolicy Bypass -File spike/evidence/AUDIT-refs/audit.ps1` from repo/)
 
-Scanned files: 346; path refs: 431 (resolved-in-repo 209 / cross-tree 20 / pseudo 134 / missing 68); hex claims 7-40: 141 = repo-commit claims checked by git rev-parse: 136 (PASS 136 / FAIL 0) + non-repo claims (upstream commit / file checksum / other): 5; file:line claims: numeric 53 (anomalies 19) + section refs (D class): 8.
+Scanned files: 351; path refs: 471 (resolved-in-repo 228 / cross-tree 20 / pseudo 136 / missing 87); hex claims 7-40: 527 = repo-commit claims checked by git rev-parse: 503 (PASS 502 / FAIL 1) + non-repo claims (upstream commit / file checksum / other): 24; file:line claims: numeric 80 (anomalies 31) + section refs (D class): 8.
 
 ## 1. Missing-reference table (resolves nowhere: not in repo, not in dsh-src, not a pseudo-path)
 
@@ -19,68 +19,87 @@ Scanned files: 346; path refs: 431 (resolved-in-repo 209 / cross-tree 20 / pseud
 | 4 | `./index.cjs` | spike/tools/assemble-engine-flat.py:185 | A | P3 | TBD | register |
 | 5 | `02-getprop.txt/08-proc-meminfo.txt/11-clock-ticks.txt` | spike/evidence/R4-RUNNER/acceptance-checklist.md:196 | A | P3 | TBD | register |
 | 6 | `account.json/account.md` | spike/evidence/T103-size-accounting/README.md:13 | A | P3 | TBD | register |
-| 7 | `attachment-local/package.json` | docs/RUNBOOK-device.md:243 | A | P3 | TBD | register |
-| 8 | `base/cordis.patch.yml` | spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:6;spike/evidence/S-3-prep/README.md:84 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 9 | `bash-sandbox/README.md` | files/bundles/dsh-mobile/cordis.patch.yml:128;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:114;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:128 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 10 | `bin/dsh.js` | docs/RUNBOOK-device.md:233;spike/evidence/R4-RUNNER/A-runner.md:13;spike/evidence/R4-RUNNER/A-runner.md:186;spike/evidence/R4-RUNNER/raw/A7-tier3-http.txt:7; ...total 11 sites | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 11 | `bin/dsh.mjs` | spike/evidence/S-1/apk-form/README.md:14;spike/evidence/S-2-EMU/07-real-engine-boot.txt:34;spike/tools/s1-apk-form/build.ps1:51 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 12 | `BOARD-CHECK/README.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:4;spike/evidence/BOARD-CHECK/M1-GAPS.md:43 | A | P3 | TBD | register |
-| 13 | `bundle/web-app/cordis.patch.yml` | docs/PRD-DSH-WebUI-Android.md:689;spike/evidence/S-3/README.md:98 | A | P3 | TBD | register |
-| 14 | `bundle/web-app/lib/index.js` | docs/PRD-DSH-WebUI-Android.md:690;docs/PRD-DSH-WebUI-Android.md:691 | A | P3 | TBD | register |
-| 15 | `bundle-mobile/cordis.patch.yml` | spike/evidence/S-3/README.md:16;spike/evidence/S-3/README.md:176 | A | P1 | T101 (own deliverable) | T101 lands this file; refs pre-existence are expected |
-| 16 | `compose/composer.js` | spike/evidence/S-2-EMU/07-real-engine-boot.txt:36 | A | P3 | TBD | register |
-| 17 | `dist/engine/bin/dsh.js` | spike/evidence/EMU-1/README.md:282 | A | P3 | TBD | register |
-| 18 | `docs/deeplinks.md` | spike/evidence/S-5/README.md:168;spike/evidence/S-5/README.md:18;spike/evidence/S-5/README.md:211;spike/evidence/S-5/README.md:213; ...total 7 sites | A | P3 | TBD | register |
-| 19 | `docs/design-tokens.md` | docs/PRD-DSH-WebUI-Android.md:266 | A | P3 | TBD | register |
-| 20 | `docs/ENGINE-CONTRACT.md` | docs/PRD-DSH-WebUI-Android.md:684 | A | P3 | TBD | register |
-| 21 | `docs/host-disable-list.md` | docs/RUNBOOK-device.md:472;docs/RUNBOOK-device.md:479;spike/evidence/S-3/README.md:140;spike/evidence/S-3/README.md:16; ...total 10 sites | A | P2 | another-line (M1 docs) | register; fix refs when artifact lands |
-| 22 | `docs/RELEASE.md` | docs/PRD-DSH-WebUI-Android.md:688 | A | P3 | TBD | register |
-| 23 | `docs/S-3-profile-audit.md` | spike/evidence/DEVICE-CHECKLIST/README.md:79 | A | P3 | TBD | register |
-| 24 | `docs/upgrade-guide/README.md` | docs/tool-readme.md:10 | A | P3 | TBD | register |
-| 25 | `DSH-Android/docs/ARCHITECTURE.md` | docs/PRD-DSH-WebUI-Android.md:684 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 26 | `dsh-host-webserver/lib/index.js` | docs/SECURITY.md:113;docs/SECURITY.md:35;spike/evidence/S-1-recon-0.3.0-rc.4.md:14 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 27 | `dsh-web-app/lib/index.js` | docs/PRD-DSH-WebUI-Android.md:55 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 28 | `EMU-1/README.md` | spike/evidence/EMU-17/README.md:24 | A | P3 | TBD | register |
-| 29 | `evidence/S-1/webview-matrix/summary.json` | spike/tools/s1-webview-host/summarize-matrix.mjs:2 | A | P3 | TBD | register |
-| 30 | `files/dsh-home/metrics.json` | docs/PRD-DSH-WebUI-Android.md:591 | A | P3 | TBD | register |
-| 31 | `host/directory-picker/README.md` | files/bundles/dsh-mobile/cordis.patch.yml:126;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:112;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:126 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 32 | `internal/re.js` | spike/evidence/S-2-EMU/07-real-engine-boot.txt:37 | A | P3 | TBD | register |
-| 33 | `js/engine/package-lock.json` | docs/PRD-DSH-WebUI-Android.md:62 | A | P3 | TBD | register |
-| 34 | `js/packages/plugin-extensions/precheck.js` | docs/PRD-DSH-WebUI-Android.md:35;docs/PRD-DSH-WebUI-Android.md:685 | A | P3 | TBD | register |
-| 35 | `js/scripts/fetch-locked.mjs` | docs/PRD-DSH-WebUI-Android.md:347;docs/SECURITY.md:86 | A | P3 | TBD | register |
-| 36 | `lib/client.js` | spike/evidence/S-1a/build.md:51 | A | P3 | TBD | register |
-| 37 | `lib/index.js` | docs/M1-readiness.md:262;docs/tool-readme.md:36;spike/evidence/S-1-recon-0.3.0-rc.4.md:9 | A | P3 | TBD | register |
-| 38 | `locale/en.json` | docs/M1-readiness.md:262 | A | P3 | TBD | register |
-| 39 | `mime-db/db.json` | spike/evidence/S-2-EMU/07-real-engine-boot.txt:39;spike/evidence/S-2-EMU/07-real-engine-boot.txt:8 | A | P3 | TBD | register |
-| 40 | `native/build.sh` | docs/PRD-DSH-WebUI-Android.md:238 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 41 | `native/prebuilt.sh` | docs/PRD-DSH-WebUI-Android.md:348;docs/SECURITY.md:88 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 42 | `plugin-extensions/precheck.js` | docs/M1-readiness.md:180;docs/PRD-DSH-WebUI-Android.md:484 | A | P3 | TBD | register |
-| 43 | `PRD/SECURITY.md` | spike/evidence/R4-RUNNER/TRANSPORT.md:121 | A | P3 | TBD | register |
-| 44 | `presets/standard.patch.yml` | files/bundles/dsh-mobile/cordis.patch.yml:55;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:53;spike/evidence/S-3-prep/README.md:84;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:55 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 45 | `pwsh-sandbox/README.md` | files/bundles/dsh-mobile/cordis.patch.yml:130;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:116;spike/evidence/S-3-prep/README.md:97;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:130 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 46 | `repo/spike/evidence/R4-RUNNER/README.md` | spike/tools/s1-apk-form/build/apk/assets/engine/node-runner.sh:16 | A | P3 | TBD | register |
-| 47 | `S-3/README.md` | docs/RUNBOOK-device.md:472 | A | P3 | TBD | register |
-| 48 | `S-3/s2-rerun.txt` | docs/RUNBOOK-device.md:316 | A | P3 | TBD | register |
-| 49 | `scripts/env.js` | spike/evidence/R4-PROBE/raw/04-node-runtime.txt:12 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 50 | `scripts/make-zip.py` | docs/decisions/D-3-engine-delivery.md:79;docs/PRD-DSH-WebUI-Android.md:347;docs/SECURITY.md:87 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 51 | `snnh/dsh-llm-service-lite/lib/index.js` | docs/tool-readme.md:35 | A | P3 | TBD | register |
-| 52 | `spike/evidence/R4-RUNNER/README.md` | spike/evidence/S-2-EMU/README.md:95 | A | P3 | TBD | register |
-| 53 | `spike/evidence/S-1/hello-addon-env.txt` | spike/evidence/S-1/README.md:87 | A | P3 | TBD | register |
-| 54 | `spike/evidence/S-1a/README.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:11;spike/evidence/BOARD-CHECK/README.md:19 | A | P3 | TBD | register |
-| 55 | `spike/S-1-result.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:11;spike/evidence/BOARD-CHECK/README.md:21 | A | P2 | another-line (S-1 card) | register; fix refs when artifact lands |
-| 56 | `spike/S-2-result.md` | spike/evidence/S-2/README.md:298;spike/evidence/S-2/README.md:5 | A | P2 | another-line (S-2 card) | register; fix refs when artifact lands |
-| 57 | `spike/S-3-result.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:13;spike/evidence/S-3/README.md:197 | A | P2 | another-line (S-3 card) | register; fix refs when artifact lands |
-| 58 | `spike/S-4-result.md` | spike/evidence/S-4/README.md:231 | A | P2 | another-line (S-4 card) | register; fix refs when artifact lands |
-| 59 | `spike/S-5-result.md` | spike/evidence/S-5/README.md:239 | A | P2 | another-line (S-5 card) | register; fix refs when artifact lands |
-| 60 | `spike/S-6-result.md` | spike/evidence/S-6/README.md:301 | A | P2 | another-line (S-6 card) | register; fix refs when artifact lands |
-| 61 | `spill-policy/package.json` | docs/M1-readiness.md:369;docs/RUNBOOK-device.md:243 | A | P3 | TBD | register |
-| 62 | `subprocess-local/package.json` | files/bundles/dsh-mobile/cordis.patch.yml:44;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:42;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:44 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
-| 63 | `T103-size-accounting/U-3-decision.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:34 | A | P3 | TBD | register |
-| 64 | `T105/ENGINE-CONTRACT.md` | spike/evidence/S-4/README.md:231 | A | P3 | TBD | register |
-| 65 | `tools/fetch-shizuku.sh` | docs/PRD-DSH-WebUI-Android.md:349;docs/SECURITY.md:89 | A | P3 | TBD | register |
-| 66 | `tools/s2-emu-host/build.ps1` | spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md:63 | A | P3 | TBD | register |
-| 67 | `tools/s2-emu-host/run.ps1` | spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md:64 | A | P3 | TBD | register |
-| 68 | `web-app/cordis.patch.yml` | docs/M1-readiness.md:370;docs/RUNBOOK-device.md:241;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:5;spike/evidence/S-3-prep/README.md:84 | A | P3 | TBD | register |
+| 7 | `apk-form/README.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P3 | TBD | register |
+| 8 | `attachment-local/package.json` | docs/RUNBOOK-device.md:243 | A | P3 | TBD | register |
+| 9 | `AUDIT-refs/README.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189;spike/evidence/BOARD-CHECK/board-snapshot-t31.md:245 | A | P3 | TBD | register |
+| 10 | `AUDIT-refs/verify-refs-fix.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P3 | TBD | register |
+| 11 | `base/cordis.patch.yml` | spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:6;spike/evidence/S-3-prep/README.md:84 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 12 | `bash-sandbox/README.md` | files/bundles/dsh-mobile/cordis.patch.yml:128;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:114;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:128 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 13 | `bin/dsh.js` | docs/RUNBOOK-device.md:233;spike/evidence/R4-RUNNER/A-runner.md:13;spike/evidence/R4-RUNNER/A-runner.md:186;spike/evidence/R4-RUNNER/raw/A7-tier3-http.txt:7; ...total 11 sites | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 14 | `bin/dsh.mjs` | spike/evidence/S-1/apk-form/README.md:14;spike/evidence/S-2-EMU/07-real-engine-boot.txt:34;spike/tools/s1-apk-form/build.ps1:51 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 15 | `BOARD-CHECK/README.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189;spike/evidence/BOARD-CHECK/M1-GAPS.md:4;spike/evidence/BOARD-CHECK/M1-GAPS.md:43 | A | P3 | TBD | register |
+| 16 | `bundle/web-app/cordis.patch.yml` | docs/PRD-DSH-WebUI-Android.md:689;spike/evidence/S-3/README.md:98 | A | P3 | TBD | register |
+| 17 | `bundle/web-app/lib/index.js` | docs/PRD-DSH-WebUI-Android.md:690;docs/PRD-DSH-WebUI-Android.md:691 | A | P3 | TBD | register |
+| 18 | `bundle-mobile/cordis.patch.yml` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:107;spike/evidence/BOARD-CHECK/board-snapshot-t31.md:93;spike/evidence/S-3/README.md:16;spike/evidence/S-3/README.md:176 | A | P1 | T101 (own deliverable) | T101 lands this file; refs pre-existence are expected |
+| 19 | `compose/composer.js` | spike/evidence/S-2-EMU/07-real-engine-boot.txt:36 | A | P3 | TBD | register |
+| 20 | `DEVICE-CHECKLIST/check-cites.ps1` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P3 | TBD | register |
+| 21 | `DEVICE-CHECKLIST/README.md` | spike/evidence/BOARD-CHECK/README.md:130 | A | P3 | TBD | register |
+| 22 | `dist/engine/bin/dsh.js` | spike/evidence/EMU-1/README.md:282 | A | P3 | TBD | register |
+| 23 | `docs/deeplinks.md` | spike/evidence/S-5/README.md:168;spike/evidence/S-5/README.md:18;spike/evidence/S-5/README.md:211;spike/evidence/S-5/README.md:213; ...total 7 sites | A | P3 | TBD | register |
+| 24 | `docs/design-tokens.md` | docs/PRD-DSH-WebUI-Android.md:266 | A | P3 | TBD | register |
+| 25 | `docs/ENGINE-CONTRACT.md` | docs/PRD-DSH-WebUI-Android.md:684 | A | P3 | TBD | register |
+| 26 | `docs/host-disable-list.md` | docs/RUNBOOK-device.md:472;docs/RUNBOOK-device.md:479;spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189;spike/evidence/S-3/README.md:140; ...total 11 sites | A | P2 | another-line (M1 docs) | register; fix refs when artifact lands |
+| 27 | `docs/PLAN-DSH-WebUI-Android.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:70 | A | P3 | TBD | register |
+| 28 | `docs/RELEASE.md` | docs/PRD-DSH-WebUI-Android.md:688 | A | P3 | TBD | register |
+| 29 | `docs/S-3-profile-audit.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189;spike/evidence/DEVICE-CHECKLIST/README.md:79 | A | P3 | TBD | register |
+| 30 | `docs/upgrade-guide/README.md` | docs/tool-readme.md:10 | A | P3 | TBD | register |
+| 31 | `DSH-Android/docs/ARCHITECTURE.md` | docs/PRD-DSH-WebUI-Android.md:684 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 32 | `dsh-host-webserver/lib/index.js` | docs/SECURITY.md:113;docs/SECURITY.md:35;spike/evidence/S-1-recon-0.3.0-rc.4.md:14 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 33 | `dsh-web-app/lib/index.js` | docs/PRD-DSH-WebUI-Android.md:55 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 34 | `EMU-1/README.md` | spike/evidence/EMU-17/README.md:24 | A | P3 | TBD | register |
+| 35 | `engine/engine.sh` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P2 | engine-card (another line) | register; fix refs when artifact lands |
+| 36 | `evidence/S-1/webview-matrix/summary.json` | spike/tools/s1-webview-host/summarize-matrix.mjs:2 | A | P3 | TBD | register |
+| 37 | `files/dsh-home/metrics.json` | docs/PRD-DSH-WebUI-Android.md:591 | A | P3 | TBD | register |
+| 38 | `host/directory-picker/README.md` | files/bundles/dsh-mobile/cordis.patch.yml:126;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:112;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:126 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 39 | `internal/re.js` | spike/evidence/S-2-EMU/07-real-engine-boot.txt:37 | A | P3 | TBD | register |
+| 40 | `js/engine/package-lock.json` | docs/PRD-DSH-WebUI-Android.md:62 | A | P3 | TBD | register |
+| 41 | `js/packages/plugin-extensions/precheck.js` | docs/PRD-DSH-WebUI-Android.md:35;docs/PRD-DSH-WebUI-Android.md:685 | A | P3 | TBD | register |
+| 42 | `js/scripts/fetch-locked.mjs` | docs/PRD-DSH-WebUI-Android.md:347;docs/SECURITY.md:86 | A | P3 | TBD | register |
+| 43 | `lib/client.js` | spike/evidence/S-1a/build.md:51 | A | P3 | TBD | register |
+| 44 | `lib/index.js` | docs/M1-readiness.md:262;docs/tool-readme.md:36;spike/evidence/S-1-recon-0.3.0-rc.4.md:9 | A | P3 | TBD | register |
+| 45 | `locale/en.json` | docs/M1-readiness.md:262 | A | P3 | TBD | register |
+| 46 | `mime-db/db.json` | spike/evidence/S-2-EMU/07-real-engine-boot.txt:39;spike/evidence/S-2-EMU/07-real-engine-boot.txt:8 | A | P3 | TBD | register |
+| 47 | `native/build.sh` | docs/PRD-DSH-WebUI-Android.md:238 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 48 | `native/prebuilt.sh` | docs/PRD-DSH-WebUI-Android.md:348;docs/SECURITY.md:88 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 49 | `plugin-extensions/precheck.js` | docs/M1-readiness.md:180;docs/PRD-DSH-WebUI-Android.md:484 | A | P3 | TBD | register |
+| 50 | `PRD/SECURITY.md` | spike/evidence/R4-RUNNER/TRANSPORT.md:121 | A | P3 | TBD | register |
+| 51 | `presets/standard.patch.yml` | files/bundles/dsh-mobile/cordis.patch.yml:55;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:53;spike/evidence/S-3-prep/README.md:84;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:55 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 52 | `pwsh-sandbox/README.md` | files/bundles/dsh-mobile/cordis.patch.yml:130;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:116;spike/evidence/S-3-prep/README.md:97;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:130 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 53 | `r4-runner/stage.ps1` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P3 | TBD | register |
+| 54 | `README.md/audit-refs.json` | spike/evidence/BOARD-CHECK/README.md:144 | A | P3 | TBD | register |
+| 55 | `repo/spike/evidence/R4-RUNNER/README.md` | spike/tools/s1-apk-form/build/apk/assets/engine/node-runner.sh:16 | A | P3 | TBD | register |
+| 56 | `S-3/README.md` | docs/RUNBOOK-device.md:472 | A | P3 | TBD | register |
+| 57 | `S-3/s2-rerun.txt` | docs/RUNBOOK-device.md:316 | A | P3 | TBD | register |
+| 58 | `S-3-prep/README.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P3 | TBD | register |
+| 59 | `S-6/README.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:71 | A | P3 | TBD | register |
+| 60 | `scripts/env.js` | spike/evidence/R4-PROBE/raw/04-node-runtime.txt:12 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 61 | `scripts/make-zip.py` | docs/decisions/D-3-engine-delivery.md:79;docs/PRD-DSH-WebUI-Android.md:347;docs/SECURITY.md:87 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 62 | `snnh/dsh-llm-service-lite/lib/index.js` | docs/tool-readme.md:35 | A | P3 | TBD | register |
+| 63 | `spike/evidence/BOARD-CHECK/NEGATIVE-TEST-t24.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P3 | TBD | register |
+| 64 | `spike/evidence/R4-RUNNER/README.md` | spike/evidence/S-2-EMU/README.md:95 | A | P3 | TBD | register |
+| 65 | `spike/evidence/S-1/hello-addon-env.txt` | spike/evidence/S-1/README.md:87 | A | P3 | TBD | register |
+| 66 | `spike/evidence/S-1a/README.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:11;spike/evidence/BOARD-CHECK/README.md:19 | A | P3 | TBD | register |
+| 67 | `spike/S-1-result.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:11;spike/evidence/BOARD-CHECK/README.md:21 | A | P2 | another-line (S-1 card) | register; fix refs when artifact lands |
+| 68 | `spike/S-2-result.md` | spike/evidence/S-2/README.md:298;spike/evidence/S-2/README.md:5 | A | P2 | another-line (S-2 card) | register; fix refs when artifact lands |
+| 69 | `spike/S-3-result.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:13;spike/evidence/S-3/README.md:197 | A | P2 | another-line (S-3 card) | register; fix refs when artifact lands |
+| 70 | `spike/S-4-result.md` | spike/evidence/S-4/README.md:231 | A | P2 | another-line (S-4 card) | register; fix refs when artifact lands |
+| 71 | `spike/S-5-result.md` | spike/evidence/S-5/README.md:239 | A | P2 | another-line (S-5 card) | register; fix refs when artifact lands |
+| 72 | `spike/S-6-result.md` | spike/evidence/S-6/README.md:301 | A | P2 | another-line (S-6 card) | register; fix refs when artifact lands |
+| 73 | `spill-policy/package.json` | docs/M1-readiness.md:369;docs/RUNBOOK-device.md:243 | A | P3 | TBD | register |
+| 74 | `subprocess-local/package.json` | files/bundles/dsh-mobile/cordis.patch.yml:44;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:42;spike/evidence/T101-prep/test-home/profiles/dsh-mobile/node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml:44 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
+| 75 | `T001-RUNPATH/raw/05-origin-runpath.txt` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P3 | TBD | register |
+| 76 | `T001-RUNPATH-APP/README.md` | spike/evidence/BOARD-CHECK/README.md:132 | A | P3 | TBD | register |
+| 77 | `T101-prep/README.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P3 | TBD | register |
+| 78 | `T102-REAL/README.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P3 | TBD | register |
+| 79 | `T103-size-accounting/account.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P3 | TBD | register |
+| 80 | `T103-size-accounting/U-3-decision.md` | spike/evidence/BOARD-CHECK/M1-GAPS.md:34 | A | P3 | TBD | register |
+| 81 | `T105/ENGINE-CONTRACT.md` | spike/evidence/S-4/README.md:231 | A | P3 | TBD | register |
+| 82 | `tools/fetch-shizuku.sh` | docs/PRD-DSH-WebUI-Android.md:349;docs/SECURITY.md:89 | A | P3 | TBD | register |
+| 83 | `tools/hello-addon/build-addon.ps1` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P3 | TBD | register |
+| 84 | `tools/libnode_exec.py` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P3 | TBD | register |
+| 85 | `tools/s2-emu-host/build.ps1` | spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md:63 | A | P3 | TBD | register |
+| 86 | `tools/s2-emu-host/run.ps1` | spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md:64 | A | P3 | TBD | register |
+| 87 | `web-app/cordis.patch.yml` | docs/M1-readiness.md:370;docs/RUNBOOK-device.md:241;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:5;spike/evidence/S-3-prep/README.md:84 | A | P3 | TBD | register |
 
 ## 2. Cross-tree pointers (found only under dsh-src; informational, not defects)
 
@@ -162,6 +181,8 @@ Scanned files: 346; path refs: 431 (resolved-in-repo 209 / cross-tree 20 / pseud
 | `memory/force-stop.txt` | spike/evidence/R4-RUNNER/acceptance-checklist.md:242;spike/evidence/R4-RUNNER/acceptance-template/README.md:48;spike/tools/device-bench.ps1:634 |
 | `preview/bootstrap-BgY8BTql.js` | spike/evidence/S-1/webview-smoke/static-host-curl.txt:21;spike/evidence/S-1/webview-smoke/static-host-curl.txt:22 |
 | `preview/worker-eMR7NQsw.js` | spike/evidence/S-1/webview-smoke/static-host-curl.txt:23;spike/evidence/S-1/webview-smoke/static-host-curl.txt:24 |
+| `raw/01-t26-matrix.txt` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `raw/06-direct-real-control.txt` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189;spike/evidence/BOARD-CHECK/README.md:131 |
 | `v0.2.3-alpha.1/node-24-22-3/guide.md` | spike/evidence/T102-REAL/ledger-report.json:816 |
 | `v0.2.3-alpha.2/apply-patch-default-on/guide.md` | spike/evidence/T102-REAL/ledger-report.json:606 |
 | `v0.2.3-alpha.2/bundle-row-package-selection/guide.md` | spike/evidence/T102-REAL/ledger-report.json:613 |
@@ -320,9 +341,376 @@ Scanned files: 346; path refs: 431 (resolved-in-repo 209 / cross-tree 20 / pseud
 | `441dbd6` | docs/RUNBOOK-device.md:303 | PASS |
 | `c343ef9` | docs/RUNBOOK-device.md:304 | PASS |
 | `1e0e26a` | docs/RUNBOOK-device.md:680 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:6 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:6 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:6 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:7 | PASS |
+| `5f4a1b3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:7 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:7 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:7 | PASS |
+| `bb5d49c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:7 | PASS |
+| `02adc56` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:7 | FAIL |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:7 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:8 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:8 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:8 | PASS |
+| `5f4a1b3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:8 | PASS |
+| `0e88b37` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:8 | PASS |
+| `78c846d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:9 | PASS |
+| `ad8fc42` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:9 | PASS |
+| `08e31e0` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:9 | PASS |
+| `8706c2c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:9 | PASS |
+| `09c40a5` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:9 | PASS |
+| `1e0e26a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:9 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:9 | PASS |
+| `1e0e26a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:9 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:9 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:9 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:9 | PASS |
+| `314c33d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:9 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:10 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:10 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:10 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:10 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:10 | PASS |
+| `680f434` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:10 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:16 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:16 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:16 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:16 | PASS |
+| `ad8fc42` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:17 | PASS |
+| `78c846d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:17 | PASS |
+| `08e31e0` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:17 | PASS |
+| `30317ac` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:17 | PASS |
+| `eb01861` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:18 | PASS |
+| `1e0e26a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:19 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:20 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:20 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:20 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:21 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:21 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:21 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:22 | PASS |
+| `1e0e26a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:23 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:25 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:26 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:36 | PASS |
+| `ad8fc42` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:41 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:47 | PASS |
+| `eb01861` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:53 | PASS |
+| `eb01861` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:61 | PASS |
+| `bb5d49c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:69 | PASS |
+| `314c33d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:71 | PASS |
+| `01adc56` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:71 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:80 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:80 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:80 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:81 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:81 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:82 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:91 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:91 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:92 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:92 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:92 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:92 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:96 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:96 | PASS |
+| `3683829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:105 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:105 | PASS |
+| `eb01861` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:105 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:105 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:105 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:105 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:105 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:106 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:106 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:106 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:106 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:106 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:106 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:110 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:110 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:110 | PASS |
+| `3683829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:116 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:117 | PASS |
+| `ad8fc42` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:119 | PASS |
+| `eb01861` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:120 | PASS |
+| `c343ef9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:121 | PASS |
+| `441dbd6` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:122 | PASS |
+| `f4c80f8` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:122 | PASS |
+| `008f221` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:123 | PASS |
+| `4c653b9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:123 | PASS |
+| `1e0e26a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:124 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:125 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:125 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:131 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:131 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:131 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:131 | PASS |
+| `5f4a1b3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:131 | PASS |
+| `0e88b37` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:131 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:131 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:131 | PASS |
+| `d44b089` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:131 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:131 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:131 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:131 | PASS |
+| `9d5d721` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:131 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:137 | PASS |
+| `008f221` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:144 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:147 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:147 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:147 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:147 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:148 | PASS |
+| `eb01861` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:148 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:148 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153 | PASS |
+| `9d5d721` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153 | PASS |
+| `5f4a1b3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153 | PASS |
+| `0e88b37` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153 | PASS |
+| `eb01861` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:154 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:154 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:154 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:155 | PASS |
+| `bb5d49c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:160 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:162 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:162 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:162 | PASS |
+| `5f4a1b3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:162 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:162 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:162 | PASS |
+| `0e88b37` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:162 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:162 | PASS |
+| `ad8fc42` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:166 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:167 | PASS |
+| `9f3173c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:167 | PASS |
+| `008f221` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:168 | PASS |
+| `314c33d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:169 | PASS |
+| `1e0e26a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:170 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:171 | PASS |
+| `01adc56` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:172 | PASS |
+| `01adc56` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:172 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:174 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:175 | PASS |
+| `eb01861` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:176 | PASS |
+| `dcbdd29` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:177 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:179 | PASS |
+| `d44b089` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:179 | PASS |
+| `80acf69` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:179 | PASS |
+| `e6fafc1` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:179 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:180 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:181 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:182 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:182 | PASS |
+| `5f4a1b3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:183 | PASS |
+| `0e88b37` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:184 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:186 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:187 | PASS |
+| `9d5d721` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:188 | PASS |
+| `29227f0` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `107ccfd` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `680f434` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `1e0e26a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `eb21d3c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `bb5d49c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `84022ed` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `d670498` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `f0b71a1` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `9f3173c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `11ec013` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `fcb9d5b` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `822ecca` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `f3664d7` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `880027a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `8706c2c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `09c40a5` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `30317ac` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `008f221` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `1f39391` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `4c653b9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `0d05686` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `1e0e26a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `09c40a5` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `30317ac` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `e6fafc1` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `0e88b37` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `5f4a1b3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `e1142f8` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `e6fafc1` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `008f221` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `80acf69` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `9d5d721` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `314c33d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `01adc56` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `e1142f8` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `1e0e26a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `5f4a1b3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `680f434` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `bb5d49c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `0e88b37` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `bb5d49c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `84022ed` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `d670498` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `70ef09a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `84022ed` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `bb5d49c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `70ef09a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `d670498` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `fcb9d5b` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `9f3173c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `eb21d3c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `d670498` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `fcb9d5b` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `9f3173c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `eb21d3c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `eb01861` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `5f4a1b3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `0e88b37` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `d44b089` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `9d5d721` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:197 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:203 | PASS |
+| `1e0e26a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:204 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:204 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:205 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:205 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:205 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:206 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:206 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:206 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:206 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:207 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:207 | PASS |
+| `eb01861` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:214 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:214 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:214 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:226 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:226 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:226 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:238 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:238 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:238 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:238 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:238 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:238 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:238 | PASS |
+| `5f4a1b3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `bb5d49c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `1637829` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `eb01861` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `5f4a1b3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `0e88b37` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `d44b089` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `9d5d721` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `ca07cb9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239 | PASS |
+| `bb5d49c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `eb21d3c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `680f434` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `5f4a1b3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `730e8dc` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `9d5d721` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `c9f9772` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `69f0069` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `d44b089` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `0e88b37` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `9f1f000` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `9fc18f3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `e1142f8` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `dcbdd29` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:241 | PASS |
+| `bb5d49c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `880027a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `f3664d7` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `822ecca` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `fcb9d5b` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `11ec013` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `f0b71a1` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `9f3173c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `d670498` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `70ef09a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `84022ed` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `bb5d49c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `eb21d3c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `680f434` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `f6ac004` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `f3664d7` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:243 | PASS |
+| `277846c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:245 | PASS |
+| `277846c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:245 | PASS |
+| `822ecca` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:245 | PASS |
+| `11ec013` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:245 | PASS |
+| `277846c` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:245 | PASS |
+| `880027a` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:245 | PASS |
 | `eb21d3c` | spike/evidence/BOARD-CHECK/M1-GAPS.md:3 | PASS |
-| `de29b4d` | spike/evidence/BOARD-CHECK/README.md:80 | PASS |
-| `de29b4d` | spike/evidence/BOARD-CHECK/README.md:82 | PASS |
 | `1e0e26a` | spike/evidence/D3-EMBED/README.md:34 | PASS |
 | `bb5d49c` | spike/evidence/DEVICE-CHECKLIST/cite-report.md:60 | PASS |
 | `de29b4d` | spike/evidence/DEVICE-CHECKLIST/cite-report.md:61 | PASS |
@@ -389,9 +777,29 @@ Scanned files: 346; path refs: 431 (resolved-in-repo 209 / cross-tree 20 / pseud
 | `1e0e26a` | spike/S-2-bionic-engine.md:3 | PASS |
 | `6e31398` | spike/S-6-size-memory.md:17 | PASS |
 
-**FAIL count: 0.** Every previously reported FAIL hash turned out to be a non-repo identifier (upstream Node commit / file SHA-1 / decimal versionCode / sha16 engine fingerprint / upstream source-tree HEAD); see 4.1. A genuinely unresolvable repo-commit hash would stay in FAIL - no watering-down to zero.
+**FAIL count: 1** - these are repo-commit claims with no object in either git; genuine landed-claim defects.
 
-**Decimal-shaped PASS (t24 order proof):** `1637829` @ docs/M1-readiness.md:311; `1637829` @ docs/M1-readiness.md:312; `1637829` @ docs/M1-readiness.md:328; `1637829` @ docs/M1-readiness.md:347; `1637829` @ docs/M1-readiness.md:347; `1637829` @ spike/evidence/DEVICE-CHECKLIST/cite-report.md:67; `1637829` @ spike/evidence/DEVICE-CHECKLIST/README.md:5; `1637829` @ spike/evidence/S-1/README.md:11; `1637829` @ spike/README.md:5; `1637829` @ spike/README.md:12; `1637829` @ spike/README.md:25; `1637829` @ spike/S-1-frontend-webview.md:3 - `^[0-9]+$`-shaped runs go through git rev-parse FIRST; only unresolvable decimal runs fall to label downgrade.
+**Decimal-shaped PASS (t24 order proof):** `1637829` @ docs/M1-readiness.md:311; `1637829` @ docs/M1-readiness.md:312; `1637829` @ docs/M1-readiness.md:328; `1637829` @ docs/M1-readiness.md:347; `1637829` @ docs/M1-readiness.md:347; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:6; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:9; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:21; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:81; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:91; `3683829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:105; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:105; `3683829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:116; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:117; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:148; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:153; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:171; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:191; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:203; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:214; `1637829` @ spike/evidence/BOARD-CHECK/board-snapshot-t31.md:239; `1637829` @ spike/evidence/DEVICE-CHECKLIST/cite-report.md:67; `1637829` @ spike/evidence/DEVICE-CHECKLIST/README.md:5; `1637829` @ spike/evidence/S-1/README.md:11; `1637829` @ spike/README.md:5; `1637829` @ spike/README.md:12; `1637829` @ spike/README.md:25; `1637829` @ spike/S-1-frontend-webview.md:3 - `^[0-9]+$`-shaped runs go through git rev-parse FIRST; only unresolvable decimal runs fall to label downgrade.
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `3683829`: git log --oneline -1 3683829 -> `3683829 S-1a：dsh 源码构建前端 dist，解除 S-1 硬阻塞`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `3683829`: git log --oneline -1 3683829 -> `3683829 S-1a：dsh 源码构建前端 dist，解除 S-1 硬阻塞`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
+  - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
   - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
   - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
   - Evidence for `1637829`: git log --oneline -1 1637829 -> `1637829 S-1(EMU) t6: 模拟器 WebView 冒烟实测——判定为 Host 阻塞，非 WebView No-Go`
@@ -410,6 +818,25 @@ Scanned files: 346; path refs: 431 (resolved-in-repo 209 / cross-tree 20 / pseud
 | hash | referrer file:line | classified as | basis |
 |---|---|---|---|
 | `f826020` | docs/M1-readiness.md:47 | upstream | adjacent label marks an upstream project commit (e.g. "Node commit" / upstream source-tree HEAD), not this repo. **Verifiable:** adjacent label matched `上游` at docs/M1-readiness.md:47 |
+| `353ca94` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:8 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** no adjacent label matched at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:8 (htype=checksum); criterion = unresolvable in both gits |
+| `0cde2414` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:167 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** no adjacent label matched at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:167 (htype=checksum); criterion = unresolvable in both gits |
+| `353ca94` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `e63cab040c09d43ceef8cb35508c40044614e906` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `7599293267e61ce67423f87848ff8219da09258b` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `353ca94` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `02adc56` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `02adc56` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `782700509` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `782700509` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `6745e2a8e246ec21` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `6745e2a8e246ec21` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `d011762` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `6745e2a8e246ec21` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `782700509` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `f826020` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `1637828` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `1637828` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
+| `1637820` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | checksum | adjacent checksum/fingerprint label (SHA-1/SHA-256/sha16/fingerprint): a file checksum or engine fingerprint, not a git object. **Verifiable:** adjacent label matched `SHA-1` at spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 |
 | `782700509` | spike/evidence/EMU-17/README.md:28 | other | adjacent label marks a non-git identifier (e.g. decimal versionCode / build number); not a repo commit claim. **Verifiable:** adjacent label matched `versionCode` at spike/evidence/EMU-17/README.md:28 |
 | `e63cab040c09d43ceef8cb35508c40044614e906` | spike/evidence/T001/README.md:10 | upstream | adjacent label marks an upstream project commit (e.g. "Node commit" / upstream source-tree HEAD), not this repo. **Verifiable:** adjacent label matched `Node commit` at spike/evidence/T001/README.md:10 |
 | `e63cab040c09d43ceef8cb35508c40044614e906` | spike/evidence/T001-L/README.md:52 | upstream | adjacent label marks an upstream project commit (e.g. "Node commit" / upstream source-tree HEAD), not this repo. **Verifiable:** no adjacent label matched at spike/evidence/T001-L/README.md:52 (htype=upstream); criterion = unresolvable in both gits |
@@ -421,12 +848,21 @@ Scanned files: 346; path refs: 431 (resolved-in-repo 209 / cross-tree 20 / pseud
 |---|---|---|---|---|
 | `assets/index-C_bn-9UN.js:84` | spike/evidence/S-1/webview-smoke/README.md:51 | nowhere | yes | FAIL |
 | `attachment-local/package.json:43` | docs/RUNBOOK-device.md:243 | nowhere | yes | FAIL |
+| `AUDIT-refs/README.md:361` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | nowhere | yes | FAIL |
+| `AUDIT-refs/README.md:409` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | nowhere | yes | FAIL |
+| `AUDIT-refs/README.md:573` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:245 | nowhere | yes | FAIL |
+| `BOARD-CHECK/README.md:80` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | nowhere | yes | FAIL |
 | `bundle/web-app/lib/index.js:31` | docs/PRD-DSH-WebUI-Android.md:691 | nowhere | yes | FAIL |
 | `bundle/web-app/lib/index.js:78` | docs/PRD-DSH-WebUI-Android.md:690 | nowhere | yes | FAIL |
 | `cdp.mjs:99` | spike/evidence/S-1/webview-smoke/README.md:81 | nowhere | yes | FAIL |
+| `chat.patch.yml:10` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | nowhere | yes | FAIL |
+| `cordis.patch.yml:1` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | nowhere | yes | FAIL |
 | `cordis.patch.yml:155` | docs/M1-readiness.md:369 | nowhere | yes | FAIL |
-| `cua.patch.yml:3` | spike/evidence/DEVICE-CHECKLIST/README.md:28 | nowhere | yes | FAIL |
+| `cua.patch.yml:3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189;spike/evidence/DEVICE-CHECKLIST/README.md:28 | nowhere | yes | FAIL |
+| `dist-payload-plan.md:344` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | nowhere | yes | FAIL |
+| `dist-payload-plan.md:350` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | nowhere | yes | FAIL |
 | `dist-payload-plan.md:43` | spike/evidence/T102-REAL/verify-captain/verify-report.md:39 | nowhere | yes | FAIL |
+| `docs/M1-readiness.md:33` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | repo | yes | PASS |
 | `docs/M1-readiness.md:56` | spike/evidence/DEVICE-CHECKLIST/cite-report.md:32;spike/evidence/DEVICE-CHECKLIST/README.md:79 | repo | yes | PASS |
 | `docs/PRD-DSH-WebUI-Android.md:110` | spike/evidence/R4-RUNNER/acceptance-checklist.md:75 | repo | yes | PASS |
 | `docs/PRD-DSH-WebUI-Android.md:112` | spike/evidence/R4-RUNNER/acceptance-checklist.md:72 | repo | yes | PASS |
@@ -434,6 +870,7 @@ Scanned files: 346; path refs: 431 (resolved-in-repo 209 / cross-tree 20 / pseud
 | `docs/PRD-DSH-WebUI-Android.md:374` | spike/evidence/R4-RUNNER/acceptance-checklist.md:76 | repo | yes | PASS |
 | `docs/PRD-DSH-WebUI-Android.md:576` | spike/evidence/R4-RUNNER/acceptance-checklist.md:73;spike/evidence/R4-RUNNER/acceptance-checklist.md:77 | repo | yes | PASS |
 | `docs/PRD-DSH-WebUI-Android.md:577` | spike/evidence/R4-RUNNER/acceptance-checklist.md:78 | repo | yes | PASS |
+| `docs/PRD-DSH-WebUI-Android.md:604` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:16 | repo | yes | PASS |
 | `docs/RUNBOOK-device.md:110` | spike/evidence/R4-RUNNER/acceptance-checklist.md:79 | repo | yes | PASS |
 | `docs/RUNBOOK-device.md:367` | spike/evidence/R4-RUNNER/acceptance-checklist.md:201 | repo | yes | PASS |
 | `docs/RUNBOOK-device.md:65` | spike/evidence/R4-RUNNER/acceptance-checklist.md:79;spike/evidence/R4-RUNNER/acceptance-checklist.md:80 | repo | yes | PASS |
@@ -447,10 +884,13 @@ Scanned files: 346; path refs: 431 (resolved-in-repo 209 / cross-tree 20 / pseud
 | `dsh-src/packages/bundle/web-app/presets/standard.patch.yml:37` | spike/evidence/S-3-prep/README.md:67 | dsh-src | yes | PASS |
 | `dsh-web-app/lib/index.js:78` | docs/PRD-DSH-WebUI-Android.md:55 | nowhere | yes | FAIL |
 | `engine/build-libnode.sh:29` | docs/M1-readiness.md:344;docs/PRD-DSH-WebUI-Android.md:291 | repo | yes | PASS |
+| `engine/dist-payload-plan.md:273` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:146 | repo | yes | PASS |
+| `engine/dist-payload-plan.md:292` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:145 | repo | yes | PASS |
+| `engine/dist-payload-plan.md:344` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | repo | yes | PASS |
 | `engine/dist-payload-plan.md:43` | spike/evidence/T102-REAL/README.md:18 | repo | yes | PASS |
 | `engine/dist-payload-plan.md:50` | spike/evidence/T101-prep/README.md:79 | repo | yes | PASS |
 | `engine/tools/engine-apk-embed.mjs:224` | spike/evidence/T102-REAL/README.md:19 | repo | yes | PASS |
-| `engine/tools/engine-pack.mjs:843` | spike/evidence/T102-REAL/README.md:19 | repo | yes | PASS |
+| `engine/tools/engine-pack.mjs:843` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189;spike/evidence/T102-REAL/README.md:19 | repo | yes | PASS |
 | `engine-apk-embed.mjs:224` | spike/evidence/T102-REAL/verify-captain/verify-report.md:5 | nowhere | yes | FAIL |
 | `engine-pack.mjs:843` | spike/evidence/T102-REAL/verify-captain/verify-report.md:5 | nowhere | yes | FAIL |
 | `lib/index.js:78` | spike/evidence/S-1-recon-0.3.0-rc.4.md:9 | nowhere | yes | FAIL |
@@ -463,14 +903,28 @@ Scanned files: 346; path refs: 431 (resolved-in-repo 209 / cross-tree 20 / pseud
 | `packages/shell/bash-sandbox/README.md:86` | spike/evidence/S-3-prep/README.md:97 | dsh-src | yes | PASS |
 | `packages/subprocess/subprocess-local/package.json:58` | spike/evidence/S-3-prep/README.md:49 | dsh-src | yes | PASS |
 | `pwsh-sandbox/README.md:32` | spike/evidence/S-3-prep/README.md:97 | nowhere | yes | FAIL |
+| `README.md:10` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | repo | yes | PASS |
 | `RUNBOOK-device.md:280` | spike/evidence/R4-RUNNER/acceptance-checklist.md:206 | nowhere | yes | FAIL |
 | `RUNBOOK-device.md:322` | spike/evidence/R4-RUNNER/acceptance-checklist.md:271 | nowhere | yes | FAIL |
 | `RUNBOOK-device.md:403` | spike/evidence/R4-RUNNER/acceptance-checklist.md:202 | nowhere | yes | FAIL |
 | `RUNBOOK-device.md:468` | spike/evidence/R4-RUNNER/acceptance-checklist.md:275 | nowhere | yes | FAIL |
+| `S-3-prep/README.md:16` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | nowhere | yes | FAIL |
+| `S-3-prep/README.md:7` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | nowhere | yes | FAIL |
+| `spike/evidence/AUDIT-refs/README.md:268` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | repo | yes | PASS |
+| `spike/evidence/BOARD-CHECK/README.md:80` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | repo | yes | PASS |
+| `spike/evidence/EMU-1/README.md:59` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | repo | yes | PASS |
+| `spike/evidence/EMU-17/README.md:28` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | repo | yes | PASS |
+| `spike/evidence/S-2-EMU/README.md:7` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | repo | yes | PASS |
 | `spike/evidence/S-6/README.md:17` | spike/evidence/R4-RUNNER/acceptance-checklist.md:78 | repo | yes | PASS |
 | `spike/evidence/S-6/README.md:19` | spike/evidence/R4-RUNNER/acceptance-checklist.md:77 | repo | yes | PASS |
+| `spike/evidence/T001/README.md:10` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | repo | yes | PASS |
+| `spike/evidence/T001-X64/README.md:9` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | repo | yes | PASS |
+| `spike/evidence/T102-REAL/engine-size-report.md:14` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | repo | yes | PASS |
+| `spike/S-1-frontend-webview.md:3` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | repo | yes | PASS |
 | `spike/S-2-bionic-engine.md:29` | spike/evidence/R4-RUNNER/acceptance-checklist.md:74 | repo | yes | PASS |
 | `spill-policy/package.json:81` | docs/M1-readiness.md:369;docs/RUNBOOK-device.md:243 | nowhere | yes | FAIL |
+| `T101-prep/README.md:48` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | nowhere | yes | FAIL |
+| `U-3-decision.md:13` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | nowhere | yes | FAIL |
 | `web-app/cordis.patch.yml:25` | docs/M1-readiness.md:370;docs/RUNBOOK-device.md:241 | nowhere | yes | FAIL |
 
 ## 6. D class - section refs (`path/file.md:N` or `path/file.md section-name`)
@@ -492,7 +946,7 @@ Scanned files: 346; path refs: 431 (resolved-in-repo 209 / cross-tree 20 / pseud
 
 - **P1 (1, blocks T101/T103 or the user decision)**:
   - `bundle-mobile/cordis.patch.yml` (A) - T101 (own deliverable): T101 lands this file; refs pre-existence are expected
-- **P2 (22, readability only)**:
+- **P2 (23, readability only)**:
   - `base/cordis.patch.yml` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
   - `bash-sandbox/README.md` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
   - `bin/dsh.js` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
@@ -501,6 +955,7 @@ Scanned files: 346; path refs: 431 (resolved-in-repo 209 / cross-tree 20 / pseud
   - `DSH-Android/docs/ARCHITECTURE.md` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
   - `dsh-host-webserver/lib/index.js` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
   - `dsh-web-app/lib/index.js` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
+  - `engine/engine.sh` (A) - engine-card (another line): register; fix refs when artifact lands
   - `host/directory-picker/README.md` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
   - `native/build.sh` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
   - `native/prebuilt.sh` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
@@ -515,22 +970,28 @@ Scanned files: 346; path refs: 431 (resolved-in-repo 209 / cross-tree 20 / pseud
   - `spike/S-5-result.md` (A) - another-line (S-5 card): register; fix refs when artifact lands
   - `spike/S-6-result.md` (A) - another-line (S-6 card): register; fix refs when artifact lands
   - `subprocess-local/package.json` (B) - T101/T102 (path qualification): qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous
-- **P3 (45, ignorable)**:
+- **P3 (63, ignorable)**:
   - `./assets/index-C_bn-9UN.js` (A) - TBD: register
   - `./cua.patch.yml` (A) - TBD: register
   - `./f6d4c6b1...6250e.js` (A) - TBD: register
   - `./index.cjs` (A) - TBD: register
   - `02-getprop.txt/08-proc-meminfo.txt/11-clock-ticks.txt` (A) - TBD: register
   - `account.json/account.md` (A) - TBD: register
+  - `apk-form/README.md` (A) - TBD: register
   - `attachment-local/package.json` (A) - TBD: register
+  - `AUDIT-refs/README.md` (A) - TBD: register
+  - `AUDIT-refs/verify-refs-fix.md` (A) - TBD: register
   - `BOARD-CHECK/README.md` (A) - TBD: register
   - `bundle/web-app/cordis.patch.yml` (A) - TBD: register
   - `bundle/web-app/lib/index.js` (A) - TBD: register
   - `compose/composer.js` (A) - TBD: register
+  - `DEVICE-CHECKLIST/check-cites.ps1` (A) - TBD: register
+  - `DEVICE-CHECKLIST/README.md` (A) - TBD: register
   - `dist/engine/bin/dsh.js` (A) - TBD: register
   - `docs/deeplinks.md` (A) - TBD: register
   - `docs/design-tokens.md` (A) - TBD: register
   - `docs/ENGINE-CONTRACT.md` (A) - TBD: register
+  - `docs/PLAN-DSH-WebUI-Android.md` (A) - TBD: register
   - `docs/RELEASE.md` (A) - TBD: register
   - `docs/S-3-profile-audit.md` (A) - TBD: register
   - `docs/upgrade-guide/README.md` (A) - TBD: register
@@ -547,30 +1008,42 @@ Scanned files: 346; path refs: 431 (resolved-in-repo 209 / cross-tree 20 / pseud
   - `mime-db/db.json` (A) - TBD: register
   - `plugin-extensions/precheck.js` (A) - TBD: register
   - `PRD/SECURITY.md` (A) - TBD: register
+  - `r4-runner/stage.ps1` (A) - TBD: register
+  - `README.md/audit-refs.json` (A) - TBD: register
   - `repo/spike/evidence/R4-RUNNER/README.md` (A) - TBD: register
   - `S-3/README.md` (A) - TBD: register
   - `S-3/s2-rerun.txt` (A) - TBD: register
+  - `S-3-prep/README.md` (A) - TBD: register
+  - `S-6/README.md` (A) - TBD: register
   - `snnh/dsh-llm-service-lite/lib/index.js` (A) - TBD: register
+  - `spike/evidence/BOARD-CHECK/NEGATIVE-TEST-t24.md` (A) - TBD: register
   - `spike/evidence/R4-RUNNER/README.md` (A) - TBD: register
   - `spike/evidence/S-1/hello-addon-env.txt` (A) - TBD: register
   - `spike/evidence/S-1a/README.md` (A) - TBD: register
   - `spill-policy/package.json` (A) - TBD: register
+  - `T001-RUNPATH/raw/05-origin-runpath.txt` (A) - TBD: register
+  - `T001-RUNPATH-APP/README.md` (A) - TBD: register
+  - `T101-prep/README.md` (A) - TBD: register
+  - `T102-REAL/README.md` (A) - TBD: register
+  - `T103-size-accounting/account.md` (A) - TBD: register
   - `T103-size-accounting/U-3-decision.md` (A) - TBD: register
   - `T105/ENGINE-CONTRACT.md` (A) - TBD: register
   - `tools/fetch-shizuku.sh` (A) - TBD: register
+  - `tools/hello-addon/build-addon.ps1` (A) - TBD: register
+  - `tools/libnode_exec.py` (A) - TBD: register
   - `tools/s2-emu-host/build.ps1` (A) - TBD: register
   - `tools/s2-emu-host/run.ps1` (A) - TBD: register
   - `web-app/cordis.patch.yml` (A) - TBD: register
-- **Type C (repo-commit hash claims unresolvable in both gits): 0**
+- **Type C (repo-commit hash claims unresolvable in both gits): 1**
 
 ## 8. Totals-change explanation (t16 -> t18 -> t19 -> t21 -> t23 -> t24)
 
-- path refs 431: unchanged - the path scanner is untouched; only hash/line claim classification changed.
-- hex claims 7-40 (t21 widened from 40-hex-only): repo-commit claims checked by git rev-parse: 136 (PASS 136 / FAIL 0); non-repo claims (upstream commit / file checksum / other): 5. **t20's 43/43 covered only full 40-hex forms; every 7-char abbreviation passed unexamined, including its own  2adc56 citation, which does not exist.** The widened scan now counts those; if PASS dropped, it drops - no re-tuning to restore the number.
-- file:line claims: numeric claims 53 (anomalies 19) + section refs D class 8 - t16 mixed section refs into the numeric table and captured bare filenames even inside qualified paths; t18 captures full paths and separates D class.
+- path refs 471: unchanged - the path scanner is untouched; only hash/line claim classification changed.
+- hex claims 7-40 (t21 widened from 40-hex-only): repo-commit claims checked by git rev-parse: 503 (PASS 502 / FAIL 1); non-repo claims (upstream commit / file checksum / other): 24. **t20's 43/43 covered only full 40-hex forms; every 7-char abbreviation passed unexamined, including its own  2adc56 citation, which does not exist.** The widened scan now counts those; if PASS dropped, it drops - no re-tuning to restore the number.
+- file:line claims: numeric claims 80 (anomalies 31) + section refs D class 8 - t16 mixed section refs into the numeric table and captured bare filenames even inside qualified paths; t18 captures full paths and separates D class.
 - **t23 (fail 2 -> 0, reclassifications only, no watering-down)**: the two t21 FAILs were non-repo identifiers misread as commits - 782700509 is a decimal Android versionCode (EMU-17/README.md:28) and 6745e2a8e246ec21 is the 16-char engine fingerprint (T102-REAL/engine-size-report.md:14). A third slip surfaced while fixing them: f826020 (docs/M1-readiness.md:47, labelled as the upstream source-tree HEAD) stayed FAIL because this script's Chinese literals never matched - PowerShell 5.1 reads a BOM-less .ps1 as ANSI. All three now sit in 4.1; the classifier gained pure-decimal exclusion, versionCode/sha16/fingerprint labels, and codepoint-built Chinese literals. **t19 order untouched.**
-- **t24 (reordering + negative test + recount)**: the t23 pure-decimal exclusion ran BEFORE the parser and wrongly downgraded ``1637829`` - a real 7-char commit (t6 S-1(EMU) simulator WebView smoke test) - into 4.1 as a "decimal build number". t24 removed the pre-parser exclusion: decimal-shaped runs now flow through the same rev-parse-first pipeline as hex runs; only UNRESOLVABLE decimal runs are downgraded by their line label. **Negative test (passed):** two decimal-shaped fake commit claims ("commit ``1637828``", "commit ``1637820``") were placed in ``spike/evidence/BOARD-CHECK/NEGATIVE-TEST-t24.md`` during the run; the new order judged both FAIL (fail=2), proving a miswritten decimal-shaped short hash can no longer be exempted; the test file was deleted after the run and a follow-up scan verified 0 leftover fake claims. **Recount:** the old equation "98 = 94 + 6" did not hold (94+6=100): rows appearing in both 4 and 4.1 were counted twice. After unification each (hash, from) site is counted exactly once, so the two parts sum to the total: 136 + 5 = 141.
-- **t28 (ASCII cleanup + DEVICE-CHECKLIST self-check tool)**: the t24 claim "audit.ps1 is now fully ASCII" was FALSE - a codepoint scan still found 12 non-ASCII chars (4 codepoint-built label comments with Chinese comment text at L132-135, the Chinese literal at L493, and the mojibake ``§4`` at L506 that should have been section 4). All are now ASCII-only: comments translated, the Chinese literal replaced with plain English, and the mojibake rebuilt from codepoint 0x00A7 inside a concatenated string. The generated README is re-verified free of U+FFFD/mojibake after the rerun. DEVICE-CHECKLIST also gained check-cites.ps1, a citation self-checker for its own README: it asserts every `path.md:NNN` / `Name LNNN` line claim (file exists, line within bounds, cited line non-empty, contains the item keyword), resolves named chapter refs against a real `## N` heading, sends unresolvable/bare chapter refs (board style) to UNVERIFIED, and git-cat-files every hash. Final run: line PASS 22 / FAIL 0, chapter PASS 7 / FAIL 0 / UNVERIFIED 10 (all board-level refs), hash PASS 16 / FAIL 0, exit 0.
+- **t24 (reordering + negative test + recount)**: the t23 pure-decimal exclusion ran BEFORE the parser and wrongly downgraded ``1637829`` - a real 7-char commit (t6 S-1(EMU) simulator WebView smoke test) - into 4.1 as a "decimal build number". t24 removed the pre-parser exclusion: decimal-shaped runs now flow through the same rev-parse-first pipeline as hex runs; only UNRESOLVABLE decimal runs are downgraded by their line label. **Negative test (passed):** two decimal-shaped fake commit claims ("commit ``1637828``", "commit ``1637820``") were placed in ``spike/evidence/BOARD-CHECK/NEGATIVE-TEST-t24.md`` during the run; the new order judged both FAIL (fail=2), proving a miswritten decimal-shaped short hash can no longer be exempted; the test file was deleted after the run and a follow-up scan verified 0 leftover fake claims. **Recount:** the old equation "98 = 94 + 6" did not hold (94+6=100): rows appearing in both 4 and 4.1 were counted twice. After unification each (hash, from) site is counted exactly once, so the two parts sum to the total: 503 + 24 = 527.
+- **t28 (ASCII cleanup + DEVICE-CHECKLIST self-check tool)**: the t24 claim "audit.ps1 is now fully ASCII" was FALSE - a codepoint scan still found 12 non-ASCII chars (4 codepoint-built label comments with Chinese comment text at L132-135, the Chinese literal at L493, and the mojibake ``§4`` at L506 that should have been section 4). All are now ASCII-only: comments translated, the Chinese literal replaced with plain English, and the mojibake rebuilt from codepoint 0x00A7 inside a concatenated string. The generated README is re-verified free of U+FFFD/mojibake after the rerun. DEVICE-CHECKLIST also gained check-cites.ps1, a citation self-checker for its own README: it asserts every `path.md:NNN` / `Name LNNN` line claim (file exists, line within bounds, cited line non-empty, contains the item keyword), resolves named chapter refs against a real `## N` heading, sends unresolvable/bare chapter refs (board style) to UNVERIFIED, and git-cat-files every hash. Final run: line PASS 22 / FAIL 0, chapter PASS 7 / FAIL 0 / UNVERIFIED 10 (all board-level refs), hash PASS 16 / FAIL 0, exit 0. **Captain correction (t31): an earlier progress note called the L507 quote typo "a parser failure that broke the whole audit" - measured FALSE: both committed versions (``822ecca`` and ``11ec013``) parse with 0 errors under PS 5.1.22621.436 and PS 7 (checker kept at ``C:\LOCAL\DSHA\out\parse-check.ps1``). The typo existed only in the editor working tree during t28 and was fixed on the spot; it never entered any commit, so t24's 104/104 conclusion is unaffected. The overclaim was a repeat of the t24 "over-claim" pattern: test before asserting.
 
 ## 9. Lessons from consecutive misjudgments (the same family, six faces)
 
