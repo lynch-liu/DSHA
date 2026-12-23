@@ -1,24 +1,24 @@
 {
-    "generatedAt":  "2026-12-23T03:34:41.1934327Z",
-    "filesScanned":  328,
+    "generatedAt":  "2026-12-23T03:57:22.0628420Z",
+    "filesScanned":  346,
     "pathRefs":  {
                      "pseudo":  134,
                      "crossTree":  20,
-                     "missing":  67,
-                     "total":  422,
-                     "present":  201
+                     "missing":  68,
+                     "total":  431,
+                     "present":  209
                  },
     "hashClaims":  {
                        "nonRepo":  5,
-                       "pass":  104,
-                       "repoChecked":  104,
+                       "pass":  136,
+                       "repoChecked":  136,
                        "fail":  0,
-                       "total":  109
+                       "total":  141
                    },
     "lineClaims":  {
-                       "numericFail":  18,
-                       "sectionD":  2,
-                       "numeric":  51
+                       "numericFail":  19,
+                       "sectionD":  8,
+                       "numeric":  53
                    },
     "missing":  [
                     {
@@ -143,9 +143,8 @@
                         "ref":  "bin/dsh.mjs",
                         "sites":  [
                                       "spike/evidence/S-1/apk-form/README.md:14",
-                                      "spike/evidence/S-1/apk-form/README.md:16",
-                                      "spike/evidence/S-1/apk-form/README.md:17",
-                                      "spike/evidence/S-2-EMU/07-real-engine-boot.txt:34"
+                                      "spike/evidence/S-2-EMU/07-real-engine-boot.txt:34",
+                                      "spike/tools/s1-apk-form/build.ps1:51"
                                   ],
                         "type":  "B",
                         "prio":  "P2",
@@ -275,6 +274,16 @@
                         "ref":  "docs/RELEASE.md",
                         "sites":  [
                                       "docs/PRD-DSH-WebUI-Android.md:688"
+                                  ],
+                        "type":  "A",
+                        "prio":  "P3",
+                        "owner":  "TBD",
+                        "fix":  "register"
+                    },
+                    {
+                        "ref":  "docs/S-3-profile-audit.md",
+                        "sites":  [
+                                      "spike/evidence/DEVICE-CHECKLIST/README.md:79"
                                   ],
                         "type":  "A",
                         "prio":  "P3",
@@ -2117,6 +2126,166 @@
                             "type":  "PASS"
                         },
                         {
+                            "hash":  "bb5d49c",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:60",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "de29b4d",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:61",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "d670498",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:62",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "fcb9d5b",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:63",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "9f3173c",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:64",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "eb21d3c",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:65",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "ca07cb9",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:66",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:67",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "de29b4d",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:68",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "d670498",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:69",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "fcb9d5b",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:70",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "9f3173c",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:71",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "eb21d3c",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:72",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "d670498",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:73",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "ca07cb9",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:74",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "fcb9d5b",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/cite-report.md:75",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "bb5d49c",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:5",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "de29b4d",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:5",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "d670498",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:5",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "fcb9d5b",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:5",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "9f3173c",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:5",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "eb21d3c",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:5",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "ca07cb9",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:5",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "1637829",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:5",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "de29b4d",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:15",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "d670498",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:16",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "fcb9d5b",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:17",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "9f3173c",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:18",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "eb21d3c",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:18",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "d670498",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:43",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "ca07cb9",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:43",
+                            "type":  "PASS"
+                        },
+                        {
+                            "hash":  "fcb9d5b",
+                            "from":  "spike/evidence/DEVICE-CHECKLIST/README.md:46",
+                            "type":  "PASS"
+                        },
+                        {
                             "hash":  "78c846d",
                             "from":  "spike/evidence/EMU-1/README.md:314",
                             "type":  "PASS"
@@ -2306,15 +2475,56 @@
                     ],
     "secClaims":  [
                       {
-                          "claim":  "docs/ENGINE-CONTRACT.md§2",
+                          "claim":  "docs/RUNBOOK-device.md§3",
                           "sites":  [
-                                        "docs/PRD-DSH-WebUI-Android.md:684"
+                                        "spike/evidence/DEVICE-CHECKLIST/cite-report.md:43",
+                                        "spike/evidence/DEVICE-CHECKLIST/README.md:29"
+                                    ]
+                      },
+                      {
+                          "claim":  "docs/decisions/D-3-engine-delivery.md§9",
+                          "sites":  [
+                                        "spike/evidence/DEVICE-CHECKLIST/cite-report.md:41",
+                                        "spike/evidence/DEVICE-CHECKLIST/README.md:7"
+                                    ]
+                      },
+                      {
+                          "claim":  "spike/evidence/S-3-prep/README.md§5",
+                          "sites":  [
+                                        "spike/evidence/DEVICE-CHECKLIST/cite-report.md:38",
+                                        "spike/evidence/DEVICE-CHECKLIST/README.md:7"
+                                    ]
+                      },
+                      {
+                          "claim":  "spike/evidence/T001-RUNPATH/README.md§6",
+                          "sites":  [
+                                        "spike/evidence/DEVICE-CHECKLIST/cite-report.md:40",
+                                        "spike/evidence/DEVICE-CHECKLIST/README.md:7"
                                     ]
                       },
                       {
                           "claim":  "BOARD-CHECK/README.md§4",
                           "sites":  [
                                         "spike/evidence/BOARD-CHECK/M1-GAPS.md:43"
+                                    ]
+                      },
+                      {
+                          "claim":  "docs/ENGINE-CONTRACT.md§2",
+                          "sites":  [
+                                        "docs/PRD-DSH-WebUI-Android.md:684"
+                                    ]
+                      },
+                      {
+                          "claim":  "spike/evidence/T101-prep/README.md§6",
+                          "sites":  [
+                                        "spike/evidence/DEVICE-CHECKLIST/cite-report.md:39",
+                                        "spike/evidence/DEVICE-CHECKLIST/README.md:7"
+                                    ]
+                      },
+                      {
+                          "claim":  "docs/RUNBOOK-device.md§4",
+                          "sites":  [
+                                        "spike/evidence/DEVICE-CHECKLIST/README.md:51"
                                     ]
                       }
                   ],
@@ -2380,12 +2590,33 @@
                             "lineOk":  true
                         },
                         {
+                            "claim":  "cua.patch.yml:3",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/DEVICE-CHECKLIST/README.md:28"
+                                      ],
+                            "repo":  false,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
                             "claim":  "dist-payload-plan.md:43",
                             "sec":  null,
                             "sites":  [
                                           "spike/evidence/T102-REAL/verify-captain/verify-report.md:39"
                                       ],
                             "repo":  false,
+                            "dsh":  false,
+                            "lineOk":  true
+                        },
+                        {
+                            "claim":  "docs/M1-readiness.md:56",
+                            "sec":  null,
+                            "sites":  [
+                                          "spike/evidence/DEVICE-CHECKLIST/cite-report.md:32",
+                                          "spike/evidence/DEVICE-CHECKLIST/README.md:79"
+                                      ],
+                            "repo":  true,
                             "dsh":  false,
                             "lineOk":  true
                         },
