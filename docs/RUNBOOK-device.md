@@ -232,6 +232,23 @@ Get-Item -LiteralPath $LIB,$ADDON | Select-Object Length,FullName
 
 > **非真机参考 · R4 runner 实验载体（2026-12-23，emu17/t17 A 段）**：本清单的真机步骤与下方登记表不因这条改变。t17 新增实验包装器 `scripts/node-runner.sh` + tracked `spike/tools/r4-runner/`，在既有 `emulator-5554`（x86_64 模拟器/翻译执行 ARM64）把旧的 staged `dist/engine/` 契约跑出三档冒烟（`process.version=v24.22.3`；`hello-addon.node` 的 N-API 调用 `hello()="world"`、`version()="napi 10"`；合成 HTTP fixture `127.0.0.1:18788` 被 adb forward 后取到 200）。**只证明当前 baseline `libnode.so`（旧 hash `0cde2414…519c`）+ `liblogshim.so` 的实验路径可用**；`bin/dsh.js` 是合成传输 fixture，不是真实 DSH 引擎/壳 APK，不替代 §2.3 H1–H6 的正式壳内判定或 S-2 步骤 1–6，也不关闭 R4。等 t9 重链后可复跑“无 shim”，当前**未判**。同设备探针：内置 `node:sqlite` 建表/写读成功；stock `node-pty` 不可加载（上游 linux-arm64 ELF 直载报缺 `libutil.so.1`）；stock `sharp` 不可加载（官方 linux-arm64 入口直载报缺 `libvips-cpp.so.8.18.7`），均只是该模拟器运行时的信号，不是真机 S-3 分类。命令、原始输出、SHA-256 与边界见 `spike/evidence/R4-RUNNER/A-runner.md`。
 
+### 2.4.1 原生运行时模块可用性矩阵（t21 初查，2026-12-23）
+
+> **口径**：下表左列全部来自 t17 模拟器实测（`spike/evidence/R4-RUNNER/raw/A4–A6`，翻译层 + 当前 baseline + shim）；右列引用点为 dsh-src 源码初查（t21 grep）。**模拟器口径 ≠ 真机**，R4 未关闭；「推断」列不得写成已验证结论。
+
+| 模块 | 模拟器实测（t17 raw/A4–A6） | dsh-src 引用点（初查） | 加载时机 | 失败时的行为（源码口径） | 真机待验证 |
+|---|---|---|---|---|---|
+| `node:sqlite`（Node 内置） | ✅ 可用：SQLite `3.54.1`，内存库建表/插入/查询成功 `__RC=0`（仅内存库） | `packages/session/session-query-sqlite/src/schema.ts:52` `await import('node:sqlite')`；`session-persistence-sqlite`、`storage-sqlite` 同用；`web-app/cordis.patch.yml:25-27` 注释 defers import | 延迟 import（首次 SQLite 操作） | 不适用（内置模块随 libnode） | 磁盘库/并发/备份/性能未测；真机 bionic 上应同样可用（推断，随 libnode 自带，无额外 .so） |
+| `node-pty`（subprocess-local） | ❌ 未改包不可加载：stock 无 `prebuilds/android-arm64`；直载上游 glibc `prebuilds/linux-arm64/pty.node` 报 `ERR_DLOPEN_FAILED: library "libutil.so.1" not found` | `packages/subprocess/subprocess-local/src/index.ts:55` `createLazyRequire('node-pty', …)`；`package.json:58` 依赖 `1.2.0-beta.15`；base bundle 组合含 subprocess-local（`packages/bundle/base/cordis.patch.yml:250`） | **懒加载**（首次 pty 调用） | **优雅降级**：捕获后抛 `SUBPROCESS_PTY_UNAVAILABLE`（`index.ts:57-63`；测试 `tests/local.spec.ts:493`） | **推断**：缺失可能只是 bionic 把 util 并入 libc、glibc 构建的 `libutil.so.1` 解析不到——**不是「Android 不可能」**；上游 android-arm64 prebuild 或重编即可验证；真机/重编产物未测 |
+| `sharp`（attachment-local / spill-policy / computer-use cua） | ❌ 未改包不可加载：stock 拒 `android-arm64`；直载官方 `@img/sharp-linux-arm64@0.35.5` 报 `ERR_DLOPEN_FAILED: library "libvips-cpp.so.8.18.7" not found` | `packages/attachment/attachment-local/src/sharp.ts:7` `createLazyRequire('sharp', …)`；调用点 `request-image.ts:112`、`normalization.ts:117`、`image.ts:93/117`；`attachment-local/package.json:43`、`spill-policy/package.json:81`（`0.35.5`）；`packages/computer-use/cua-*/package.json`（`^0.35.3`） | **懒加载**（首次图像处理） | 有失败测试（`lazy-sharp-failure.spec.ts`），native binding 不可用时可 mock 降级 | **推断**：需 Android 重编 libvips 或换 wasm/纯 JS 方案（RUNBOOK §3.1 步骤 2 已提「sharp→wasm 补丁 09」候选）；真机/重编产物未测 |
+
+**对 S-2/S-3 判定的影响（初查结论）**：
+
+- 三者均**不在 web server 启动路径上**（懒加载/延迟 import），不会因缺模块导致引擎启动崩溃；受影响的是**功能级**：PTY/终端（`node-pty`）、附件图像处理（`sharp`）、SQLite 存储（`node:sqlite`，利好）。
+- `npm ls node-pty sharp` 口径：均为**直接依赖**（subprocess-local、attachment-local、spill-policy），无更深传递链。
+- M1 若含终端/图像功能 → 需 Android 化或替代方案（未决）；SQLite 存储层可优先评估内置 `node:sqlite`（减少一条 R5 类原生链接依赖）。
+- 与 R5 的关系：若走「重编原生 addon」路线，必须遵守 t9 规范（`-lnode`、DT_NEEDED 完整、新哈希新目录）。
+
 ### 2.5 结果登记 · S-2（空）
 
 **2.5.1 环境与产物登记**
@@ -648,6 +665,13 @@ $EngineProc = "${PKG}:engine"
 | S-5 保活时长 N、循环次数、样本量、正式 Go/No-Go | PRD FR-ENG-5 L340 / FR-ENG-6 L341 / FR-PERM-4 L413 有产品验收目标；S-5 手册是权限深链；无保活专项正式门限 | 负责人/用户确认；尤其是否以 L340 的 6h（常驻开）/5min±30s（关闭停）为门限、三星是否纳入首批放行。本文件不填数值、不判 Go |
 | **D-4 minSdk** | ✅ **已拍板（用户，2026-12-23）：minSdk = Android 12 / API 31**（原话「安卓版本最低我想支持到安卓12」）；本 runbook §1 A4 按 ≥31 判定 | 不再待定；WebView 版本原值仍采集，用于兼容矩阵/降级策略，不用于重开 minSdk |
 | **D-3 引擎交付** | ✅ **已拍板（用户，2026-12-23）：引擎内嵌 APK**（原话「引擎我想包括在apk里」）；不属于设备侧自检阈值，不改变本文件任何 Go/No-Go | 决策内容见 `docs/decisions/D-3-engine-delivery.md`；本清单只登记设备运行证据 |
+
+### 5.1 证据纪律（t21 登记，2026-12-23）
+
+- **已提交证据只追加、不改写**：任何已落仓的 evidence 原始记录（`raw/`、README 判定表、采集脚本输出）不得被复跑覆盖或原地改写；**补样本一律新建目录/新文件**（如 `raw/A8`、新 `runbook-` 前缀文件），旧记录保留并在引用处注明「已被 X 取代/补充」。
+- **事故案例（2026-12-23 09:11）**：有人复跑 `emu1_boot.ps1`（多设备场景未带 `-s`）把 EMU-1 的 **69 s 冷启动原始记录覆盖成 9 s 热态无效数据**；队长已 `git checkout` 恢复原文。此案例即本节规则的由来。
+- 判定表/看板/简报引用证据时，只指向原始文件路径与行号；**热态/复跑数据与冷启动原始数据不得混写**，口径（冷启动/热启动/翻译层/真机）必须随数据一起登记。
+- 本节为登记性规则，不改变 §2.5/§3.3 等既有登记表的填法；执行人违反时由队长按 git 历史恢复并登记。
 
 ---
 

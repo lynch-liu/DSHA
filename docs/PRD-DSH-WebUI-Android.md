@@ -99,7 +99,7 @@ dsh 官方 Web 形态在 npm 上是**完整可安装**的（本次实测）：
 - ❌ 不做 Root 模式、不做 proot/Termux 内置发行版（可选 `termux_run` 复用用户自己的 Termux，与 DSH-Android 相同）。
 - ❌ 不 fork dsh、不改 dsh 源码（只用 profile / bundle patch / 插件 / 构建期补丁，与 DSH-Android 同路子）。
 - ❌ 不在本期做远程 SSH 主机模式（DSH-Android 的设置 → 远程主机功能，列为 P2）。
-- ❌ 不面向 x86_64 用户设备发布、不做 32 位、不支持 Android 11（API 30）及以下（D-4：最低 Android 12 / API 31）；不做 Google Play 分发（能力组合决定了不可上架 Play）。T001-X64 的 x86_64 产物仅用于开发/CI/模拟器验证，是否进入首发 APK 见待用户确认的 U-1。
+- ❌ 不面向 x86_64 用户设备发布、不做 32 位、不支持 Android 11（API 30）及以下（D-4：最低 Android 12 / API 31）；不做 Google Play 分发（能力组合决定了不可上架 Play）。**U-1 已拍板（用户 m01236，2026-12-23）：arm64+x86_64 双 ABI 同进首发 APK**（旧「x86_64 仅开发/CI/模拟器、首发是否纳入待 U-1」口径作废）；T001-X64 的 x86_64 产物进入首发包体，安装后磁盘占用口径见 §4.6 U-3（待 t14 出数后提请用户）。
 - ❌ 不自建模型代理或中转计费；不做账号体系（DeepSeek OAuth 登录 + 用户自带 API key）。
 - ❌ 不重写 dsh 的对话/轨迹 UI（这是本项目相对 DSH-Android 的立项目标）。
 
@@ -196,7 +196,7 @@ dsh 官方 Web 形态在 npm 上是**完整可安装**的（本次实测）：
 | **AD-6** | 我们的设置放哪 | (a) 独立原生「设置」Activity；(b) 在壳内底部 Tab「设置」内做多标签：`引擎` / `设备权限` / `数据与存储` / `关于`，同时把「打开 DSH 设置」深链到 Web `/settings` | **(b)**：满足"沿用 dsh 原生设置页 + 我们的设置作为独立标签页"的诉求 |
 | **AD-7** | 引擎升级范围 | (a) 只升 JS 引擎（engine.zip）；(b) 连 `libnode.so` 一起 OTA → Android 14+ 禁止从应用目录加载未随 APK 分发的 `.so`，且绕开 Play/系统校验，安全与合规双雷 | **(a)**；壳在升级页明确"引擎运行时（Node/原生库）随 APK 更新"，Node 大版本变更时引导升 APK |
 | **AD-8** | 后台自动化 | (a) 交给 dsh 的 `schedule` 行（Web 平面有 `dsh-schedule`）→ 引擎被空闲停止后不动，且无法在锁屏下驱动无障碍；(b) 保留 App 侧 TriggerHub（AlarmManager / 事件源 / 规则白名单） | **(b)**，复用 DSH-Android `core/trigger/` |
-| **AD-9** | 兼容性 | **minSdk 31（Android 12，D-4 已由用户拍板）、targetSdk 36**；WebView 最低内核要求 Chromium **120+**（低于则只读降级页并提示升级 Android System WebView）；首发 ABI 是仅 arm64-v8a 还是同时含 x86_64 **待 U-1 用户确认**（x86_64 产物只用于开发/模拟器，不自动进首发） | APK 平台基线采纳；ABI 范围待 U-1。注意 APK minSdk 31 与引擎 native 的 NDK 目标 API 26 是两个参数（§4.6） |
+| **AD-9** | 兼容性 | **minSdk 31（Android 12，D-4 已由用户拍板）、targetSdk 36**；WebView 最低内核要求 Chromium **120+**（低于则只读降级页并提示升级 Android System WebView）；首发 ABI：**已拍板（用户 m01236，2026-12-23）：arm64+x86_64 双 ABI 同进首发 APK**（旧「待 U-1、x86_64 仅开发/模拟器」口径作废）；安装后磁盘占用口径见 §4.6 U-3（待 t14 出数后提请用户，不代拍） | APK 平台基线采纳；双 ABI 已定。注意 APK minSdk 31 与引擎 native 的 NDK 目标 API 26 是两个参数（§4.6） |
 | **AD-10** | 上游基线 | ① 先用 DSH-Android 已验证的 0.2.2-rc.5 打通再升版；② 直接 0.3.0-rc.4（Web 平面行齐全、内置插件设置、React 19 运行时、0.2.2 的若干遗留问题已修） | **已决：②直接 0.3.0-rc.4**。实测依据（§4.4-A）：23 个上游补丁中 **4 个随 SDK 通道一起丢弃、1 个（07 profile 模板）改为自带模板**，剩下 18 个里**真正需要重锚的只有 04 / 05 / 13 三个，且失败原因全是"上下文漂移"而非 API 删除**——代价可控，同时省掉"先做 0.2 再删 SDK 通道"的双份返工。新增硬成本：**dsh 0.3 要求 Node ≥24.22.3 → 必须自建 libnode 产物线**（关键路径 T001） |
 | **AD-11** | 复用方式 | ① fork DSH-Android 仓库改造；② 新建仓库、按模块移植并注明来源 | **已决：②新建仓库 `dsh-mobile` + 按模块移植**（移植清单与工作量见 §4.5）。理由：我们要删掉的是它最大的一块（`feature/conversation` 4.7k 行、`core/session` 3.8k 行、`feature/extensions` 2.6k 行的面板/权限卡逻辑），fork 会把"不该存在的代码"长期留在树里，且上游仍在快速演化（10 天内 rc.1→rc.4），保持"上游 + 移植来源"双线可追 |
 
@@ -280,7 +280,7 @@ App 冷启
 
 | 决策 | 拍板结果 | 生效范围 | 不等同于 / 未完成 |
 |---|---|---|---|
-| **D-4** minSdk | **最低支持 Android 12，即 API 31** | APK 的 `minSdk = 31`；兼容矩阵以 Android 12–16（API 31–36）为目标档；Android 11 及以下不再支持。构建机尚未创建 Gradle 工程，`android/app/build.gradle.kts` 的 `defaultConfig.minSdk = 31` 是落地要求，当前未写入代码。 | 不代表 Android 12–16 已真机验证；不规定所有设备都必须有 Chromium 120+；首发的 ABI 范围另见 U-1，仍未定。 |
+| **D-4** minSdk | **最低支持 Android 12，即 API 31** | APK 的 `minSdk = 31`；兼容矩阵以 Android 12–16（API 31–36）为目标档；Android 11 及以下不再支持。构建机尚未创建 Gradle 工程，`android/app/build.gradle.kts` 的 `defaultConfig.minSdk = 31` 是落地要求，当前未写入代码。 | 不代表 Android 12–16 已真机验证；不规定所有设备都必须有 Chromium 120+；首发 ABI 范围已由用户拍板（U-1：双 ABI 同进首发，2026-12-23），安装后磁盘口径见 U-3。 |
 | **D-3** 引擎交付 | **首发引擎包含在 APK 内**（出厂内嵌 `engine.zip` 于 APK `assets`，首次启动校验后解压到 `files/engine/<sha16>/` 再拉起） | 只覆盖首发/随 APK 出厂的引擎；M3 的引擎 OTA 双通道不变。**本阶段不实现"首启下载引擎"分支**，该备选仅作为历史方案保留在 D-3 简报中。 | 当前只有脚本草案（`engine/build-engine.sh`，T102-PREP）与文档口径；正式出厂包、嵌入 APK、首次装载与校验均未实现、未实测；具体 assets 路径/压缩容器由 T102/T103 落地时确认。 |
 
 **两个不同的版本参数（不得混写）**
@@ -304,10 +304,10 @@ App 冷启
 | P-6 | 无障碍、通知使用权等受限设置的侧载保护：较新 Android 上侧载应用可能需要用户在应用信息页允许受限设置 | 部分待核实（版本差异与安装渠道影响大） | 首次引导/权限页需在目标真机矩阵实测并给修复指引；不在文档里假定 adb 安装与商店安装等价。 |
 | P-7 | 所有文件访问（`MANAGE_EXTERNAL_STORAGE`）始终是特殊系统页授权；精确闹钟、写系统设置、电池优化、悬浮窗同理 | 确定 | 原生权限页跳转与 `onResume` 重算保持；移除仅 API 29 的运行时分支。 |
 | P-8 | 系统 API 级别不等于 WebView 内核版本：Android 12+ 设备仍可能因未更新 WebView 而低于 Chromium 120+ | 确定（机制） | WebView ≥120 的基线检查与低内核只读降级页保留；D-4 已由用户定 minSdk，S-1 的 Chromium 采样只作降级/兼容验证，不再用于决定或提高 minSdk。 |
-| P-9 | Android 15（API 35）+ 的 16 KB page size 设备加载旧对齐 native 库的兼容性；以及本机是否支持 16 KB 模拟器镜像 | **待核实** | T001/T001-X64 的 libnode.so 与该类设备的加载只做过构建机静态检查、尚无真机运行；列为真机接入时的检查项，不下结论。 |
+| P-9 | Android 15（API 35）+ 的 16 KB page size 设备加载旧对齐 native 库的兼容性；以及本机是否支持 16 KB 模拟器镜像 | **构建侧已对齐，真机未测** | T001/T001-X64 的 libnode.so 与该类设备的加载：**arm64 实测 3×PT_LOAD p_align=16384（队长解析 ELF），x86_64 产物 SHA256SUMS.json 亦记录全 16384——构建侧两枚均已对齐**；真机 16 KB 设备加载仍未测，列为真机接入时的检查项（R4 未关闭），不下「已解决」结论。 |
 | P-10 | 内嵌 `engine.zip` 与原生运行时叠加后的安装包/下载体积 | **风险，已有主机侧首批实测，成品 APK 仍待实测** | 见 §8 包体与 §10.1 R-10：arm64 libnode 原件 138,701,472 B；主机 `llvm-strip --strip-unneeded` 副本 112,195,712 B。双 ABI 即使两份都 strip 也已超 220 MB 触发线（不含任何引擎 JS 与壳）；这些是主机侧实测，不是成品 APK 体积。 |
 
-**尚待用户确认的连带问题（不代拍板）**：U-1 —— 首发 APK 是只发 arm64 还是也要包含 x86_64（T001-X64 第二 ABI）？内嵌引擎后每多打包一个 ABI 都带一份原生运行时。队长依据 t14 主机实测体积账**建议**「首发仅内嵌 arm64，x86_64 只作开发/CI」，但**用户尚未确认**；在答复前，文档不写"已决"，不把 x86_64 计入首发包体，也不删除 T001-X64 的产出。
+**U-1 已拍板（用户 m01236，2026-12-23，队长转达）：arm64+x86_64 双 ABI 同进首发 APK**——旧「首发是否只发 arm64、x86_64 是否只保留开发/CI」之问作废，旧队长建议「首发仅内嵌 arm64」不再适用（历史建议留档）。连带新待拍板项 **U-3**：PRD 只有 APK ≤220 MB 触发线/≤180 MB 目标，**没有「安装后磁盘占用」口径档**——stored 档双 ABI strip=224,391,424 B 超线 4.39 MB；legacy deflate 档文件体积可进线但丢 mmap；AAB split 下载量无代价。三档口径**待 t14 出数后提请用户，不代拍**；在 U-3 答复前不把任一档写成已决，也不删除 T001-X64 的产出。
 
 ---
 
@@ -578,7 +578,7 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 | 存储 | 建议预留 500MB；低于 200MB 可用时阻止升级并提示；`files/engine/<old>` 仅保留 1 份 |
 | 功耗 | 空闲（无常驻）时 `:engine` 停止、无 wakelock、通知不常驻；有任务时持 `PARTIAL_WAKE_LOCK`（10 分钟超时、30 秒节流续期；等待用户时不持有）；后台自动化在 Doze 下允许被推迟 ≥15min 并在 UI 说明 |
 | 稳定 | 崩溃率（App）<0.3%，引擎熔断触发率 <0.2%/设备/天；WebView 渲染进程被杀后 3s 内自动重建 |
-| 兼容 | **Android 12–16（API 31–36，D-4 已定最低 Android 12）**；首发 ABI 待 U-1（arm64 为已构建的主目标，x86_64 仅开发/模拟器产物是否进包待用户确认）；主流 ROM（MIUI/HyperOS、ColorOS、OriginOS、MagicOS、One UI、Pixel）；WebView 内核 ≥120（低版本走降级提示；API 级别高不等于内核新）；不假设 GMS（区域围栏退化为 `addProximityAlert`） |
+| 兼容 | **Android 12–16（API 31–36，D-4 已定最低 Android 12）**；首发 ABI **已拍板（用户 m01236，2026-12-23）：arm64+x86_64 双 ABI 同进首发**（旧「x86_64 仅开发/模拟器、是否进包待 U-1」口径作废；安装后磁盘口径见 U-3，待 t14 出数后提请用户）；主流 ROM（MIUI/HyperOS、ColorOS、OriginOS、MagicOS、One UI、Pixel）；WebView 内核 ≥120（低版本走降级提示；API 级别高不等于内核新）；不假设 GMS（区域围栏退化为 `addProximityAlert`） |
 | i18n | 中文（默认）/ 英文 / 俄文，与 dsh 前端语言联动（`DSH_ANDROID_LOCALE` 语义沿用），新增语言只改 `locales_config.xml` + `values-<code>` |
 | 无障碍 | 原生页通过 TalkBack 朗读（标题+用途+状态），触摸目标 ≥48dp；Web 平面无障碍由上游负责 |
 | 安全 | §5 全部；不收集任何遥测（`otel`/`session-telemetry-otel` 行禁用）；日志脱敏；崩溃栈不外发（仅本地）|
@@ -601,7 +601,7 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 | ID | 风险 | 影响 | 缓解 |
 |---|---|---|---|
 | R-1 | **dsh Web 前端在 WebView 内核上不可用**（esbuild/vite target、`??=`、`Array.prototype.at`、`structuredClone`、Container Queries、`Intl.Segmenter` 等） | 直接不可发布 | **Spike S1** 先验证 `@deepseek-ai/dsh-web-frontend` dist 在 Android WebView 120/130 上跑通并建立浏览器兼容基线。**D-4 已由用户定为 minSdk 31**，S-1 不再用于决定或提高 minSdk；Chromium 门槛只用于内核过低时的降级提示与兼容验证。注意系统 API ≥31 不保证 WebView ≥120（未更新内核的设备仍需实测）；截至 2026-12-23 S-1 为 Host 阻塞、未判定 |
-| R-2 | **Web 平面在 bionic 上的隐藏依赖**：`dsh-terminal`(`pty`)、`node:sqlite`（`session-query-sqlite` 用 `:memory:`，0.2.2 时 Node 24 已带）、`sharp`(wasm 补丁)、`code-runtime-worker`(worker_threads)、`file-upload`(multer)、`dsh-cua` | 部分行启动失败 → 引擎整体起不来 | Spike S2：在 `:engine` 里逐行禁用不可用项（`terminal`、`cua-native`、`workspace-dependencies`、`directory-picker-native` → `-browse`），用 dsh 的 `optional` 启动语义，失败仅降级不阻断（沿用 DSH-Android 补丁 01–04 的思路） |
+| R-2 | **Web 平面在 bionic 上的隐藏依赖**：`dsh-terminal`(`pty`)、`node:sqlite`（`session-query-sqlite` 用 `:memory:`，0.2.2 时 Node 24 已带）、`sharp`(wasm 补丁)、`code-runtime-worker`(worker_threads)、`file-upload`(multer)、`dsh-cua` | 部分行启动失败 → 引擎整体起不来 | Spike S2：在 `:engine` 里逐行禁用不可用项（`terminal`、`cua-native`、`workspace-dependencies`、`directory-picker-native` → `-browse`），用 dsh 的 `optional` 启动语义，失败仅降级不阻断（沿用 DSH-Android 补丁 01–04 的思路）。**t21 初查更新（2026-12-23，模拟器实测+源码 grep，详见 `docs/M1-readiness.md` §9 与 RUNBOOK §2.4.1）**：① **内置 `node:sqlite` 模拟器实测可用**（SQLite 3.54.1，内存库建表/写读成功）——利好，本项风险下调；② **`node-pty`/`sharp` 未改包不可加载**（缺 `libutil.so.1`/`libvips-cpp.so.8.18.7`），但二者均**懒加载**（`subprocess-local`、`attachment-local`），失败有优雅降级路径（`SUBPROCESS_PTY_UNAVAILABLE` / sharp 失败测试可 mock），**不在 web server 启动路径上**，不会阻断引擎启动；影响是功能级（终端/PTY、附件图像）。**推断**：node-pty 缺失可能只是 Android util 并入 libc 所致，非根本不可移植——不得写成「Android 不可能」；模拟器口径 ≠ 真机，R4 未关闭 |
 | R-3 | **无 SDK 通道后，壳丢失"会话真相"**：通知、悬浮球、后台屏、锁屏等待需要知道会话状态 | 关键体验缺失或需要双客户端 | AD-3 的控制副通道 `android/host/*`（引擎→壳推送最小事件集：turn 起止、待审批、等待用户）；Spike S4 确认不需要复制 `session.event` 全量 |
 | R-4 | **两个客户端并发**（WebUI + 我们的原生入口），dsh 的会话/权限语义按 Peer 隔离 | 行为不一致（例如悬浮球任务不在 Web 里出现） | 原生入口一律"创建会话 + 深链到 Web 视图"，不自己跑 prompt；文档化 Peer 模型 |
 | R-5 | 上游**每 2–4 周一个 rc 且带破坏性变更**（已基线在 0.3.0-rc.4：该区间 60 条升级指南、`ctx.sessionData` 重构、tool registry roots、React 19 客户端运行时；下一轮还会再来） | 引擎自升级 = 把上游 breaking 直接推到用户手机上 | 把 §4.4 的**迁移台账变成发布流程的强制环节**：每个 rc 先跑「补丁 dry-run → 契约测试 → 冒烟」进 beta 通道，稳定后进 stable；配合双通道 + 自动回滚（§7.2），让 beta 用户承接试错 |
@@ -609,7 +609,7 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 | R-7 | WebView 与 CSS 层面把 dsh 桌面布局挤爆（侧栏 + 会话 + 工作区文件树） | 可用性差 | 依赖上游 `useMediaQuery` 响应式；不足处在 `bundle-mobile` 里加窄屏 patch 行（只改配置，不改上游代码）；平板/折叠屏单独设计验收 |
 | R-8 | pnpm 插件安装在手机存储上失败/慢（网络、镜像、磁盘） | 插件装不上 | 多镜像竞速（沿用上游 + DSH-Android 的 fallback）；安装进度与失败码可见；建议引擎升级与插件安装不同时进行 |
 | R-9 | 系统杀后台 / ROM 省电策略 | 自动化漏跑、引擎被杀 | 保活引导 + 常驻通知 + 体检页 + 明确机型 FAQ（沿用 DSH-Android 文案与 `RomKeepAlive`） |
-| R-10 | **D-3 内嵌后包体与下载量**：APK 目标 ≤180MB，plan >220MB 触发复评（引擎升级 30MB 为原估算） | 转化率低、安装/分发门槛 | 主机实测（t14，非成品 APK）：arm64 libnode 原件 138,701,472 B、strip 后 112,195,712 B（安装后仍占 112–139 MB，压缩只救分发）；压缩参考：未 strip gzip 44.45 MB / deflate 44.64 / brotli 35.00；strip 后 gzip 40.44 / deflate 40.62 / **brotli 31.83 MB**。单 ABI 未 strip 含 dist ≈139.56 MB，占 220 MB 线 63.44%，余 ≈81.30 MB 给引擎 JS+壳（相对 ≤180MB 只余 ≈41.30 MB）；**引擎 JS 包 X 仍无实测值**。**双 ABI 即使两份都 strip = 224,391,424 B，已超 220 MB 4.39 MB；加 dist 0.858 MB 超 5.25 MB，且不含任何引擎 JS 与壳 → 双 ABI 内嵌 + ≤220 MB 不成立**。缓解：队长建议**首发仅内嵌 arm64、x86_64 只作开发/CI**（U-1，待用户确认，不代拍板）；压缩/仅单 ABI/裁不可达包；首启下载瘦身变体与增量升级本阶段不实现。成品 APK 实测待 T102/S-6 |
+| R-10 | **D-3 内嵌后包体与下载量**：APK 目标 ≤180MB，plan >220MB 触发复评（引擎升级 30MB 为原估算） | 转化率低、安装/分发门槛 | 主机实测（t14，非成品 APK）：arm64 libnode 原件 138,701,472 B、strip 后 112,195,712 B（安装后仍占 112–139 MB，压缩只救分发）；压缩参考：未 strip gzip 44.45 MB / deflate 44.64 / brotli 35.00；strip 后 gzip 40.44 / deflate 40.62 / **brotli 31.83 MB**。单 ABI 未 strip 含 dist ≈139.56 MB，占 220 MB 线 63.44%，余 ≈81.30 MB 给引擎 JS+壳（相对 ≤180MB 只余 ≈41.30 MB）；**引擎 JS 包 X 仍无实测值**。**双 ABI 即使两份都 strip = 224,391,424 B，已超 220 MB 4.39 MB；加 dist 0.858 MB 超 5.25 MB，且不含任何引擎 JS 与壳 → 双 ABI 内嵌 + ≤220 MB 不成立**。**U-1 已拍板（用户 m01236，2026-12-23）：双 ABI 同进首发**——旧队长建议「首发仅内嵌 arm64、x86_64 只作开发/CI」作废（历史建议留档）；连带 **U-3（安装后磁盘口径）待 t14 出数后提请用户，不代拍**：stored 档双 ABI strip 超线 4.39 MB；legacy deflate 文件体积可进线但丢 mmap；AAB split 下载量无代价。缓解：压缩/仅单 ABI/裁不可达包；首启下载瘦身变体与增量升级本阶段不实现。成品 APK 实测待 T102/S-6 |
 
 ### 10.2 产品/生态风险
 
@@ -717,3 +717,4 @@ dshdroid://web/session/<id>          WebUI · 指定会话（需控制通道可�
 
 - v0.9（2026-12-21）：首版草稿，含 M0 Spike 计划与 6 项待决问题。
 - v0.9 同步（2026-12-23，D-3/D-4 用户拍板口径；实现与真机验证状态不变）：新增 §4.6（APK minSdk 31 与引擎 NDK 目标 API 26 分立、Android 12–16 平台约束与待核实项、D-3 首发内嵌/后续 OTA）；同步术语、非目标、AD-9、架构时序、供应链、FR-ENG-1/FR-UI-10/权限表/FR-AUTO-1、§7 首发路径说明与清单示例 minSdk、§8 包体/兼容（t14 主机实测体积风险）、R-1/R-10、Q-6、M0 注与真机矩阵。Q-6 关闭为已定；新增待用户确认 U-1（首发 ABI），未替用户作决定；无任何真机/成品 APK 数据被写成实测通过。
+- v0.10（2026-12-23，t21 文档同步；实现与真机验证状态不变）：① **U-1 已由用户拍板（m01236）：arm64+x86_64 双 ABI 同进首发 APK**——§2.2、AD-9、D-4、§4.6、§8 兼容、R-10 各处旧「待 U-1」口径同步作废；旧队长建议「首发仅内嵌 arm64」留档不再适用；连带新待拍板项 **U-3**（PRD 缺「安装后磁盘占用」口径档，三档：stored 超线 4.39 MB / legacy deflate 丢 mmap / AAB split 无代价），待 t14 出数后提请用户，不代拍。② **P-9 更新**：T001/T001-X64 两枚 libnode.so 构建侧均已 16 KB 对齐（arm64 实测 3×PT_LOAD p_align=16384；x86_64 SHA256SUMS.json 全 16384），真机 16 KB 设备加载仍未测。③ **R-2 追加 t21 初查**：内置 `node:sqlite` 模拟器实测可用（利好，风险下调）；`node-pty`/`sharp` 未改包不可加载但均懒加载、有优雅降级，不阻断引擎启动，影响为功能级；node-pty 缺失疑为 bionic util 并入 libc，未验证，不下「Android 不可能」结论；模拟器口径 ≠ 真机（R4 未关闭）。实测与推断已分开标注。

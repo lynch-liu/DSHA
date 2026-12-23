@@ -294,7 +294,7 @@
 - **t12 更新**：PRD 与 `docs/decisions/D-3-engine-delivery.md` 已同步（见 §8.7）；以下保留 t7 原始登记并替换已被实测取代的估算。
   - **D-3 → 方案 A：引擎内嵌 APK**（不是首启下载）。原「⏳ 待拍板」结束；**t12 已把 `docs/decisions/D-3-engine-delivery.md` 顶部状态改为 ✅ 已拍板并补 §7 决策记录，保留 §0–§6 为决策前基线；PRD §7.1 交付物、§7.2 首发路径说明、§4.6、changelog 已按内嵌同步；plan §10 待维护方回写。** 实施影响：T102 出厂产物随 APK 打包；T103 首次装载/解压出厂包而非联网下载状态机；T110 首启引导无下载阶段；原「若 D-3 选 B 则提前定发布源」的 D-7 分支消失，但 D-7 对 M3 OTA 仍开放。**T102 正式出包、T103、T110、S-6 的实现/验证均未完成，拍板不等于任何一张卡完成。**
   - **D-4 → minSdk = Android 12 = API 31**。目标系统/兼容矩阵口径为 Android 12–16（API 31–36）；原「待 S-1 Chromium 实测再定、可能保留 29」结束；Chromium/WebView 数据继续供兼容/降级与实测登记，不再是 minSdk 的前置，也不能反向改写用户决定。`APK minSdk=31` 是 APK 构建参数；T001/T001-X64 的 libnode 以 NDK API 26 编译是 native 参数，不作废、不需重编。**t12 已同步 PRD（新增 §4.6 及术语/AD-9/FR/§7/§8/R-1/R-10/Q-6/changelog），但 `android/` 仍只有 README、无 Gradle 构建配置可写，`minSdk = 31` 尚未落代码；plan 待维护方；真机验证属 R4。**
-- **新暴露、需向用户提请确认（不在用户已说过的两句话内替用户扩权；事实已由 t14 主机实测更新）**：选择内嵌使 PRD 的 **≤220 MB**（plan 触发线）体积预算收紧——t14 主机实测：arm64 `libnode.so` 原件 **138,701,472 B**；NDK r30 `llvm-strip --strip-unneeded` 副本 **112,195,712 B**（非成品 APK；安装后仍占 112–139 MB，压缩只减分发体积）。压缩参考：未 strip gzip 44.45 / deflate 44.64 / brotli 35.00 MB；strip 后 gzip 40.44 / deflate 40.62 / brotli 31.83 MB。**双 ABI 两份都 strip = 224,391,424 B，已超 220 MB（十进制）4.39 MB；加 dist 0.858 MB 超 5.25 MB，且不含任何引擎 JS 与壳 → 双 ABI 内嵌 + ≤220 MB 不成立。** 单 ABI 未 strip 含 dist ≈139.56 MB，占 220 MB 预算 63.44%，余 ≈81.30 MB 给引擎 JS+壳（PRD ≤180 MB 目标只余 ≈41.30 MB）；**引擎 JS 包（X）仍无实测值**（ledger3 在补）。因此 **「首发是否只发 arm64、x86_64 是否仅用于开发/模拟器口径、内嵌后接受多大众包」仍待用户确认**；队长建议「首发仅内嵌 arm64，x86_64 只作开发/CI」，是建议、不是已决；本文不代定，不填 APK/S-6 未测数值。
+- **新暴露、需向用户提请确认（不在用户已说过的两句话内替用户扩权；事实已由 t14 主机实测更新）**：选择内嵌使 PRD 的 **≤220 MB**（plan 触发线）体积预算收紧——t14 主机实测：arm64 `libnode.so` 原件 **138,701,472 B**；NDK r30 `llvm-strip --strip-unneeded` 副本 **112,195,712 B**（非成品 APK；安装后仍占 112–139 MB，压缩只减分发体积）。压缩参考：未 strip gzip 44.45 / deflate 44.64 / brotli 35.00 MB；strip 后 gzip 40.44 / deflate 40.62 / brotli 31.83 MB。**双 ABI 两份都 strip = 224,391,424 B，已超 220 MB（十进制）4.39 MB；加 dist 0.858 MB 超 5.25 MB，且不含任何引擎 JS 与壳 → 双 ABI 内嵌 + ≤220 MB 不成立。** 单 ABI 未 strip 含 dist ≈139.56 MB，占 220 MB 预算 63.44%，余 ≈81.30 MB 给引擎 JS+壳（PRD ≤180 MB 目标只余 ≈41.30 MB）；**引擎 JS 包（X）仍无实测值**（ledger3 在补）。因此原「首发是否只发 arm64、x86_64 是否仅用于开发/模拟器口径」之问 **已由用户拍板（m01236，t21 登记）：arm64+x86_64 双 ABI 同进首发 APK**，旧队长建议「首发仅 arm64」作废；连带 **U-3**：PRD 无「安装后磁盘占用」档，stored 档双 ABI strip=224,391,424 B 超 220 MB 线 4.39 MB、legacy deflate 文件体积可进线但丢 mmap、AAB split 下载量无代价——三档口径待 t14 出数后提请用户（t21 登记，不代拍）。本文不代定，不填 APK/S-6 未测数值。
 - **仍待用户拍板**：D-5（T403 是否进首发，T401 后评估/M4 前定，不卡 M1）、D-6（远端 host/终端是否转后续独立特性，M4 结束前定，不直接卡 M1）、D-7（发布源，T302 前定，卡 M3 升级链路）。完整「何时必须定/由谁定/不定卡哪张卡」见 §6。
 
 ### 8.4 t5 探针结论落仓后的回改占位（t7 时点占位；已由 §8.7 的落仓事实更新）
@@ -314,7 +314,7 @@
 | t10 T102 真实出包（ledger3 📋 待 t2；其依赖 t5 已收口） | 未开始；T102-PREP 夹具干跑 ≠ 真实出包 | §4 T102 行、§8.2、§8.6；真实出包与体积报告落仓后把 T102 正式行从「🟡 仅草案」更新，写清真实 engine.zip 体积、压缩率、T103/T110 与内嵌 APK 口径；仍不等同真机装载或 M1 完成 |
 | t11 EMU-17（emu17 ✅ `eb01861`） | Android 17 / API 37.2 独立 AVD `dsh_api37`（emulator-5556）冷启动 +213.5 s，WebView 149.0.7827.5，功能口径 Go；仅模拟器补充，未跑 arm64 载荷；不改 D-4 最低 Android 12，不关闭 R4/真机矩阵 | §1 环境/快照（新增第二台模拟器）、§3.4 WebView/系统兼容证据、§8.6 |
 | t12 用户拍板落地（docs3 ✅ 本卡） | 已同步 PRD、D-3 简报与本文档（见 §8.7）；plan §10 待维护方；`android/` 无 Gradle 工程可落 `minSdk = 31` 仍是待实现；代码/Kotlin/JS/构建脚本未动 | 改动清单与证据以本卡 docs commit 为准；§6 D-3/D-4 行、§8.3、§8.7 已更新，不再称「文件仍是基线」 |
-| t16/t17/t19（新增，截至 t12 定稿） | t16（webjs3）跨版本 WebView 能力矩阵与 CSS 探测复核、t17（emu17）引擎启动入口契约 `node-runner.sh` + APK transport 规范均在执行中；t19（webjs3，依赖 t17）尚未开始。均无落仓结论，不回填 M1 通过项 | 实时状态看板 v3；t19 解 S-1 Host 阻塞，t16/t17 各自落仓后才能改 §3.4/§4 |
+| t16/t17/t19（新增） | t16（webjs3）✅ 已落仓 `9f1f000`：API35/WebView 124 与 API37/WebView 149 双版本能力矩阵（仅两样本，不外推、不重开 D-4；CSS 两参 `CSS.supports` 为误用已校正）；t17（emu17）✅ `9fc18f3`（三档仅状态① baseline+shim，状态②未判）；t19（host2）前置已解除、待开工。t19 解 S-1 Host 阻塞；t16/t17 落仓事实已回改 §3.4/§4 | 实时状态看板 v3；t19 解 S-1 Host 阻塞，t16/t17 各自落仓后才能改 §3.4/§4 |
 
 ### 8.6 第二波任务状态与看板同步（t7 定稿时点）
 
@@ -331,7 +331,7 @@
 | t9 T001-L | native1 | 📋 待 t2（重定义见 §8.5） | 未落仓不写修复结果；t14 的 strip 主机实测见 §8.7 |
 | t10 T102 真实出包 | ledger3 | 📋 待 t2（t5 已满足） | 夹具干跑不写成真实出包；落地后回改 §4 T102/§8.2 |
 | t11 EMU-17（API 37） | emu17 | ✅ 已交，`repo@eb01861`，功能口径 Go | 仅模拟器补充，不改 D-4、不关 R4 |
-| t12 拍板落地 | docs3 | ✅ 本卡完成（docs commit；同步 PRD/D-3 简报/M1） | D-3/D-4 已入 PRD §4.6 与 D-3 简报 §7；t14 体积账已记入；U-1 仍待用户确认 |
+| t12 拍板落地 | docs3 | ✅ 本卡完成（docs commit；同步 PRD/D-3 简报/M1） | D-3/D-4 已入 PRD §4.6 与 D-3 简报 §7；t14 体积账已记入；U-1 后由用户拍板双 ABI（m01236，t21 同步），连带 U-3 待提请 |
 | t13–t19（t12 期间新增/变更） | native1/ledger3/webjs3/emu17 | t13 取消并入 t15；t14（ledger3）进行中并已向队长报首批主机实测；t15（native1）待 t9；t16（webjs3）进行中；t17（emu17）进行中；t18（docs3）待调度；t19（webjs3）待 t17 | 仅登记；实时负责与状态以团队任务板和看板 v3 为准；t14 证据落仓后把 §8.7 来源改为仓内路径 |
 
 ### 8.7 t12 拍板口径落地（2026-12-23）：D-3/D-4 文档同步与 t14 体积事实
@@ -342,11 +342,48 @@
 |---|---|---|
 | **D-3 已拍板 → 方案 A 首发内嵌** | `docs/decisions/D-3-engine-delivery.md`：顶部状态改 ✅ 已拍板（选 A）、§0 拍板后回读、§4.2 增补 t14 先行数据、§4.3 改为 A 的验收前提、§5 标为已被采纳的历史建议、§6 说明 A 列为现行方向、**§7 填决策记录（用户原话见 PRD §4.6）**、§8 引用与文末状态同步；§0–§6 原论证保留。`docs/PRD-DSH-WebUI-Android.md`：§7.1 engine.zip 交付行改为首发内嵌+后续 OTA、§7.2 加首发路径说明（无首启下载）、§4.6 登记 D-3 与 U-1，其余旧口径同步。**未实现**：T102 正式出包、内嵌 APK、T103 首启校验/解压/装载、T110 无下载引导、S-6 实测；**未触碰** plan 与 Kotlin/JS 构建配置 | `git show --stat` 本卡 docs commit；PRD §4.6；D-3 简报 §7；`repo/android/` 仍只有 `README.md` |
 | **D-4 已拍板 → minSdk 31（Android 12）** | PRD 新增 §4.6；术语/非目标/AD-9/启动时序/供应链/FR-ENG-1/FR-UI-10/files 权限行/FR-AUTO-1/§7 清单示例/§8 包体兼容/R-1/R-10/Q-6（标已定）/M0 注/DoD 真机矩阵/changelog 同步。**区分**：APK `minSdk=31`；引擎 native NDK `ANDROID_API=26` 不变（`engine/build-libnode.sh:29` 默认 26、`engine/tools/*` 默认 26），产物不作废、不重编。**未做**：无 Gradle 工程可落 `minSdk = 31`；真机验证未做 | PRD §4.6 的 D-4 行与两参数表；`grep minSdk` 复核示例与 R-1/R-10；plan 待维护方 |
-| **U-1 首发 ABI** | **待用户确认，不代拍板**。PRD §4.6/§7.1/AD-9/§8/R-10、D-3 简报 §4.2/§4.3/§7 均写「队长建议首发仅内嵌 arm64、x86_64 只作开发/CI（依据 t14 主机实测），待用户确认」，未写成已决；未把 x86_64 计入首发包体、未删 T001-X64 产出 | PRD §4.6 U-1；D-3 简报 §7 附加条件③ |
+| **U-1 首发 ABI** | ✅ **已拍板（用户 m01236，2026-12-23）：arm64+x86_64 双 ABI 同进首发 APK**（队长转达）。旧「队长建议首发仅 arm64、x86_64 只作开发/CI」口径作废（历史建议留档）；未把旧建议写成已决的历史句保留。连带新待拍板项 **U-3**：PRD 只有 APK ≤220 MB 触发线/≤180 MB 目标，无「安装后磁盘占用」档——stored 档双 ABI strip=224,391,424 B 超线 4.39 MB、legacy deflate 文件体积可进线但丢 mmap、AAB split 下载量无代价，三档口径**待 t14 出数后提请用户，不代拍** | PRD §4.6 U-1（t21 已按拍板同步）；D-3 简报 §7 |
 | **t14 体积实测（ledger3 报；主机侧、非成品 APK）** | arm64 `libnode.so` 原件 **138,701,472 B** → NDK r30 `llvm-strip --strip-unneeded` 副本 **112,195,712 B**。压缩参考 MB：未 strip gzip 44.45 / deflate 44.64 / brotli 35.00；strip 后 gzip 40.44 / deflate 40.62 / brotli 31.83。**双 ABI 均 strip = 224,391,424 B > 220 MB（十进制）4.39 MB；加 dist 0.858 MB 超 5.25 MB，且不含引擎 JS 与壳 → 双 ABI 内嵌 + ≤220 MB 不成立**。单 ABI 未 strip 含 dist ≈139.56 MB，占 220 MB 的 63.44%，余 ≈81.30 MB（相对 ≤180 MB 只余 ≈41.30 MB）。**X（引擎 JS 包）无实测**。该组数已写入 PRD §4.6 P-10、§8 包体、R-10 与 D-3 简报 §4.2/§7；不用于填空 APK/engine.zip/S-6 槽位 | 来源为队长转达的 ledger3 t14 汇报；**截至本卡定稿未在 `repo/spike/evidence/` 找到 t14 专用落仓目录，标注为「主机实测汇报、证据待落仓」**，落仓后应回填路径；T102-PREP 夹具 zip 511,321 B 与此无关 |
 | **第二波后续事实（仅登记落仓 commit）** | t5 R4 探针 `1e0e26a`：x86_64 模拟器 arm64 翻译层跑 Node v24.22.3 + N-API 端到端**功能口径可用**（仅模拟器边界，不是真机，不关闭 R4；原文以 `spike/evidence/R4-PROBE/` 为准）。t11 EMU-17 `eb01861`：Android 17/API 37.2 模拟器功能口径 Go（仅模拟器补充，不改 D-4 最低口径）。t6 S-1-EMU `1637829`：**未判定——Host 阻塞，非 WebView No-Go**；dist 静态裸部署缺 Host 注入的 `window.__ModuleLoader__` 只渲染错误边界；自构建 Host 可注入 boot/模块/WS 101 收帧，但 Host 24 entries vs 前端 4 required entries 未激活（sessions/uiWorkspace/uiSession），停 `Failed to load plugins`，产品 UI 未挂载；三档窄屏仅错误边界页可判（无横向溢出，产品触控目标/遮挡不可判）；样本仅 WebView 124.0.6367.219，**D-4 不改写、不写兼容达标/不达标**。新增 t19（webjs3，依赖 t17）把完整真实 Host 跑进模拟器打开产品首屏，是 S-1 出正式结论唯一通路，也是当前 M0 收尾最硬一块；任务实时状态以看板 v3 为准 | `git log` 的 `1e0e26a`、`eb01861`、`1637829`；各证据目录；本卡未改这些文件 |
 | **仍未决（不代拍板）** | **D-5**（`android-settings` 插件是否进首发；T401 后评估、M4 首发冻结/T403 前定；不卡 M1）、**D-6**（远端 SSH/终端是否转后续；M4 结束前定；不卡 M1）、**D-7**（发布源；T302 前定；D-3 选内嵌后不挡首启，但仍卡 M3 OTA/T302，未决）、**U-1**（首发 ABI，建议仅 arm64，待用户确认） | 本文 §6；PRD §4.6；D-3 简报 §0/§7 |
 
 **对缺口的影响**：不改变 M1 未就绪与 R4 唯一硬缺口的结论。PRD/D-3 简报口径同步只是把已拍板决定写一致；T102 正式出包、T103/T104/T106–T111 等 M1 主体实现、真机/成品测量都没有因文档更新前进。t5 翻译可用与 t11 API37 均只给模拟器参考，不替代 arm64 真机与硬件 GPU/性能；t6 的 Host 阻塞由 t19 解，不是 No-Go。**后续回改**：t14 证据落仓→§8.7 表与 PRD/D-3 加证据路径；t9/t10/t17–t19 落仓→更新 §8.5/§8.6 与看板；D-5/D-6/D-7/U-1 任一有用户答复→在对应表登记原话并同步 PRD/D-3 简报；plan §10/WBS 由 plan 维护方回写。
 
-*简报完（t4 历史基线 + t7 就地增补 + t12 拍板口径同步）· 总状态：M1 未就绪——唯一硬缺口 R4 arm64 真机；M1 主体未开工（14 条工具真机跑通与 G1/G2/G3/G6 均未通过）；D-3＝首发内嵌 APK、D-4＝minSdk Android 12/API 31 已由用户拍板并已由 t12 落 PRD 与 D-3 简报（实现仍未做）；D-5/D-6/D-7 仍待拍板；U-1 首发 ABI 待用户确认（队长建议仅 arm64，不代决）；t14 主机实测双 ABI 内嵌 + ≤220 MB 不成立，成品 APK/引擎 JS 包体积仍无实测。本文不替用户拍板，不含任何未实测数值。*
+## 9. R7 原生运行时模块缺口影响面初查（t21，2026-12-23）
+
+> **性质**：本节为**初查**（源码引用点 + 模拟器实测），不是「Android 不可用」结论。实测与推断分开标注；模拟器口径（翻译层 + 当前 baseline + shim）≠ 真机，R4 未关闭。
+
+### 9.1 实测事实（t17 `9fc18f3`，`spike/evidence/R4-RUNNER/raw/A4–A6`，模拟器 emulator-5554 翻译层）
+
+| 模块 | 实测结果 | 证据 |
+|---|---|---|
+| `node:sqlite`（Node 内置） | ✅ **可用**：SQLite `3.54.1`，内存库建表/插入/查询成功（`__RC=0`）。**利好**：M1 的 SQLite 存储层可能无需自研原生 addon（better-sqlite3 等）；仅测内存库，磁盘/并发/备份/性能未测 | `raw/A4` |
+| `node-pty`（0.35.5，未改包） | ❌ **不可加载**：stock 无 `prebuilds/android-arm64`；直载上游 glibc `prebuilds/linux-arm64/pty.node` 报 `ERR_DLOPEN_FAILED: library "libutil.so.1" not found` | `raw/A5` |
+| `sharp`（0.35.5，未改包） | ❌ **不可加载**：stock 拒 `android-arm64`；直载官方 `@img/sharp-linux-arm64@0.35.5` 的 `.node` 报 `ERR_DLOPEN_FAILED: library "libvips-cpp.so.8.18.7" not found` | `raw/A6` |
+
+### 9.2 引用点与加载时机（源码初查，dsh-src/）
+
+| 模块 | 引用点（实测 grep） | 加载时机 | 主链路启动即 require？ |
+|---|---|---|---|
+| `node-pty` | `packages/subprocess/subprocess-local/src/index.ts:55` `createLazyRequire<typeof NodePty>('node-pty', …)`；`package.json:58` 依赖 `1.2.0-beta.15` | **懒加载**（首次 pty 调用时 require） | 否；`subprocess-local` 在 base bundle 组合内（`packages/bundle/base/cordis.patch.yml:250`），但 pty 本身按需 |
+| `sharp` | `packages/attachment/attachment-local/src/sharp.ts:7` `createLazyRequire<typeof sharp>('sharp', …)`；调用点 `request-image.ts:112`、`normalization.ts:117`、`image.ts:93/117`；`package.json:43` 依赖 `0.35.5`；`spill-policy/package.json:81` 同版本；`packages/computer-use/cua-*/package.json` `^0.35.3` | **懒加载**（首次图像处理时 require） | 否；`attachment-local` 在 base bundle 组合内（`cordis.patch.yml:155-156`），但 sharp 本身按需 |
+| `node:sqlite` | `packages/session/session-query-sqlite/src/schema.ts:52` `await import('node:sqlite')`；`session-persistence-sqlite`、`storage-sqlite` 同用；`web-app/cordis.patch.yml:25-27` 注释「defers the node:sqlite import」 | **延迟 import**（首次 SQLite 操作时） | 否 |
+
+### 9.3 影响判断（推断，标注清楚）
+
+- **`node-pty`**：加载失败在源码里有**优雅降级路径**——`subprocess-local` 捕获后抛 `SUBPROCESS_PTY_UNAVAILABLE`（`index.ts:57-63`，测试 `tests/local.spec.ts:493` 佐证）。即：**终端/PTY 功能在 Android 上不可用时会以明确错误码降级，不会静默崩引擎**；但 M1 若承诺终端面板功能，则该功能在 Android 上**不可用**（除非 t9/t15 线补 bionic 兼容产物或替代实现）。**推断**：`node-pty` 缺失很可能只是**缺 bionic 兼容的 `libutil`**（Android 把 util 并入 libc，glibc 构建的 `libutil.so.1` 依赖解析不到），**不是根本不可移植**——上游若出 android-arm64 prebuild 或以 `-static-libgcc`/合并 libc 符号重编即可验证；此点**未验证，不得写成「Android 上不可能」**。
+- **`sharp`**：同属懒加载 + 有失败测试（`lazy-sharp-failure.spec.ts` 证明 native binding 不可用时可 mock 降级）。影响面＝**附件图像处理**（请求图 fetch、归一化、图像操作）与 spill-policy、computer-use(cua) 图像面；**推断**：需要 Android 重编 libvips 或换 wasm/纯 JS 方案（RUNBOOK §3.1 步骤 2 已提「sharp→wasm 补丁 09」候选），**未验证**。
+- **`node:sqlite`**：**利好**——M1 SQLite 存储层可优先评估内置模块，避免自研 N-API addon（减少一条 R5 类链接依赖）；Bionic 上 Node 内置模块随 libnode 自带，不引入额外 .so。
+- **间接依赖口径**：`npm ls node-pty sharp` 口径下二者均为**直接依赖**（subprocess-local、attachment-local、spill-policy），无更深的传递链；均不在 web server 启动路径上。
+
+### 9.4 对 M1 出口与后续卡的影响
+
+- M1 的 **G2（终端）** 若含 PTY 面板 → 依赖 `node-pty` Android 化（进 t9/t15 或新增卡），**未决**；不含则无影响。
+- M1 的**附件/图像功能** → 依赖 `sharp` Android 化或替代方案，**未决**。
+- M1 的 **SQLite 存储** → 可走内置 `node:sqlite`，**利好**，但磁盘/并发/备份/性能未测，需 S-2/真机补测。
+- 与 R5 的关系：node-pty/sharp 若走「Android 重编原生 addon」路线，同样必须遵守「声明 libnode 依赖（`-lnode`）+ DT_NEEDED 完整」的 t9 规范（R5）。
+- **不做的事**：本节不据此改 M1 出口判定（仍 G1–G6 未通过、R4 唯一硬缺口）；不替用户/队长决定终端/图像功能是否砍范围；模拟器结论不外推真机。
+
+*R7 初查完（t21）· 实测：node:sqlite 可用（SQLite 3.54.1）、node-pty/sharp 未改包不可加载（翻译层+baseline+shim 口径）；推断：两者均懒加载且有降级路径、node-pty 缺失疑为 bionic libc 合并所致未验证；M1 SQLite 利好、终端/图像功能未决。*
+
+*简报完（t4 历史基线 + t7 就地增补 + t12 拍板口径同步 + t21 R7 初查）· 总状态：M1 未就绪——唯一硬缺口 R4 arm64 真机；M1 主体未开工（14 条工具真机跑通与 G1/G2/G3/G6 均未通过）；D-3＝首发内嵌 APK、D-4＝minSdk Android 12/API 31 已由用户拍板并已由 t12 落 PRD 与 D-3 简报（实现仍未做）；U-1＝首发双 ABI（arm64+x86_64）已由用户拍板（m01236），连带 U-3「安装后磁盘占用」口径档待 t14 出数后提请用户（t21 登记，不代拍）；D-5/D-6/D-7 仍待拍板；t14 主机实测双 ABI 内嵌 stored 档 + ≤220 MB 不成立（224,391,424 B 超线 4.39 MB），成品 APK/引擎 JS 包体积仍无实测。R7（t21 初查）：node:sqlite 模拟器可用（利好 M1 SQLite）；node-pty/sharp 未改包不可加载，均懒加载且有降级路径，node-pty 缺失疑为 bionic libc 合并所致（未验证），终端/图像功能是否受影响待 Android 化验证。本文不替用户拍板，不含任何未实测数值。*
