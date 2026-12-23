@@ -1,0 +1,19 @@
+{
+    "schema":  "dsh.device-bench.status/v1",
+    "mode":  "Launch",
+    "exit_code":  0,
+    "started_at":  "2026-12-23T21:13:17.1698630+08:00",
+    "finished_at":  "2026-12-23T21:13:57.2936726+08:00",
+    "duration_seconds":  40.124,
+    "serial":  "d25353bb",
+    "adb":  "C:\\LOCAL\\DSHA\\tools\\asdk\\platform-tools\\adb.exe",
+    "output_dir":  "C:\\LOCAL\\DSHA\\repo\\spike\\evidence\\R4-RUNNER\\acceptance-template\\05-startup-latency\\20261223T131600Z",
+    "error":  "",
+    "integrity_failed":  false,
+    "warnings":  [
+                     "am start -W on this device reported no TotalTime line (API 31 OnePlus ROM); WaitTime is used as the launch latency metric.",
+                     "am start -W on this device reported no TotalTime line (API 31 OnePlus ROM); WaitTime is used as the launch latency metric.",
+                     "am start -W on this device reported no TotalTime line (API 31 OnePlus ROM); WaitTime is used as the launch latency metric.",
+                     "am start -W on this device reported no TotalTime line (API 31 OnePlus ROM); WaitTime is used as the launch latency metric."
+                 ]
+}

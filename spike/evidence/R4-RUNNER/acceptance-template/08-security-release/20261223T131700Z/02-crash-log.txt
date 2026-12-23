@@ -1,0 +1,187 @@
+﻿--------- beginning of crash
+11-28 08:50:45.375   796   796 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 796 (init), pid 796 (init)
+11-28 08:50:45.385   796   796 F libc    : crash_dump helper failed to exec, or was killed
+11-28 08:50:45.387   800   800 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 800 (init), pid 800 (init)
+11-28 08:50:45.393   800   800 F libc    : crash_dump helper failed to exec, or was killed
+12-23 17:04:10.155  4988  4988 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4988 (init), pid 4988 (init)
+12-23 17:04:10.217  4988  4988 F libc    : crash_dump helper failed to exec, or was killed
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: FATAL EXCEPTION: AsyncTask #2
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: Process: com.oplus.uxdesign, PID: 17455
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: 	at android.os.AsyncTask$4.done(AsyncTask.java:415)
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:445)
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:314)
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:333)
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.oplus.uxdesign.language.bean.FileHostBean.getManual()' on a null object reference
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: 	at com.oplus.uxdesign.language.a.c(SourceFile:116)
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.a(SourceFile:74)
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.doInBackground(SourceFile:63)
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-23 17:05:03.835 17455 17475 E AndroidRuntime: 	... 4 more
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: Process: com.oplus.uxdesign, PID: 18369
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: 	at android.os.AsyncTask$4.done(AsyncTask.java:415)
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:445)
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:314)
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:333)
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.oplus.uxdesign.language.bean.FileHostBean.getManual()' on a null object reference
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: 	at com.oplus.uxdesign.language.a.c(SourceFile:116)
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.a(SourceFile:74)
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.doInBackground(SourceFile:63)
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-23 17:05:47.196 18369 18394 E AndroidRuntime: 	... 4 more
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: Process: com.oplus.uxdesign, PID: 19467
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: 	at android.os.AsyncTask$4.done(AsyncTask.java:415)
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:445)
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:314)
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:333)
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.oplus.uxdesign.language.bean.FileHostBean.getManual()' on a null object reference
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: 	at com.oplus.uxdesign.language.a.c(SourceFile:116)
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.a(SourceFile:74)
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.doInBackground(SourceFile:63)
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-23 17:07:05.901 19467 19489 E AndroidRuntime: 	... 4 more
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: Process: com.oplus.uxdesign, PID: 20447
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: 	at android.os.AsyncTask$4.done(AsyncTask.java:415)
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:445)
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:314)
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:333)
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.oplus.uxdesign.language.bean.FileHostBean.getManual()' on a null object reference
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: 	at com.oplus.uxdesign.language.a.c(SourceFile:116)
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.a(SourceFile:74)
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.doInBackground(SourceFile:63)
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-23 17:09:09.195 20447 20472 E AndroidRuntime: 	... 4 more
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: FATAL EXCEPTION: AsyncTask #2
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: Process: com.oplus.uxdesign, PID: 21991
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: 	at android.os.AsyncTask$4.done(AsyncTask.java:415)
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:445)
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:314)
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:333)
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.oplus.uxdesign.language.bean.FileHostBean.getManual()' on a null object reference
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: 	at com.oplus.uxdesign.language.a.c(SourceFile:116)
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.a(SourceFile:74)
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.doInBackground(SourceFile:63)
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-23 17:13:34.196 21991 22010 E AndroidRuntime: 	... 4 more
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: FATAL EXCEPTION: AsyncTask #2
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: Process: com.oplus.uxdesign, PID: 27146
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: 	at android.os.AsyncTask$4.done(AsyncTask.java:415)
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:445)
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:314)
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:333)
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.oplus.uxdesign.language.bean.FileHostBean.getManual()' on a null object reference
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: 	at com.oplus.uxdesign.language.a.c(SourceFile:116)
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.a(SourceFile:74)
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.doInBackground(SourceFile:63)
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-23 17:21:37.712 27146 27168 E AndroidRuntime: 	... 4 more
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: Process: com.oplus.uxdesign, PID: 32536
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: 	at android.os.AsyncTask$4.done(AsyncTask.java:415)
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:445)
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:314)
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:333)
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.oplus.uxdesign.language.bean.FileHostBean.getManual()' on a null object reference
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: 	at com.oplus.uxdesign.language.a.c(SourceFile:116)
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.a(SourceFile:74)
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.doInBackground(SourceFile:63)
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-23 17:37:53.990 32536 32554 E AndroidRuntime: 	... 4 more
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: Process: com.oplus.uxdesign, PID: 8808
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: 	at android.os.AsyncTask$4.done(AsyncTask.java:415)
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:445)
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:314)
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:333)
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.oplus.uxdesign.language.bean.FileHostBean.getManual()' on a null object reference
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: 	at com.oplus.uxdesign.language.a.c(SourceFile:116)
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.a(SourceFile:74)
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.doInBackground(SourceFile:63)
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-23 18:10:21.855  8808  8927 E AndroidRuntime: 	... 4 more
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: Process: com.oplus.uxdesign, PID: 23403
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: 	at android.os.AsyncTask$4.done(AsyncTask.java:415)
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:445)
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:314)
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:333)
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.oplus.uxdesign.language.bean.FileHostBean.getManual()' on a null object reference
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: 	at com.oplus.uxdesign.language.a.c(SourceFile:116)
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.a(SourceFile:74)
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.doInBackground(SourceFile:63)
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-23 19:14:32.762 23403 23423 E AndroidRuntime: 	... 4 more
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: FATAL EXCEPTION: AsyncTask #1
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: Process: com.oplus.uxdesign, PID: 3029
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: java.lang.RuntimeException: An error occurred while executing doInBackground()
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: 	at android.os.AsyncTask$4.done(AsyncTask.java:415)
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:445)
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: 	at java.util.concurrent.FutureTask.setException(FutureTask.java:314)
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:333)
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1571)
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.oplus.uxdesign.language.bean.FileHostBean.getManual()' on a null object reference
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: 	at com.oplus.uxdesign.language.a.c(SourceFile:116)
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.a(SourceFile:74)
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: 	at com.oplus.uxdesign.language.autocheck.AutoCheckService$a.doInBackground(SourceFile:63)
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-23 21:23:02.526  3029  3151 E AndroidRuntime: 	... 4 more

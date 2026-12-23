@@ -1,0 +1,132 @@
+{
+    "schema":  "dsh.device-bench.summary/v1",
+    "status":  {
+                   "schema":  "dsh.device-bench.status/v1",
+                   "mode":  "Preflight",
+                   "exit_code":  0,
+                   "started_at":  "2026-12-23T21:12:02.2482407+08:00",
+                   "finished_at":  "2026-12-23T21:12:03.8863015+08:00",
+                   "duration_seconds":  1.638,
+                   "serial":  "d25353bb",
+                   "adb":  "C:\\LOCAL\\DSHA\\tools\\asdk\\platform-tools\\adb.exe",
+                   "output_dir":  "C:\\LOCAL\\DSHA\\repo\\spike\\evidence\\R4-RUNNER\\acceptance-template\\01-device-baseline\\20261223T131400Z",
+                   "error":  "",
+                   "integrity_failed":  false,
+                   "warnings":  [
+
+                                ]
+               },
+    "parameters":  {
+                       "mode":  "Preflight",
+                       "serial":  "d25353bb",
+                       "package":  "",
+                       "activity":  "",
+                       "engine_process":  "",
+                       "install_apk":  false,
+                       "cold_runs":  3,
+                       "warm_runs":  1,
+                       "settle_seconds":  5,
+                       "idle_minutes":  10,
+                       "cpu_sample_seconds":  2,
+                       "check_minutes":  null,
+                       "background_scenario":  "home"
+                   },
+    "environment":  {
+                        "adb_version_line":  "Android Debug Bridge version 1.0.41",
+                        "serial":  "d25353bb",
+                        "adb_state":  "device",
+                        "eligible_for_collection":  true,
+                        "rejection_reasons":  [
+
+                                              ],
+                        "manufacturer":  "OnePlus",
+                        "brand":  "OnePlus",
+                        "model":  "HD1913",
+                        "android_release":  "12",
+                        "sdk":  31,
+                        "sdk_text":  "31",
+                        "sdk_numeric":  true,
+                        "target_max":  36,
+                        "security_patch":  "2022-12-05",
+                        "build_fingerprint":  "OnePlus/OnePlus7TPro/OnePlus7TPro:12/SKQ1.211113.001/Q.202303230244:user/release-keys",
+                        "build_id":  "SKQ1.211113.001",
+                        "build_display":  "HD1913_11_F.22",
+                        "ro_product_cpu_abi":  "arm64-v8a",
+                        "ro_product_cpu_abilist":  "arm64-v8a,armeabi-v7a,armeabi",
+                        "abilist_array":  [
+                                              "arm64-v8a",
+                                              "armeabi-v7a",
+                                              "armeabi"
+                                          ],
+                        "abilist64":  "arm64-v8a",
+                        "uname_m":  "aarch64",
+                        "qemu_and_board_props":  {
+                                                     "ro.kernel.qemu":  "",
+                                                     "ro.boot.qemu":  "",
+                                                     "ro.boot.qemu.avd_name":  "",
+                                                     "ro.kernel.qemu.avd_name":  "",
+                                                     "ro.hardware":  "qcom",
+                                                     "ro.product.board":  "msmnile",
+                                                     "ro.hardware.egl":  "adreno",
+                                                     "ro.hardware.vulkan":  "adreno"
+                                                 },
+                        "emulator_signals":  [
+
+                                             ],
+                        "selinux":  "Enforcing",
+                        "webview":  {
+                                        "name":  "com.google.android.webview",
+                                        "version":  "159.0.8154.107",
+                                        "major":  159,
+                                        "raw_file":  "06-dumpsys-webviewupdate.txt"
+                                    },
+                        "gpu":  {
+                                    "state":  "hardware_candidate_requires_human_review",
+                                    "gles_line":  "Qualcomm, Adreno (TM) 640, OpenGL ES 3.2 V@0502.0 (GIT@2f950bf, I802c3b73eb, 1623716683) (Date:06/14/21)",
+                                    "software_tokens_found":  [
+
+                                                              ],
+                                    "props":  {
+                                                  "hardware_egl":  "adreno",
+                                                  "hardware_vulkan":  "adreno",
+                                                  "board_platform":  "msmnile",
+                                                  "soc_manufacturer":  "Qualcomm",
+                                                  "soc_model":  "SM8150"
+                                              },
+                                    "note":  "Collector never auto-certifies hardware GPU. Human confirms the GLES/renderer line is a real SoC driver; emulator/software evidence is not performance evidence."
+                                },
+                        "wm_size":  "Physical size: 1440x3120",
+                        "wm_density":  "Physical density: 600 | Override density: 560",
+                        "clock_ticks_per_sec":  100,
+                        "clock_ticks_assumed":  false,
+                        "page_size_bytes":  "4096",
+                        "page_size_max_prop":  "",
+                        "page_size_recorded":  true,
+                        "raw_files":  {
+                                          "getprop":  "02-getprop.txt",
+                                          "surfaceflinger":  "07-dumpsys-SurfaceFlinger.txt",
+                                          "meminfo":  "08-proc-meminfo.txt",
+                                          "storage":  "08-df-data.txt",
+                                          "battery":  "09-dumpsys-battery.txt",
+                                          "device_date":  "10-device-date.txt",
+                                          "pagesize":  "12-getconf-pagesize.txt"
+                                      },
+                        "note":  "eligible_for_collection only means the minimum physical-arm64/adb/API gate parsed. It is not an acceptance verdict, hardware GPU certification or performance result."
+                    },
+    "artifact":  null,
+    "memory_start":  null,
+    "launch":  [
+
+               ],
+    "memory_samples":  [
+
+                       ],
+    "background":  null,
+    "metric_boundaries":  [
+                              "am start -W TotalTime/WaitTime describe activity launch only and are not WebUI interactive or first-message latency.",
+                              "Memory figures cover only the configured engine process and its descendants in ps. UI/WebView renderer processes are not included unless they are descendants of that root.",
+                              "Summed VmHWM is an additive per-process peak bound. PSS is parsed from raw dumpsys meminfo and is only reported when every tree process supplied a value.",
+                              "CPU is a short /proc/PID/stat delta for surviving tree PIDs; exited children are excluded. It is not a full-device or startup-ramp profile.",
+                              "No network shaping, install-from-store, OEM whitelist change, thermal chamber or user-interaction automation is performed by this collector."
+                          ]
+}

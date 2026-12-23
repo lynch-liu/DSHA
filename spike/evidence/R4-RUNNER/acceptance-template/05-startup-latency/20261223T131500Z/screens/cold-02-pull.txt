@@ -1,0 +1,1 @@
+/data/local/tmp/dsh-device-bench-20261223T131234878Z.png: 1 file pulled, 0 skipped. 38.9 MB/s (3191865 bytes in 0.078s)

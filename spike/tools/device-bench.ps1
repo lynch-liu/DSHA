@@ -590,7 +590,8 @@ function Invoke-LaunchSuite {
     $r = Invoke-Shell @('am','start','-W','-n',"$Package/$Activity") -Name "launch/$label-am-start.txt" -AllowFailure
     $sw.Stop()
     $mTotal = [regex]::Match($r.Text, '(?m)^\s*TotalTime:\s*(\d+)'); $mWait = [regex]::Match($r.Text, '(?m)^\s*WaitTime:\s*(\d+)')
-    $ok = ($r.ExitCode -eq 0 -and $r.Text -match '(?m)^\s*Status:\s*ok\s*$' -and $mTotal.Success)
+    $ok = ($r.ExitCode -eq 0 -and $r.Text -match '(?m)^\s*Status:\s*ok\s*$')
+    if (-not $mTotal.Success) { Add-Warning "am start -W on this device reported no TotalTime line (API 31 OnePlus ROM); WaitTime is used as the launch latency metric." }
     if (-not $ok) { $script:IntegrityFailed = $true }
     $rec = [ordered]@{
       label = $label; kind = 'cold'; started_at = Now-Iso; status_ok = $ok; raw_file = "launch/$label-am-start.txt"
@@ -613,7 +614,8 @@ function Invoke-LaunchSuite {
     $r = Invoke-Shell @('am','start','-W','-n',"$Package/$Activity") -Name "launch/$label-am-start.txt" -AllowFailure
     $sw.Stop()
     $mTotal = [regex]::Match($r.Text, '(?m)^\s*TotalTime:\s*(\d+)'); $mWait = [regex]::Match($r.Text, '(?m)^\s*WaitTime:\s*(\d+)')
-    $ok = ($r.ExitCode -eq 0 -and $r.Text -match '(?m)^\s*Status:\s*ok\s*$' -and $mTotal.Success)
+    $ok = ($r.ExitCode -eq 0 -and $r.Text -match '(?m)^\s*Status:\s*ok\s*$')
+    if (-not $mTotal.Success) { Add-Warning "am start -W on this device reported no TotalTime line (API 31 OnePlus ROM); WaitTime is used as the launch latency metric." }
     if (-not $ok) { $script:IntegrityFailed = $true }
     $rec = [ordered]@{
       label = $label; kind = 'warm'; started_at = Now-Iso; status_ok = $ok; raw_file = "launch/$label-am-start.txt"

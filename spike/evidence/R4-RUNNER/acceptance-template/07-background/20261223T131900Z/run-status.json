@@ -1,0 +1,16 @@
+{
+    "schema":  "dsh.device-bench.status/v1",
+    "mode":  "Background",
+    "exit_code":  0,
+    "started_at":  "2026-12-23T21:24:48.4458012+08:00",
+    "finished_at":  "2026-12-23T21:39:59.4285248+08:00",
+    "duration_seconds":  910.983,
+    "serial":  "d25353bb",
+    "adb":  "C:\\LOCAL\\DSHA\\tools\\asdk\\platform-tools\\adb.exe",
+    "output_dir":  "C:\\LOCAL\\DSHA\\repo\\spike\\evidence\\R4-RUNNER\\acceptance-template\\07-background\\20261223T131900Z",
+    "error":  "",
+    "integrity_failed":  false,
+    "warnings":  [
+
+                 ]
+}

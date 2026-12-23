@@ -1,0 +1,174 @@
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        35b6556 com.dsh.t103/.MainActivity filter d4e89d7
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Domain verification status:
+
+Key Set Manager:
+  [com.dsh.t103]
+      Signing KeySets: 93
+
+Packages:
+  Package [com.dsh.t103] (c0443c0):
+    userId=10293
+    pkg=Package{f588f9 com.dsh.t103}
+    codePath=/data/app/~~2Acgr7bQg0ZjGYBlqPnfcQ==/com.dsh.t103-Bk2gu_soUd6TEs6JvFMcaA==
+    resourcePath=/data/app/~~2Acgr7bQg0ZjGYBlqPnfcQ==/com.dsh.t103-Bk2gu_soUd6TEs6JvFMcaA==
+    legacyNativeLibraryDir=/data/app/~~2Acgr7bQg0ZjGYBlqPnfcQ==/com.dsh.t103-Bk2gu_soUd6TEs6JvFMcaA==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=0 minSdk=31 targetSdk=36
+    minExtensionVersions=[]
+    versionName=null
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=3
+    applicationInfo=PackageImpl{f588f9 com.dsh.t103}
+    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    queriesPackages=[]
+    dataDir=/data/user/0/com.dsh.t103
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    timeStamp=2026-12-23 21:12:15
+    firstInstallTime=2026-12-23 21:12:17
+    lastUpdateTime=2026-12-23 21:12:17
+    installerPackageName=pc
+    signatures=PackageSignatures{1dd603e version:3, signatures:[7a7413d7], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    User 0: ceDataInode=10355462 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=true enabled=0 ofs=0 pdm=false instant=false virtual=false
+      overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+        /data/resource-cache/com.android.systemui-neutral-MJ4v.frro
+        /data/resource-cache/com.android.systemui-accent-OuEA.frro
+      legacy overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      runtime permissions:
+
+Queries:
+  system apps queryable: false
+  queries via package name:
+  queries via intent:
+    com.oneplus.opscout:
+      com.dsh.t103
+    com.oneplus.opshelf:
+      com.dsh.t103
+    com.oneplus.account:
+      com.dsh.t103
+    com.android.systemui:
+      com.dsh.t103
+    com.netease.uuremote:
+      com.dsh.t103
+    com.xingin.xhs:
+      com.dsh.t103
+    com.tencent.mm:
+      com.dsh.t103
+    com.taobao.taobao:
+      com.dsh.t103
+    com.instagram.android:
+      com.dsh.t103
+    com.hpplay.happycast:
+      com.dsh.t103
+  queryable via interaction:
+    User 0:
+  queryable via uses-library:
+
+Package Changes:
+  Sequence number=71
+  User 0:
+    seq=1, package=a488a.a9c244c2.ad9860
+    seq=3, package=com.missai.lite
+    seq=5, package=com.tool.linux.cmd
+    seq=7, package=com.xunmeng.pinduoduo
+    seq=9, package=com.tencent.qqmusic
+    seq=11, package=com.netease.cloudmusic
+    seq=12, package=com.xingin.xhs
+    seq=13, package=com.netease.uuremote
+    seq=15, package=com.copymanga.app
+    seq=19, package=com.google.android.apps.photos
+    seq=20, package=com.security.palantir
+    seq=29, package=com.google.android.as.oss
+    seq=36, package=com.google.android.safetycore
+    seq=50, package=com.google.android.gms
+    seq=51, package=com.eg.android.AlipayGphone
+    seq=53, package=org.telegram.messenger.web
+    seq=54, package=com.google.android.googlequicksearchbox
+    seq=56, package=com.google.android.inputmethod.latin
+    seq=57, package=com.azure.authenticator
+    seq=59, package=com.google.android.ext.services
+    seq=63, package=com.uneed.yuni
+    seq=65, package=com.android.vending
+    seq=66, package=com.google.android.contactkeys
+    seq=67, package=com.google.ar.core
+    seq=68, package=com.google.android.webview
+    seq=69, package=com.android.chrome
+    seq=70, package=com.dsh.t103
+
+
+Dexopt state:
+  [com.dsh.t103]
+    path: /data/app/~~2Acgr7bQg0ZjGYBlqPnfcQ==/com.dsh.t103-Bk2gu_soUd6TEs6JvFMcaA==/base.apk
+      arm64: [status=run-from-apk] [reason=unknown]
+
+
+Compiler stats:
+  [com.dsh.t103]
+    (No recorded stats)
+
+APEX session state:
+
+Active APEX packages:
+
+
+Inactive APEX packages:
+
+
+Factory APEX packages:
+
+
+Snapshot statistics
+   Unrecorded-hits: 2443  Cork-level: 0
+   Summary stats               TotBlds     TotUsed     TotCork     BigBlds    ShortLvd     TotTime     MaxTime
+          0:46         now           5       11363           0           1           2          15          14
+          1:46        0:46           0           0           0           0           0           0           0
+          2:46        1:46           0           0           0           0           0           0           0
+          3:46        2:46           0           0           0           0           0           0           0
+          4:46        3:46           0           0           0           0           0           0           0
+          5:46        4:46           0           0           0           0           0           0           0
+          6:46        5:46           0           0           0           0           0           0           0
+          7:46        6:46           0           0           0           0           0           0           0
+          8:46        7:46           0           0           0           0           0           0           0
+          9:46        8:46           0           0           0           0           0           0           0
+      04:08:23         now         776     1656351         409          21         115        1049          35
+
+   Build times                  <= 1ms      <= 2ms      <= 5ms     <= 10ms     <= 20ms     <= 50ms    <= 100ms     > 100ms
+          0:46         now           4           0           0           0           1           0           0           0
+          1:46        0:46           0           0           0           0           0           0           0           0
+          2:46        1:46           0           0           0           0           0           0           0           0
+          3:46        2:46           0           0           0           0           0           0           0           0
+          4:46        3:46           0           0           0           0           0           0           0           0
+          5:46        4:46           0           0           0           0           0           0           0           0
+          6:46        5:46           0           0           0           0           0           0           0           0
+          7:46        6:46           0           0           0           0           0           0           0           0
+          8:46        7:46           0           0           0           0           0           0           0           0
+          9:46        8:46           0           0           0           0           0           0           0           0
+      04:08:23         now         681          32          33          11          12           7           0           0
+
+   Use counters                   <= 1        <= 2        <= 5       <= 10       <= 20       <= 50      <= 100       > 100
+          0:46         now           2           0           0           1           0           0           0           2
+          1:46        0:46           0           0           0           0           0           0           0           0
+          2:46        1:46           0           0           0           0           0           0           0           0
+          3:46        2:46           0           0           0           0           0           0           0           0
+          4:46        3:46           0           0           0           0           0           0           0           0
+          5:46        4:46           0           0           0           0           0           0           0           0
+          6:46        5:46           0           0           0           0           0           0           0           0
+          7:46        6:46           0           0           0           0           0           0           0           0
+          8:46        7:46           0           0           0           0           0           0           0           0
+          9:46        8:46           0           0           0           0           0           0           0           0
+      04:08:23         now          85           6          23          30          26          57          63         485

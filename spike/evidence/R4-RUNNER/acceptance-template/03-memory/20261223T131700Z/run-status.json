@@ -1,0 +1,16 @@
+{
+    "schema":  "dsh.device-bench.status/v1",
+    "mode":  "Memory",
+    "exit_code":  0,
+    "started_at":  "2026-12-23T21:14:14.4665341+08:00",
+    "finished_at":  "2026-12-23T21:24:33.1189917+08:00",
+    "duration_seconds":  618.652,
+    "serial":  "d25353bb",
+    "adb":  "C:\\LOCAL\\DSHA\\tools\\asdk\\platform-tools\\adb.exe",
+    "output_dir":  "C:\\LOCAL\\DSHA\\repo\\spike\\evidence\\R4-RUNNER\\acceptance-template\\03-memory\\20261223T131700Z",
+    "error":  "",
+    "integrity_failed":  false,
+    "warnings":  [
+
+                 ]
+}

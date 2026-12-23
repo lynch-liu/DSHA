@@ -56,4 +56,4 @@
 结论：Preflight 的"环境画像"类采集（getprop/uname/getenforce/wm/WebView/电池/存储/时钟）在模拟器上完整可跑、
 parser errors=0、summary.json 结构完整；"性能/保活/GPU/16KB"类字段在模拟器上按设计拒绝或失真，
 **N/A-emulator 是预期行为，不是脚本缺陷**。真机到手后同一命令即可开测：
-`powershell -File repo/spike/tools/device-bench.ps1 -Serial <真机serial> -Mode Full -Package <包名> -Activity <Activity>`。
+`powershell -File repo/spike/tools/device-bench.ps1 -Serial <真机serial> -Mode All -Package <包名> -Activity <Activity>`（脚本模式集为 Preflight/Launch/Memory/Background/Soak/All，无 `Full`；`All` = Preflight+Launch+Memory+Background）。

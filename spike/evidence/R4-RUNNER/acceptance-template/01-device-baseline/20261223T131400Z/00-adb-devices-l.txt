@@ -1,0 +1,3 @@
+List of devices attached
+d25353bb               device product:OnePlus7TPro model:HD1913 device:OnePlus7TPro transport_id:1
+

@@ -1,0 +1,223 @@
+{
+    "schema":  "dsh.device-bench.summary/v1",
+    "status":  {
+                   "schema":  "dsh.device-bench.status/v1",
+                   "mode":  "Launch",
+                   "exit_code":  0,
+                   "started_at":  "2026-12-23T21:13:17.1698630+08:00",
+                   "finished_at":  "2026-12-23T21:13:57.2936726+08:00",
+                   "duration_seconds":  40.124,
+                   "serial":  "d25353bb",
+                   "adb":  "C:\\LOCAL\\DSHA\\tools\\asdk\\platform-tools\\adb.exe",
+                   "output_dir":  "C:\\LOCAL\\DSHA\\repo\\spike\\evidence\\R4-RUNNER\\acceptance-template\\05-startup-latency\\20261223T131600Z",
+                   "error":  "",
+                   "integrity_failed":  false,
+                   "warnings":  [
+                                    "am start -W on this device reported no TotalTime line (API 31 OnePlus ROM); WaitTime is used as the launch latency metric.",
+                                    "am start -W on this device reported no TotalTime line (API 31 OnePlus ROM); WaitTime is used as the launch latency metric.",
+                                    "am start -W on this device reported no TotalTime line (API 31 OnePlus ROM); WaitTime is used as the launch latency metric.",
+                                    "am start -W on this device reported no TotalTime line (API 31 OnePlus ROM); WaitTime is used as the launch latency metric."
+                                ]
+               },
+    "parameters":  {
+                       "mode":  "Launch",
+                       "serial":  "d25353bb",
+                       "package":  "com.dsh.t103",
+                       "activity":  "com.dsh.t103.MainActivity",
+                       "engine_process":  "com.dsh.t103:engine",
+                       "install_apk":  true,
+                       "cold_runs":  3,
+                       "warm_runs":  1,
+                       "settle_seconds":  5,
+                       "idle_minutes":  10,
+                       "cpu_sample_seconds":  2,
+                       "check_minutes":  null,
+                       "background_scenario":  "home"
+                   },
+    "environment":  {
+                        "adb_version_line":  "Android Debug Bridge version 1.0.41",
+                        "serial":  "d25353bb",
+                        "adb_state":  "device",
+                        "eligible_for_collection":  true,
+                        "rejection_reasons":  [
+
+                                              ],
+                        "manufacturer":  "OnePlus",
+                        "brand":  "OnePlus",
+                        "model":  "HD1913",
+                        "android_release":  "12",
+                        "sdk":  31,
+                        "sdk_text":  "31",
+                        "sdk_numeric":  true,
+                        "target_max":  36,
+                        "security_patch":  "2022-12-05",
+                        "build_fingerprint":  "OnePlus/OnePlus7TPro/OnePlus7TPro:12/SKQ1.211113.001/Q.202303230244:user/release-keys",
+                        "build_id":  "SKQ1.211113.001",
+                        "build_display":  "HD1913_11_F.22",
+                        "ro_product_cpu_abi":  "arm64-v8a",
+                        "ro_product_cpu_abilist":  "arm64-v8a,armeabi-v7a,armeabi",
+                        "abilist_array":  [
+                                              "arm64-v8a",
+                                              "armeabi-v7a",
+                                              "armeabi"
+                                          ],
+                        "abilist64":  "arm64-v8a",
+                        "uname_m":  "aarch64",
+                        "qemu_and_board_props":  {
+                                                     "ro.kernel.qemu":  "",
+                                                     "ro.boot.qemu":  "",
+                                                     "ro.boot.qemu.avd_name":  "",
+                                                     "ro.kernel.qemu.avd_name":  "",
+                                                     "ro.hardware":  "qcom",
+                                                     "ro.product.board":  "msmnile",
+                                                     "ro.hardware.egl":  "adreno",
+                                                     "ro.hardware.vulkan":  "adreno"
+                                                 },
+                        "emulator_signals":  [
+
+                                             ],
+                        "selinux":  "Enforcing",
+                        "webview":  {
+                                        "name":  "com.google.android.webview",
+                                        "version":  "159.0.8154.107",
+                                        "major":  159,
+                                        "raw_file":  "06-dumpsys-webviewupdate.txt"
+                                    },
+                        "gpu":  {
+                                    "state":  "hardware_candidate_requires_human_review",
+                                    "gles_line":  "Qualcomm, Adreno (TM) 640, OpenGL ES 3.2 V@0502.0 (GIT@2f950bf, I802c3b73eb, 1623716683) (Date:06/14/21)",
+                                    "software_tokens_found":  [
+
+                                                              ],
+                                    "props":  {
+                                                  "hardware_egl":  "adreno",
+                                                  "hardware_vulkan":  "adreno",
+                                                  "board_platform":  "msmnile",
+                                                  "soc_manufacturer":  "Qualcomm",
+                                                  "soc_model":  "SM8150"
+                                              },
+                                    "note":  "Collector never auto-certifies hardware GPU. Human confirms the GLES/renderer line is a real SoC driver; emulator/software evidence is not performance evidence."
+                                },
+                        "wm_size":  "Physical size: 1440x3120",
+                        "wm_density":  "Physical density: 600 | Override density: 560",
+                        "clock_ticks_per_sec":  100,
+                        "clock_ticks_assumed":  false,
+                        "page_size_bytes":  "4096",
+                        "page_size_max_prop":  "",
+                        "page_size_recorded":  true,
+                        "raw_files":  {
+                                          "getprop":  "02-getprop.txt",
+                                          "surfaceflinger":  "07-dumpsys-SurfaceFlinger.txt",
+                                          "meminfo":  "08-proc-meminfo.txt",
+                                          "storage":  "08-df-data.txt",
+                                          "battery":  "09-dumpsys-battery.txt",
+                                          "device_date":  "10-device-date.txt",
+                                          "pagesize":  "12-getconf-pagesize.txt"
+                                      },
+                        "note":  "eligible_for_collection only means the minimum physical-arm64/adb/API gate parsed. It is not an acceptance verdict, hardware GPU certification or performance result."
+                    },
+    "artifact":  {
+                     "package":  "com.dsh.t103",
+                     "installed_at_check":  true,
+                     "pm_paths":  [
+                                      "/data/app/~~4AmSR8UiDYHr1gwXS9lTEw==/com.dsh.t103-kqjY3gXVKkroBzPeI0I8Wg==/base.apk"
+                                  ],
+                     "version_name":  "null",
+                     "version_code":  "0",
+                     "primary_cpu_abi":  "arm64-v8a",
+                     "last_update_time":  "2026-12-23 21:13:20",
+                     "installed_base_sha256":  "3590780f4ccea1cdc1be5368e7ec9975751dd964d60bebafafe140b1ff05376f",
+                     "sha256_command_exit":  0,
+                     "artifact":  {
+                                      "host_path":  "C:\\LOCAL\\DSHA\\repo\\spike\\tools\\t103-install\\build\\t103-test.apk",
+                                      "bytes":  24167154,
+                                      "sha256":  "3590780f4ccea1cdc1be5368e7ec9975751dd964d60bebafafe140b1ff05376f",
+                                      "installed_base_path":  "/data/app/~~4AmSR8UiDYHr1gwXS9lTEw==/com.dsh.t103-kqjY3gXVKkroBzPeI0I8Wg==/base.apk",
+                                      "installed_base_sha256":  "3590780f4ccea1cdc1be5368e7ec9975751dd964d60bebafafe140b1ff05376f",
+                                      "installed_sha256_matches_artifact":  true,
+                                      "note":  "Comparison is against the base APK only. Split APKs, if any, are listed in pm_paths and are not hashed here."
+                                  }
+                 },
+    "memory_start":  null,
+    "launch":  [
+                   {
+                       "label":  "cold-01",
+                       "kind":  "cold",
+                       "started_at":  "2026-12-23T21:13:22.426+08:00",
+                       "status_ok":  true,
+                       "raw_file":  "launch/cold-01-am-start.txt",
+                       "host_roundtrip_ms":  305,
+                       "total_time_ms":  null,
+                       "wait_time_ms":  226,
+                       "metric_scope":  "am start -W activity launch proxy reported by Android; host_roundtrip includes adb overhead. Neither is WebUI interactive, first token, or first message latency.",
+                       "screenshot":  {
+                                          "file":  "screens/cold-01.png",
+                                          "bytes":  3192143,
+                                          "sha256":  "65183eb54c8317c0447cfeb2ba940b4183aad9315af2af59f17a365a1f6d9ea0"
+                                      },
+                       "gfxinfo":  "launch/cold-01-gfxinfo.txt"
+                   },
+                   {
+                       "label":  "cold-02",
+                       "kind":  "cold",
+                       "started_at":  "2026-12-23T21:13:32.203+08:00",
+                       "status_ok":  true,
+                       "raw_file":  "launch/cold-02-am-start.txt",
+                       "host_roundtrip_ms":  328,
+                       "total_time_ms":  null,
+                       "wait_time_ms":  240,
+                       "metric_scope":  "am start -W activity launch proxy reported by Android; host_roundtrip includes adb overhead. Neither is WebUI interactive, first token, or first message latency.",
+                       "screenshot":  {
+                                          "file":  "screens/cold-02.png",
+                                          "bytes":  3192143,
+                                          "sha256":  "65183eb54c8317c0447cfeb2ba940b4183aad9315af2af59f17a365a1f6d9ea0"
+                                      },
+                       "gfxinfo":  "launch/cold-02-gfxinfo.txt"
+                   },
+                   {
+                       "label":  "cold-03",
+                       "kind":  "cold",
+                       "started_at":  "2026-12-23T21:13:41.911+08:00",
+                       "status_ok":  true,
+                       "raw_file":  "launch/cold-03-am-start.txt",
+                       "host_roundtrip_ms":  297,
+                       "total_time_ms":  null,
+                       "wait_time_ms":  214,
+                       "metric_scope":  "am start -W activity launch proxy reported by Android; host_roundtrip includes adb overhead. Neither is WebUI interactive, first token, or first message latency.",
+                       "screenshot":  {
+                                          "file":  "screens/cold-03.png",
+                                          "bytes":  3192143,
+                                          "sha256":  "65183eb54c8317c0447cfeb2ba940b4183aad9315af2af59f17a365a1f6d9ea0"
+                                      },
+                       "gfxinfo":  "launch/cold-03-gfxinfo.txt"
+                   },
+                   {
+                       "label":  "warm-01",
+                       "kind":  "warm",
+                       "started_at":  "2026-12-23T21:13:50.219+08:00",
+                       "status_ok":  true,
+                       "raw_file":  "launch/warm-01-am-start.txt",
+                       "host_roundtrip_ms":  170,
+                       "total_time_ms":  null,
+                       "wait_time_ms":  76,
+                       "metric_scope":  "Warm am start -W proxy only; not cold start and not interactive latency.",
+                       "screenshot":  {
+                                          "file":  "screens/warm-01.png",
+                                          "bytes":  3192143,
+                                          "sha256":  "65183eb54c8317c0447cfeb2ba940b4183aad9315af2af59f17a365a1f6d9ea0"
+                                      },
+                       "gfxinfo":  "launch/warm-01-gfxinfo.txt"
+                   }
+               ],
+    "memory_samples":  [
+
+                       ],
+    "background":  null,
+    "metric_boundaries":  [
+                              "am start -W TotalTime/WaitTime describe activity launch only and are not WebUI interactive or first-message latency.",
+                              "Memory figures cover only the configured engine process and its descendants in ps. UI/WebView renderer processes are not included unless they are descendants of that root.",
+                              "Summed VmHWM is an additive per-process peak bound. PSS is parsed from raw dumpsys meminfo and is only reported when every tree process supplied a value.",
+                              "CPU is a short /proc/PID/stat delta for surviving tree PIDs; exited children are excluded. It is not a full-device or startup-ramp profile.",
+                              "No network shaping, install-from-store, OEM whitelist change, thermal chamber or user-interaction automation is performed by this collector."
+                          ]
+}

@@ -1,0 +1,51 @@
+{
+    "schema":  "dsh.device-bench.summary/v1",
+    "status":  {
+                   "schema":  "dsh.device-bench.status/v1",
+                   "mode":  "Preflight",
+                   "exit_code":  1,
+                   "started_at":  "2026-12-23T21:11:18.8155313+08:00",
+                   "finished_at":  "2026-12-23T21:11:18.9995313+08:00",
+                   "duration_seconds":  0.184,
+                   "serial":  "d25353bb",
+                   "adb":  "C:\\LOCAL\\DSHA\\tools\\asdk\\platform-tools\\adb.exe",
+                   "output_dir":  "C:\\LOCAL\\DSHA\\repo\\spike\\evidence\\R4-RUNNER\\acceptance-template\\01-device-baseline\\20261223T131200Z",
+                   "error":  "adb command failed (exit 1): get-state",
+                   "integrity_failed":  false,
+                   "warnings":  [
+
+                                ]
+               },
+    "parameters":  {
+                       "mode":  "Preflight",
+                       "serial":  "d25353bb",
+                       "package":  "",
+                       "activity":  "",
+                       "engine_process":  "",
+                       "install_apk":  false,
+                       "cold_runs":  3,
+                       "warm_runs":  1,
+                       "settle_seconds":  5,
+                       "idle_minutes":  10,
+                       "cpu_sample_seconds":  2,
+                       "check_minutes":  null,
+                       "background_scenario":  "home"
+                   },
+    "environment":  null,
+    "artifact":  null,
+    "memory_start":  null,
+    "launch":  [
+
+               ],
+    "memory_samples":  [
+
+                       ],
+    "background":  null,
+    "metric_boundaries":  [
+                              "am start -W TotalTime/WaitTime describe activity launch only and are not WebUI interactive or first-message latency.",
+                              "Memory figures cover only the configured engine process and its descendants in ps. UI/WebView renderer processes are not included unless they are descendants of that root.",
+                              "Summed VmHWM is an additive per-process peak bound. PSS is parsed from raw dumpsys meminfo and is only reported when every tree process supplied a value.",
+                              "CPU is a short /proc/PID/stat delta for surviving tree PIDs; exited children are excluded. It is not a full-device or startup-ramp profile.",
+                              "No network shaping, install-from-store, OEM whitelist change, thermal chamber or user-interaction automation is performed by this collector."
+                          ]
+}

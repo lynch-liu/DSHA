@@ -1,53 +1,40 @@
-# 真机验收 run 汇总（空模板）
+# RUN-RESULT · OnePlus 7T Pro 真机采集（t25）
 
-> **初始状态：全部 NOT RUN。** 复制到 `acceptance/<run-id>/RUN-RESULT.md` 后填写；未执行/无证据不能改 PASS，最终 Go/No-Go 由负责人/发布评审签署，不由采集脚本或执行人自批。
+> **状态（2026-12-23 21:40）**：真机 d25353bb 机器可采部分**已全部完成**（Preflight/Launch/Memory/Background exit 0，原始证据落盘）。本文件只汇总**已落盘原始证据**的状态；Go/No-Go 由负责人按 `acceptance-checklist.md` 阈值签认，脚本 exit 0 不等于通过。
 
-## 1. 运行标识
+## 设备与环境
 
-| 字段 | 实测后填写 |
-|---|---|
-| run-id / 日期时间（含时区） | 待填 |
-| 执行人 / 复核人 | 待填 |
-| 设备序列号或统一代号、型号/SoC/RAM/存储 | 待填 |
-| Android release / API / security patch；SELinux；WebView provider+version | 待填 |
-| 是否真 arm64（A3 三条件 + qemu 标记） | 待填（须为真机） |
-| OEM/ROM/版本、屏幕 size/density、电量/温度/充电 | 待填 |
-| 候选 APK 绝对来源/版本/versionCode/minSdk/targetSdk/ABI/签名摘要/SHA-256 | 待填 |
-| 引擎包/壳 commit、真实 applicationId、Launcher Activity、引擎进程名 | 待填 |
-| 网络/测试账号/模型/是否录制、是否首次安装/解压 | 待填（不写凭据/token） |
-| 采集器脚本版本/文件哈希、退出码、`automated/run-status.json` 路径 | 待填 |
-| 证据归档时间、脱敏说明、已知偏差/被污染轮次 | 待填 |
+| 项 | 值 | 来源 |
+|---|---|---|
+| 序列号 / 机型 | d25353bb / OnePlus HD1913（OnePlus 7T Pro，SD855 msmnile） | Preflight |
+| Android / API | 12 / 31（security_patch 2022-12-05，build SKQ1.211113.001，display HD1913_11_F.22） | Preflight |
+| ABI | ro.product.cpu.abi=arm64-v8a；abilist=arm64-v8a,armeabi-v7a,armeabi；uname -m=aarch64；emuSignals=0（真机非模拟器） | Preflight |
+| SELinux | Enforcing（零售默认口径） | Preflight |
+| WebView | com.google.android.webview 159.0.8154.107（major 159 ≥120，全功能基线满足；真机样本，与模拟器 124/149 分开记） | Preflight |
+| GPU | GLES 行 "Qualcomm, Adreno (TM) 640, OpenGL ES 3.2 V@0502.0"；无 SwiftShader/Lavapipe token；**hardware_candidate_requires_human_review——硬件 GPU 生效待人工确认第③④项** | Preflight |
+| 页大小 | getconf PAGESIZE=4096（4 KB）→ 16 KB 页加载项在本机 **N/A**（不适用，非未测） | Preflight |
+| 显示 | 1440x3120，density 600（override 560） | Preflight |
 
-## 2. 八项结果（仅据本 run 证据）
+## 八项状态
 
-| 编号 | 主题 | 状态 | 关键原值/结论摘要 | 证据路径 | 未覆盖/偏差 |
-|---|---|---|---|---|---|
-| 01 | 设备身份与接入基线 | NOT RUN |  |  |  |
-| 02 | 候选 APK、安装、启动与首轮对话 | NOT RUN |  |  |  |
-| 03 | WebView 真实内核、UI 交互与降级 | NOT RUN |  |  |  |
-| 04 | 引擎进程、端口、fd、控制通道与宿主禁用 | NOT RUN |  |  |  |
-| 05 | 启动时延（区分代理值与正式 KPI） | NOT RUN |  |  |  |
-| 06 | 内存、CPU、GPU、功耗热 | NOT RUN |  |  |  |
-| 07 | 后台、弱网、异常恢复、OEM | NOT RUN |  |  |  |
-| 08 | 权限、安全、体积与发布门禁 | NOT RUN |  |  |  |
-
-状态只用 `PASS / FAIL / BLOCKED / NOT RUN`。`BLOCKED` 写具体缺失（权限/工具/功能未实现等）；`PASS` 必须引用已核验原始证据并满足清单判据。
-
-## 3. 正式性能 KPI 原始样本摘要（无样本填「未测」）
-
-| 指标 | 口径来源 | 样本数/设备档位 | 实测分布（不得用 fake/模拟器） | 正式判定 |
+| # | 项 | 状态 | 关键原值 | 证据目录 |
 |---|---|---|---|---|
-| 冷启动到可交互 P50≤5s / P90≤9s | PRD:112 | 未测 | 未测 | NOT RUN |
-| 引擎冷启 P50≤5s / P90≤9s；WebUI 首屏 P50≤2.5s | PRD:576 | 未测 | 未测 | NOT RUN |
-| 工具调用桥往返 P50≤15ms | PRD:576 | 未测 | 未测 | NOT RUN |
-| 首启到首次成功对话 P50≤60s / 失败率≤3% | PRD:110 | 未测 | 未测 | NOT RUN |
-| 冷启 RSS 初版≤350MB；全会话 RSS 峰值≤1.2GB；堆≤768MB | S-6 / PRD:576 | 未测 | 未测 | NOT RUN |
-| `am start -W TotalTime` / host roundtrip（仅代理，不代替以上 KPI） | 本清单 05 | 未测 | 未测 | 仅记录 |
-| 下载≤15s / 安装≤30s / 稳态 RSS≤300MB / 交互 P95≤120ms / FPS | 任务示例，磁盘未找到正式阈值（清单 §1.1） | 未测 | 未测 | 不判定；待负责人确认口径 |
+| 01 | 设备身份与接入资格 | **PASS（脚本门槛全过）** | A1–A8 全过；GPU 组合判据①②自动满足，③④待人工 | `01-device-baseline/20261223T131400Z/` |
+| 02 | APK 安装与启动 | **PASS（自动部分）** | install Success；base APK sha256 主机/设备一致（3590780f…，24,167,154 B）；3 冷 1 暖 Status ok | `05-startup-latency/20261223T131600Z/` |
+| 03 | WebView 内核与交互 | **部分**：内核 PASS；交互 P0 待人工 | 系统 WebView 159.0.8154.107 ≥120；devtools socket 空（本构建 WebView 不可调试，不伪造） | `03-webview-ui-interaction/20261223T131700Z/` |
+| 04 | 引擎进程/端口/fd | **部分（自动原始已采）** | 引擎根 PID 5481（uid u0_a293，单进程应用无 `:engine` 服务）；fd 可经 run-as 列出；监听/服务/桥往返/握手注入待人工或后续成品 | `04-engine-process-channel/20261223T131700Z/` |
+| 05 | 延迟 | **原值登记（不判 KPI）** | 冷启 WaitTime 226/240/214 ms（host roundtrip 305/328/297 ms）；暖 76 ms（170 ms）。**am start -W 代理值≠T1/T2/T3；T1/T2/T3 仪器化 NOT RUN** | `05-startup-latency/20261223T131600Z/` |
+| 06 | 内存 | **原值登记，预算内** | 冷启 RSS 108.07 MB；settled 105.78 MB；空闲 10min 106.13 MB（实际等待 600.003 s）；VmHWM 合计 110.83 MB；PSS 17.28 MB；空闲 CPU≈0%。均 ≤S-6 冷启 350MB 线，亦低于 §1.1 候选 300MB 稳态预算（只报原值不判过） | `03-memory/20261223T131700Z/` |
+| 07 | 后台保活 | **自动采样 PASS** | HOME 切后台 5/15min：engine_alive=True、同根 PID（5481）、RSS 74.29/79.55 MB；回前台交互与 OEM 项 NOT RUN | `07-background/20261223T131900Z/` |
+| 08 | 权限/安全/包体 | **部分** | 包/电池/哈希原始已随 01/02 采集；权限矩阵/深链/安全审阅待人工 | — |
 
-## 4. 未覆盖、冲突与签署
+## 口径与边界（照 checklist §0.2/§1.1）
 
-- 未验证真机/OEM 范围：待填。
-- 手册初版 vs PRD 阈值冲突：待填实测对照或「未到冲突区间」；不得自行放宽。
-- 失败/缺陷链接（含失败证据路径，不隐藏）：待填。
-- 执行人签署/日期：待填。复核人/日期：待填。负责人发布决定：待填（本模板不预填 Go）。
+- 脚本只采集不判定；本表 PASS 指「门槛项有原始证据且自动判据满足」，性能 KPI（T1/T2/T3）与 GPU 硬件确认、OEM 保活、真实会话负载均**未由脚本完成**，不得据此宣布整机 Go。
+- §1.1 候选预算（下载≤15s/安装≤30s/稳态 RSS≤300MB/P95≤120ms/FPS）无正式阈值出处：安装已计时（Success 往返 <1s，含增量安装）；其余只登记原值。
+- 本机 4 KB 页：16 KB 页加载（RD-12）在本机不适用；该问题仍需 16 KB 页真机回答（见 real-device-only.md）。
+- 模拟器（5554/5556，软件渲染）数据未用于任何真机结论。
+
+## 待人工/后续项
+
+GPU ③④确认、03 交互 P0 六项、04 端口/fd/桥/握手、05 T1/T2/T3 仪器化、06 真实会话负载与功耗、07 OEM 白名单/弱网/熔断、08 权限/深链/安全审阅与 Go 签署。
