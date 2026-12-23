@@ -1,0 +1,15 @@
+﻿=== step 1  wm size 320x568 / wm density 160  @ 2026-12-23T08:30:14.4334761+08:00 ===
+Physical size: 1080x2400
+Override size: 320x568
+Physical density: 420
+Override density: 160
+=== step 2  wm size 360x640 / wm density 160  @ 2026-12-23T08:30:58.1220409+08:00 ===
+Physical size: 1080x2400
+Override size: 360x640
+Physical density: 420
+Override density: 160
+=== step 3  wm size 412x915 / wm density 160  @ 2026-12-23T08:31:41.4656269+08:00 ===
+Physical size: 1080x2400
+Override size: 412x915
+Physical density: 420
+Override density: 160

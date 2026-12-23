@@ -1,0 +1,33 @@
+﻿=== host-side curl reachability (before WebView) ===
+time: 2026-12-23T08:17:51.0449920+08:00
+server: http://127.0.0.1:8787 -> C:\LOCAL\DSHA\dsh-src\apps\web\dist
+
+apple-touch-icon.png                                         200 19258 image/png
+favicon-dark.svg                                             200 3634 image/svg+xml
+favicon.svg                                                  200 3634 image/svg+xml
+icon-192.png                                                 200 23611 image/png
+icon-512.png                                                 200 86398 image/png
+icon-maskable-512.png                                        200 66105 image/png
+index.html                                                   200 854 text/html; charset=utf-8
+manifest.webmanifest                                         200 567 application/manifest+json; charset=utf-8
+preview.html                                                 200 935 text/html; charset=utf-8
+assets/index-C_bn-9UN.js                                     200 459464 text/javascript; charset=utf-8
+assets/index-C_bn-9UN.js.map                                 200 1564932 application/json; charset=utf-8
+assets/index-kOaPdgKf.css                                    200 4119 text/css; charset=utf-8
+assets/fonts/montserrat-light-Cvd2VjE_.woff2                 200 61548 font/woff2
+assets/fonts/montserrat-medium-B4OyO9CN.woff2                200 62148 font/woff2
+assets/fonts/montserrat-regular-DYep38cA.woff2               200 62008 font/woff2
+assets/fonts/Montserrat-OFL.txt                              200 4400 text/plain; charset=utf-8
+preview/bootstrap-BgY8BTql.js                                200 22217 text/javascript; charset=utf-8
+preview/bootstrap-BgY8BTql.js.map                            200 62574 application/json; charset=utf-8
+preview/worker-eMR7NQsw.js                                   200 305888 text/javascript; charset=utf-8
+preview/worker-eMR7NQsw.js.map                               200 1213200 application/json; charset=utf-8
+
+=== curl -sI index.html ===
+HTTP/1.0 200 OK
+Server: S1Static/1.0 Python/3.12.10
+Date: Wed, 23 Dec 2026 00:17:56 GMT
+Content-type: text/html; charset=utf-8
+Content-Length: 854
+Last-Modified: Tue, 22 Dec 2026 10:04:17 GMT
+

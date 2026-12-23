@@ -5,6 +5,10 @@
 > **范围**：本 README 是 S-1 evidence 目录的模板与索引，本次只补设备侧「hello-addon dlopen / N-API 解析用例」。它只验证 T001 的 arm64 N-API addon 能否在 Android 运行时里加载并被调用，**不替代 S-1 WebView 主链路，也不替代 S-2 的壳内 hello-node 与整引擎启动**。S-1 主链路的截屏、console、UA 等原始证据按手册另行归档到本目录，不写进下方判定表。
 > **填写规则**：把 `（待填）` 换成实测值/实际命令；先在 §4 留下原样输出，再写 §5 判定。未执行前不要勾选 Go/No-Go，不要把本模板、T001 的构建机记录或源码预期当成运行时结果。
 
+## 0. 本目录其他 S-1 实测（与下方 dlopen 模板分开）
+
+- **2026-12-23 · t6 · x86_64 模拟器 WebView 兼容性冒烟**：[`webview-smoke/README.md`](webview-smoke/README.md)。在 `emulator-5554`（Android 15/API 35，WebView **124.0.6367.219**，软件渲染）实采原始 dist 与自构建官方 Host：资源全 200 无 404；CSS `:has()`/嵌套/`@container` 的 `CSS.supports` 与真实渲染对照通过；`wm size/density` 真改 320×568/360×640/412×915 三档，仅错误边界无横向溢出。**主链路未判定**：裸 dist 缺 Host 注入是预期 boot 错误，自构建 Host 依赖不完整导致 4 个 required 客户端项未激活，产品首屏/会话流程/触控目标未到达；不能据此写 S-1 Go 或 D-4 minSdk，也不是 WebView/React 不兼容的 No-Go。证据/命令/边界全部见该结论件，未 commit。下方 hello-addon 模板仍独立待执行，本卡未替其填值。
+
 ## 1. 目的
 
 回答：**T001 产出的 arm64-v8a `libnode.so` 与同源头交叉编译的 `hello-addon.so`，能否在 Android arm64 运行时中成功 dlopen，运行期 N-API 符号全部解析，并实际调用导出函数 `hello()` / `version()`？**

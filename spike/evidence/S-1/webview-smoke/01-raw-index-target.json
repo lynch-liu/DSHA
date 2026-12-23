@@ -1,0 +1,10 @@
+﻿[ {
+   "description": "{\"attached\":true,\"empty\":false,\"height\":2400,\"never_attached\":false,\"screenX\":0,\"screenY\":0,\"visible\":true,\"width\":1080}",
+   "devtoolsFrontendUrl": "https://chrome-devtools-frontend.appspot.com/serve_internal_file/@7741f71cbce3b7dfe3eb5890976d2596364b0733/inspector.html?ws=127.0.0.1:9222/devtools/page/176488B42E8C86C7A6F5BF1EF82F01B0",
+   "faviconUrl": "http://10.0.2.2:8787/favicon.svg",
+   "id": "176488B42E8C86C7A6F5BF1EF82F01B0",
+   "title": "DSH Local Build",
+   "type": "page",
+   "url": "http://10.0.2.2:8787/index.html",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:9222/devtools/page/176488B42E8C86C7A6F5BF1EF82F01B0"
+} ]

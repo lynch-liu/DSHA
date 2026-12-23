@@ -1,0 +1,1805 @@
+{
+  "01-raw-index": {
+    "events": 28,
+    "methods": {
+      "Runtime.executionContextCreated": 2,
+      "Runtime.consoleAPICalled": 2,
+      "Page.frameStartedLoading": 1,
+      "Network.requestWillBeSent": 4,
+      "Network.responseReceived": 4,
+      "Runtime.executionContextsCleared": 1,
+      "Page.frameNavigated": 1,
+      "Network.dataReceived": 4,
+      "Network.requestServedFromCache": 2,
+      "Network.loadingFinished": 4,
+      "Page.domContentEventFired": 1,
+      "Page.loadEventFired": 1,
+      "Page.frameStoppedLoading": 1
+    },
+    "httpStatuses": {
+      "200": 4
+    },
+    "mimeTypes": {
+      "text/html": 1,
+      "text/javascript": 1,
+      "text/css": 1,
+      "image/svg+xml": 1
+    },
+    "requestUrls": [
+      {
+        "url": "http://10.0.2.2:8787/index.html",
+        "method": "GET",
+        "type": "Document"
+      },
+      {
+        "url": "http://10.0.2.2:8787/assets/index-C_bn-9UN.js",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://10.0.2.2:8787/assets/index-kOaPdgKf.css",
+        "method": "GET",
+        "type": "Stylesheet"
+      },
+      {
+        "url": "http://10.0.2.2:8787/favicon.svg",
+        "method": "GET",
+        "type": "Other"
+      }
+    ],
+    "loadingFailed": [],
+    "loadingFailedNotCanceled": [],
+    "console": [
+      {
+        "type": "error",
+        "length": 138,
+        "text": "Error: web boot: window.__ModuleLoader__ bootstrap facade is missing\n    at DS.run (http://10.0.2.2:8787/assets/index-C_bn-9UN.js:84:4790)"
+      },
+      {
+        "type": "error",
+        "length": 138,
+        "text": "Error: web boot: window.__ModuleLoader__ bootstrap facade is missing\n    at DS.run (http://10.0.2.2:8787/assets/index-C_bn-9UN.js:84:4790)"
+      }
+    ],
+    "exceptions": [],
+    "logEntries": [],
+    "websockets": [],
+    "webSocketFramesReceived": 0,
+    "webSocketHandshake": [],
+    "probe": {
+      "href": "http://10.0.2.2:8787/index.html",
+      "title": "DSH Local Build",
+      "readyState": "complete",
+      "viewport": {
+        "innerWidth": 412,
+        "innerHeight": 915,
+        "devicePixelRatio": 2.625,
+        "screenW": 412,
+        "screenH": 915
+      },
+      "platform": "Linux x86_64",
+      "rootChildren": 1,
+      "rootInnerTextHead": "HARNESS\nFailed to load plugins\nweb boot: window.__ModuleLoader__ bootstrap facade is missing",
+      "dsh": {
+        "hasModuleLoader": false,
+        "hasBoot": false,
+        "hasBootReady": false,
+        "hasTransport": false,
+        "hasDesktopBoot": false
+      },
+      "horizontalOverflow": {
+        "docScrollWidth": 412,
+        "docClientWidth": 412,
+        "bodyScrollWidth": 412,
+        "innerWidth": 412,
+        "overflowElements": []
+      },
+      "css": {
+        "supportsCornerShape": false,
+        "supportsAutospace": false,
+        "supportsNesting": true,
+        "supportsNestingDescendant": true,
+        "supportsHas": true,
+        "supportsHasChild": true,
+        "supportsContainerQueries": true,
+        "supportsSubgrid": true,
+        "supportsDvh": true,
+        "supportsSvh": true,
+        "supportsBackdrop": true,
+        "supportsColorMix": true,
+        "supportsAnchorPositioning": false
+      },
+      "cssRendered": {
+        "ruleCount": 6,
+        "hasPositiveOutlineStyle": "solid",
+        "hasMatched": true,
+        "hasNegativeOutlineColor": "rgb(15, 17, 21)",
+        "hasNegativeNotApplied": true,
+        "nestingChildColor": "rgb(4, 5, 6)",
+        "nestingApplied": true,
+        "containerQueryChildColor": "rgb(10, 20, 30)",
+        "containerQueryApplied": true
+      },
+      "navigation": [
+        {
+          "name": "http://10.0.2.2:8787/index.html",
+          "domContentLoaded": 81,
+          "load": 83,
+          "responseStatus": 200
+        }
+      ],
+      "resourceCount": 3,
+      "resourceTransferTotal": 0
+    }
+  },
+  "05-official-host-partial-native": {
+    "events": 393,
+    "methods": {
+      "Runtime.executionContextCreated": 2,
+      "Runtime.consoleAPICalled": 3,
+      "Network.responseReceived": 52,
+      "Network.webSocketFrameReceived": 16,
+      "Network.dataReceived": 106,
+      "Network.loadingFinished": 51,
+      "Network.requestWillBeSentExtraInfo": 42,
+      "Network.requestWillBeSent": 53,
+      "Network.responseReceivedExtraInfo": 42,
+      "Page.frameStartedLoading": 1,
+      "Network.loadingFailed": 7,
+      "Network.webSocketClosed": 1,
+      "Runtime.executionContextsCleared": 1,
+      "Page.frameNavigated": 1,
+      "Network.requestServedFromCache": 1,
+      "Page.domContentEventFired": 1,
+      "Network.webSocketCreated": 1,
+      "Network.webSocketWillSendHandshakeRequest": 1,
+      "Page.loadEventFired": 1,
+      "Page.frameStoppedLoading": 1,
+      "Network.webSocketHandshakeResponseReceived": 1,
+      "Network.webSocketFrameSent": 8
+    },
+    "httpStatuses": {
+      "200": 52
+    },
+    "mimeTypes": {
+      "application/json": 38,
+      "image/svg+xml": 2,
+      "text/html": 1,
+      "text/javascript": 10,
+      "text/css": 1
+    },
+    "requestUrls": [
+      {
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportBrowserDetails",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/remoteConnection/status",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/inventory",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/settings/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemInputConfiguration",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/previewAvailable",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/animationsAvailable",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemStatus",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applications",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applicationIcons",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportRecognition",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/",
+        "method": "GET",
+        "type": "Document"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/credentials/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-shared-texture/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.js,@deepseek-ai/dsh-client-ui-account-notifications/client.js,@deepseek-ai/dsh-client-script-realm/client.js,@deepseek-ai/dsh-client-script-realm-iframe/client.js,@deepseek-ai/dsh-cordis-client-runner/client.js,@deepseek-ai/dsh-client-ui-theme/client.js,@deepseek-ai/dsh-client-locale/client.js,@deepseek-ai/dsh-client-shortcuts/client.js,@deepseek-ai/dsh-client-ui-shortcuts/client.js,@deepseek-ai/dsh-client-ui-layout/client.js,@deepseek-ai/dsh-client-ui-responsive/client.js,@deepseek-ai/dsh-client-ui-react/client.js,@deepseek-ai/dsh-client-ui-slots/client.js,@deepseek-ai/dsh-client-ui-primitives/client.js,@deepseek-ai/dsh-client-ui-dockkit/client.js,@deepseek-ai/dsh-client-ui-renderer/client.js,@deepseek-ai/dsh-client-ui-session/client.js,@deepseek-ai/dsh-client-resources/client.js,@deepseek-ai/dsh-client-ui-sidebar/client.js,@deepseek-ai/dsh-client-ui-sidebar-right/client.js,@deepseek-ai/dsh-client-ui-sidebar-documentpreview/client.js,@deepseek-ai/dsh-client-ui-sidebar-terminal/client.js,@deepseek-ai/dsh-client-ui-sidebar-files/client.js,@deepseek-ai/dsh-client-ui-settings/client.js,@deepseek-ai/dsh-client-ui-settings-general/client.js,@deepseek-ai/dsh-client-ui-device-info/client.js,@deepseek-ai/dsh-client-ui-settings-models/client.js,@deepseek-ai/dsh-client-ui-conversation/client.js,@deepseek-ai/dsh-client-ui-approval/client.js,@deepseek-ai/dsh-message-quotes/client.js,@deepseek-ai/dsh-client-ui-chat/client.js,@deepseek-ai/dsh-client-ui-brand-official/client.js,@deepseek-ai/dsh-client-ui-attachment/client.js,@deepseek-ai/dsh-client-ui-file-drag/client.js,@deepseek-ai/dsh-client-ui-tool/client.js,@deepseek-ai/dsh-client-ui-cordis/client.js,@deepseek-ai/dsh-client-ui-action-cards/client.js,@deepseek-ai/dsh-client-ui-creation-recommendations/client.js,@deepseek-ai/dsh-client-ui-plugin-recommendations/client.js,@deepseek-ai/dsh-client-ui-workspace/client.js,@deepseek-ai/dsh-client-ui-directory-picker-browse/client.js,@deepseek-ai/dsh-client-ui-directory-picker-native/client.js,@deepseek-ai/dsh-client-ui-input-trigger/client.js,@deepseek-ai/dsh-client-ui-commands/client.js,@deepseek-ai/dsh-client-ui-skill/client.js,@deepseek-ai/dsh-client-ui-agent-team/client.js,@deepseek-ai/dsh-client-ui-subagent/client.js,@deepseek-ai/dsh-client-ui-reference/client.js,@deepseek-ai/dsh-client-ui-secret-mask/client.js,@deepseek-ai/dsh-client-ui-jobs/client.js,@deepseek-ai/dsh-client-ui-schedule/client.js,@deepseek-ai/dsh-client-ui-session-panel/client.js,@deepseek-ai/dsh-client-ui-goal/client.js&rev=2c638f0655e0",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-ui-message-feedback/client.js,@deepseek-ai/dsh-client-ui-model-selection/client.js,@deepseek-ai/dsh-client-ui-permission-presets/client.js,@deepseek-ai/dsh-client-ui-agent-preset/client.js,@deepseek-ai/dsh-client-ui-entry-customization/client.js,@deepseek-ai/dsh-client-ui-settings-session-log/client.js,@deepseek-ai/dsh-client-ui-settings-shell/client.js,@deepseek-ai/dsh-client-ui-settings-agent-loop/client.js,@deepseek-ai/dsh-client-ui-settings-subagent/client.js,@deepseek-ai/dsh-client-ui-settings-web-search/client.js,@deepseek-ai/dsh-client-ui-plan/client.js,@deepseek-ai/dsh-client-ui-user-questions/client.js,@deepseek-ai/dsh-api-gateway/client.js,@deepseek-ai/dsh-api-remote-access/client.js,@deepseek-ai/dsh-session-log-export/client.js,@deepseek-ai/dsh-host-directory-picker-auto/client.js,@deepseek-ai/dsh-api-job-controller/client.js,@deepseek-ai/dsh-api-terminal-controller/client.js,@deepseek-ai/dsh-api-workspace-files/client.js,@deepseek-ai/dsh-client-hmr/client.js,@deepseek-ai/dsh-client-file-upload/client.js,@deepseek-ai/dsh-api-remotes/client.js,@deepseek-ai/dsh-client-ui-session-status/client.js,@deepseek-ai/dsh-client-ui-plugin-manager/client.js,@deepseek-ai/dsh-client-ui-connector-account/client.js,@deepseek-ai/dsh-client-ui-deliverables/client.js,@deepseek-ai/dsh-client-ui-trajectory/client.js,@deepseek-ai/dsh-typert-registry/client.js,@deepseek-ai/dsh-client-connection/client.js,@deepseek-ai/dsh-device-hub/client.js,@deepseek-ai/dsh-client-product-analytics/client.js,@deepseek-ai/dsh-api-workspace-controller/client.js,@deepseek-ai/dsh-client-remote-connection/client.js,@deepseek-ai/dsh-deepseek-chat-import/client.js,@deepseek-ai/dsh-cua/client.js,@deepseek-ai/dsh-frame-forwarding/client.js,@deepseek-ai/dsh-app-cast/client.js,@deepseek-ai/dsh-cua-animations/client.js&rev=9bfdfcc7b958",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-modules/client.js&rev=e31fbad43e2f",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/assets/index-C_bn-9UN.js",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/assets/index-kOaPdgKf.css",
+        "method": "GET",
+        "type": "Stylesheet"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-jsx-runtime.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-dom.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-dom-client.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-virtual.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.rolldown-runtime.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/settings/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/inventory",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/credentials/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/credentials/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/favicon.svg",
+        "method": "GET",
+        "type": "Other"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportBrowserDetails",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/remoteConnection/status",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/inventory",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/settings/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemInputConfiguration",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/previewAvailable",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/animationsAvailable",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemStatus",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applications",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applicationIcons",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportRecognition",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/credentials/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      }
+    ],
+    "loadingFailed": [
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applicationIcons"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportRecognition"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemStatus"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/credentials/describe"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applications"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list"
+      }
+    ],
+    "loadingFailedNotCanceled": [],
+    "console": [
+      {
+        "type": "error",
+        "length": 3846,
+        "text": "Error: web boot: 4 required entries did not activate\n@deepseek-ai/dsh-client-ui-goal: pending (waiting for services: sessions, uiConversation)\n@deepseek-ai/dsh-client-ui-entry-customization: pending (waiting for service: uiWorkspace)\n@deepseek-ai/dsh-client-ui-sidebar (required): pending (waiting for service: uiWorkspace)\n@deepseek-ai/dsh-message-quotes: pending (waiting for services: sessions, uiConversation)\n@deepseek-ai/dsh-client-ui-open-in-app: pending (waiting for services: sidebarRight, sidebarRightTabs, sessions)\n@deepseek-ai/dsh-client-ui-session (required): pending (waiting for service: sessions)\n@deepseek-ai/dsh-client-ui-sidebar-right: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/dsh-client-ui-sidebar-documentpreview: pending (waiting for service: sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-terminal: pending (waiting for services: sidebarRight, sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-files: pending (waiting for services: sidebarRightTabs, sidebarRight)\n@deepseek-ai/dsh-client-ui-conversation: pending (waiting for services: sessions, uiSession, uiSession.sessionStatus, uiWorkspace)\n@deepseek-ai/dsh-client-ui-approval: pending (wa"
+      },
+      {
+        "type": "error",
+        "length": 5834,
+        "text": "[cordis-client-runner] syncing inspect providers failed: Error: gateway/internal: client api: dynamicCordisRunner/syncInspectManifest failed: Failed to fetch\n    at Object.sync (http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-shared-texture/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.js,@deepseek-ai/dsh-client-ui-account-notifications/client.js,@deepseek-ai/dsh-client-script-realm/client.js,@deepseek-ai/dsh-client-script-realm-iframe/client.js,@deepseek-ai/dsh-cordis-client-runner/client.js,@deepseek-ai/dsh-client-ui-theme/client.js,@deepseek-ai/dsh-client-locale/client.js,@deepseek-ai/dsh-client-shortcuts/client.js,@deepseek-ai/dsh-client-ui-shortcuts/client.js,@deepseek-ai/dsh-client-ui-layout/client.js,@deepseek-ai/dsh-client-ui-responsive/client.js,@deepseek-ai/dsh-client-ui-react/client.js,@deepseek-ai/dsh-client-ui-slots/client.js,@deepseek-ai/dsh-client-ui-primitives/client.js,@deepseek-ai/dsh-client-ui-dockkit/client.js,@deepseek-ai/dsh-client-ui-renderer/client.js,@deepseek-ai/dsh-client-ui-session/client.js,"
+      },
+      {
+        "type": "error",
+        "length": 3846,
+        "text": "Error: web boot: 4 required entries did not activate\n@deepseek-ai/dsh-client-ui-entry-customization: pending (waiting for service: uiWorkspace)\n@deepseek-ai/dsh-client-ui-open-in-app: pending (waiting for services: sidebarRight, sidebarRightTabs, sessions)\n@deepseek-ai/dsh-client-ui-session (required): pending (waiting for service: sessions)\n@deepseek-ai/dsh-client-ui-sidebar (required): pending (waiting for service: uiWorkspace)\n@deepseek-ai/dsh-client-ui-sidebar-right: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/dsh-client-ui-sidebar-documentpreview: pending (waiting for service: sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-terminal: pending (waiting for services: sidebarRight, sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-files: pending (waiting for services: sidebarRightTabs, sidebarRight)\n@deepseek-ai/dsh-client-ui-conversation: pending (waiting for services: sessions, uiSession, uiSession.sessionStatus, uiWorkspace)\n@deepseek-ai/dsh-client-ui-approval: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/dsh-message-quotes: pending (waiting for services: sessions, uiConversation)\n@deepseek-ai/dsh-client-ui-chat (required): pendi"
+      }
+    ],
+    "exceptions": [],
+    "logEntries": [],
+    "websockets": [
+      "ws://127.0.0.1:8788/api/remote.mux"
+    ],
+    "webSocketFramesReceived": 16,
+    "webSocketHandshake": [
+      101
+    ],
+    "probe": {
+      "href": "http://127.0.0.1:8788/",
+      "title": "DSH Local Build",
+      "readyState": "complete",
+      "viewport": {
+        "innerWidth": 412,
+        "innerHeight": 915,
+        "devicePixelRatio": 2.625,
+        "screenW": 412,
+        "screenH": 915
+      },
+      "platform": "Linux x86_64",
+      "rootChildren": 1,
+      "rootInnerTextHead": "HARNESS\nFailed to load plugins\nweb boot: 4 required entries did not activate\n@deepseek-ai/dsh-client-ui-entry-customization: pending (waiting for service: uiWorkspace)\n@deepseek-ai/dsh-client-ui-open-in-app: pending (waiting for services: sidebarRight, sidebarRightTabs, sessions)\n@deepseek-ai/dsh-cl",
+      "dsh": {
+        "hasModuleLoader": true,
+        "hasBoot": true,
+        "hasBootReady": true,
+        "hasTransport": false,
+        "hasDesktopBoot": false
+      },
+      "horizontalOverflow": {
+        "docScrollWidth": 412,
+        "docClientWidth": 412,
+        "bodyScrollWidth": 412,
+        "innerWidth": 412,
+        "overflowElements": []
+      },
+      "css": {
+        "supportsCornerShape": false,
+        "supportsAutospace": false,
+        "supportsNesting": true,
+        "supportsNestingDescendant": true,
+        "supportsHas": true,
+        "supportsHasChild": true,
+        "supportsContainerQueries": true,
+        "supportsSubgrid": true,
+        "supportsDvh": true,
+        "supportsSvh": true,
+        "supportsBackdrop": true,
+        "supportsColorMix": true,
+        "supportsAnchorPositioning": false
+      },
+      "cssRendered": {
+        "ruleCount": 6,
+        "hasPositiveOutlineStyle": "solid",
+        "hasMatched": true,
+        "hasNegativeOutlineColor": "rgb(15, 17, 21)",
+        "hasNegativeNotApplied": true,
+        "nestingChildColor": "rgb(4, 5, 6)",
+        "nestingApplied": true,
+        "containerQueryChildColor": "rgb(10, 20, 30)",
+        "containerQueryApplied": true
+      },
+      "navigation": [
+        {
+          "name": "http://127.0.0.1:8788/",
+          "domContentLoaded": 1859,
+          "load": 3622,
+          "responseStatus": 200
+        }
+      ],
+      "resourceCount": 36,
+      "resourceTransferTotal": 486737
+    }
+  },
+  "06-official-host-partial-320x568-d160": {
+    "events": 403,
+    "methods": {
+      "Runtime.executionContextCreated": 2,
+      "Runtime.consoleAPICalled": 3,
+      "Network.responseReceived": 53,
+      "Network.webSocketFrameReceived": 16,
+      "Network.dataReceived": 112,
+      "Network.loadingFinished": 53,
+      "Network.requestWillBeSent": 53,
+      "Network.requestWillBeSentExtraInfo": 43,
+      "Network.responseReceivedExtraInfo": 43,
+      "Page.frameStartedLoading": 1,
+      "Network.loadingFailed": 6,
+      "Network.webSocketClosed": 1,
+      "Runtime.executionContextsCleared": 1,
+      "Page.frameNavigated": 1,
+      "Network.requestServedFromCache": 1,
+      "Page.domContentEventFired": 1,
+      "Network.webSocketCreated": 1,
+      "Network.webSocketWillSendHandshakeRequest": 1,
+      "Page.loadEventFired": 1,
+      "Page.frameStoppedLoading": 1,
+      "Network.webSocketHandshakeResponseReceived": 1,
+      "Network.webSocketFrameSent": 8
+    },
+    "httpStatuses": {
+      "200": 53
+    },
+    "mimeTypes": {
+      "application/json": 39,
+      "image/svg+xml": 2,
+      "text/html": 1,
+      "text/javascript": 10,
+      "text/css": 1
+    },
+    "requestUrls": [
+      {
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportBrowserDetails",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/remoteConnection/status",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/inventory",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/settings/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemInputConfiguration",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/previewAvailable",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/animationsAvailable",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemStatus",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applications",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applicationIcons",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportRecognition",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/",
+        "method": "GET",
+        "type": "Document"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/credentials/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-shared-texture/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.js,@deepseek-ai/dsh-client-ui-account-notifications/client.js,@deepseek-ai/dsh-client-script-realm/client.js,@deepseek-ai/dsh-client-script-realm-iframe/client.js,@deepseek-ai/dsh-cordis-client-runner/client.js,@deepseek-ai/dsh-client-ui-theme/client.js,@deepseek-ai/dsh-client-locale/client.js,@deepseek-ai/dsh-client-shortcuts/client.js,@deepseek-ai/dsh-client-ui-shortcuts/client.js,@deepseek-ai/dsh-client-ui-layout/client.js,@deepseek-ai/dsh-client-ui-responsive/client.js,@deepseek-ai/dsh-client-ui-react/client.js,@deepseek-ai/dsh-client-ui-slots/client.js,@deepseek-ai/dsh-client-ui-primitives/client.js,@deepseek-ai/dsh-client-ui-dockkit/client.js,@deepseek-ai/dsh-client-ui-renderer/client.js,@deepseek-ai/dsh-client-ui-session/client.js,@deepseek-ai/dsh-client-resources/client.js,@deepseek-ai/dsh-client-ui-sidebar/client.js,@deepseek-ai/dsh-client-ui-sidebar-right/client.js,@deepseek-ai/dsh-client-ui-sidebar-documentpreview/client.js,@deepseek-ai/dsh-client-ui-sidebar-terminal/client.js,@deepseek-ai/dsh-client-ui-sidebar-files/client.js,@deepseek-ai/dsh-client-ui-settings/client.js,@deepseek-ai/dsh-client-ui-settings-general/client.js,@deepseek-ai/dsh-client-ui-device-info/client.js,@deepseek-ai/dsh-client-ui-settings-models/client.js,@deepseek-ai/dsh-client-ui-conversation/client.js,@deepseek-ai/dsh-client-ui-approval/client.js,@deepseek-ai/dsh-message-quotes/client.js,@deepseek-ai/dsh-client-ui-chat/client.js,@deepseek-ai/dsh-client-ui-brand-official/client.js,@deepseek-ai/dsh-client-ui-attachment/client.js,@deepseek-ai/dsh-client-ui-file-drag/client.js,@deepseek-ai/dsh-client-ui-tool/client.js,@deepseek-ai/dsh-client-ui-cordis/client.js,@deepseek-ai/dsh-client-ui-action-cards/client.js,@deepseek-ai/dsh-client-ui-creation-recommendations/client.js,@deepseek-ai/dsh-client-ui-plugin-recommendations/client.js,@deepseek-ai/dsh-client-ui-workspace/client.js,@deepseek-ai/dsh-client-ui-directory-picker-browse/client.js,@deepseek-ai/dsh-client-ui-directory-picker-native/client.js,@deepseek-ai/dsh-client-ui-input-trigger/client.js,@deepseek-ai/dsh-client-ui-commands/client.js,@deepseek-ai/dsh-client-ui-skill/client.js,@deepseek-ai/dsh-client-ui-agent-team/client.js,@deepseek-ai/dsh-client-ui-subagent/client.js,@deepseek-ai/dsh-client-ui-reference/client.js,@deepseek-ai/dsh-client-ui-secret-mask/client.js,@deepseek-ai/dsh-client-ui-jobs/client.js,@deepseek-ai/dsh-client-ui-schedule/client.js,@deepseek-ai/dsh-client-ui-session-panel/client.js,@deepseek-ai/dsh-client-ui-goal/client.js&rev=2c638f0655e0",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-ui-message-feedback/client.js,@deepseek-ai/dsh-client-ui-model-selection/client.js,@deepseek-ai/dsh-client-ui-permission-presets/client.js,@deepseek-ai/dsh-client-ui-agent-preset/client.js,@deepseek-ai/dsh-client-ui-entry-customization/client.js,@deepseek-ai/dsh-client-ui-settings-session-log/client.js,@deepseek-ai/dsh-client-ui-settings-shell/client.js,@deepseek-ai/dsh-client-ui-settings-agent-loop/client.js,@deepseek-ai/dsh-client-ui-settings-subagent/client.js,@deepseek-ai/dsh-client-ui-settings-web-search/client.js,@deepseek-ai/dsh-client-ui-plan/client.js,@deepseek-ai/dsh-client-ui-user-questions/client.js,@deepseek-ai/dsh-api-gateway/client.js,@deepseek-ai/dsh-api-remote-access/client.js,@deepseek-ai/dsh-session-log-export/client.js,@deepseek-ai/dsh-host-directory-picker-auto/client.js,@deepseek-ai/dsh-api-job-controller/client.js,@deepseek-ai/dsh-api-terminal-controller/client.js,@deepseek-ai/dsh-api-workspace-files/client.js,@deepseek-ai/dsh-client-hmr/client.js,@deepseek-ai/dsh-client-file-upload/client.js,@deepseek-ai/dsh-api-remotes/client.js,@deepseek-ai/dsh-client-ui-session-status/client.js,@deepseek-ai/dsh-client-ui-plugin-manager/client.js,@deepseek-ai/dsh-client-ui-connector-account/client.js,@deepseek-ai/dsh-client-ui-deliverables/client.js,@deepseek-ai/dsh-client-ui-trajectory/client.js,@deepseek-ai/dsh-typert-registry/client.js,@deepseek-ai/dsh-client-connection/client.js,@deepseek-ai/dsh-device-hub/client.js,@deepseek-ai/dsh-client-product-analytics/client.js,@deepseek-ai/dsh-api-workspace-controller/client.js,@deepseek-ai/dsh-client-remote-connection/client.js,@deepseek-ai/dsh-deepseek-chat-import/client.js,@deepseek-ai/dsh-cua/client.js,@deepseek-ai/dsh-frame-forwarding/client.js,@deepseek-ai/dsh-app-cast/client.js,@deepseek-ai/dsh-cua-animations/client.js&rev=9bfdfcc7b958",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-modules/client.js&rev=e31fbad43e2f",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/assets/index-C_bn-9UN.js",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/assets/index-kOaPdgKf.css",
+        "method": "GET",
+        "type": "Stylesheet"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-jsx-runtime.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-dom.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-dom-client.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-virtual.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.rolldown-runtime.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/settings/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/inventory",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/credentials/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/credentials/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/favicon.svg",
+        "method": "GET",
+        "type": "Other"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportBrowserDetails",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/remoteConnection/status",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/inventory",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/settings/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemInputConfiguration",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/previewAvailable",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/animationsAvailable",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemStatus",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applications",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applicationIcons",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportRecognition",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/credentials/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      }
+    ],
+    "loadingFailed": [
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applications"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportRecognition"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/credentials/describe"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applicationIcons"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list"
+      }
+    ],
+    "loadingFailedNotCanceled": [],
+    "console": [
+      {
+        "type": "error",
+        "length": 3846,
+        "text": "Error: web boot: 4 required entries did not activate\n@deepseek-ai/dsh-deepseek-chat-import: pending (waiting for service: sessions)\n@deepseek-ai/dsh-client-ui-open-in-app: pending (waiting for services: sidebarRight, sidebarRightTabs, sessions)\n@deepseek-ai/dsh-client-ui-session (required): pending (waiting for service: sessions)\n@deepseek-ai/dsh-client-ui-sidebar (required): pending (waiting for service: uiWorkspace)\n@deepseek-ai/dsh-client-ui-sidebar-right: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/dsh-client-ui-sidebar-documentpreview: pending (waiting for service: sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-terminal: pending (waiting for services: sidebarRight, sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-files: pending (waiting for services: sidebarRightTabs, sidebarRight)\n@deepseek-ai/dsh-client-ui-conversation: pending (waiting for services: sessions, uiSession, uiSession.sessionStatus, uiWorkspace)\n@deepseek-ai/dsh-client-ui-approval: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/dsh-message-quotes: pending (waiting for services: sessions, uiConversation)\n@deepseek-ai/dsh-client-ui-chat (required): pending (waiting "
+      },
+      {
+        "type": "error",
+        "length": 5834,
+        "text": "[cordis-client-runner] syncing inspect providers failed: Error: gateway/internal: client api: dynamicCordisRunner/syncInspectManifest failed: Failed to fetch\n    at Object.sync (http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-shared-texture/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.js,@deepseek-ai/dsh-client-ui-account-notifications/client.js,@deepseek-ai/dsh-client-script-realm/client.js,@deepseek-ai/dsh-client-script-realm-iframe/client.js,@deepseek-ai/dsh-cordis-client-runner/client.js,@deepseek-ai/dsh-client-ui-theme/client.js,@deepseek-ai/dsh-client-locale/client.js,@deepseek-ai/dsh-client-shortcuts/client.js,@deepseek-ai/dsh-client-ui-shortcuts/client.js,@deepseek-ai/dsh-client-ui-layout/client.js,@deepseek-ai/dsh-client-ui-responsive/client.js,@deepseek-ai/dsh-client-ui-react/client.js,@deepseek-ai/dsh-client-ui-slots/client.js,@deepseek-ai/dsh-client-ui-primitives/client.js,@deepseek-ai/dsh-client-ui-dockkit/client.js,@deepseek-ai/dsh-client-ui-renderer/client.js,@deepseek-ai/dsh-client-ui-session/client.js,"
+      },
+      {
+        "type": "error",
+        "length": 3846,
+        "text": "Error: web boot: 4 required entries did not activate\n@deepseek-ai/dsh-client-ui-permission-presets: pending (waiting for services: commandUi, sessions)\n@deepseek-ai/dsh-client-ui-open-in-app: pending (waiting for services: sidebarRight, sidebarRightTabs, sessions)\n@deepseek-ai/dsh-client-ui-session (required): pending (waiting for service: sessions)\n@deepseek-ai/dsh-client-ui-sidebar (required): pending (waiting for service: uiWorkspace)\n@deepseek-ai/dsh-client-ui-sidebar-right: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/dsh-client-ui-sidebar-documentpreview: pending (waiting for service: sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-terminal: pending (waiting for services: sidebarRight, sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-files: pending (waiting for services: sidebarRightTabs, sidebarRight)\n@deepseek-ai/dsh-client-ui-conversation: pending (waiting for services: sessions, uiSession, uiSession.sessionStatus, uiWorkspace)\n@deepseek-ai/dsh-client-ui-approval: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/dsh-message-quotes: pending (waiting for services: sessions, uiConversation)\n@deepseek-ai/dsh-client-ui-chat (required"
+      }
+    ],
+    "exceptions": [],
+    "logEntries": [],
+    "websockets": [
+      "ws://127.0.0.1:8788/api/remote.mux"
+    ],
+    "webSocketFramesReceived": 16,
+    "webSocketHandshake": [
+      101
+    ],
+    "probe": {
+      "href": "http://127.0.0.1:8788/",
+      "title": "DSH Local Build",
+      "readyState": "complete",
+      "viewport": {
+        "innerWidth": 320,
+        "innerHeight": 568,
+        "devicePixelRatio": 1,
+        "screenW": 320,
+        "screenH": 568
+      },
+      "platform": "Linux x86_64",
+      "rootChildren": 1,
+      "rootInnerTextHead": "HARNESS\nFailed to load plugins\nweb boot: 4 required entries did not activate\n@deepseek-ai/dsh-client-ui-permission-presets: pending (waiting for services: commandUi, sessions)\n@deepseek-ai/dsh-client-ui-open-in-app: pending (waiting for services: sidebarRight, sidebarRightTabs, sessions)\n@deepseek-a",
+      "dsh": {
+        "hasModuleLoader": true,
+        "hasBoot": true,
+        "hasBootReady": true,
+        "hasTransport": false,
+        "hasDesktopBoot": false
+      },
+      "horizontalOverflow": {
+        "docScrollWidth": 320,
+        "docClientWidth": 320,
+        "bodyScrollWidth": 320,
+        "innerWidth": 320,
+        "overflowElements": []
+      },
+      "css": {
+        "supportsCornerShape": false,
+        "supportsAutospace": false,
+        "supportsNesting": true,
+        "supportsNestingDescendant": true,
+        "supportsHas": true,
+        "supportsHasChild": true,
+        "supportsContainerQueries": true,
+        "supportsSubgrid": true,
+        "supportsDvh": true,
+        "supportsSvh": true,
+        "supportsBackdrop": true,
+        "supportsColorMix": true,
+        "supportsAnchorPositioning": false
+      },
+      "cssRendered": {
+        "ruleCount": 6,
+        "hasPositiveOutlineStyle": "solid",
+        "hasMatched": true,
+        "hasNegativeOutlineColor": "rgb(15, 17, 21)",
+        "hasNegativeNotApplied": true,
+        "nestingChildColor": "rgb(4, 5, 6)",
+        "nestingApplied": true,
+        "containerQueryChildColor": "rgb(10, 20, 30)",
+        "containerQueryApplied": true
+      },
+      "navigation": [
+        {
+          "name": "http://127.0.0.1:8788/",
+          "domContentLoaded": 1446,
+          "load": 3855,
+          "responseStatus": 200
+        }
+      ],
+      "resourceCount": 36,
+      "resourceTransferTotal": 486709
+    }
+  },
+  "07-official-host-partial-360x640-d160": {
+    "events": 286,
+    "methods": {
+      "Runtime.executionContextCreated": 2,
+      "Runtime.consoleAPICalled": 2,
+      "Page.frameStartedLoading": 1,
+      "Network.requestWillBeSent": 37,
+      "Network.requestWillBeSentExtraInfo": 28,
+      "Network.responseReceived": 42,
+      "Network.dataReceived": 75,
+      "Network.webSocketFrameReceived": 10,
+      "Network.loadingFinished": 41,
+      "Network.responseReceivedExtraInfo": 28,
+      "Network.loadingFailed": 2,
+      "Network.webSocketClosed": 1,
+      "Runtime.executionContextsCleared": 1,
+      "Page.frameNavigated": 1,
+      "Network.requestServedFromCache": 1,
+      "Page.domContentEventFired": 1,
+      "Network.webSocketCreated": 1,
+      "Network.webSocketWillSendHandshakeRequest": 1,
+      "Page.loadEventFired": 1,
+      "Page.frameStoppedLoading": 1,
+      "Network.webSocketHandshakeResponseReceived": 1,
+      "Network.webSocketFrameSent": 8
+    },
+    "httpStatuses": {
+      "200": 42
+    },
+    "mimeTypes": {
+      "application/json": 28,
+      "text/html": 1,
+      "image/svg+xml": 2,
+      "text/javascript": 10,
+      "text/css": 1
+    },
+    "requestUrls": [
+      {
+        "url": "http://127.0.0.1:8788/",
+        "method": "GET",
+        "type": "Document"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-shared-texture/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.js,@deepseek-ai/dsh-client-ui-account-notifications/client.js,@deepseek-ai/dsh-client-script-realm/client.js,@deepseek-ai/dsh-client-script-realm-iframe/client.js,@deepseek-ai/dsh-cordis-client-runner/client.js,@deepseek-ai/dsh-client-ui-theme/client.js,@deepseek-ai/dsh-client-locale/client.js,@deepseek-ai/dsh-client-shortcuts/client.js,@deepseek-ai/dsh-client-ui-shortcuts/client.js,@deepseek-ai/dsh-client-ui-layout/client.js,@deepseek-ai/dsh-client-ui-responsive/client.js,@deepseek-ai/dsh-client-ui-react/client.js,@deepseek-ai/dsh-client-ui-slots/client.js,@deepseek-ai/dsh-client-ui-primitives/client.js,@deepseek-ai/dsh-client-ui-dockkit/client.js,@deepseek-ai/dsh-client-ui-renderer/client.js,@deepseek-ai/dsh-client-ui-session/client.js,@deepseek-ai/dsh-client-resources/client.js,@deepseek-ai/dsh-client-ui-sidebar/client.js,@deepseek-ai/dsh-client-ui-sidebar-right/client.js,@deepseek-ai/dsh-client-ui-sidebar-documentpreview/client.js,@deepseek-ai/dsh-client-ui-sidebar-terminal/client.js,@deepseek-ai/dsh-client-ui-sidebar-files/client.js,@deepseek-ai/dsh-client-ui-settings/client.js,@deepseek-ai/dsh-client-ui-settings-general/client.js,@deepseek-ai/dsh-client-ui-device-info/client.js,@deepseek-ai/dsh-client-ui-settings-models/client.js,@deepseek-ai/dsh-client-ui-conversation/client.js,@deepseek-ai/dsh-client-ui-approval/client.js,@deepseek-ai/dsh-message-quotes/client.js,@deepseek-ai/dsh-client-ui-chat/client.js,@deepseek-ai/dsh-client-ui-brand-official/client.js,@deepseek-ai/dsh-client-ui-attachment/client.js,@deepseek-ai/dsh-client-ui-file-drag/client.js,@deepseek-ai/dsh-client-ui-tool/client.js,@deepseek-ai/dsh-client-ui-cordis/client.js,@deepseek-ai/dsh-client-ui-action-cards/client.js,@deepseek-ai/dsh-client-ui-creation-recommendations/client.js,@deepseek-ai/dsh-client-ui-plugin-recommendations/client.js,@deepseek-ai/dsh-client-ui-workspace/client.js,@deepseek-ai/dsh-client-ui-directory-picker-browse/client.js,@deepseek-ai/dsh-client-ui-directory-picker-native/client.js,@deepseek-ai/dsh-client-ui-input-trigger/client.js,@deepseek-ai/dsh-client-ui-commands/client.js,@deepseek-ai/dsh-client-ui-skill/client.js,@deepseek-ai/dsh-client-ui-agent-team/client.js,@deepseek-ai/dsh-client-ui-subagent/client.js,@deepseek-ai/dsh-client-ui-reference/client.js,@deepseek-ai/dsh-client-ui-secret-mask/client.js,@deepseek-ai/dsh-client-ui-jobs/client.js,@deepseek-ai/dsh-client-ui-schedule/client.js,@deepseek-ai/dsh-client-ui-session-panel/client.js,@deepseek-ai/dsh-client-ui-goal/client.js&rev=2c638f0655e0",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-ui-message-feedback/client.js,@deepseek-ai/dsh-client-ui-model-selection/client.js,@deepseek-ai/dsh-client-ui-permission-presets/client.js,@deepseek-ai/dsh-client-ui-agent-preset/client.js,@deepseek-ai/dsh-client-ui-entry-customization/client.js,@deepseek-ai/dsh-client-ui-settings-session-log/client.js,@deepseek-ai/dsh-client-ui-settings-shell/client.js,@deepseek-ai/dsh-client-ui-settings-agent-loop/client.js,@deepseek-ai/dsh-client-ui-settings-subagent/client.js,@deepseek-ai/dsh-client-ui-settings-web-search/client.js,@deepseek-ai/dsh-client-ui-plan/client.js,@deepseek-ai/dsh-client-ui-user-questions/client.js,@deepseek-ai/dsh-api-gateway/client.js,@deepseek-ai/dsh-api-remote-access/client.js,@deepseek-ai/dsh-session-log-export/client.js,@deepseek-ai/dsh-host-directory-picker-auto/client.js,@deepseek-ai/dsh-api-job-controller/client.js,@deepseek-ai/dsh-api-terminal-controller/client.js,@deepseek-ai/dsh-api-workspace-files/client.js,@deepseek-ai/dsh-client-hmr/client.js,@deepseek-ai/dsh-client-file-upload/client.js,@deepseek-ai/dsh-api-remotes/client.js,@deepseek-ai/dsh-client-ui-session-status/client.js,@deepseek-ai/dsh-client-ui-plugin-manager/client.js,@deepseek-ai/dsh-client-ui-connector-account/client.js,@deepseek-ai/dsh-client-ui-deliverables/client.js,@deepseek-ai/dsh-client-ui-trajectory/client.js,@deepseek-ai/dsh-typert-registry/client.js,@deepseek-ai/dsh-client-connection/client.js,@deepseek-ai/dsh-device-hub/client.js,@deepseek-ai/dsh-client-product-analytics/client.js,@deepseek-ai/dsh-api-workspace-controller/client.js,@deepseek-ai/dsh-client-remote-connection/client.js,@deepseek-ai/dsh-deepseek-chat-import/client.js,@deepseek-ai/dsh-cua/client.js,@deepseek-ai/dsh-frame-forwarding/client.js,@deepseek-ai/dsh-app-cast/client.js,@deepseek-ai/dsh-cua-animations/client.js&rev=9bfdfcc7b958",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-modules/client.js&rev=e31fbad43e2f",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/assets/index-C_bn-9UN.js",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/assets/index-kOaPdgKf.css",
+        "method": "GET",
+        "type": "Stylesheet"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-jsx-runtime.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-dom.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-dom-client.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-virtual.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.rolldown-runtime.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/settings/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/inventory",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/credentials/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/favicon.svg",
+        "method": "GET",
+        "type": "Other"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/credentials/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportBrowserDetails",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/remoteConnection/status",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/inventory",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/settings/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemInputConfiguration",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/previewAvailable",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/animationsAvailable",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemStatus",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applications",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applicationIcons",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportRecognition",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/credentials/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      }
+    ],
+    "loadingFailed": [
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Other",
+        "url": null
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Other",
+        "url": null
+      }
+    ],
+    "loadingFailedNotCanceled": [],
+    "console": [
+      {
+        "type": "error",
+        "length": 3846,
+        "text": "Error: web boot: 4 required entries did not activate\n@deepseek-ai/dsh-app-cast: pending (waiting for service: sidebarRight)\n@deepseek-ai/dsh-client-ui-open-in-app: pending (waiting for services: sidebarRight, sidebarRightTabs, sessions)\n@deepseek-ai/dsh-client-ui-session (required): pending (waiting for service: sessions)\n@deepseek-ai/dsh-client-ui-sidebar (required): pending (waiting for service: uiWorkspace)\n@deepseek-ai/dsh-client-ui-sidebar-right: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/dsh-client-ui-sidebar-documentpreview: pending (waiting for service: sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-terminal: pending (waiting for services: sidebarRight, sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-files: pending (waiting for services: sidebarRightTabs, sidebarRight)\n@deepseek-ai/dsh-client-ui-conversation: pending (waiting for services: sessions, uiSession, uiSession.sessionStatus, uiWorkspace)\n@deepseek-ai/dsh-client-ui-approval: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/dsh-message-quotes: pending (waiting for services: sessions, uiConversation)\n@deepseek-ai/dsh-client-ui-chat (required): pending (waiting for serv"
+      },
+      {
+        "type": "error",
+        "length": 3846,
+        "text": "Error: web boot: 4 required entries did not activate\n@deepseek-ai/dsh-client-ui-open-in-app: pending (waiting for services: sidebarRight, sidebarRightTabs, sessions)\n@deepseek-ai/dsh-client-ui-session (required): pending (waiting for service: sessions)\n@deepseek-ai/dsh-client-ui-sidebar (required): pending (waiting for service: uiWorkspace)\n@deepseek-ai/dsh-client-ui-sidebar-right: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/dsh-client-ui-sidebar-documentpreview: pending (waiting for service: sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-terminal: pending (waiting for services: sidebarRight, sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-files: pending (waiting for services: sidebarRightTabs, sidebarRight)\n@deepseek-ai/dsh-client-ui-conversation: pending (waiting for services: sessions, uiSession, uiSession.sessionStatus, uiWorkspace)\n@deepseek-ai/dsh-client-ui-approval: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/dsh-message-quotes: pending (waiting for services: sessions, uiConversation)\n@deepseek-ai/dsh-client-ui-chat (required): pending (waiting for services: sessions, uiWorkspace, uiSession, uiConversation, sidebarRight)\n@"
+      }
+    ],
+    "exceptions": [],
+    "logEntries": [],
+    "websockets": [
+      "ws://127.0.0.1:8788/api/remote.mux"
+    ],
+    "webSocketFramesReceived": 10,
+    "webSocketHandshake": [
+      101
+    ],
+    "probe": {
+      "href": "http://127.0.0.1:8788/",
+      "title": "DSH Local Build",
+      "readyState": "complete",
+      "viewport": {
+        "innerWidth": 360,
+        "innerHeight": 640,
+        "devicePixelRatio": 1,
+        "screenW": 360,
+        "screenH": 640
+      },
+      "platform": "Linux x86_64",
+      "rootChildren": 1,
+      "rootInnerTextHead": "HARNESS\nFailed to load plugins\nweb boot: 4 required entries did not activate\n@deepseek-ai/dsh-client-ui-open-in-app: pending (waiting for services: sidebarRight, sidebarRightTabs, sessions)\n@deepseek-ai/dsh-client-ui-session (required): pending (waiting for service: sessions)\n@deepseek-ai/dsh-client",
+      "dsh": {
+        "hasModuleLoader": true,
+        "hasBoot": true,
+        "hasBootReady": true,
+        "hasTransport": false,
+        "hasDesktopBoot": false
+      },
+      "horizontalOverflow": {
+        "docScrollWidth": 360,
+        "docClientWidth": 360,
+        "bodyScrollWidth": 360,
+        "innerWidth": 360,
+        "overflowElements": []
+      },
+      "css": {
+        "supportsCornerShape": false,
+        "supportsAutospace": false,
+        "supportsNesting": true,
+        "supportsNestingDescendant": true,
+        "supportsHas": true,
+        "supportsHasChild": true,
+        "supportsContainerQueries": true,
+        "supportsSubgrid": true,
+        "supportsDvh": true,
+        "supportsSvh": true,
+        "supportsBackdrop": true,
+        "supportsColorMix": true,
+        "supportsAnchorPositioning": false
+      },
+      "cssRendered": {
+        "ruleCount": 6,
+        "hasPositiveOutlineStyle": "solid",
+        "hasMatched": true,
+        "hasNegativeOutlineColor": "rgb(15, 17, 21)",
+        "hasNegativeNotApplied": true,
+        "nestingChildColor": "rgb(4, 5, 6)",
+        "nestingApplied": true,
+        "containerQueryChildColor": "rgb(10, 20, 30)",
+        "containerQueryApplied": true
+      },
+      "navigation": [
+        {
+          "name": "http://127.0.0.1:8788/",
+          "domContentLoaded": 1917,
+          "load": 3525,
+          "responseStatus": 200
+        }
+      ],
+      "resourceCount": 36,
+      "resourceTransferTotal": 486732
+    }
+  },
+  "08-official-host-partial-412x915-d160": {
+    "events": 341,
+    "methods": {
+      "Runtime.executionContextCreated": 2,
+      "Runtime.consoleAPICalled": 4,
+      "Page.frameStartedLoading": 1,
+      "Network.requestWillBeSent": 51,
+      "Network.webSocketFrameReceived": 16,
+      "Network.responseReceived": 43,
+      "Network.dataReceived": 86,
+      "Network.requestWillBeSentExtraInfo": 33,
+      "Network.loadingFinished": 43,
+      "Network.responseReceivedExtraInfo": 31,
+      "Network.loadingFailed": 13,
+      "Network.webSocketClosed": 1,
+      "Runtime.executionContextsCleared": 1,
+      "Page.frameNavigated": 1,
+      "Network.requestServedFromCache": 1,
+      "Page.domContentEventFired": 1,
+      "Network.webSocketCreated": 1,
+      "Network.webSocketWillSendHandshakeRequest": 1,
+      "Page.loadEventFired": 1,
+      "Page.frameStoppedLoading": 1,
+      "Network.webSocketHandshakeResponseReceived": 1,
+      "Network.webSocketFrameSent": 8
+    },
+    "httpStatuses": {
+      "200": 43
+    },
+    "mimeTypes": {
+      "application/json": 29,
+      "image/svg+xml": 2,
+      "text/html": 1,
+      "text/javascript": 10,
+      "text/css": 1
+    },
+    "requestUrls": [
+      {
+        "url": "http://127.0.0.1:8788/",
+        "method": "GET",
+        "type": "Document"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportBrowserDetails",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/remoteConnection/status",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/inventory",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/settings/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemInputConfiguration",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/previewAvailable",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/animationsAvailable",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemStatus",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applications",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applicationIcons",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-shared-texture/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.js,@deepseek-ai/dsh-client-ui-account-notifications/client.js,@deepseek-ai/dsh-client-script-realm/client.js,@deepseek-ai/dsh-client-script-realm-iframe/client.js,@deepseek-ai/dsh-cordis-client-runner/client.js,@deepseek-ai/dsh-client-ui-theme/client.js,@deepseek-ai/dsh-client-locale/client.js,@deepseek-ai/dsh-client-shortcuts/client.js,@deepseek-ai/dsh-client-ui-shortcuts/client.js,@deepseek-ai/dsh-client-ui-layout/client.js,@deepseek-ai/dsh-client-ui-responsive/client.js,@deepseek-ai/dsh-client-ui-react/client.js,@deepseek-ai/dsh-client-ui-slots/client.js,@deepseek-ai/dsh-client-ui-primitives/client.js,@deepseek-ai/dsh-client-ui-dockkit/client.js,@deepseek-ai/dsh-client-ui-renderer/client.js,@deepseek-ai/dsh-client-ui-session/client.js,@deepseek-ai/dsh-client-resources/client.js,@deepseek-ai/dsh-client-ui-sidebar/client.js,@deepseek-ai/dsh-client-ui-sidebar-right/client.js,@deepseek-ai/dsh-client-ui-sidebar-documentpreview/client.js,@deepseek-ai/dsh-client-ui-sidebar-terminal/client.js,@deepseek-ai/dsh-client-ui-sidebar-files/client.js,@deepseek-ai/dsh-client-ui-settings/client.js,@deepseek-ai/dsh-client-ui-settings-general/client.js,@deepseek-ai/dsh-client-ui-device-info/client.js,@deepseek-ai/dsh-client-ui-settings-models/client.js,@deepseek-ai/dsh-client-ui-conversation/client.js,@deepseek-ai/dsh-client-ui-approval/client.js,@deepseek-ai/dsh-message-quotes/client.js,@deepseek-ai/dsh-client-ui-chat/client.js,@deepseek-ai/dsh-client-ui-brand-official/client.js,@deepseek-ai/dsh-client-ui-attachment/client.js,@deepseek-ai/dsh-client-ui-file-drag/client.js,@deepseek-ai/dsh-client-ui-tool/client.js,@deepseek-ai/dsh-client-ui-cordis/client.js,@deepseek-ai/dsh-client-ui-action-cards/client.js,@deepseek-ai/dsh-client-ui-creation-recommendations/client.js,@deepseek-ai/dsh-client-ui-plugin-recommendations/client.js,@deepseek-ai/dsh-client-ui-workspace/client.js,@deepseek-ai/dsh-client-ui-directory-picker-browse/client.js,@deepseek-ai/dsh-client-ui-directory-picker-native/client.js,@deepseek-ai/dsh-client-ui-input-trigger/client.js,@deepseek-ai/dsh-client-ui-commands/client.js,@deepseek-ai/dsh-client-ui-skill/client.js,@deepseek-ai/dsh-client-ui-agent-team/client.js,@deepseek-ai/dsh-client-ui-subagent/client.js,@deepseek-ai/dsh-client-ui-reference/client.js,@deepseek-ai/dsh-client-ui-secret-mask/client.js,@deepseek-ai/dsh-client-ui-jobs/client.js,@deepseek-ai/dsh-client-ui-schedule/client.js,@deepseek-ai/dsh-client-ui-session-panel/client.js,@deepseek-ai/dsh-client-ui-goal/client.js&rev=2c638f0655e0",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-ui-message-feedback/client.js,@deepseek-ai/dsh-client-ui-model-selection/client.js,@deepseek-ai/dsh-client-ui-permission-presets/client.js,@deepseek-ai/dsh-client-ui-agent-preset/client.js,@deepseek-ai/dsh-client-ui-entry-customization/client.js,@deepseek-ai/dsh-client-ui-settings-session-log/client.js,@deepseek-ai/dsh-client-ui-settings-shell/client.js,@deepseek-ai/dsh-client-ui-settings-agent-loop/client.js,@deepseek-ai/dsh-client-ui-settings-subagent/client.js,@deepseek-ai/dsh-client-ui-settings-web-search/client.js,@deepseek-ai/dsh-client-ui-plan/client.js,@deepseek-ai/dsh-client-ui-user-questions/client.js,@deepseek-ai/dsh-api-gateway/client.js,@deepseek-ai/dsh-api-remote-access/client.js,@deepseek-ai/dsh-session-log-export/client.js,@deepseek-ai/dsh-host-directory-picker-auto/client.js,@deepseek-ai/dsh-api-job-controller/client.js,@deepseek-ai/dsh-api-terminal-controller/client.js,@deepseek-ai/dsh-api-workspace-files/client.js,@deepseek-ai/dsh-client-hmr/client.js,@deepseek-ai/dsh-client-file-upload/client.js,@deepseek-ai/dsh-api-remotes/client.js,@deepseek-ai/dsh-client-ui-session-status/client.js,@deepseek-ai/dsh-client-ui-plugin-manager/client.js,@deepseek-ai/dsh-client-ui-connector-account/client.js,@deepseek-ai/dsh-client-ui-deliverables/client.js,@deepseek-ai/dsh-client-ui-trajectory/client.js,@deepseek-ai/dsh-typert-registry/client.js,@deepseek-ai/dsh-client-connection/client.js,@deepseek-ai/dsh-device-hub/client.js,@deepseek-ai/dsh-client-product-analytics/client.js,@deepseek-ai/dsh-api-workspace-controller/client.js,@deepseek-ai/dsh-client-remote-connection/client.js,@deepseek-ai/dsh-deepseek-chat-import/client.js,@deepseek-ai/dsh-cua/client.js,@deepseek-ai/dsh-frame-forwarding/client.js,@deepseek-ai/dsh-app-cast/client.js,@deepseek-ai/dsh-cua-animations/client.js&rev=9bfdfcc7b958",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-modules/client.js&rev=e31fbad43e2f",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/assets/index-C_bn-9UN.js",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/assets/index-kOaPdgKf.css",
+        "method": "GET",
+        "type": "Stylesheet"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-jsx-runtime.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-dom.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-dom-client.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.react-virtual.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/plugins/@deepseek-ai/dsh-client-ui-react/client.rolldown-runtime.js?rev=bf3cd9ac384b",
+        "method": "GET",
+        "type": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/settings/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/inventory",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/credentials/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/favicon.svg",
+        "method": "GET",
+        "type": "Other"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/credentials/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportBrowserDetails",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/remoteConnection/status",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/inventory",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/web/listProviders",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/settings/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemInputConfiguration",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/previewAvailable",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/animationsAvailable",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemStatus",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applications",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applicationIcons",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportRecognition",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/credentials/describe",
+        "method": "POST",
+        "type": "Fetch"
+      },
+      {
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list",
+        "method": "POST",
+        "type": "Fetch"
+      }
+    ],
+    "loadingFailed": [
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/deviceHub/reportBrowserDetails"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/inventory"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/cuaAccess/animationsAvailable"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/pluginInventory/list"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/remoteConnection/status"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/settings/describe"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applications"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/cuaAccess/applicationIcons"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/cuaAccess/previewAvailable"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemInputConfiguration"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/cuaAccess/systemStatus"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/web/listProviders"
+      },
+      {
+        "errorText": "net::ERR_ABORTED",
+        "canceled": true,
+        "type": "Fetch",
+        "url": "http://127.0.0.1:8788/api/dynamicCordisRunner/syncInspectManifest"
+      }
+    ],
+    "loadingFailedNotCanceled": [],
+    "console": [
+      {
+        "type": "error",
+        "length": 3846,
+        "text": "Error: web boot: 4 required entries did not activate\n@deepseek-ai/dsh-client-ui-open-in-app: pending (waiting for services: sidebarRight, sidebarRightTabs, sessions)\n@deepseek-ai/dsh-client-ui-session (required): pending (waiting for service: sessions)\n@deepseek-ai/dsh-client-ui-sidebar (required): pending (waiting for service: uiWorkspace)\n@deepseek-ai/dsh-client-ui-sidebar-right: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/dsh-client-ui-sidebar-documentpreview: pending (waiting for service: sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-terminal: pending (waiting for services: sidebarRight, sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-files: pending (waiting for services: sidebarRightTabs, sidebarRight)\n@deepseek-ai/dsh-client-ui-conversation: pending (waiting for services: sessions, uiSession, uiSession.sessionStatus, uiWorkspace)\n@deepseek-ai/dsh-client-ui-approval: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/dsh-message-quotes: pending (waiting for services: sessions, uiConversation)\n@deepseek-ai/dsh-client-ui-chat (required): pending (waiting for services: sessions, uiWorkspace, uiSession, uiConversation, sidebarRight)\n@"
+      },
+      {
+        "type": "error",
+        "length": 2988,
+        "text": "[ui-cordis] reading the Cordis inventory failed: Error: gateway/internal: client api: dynamicCordisRunner/inventory failed: Failed to fetch\n    at Object.inventory (http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-shared-texture/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.js,@deepseek-ai/dsh-client-ui-account-notifications/client.js,@deepseek-ai/dsh-client-script-realm/client.js,@deepseek-ai/dsh-client-script-realm-iframe/client.js,@deepseek-ai/dsh-cordis-client-runner/client.js,@deepseek-ai/dsh-client-ui-theme/client.js,@deepseek-ai/dsh-client-locale/client.js,@deepseek-ai/dsh-client-shortcuts/client.js,@deepseek-ai/dsh-client-ui-shortcuts/client.js,@deepseek-ai/dsh-client-ui-layout/client.js,@deepseek-ai/dsh-client-ui-responsive/client.js,@deepseek-ai/dsh-client-ui-react/client.js,@deepseek-ai/dsh-client-ui-slots/client.js,@deepseek-ai/dsh-client-ui-primitives/client.js,@deepseek-ai/dsh-client-ui-dockkit/client.js,@deepseek-ai/dsh-client-ui-renderer/client.js,@deepseek-ai/dsh-client-ui-session/client.js,@deepseek-ai/"
+      },
+      {
+        "type": "error",
+        "length": 5834,
+        "text": "[cordis-client-runner] syncing inspect providers failed: Error: gateway/internal: client api: dynamicCordisRunner/syncInspectManifest failed: Failed to fetch\n    at Object.sync (http://127.0.0.1:8788/plugins/??@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-shared-texture/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.js,@deepseek-ai/dsh-client-ui-account-notifications/client.js,@deepseek-ai/dsh-client-script-realm/client.js,@deepseek-ai/dsh-client-script-realm-iframe/client.js,@deepseek-ai/dsh-cordis-client-runner/client.js,@deepseek-ai/dsh-client-ui-theme/client.js,@deepseek-ai/dsh-client-locale/client.js,@deepseek-ai/dsh-client-shortcuts/client.js,@deepseek-ai/dsh-client-ui-shortcuts/client.js,@deepseek-ai/dsh-client-ui-layout/client.js,@deepseek-ai/dsh-client-ui-responsive/client.js,@deepseek-ai/dsh-client-ui-react/client.js,@deepseek-ai/dsh-client-ui-slots/client.js,@deepseek-ai/dsh-client-ui-primitives/client.js,@deepseek-ai/dsh-client-ui-dockkit/client.js,@deepseek-ai/dsh-client-ui-renderer/client.js,@deepseek-ai/dsh-client-ui-session/client.js,"
+      },
+      {
+        "type": "error",
+        "length": 3846,
+        "text": "Error: web boot: 4 required entries did not activate\n@deepseek-ai/dsh-client-ui-directory-picker-native: pending (waiting for service: uiWorkspace)\n@deepseek-ai/dsh-client-ui-deliverables: pending (waiting for services: uiConversation, sidebarRightTabs, sidebarRight)\n@deepseek-ai/dsh-client-ui-open-in-app: pending (waiting for services: sidebarRight, sidebarRightTabs, sessions)\n@deepseek-ai/dsh-client-ui-session (required): pending (waiting for service: sessions)\n@deepseek-ai/dsh-client-ui-sidebar (required): pending (waiting for service: uiWorkspace)\n@deepseek-ai/dsh-client-ui-sidebar-right: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/dsh-client-ui-sidebar-documentpreview: pending (waiting for service: sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-terminal: pending (waiting for services: sidebarRight, sidebarRightTabs)\n@deepseek-ai/dsh-client-ui-sidebar-files: pending (waiting for services: sidebarRightTabs, sidebarRight)\n@deepseek-ai/dsh-client-ui-conversation: pending (waiting for services: sessions, uiSession, uiSession.sessionStatus, uiWorkspace)\n@deepseek-ai/dsh-client-ui-approval: pending (waiting for services: sessions, uiSession)\n@deepseek-ai/ds"
+      }
+    ],
+    "exceptions": [],
+    "logEntries": [],
+    "websockets": [
+      "ws://127.0.0.1:8788/api/remote.mux"
+    ],
+    "webSocketFramesReceived": 16,
+    "webSocketHandshake": [
+      101
+    ],
+    "probe": {
+      "href": "http://127.0.0.1:8788/",
+      "title": "DSH Local Build",
+      "readyState": "complete",
+      "viewport": {
+        "innerWidth": 412,
+        "innerHeight": 915,
+        "devicePixelRatio": 1,
+        "screenW": 412,
+        "screenH": 915
+      },
+      "platform": "Linux x86_64",
+      "rootChildren": 1,
+      "rootInnerTextHead": "HARNESS\nFailed to load plugins\nweb boot: 4 required entries did not activate\n@deepseek-ai/dsh-client-ui-directory-picker-native: pending (waiting for service: uiWorkspace)\n@deepseek-ai/dsh-client-ui-deliverables: pending (waiting for services: uiConversation, sidebarRightTabs, sidebarRight)\n@deepsee",
+      "dsh": {
+        "hasModuleLoader": true,
+        "hasBoot": true,
+        "hasBootReady": true,
+        "hasTransport": false,
+        "hasDesktopBoot": false
+      },
+      "horizontalOverflow": {
+        "docScrollWidth": 412,
+        "docClientWidth": 412,
+        "bodyScrollWidth": 412,
+        "innerWidth": 412,
+        "overflowElements": []
+      },
+      "css": {
+        "supportsCornerShape": false,
+        "supportsAutospace": false,
+        "supportsNesting": true,
+        "supportsNestingDescendant": true,
+        "supportsHas": true,
+        "supportsHasChild": true,
+        "supportsContainerQueries": true,
+        "supportsSubgrid": true,
+        "supportsDvh": true,
+        "supportsSvh": true,
+        "supportsBackdrop": true,
+        "supportsColorMix": true,
+        "supportsAnchorPositioning": false
+      },
+      "cssRendered": {
+        "ruleCount": 6,
+        "hasPositiveOutlineStyle": "solid",
+        "hasMatched": true,
+        "hasNegativeOutlineColor": "rgb(15, 17, 21)",
+        "hasNegativeNotApplied": true,
+        "nestingChildColor": "rgb(4, 5, 6)",
+        "nestingApplied": true,
+        "containerQueryChildColor": "rgb(10, 20, 30)",
+        "containerQueryApplied": true
+      },
+      "navigation": [
+        {
+          "name": "http://127.0.0.1:8788/",
+          "domContentLoaded": 2352,
+          "load": 3804,
+          "responseStatus": 200
+        }
+      ],
+      "resourceCount": 36,
+      "resourceTransferTotal": 486661
+    }
+  }
+}

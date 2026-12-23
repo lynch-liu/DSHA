@@ -1,0 +1,246 @@
+{
+  "href": "http://10.0.2.2:8787/index.html",
+  "title": "DSH Local Build",
+  "readyState": "complete",
+  "viewport": {
+    "innerWidth": 412,
+    "innerHeight": 915,
+    "devicePixelRatio": 2.625,
+    "screenW": 412,
+    "screenH": 915
+  },
+  "ua": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+  "platform": "Linux x86_64",
+  "languages": [
+    "en-US"
+  ],
+  "rootChildren": 1,
+  "rootInnerText": "HARNESS\nFailed to load plugins\nweb boot: window.__ModuleLoader__ bootstrap facade is missing",
+  "bodyInnerText": "HARNESS\nFailed to load plugins\nweb boot: window.__ModuleLoader__ bootstrap facade is missing",
+  "domSummary": [
+    {
+      "tag": "HTML",
+      "cls": "",
+      "w": 412,
+      "h": 915,
+      "text": "DSH Local Build\n    \n    \n  \n  \n    HARNESSFailed to load pluginsweb boot: windo"
+    },
+    {
+      "tag": "BODY",
+      "cls": "",
+      "w": 412,
+      "h": 915,
+      "text": "HARNESSFailed to load pluginsweb boot: window.__ModuleLoader__ bootstrap facade "
+    },
+    {
+      "tag": "DIV",
+      "cls": "",
+      "w": 412,
+      "h": 915,
+      "text": "HARNESSFailed to load pluginsweb boot: window.__ModuleLoader__ bootstrap facade "
+    },
+    {
+      "tag": "DIV",
+      "cls": "_boot_so0he_3",
+      "w": 412,
+      "h": 915,
+      "text": "HARNESSFailed to load pluginsweb boot: window.__ModuleLoader__ bootstrap facade "
+    },
+    {
+      "tag": "DIV",
+      "cls": "_card_so0he_24",
+      "w": 412,
+      "h": 106,
+      "text": "HARNESSFailed to load pluginsweb boot: window.__ModuleLoader__ bootstrap facade "
+    },
+    {
+      "tag": "DIV",
+      "cls": "_wordmark_so0he_31",
+      "w": 81,
+      "h": 24,
+      "text": "HARNESS"
+    },
+    {
+      "tag": "DIV",
+      "cls": "_failed_so0he_73",
+      "w": 412,
+      "h": 66,
+      "text": "Failed to load pluginsweb boot: window.__ModuleLoader__ bootstrap facade is miss"
+    },
+    {
+      "tag": "DIV",
+      "cls": "_failedTitle_so0he_80",
+      "w": 412,
+      "h": 22,
+      "text": "Failed to load plugins"
+    },
+    {
+      "tag": "DIV",
+      "cls": "_failedItem_so0he_87",
+      "w": 412,
+      "h": 36,
+      "text": "web boot: window.__ModuleLoader__ bootstrap facade is missing"
+    }
+  ],
+  "horizontalOverflow": {
+    "docScrollWidth": 412,
+    "docClientWidth": 412,
+    "bodyScrollWidth": 412,
+    "innerWidth": 412,
+    "overflowElements": []
+  },
+  "styles": [
+    {
+      "tag": "DIV",
+      "cls": "_boot_so0he_3",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "16px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgb(255, 255, 255)",
+      "rect": [
+        0,
+        0,
+        412,
+        915
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "_card_so0he_24",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "16px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        0,
+        405,
+        412,
+        106
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "_wordmark_so0he_31",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "16px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        166,
+        405,
+        81,
+        24
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "_failed_so0he_73",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "16px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        0,
+        445,
+        412,
+        66
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "_failedTitle_so0he_80",
+      "color": "rgb(15, 17, 21)",
+      "fontSize": "14px",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\"",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        0,
+        445,
+        412,
+        22
+      ]
+    },
+    {
+      "tag": "DIV",
+      "cls": "_failedItem_so0he_87",
+      "color": "rgb(97, 102, 107)",
+      "fontSize": "12px",
+      "fontFamily": "\"SF Mono\", \"JetBrains Mono\", \"Fira Code\", Consolas, \"Liberat",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": [
+        0,
+        475,
+        412,
+        36
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "http://10.0.2.2:8787/assets/index-C_bn-9UN.js",
+      "initiatorType": "script",
+      "duration": 0,
+      "transferSize": 0,
+      "encodedBodySize": 459464,
+      "decodedBodySize": 459464
+    },
+    {
+      "name": "http://10.0.2.2:8787/assets/index-kOaPdgKf.css",
+      "initiatorType": "link",
+      "duration": 0,
+      "transferSize": 0,
+      "encodedBodySize": 4119,
+      "decodedBodySize": 4119
+    },
+    {
+      "name": "http://10.0.2.2:8787/favicon.svg",
+      "initiatorType": "other",
+      "duration": 12,
+      "transferSize": 0,
+      "encodedBodySize": 3634,
+      "decodedBodySize": 3634
+    }
+  ],
+  "nav": [
+    {
+      "name": "http://10.0.2.2:8787/index.html",
+      "domContentLoaded": 81,
+      "load": 83,
+      "responseStatus": 200
+    }
+  ],
+  "dsh": {
+    "hasModuleLoader": false,
+    "hasBoot": false,
+    "hasBootReady": false,
+    "hasTransport": false,
+    "hasDesktopBoot": false
+  },
+  "localKeys": [],
+  "css": {
+    "supportsCornerShape": false,
+    "supportsAutospace": false,
+    "supportsNesting": true,
+    "supportsNestingDescendant": true,
+    "supportsHas": true,
+    "supportsHasChild": true,
+    "supportsContainerQueries": true,
+    "supportsSubgrid": true,
+    "supportsDvh": true,
+    "supportsSvh": true,
+    "supportsBackdrop": true,
+    "supportsColorMix": true,
+    "supportsAnchorPositioning": false
+  },
+  "cssRendered": {
+    "ruleCount": 6,
+    "hasPositiveOutlineStyle": "solid",
+    "hasMatched": true,
+    "hasNegativeOutlineColor": "rgb(15, 17, 21)",
+    "hasNegativeNotApplied": true,
+    "nestingChildColor": "rgb(4, 5, 6)",
+    "nestingApplied": true,
+    "containerQueryChildColor": "rgb(10, 20, 30)",
+    "containerQueryApplied": true
+  }
+}
