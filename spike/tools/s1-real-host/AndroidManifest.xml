@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  s1-real-host — WebView host for the S-1 real-first-screen run.
+
+  Cleartext policy follows the t17 transport contract
+  (repo/spike/evidence/R4-RUNNER/TRANSPORT.md):
+    - base-config cleartextTrafficPermitted=false (production posture)
+    - only the loopback domain 127.0.0.1 is exempted, so the engine URL
+      http://127.0.0.1:<port> works without weakening any other domain
+  No global usesCleartextTraffic="true"; no cleartext for non-loopback hosts.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.dsh.s1real">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:label="S1 Real Host"
+        android:hardwareAccelerated="true"
+        android:networkSecurityConfig="@xml/network_security_config">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboard|keyboardHidden|navigation"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
