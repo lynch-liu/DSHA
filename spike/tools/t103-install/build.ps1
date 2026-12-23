@@ -18,6 +18,7 @@ param(
     [string]$NdkHome = 'C:\Android\ndk\android-ndk-r30',
     [string]$NativeApi = '26',
     [string]$Package = 'com.dsh.t103',
+    [switch]$Arm64Only,
     [string]$EngineZip = (Join-Path $PSScriptRoot '..\..\..\out\t10\zip\engine.zip')
 )
 $ErrorActionPreference = 'Continue'
