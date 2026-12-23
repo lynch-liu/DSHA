@@ -1,248 +1,247 @@
 # EMU-1 · 本机能用的安卓运行环境 · Evidence
 
-> **状态：🔶 条件性结论 —— 路径①（x86_64 模拟器）判定「沙箱内 NoGo / 沙箱外大概率 Go」，唯一受阻点已定位并给出解除条件与一键验证脚本；路径②（arm64 宿主跑 arm64 镜像）NoGo（确定，无需再测）；路径③（远程/外接 adb）当前 NoGo（无可连设备）。**
-> 执行人：native1（构建机 / 原生线）· 执行时间 2026-12-22 23:50 → 2026-12-23 00:35（Asia/Shanghai，+08:00）
-> 对应卡片：`EMU-1`（共享任务 t1 · attempt 2）· 关联看板 R4 / S-1 / S-2 / T001-X64
-> **诚实声明**：`sys.boot_completed`、boot 耗时、adb 可见性、GPU 渲染模式 **均未实测**（模拟器进程在本沙箱内无法启动，见 §4.3）。本文不写任何"已通过"的启动结论；已实测项与未实测项在 §5 分列。
+> **状态：✅ Go（功能口径，真实非沙箱冷启动已闭合）—— x86_64 Android 15（API 35）模拟器在 2026-12-23 07:58:37 +08 冷启动，`sys.boot_completed=1` 于 07:59:46 观测到（+69 s）；adb 可见 `emulator-5554`；`emulator -accel-check` 报 `WHPX(10.0.22622) is installed and usable.`。**
+> **口径限制：CPU 由 WHPX 加速；图形是软件渲染（`-gpu auto` 实际落到 GLES SwiftShader / Vulkan Lavapipe），不是硬件 GPU 通过，也没有测 `-gpu host`。因此只支持功能口径（S-1-EMU / S-2-EMU 可按模拟器口径开工），性能/体积数据、arm64 ABI 运行期、国产 ROM 保活、多档体积内存不能由它替代。**
+> 执行人：native1（构建机 / 原生线）· 第一版实测 2026-12-22 23:50 → 2026-12-23 00:35；第二波重建与冷启动 2026-12-23 07:51 → 08:03（均为 Asia/Shanghai）· 共享任务 `t1`（attempt 1，attempt_id `bb8e76c9-bfcc-49dd-ae5d-202b19bb7a6e`）
+> 对应卡片：`EMU-1`（收口）· 关联看板 R4 / S-1 / S-2 / T001-X64
 
 ---
 
 ## 0. 结论摘要（三条路径）
 
-| # | 路径 | 判定 | 关键事实（实测） |
+| # | 路径 | 判定 | 关键事实（以本机实测为准） |
 |---|---|---|---|
-| 1 | **x86_64 Android 模拟器** | 🔶 **沙箱内 NoGo / 沙箱外条件性 Go** | WHPX 可用（`WHvCreatePartition` 成功）；`emulator 37.1.12 (build_id 17269585)` 已装；`system-images;android-35;google_apis;x86_64`（1658 MB）已下载并解包；AVD `dsh_x86_64` **创建成功**；`emulator -accel-check` 三连败于**无法打开自建临时目录**（access denied），根因是 **DSH 文件沙箱（workspace-write）**，不是虚拟化缺失。 |
-| 2 | **Windows-on-ARM 路线 / arm64 guest** | ⛔ **NoGo（确定）** | 宿主架构 `AMD64`（`PROCESSOR_ARCHITECTURE=AMD64`，i7-10700KF），非 Windows on ARM；Google 的 arm64 guest 支持只在 WoA 宿主（发行包 `emulator_windows_aarch64-17269585.zip`）+ Arm64 Hyper-V 上。**⇒ 本机模拟器跑不了 arm64-v8a 二进制，因此不能直接承载 T001 产出的 arm64 `libnode.so`。** |
-| 3 | **远程 / 外接 adb** | ⛔ **当前 NoGo（无可连设备）** | `Get-PnpDevice -PresentOnly` 无 ADB Interface / Android 设备；`adb kill-server && start-server && devices -l` → `List of devices attached`（空）；adb 链路本身正常（daemon 起在 `127.0.0.1:5037`）；本机 WLAN `192.168.31.113/24`，对 `/24` 全段扫 5555 无一应答。 |
+| 1 | **x86_64 Android 模拟器（WHPX）** | ✅ **Go（功能口径）** | 重建后冷启动成功：`accel-check` exit 0、WHPX usable；新 AVD 首次冷启动 +69 s 见 `sys.boot_completed=1`；`adb devices -l` 为 `emulator-5554 device ...`；Android 15 / API 35，1080×2400 @420 dpi，系统 WebView `124.0.6367.219`。GPU 为软件渲染 SwiftShader/Lavapipe，不是 host GPU。 |
+| 2 | **原生 arm64 guest / Windows-on-ARM 路线** | ⛔ **NoGo（确定）** | 宿主是 `AMD64`（i7-10700KF），不是 Windows on ARM；不可能在本机开原生 arm64 Windows 模拟器 guest。本次 x86_64 guest 的 `ro.product.cpu.abilist` 实测为 `x86_64,arm64-v8a`，只说明镜像暴露了 ARM 翻译兼容列表；本卡没有验证翻译层能否运行 arm64 libnode。**模拟器不能替代真机 arm64 ABI 运行期结论。** |
+| 3 | **远程 / 外接 adb** | ⛔ **无外部真机（与本次模拟器无关）** | 第一波实测无 USB ADB 设备、`/24` 无 5555 在线设备；本次未重新扫网。本次新增的在线设备仅是本机模拟器 `emulator-5554`，不是真机。 |
 
-**本次推翻 / 修正的看板前提（3 条，重要）**
+**必须随结论保留的三项替代边界（R4 仍不关闭）**
 
-1. ❌「BIOS VT-x 关闭」→ ✅ **VT-x 实际在用**：`HypervisorPresent=True` + `hypervisorlaunchtype=Auto` + WSL2/`vEthernet (WSL)` 运行中 + WHPX API 实测可用。WMI 的 `VirtualizationFirmwareEnabled=False / SLAT=False` 是「已被 hypervisor 占用」时的典型**假阴性**。
-2. ❌「无 WHPX API（`Get-WindowsOptionalFeature HypervisorPlatform` 报 0xc0040009）」→ ✅ 该错误码是**沙箱内 DISM 不可用**，不是功能缺失；`WinHvPlatform.dll` 在位且 `WHvCreatePartition` 返回有效句柄。
-3. ❌「dl.google.com 走 TLS 失败，需找镜像」→ ✅ **是沙箱内 schannel 的问题**（连 `www.baidu.com` 都失败、报 `SEC_E_NO_CREDENTIALS`）。用 Python（OpenSSL）直连 `dl.google.com` **TLSv1.3 握手成功**，实测 ~11 MB/s 下载了 1.66 GB 镜像，无需镜像/代理。
+- **arm64 ABI 运行期**：本次可用镜像是 x86_64；`abilist` 含 `arm64-v8a` 不等于已实测 arm64 bionic 运行期。T001 的 arm64 `libnode.so` 不能在 x86_64 模拟器上当作原生 ABI 验收；S-2 模拟器口径走 T001-X64 第二 ABI，真机 arm64 运行期仍需 ≥1 台 arm64 真机。
+- **国产 ROM 保活 / 后台限制**：google_apis AOSP/GMS 镜像不含国产 ROM 的厂商省电、自启、后台冻结策略，S-5 必须真机。
+- **多档体积 / 内存**：模拟器是固定虚拟硬件与虚拟存储，不能代表真机档位的存储、RAM、性能，S-6 及性能类数据必须真机。
 
 ---
 
 ## 1. 目的
 
 回答：**R4「无安卓运行环境」能否在本机关闭？** 具体三问 ——
-1. x86_64 模拟器能否装起来、`-accel-check` 结果、能否 `sys.boot_completed=1`、adb 是否可见、是否只能软件渲染；
-2. 本机能否跑 arm64 镜像（决定"能否直接用模拟器跑 T001 的 arm64 libnode"，即 S-2 与 T001-X64 的路线选择）；
+1. x86_64 模拟器能否装起来、`-accel-check` 结果、能否 `sys.boot_completed=1`、adb 是否可见、实际 GPU 渲染模式；
+2. 本机能否跑原生 arm64 guest（决定能否直接用模拟器跑 T001 的 arm64 libnode，即 S-2 与 T001-X64 的路线选择）；
 3. 有没有可连的实体/网络设备（USB adb / 无线调试 5555）。
 
 ---
 
-## 2. 环境（2026-12-22 深夜实测）
+## 2. 环境与重建后的真实工具链
 
-### 2.1 宿主
+### 2.1 宿主（第一波实测，未变）
 
 | 项 | 实测值 |
 |---|---|
-| OS | Windows 11 家庭版 中国单语言 (`MUILanguage=zh-CN`) `10.0.22622` / **Build 22622** / 64-bit |
-| CPU | `Intel(R) Core(TM) i7-10700KF CPU @ 3.80GHz`（`Manufacturer=GenuineIntel`），20 逻辑处理器；`NumberOfCores` 见 WMI |
-| 内存 / 磁盘 | 31.88 GB（可见 32634 MB）；C: 空闲 **451 GB**；F: 空闲 **294 GB** |
-| GPU | `NVIDIA GeForce GTX 1080`（驱动 32.0.15.8195，2026-10-25）+ `GameViewer Virtual Display Adapter`（虚拟显示，注意可能干扰枚举） |
-| 机型 | ASUS System Product Name（自组机）；BIOS 1202（2020-03 发布，2024-11 更新） |
+| OS | Windows 11 家庭版 中国单语言 `10.0.22622` / Build 22622 / 64-bit |
+| CPU | `Intel(R) Core(TM) i7-10700KF CPU @ 3.80GHz`，20 逻辑处理器 |
+| 内存 / 磁盘 | 31.88 GB（可见 32634 MB）；第一波 C: 空闲 451 GB |
+| GPU | `NVIDIA GeForce GTX 1080` + `GameViewer Virtual Display Adapter`；本次 emulator 日志探测到 host GPU `vendor id 10de device id 0x1b80` |
 | 宿主架构 | **AMD64**（非 ARM64） |
+| 虚拟化 | `HypervisorPresent=True`、`hypervisorlaunchtype=Auto`、WSL2 在跑；第一波 `WHvCreatePartition()` 直测 rc 0；本次 `emulator -accel-check` 实测 WHPX usable（见 §4.3） |
 
-### 2.2 虚拟化实测值（EMU-1 核心证据）
+### 2.2 第一波到第二波：失实记录修正与重建过程
 
-| 探测 | 方式 | 实测结果 |
-|---|---|---|
-| BIOS 虚拟化标志 | `Get-CimInstance Win32_Processor` | `VirtualizationFirmwareEnabled=False`、`SecondLevelAddressTranslationExtensions=False`、`VMMonitorModeExtensions=False` |
-| 是否已在 hypervisor 下 | `Win32_ComputerSystem.HypervisorPresent` | **True** |
-| 虚拟机监控启动类型 | `bcdedit /enum {current}`（实测可读） | **`hypervisorlaunchtype  Auto`** |
-| hypervisor 相关服务 | `Get-Service` | `hvhost` Running、`vmcompute` Running、`LxssManager` Running、`WslService` Running、`MDCoreSvc` Running、`vmms` Stopped、`HNS` Running |
-| 已存在的虚拟机网络 | `Get-NetIPAddress` | **`vEthernet (WSL) 172.21.48.1/20`** ⇒ WSL2 正在用 Hyper-V 隔离 |
-| WHPX 组件 | 文件存在性 | `WinHvPlatform.dll` True、`WinHvEmulation.dll` True、`vmcompute.exe` True、`hvservice.sys` True |
-| **WHPX 运行时直测** | Python ctypes 调 `WinHvPlatform.dll` | `WHvGetCapability(HypervisorPresent)` → **1**；`MaximumVpCount` → **767**；**`WHvCreatePartition()` → rc 0x0 + 有效句柄** |
-| 「无 WHPX API」原判断 | `Get-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform` | 报 **0xc0040009**（`STATUS_...`）——**沙箱内 DISM 不可用的假象**（`bcdedit` 同参数却成功），不作为功能缺失依据 |
+> **修正**：第一版 README 与看板曾写 emulator / system image / AVD「已就位」「均已到位」，那是 **2026-12-23 00:35 时的历史状态**。第二波开工时工作区运行环境产物已丢失：`tools\asdk` 只剩 `emulator\`（不完整的 37.1.12）与 `dl\` 两个 zip，`system-images\` 目录不存在，`C:\Users\ishan\.android\avd` 与 `tools\avd` 都没有 `dsh_x86_64`。因此第一版结论只能算历史诊断，**不能沿用为运行环境就绪**；以下全部是第二波重新实测、重建后的事实。
 
-> 判读：`VirtualizationFirmwareEnabled=False` 与 `HypervisorPresent=True` 同时出现时，前者不可信（SMT/已运行 hypervisor 场景的已知假阴性）。**本机 hypervisor 在跑且 WHPX 可用**，x86_64 模拟器加速的前置条件成立。
+1. **本地系统镜像重建（未重新下载）**
+   - 输入：`C:\LOCAL\DSHA\tools\asdk\dl\x86_64-35_r09.zip`，**1,738,815,903 B**，mtime 2026-12-23 00:24:06；全程保留未删未改。
+   - 解包：`tar.exe -xf <zip> -C C:\LOCAL\DSHA\tools\asdk\system-images\android-35\google_apis`，exit 0，耗时 13.9 s；zip 根目录是 `x86_64\`，落到 `...\google_apis\x86_64\`。
+   - 核对 `source.properties`（357 B）：`Pkg.Desc=System Image x86_64 with Google APIs.`、`Pkg.Revision=9`、`Pkg.Dependencies=emulator#33.1.24`、`AndroidVersion.ApiLevel=35`、`AndroidVersion.ExtensionLevel=13`、`AndroidVersion.IsBaseSdk=true`、`SystemImage.Abi=x86_64`、`SystemImage.TagId=google_apis`、`SystemImage.TagDisplay=Google APIs`、`SystemImage.GpuSupport=true`、`Addon.VendorId=google`。
+   - 解包文件真实大小：`system.img` 3,576,692,736 B、`vendor.img` 116,391,936 B、`kernel-ranchu` 20,374,528 B、`NOTICE.txt` 20,115,976 B、`encryptionkey.img` 18,874,368 B、`ramdisk.img` 2,154,591 B 等。原 zip 内**不带 `package.xml`**；离线解包包必须补本地元数据。本次手写 `package.xml` 最初误用单数 `<abi>`，`avdmanager` 读出的 ABI 列表为空；用 `javap` 核对 `SysImgDetailsType` 后改为复数 `<abis>x86_64</abis>`，才被识别为合法本地系统镜像。该文件是本地推断元数据，不是 Google 原包签名内容。
+2. **emulator：本地 zip 不完整 → 换 Google 官方完整稳定包**
+   - 检查发现 `dl\emulator_windows_x64-17269585.zip`（105,302,575 B）只是约 104 项的增量/局部包，缺少 `hardware-properties.ini` 与大量运行库，不能单独作为完整模拟器；原 zip 保留在 `dl\`。
+   - 从 `https://dl.google.com/android/repository/emulator-windows_x64-16970787.zip` 下载官方完整稳定包到 `%TEMP%\emu1_emulator_fix\`：**456,613,348 B，SHA-1 `7599293267e61ce67423f87848ff8219da09258b`**，与 Google `repository2-3.xml` 的 stable 记录一致（revision 37.3.10，build 16970787）。
+   - 解包校验后替换：旧的不完整预览版 37.1.12 移到 `C:\LOCAL\DSHA\tools\asdk.backup\emulator.partial-37.1.12`；`tools\asdk\emulator\` 现为官方 **37.3.10.0 (build_id 16970787)**，`source.properties`：`Pkg.UserSrc=false`、`Pkg.Revision=37.3.10`、`Pkg.Path=emulator`、`Pkg.BuildId=16970787`；带 `lib\hardware-properties.ini`（31,499 B）。最终目录 387 个文件、1,130,061,073 B（含本地生成的 `package.xml`）。`emulator.exe -version` 实测 37.3.10.0。
+3. **补齐 SDK root 的 `platform-tools` 校验**
+   - `emulator.exe` 要求 SDK root 下存在 `platform-tools\`；workspace `tools\asdk` 原本没有，即使 pin 了 `ANDROID_SDK_ROOT` 仍报 `platform-tools subdirectory is missing ... does not seem to be valid` → `Broken AVD system path`。
+   - 新建目录联接 `C:\LOCAL\DSHA\tools\asdk\platform-tools` → `C:\Users\ishan\AppData\Local\Android\Sdk\platform-tools`（LinkType Junction，目标已有 `adb.exe`）。不复制、不修改用户原 SDK；这是本机持久依赖，若只拷贝 `tools\asdk` 到别机需重建该 junction 或安装 platform-tools。
+4. **AVD 重新创建成功**
+   - 工作区 `cmdline-tools\latest` 是用户 SDK 的副本，`avdmanager.bat` 由自身位置推导 SDK root，可解析 `-k "system-images;android-35;google_apis;x86_64"`，无需改用户 SDK 的镜像目录。
+   - 环境：`JAVA_HOME=C:\Users\ishan\tools\jdk21\jdk-21.0.13.1+2`，`ANDROID_SDK_ROOT=ANDROID_HOME=C:\LOCAL\DSHA\tools\asdk`。
+   - 命令：`avdmanager.bat create avd -n dsh_x86_64 -k "system-images;android-35;google_apis;x86_64" -d pixel_6 -c 512M --force`，exit 0。
+   - 产物：`C:\Users\ishan\.android\avd\dsh_x86_64.ini`（117 B）、`C:\Users\ishan\.android\avd\dsh_x86_64.avd\config.ini`（3,586 B，创后）、`sdcard.img`（536,870,912 B，按配置分配，不全是物理占用）。`avdmanager list avd` 实测：Name `dsh_x86_64`、Device `pixel_6`（Google）、Based on Android 15.0 ("VanillaIceCream")、Tag/ABI `google_apis/x86_64`、Sdcard 512M。
+   - `config.ini` 关键值：`abi.type=x86_64`、`hw.cpu.arch=x86_64`、`hw.cpu.ncore=4`、`hw.ramSize=2G`、`vm.heapSize=228M`、`hw.lcd.width=1080`、`hw.lcd.height=2400`、`hw.lcd.density=420`、`hw.keyboard=no`、`hw.mainKeys=no`、`hw.gpu.enabled=no`、`hw.gpu.mode=auto`、`hw.gltransport=pipe`、`disk.dataPartition.size=10G`、`hw.device.name=pixel_6`、`image.sysdir.1=system-images\android-35\google_apis\x86_64\`、`tag.id=google_apis`、`target=android-35`、`PlayStore.enabled=no`。
+5. **`emu1_boot.ps1` 非沙箱实测中修掉的脚本问题（最终脚本 13,454 B，PowerShell AST 解析 0 错误）**
+   - DSH 注入大小写重复的代理环境变量（`NO_PROXY` 与 `no_proxy` 等），Windows PowerShell 5.1 `Start-Process` 构造大小写不敏感字典时抛 `Item has already been added`。脚本在 PS<6 时仅从当前子进程移除小写重复项，保留大写值。
+   - 显式把当前进程 `ANDROID_SDK_ROOT` / `ANDROID_HOME` pin 到 `-SdkRoot`（本机即 `tools\asdk`）；脚本仍单独使用用户 SDK 的 `adb.exe`。
+   - 初版截图用 PowerShell 原生 stdout 重定向 `adb exec-out screencap -p > screen.png`，PS5.1 把二进制当文本解码，产物不是合法 PNG。已改为 guest 上 `screencap -p /sdcard/emu1-screen.png` 后 `adb pull`，本次截图已重采为真正可解码的 1080×2400 PNG；最终脚本用独立临时目录 `-SkipStart` 冒烟验证能取到有效 PNG。
+   - 判定输出改为从 emulator 日志识别实际 GLES renderer；检测到 SwiftShader 时明确打印 `Go (functional) ... GPU is SOFTWARE rendering`，不再把 WHPX CPU 加速误写成 GPU 加速。实测原始证据文件仍保留首次成功冷启动的值，未被冒烟重跑覆盖。
 
-### 2.3 工具链现状
+### 2.3 工具链最终状态（本机实测）
 
-| 组件 | 实测 |
+| 组件 | 实测状态 |
 |---|---|
-| Android SDK（原始） | `C:\Users\ishan\AppData\Local\Android\Sdk`：build-tools 37.0.0 / platforms android-37.2 / platform-tools（**adb 1.0.41，Version 37.0.3-16887417**）/ cmdline-tools\latest / ndk(android-ndk-r30) / licenses。**原本无 `emulator` 目录、无 `system-images`** |
-| emulator（本卡新增） | **37.1.12 (build_id 17269585)**，解包到 `C:\LOCAL\DSHA\tools\asdk\emulator\`（105,302,575 B 的 zip，21 s 下完）与 `C:\LOCAL\DSHA\tools\aroot\sdk\emulator\` |
-| system-images（本卡新增） | `system-images;android-35;google_apis;x86_64`：`x86_64-35_r09.zip` **1,658 MB**，~11 MB/s，解包 19 s（bsdtar）→ `C:\LOCAL\DSHA\tools\asdk\system-images\android-35\google_apis\x86_64\`（`abi.type=x86_64`、`system-image.tag=google_apis`、2048 MB） |
-| AVD（本卡新增） | **`dsh_x86_64` 创建成功**，位于 `C:\Users\ishan\.android\avd\`（dsk+ini 各 12 MB 稀疏文件）；另有历史 `dsh_spike_x86_64`（前次 attempt 遗留） |
-| JDK（`PATH` 里没有） | `C:\Users\ishan\tools\jdk21\jdk-21.0.13.1+2`（Temurin 21.0.13 LTS）——`sdkmanager/avdmanager` 需显式设 `JAVA_HOME`（全盘首次搜索 `java.exe` 无果，因为不在 PATH，只在 `tools\jdk21` 与 Android Studio 目录下） |
-| Python | **`C:\Users\ishan\AppData\Local\Programs\Python\Python312\python.exe` 3.12.10（MSC v.1943, AMD64）**；`C:\Users\ishan\AppData\Local\Microsoft\WindowsApps\python.exe` 是 Store stub（**无任何输出，勿用**，脚本里必须写绝对路径） |
-| Node / pnpm / NDK r30 / CMake 3.22.1 | 见 §0 之前的 T001 记录（本卡未复测，不在范围） |
-| 网络出网 | 普通 TCP 出网正常（`Test-NetConnection dl.google.com:443` TcpTestSucceeded=True）；系统代理 `ProxyEnable=1, ProxyServer=127.0.0.1:15715`（winhttp 为 Direct） |
+| workspace SDK root | `C:\LOCAL\DSHA\tools\asdk`：`.sdk\`、`cmdline-tools\latest\`、`dl\`、`emulator\`、`licenses\`、`platform-tools`（Junction）、`system-images\`、`.knownPackages` |
+| bootloader/加速 | 官方 emulator 37.3.10.0，WHPX 10.0.22622 usable；QEMU 参数含 `-cpu android64 -enable-whpx -smp cores=4 -m 2560 -lcd-density 420` |
+| 系统镜像 | `system-images;android-35;google_apis;x86_64`，本地重建，`Pkg.Revision=9`，source.properties 见 §2.2 |
+| AVD | `dsh_x86_64`，路径 `C:\Users\ishan\.android\avd\dsh_x86_64.avd`，Pixel 6 设备模板，API 35 x86_64 google_apis，cold data |
+| adb | `C:\Users\ishan\AppData\Local\Android\Sdk\platform-tools\adb.exe`（也可经 junction 访问），server 在线，设备 `emulator-5554` |
+| 本地缓存 | `dl\` 两个原 zip 保持原样；官方完整 emulator zip 缓存于 `%TEMP%\emu1_emulator_fix\`；旧不完整 emulator 备份于 `tools\asdk.backup\` |
 
 ---
 
-## 3. 执行命令（索引）
+## 3. 复现命令
 
 ```powershell
-# 3.1 虚拟化 / OS 事实
-Get-CimInstance Win32_ComputerSystem | Select HypervisorPresent
-Get-CimInstance Win32_Processor | Select VirtualizationFirmwareEnabled,SecondLevelAddressTranslationExtensions
-& C:\WINDOWS\System32\bcdedit.exe /enum {current}          # hypervisorlaunchtype Auto
-Get-Service hvhost,vmcompute,LxssManager,WslService,MDCoreSvc,vmms,HNS
+# 3.1 系统镜像从本地 zip 重建（已执行，exit 0，13.9 s）
+New-Item -ItemType Directory -Force -Path 'C:\LOCAL\DSHA\tools\asdk\system-images\android-35\google_apis' | Out-Null
+tar.exe -xf 'C:\LOCAL\DSHA\tools\asdk\dl\x86_64-35_r09.zip' -C 'C:\LOCAL\DSHA\tools\asdk\system-images\android-35\google_apis'
+Get-Content 'C:\LOCAL\DSHA\tools\asdk\system-images\android-35\google_apis\x86_64\source.properties'
 
-# 3.2 WHPX 直测（ctypes，见 §4.1 原始输出）
-& <python312> $env:TEMP\p1.py      # WHvGetCapability + WHvCreatePartition + TLS 探测
+# 3.2 AVD（已重建；cmdline-tools 为 workspace 副本，以自身位置推导 SDK root）
+$env:JAVA_HOME = 'C:\Users\ishan\tools\jdk21\jdk-21.0.13.1+2'
+$env:ANDROID_SDK_ROOT = 'C:\LOCAL\DSHA\tools\asdk'
+$env:ANDROID_HOME     = 'C:\LOCAL\DSHA\tools\asdk'
+& 'C:\LOCAL\DSHA\tools\asdk\cmdline-tools\latest\bin\avdmanager.bat' create avd -n dsh_x86_64 `
+    -k 'system-images;android-35;google_apis;x86_64' -d pixel_6 -c 512M --force
 
-# 3.3 下载通道分层（schannel vs OpenSSL）
-curl.exe -sS -I https://dl.google.com/android/repository/...   # SEC_E_NO_CREDENTIALS
-& <python312> -c "import ssl,socket; ...握手测试..."            # TLSv1.3 OK
+# 3.3 本次真实冷启动实测（非沙箱会话，exit 0，总 wall 71 s；脚本默认 -gpu auto、-no-window）
+powershell -NoProfile -ExecutionPolicy Bypass -File 'C:\LOCAL\DSHA\repo\spike\evidence\EMU-1\emu1_boot.ps1' -BootTimeoutSec 420
 
-# 3.4 取包 + 解包（Python urllib + 系统 tar.exe）
-& <python312> $env:TEMP\dl_emu.py  <URL> <dest>
-tar.exe -xf C:\LOCAL\DSHA\tools\asdk\dl\x86_64-35_r09.zip -C C:\LOCAL\DSHA\tools\asdk
-
-# 3.5 sdkmanager / avdmanager（需先设 JAVA_HOME）
-$env:JAVA_HOME="C:\Users\ishan\tools\jdk21\jdk-21.0.13.1+2"; $env:Path="$env:JAVA_HOME\bin;$env:Path"
-& "$Sdk\cmdline-tools\latest\bin\avdmanager.bat" list target
-& "$Sdk\cmdline-tools\latest\bin\avdmanager.bat" create avd -n dsh_x86_64 -k "system-images;android-35;google_apis;x86_64" -d pixel_6 -c 80M -p 512M --force
-
-# 3.6 模拟器（三次尝试，均败于临时目录）
-& C:\LOCAL\DSHA\tools\asdk\emulator\emulator.exe -accel-check
-& C:\LOCAL\DSHA\tools\asdk\emulator\emulator.exe -accel-check        # ANDROID_TMP/AUTH/LOGS/AVD/SDK_HOME -> workspace
-$env:ANDROID_TMP="C:\LOCAL\DSHA\tools\emutmp"                        # owner-only DACL 后再试
-
-# 3.7 路径③：adb / USB / 局域网
-Get-PnpDevice -PresentOnly | Where FriendlyName -match 'ADB|Android|USB'
-& $Sdk\platform-tools\adb.exe kill-server; & ...adb.exe start-server; & ...adb.exe devices -l
-# /24 端口 5555 并发扫描（Python socket，见 §4.6）
+# 3.4 下游直接使用正在运行的模拟器
+$adb = 'C:\Users\ishan\AppData\Local\Android\Sdk\platform-tools\adb.exe'
+& $adb devices -l
+& $adb -s emulator-5554 shell getprop sys.boot_completed
 ```
+
+> 脚本现在会保留模拟器运行（本次复测后 `emulator` PID 35528、`qemu-system-x86_64-headless` PID 34972 仍存活，adb 串口 `emulator-5554`，console/adb 端口 5554/5555）。若要重新做一次从零冷启动，请先 `-Shutdown` 或 `adb -s emulator-5554 emu kill`，并注意重跑会覆盖同目录原始证据。`-Gpu host`、显式 `-Gpu swiftshader_indirect`、温启动/快照启动本卡未测，不引用为结果。
 
 ---
 
-## 4. 原始输出（逐段摘录，未加工）
+## 4. 原始输出（本次成功实测，未加工）
 
-### 4.1 WHPX 直测（决定性）
+### 4.1 虚拟化 / 宿主依据（第一波直测，本次 accelerator 确认）
 
-```
-WHvGetCapability code=0 (HypervisorPresent) ret=1 written=4 val=1
-WHvGetCapability code=1 (MaximumVpCount) ret=1 written=8 val=767
-WHvGetCapability code=9 (ProcessorFeatures) ret=-2143878400 written=0
-WHvCreatePartition rc=0x0 part=0x664
-open \\.\WHvGlobalController rc 0 gle 2
-Get-CimInstance Win32_OptionalFeature HypervisorPlatform -> no rows
-Win32_ComputerSystem : Name=SHANGCANPC Manufacturer=ASUSTeK COMPUTER INC. Model=System Product Name TotalPhysicalMemory=34220462080
-Win32_Processor      : Name=Intel(R) Core(TM) i7-10700KF CPU @ 3.80GHz Manufacturer=GenuineIntel Architecture=9
-services             : Hyper-V Host Compute Service=Running; Hyper-V VM Marp...=Running; LxssManager=Running; WslService=Running; vmms=Stopped
-vEthernet (WSL) : 172.21.48.1/20
-TLS OK TLSv1.3 dl.google.com:443 (www.googleapis.com)
-TLS OK TLSv1.2 www.baidu.com:443
-TLS OK TLSv1.3 github.com:443
-TLS OK TLSv1.3 mirrors.tuna.tsinghua.edu.cn:443
-TLS OK TLSv1.2 services.gradle.org:443
-TLS FAIL proxy.golang.org:443 timed out
-TLS FAIL dl.google.cn:443 getaddrinfo failed
+- 第一波 `WinHvPlatform.dll` 直测：`WHvGetCapability(HypervisorPresent)=1`、`MaximumVpCount=767`、`WHvCreatePartition()` rc 0。WMI 的 `VirtualizationFirmwareEnabled=False` 是已运行 hypervisor 的假阴性。
+- 第一波下载通道分层：沙箱内 schannel 失败是 DSH 沙箱问题；Python+OpenSSL 直连 `dl.google.com` TLSv1.3 正常，本地已有 zip 不需要重新下载系统镜像。本次 emulator 完整包用官方 URL 补齐并校验 SHA-1。
+
+### 4.2 历史阻断（第一版，不是最终结果）
+
+第一波三次 emulator 在 DSH `workspace-write` 沙箱内启动均 FATAL：准备临时目录 `angle` / `%TEMP%\dsh-CW...` / 自建 `tools\emutmp` 时 `Failed to open directory ... 拒绝访问`。这是 DSH 文件沙箱的目录 ACL/完整性级别限制，不是 WHPX 缺失；第一版因此 **未测到** boot 值。第二波在非沙箱会话运行后该阻断消失；真正要补的是丢失的镜像/AVD、不完整 emulator 包、SDK root 校验与脚本环境兼容性（见 §2.2）。
+
+### 4.3 非沙箱冷启动实测（真实测值）
+
+命令（`-BootTimeoutSec 420`，脚本内部 `-Gpu auto`）：
+
+```text
+"C:\LOCAL\DSHA\tools\asdk\emulator\emulator.exe" -avd dsh_x86_64 -no-window -no-audio -no-boot-anim -no-snapshot-save -gpu auto -verbose -ports 5554,5555
 ```
 
-### 4.2 下载通道分层（schannel 全挂 / OpenSSL 全通）
+`accel-check.txt`（2026-12-23 07:58:37，124 B，exit 0）：
 
-```
-# Invoke-WebRequest（沙箱内）
-FAIL Invoke-WebRequest -> 基础连接已经关闭: 接收时发生错误。      # 对 dl.google.com 与 www.baidu.com 都一样
-FAIL curl.exe: (000)
-# curl.exe 显式错误
-curl: (35) schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030E)
-# git 同样
-git ls-remote https://github.com/git/git -> fatal: unable to access ... (schannel)
-# Python（OpenSSL）
-OK TLSv1.3 dl.google.com:443
-OK TLSv1.3 mirrors.tuna.tsinghua.edu.cn:443  OK TLSv1.3 mirrors.aliyun.com:443
-OK TLSv1.2 maven.aliyun.com:443  OK TLSv1.3 github.com:443  OK TLSv1.2 services.gradle.org:443
+```text
+accel:
+0
+WHPX(10.0.22622) is installed and usable.
+accel
 ```
 
-实际取包（Python urllib，直连 dl.google.com，无代理无镜像）：
+`boot-timing.txt`（原始计时，首行 run started 是计时起点；AVD 为新建首次启动，无既有快照）：
 
-```
-attempt https://dl.google.com/android/repository/emulator_windows_x64-17269585.zip -> 200 chunked=True
-got 105302575 bytes  <- 21 秒
-attempt https://dl.google.com/android/repository/sys-img/google_apis/x86_64-35_r09.zip -> 200 chunked=True
-1658 MB  <- 约 150 秒（后台任务，完成）
-```
-
-### 4.3 模拟器启动受阻（唯一受阻点，三次原始报错）
-
-```
-# 尝试 1（默认 %TEMP% = 沙箱重定向目录）
-FATAL        | emuglConfig_getAngleInfoCpp: Failed creating temp dir for angle_file_name 'EGLDriver.dll': Failed to resolve user path 'angle': Failed to init global settings directory
-
-# 尝试 2（同上，另一入口路径）
-FATAL        | Failed to resolve user paths: Failed to prepare emulator temporary directory 'C:\Users\ishan\AppData\Local\Temp\dsh-cSWJR8': Failed to open created directory 'C:\Users\ishan\AppData\Local\Temp\dsh-cSWJR8': 拒绝访问。 . Ensure the directory is owned by the current user with owner-only write permissions and sufficient disk space, or set ANDROID_TMP to a writable private directory.
-
-# 尝试 3（ANDROID_TMP 指向工作区内、DACL 已改成"仅属主可写"的目录）
-#   目录 ACL（icacls 实测）：C:\LOCAL\DSHA\tools\emutmp  SHANGCANPC\ishan:(F)
-#                                              Mandatory Label\Low Mandatory Level:(I)(OI)(CI)(NW)
-WARNING | On windows boot animation slows down boot time significantly. It has been disabled by default. ...
-FATAL        | Failed to resolve user paths: Failed to prepare emulator temporary directory 'C:\LOCAL\DSHA\tools\emutmp': Failed to open directory 'C:\LOCAL\DSHA\tools\emutmp': 拒绝访问。 . Ensure the directory is owned by the current user with owner-only write permissions and sufficient disk space, or set ANDROID_TMP to a writable private directory.
+```text
+emu1_boot.ps1 run started: 12/23/2026 07:58:37
+avd=dsh_x86_64 gpu=auto emulator=C:\LOCAL\DSHA\tools\asdk\emulator\emulator.exe
+adb wait-for-device returned at 12/23/2026 07:59:05 (output: )
+07:59:06  +  28s  sys.boot_completed=''  boot_progress=''
+07:59:11  +  34s  sys.boot_completed=''  boot_progress=''
+07:59:16  +  39s  sys.boot_completed=''  boot_progress=''
+07:59:21  +  44s  sys.boot_completed=''  boot_progress=''
+07:59:26  +  49s  sys.boot_completed=''  boot_progress=''
+07:59:31  +  54s  sys.boot_completed=''  boot_progress=''
+07:59:36  +  59s  sys.boot_completed=''  boot_progress=''
+07:59:41  +  64s  sys.boot_completed=''  boot_progress=''
+07:59:46  +  69s  sys.boot_completed='1'  boot_progress=''
+RESULT sys.boot_completed reached: True   elapsed=69s
 ```
 
-版本与可执行性本身没问题：
+采集结果：脚本 07:59:48 完成，总 wall 71 s（≤ 300 s Go 阈值）。`bootreceiver.boot_progress` 非本镜像属性，空值不代表启动失败；决定性系统属性 `sys.boot_completed` 实测为 `1`。脚本完成后另行复核仍在运行：
 
-```
-Android emulator version 37.1.12.0 (build_id 17269585) (CL:N/A)
-Copyright (C) 2006 The Android Open Source Project
-```
-
-### 4.4 AVD 创建成功（说明工具链与镜像都到位）
-
-```
-=== AVD create (real HOME) ===
-[AVD]: Created avd 'dsh_x86_64' in 'C:\Users\ishan\.android\avd'.
-[AVD]: Selected CPU: x86_64
-[AVD]: Available memory (MB): 2048, available storage: 53144 MB, available RAM: 2048 MB.
-
-=== avdmanager list avd ===
-    Name: dsh_spike_x86_64        Path: C:\Users\ishan\.android\avd\dsh_spike_x86_64.avd
-    Name: dsh_x86_64              Path: C:\Users\ishan\.android\avd\dsh_x86_64.avd
-```
-
-生成目录内容（`C:\Users\ishan\.android\avd\`）：`dsh_x86_64.avd\`（`dsh_x86_64.avd` 12 MB + `dsh_x86_64.ini` 12 MB 稀疏文件）、`dsh_x86_64.ini` 等。
-
-### 4.5 沙箱能力边界（三条独立证据）
-
-| 操作 | 结果 |
-|---|---|
-| 向 `C:\Users\ishan\AppData\Local\Android\Sdk\EMU1-PROBE.txt` 写文件（SDK 在 workspace 外） | ❌ `Access to the path ... is denied.` |
-| 把工作区内目录的 ACL 改掉（`icacls /inheritance:r /grant:r "<SID>:(OI)(CI)F"`） | ❌ 退出码 5（拒绝访问）；`SetFileSecurity` 在已存在继承树上不可用 |
-| 由沙箱进程直接写工作区外的 AVD 目录（`C:\Users\ishan\.android\`） | ⚠️ avdmanager（Java 子进程）**写成功了**，说明"我的 HOME 的 .android"可写；但 emulator 对**临时目录**要求的额外权限（打开目录 + 设置 owner-only DACL / 完整性标签）被拒 |
-| `git.exe`（PATH 上有 `C:\Program Files\Git\cmd\git.exe`）执行 `git ls-remote https://github.com/git/git` | ❌ `Program 'git.exe' failed to run: Access is denied.`（与 schannel 问题叠加，故本卡不走 git clone） |
-| Python 在 `$env:TEMP`（重定向到 `C:\Users\ishan\AppData\Local\Temp\dsh-cSWJR8\`）写脚本并执行 | ✅ 可用（本卡所有探针脚本都放这里） |
-| 单条 pwsh 命令时长上限 | 约 150 s 后转后台（长任务用后台任务 + 轮询，或拆步） |
-
-### 4.6 路径③（adb / USB / 局域网）原始输出
-
-```
-### USB / PnP Android devices ###   （-PresentOnly，过滤 ADB|Android|Phone|MTP|Composite|USB）
-OK     HIDClass      USB Input Device (xN)
-Error  USB           Unknown USB Device (Port Reset Failed)
-OK     USBDevice     AURA LED Controller
-OK     System        Composite Bus Enumerator
-OK     USB           Generic USB Hub / Intel(R) USB 3.1 eXtensible Host Controller - 1.10 (Microsoft) / USB Root Hub (USB 3.0) / USB Composite Device (x3)
-OK     SCSIAdapter   USB Attached SCSI (UAS) Mass Storage Device
-OK     USBDevice     Generic Billboard Device
-（无 "ADB Interface"、无 "Android"、无 Android USB Debugging / OEM 驱动条目）
-
-### adb devices (fresh server) ###
-* daemon not running; starting now at tcp:5037
-* daemon started successfully
+```text
+$ adb devices -l
 List of devices attached
-                       <- 空
+emulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
 
-### TCP listeners ###
-127.0.0.1  5037  pid 21408
-
-### LAN IPv4 ###
-vEthernet (WSL) 172.21.48.1/20      WLAN 192.168.31.113/24      vgate0 172.30.255.134/32
-
-### /24 扫描 5555 + .142 常见端口（Python socket，0.35 s 超时）###
-（无输出行 = 无端口开放）
-scan done
-
-### 邻居表（WLAN，Reachable）###
-192.168.31.1 / .30 / .91 / .95 / .134   （.142/.174/.112 为 Probe）
+$ adb -s emulator-5554 shell getprop sys.boot_completed
+1
 ```
+
+### 4.4 GPU 模式（实际结果：软件渲染，不是 host）
+
+`emulator-boot.log` 原始行（本次 `-gpu auto`，no-window headless）：
+
+```text
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceSwiftshader = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceGpuHost = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceGpuSoftware = off
+DEBUG   | Crash dump message: 'gpu found. vendor id 10de device id 0x1b80'
+INFO         | emuglConfig_init: gpu_mode_requested: auto, no_window: 1
+INFO         | emuglConfig_init: vulkan_mode_selected:lavapipe gles_mode_selected:swiftshader
+DEBUG   | setCurrentRenderer: swiftshader lavapipe gles:Swiftshader Indirect vulkan:Lavapipe
+DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'lavapipe' GLES:'swiftshader' modes
+DEBUG   | vk icd software rendering, disable interop
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+```
+
+- 请求的是 `auto`，host GPU 被探测到（10de:1b80），但 emulator 自己选择 **GLES `swiftshader`（SwiftShader Indirect，OpenGL ES 3.0）+ Vulkan `lavapipe` 软件渲染**。因此不得写「host GPU 可用」「硬件加速图形已验证」。
+- CPU 虚拟化仍是硬件 WHPX（QEMU `-enable-whpx -cpu android64 -smp cores=4 -m 2560`，日志 `WHPX on Windows 10.0.22622 detected.` / `Windows Hypervisor Platform accelerator is operational`）。运行期 adb `getprop ro.hardware.egl = emulation`、`ro.hardware.vulkan = ranchu`、`ro.opengles.version = 196608`。
+- GPU 性能、帧率、显存、重负载图形兼容性、`-gpu host` 是否能在有桌面会话时使用硬件 GPU：**未实测，不在 Go 结论内**。
+
+### 4.5 设备侧实测事实（`device-info.txt`，07:59:47；及后续只读复核）
+
+```text
+===== getprop =====
+ro.product.cpu.abi = x86_64
+ro.product.cpu.abilist = x86_64,arm64-v8a
+ro.product.cpu.abilist32 =
+ro.product.cpu.abilist64 = x86_64,arm64-v8a
+ro.build.version.release = 15
+ro.build.version.sdk = 35
+ro.build.fingerprint = google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+qemu.hw.mainkeys =
+dalvik.vm.heapsize = 576m
+ro.kernel.qemu = 1
+sys.boot_completed = 1
+ro.debuggable = 1
+init.svc.surfaceflinger = running
+
+===== webview provider =====
+  Current WebView package (name, version): (com.google.android.webview, 124.0.6367.219)
+    Valid package com.google.android.webview (versionName: 124.0.6367.219, versionCode: 636771938, targetSdkVersion: 34) is installed/enabled for all users
+
+===== chrome / system WebView packages =====
+package:com.google.android.overlay.googlewebview
+package:com.google.android.webview
+package:com.android.chrome
+
+===== display =====
+Physical size: 1080x2400
+Physical density: 420
+```
+
+- `sys.boot_completed=1`、`init.svc.zygote=running`、`init.svc.surfaceflinger=running`；截图实见 Android 主屏幕（日期、Gmail/Photos/YouTube/Chrome 等图标），不是只有 adb 守护进程在线。
+- `screen.png`：1080×2400、真正 PNG、1,378,183 B（PNG 魔数 `89 50 4E 47 0D 0A 1A 0A`）；已由 `read_image` 与 `System.Drawing.Image.FromFile` 双重确认可解码。采集修复见 §2.2；截图本身不参与 Go 阈值，仅作真实 UI 旁证。
+- `dalvik.vm.heapsize=576m` 是运行期属性，AVD 配置里 `vm.heapSize=228M` 是配置值，二者不是同一口径，不互相覆盖。
+- `ro.product.cpu.abilist` 的 `arm64-v8a` 仅记录实测属性；翻译层是否存在/可运行 T001 arm64 `libnode.so` 未在本卡验证，留给真机 ABI 与专门实验。
+
+### 4.6 证据文件
+
+| 文件 | 内容 / 来源 |
+|---|---|
+| `accel-check.txt` | 本次非沙箱 `emulator -accel-check` 原始 stdout，124 B |
+| `boot-timing.txt` | 本次真实冷启动计时原始记录，07:58:37 → 07:59:46 +69 s |
+| `emulator-boot.log` | 本次 emulator `-verbose` stdout（持续增长）；版本、WHPX、GPU 选择、渲染器依据 |
+| `emulator-boot.err.log` | 本次 stderr（emulator/netsim 启动日志，日志打开期间实时追加） |
+| `device-info.txt` | 本次 adb devices、getprop、WebView、显示、GPU 日志摘录（07:59:47 快照） |
+| `screen.png` | 重采的合法 1080×2400 截图（8:00:24，1,378,183 B） |
+| `emu1_boot.ps1` | 最终复现脚本 13,454 B，含环境净化、SDK root pin、二进制安全截图、软件 GPU 判定；小规模 `-SkipStart` 冒烟仅在 `%TEMP%` 隔离目录运行并已清理，未覆盖本目录冷启动原始值 |
 
 ---
 
@@ -252,78 +251,64 @@ scan done
 
 | 判定项 | 结论 | 依据 |
 |---|---|---|
-| 本机虚拟化能力 | **具备（Go）** | §4.1：HypervisorPresent=True、hypervisorlaunchtype=Auto、WSL2 在跑、`WHvCreatePartition` 成功、`MaximumVpCount=767` |
-| `emulator -accel-check` 结果 | **未取得（NoGo 于本沙箱）** | §4.3：进程在读取加速状态之前即因临时目录 FATAL 退出 |
-| 工具链完整性（emulator + x86_64 google_apis 镜像 + AVD） | **齐备（Go）** | §2.3、§4.4：版本 37.1.12、镜像解包成功、`dsh_x86_64` 创建成功 |
-| 下载通道 | **无需镜像/代理（Go）** | §4.2：Python+OpenSSL 直连 dl.google.com TLSv1.3，实测 11 MB/s |
-| arm64 guest 路线 | **NoGo（确定）** | §2.1 宿主 AMD64；Google 无 x64 Windows 宿主的 arm64 guest 支持（arm64 guest 走 `emulator_windows_aarch64` + WoA） |
-| 远程/外接 adb | **NoGo（当前无设备）** | §4.6 |
+| `emulator -accel-check` | **通过：WHPX 可用** | §4.3：exit 0，`WHPX(10.0.22622) is installed and usable.`，`accel` 返回 0 |
+| 冷启动 `sys.boot_completed=1` | **通过，观察到 1 耗时 +69 s** | §4.3：新 AVD 首次冷启动，5 s 轮询；≤300 s 阈值；总 wall 71 s |
+| `adb devices` 可见性 | **通过：`emulator-5554 device`** | §4.3/4.5：`adb devices -l` 显示 `emulator-5554 device product:sdk_gphone64_x86_64 ... transport_id:1`，`sys.boot_completed=1` |
+| GPU 模式 | **实际为软件渲染，非 host** | §4.4：auto → GLES SwiftShader Indirect / Vulkan Lavapipe；`-gpu host` 未测。CPU WHPX 加速与 GPU 软件渲染分开记录 |
+| 系统 UI / 设备侧服务 | **通过（旁证）** | §4.5：zygote/surfaceflinger running，合法截图见主屏，WebView 124.0.6367.219 enabled |
+| 工具链重建 | **通过** | §2.2/2.3：本地镜像重解包、官方 emulator 37.3.10、AVD 重建、platform-tools junction、脚本冒烟 |
+| arm64 guest / 替代边界 | **原生 arm64 路径 NoGo；仿真不可替代真机项保留** | 宿主 AMD64；x86_64 guest 仅功能口径；arm64 ABI 运行期/国产 ROM 保活/多档体积内存仍须真机 |
+| 外部真机 adb | **无（第一波实测，本次未变）** | 第一波无 USB ADB、无局域网 5555 响应；本机模拟器不算真机 |
 
-### 5.2 **未实测**项（不得引用为通过；留给 §6 的一键脚本）
+**EMU-1 最终判定：✅ Go（功能口径）**。满足可执行脚本 Go 条件（WHPX 可用 + boot_completed=1 + adb 可见 + 冷启动 ≤300 s），但必须带两个限定词：**功能口径**、**CPU WHPX 加速 / GPU 软件渲染**。不放行硬件 GPU 性能、S-6 或任何真机 ABI/ROM 结论；R4 真机缺口保持。
 
-- `sys.boot_completed=1` 是否达成；冷启动耗时；`adb devices` 是否出现 `emulator-5554`；GPU 模式（host / `swiftshader_indirect`）与是否卡顿；WebView 提供方与 Chromium 版本；`ro.product.cpu.abilist`。
-- 原因：模拟器无法在 DSH workspace-write 沙箱内启动（§4.3/§4.5）。**判定倾向"沙箱外可 Go"**的依据是：加速与工具链两项硬前置均已实测通过，且唯一报错与虚拟化/镜像无关（是文件系统权限），属于可绕开的环境限制而非技术不可行。
+### 5.2 冷启动测值回填（原「未实测」项已闭合）
+
+| 原未实测问项 | 本次真实测值 | 可直接引用口径 |
+|---|---|---|
+| `emulator -accel-check` 是否可用 | **WHPX 10.0.22622 installed and usable；exit 0，accel=0** | 非沙箱，37.3.10 官方 emulator |
+| `sys.boot_completed=1` 是否达成 / 冷启动耗时 | **达成；07:59:46 首次观测到 1，自 07:58:37 起 +69 s**（5 s 轮询粒度；总 wall 71 s） | 新建 AVD 首次冷启动、headless `-gpu auto`、无既有快照 |
+| `adb devices` 是否出现模拟器 | **是，`emulator-5554 device`，product/model `sdk_gphone64_x86_64`，device `emu64xa`，transport_id 1** | 运行期实测，现在仍在线 |
+| GPU 渲染模式（host / swiftshader） | **软件：GLES SwiftShader Indirect（OpenGL ES 3.0 SwiftShader 4.0.0.1）+ Vulkan Lavapipe**；请求 auto，未用 host | 功能可测；不代表硬件 GPU/性能；`-gpu host` 未测 |
+| 镜像、Android 版本与 ABI | **android-35 google_apis x86_64，Pkg.Revision 9；Android 15 / API 35；abi=x86_64，abilist=x86_64,arm64-v8a** | abilist 含翻译名单不等于已验证 arm64 运行期 |
+| WebView 提供方 / Chromium 版本 | **com.google.android.webview 124.0.6367.219，versionCode 636771938，targetSdkVersion 34，enabled for all users**；另有 com.android.chrome | 仅设备事实采集，不是 S-1 兼容性通过；Chromium 矩阵仍需真机 |
+| 显示与运行时配置 | **1080×2400、density 420；emulator QEMU `-cpu android64 -enable-whpx -smp cores=4 -m 2560`；Android 启动完成且主屏可见** | 与配置值区分；无 S-6 代表性 |
 
 ### 5.3 对下游卡片的直接影响
 
 | 卡片 | 影响 |
 |---|---|
-| S-1 主体（WebView 主链路/窄屏/Chromium 矩阵） | 一旦 §6 跑通，**可立即用本机 x86_64 模拟器开测**（google_apis 镜像自带 Android System WebView，Chromium 版本较新，够跑静态冒烟 + 主链路 + 窄屏；**国产 ROM/Chromium 矩阵仍需真机**） |
-| S-2（bionic 起引擎，依赖 T001 arm64 libnode） | **模拟器不能直接替代**：路径②已判 NoGo。除非 §7-O3（x86_64 镜像的 ARM 翻译）验证可行，否则 S-2 仍压真机 |
-| T001-X64（x86_64 libnode，为模拟器配套） | **前置成立**：模拟器镜像是 x86_64 + API 35（glibc→bionic API 21+ 足够），可继续；建议 target API 35 x86_64 |
-| S-3 / S-4 / S-5 / S-6 | S-3/S-4/S-5 若 S-2 Go 则模拟器可做部分；S-6 体积内存按 plan 要求真机档位，模拟器数据不能充当 |
-| R4（真机未接） | 从「唯一硬缺口」降级为「**部分可自闭环 + 真机仍需要（arm64 + 国产 ROM + 矩阵）**」；解除条件见 §6 |
+| **S-1-EMU**（前端×WebView 功能冒烟） | **可开工**：直接使用在线 `emulator-5554`，API 35 / 1080×2400 / density420 / WebView 124.0.6367.219 为初始环境。只做模拟器口径静态、主链路、窄屏等；性能数字不作 S-6，国产 ROM/Chromium 矩阵仍须真机，不得整体宣称 S-1 完成。 |
+| **S-2-EMU**（模拟器口径起引擎） | **环境侧可开工，但需 T001-X64 第二 ABI 产物**：当前 guest 主 ABI x86_64，T001 arm64 `libnode.so` 不能当作 x86_64 原生加载验收；先由 t2 产出 x86_64 libnode/hello-addon，再按 shared task 解锁执行。翻译名单 `arm64-v8a` 未经验证，不当作捷径或结论。 |
+| **T001-X64**（t2 第二 ABI） | **前置 EMU-1 Go 已满足**（功能环境真实可用）；x86_64 模拟器 API35 已运行，可供其产物后续实测。t2 本身不是本卡工作，不在本文宣称完成。 |
+| **S-5 国产 ROM 保活** | **模拟器不可替代**：google_apis 镜像无国产厂商后台策略，必须真机。 |
+| **S-6 多档体积内存 / 性能** | **模拟器不可替代**：固定虚拟硬件、固定 heap/屏幕、软件 GPU，不能代表真机档位；必须真机。 |
+| **R4（真机未接）** | **仍是硬缺口**：EMU-1 Go 只解除 x86_64 功能模拟器这一条阻塞，使部分 S-1/S-2 模拟器口径可开工；arm64 ABI 运行期、国产 ROM 保活、多档体积内存三项必须 ≥1 台 arm64 真机，M5 多机矩阵同理。 |
 
 ---
 
-## 6. 解除条件与一键验证（推荐的下一步动作）
-
-**解除条件**：在有完整用户桌面会话权限的**普通 PowerShell**（非 DSH workspace-write 沙箱；不需要管理员）里跑本目录的脚本，约 3–6 分钟给出决定性答案。emulator、镜像、AVD **都已就位**，脚本会自动跳过下载。
-
-```bat
-:: Win+R / 开始菜单 → powershell（用户 ishan），粘贴运行；输出写到本目录
-powershell -NoProfile -ExecutionPolicy Bypass -File "C:\LOCAL\DSHA\repo\spike\evidence\EMU-1\emu1_boot.ps1"
-```
-
-```bat
-:: 可选参数
-powershell -NoProfile -ExecutionPolicy Bypass -File "...\emu1_boot.ps1" -Gpu swiftshader_indirect -BootTimeoutSec 420
-powershell -NoProfile -ExecutionPolicy Bypass -File "...\emu1_boot.ps1" -SkipStart   :: 已在跑，只补采集
-powershell -NoProfile -ExecutionPolicy Bypass -File "...\emu1_boot.ps1" -Shutdown     :: 收工关模拟器
-```
-
-> **必须带 `-ExecutionPolicy Bypass`**：本机执行策略 Scope 全为 `Undefined`（有效值 Restricted），直接 `& "…\emu1_boot.ps1"` 会被拦：「无法加载文件 …，因为在此系统上禁止运行脚本」（实测）。另外 **`pwsh.exe`（PowerShell 7）不在 PATH**，请用 `powershell.exe`（5.1）；脚本本身已通过纯 ASCII 与 `-File` 早退路径的解析验证（用不存在的 SDK 根运行 → 打印 FATAL 并 `exit 2`，证明全文件语法可解析）。
-
-脚本做四件事并把原始日志落到本目录：① `emulator -accel-check` → `accel-check.txt`；② 冷启动 `-no-window -no-snapshot-save -no-boot-anim` → `emulator-boot.log`；③ 轮询 `sys.boot_completed` 并计时 → `boot-timing.txt`；④ `adb devices -l`、`getprop ro.product.cpu.abilist`、`dumpsys webviewupdate`、`screencap` → `props.txt` / `screen.png`。
-
-**判定阈值（写死在脚本输出里，供回填本文件 §5.2）**
-
-- Go：`accel-check` 报告 WHPX/Hyper-V 可用 **且** `sys.boot_completed=1` **且** `adb devices` 出现 `emulator-5554`（冷启动 ≤ 300 s）。
-- 条件 Go：仅 `-gpu swiftshader_indirect` 能起（软件渲染，主链路可测、性能类用例 S-6 不可用）。
-- NoGo：`accel-check` 报 hypervisor 不可用，或 300 s 起不来 / 反复重启 / GPU 崩溃 ⇒ 回到路径③（真机 / 云真机），并把该日志贴回本 §6。
-
----
-
-## 7. 遗留 / 开放问题
+## 6. 遗留 / 开放问题（不阻塞 EMU-1 功能 Go）
 
 | # | 事项 | 说明 / 下一步 |
 |---|---|---|
-| O1 | **沙箱外冷启动实测未完成** | EMU-1 唯一未闭合项。需要一次非沙箱执行（§6），或由具备 `danger-full-access` 的会话代跑 |
-| O2 | GPU 模式未知 | 本机有 GTX 1080 + `GameViewer Virtual Display Adapter` 虚拟显示；若 host GPU 崩溃，用 `-gpu swiftshader_indirect` |
-| O3 | **x86_64 镜像的 ARM 翻译能否 dlopen arm64 `libnode.so`** | 决定"模拟器能否部分顶替 S-2"。§6 脚本已采集 `ro.product.cpu.abilist`；若含 `arm64-v8a`（google_apis 镜像的 libndk_translation），再试 push arm64 hello-addon。**先验假设，未证实** |
-| O4 | 模拟器不覆盖的用例 | 国产 ROM 保活/后台限制（S-5）、真机档位体积内存（S-6）、Chromium 版本矩阵、arm64 ABI（S-2）——这些**必须真机**，R4 不能只靠模拟器关闭 |
-| O5 | 若希望沙箱内跑模拟器 | 需要放开的权限：在工作区外（或工作区内）创建目录并能 `CreateFile(DELETE|WRITE_DAC|WRITE_OWNER)` + 设置完整性标签 —— 即 `SetSecurityInfo`（实测 `icacls /reset` 返回 5）。建议 DSH 侧给"安卓模拟器"类任务开一个允许 `%LOCALAPPDATA%\Android` + 目录 ACL 操作的预设，或允许单次 `danger-full-access` |
-| O6 | 工作区遗留目录（可清理） | 本卡实验产物：`C:\LOCAL\DSHA\tools\andemu`、`emutmp`、`emuavd`、`emuuser`、`aroot\{sdk,tmp,avd,user}`、`asdk\dl\*.zip`（约 1.8 GB 压缩包）。**建议保留 `tools\asdk\emulator` 与 `tools\asdk\system-images`（沙箱外脚本要用），zip 包可删**；另 `C:\Users\ishan\.android\avd\` 有 `dsh_spike_x86_64`（前次 attempt 遗留）与本次 `dsh_x86_64` |
-| O7 | cmdline-tools 无自带 JRE | 全盘无 PATH 上的 `java.exe`；实际 JDK 在 `C:\Users\ishan\tools\jdk21\jdk-21.0.13.1+2`（Android Studio 目录内也有一份）。脚本与文档里调用 `sdkmanager/avdmanager` 必须显式设 `JAVA_HOME`（本卡已验证可行） |
-| O8 | 共享任务台账不一致 | 成员 `native1` 的 `activity=completed/idle`，但共享任务 t1/t4/t8 仍显示 `in_progress/claimed` 并挂在我的名字下（t1 另有 attempt 2 在执行）。请 captain 核对台账，避免调度误判 |
+| O1 | **`-gpu host` 硬件 GPU 能否启用** | 本次 `-gpu auto` 明确选软件渲染；若后续需要图形性能，另起实验显式 `-gpu host`（可能需要交互桌面/窗口，避免覆盖本次冷启动证据），成功前不得引用硬件 GPU。当前功能测试不等它。 |
+| O2 | **x86_64 guest 的 `arm64-v8a` 翻译名单** | `abilist` 含 `arm64-v8a` 是实测事实，但翻译层运行 arm64 `libnode.so`/hello-addon 未测；不得据此把 S-2 真机 arm64 运行期标通过，也不替代 T001-X64。 |
+| O3 | **模拟器不能覆盖的用例** | 国产 ROM 保活/后台限制（S-5）、真机档位体积内存（S-6）、Chromium 矩阵、arm64 真机 ABI 性能与 dlopen 运行期——必须真机，R4 不因 EMU-1 Go 关闭。 |
+| O4 | **环境持久性注意** | `tools\asdk\platform-tools` 是指向用户 SDK 的 junction；`%TEMP%\emu1_emulator_fix\` 只是下载缓存；`tools\asdk.backup\emulator.partial-37.1.12` 是已弃用预览包备份；`tools\asdk\dl\` 两份原始 zip 保留勿删。若只备份/搬运 workspace，需同时保留 system-images、完整 emulator、cmdline-tools、licenses 并重建 platform-tools 依赖；AVD 在用户目录 `.android\avd\dsh_x86_64*`。 |
+| O5 | **真机路径** | 第一波结论不变：需要 ≥1 台 arm64 真机才能关闭 R4；本卡没有真机可接。 |
 
 ---
 
-## 8. 本目录文件
+## 7. 本目录文件
 
 | 文件 | 内容 |
 |---|---|
-| `README.md` | 本文（EMU-1 判定 + 证据） |
-| `emu1_boot.ps1` | 沙箱外一键：accel-check + 冷启动 + boot_completed 计时 + adb/props/截图采集（纯 ASCII，PowerShell 5.1 / 7 通用） |
+| `README.md` | 本文（EMU-1 重建过程、实测值、Go 口径与限制） |
+| `emu1_boot.ps1` | 最终复现脚本：环境清理、SDK root pin、accel-check、冷启动、boot 计时、adb/props/WebView/截图采集、真实 GPU 模式判定 |
+| `accel-check.txt` | 本次 raw：exit 0，WHPX usable |
+| `boot-timing.txt` | 本次 raw：+69 s `sys.boot_completed=1` |
+| `emulator-boot.log` / `emulator-boot.err.log` | 本次官方 emulator 37.3.10 原始日志与软件渲染依据 |
+| `device-info.txt` | 本次 adb 可见性、设备属性、WebView、显示、渲染日志快照 |
+| `screen.png` | 本次实机主屏截图（合法 PNG，1080×2400） |
 
-> 关联既有记录：`spike/evidence/S-1/README.md`（设备侧 hello-addon 用例模板，等本卡 Go 后可在模拟器上跑 O3 分支）、`docs/environment-requirements.md` §6（本卡新增「安卓运行环境」小节）。
+> 历史第一版证据（沙箱阻断原始报错、WHPX ctypes 直测、下载通道分层）保存在本仓 Git 历史 `repo@78c846d` 的旧 README；其「已就位」仅指当时，第二波已按本文 §2.2 重建并实测。关联：`spike/evidence/S-1/README.md`、`docs/environment-requirements.md` §6、`docs/M1-readiness.md`。看板 EMU-1 / R4 同步回填。

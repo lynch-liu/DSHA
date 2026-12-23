@@ -1,0 +1,13 @@
+emu1_boot.ps1 run started: 12/23/2026 07:58:37
+avd=dsh_x86_64 gpu=auto emulator=C:\LOCAL\DSHA\tools\asdk\emulator\emulator.exe
+adb wait-for-device returned at 12/23/2026 07:59:05 (output: )
+07:59:06  +  28s  sys.boot_completed=''  boot_progress=''
+07:59:11  +  34s  sys.boot_completed=''  boot_progress=''
+07:59:16  +  39s  sys.boot_completed=''  boot_progress=''
+07:59:21  +  44s  sys.boot_completed=''  boot_progress=''
+07:59:26  +  49s  sys.boot_completed=''  boot_progress=''
+07:59:31  +  54s  sys.boot_completed=''  boot_progress=''
+07:59:36  +  59s  sys.boot_completed=''  boot_progress=''
+07:59:41  +  64s  sys.boot_completed=''  boot_progress=''
+07:59:46  +  69s  sys.boot_completed='1'  boot_progress=''
+RESULT sys.boot_completed reached: True   elapsed=69s

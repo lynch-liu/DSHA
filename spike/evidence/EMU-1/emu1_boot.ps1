@@ -3,11 +3,10 @@
   EMU-1 follow-up: cold-boot verification of the x86_64 Android emulator.
 
   WHY THIS SCRIPT EXISTS
-    The emulator binary itself is installed and the x86_64 google_apis image + AVD are
-    created, but the emulator cannot start inside the DSH "workspace-write" file sandbox:
-    it FATALs while preparing its temporary directory ("Failed to open directory ... access
-    denied"), see README.md section 4.3 / 4.5. This script is meant to be run ONCE from a
-    NORMAL PowerShell window (no admin needed) to close that last item.
+    The first EMU-1 attempt was blocked by the DSH "workspace-write" file sandbox while
+    preparing the emulator temporary directory. The rebuilt workspace SDK, official
+    emulator and AVD are now in place; run this script from a non-sandboxed PowerShell
+    (no admin needed) to reproduce the real cold-boot measurements in README.md.
 
   WHAT IT DOES (raw logs are written next to this script)
     1. emulator -accel-check                 -> accel-check.txt
@@ -25,8 +24,9 @@
 
   VERDICT RULES (fill README.md section 5.2 from the output, do not guess)
     Go         : accel-check reports WHPX/Hyper-V usable AND sys.boot_completed=1
-                 AND "emulator-5554" shows in adb devices AND boot took <= 300 s
-    Conditional: only boots with -gpu swiftshader_indirect (software rendering)
+                 AND "emulator-5554" shows in adb devices AND boot took <= 300 s.
+                 For functional checks only; the verdict also reports the actual GLES
+                 renderer from the emulator log. SwiftShader/Lavapipe means software GPU.
     NoGo       : accel-check says no hypervisor, or boot never completes / process dies
 #>
 [CmdletBinding()]
@@ -45,8 +45,30 @@ param(
 
 $ErrorActionPreference = 'Continue'
 $ProgressPreference    = 'SilentlyContinue'
+
+# Windows PowerShell 5.1 collects the child environment for Start-Process in a
+# case-insensitive dictionary. DSH injects both NO_PROXY and no_proxy (likewise
+# for http(s)_proxy), which makes Start-Process throw "Item has already been
+# added" before the emulator can launch. Drop only the lowercase duplicates from
+# this process; the uppercase values are kept and inherited by the emulator.
+if ($PSVersionTable.PSVersion.Major -lt 6) {
+    $envVars = [Environment]::GetEnvironmentVariables('Process')
+    $envNames = @($envVars.Keys)
+    foreach ($n in $envNames) {
+        if (($n -cne $n.ToUpperInvariant()) -and ($envNames -ccontains $n.ToUpperInvariant())) {
+            [Environment]::SetEnvironmentVariable($n, $null, 'Process')
+        }
+    }
+}
+
 $OutDir  = Split-Path -Parent $MyInvocation.MyCommand.Path
 $started = Get-Date
+
+# The workspace SDK root holds emulator/ and system-images/ but not platform-tools/,
+# so emulator.exe cannot infer it from its own path. Pin the SDK roots explicitly
+# to the root this script measured; adb is still resolved separately above.
+$env:ANDROID_SDK_ROOT = $SdkRoot
+$env:ANDROID_HOME     = $SdkRoot
 
 function Log([string]$m) { Write-Host ("[{0:HH:mm:ss}] {1}" -f (Get-Date), $m) }
 
@@ -106,7 +128,7 @@ $bootLog = Join-Path $OutDir 'emulator-boot.log'
 $proc    = $null
 if (-not $SkipStart) {
     Log 'step 2/4: starting emulator (headless, cold, no snapshot)'
-    # ANDROID_* are left at their defaults on purpose: this is the non-sandboxed run.
+    # SDK roots are pinned above to the workspace SDK; this is the non-sandboxed run.
     $emuArgs = @('-avd', $AvdName, '-no-window', '-no-audio', '-no-boot-anim',
                  '-no-snapshot-save', '-gpu', $Gpu, '-verbose', '-ports', '5554,5555')
     Log ("  cmd: `"$emu`" " + ($emuArgs -join ' '))
@@ -178,7 +200,13 @@ if ($booted) {
     '===== gpu / renderer (from emulator log) =====' | Add-Content $info -Encoding ASCII
     (Get-Content $bootLog -ErrorAction SilentlyContinue | Select-String -Pattern 'GPU|gles|swiftshader|emulator: INFO|Android emulator version' | Select-Object -First 40 | Out-String) | Add-Content $info -Encoding ASCII
     '===== screencap =====' | Add-Content $info -Encoding ASCII
-    & $adb -s $Serial exec-out screencap -p > (Join-Path $OutDir 'screen.png') 2>$null
+    # Do not redirect native stdout in PowerShell 5.1: it decodes the PNG as text and
+    # corrupts it. Capture on the guest and pull the binary file instead.
+    $screenOut = Join-Path $OutDir 'screen.png'
+    $screenTmp = '/sdcard/emu1-screen.png'
+    & $adb -s $Serial shell screencap -p $screenTmp 2>$null | Out-Null
+    & $adb -s $Serial pull $screenTmp $screenOut 2>$null | Out-Null
+    & $adb -s $Serial shell rm $screenTmp 2>$null | Out-Null
     Log ("  screen.png bytes = {0}" -f (Get-Item (Join-Path $OutDir 'screen.png') -ErrorAction SilentlyContinue).Length)
 }
 Log "step 4/4 done: $info"
@@ -187,8 +215,12 @@ Log "step 4/4 done: $info"
 Log '==================== VERDICT ===================='
 $accelOk = (Get-Content $accelFile -ErrorAction SilentlyContinue | Out-String) -match '(?i)(Hyper-V|WHPX|hardware acceleration is (available|enabled)|is installed and usable)'
 $softOnly = ($Gpu -eq 'swiftshader_indirect')
-if ($booted -and $accelOk -and -not $softOnly)      { Log 'Go              : accelerated cold boot OK within timeout.' }
-elseif ($booted -and $softOnly)                     { Log 'Conditional Go  : boots only with software rendering (swiftshader). OK for S-1 functional cases; NOT valid for S-6 performance/size data.' }
+$blogText = Get-Content $bootLog -Raw -ErrorAction SilentlyContinue
+$softGpu  = $blogText -match '(?im)(gles_mode_selected\s*:\s*swiftshader|setCurrentRenderer:\s*swiftshader|OpenGL ES Translator \(Google SwiftShader\))'
+if ($booted -and $accelOk -and ($softOnly -or $softGpu)) {
+    Log 'Go (functional) : cold boot OK within timeout. CPU acceleration via WHPX/Hyper-V; GPU is SOFTWARE rendering (SwiftShader/Lavapipe). OK for functional checks, NOT for hardware-GPU or S-6 performance/size claims.'
+}
+elseif ($booted -and $accelOk)                       { Log 'Go              : accelerated cold boot OK within timeout; confirm the actual renderer in device-info.txt.' }
 elseif ($booted)                                    { Log 'Go (check accel): booted, but accel-check output not recognised - read accel-check.txt.' }
 elseif ($accelOk)                                   { Log 'NoGo (boot)     : acceleration available but boot_completed not reached in ' + $BootTimeoutSec + 's - read emulator-boot.log / boot-timing.txt.' }
 else                                                  { Log 'NoGo (accel)    : hypervisor/WHPX not usable - fall back to EMU-1 path 3 (real device / cloud device).' }
