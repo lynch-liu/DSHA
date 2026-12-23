@@ -3,7 +3,7 @@
     "apk":  {
                 "path":  "spike/evidence/T103-split/split-arm64-v8a.apk",
                 "bytes":  190436323,
-                "sha256":  "96758a9ce0e6aa5aee52890096a66e42f7f98c6e840b27b2ef03a249b63cf32b"
+                "sha256":  "6cb4dc7cbaea04ba5cdd60c67ad4bf637e428efc834ab30f4bf3bbb7b4641fa2"
             },
     "libnode":  {
                     "storedBytes":  138701472,
@@ -11,8 +11,8 @@
                     "sha256":  "4673235487491a431ddc42dbd9f98503c16c50b14983194b0df944d2f47bfb5f"
                 },
     "bridge":  {
-                   "bytes":  8136,
-                   "sha256":  "e979f9c7607168b977cf003181b7ab528327cab3099295fb9bc7ffdb5b5ccae9"
+                   "bytes":  8824,
+                   "sha256":  "048b3b95ccf50e9a71cc9a38888c7f0987b417ca7e163929690fad85c78a0520"
                },
     "logshim":  {
                     "bytes":  6552
@@ -21,8 +21,8 @@
                       "bytes":  9485032
                   },
     "closureExtraZip":  {
-                            "bytes":  21337284,
-                            "sha256":  "ca699df4171bcefef186984f4eb37dbac169de81e2b8038a31ce9a456d6e75fe",
+                            "bytes":  21337220,
+                            "sha256":  "1a88f6c89ff331204e0ec2a7be5f13a96a8fd0354f472f4bb985c039198879dc",
                             "filesCopied":  13311
                         },
     "engineZip":  {
