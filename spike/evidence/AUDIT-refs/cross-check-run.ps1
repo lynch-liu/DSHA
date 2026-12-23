@@ -26,7 +26,56 @@ foreach ($l in $boardLines) {
   if ($l -match '^\|\s*\*\*[0-9a-f]{7,40}') { $latest = $l }
 }
 if (-not $latest) { Write-Error 'no t-row found in BOARD-CHECK run registry'; exit 2 }
+
+# t38 fix (selector robustness): the previous selector (^\|\s*\*\*hex) silently
+# FELL BACK to the previous row when the latest row was malformed (a swapped
+# row stops matching the hex pattern) - the t36 "latest selector" hazard again.
+# Selector now accepts any bold-first-cell data row or the legacy placeholder,
+# so a malformed latest row is VALIDATED, never skipped. $cols is computed AFTER
+# the final selector (computing it earlier validated the STALE row - caught by
+# TEST1: a swapped row printed as latest while the checks ran on the previous row).
+# Codepoint escapes keep this script ASCII-only (PS 5.1 parses BOM-less UTF-8
+# as ANSI; a Chinese literal broke the regex quote earlier).
+$latest = $null
+foreach ($l in $boardLines) {
+  if ($l -match '^\|\s*(\*\*|[\u672A\u767B\u8BB0])') { $latest = $l }
+}
+if (-not $latest) { Write-Error 'no data row found in BOARD-CHECK run registry'; exit 2 }
 $cols = ($latest.Trim().Trim('|') -split '\|' | ForEach-Object { $_.Trim() })
+
+# t38: column-order assertion (fourth failure mode). The registry table's column
+# semantics are machine-checked now: column count must equal the header's, column 1
+# must be a 7-40 hex hash or the legacy placeholder, column 2 must be a run label
+# (tN ...), never a mode string. Without this, a swapped-cell row silently
+# miscompares (t37 shipped one such row).
+$headerColCount = 0
+# anchor on the registry SEPARATOR row (all dashes), not on any line containing
+# the word HEAD - the section-5 table rows also contain HEAD and would give 6
+$separatorColCount = 0
+foreach ($sl in $boardLines) {
+  if ($sl -match '^\|(-{2,}\|)+$') { $separatorColCount = ($sl.Trim().Trim('|') -split '\|').Count }
+}
+$headerColCount = $separatorColCount
+$c0 = ($cols[0] -replace '\*','')
+$c1 = ($cols[1] -replace '\*','')
+if ($headerColCount -eq 0 -or $cols.Count -ne $headerColCount) {
+  Write-Host 'MALFORMED-ROW'
+  Write-Host "registry latest row column count: $($cols.Count) ; header column count: $headerColCount"
+  Write-Host '  (column count mismatch - the row was written with a different layout; see AUDIT-refs README section 8, t38)'
+  exit 1
+}
+if ($c0 -notmatch '^[0-9a-f]{7,40}$' -and $c0 -notmatch '[\u672A\u767B\u8BB0]') {
+  Write-Host 'MALFORMED-ROW'
+  Write-Host "registry latest row column 1 is neither a hash nor the legacy placeholder: '$c0'"
+  Write-Host '  (the HEAD cell holds something else - a run label leaked in? - see AUDIT-refs README section 8, t38)'
+  exit 1
+}
+if ($c1 -notmatch '^t\d+') {
+  Write-Host 'MALFORMED-ROW'
+  Write-Host "registry latest row column 2 is not a run label (a mode string leaked into the HEAD cell?): '$c1'"
+  Write-Host '  (column 2 must start with tN; see AUDIT-refs README section 8, t38)'
+  exit 1
+}
 
 $auditText = [System.IO.File]::ReadAllText($auditReadme)
 $toolMarker = ''

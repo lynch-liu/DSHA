@@ -160,16 +160,18 @@ t31 重跑 audit.ps1 的数字与队长跑次（files=347/hex=141/fail=0）大�
 
 口径：同一 HEAD 下 tracked / all 两组并录；「FAIL=0」一律读作该 HEAD + 模式的快照结论，跨 HEAD/跨模式引用必须带全列。工具版本列记 audit.ps1 的当轮形态。
 
-| 被审计 HEAD | 模式 | files | refs | hex PASS | hex FAIL | nonRepo | negative | lineClaims (fail) | ctrl | 工具版本 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 未登记（t37 补列前） | all（含自身产物） | 339→347 | — | 111→141 | 0 | — | — | 18→19 | — | audit.ps1 40-hex 版 |
-| 未登记（t37 补列前） | all | 347 | — | 141 | 0 | — | — | 19 | — | audit.ps1 t21 加宽版 |
-| 未登记（t37 补列前） | all | 351 | 473 | 527（repoChecked 503） | 1 | 24 | — | 80 (31) | 0 | audit.ps1 t23/t24 版 |
-| **7e48820** | **t33 tracked** | **320** | **472** | **509** ⚠️ | **0** | **22** | **35** | **80 (31)** | **0** | audit.ps1 t33（param -All + negative 登记） |
-| **7e48820** | **t33 all** | **351** | **473** | **509** ⚠️ | **0** | **22** | **35** | **80 (31)** | **0** | 同上 |
+| 被审计 HEAD | 模式 | files | refs | hex | PASS | FAIL | nonRepo | negative | lineClaims (fail) | ctrl | 工具版本 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 未登记（t37 补列前） | all（含自身产物） | 339→347 | — | 111→141 | — | 0 | — | — | 18→19 | — | audit.ps1 40-hex 版 |
+| 未登记（t37 补列前） | all | 347 | — | 141 | — | 0 | — | — | 19 | — | audit.ps1 t21 加宽版 |
+| 未登记（t37 补列前） | all | 351 | 473 | 527（repoChecked 503） | — | 1 | 24 | — | 80 (31) | 0 | audit.ps1 t23/t24 版 |
+| **7e48820** | **t33 tracked** | **320** | **472** | **509** ⚠️ | **509** | **0** | **22** | **35** | **80 (31)** | **0** | audit.ps1 t33（param -All + negative 登记） |
+| **7e48820** | **t33 all** | **351** | **473** | **509** ⚠️ | **509** | **0** | **22** | **35** | **80 (31)** | **0** | 同上 |
 | **3d5b4ea** | **t34 tracked** | **321** | **480** | **535** | **508** | **0** | **22** | **5** | **95 (35)** | **0** | audit.ps1 t34（表格列读取 + PASS 扣 negative + 安全栅） |
-| **bb5d49c** | **t36 tracked** | **321** | **480** | **535** | **508** | **0** | **22** | **5** | **95 (35)** | **0** | audit.ps1 t36（dual-face 分面 total/external/self + STALE-ROW 版本锚定 + tool 标记） |
-| **0e6457f（t37 tracked）** | **tracked（默认，git ls-files）** | **321** | **480** | **535** | **508** | **0** | **22** | **5** | **95 (35)** | **0** | audit.ps1 t37（BOM 源 + audited-HEAD 盖章 + mojibake 第二断言 + STALE-HEAD） |
+| **7ef1fe9** | **t36 tracked** | **321** | **480** | **535** | **508** | **0** | **22** | **5** | **95 (35)** | **0** | audit.ps1 t36（dual-face 分面 total/external/self + STALE-ROW 版本锚定 + tool 标记） |
+| *t38 口径（就地留痕，不覆写计数）*：t36 行原回填值 `bb5d49c` 系 t36 交账首行笔误被当真值拄入（该列 t37 才新建、回填时无从校验）；t38 按「本卡提交之父」规则改正为 `7ef1fe9`（`0e6457f` 的父，git rev-parse 实测）；计数列未动。 |
+| **0e6457f** | **t37 tracked** | **321** | **480** | **535** | **508** | **0** | **22** | **5** | **95 (35)** | **0** | audit.ps1 t37（BOM 源 + audited-HEAD 盖章 + mojibake 第二断言 + STALE-HEAD） |
+| **0659d28** | **t38 tracked** | **321** | **480** | **540** | **511** | **2** | **22** | **5** | **95 (35)** | **0** | audit.ps1 t37（BOM 源，未改；t38 仅修本表 + cross-check 列序断言） |
 
 > **t36 分面注（④）**：t33/t34 行为全量口径（不分面）；t36 起报告头部与 [audit] 行按 **total / external / self** 三行分面计数，每面六项各自等式成立（判定标准未降，self 面照旧实校）。本轮：external hex 122 = PASS 117 / FAIL 0 + nonRepo 5 + negative 0；self hex 413 = PASS 391 / FAIL 0 + nonRepo 17 + negative 5（self 占扫描集 hex 声称 77.2%，与 t34 人工实测的 77% 原始 token 占比同量级、口径不同）。
 
@@ -193,3 +195,14 @@ JSON 里以 `invariant` 字段固化。
 > **t34 自纠**：上一段「漂移全部来自在飞未跟踪件」**归因不准确**——在飞件只贡献 refs 差
 > 与 1 个文件；hex 漂移的大头是审计件自身（`AUDIT-refs/README.md` 685 + `board-snapshot-t31.md`
 > 375 = 1371 个 tracked hex token 的 77%）。以 L178–183 更正段为准。
+
+## 9. 收线声明（t38）
+
+**本队证据审计线于 t38 关闭，共十向量**：可解析性（git cat-file）/ 行号反查 / 字节门禁（C0/DEL/U+FFFD + 应为-ASCII 的 CJK 断言）/ 豁免安全栅（登记哈希不得可解析）/ 跨件一致性（cross-check-run.ps1）/ 两面计数（external vs self）/ 时效锚定（STALE-ROW 版本锚 + STALE-HEAD）/ 编码往返（mojibake，BOM 口径）/ 列序（MALFORMED-ROW，t38 新增）/ 豁免面（negative 登记）。**t38 之后队长不再开「审计自己的审计」卡**；后续缺陷只能附在交付卡里登记。
+
+**t38 负面测试两截（单引号写入，恢复后复扫）**：
+- **TEST 1（列互换）**：t38 行前两列临时互换（HEAD 单元格放跑次标签）⇒ `MALFORMED-ROW` / `registry latest row column 1 is neither a hash nor the legacy placeholder: 't38 tracked'` + exit 1；恢复后 `CROSSCHECK=OK` exit 0。
+- **TEST 2（STALE-HEAD 复验）**：行 HEAD 改 `1111111` ⇒ `STALE-HEAD` exit 1；恢复后 OK（t37 已验，本轮复跑确认新断言未破坏旧路径）。
+- **TEST 2（STALE-HEAD 复验）**：行 HEAD 改 `1111111` ⇒ `STALE-HEAD` / `registry latest row audited HEAD: 1111111 ; report header: 0e6457f ; live git HEAD (context only): 0659d28` + exit 1；恢复后 OK（t37 已验，本轮复跑确认新断言未破坏旧路径）。
+- **t38 附带修掉的两个隐藏缺陷（负面测试逼出来的）**：① 全表列数本不一致——表头 11 列（hex PASS/hex FAIL 两列并标）而 t34 起数据行 12 列（hex/PASS/FAIL 分列），t33 与「未登记」历史行 11 列；t38 把表头改为 12 列（hex | PASS | FAIL）并给 t33/未登记行补上缺失的 PASS 单元格，全表列数一致。② cross-check 的行选择器与 `$cols` 计算顺序有 stale 风险——首跑 TEST 1 时选择器已选中互换行、但 `$cols` 仍是上一行的细胞，检查静默跑在旧行上（输出打印新行、判定用旧行）；修正为「最终选择器之后再算 `$cols`」，并把选择器从「只认 `**hex` 开头」放宽为「`**` 开头或未登记占位」，使坏行被校验而不是被跳过（t36「latest 选择器」同族坑的镜像）。
+③ t38 自身编辑使扫描声称数上升（相对 t37 行的 535/508/0）：新增 hex 提及（改正值、t38 行 HEAD、口径行引用的原错值）多为真提交（PASS）；**FAIL 位全部是 §9 负面测试转录用到的假哈希**（本轮两个测试各引用一次）——如实保留，不清零（自产物面照旧实校；数字以本表 t38 行为准）。
