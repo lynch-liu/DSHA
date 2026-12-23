@@ -22,7 +22,7 @@ Scanned files: 321; path refs: 480 (resolved-in-repo 228 / cross-tree 20 / pseud
 | 7 | `account.json/account.md` | spike/evidence/T103-size-accounting/README.md:13 | A | P3 | TBD | register |
 | 8 | `apk-form/README.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P3 | TBD | register |
 | 9 | `attachment-local/package.json` | docs/RUNBOOK-device.md:243;spike/evidence/BOARD-CHECK/HE-LINE-DEFECTS.md:10 | A | P3 | TBD | register |
-| 10 | `AUDIT-refs/README.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189;spike/evidence/BOARD-CHECK/board-snapshot-t31.md:245;spike/evidence/BOARD-CHECK/HE-LINE-DEFECTS.md:11;spike/evidence/BOARD-CHECK/HE-LINE-DEFECTS.md:12; ...total 7 sites | A | P3 | TBD | register |
+| 10 | `AUDIT-refs/README.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189;spike/evidence/BOARD-CHECK/board-snapshot-t31.md:245;spike/evidence/BOARD-CHECK/HE-LINE-DEFECTS.md:11;spike/evidence/BOARD-CHECK/HE-LINE-DEFECTS.md:12; ...total 8 sites | A | P3 | TBD | register |
 | 11 | `AUDIT-refs/verify-refs-fix.md` | spike/evidence/BOARD-CHECK/board-snapshot-t31.md:189 | A | P3 | TBD | register |
 | 12 | `base/cordis.patch.yml` | spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:6;spike/evidence/S-3-prep/README.md:84 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
 | 13 | `bash-sandbox/README.md` | files/bundles/dsh-mobile/cordis.patch.yml:128;spike/evidence/S-3-prep/mobile-overlay.cordis.patch.yml:114 | B | P2 | T101/T102 (path qualification) | qualify as dsh-src/... or repo/...; unqualified dsh-src package paths are ambiguous |
@@ -727,9 +727,9 @@ Scanned files: 321; path refs: 480 (resolved-in-repo 228 / cross-tree 20 / pseud
 | `fcb9d5b` | spike/evidence/BOARD-CHECK/README.md:109 | PASS |
 | `f3664d7` | spike/evidence/BOARD-CHECK/README.md:111 | PASS |
 | `02adc56` | spike/evidence/BOARD-CHECK/README.md:155 | negative |
-| `de29b4d` | spike/evidence/BOARD-CHECK/README.md:173 | PASS |
-| `de29b4d` | spike/evidence/BOARD-CHECK/README.md:174 | PASS |
-| `02adc56` | spike/evidence/BOARD-CHECK/README.md:175 | negative |
+| `de29b4d` | spike/evidence/BOARD-CHECK/README.md:175 | PASS |
+| `de29b4d` | spike/evidence/BOARD-CHECK/README.md:176 | PASS |
+| `02adc56` | spike/evidence/BOARD-CHECK/README.md:177 | negative |
 | `1e0e26a` | spike/evidence/D3-EMBED/README.md:34 | PASS |
 | `bb5d49c` | spike/evidence/DEVICE-CHECKLIST/cite-report.md:60 | PASS |
 | `de29b4d` | spike/evidence/DEVICE-CHECKLIST/cite-report.md:61 | PASS |

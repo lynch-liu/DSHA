@@ -1,5 +1,5 @@
 {
-    "generatedAt":  "2026-12-23T04:42:34.0466173Z",
+    "generatedAt":  "2026-12-23T04:47:17.7561811Z",
     "filesScanned":  321,
     "pathRefs":  {
                      "pseudo":  136,
@@ -134,8 +134,9 @@
                                       "spike/evidence/BOARD-CHECK/HE-LINE-DEFECTS.md:11",
                                       "spike/evidence/BOARD-CHECK/HE-LINE-DEFECTS.md:12",
                                       "spike/evidence/BOARD-CHECK/HE-LINE-DEFECTS.md:13",
-                                      "spike/evidence/BOARD-CHECK/README.md:180",
-                                      "spike/evidence/BOARD-CHECK/README.md:188"
+                                      "spike/evidence/BOARD-CHECK/README.md:172",
+                                      "spike/evidence/BOARD-CHECK/README.md:182",
+                                      "spike/evidence/BOARD-CHECK/README.md:190"
                                   ],
                         "type":  "A",
                         "prio":  "P3",
@@ -221,7 +222,7 @@
                                       "spike/evidence/BOARD-CHECK/HE-LINE-DEFECTS.md:14",
                                       "spike/evidence/BOARD-CHECK/M1-GAPS.md:4",
                                       "spike/evidence/BOARD-CHECK/M1-GAPS.md:43",
-                                      "spike/evidence/BOARD-CHECK/README.md:181"
+                                      "spike/evidence/BOARD-CHECK/README.md:183"
                                   ],
                         "type":  "A",
                         "prio":  "P3",
@@ -4306,17 +4307,17 @@
                         },
                         {
                             "hash":  "de29b4d",
-                            "from":  "spike/evidence/BOARD-CHECK/README.md:173",
+                            "from":  "spike/evidence/BOARD-CHECK/README.md:175",
                             "type":  "PASS"
                         },
                         {
                             "hash":  "de29b4d",
-                            "from":  "spike/evidence/BOARD-CHECK/README.md:174",
+                            "from":  "spike/evidence/BOARD-CHECK/README.md:176",
                             "type":  "PASS"
                         },
                         {
                             "hash":  "02adc56",
-                            "from":  "spike/evidence/BOARD-CHECK/README.md:175",
+                            "from":  "spike/evidence/BOARD-CHECK/README.md:177",
                             "type":  "negative"
                         },
                         {
