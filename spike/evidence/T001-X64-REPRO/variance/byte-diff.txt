@@ -1,0 +1,3 @@
+old=140568104B new=140568104B equal_len=True
+differing 1MB chunks: 118 / 135
+first-chunk byte clusters: 43932 (density ~4%, header-region 0x98-0x149 1-2B clusters = address shift)

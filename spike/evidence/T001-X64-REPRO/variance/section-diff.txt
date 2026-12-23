@@ -1,0 +1,50 @@
+old sections=34 new sections=34
+DIFF line6:
+  old: [ 6] .dynstr           STRTAB          0000000000157c44 157c44 247336 00   A  0   0  1
+  new: [ 6] .dynstr           STRTAB          0000000000157c44 157c44 247340 00   A  0   0  1
+DIFF line7:
+  old: [ 7] .rela.dyn         RELA            000000000039ef80 39ef80 298aa0 18   A  2   0  8
+  new: [ 7] .rela.dyn         RELA            000000000039ef88 39ef88 298aa0 18   A  2   0  8
+DIFF line8:
+  old: [ 8] .rela.plt         RELA            0000000000637a20 637a20 06d260 18  AI  2  20  8
+  new: [ 8] .rela.plt         RELA            0000000000637a28 637a28 06d260 18  AI  2  20  8
+DIFF line9:
+  old: [ 9] .rodata           PROGBITS        00000000006a4c80 6a4c80 2e06444 00 AMS  0   0 64
+  new: [ 9] .rodata           PROGBITS        00000000006a4cc0 6a4cc0 2e06444 00 AMS  0   0 64
+DIFF line10:
+  old: [10] .eh_frame_hdr     PROGBITS        00000000034ab0c4 34ab0c4 0fe8bc 00   A  0   0  4
+  new: [10] .eh_frame_hdr     PROGBITS        00000000034ab104 34ab104 0fe8bc 00   A  0   0  4
+DIFF line11:
+  old: [11] .eh_frame         PROGBITS        00000000035a9980 35a9980 49732c 00   A  0   0  8
+  new: [11] .eh_frame         PROGBITS        00000000035a99c0 35a99c0 49732c 00   A  0   0  8
+DIFF line12:
+  old: [12] .text             PROGBITS        0000000003a40cc0 3a40cc0 334dfdc 00 AXR  0   0 64
+  new: [12] .text             PROGBITS        0000000003a40d00 3a40d00 334dfdc 00 AXR  0   0 64
+DIFF line13:
+  old: [13] malloc_hook       PROGBITS        0000000006d8ec9c 6d8ec9c 00020f 00  AX  0   0  2
+  new: [13] malloc_hook       PROGBITS        0000000006d8ecdc 6d8ecdc 00020f 00  AX  0   0  2
+DIFF line14:
+  old: [14] .plt              PROGBITS        0000000006d8eeb0 6d8eeb0 048c50 00  AX  0   0 16
+  new: [14] .plt              PROGBITS        0000000006d8eef0 6d8eef0 048c50 00  AX  0   0 16
+DIFF line15:
+  old: [15] .data.rel.ro      PROGBITS        0000000006ddbb00 6dd7b00 141288 00  WA  0   0 16
+  new: [15] .data.rel.ro      PROGBITS        0000000006ddbb40 6dd7b40 141288 00  WA  0   0 16
+DIFF line16:
+  old: [16] .fini_array       FINI_ARRAY      0000000006f1cd88 6f18d88 000018 00  WA  0   0  8
+  new: [16] .fini_array       FINI_ARRAY      0000000006f1cdc8 6f18dc8 000018 00  WA  0   0  8
+DIFF line17:
+  old: [17] .init_array       INIT_ARRAY      0000000006f1cda0 6f18da0 000170 00  WA  0   0  8
+  new: [17] .init_array       INIT_ARRAY      0000000006f1cde0 6f18de0 000170 00  WA  0   0  8
+DIFF line18:
+  old: [18] .dynamic          DYNAMIC         0000000006f1cf10 6f18f10 0001c0 10  WA  6   0  8
+  new: [18] .dynamic          DYNAMIC         0000000006f1cf50 6f18f50 0001d0 10  WA  6   0  8
+DIFF line19:
+  old: [19] .got              PROGBITS        0000000006f1d0d0 6f190d0 009408 00  WA  0   0  8
+  new: [19] .got              PROGBITS        0000000006f1d120 6f19120 009408 00  WA  0   0  8
+DIFF line20:
+  old: [20] .got.plt          PROGBITS        0000000006f264d8 6f224d8 024638 00  WA  0   0  8
+  new: [20] .got.plt          PROGBITS        0000000006f26528 6f22528 024638 00  WA  0   0  8
+DIFF line21:
+  old: [21] .relro_padding    NOBITS          0000000006f4ab10 6f46b10 0004f0 00  WA  0   0  1
+  new: [21] .relro_padding    NOBITS          0000000006f4ab60 6f46b60 0004a0 00  WA  0   0  1
+section table differing lines: 16

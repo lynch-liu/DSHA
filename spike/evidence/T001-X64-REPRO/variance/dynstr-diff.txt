@@ -1,0 +1,16 @@
+dynstr line diffs: 3811
+  => [    2f] __android_log_print
+  => [    43] _ZN4node15SnapshotBuilder23GetEmbeddedSnapshotDataEv
+  => [    78] _ZN8simdjson14fractured_jsonINS_3dom7elementEEENSt6__ndk112basic_stringIcNS3_11char_traitsI
+  => [    ed] _ZN8simdjson14fractured_jsonINS_3dom7elementEEENSt6__ndk112basic_stringIcNS3_11char_traitsI
+  => [   180] _ZN8simdjson8internal24fractured_string_builder6appendERKNS_3dom7elementE
+  => [   1ca] _ZdlPvm
+  => [   1d2] _ZdaPv
+  => [   1d9] _Znwm
+  => [   1df] memmove
+  => [   1e7] _ZN8simdjson8internal18structure_analyzer13analyze_arrayERKNS_3dom5arrayEm
+  => [   232] _ZN8simdjson8internal18structure_analyzer14analyze_objectERKNS_3dom6objectEm
+  => [   27f] _ZN8simdjson8internal18structure_analyzer14analyze_scalarERKNS_3dom7elementE
+  => [   2cc] _ZN8simdjson8internal24fractured_string_builder14format_elementERKNS_3dom7elementERKNS0_15e
+  => [   338] _ZN8simdjson8internal15element_metricsD2Ev
+  => [   363] _ZN8simdjson14fractured_jsonINS_3dom5arrayEEENSt6__ndk112basic_stringIcNS3_11char_traitsIcE
