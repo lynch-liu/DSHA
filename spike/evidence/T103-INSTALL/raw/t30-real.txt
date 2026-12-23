@@ -1,0 +1,292 @@
+=== t50 real-device run: device=d25353bb abi=arm64-native ===
+--- env ---
+getenforce = Enforcing
+ro.build.version.release = 12
+ro.product.cpu.abi = arm64-v8a
+ro.dalvik.vm.native.bridge = 0
+ro.dalvik.vm.isa.arm64 = 
+loadavg = 2.76 2.73 2.92 1/5876 19961
+
+--- [0] install APK + reset app state ---
+Performing Incremental Install
+Performing Streamed Install
+Success
+run-as cp: -rw-rw-rw- 1 u0_a293 u0_a293 24108644 2026-12-23 22:52 files/engine.zip
+
+--- [1] install v1 ---
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: timeout
+am: LaunchState: UNKNOWN (-1)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 10112
+am: Complete
+12-23 22:52:58.435 20071 20071 I T103    : mode=install
+12-23 22:52:58.460 20071 20071 I T103    : install: engine.zip sha256=22ada28d0f500f2bbdb7f81a462261839db5469ab8941e4e1d8f1c802f8800bb sha16=22ada28d0f500f2b
+[install] mode=install first-T103-line after 2.3s (timeout 120s)
+v1 sha16 = 22ada28d0f500f2b
+
+--- [2] boot verify v1 ---
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: ok
+am: LaunchState: UNKNOWN (0)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 253
+am: Complete
+12-23 22:53:14.939 20322 20322 I T103    : mode=boot
+12-23 22:53:14.939 20322 20322 I T103    : read_current DEBUG: len=16 raw=[32326164613238643066353030663262] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 22:53:14.939 20322 20322 I T103    : BOOT: current=22ada28d0f500f2b dir exists
+12-23 22:53:14.939 20322 20322 I T103    : BOOT: symlink consistent -> engine-engine-22ada28d0f500f2b
+12-23 22:53:14.940 20322 20322 I T103    : PRELOAD t103log ok=0xd4d971485f613beb dlsym(default)=0x7b81f27648 dlsym(self)=0x7b81f27648
+12-23 22:53:14.950 20322 20322 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so
+12-23 22:53:14.953 20322 20322 I T103    : BOOT: VERIFY PASS sha=22ada28d0f500f2b
+[boot] mode=boot first-T103-line after 2.2s (timeout 60s)
+boot v1 result: 12-23 22:53:14.939 20322 20322 I T103    : BOOT: current=22ada28d0f500f2b dir exists | 12-23 22:53:14.939 20322 20322 I T103    : BOOT: symlink consistent -> engine-engine-22ada28d0f500f2b | 12-23 22:53:14.950 20322 20322 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so | 12-23 22:53:14.953 20322 20322 I T103    : BOOT: VERIFY PASS sha=22ada28d0f500f2b
+
+--- [3] build v2 zip (copy + marker) + install v2 ---
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: timeout
+am: LaunchState: UNKNOWN (-1)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 10098
+am: Complete
+12-23 22:53:19.624 20433 20433 I T103    : mode=install
+12-23 22:53:19.649 20433 20433 I T103    : install: engine.zip sha256=f7e986bc75145bd2b8812c744b1537aeb624e7b0f7df6df155697c644862cdfc sha16=f7e986bc75145bd2
+[install] mode=install first-T103-line after 2.2s (timeout 120s)
+v2 sha16 = f7e986bc75145bd2
+
+--- [4] switch v1 -> v2 (new process resolves v2) ---
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: ok
+am: LaunchState: UNKNOWN (0)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 228
+am: Complete
+12-23 22:53:33.060 20493 20493 I T103    : mode=switch
+12-23 22:53:33.060 20493 20493 I T103    : read_current DEBUG: len=16 raw=[32326164613238643066353030663262] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 22:53:33.064 20493 20493 I T103    : SWITCH: current+symlink -> f7e986bc75145bd2 (prev=22ada28d0f500f2b)
+12-23 22:53:33.065 20493 20493 I T103    : PRELOAD t103log ok=0x849e0daa7a5da6af dlsym(default)=0x7b82137648 dlsym(self)=0x7b82137648
+12-23 22:53:33.076 20493 20493 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so
+12-23 22:53:33.078 20493 20493 I T103    : SWITCH: VERIFY PASS sha=f7e986bc75145bd2
+[switch] mode=switch first-T103-line after 2.3s (timeout 60s)
+switch result: 12-23 22:53:33.060 20493 20493 I T103    : mode=switch | 12-23 22:53:33.064 20493 20493 I T103    : SWITCH: current+symlink -> f7e986bc75145bd2 (prev=22ada28d0f500f2b) | 12-23 22:53:33.076 20493 20493 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so | 12-23 22:53:33.078 20493 20493 I T103    : SWITCH: VERIFY PASS sha=f7e986bc75145bd2
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: ok
+am: LaunchState: UNKNOWN (0)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 224
+am: Complete
+12-23 22:53:36.188 20540 20540 I T103    : mode=boot
+12-23 22:53:36.189 20540 20540 I T103    : read_current DEBUG: len=16 raw=[66376539383662633735313435626432] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 22:53:36.189 20540 20540 I T103    : BOOT: current=f7e986bc75145bd2 dir exists
+12-23 22:53:36.189 20540 20540 I T103    : BOOT: symlink consistent -> engine-engine-f7e986bc75145bd2
+12-23 22:53:36.189 20540 20540 I T103    : PRELOAD t103log ok=0xc0b8e0597c603331 dlsym(default)=0x7b81f14648 dlsym(self)=0x7b81f14648
+12-23 22:53:36.199 20540 20540 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so
+12-23 22:53:36.202 20540 20540 I T103    : BOOT: VERIFY PASS sha=f7e986bc75145bd2
+[boot] mode=boot first-T103-line after 2.2s (timeout 60s)
+boot after switch: 12-23 22:53:36.189 20540 20540 I T103    : BOOT: current=f7e986bc75145bd2 dir exists | 12-23 22:53:36.199 20540 20540 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so | 12-23 22:53:36.202 20540 20540 I T103    : BOOT: VERIFY PASS sha=f7e986bc75145bd2
+
+--- [5] rollback v2 -> v1 ---
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: ok
+am: LaunchState: UNKNOWN (0)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 226
+am: Complete
+12-23 22:53:39.241 20588 20588 I T103    : mode=switch
+12-23 22:53:39.241 20588 20588 I T103    : read_current DEBUG: len=16 raw=[66376539383662633735313435626432] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 22:53:39.245 20588 20588 I T103    : SWITCH: current+symlink -> 22ada28d0f500f2b (prev=f7e986bc75145bd2)
+12-23 22:53:39.246 20588 20588 I T103    : PRELOAD t103log ok=0x5426c06ac2dff8f7 dlsym(default)=0x7b82104648 dlsym(self)=0x7b82104648
+12-23 22:53:39.256 20588 20588 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so
+12-23 22:53:39.258 20588 20588 I T103    : SWITCH: VERIFY PASS sha=22ada28d0f500f2b
+[switch] mode=switch first-T103-line after 2.2s (timeout 60s)
+rollback result: 12-23 22:53:39.241 20588 20588 I T103    : mode=switch | 12-23 22:53:39.245 20588 20588 I T103    : SWITCH: current+symlink -> 22ada28d0f500f2b (prev=f7e986bc75145bd2) | 12-23 22:53:39.256 20588 20588 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so | 12-23 22:53:39.258 20588 20588 I T103    : SWITCH: VERIFY PASS sha=22ada28d0f500f2b
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: ok
+am: LaunchState: UNKNOWN (0)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 229
+am: Complete
+12-23 22:53:42.255 20635 20635 I T103    : mode=boot
+12-23 22:53:42.255 20635 20635 I T103    : read_current DEBUG: len=16 raw=[32326164613238643066353030663262] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 22:53:42.255 20635 20635 I T103    : BOOT: current=22ada28d0f500f2b dir exists
+12-23 22:53:42.255 20635 20635 I T103    : BOOT: symlink consistent -> engine-engine-22ada28d0f500f2b
+12-23 22:53:42.256 20635 20635 I T103    : PRELOAD t103log ok=0xee6925e6ae1ad459 dlsym(default)=0x7b8210e648 dlsym(self)=0x7b8210e648
+12-23 22:53:42.266 20635 20635 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so
+12-23 22:53:42.268 20635 20635 I T103    : BOOT: VERIFY PASS sha=22ada28d0f500f2b
+[boot] mode=boot first-T103-line after 2.2s (timeout 60s)
+boot after rollback: 12-23 22:53:42.255 20635 20635 I T103    : BOOT: current=22ada28d0f500f2b dir exists | 12-23 22:53:42.266 20635 20635 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so | 12-23 22:53:42.268 20635 20635 I T103    : BOOT: VERIFY PASS sha=22ada28d0f500f2b
+
+--- [6] build v3 zip (marker v3) + half-state: mid_unpack (SIGKILL during unpack) ---
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: ok
+am: LaunchState: UNKNOWN (0)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 249
+am: Complete
+12-23 22:53:47.116 20853 20853 I T103    : mode=install
+12-23 22:53:47.140 20853 20853 I T103    : install: engine.zip sha256=8ba701f4be47a58a0d6e5bebffb1fa7fa70547f87e9a09dd746eff9d5b265017 sha16=8ba701f4be47a58a
+12-23 22:53:47.152 20853 20853 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 22:53:47.152 20853 20853 I T103    : hard_kill: raising SIGKILL
+12-23 22:53:47.326 20876 20876 I T103    : mode=install
+12-23 22:53:47.351 20876 20876 I T103    : install: engine.zip sha256=8ba701f4be47a58a0d6e5bebffb1fa7fa70547f87e9a09dd746eff9d5b265017 sha16=8ba701f4be47a58a
+12-23 22:53:47.362 20876 20876 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 22:53:47.362 20876 20876 I T103    : hard_kill: raising SIGKILL
+12-23 22:53:47.530 20898 20898 I T103    : mode=install
+12-23 22:53:47.554 20898 20898 I T103    : install: engine.zip sha256=8ba701f4be47a58a0d6e5bebffb1fa7fa70547f87e9a09dd746eff9d5b265017 sha16=8ba701f4be47a58a
+12-23 22:53:47.568 20898 20898 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 22:53:47.568 20898 20898 I T103    : hard_kill: raising SIGKILL
+12-23 22:53:47.729 20923 20923 I T103    : mode=install
+12-23 22:53:47.753 20923 20923 I T103    : install: engine.zip sha256=8ba701f4be47a58a0d6e5bebffb1fa7fa70547f87e9a09dd746eff9d5b265017 sha16=8ba701f4be47a58a
+12-23 22:53:47.764 20923 20923 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 22:53:47.764 20923 20923 I T103    : hard_kill: raising SIGKILL
+12-23 22:53:47.927 20946 20946 I T103    : mode=install
+12-23 22:53:47.951 20946 20946 I T103    : install: engine.zip sha256=8ba701f4be47a58a0d6e5bebffb1fa7fa70547f87e9a09dd746eff9d5b265017 sha16=8ba701f4be47a58a
+12-23 22:53:47.962 20946 20946 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 22:53:47.962 20946 20946 I T103    : hard_kill: raising SIGKILL
+12-23 22:53:48.122 20968 20968 I T103    : mode=install
+12-23 22:53:48.146 20968 20968 I T103    : install: engine.zip sha256=8ba701f4be47a58a0d6e5bebffb1fa7fa70547f87e9a09dd746eff9d5b265017 sha16=8ba701f4be47a58a
+12-23 22:53:48.160 20968 20968 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 22:53:48.160 20968 20968 I T103    : hard_kill: raising SIGKILL
+12-23 22:53:48.322 20991 20991 I T103    : mode=install
+12-23 22:53:48.346 20991 20991 I T103    : install: engine.zip sha256=8ba701f4be47a58a0d6e5bebffb1fa7fa70547f87e9a09dd746eff9d5b265017 sha16=8ba701f4be47a58a
+12-23 22:53:48.357 20991 20991 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 22:53:48.358 20991 20991 I T103    : hard_kill: raising SIGKILL
+12-23 22:53:48.526 21014 21014 I T103    : mode=install
+12-23 22:53:48.550 21014 21014 I T103    : install: engine.zip sha256=8ba701f4be47a58a0d6e5bebffb1fa7fa70547f87e9a09dd746eff9d5b265017 sha16=8ba701f4be47a58a
+12-23 22:53:48.562 21014 21014 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 22:53:48.562 21014 21014 I T103    : hard_kill: raising SIGKILL
+12-23 22:53:48.728 21037 21037 I T103    : mode=install
+12-23 22:53:48.753 21037 21037 I T103    : install: engine.zip sha256=8ba701f4be47a58a0d6e5bebffb1fa7fa70547f87e9a09dd746eff9d5b265017 sha16=8ba701f4be47a58a
+12-23 22:53:48.764 21037 21037 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 22:53:48.764 21037 21037 I T103    : hard_kill: raising SIGKILL
+12-23 22:53:48.928 21061 21061 I T103    : mode=install
+12-23 22:53:48.952 21061 21061 I T103    : install: engine.zip sha256=8ba701f4be47a58a0d6e5bebffb1fa7fa70547f87e9a09dd746eff9d5b265017 sha16=8ba701f4be47a58a
+12-23 22:53:48.964 21061 21061 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 22:53:48.964 21061 21061 I T103    : hard_kill: raising SIGKILL
+12-23 22:53:49.140 21084 21084 I T103    : mode=install
+12-23 22:53:49.165 21084 21084 I T103    : install: engine.zip sha256=8ba701f4be47a58a0d6e5bebffb1fa7fa70547f87e9a09dd746eff9d5b265017 sha16=8ba701f4be47a58a
+12-23 22:53:49.180 21084 21084 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 22:53:49.180 21084 21084 I T103    : hard_kill: raising SIGKILL
+12-23 22:53:49.355 21107 21107 I T103    : mode=install
+12-23 22:53:49.379 21107 21107 I T103    : install: engine.zip sha256=8ba701f4be47a58a0d6e5bebffb1fa7fa70547f87e9a09dd746eff9d5b265017 sha16=8ba701f4be47a58a
+12-23 22:53:49.391 21107 21107 I T103    : install: KILLPOINT mid_unpack reached (3 files written) -> SIGKILL
+12-23 22:53:49.391 21107 21107 I T103    : hard_kill: raising SIGKILL
+[install] mode=install first-T103-line after 2.2s (timeout 120s)
+mid_unpack killpoint + auto-restart evidence above
+residue: total 32
+residue: drwx------ 4 u0_a293 u0_a293 4096 2026-12-23 22:53 .
+residue: drwxrwx--x 5 u0_a293 u0_a293 4096 2026-12-23 22:53 ..
+residue: drwx------ 3 u0_a293 u0_a293 4096 2026-12-23 22:53 8ba701f4be47a58a
+residue: drwx------ 3 u0_a293 u0_a293 4096 2026-12-23 22:53 f7e986bc75145bd2
+residue: ls: files/engine-staging/*/: No such file or directory
+residue: 22ada28d0f500f2b
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: ok
+am: LaunchState: UNKNOWN (0)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 218
+am: Complete
+12-23 22:53:51.135 21251 21251 I T103    : mode=boot
+12-23 22:53:51.135 21251 21251 I T103    : read_current DEBUG: len=16 raw=[32326164613238643066353030663262] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 22:53:51.135 21251 21251 I T103    : BOOT: current=22ada28d0f500f2b dir exists
+12-23 22:53:51.135 21251 21251 I T103    : BOOT: symlink consistent -> engine-engine-22ada28d0f500f2b
+12-23 22:53:51.136 21251 21251 I T103    : PRELOAD t103log ok=0x7dcd141ea98e8a07 dlsym(default)=0x7b81f13648 dlsym(self)=0x7b81f13648
+12-23 22:53:51.146 21251 21251 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so
+12-23 22:53:51.148 21251 21251 I T103    : BOOT: VERIFY PASS sha=22ada28d0f500f2b
+[boot] mode=boot first-T103-line after 2.2s (timeout 60s)
+boot after mid_unpack kill: 12-23 22:53:51.135 21251 21251 I T103    : mode=boot | 12-23 22:53:51.135 21251 21251 I T103    : BOOT: current=22ada28d0f500f2b dir exists | 12-23 22:53:51.135 21251 21251 I T103    : BOOT: symlink consistent -> engine-engine-22ada28d0f500f2b | 12-23 22:53:51.146 21251 21251 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so | 12-23 22:53:51.148 21251 21251 I T103    : BOOT: VERIFY PASS sha=22ada28d0f500f2b
+
+--- [7] half-state H1: current points to nonexistent dir (manual injection) ---
+inject H1: deadbeefdeadbeef
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: ok
+am: LaunchState: UNKNOWN (0)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 201
+am: Complete
+12-23 22:53:54.515 21304 21304 I T103    : mode=boot
+12-23 22:53:54.516 21304 21304 I T103    : read_current DEBUG: len=16 raw=[64656164626565666465616462656566] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 22:53:54.516 21304 21304 E T103    : BOOT: current sha=deadbeefdeadbeef -> engine dir missing: DETERMINISTIC FAILURE (assets fallback not implemented in prototype)
+[boot] mode=boot first-T103-line after 2.1s (timeout 60s)
+boot H1 (current bogus): 12-23 22:53:54.515 21304 21304 I T103    : mode=boot | 12-23 22:53:54.516 21304 21304 E T103    : BOOT: current sha=deadbeefdeadbeef -> engine dir missing: DETERMINISTIC FAILURE (assets fallback not implemented in prototype)
+
+--- [8] half-state H2: symlink dangles (target missing) (manual injection) ---
+inject H2: engine-nope
+inject H2: 22ada28d0f500f2b
+current still: 22ada28d0f500f2b
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: ok
+am: LaunchState: UNKNOWN (0)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 219
+am: Complete
+12-23 22:53:57.646 21362 21362 I T103    : mode=boot
+12-23 22:53:57.647 21362 21362 I T103    : read_current DEBUG: len=16 raw=[32326164613238643066353030663262] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 22:53:57.647 21362 21362 I T103    : BOOT: current=22ada28d0f500f2b dir exists
+12-23 22:53:57.647 21362 21362 I T103    : BOOT: symlink drift (->engine-nope), healing -> engine-22ada28d0f500f2b
+12-23 22:53:57.648 21362 21362 I T103    : PRELOAD t103log ok=0x16ea333ae67140f dlsym(default)=0x7b81f11648 dlsym(self)=0x7b81f11648
+12-23 22:53:57.657 21362 21362 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so
+12-23 22:53:57.660 21362 21362 I T103    : BOOT: VERIFY PASS sha=22ada28d0f500f2b
+[boot] mode=boot first-T103-line after 2.1s (timeout 60s)
+boot H2 (dangling symlink): 12-23 22:53:57.646 21362 21362 I T103    : mode=boot | 12-23 22:53:57.647 21362 21362 I T103    : BOOT: current=22ada28d0f500f2b dir exists | 12-23 22:53:57.647 21362 21362 I T103    : BOOT: symlink drift (->engine-nope), healing -> engine-22ada28d0f500f2b | 12-23 22:53:57.657 21362 21362 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so | 12-23 22:53:57.660 21362 21362 I T103    : BOOT: VERIFY PASS sha=22ada28d0f500f2b
+
+--- [9] half-state: after_current via killpoint (SIGKILL after current, before symlink) ---
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: timeout
+am: LaunchState: UNKNOWN (-1)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 10096
+am: Complete
+12-23 22:54:00.820 21429 21429 I T103    : mode=install
+12-23 22:54:00.844 21429 21429 I T103    : install: engine.zip sha256=f7e986bc75145bd2b8812c744b1537aeb624e7b0f7df6df155697c644862cdfc sha16=f7e986bc75145bd2
+[install] mode=install first-T103-line after 2.4s (timeout 120s)
+residue: lrwxrwxrwx 1 u0_a293 u0_a293 26 2026-12-23 22:54 files/engine -> engine-22ada28d0f500f2b
+residue: engine-22ada28d0f500f2b
+residue: 22ada28d0f500f2b
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: ok
+am: LaunchState: UNKNOWN (0)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 229
+am: Complete
+12-23 22:54:14.425 21492 21492 I T103    : mode=boot
+12-23 22:54:14.426 21492 21492 I T103    : read_current DEBUG: len=16 raw=[32326164613238643066353030663262] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 22:54:14.426 21492 21492 I T103    : BOOT: current=22ada28d0f500f2b dir exists
+12-23 22:54:14.426 21492 21492 I T103    : BOOT: symlink consistent -> engine-engine-22ada28d0f500f2b
+12-23 22:54:14.427 21492 21492 I T103    : PRELOAD t103log ok=0xef3f55c239317f29 dlsym(default)=0x7b81f24648 dlsym(self)=0x7b81f24648
+12-23 22:54:14.437 21492 21492 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so
+12-23 22:54:14.440 21492 21492 I T103    : BOOT: VERIFY PASS sha=22ada28d0f500f2b
+[boot] mode=boot first-T103-line after 2.2s (timeout 60s)
+boot after after_current kill (self-heal?): 12-23 22:54:14.425 21492 21492 I T103    : mode=boot | 12-23 22:54:14.426 21492 21492 I T103    : BOOT: current=22ada28d0f500f2b dir exists | 12-23 22:54:14.426 21492 21492 I T103    : BOOT: symlink consistent -> engine-engine-22ada28d0f500f2b | 12-23 22:54:14.437 21492 21492 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so | 12-23 22:54:14.440 21492 21492 I T103    : BOOT: VERIFY PASS sha=22ada28d0f500f2b
+
+--- [10] recover: clean reinstall v2 + boot + ls -Z ---
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: timeout
+am: LaunchState: UNKNOWN (-1)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 10113
+am: Complete
+12-23 22:54:17.813 21667 21667 I T103    : mode=install
+12-23 22:54:17.838 21667 21667 I T103    : install: engine.zip sha256=f7e986bc75145bd2b8812c744b1537aeb624e7b0f7df6df155697c644862cdfc sha16=f7e986bc75145bd2
+[install] mode=install first-T103-line after 2.2s (timeout 120s)
+am: Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+am: Status: ok
+am: LaunchState: UNKNOWN (0)
+am: Activity: com.dsh.t103/.MainActivity
+am: WaitTime: 236
+am: Complete
+12-23 22:54:30.830 21722 21722 I T103    : mode=boot
+12-23 22:54:30.830 21722 21722 I T103    : read_current DEBUG: len=16 raw=[32326164613238643066353030663262] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 22:54:30.830 21722 21722 I T103    : BOOT: current=22ada28d0f500f2b dir exists
+12-23 22:54:30.830 21722 21722 I T103    : BOOT: symlink consistent -> engine-engine-22ada28d0f500f2b
+12-23 22:54:30.831 21722 21722 I T103    : PRELOAD t103log ok=0x515678a2b5bccd8d dlsym(default)=0x7b81f33648 dlsym(self)=0x7b81f33648
+12-23 22:54:30.841 21722 21722 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so
+12-23 22:54:30.843 21722 21722 I T103    : BOOT: VERIFY PASS sha=22ada28d0f500f2b
+[boot] mode=boot first-T103-line after 2.3s (timeout 60s)
+recovery boot: 12-23 22:54:30.830 21722 21722 I T103    : BOOT: current=22ada28d0f500f2b dir exists | 12-23 22:54:30.830 21722 21722 I T103    : BOOT: symlink consistent -> engine-engine-22ada28d0f500f2b | 12-23 22:54:30.841 21722 21722 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so | 12-23 22:54:30.843 21722 21722 I T103    : BOOT: VERIFY PASS sha=22ada28d0f500f2b
+lrwxrwxrwx 1 u0_a293 u0_a293 26 2026-12-23 22:54 files/engine -> engine-22ada28d0f500f2b
+engine-22ada28d0f500f2b
+22ada28d0f500f2b
+u:object_r:app_data_file:s0:c37,c257,c512,c768 files/engine-current
+loadavg after = 4.62 3.49 3.18 3/5708 21880
+=== run done real ===

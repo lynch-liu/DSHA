@@ -130,3 +130,41 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File build.ps1 -Arm64Only   #
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File run.ps1 -Device emulator-5554 -Abi arm64
 # 同款对 emulator-5556；跑前按 loadfree-check.md 自证负载干净
 ```
+
+## 真机矩阵（t50，2026-12-23，d25353bb / OnePlus 7T Pro / Android 12 / arm64-native / SELinux Enforcing）
+
+- 卡：t50（真机 dlopen 矩阵，依赖 t30 + native2 U-2 设备交接）
+- 运行器：`spike/tools/t30-device/run-real.ps1`（t30 run.ps1 真机口径：每模式 wall-clock 计时轮询 logcat，libc++_shared preload 保留、无 ndk_translation 链）
+- 原始输出：`raw/t30-real.txt`
+- 环境注记：loadavg 进组 2.76、跑后 4.62（x64 重建 job 在跑，计时数字标 load 状态）；getprop ro.product.cpu.abi=arm64-v8a、native.bridge 空（真机无翻译层）
+
+### 时序实测（first-T103-line，含 am start + Activity 创建 + 首条日志）
+
+| 步骤 | 实测 | 备注 |
+|---|---|---|
+| install v1（3260 文件解包 + staging + rename + current） | 2.3 s | sha16=22ada28d0f500f2b；am start 首次 Status: timeout（10 s 窗，冷启动） |
+| boot verify v1 | 2.2 s | BOOT→VERIFY PASS 间隔 10 ms（dlopen 本身 10 ms 级） |
+| install v2 | 2.2 s | sha16=f7e986bc75145bd2 |
+| switch v1→v2 | 2.3 s | SWITCH 完成→VERIFY PASS 18 ms |
+| boot after switch | 2.2 s | VERIFY PASS sha=f7e986bc75145bd2 |
+| rollback v2→v1 | 2.2 s | 回滚后 VERIFY PASS sha=22ada28d0f500f2b |
+| boot after mid_unpack kill | 2.2 s | 见下 kill 风暴 |
+| boot H1（current=deadbeef…） | 2.1 s | 确定性失败（见下） |
+| boot H2（symlink 悬空） | 2.1 s | 自愈（见下） |
+| recovery boot | 2.3 s | VERIFY PASS + ls -Z app_data_file:s0:c37,c257,c512,c768 |
+
+### 四类时序结论（真机 vs 模拟器口径）
+
+1. **dlopen VERIFY 直接原生 arm64 跑通**：真机无翻译层，`VERIFY PASS: resolved=…/files/engine/libnode.so`，preload libc++_shared（RTLD_GLOBAL）+ t103log shim 链原样有效——与模拟器结论一致，且去掉了翻译层变量。
+2. **switch/rollback 原子性**：真机 `SWITCH: current+symlink -> f7e986bc75145bd2 (prev=22ada28d0f500f2b)` + 新进程 VERIFY PASS 跟随；回滚同理。symlink 指针语义在真机 Enforcing 下成立（与 t25/t26 模拟器结论一致，真机无新增限制）。
+3. **mid_unpack kill 风暴在真机同样复现**：SIGKILL 后 ActivityManager 每 ~200 ms 自动重启安装进程（12 轮），与模拟器行为一致——生产安装器需要「安装中」持久标记，本卡 120 s 轮询窗规避。
+4. **H1（current 指向不存在目录）**：真机实测 `BOOT: current sha=deadbeefdeadbeef -> engine dir missing: DETERMINISTIC FAILURE (assets fallback not implemented in prototype)`——无 previous 可回滚（首装未留 prev）时确定性失败，口径与模拟器一致；assets 回退未在本原型实现（生产按 D-3 走 factory 基线）。
+5. **H2（symlink 悬空）自愈**：`BOOT: symlink drift (->engine-nope), healing -> engine-22ada28d0f500f2b` + VERIFY PASS——真机 Enforcing 下 symlink 重指放行（与 t26 app 域结论一致）。
+6. **after_current killpoint 本轮未触发**：真机 install 完成过快（sha16 日志后未见 KILLPOINT after_current 行），residue 显示既有 symlink+current 原样、boot PASS——该半态注入在真机未复现（模拟器 t30 已覆盖语义），如实记录。
+7. **真机冷启动对主机争用不敏感**（native2 t49 结论，491/457/467 ms 与主数同量级）——本卡计时数字在 loadavg 2.76–4.62 下测得，与无争用口径同量级。
+
+### 遗留
+
+- 真机 APK 为 t103-test.apk（arm64-only 构建，sha256 78A2FB52…）；install 完成日志行（rename/current written）本构建未输出，完成性由后续 BOOT VERIFY PASS（sha 匹配）佐证；
+- after_current killpoint 真机复现待补（模拟器已覆盖）；
+- H1 的 assets 回退属生产实现（D-3 factory 基线），原型按设计不实现。
