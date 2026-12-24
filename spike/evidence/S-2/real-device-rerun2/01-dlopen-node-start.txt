@@ -1,0 +1,2 @@
+HELLO_FROM_NODE
+preloaded /data/data/com.dsh.shell/files/t30-matrix/libc++_shared.so -> 0xc23b494247fc2765 dlopened /data/data/com.dsh.shell/files/t30-matrix/libnode.so -> 0xed26ff8b57361665 node::Start resolved -> 0x727f2ad29c, calling with argc=2 STDERR_LINE node::Start returned rc=0

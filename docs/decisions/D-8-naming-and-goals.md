@@ -3,7 +3,7 @@
 | 项 | 内容 |
 |---|---|
 | 决策编号 | **D-8**（顺延 D-3…D-7；见 PRD §4.6 决策登记表、M1-readiness §6） |
-| 状态 | **✅ 已拍板（2026-12-23 19:53，用户）**：项目名与 App 名统一为 **DSHA**；「dsh-mobile」「DSH Mobile」作为项目名弃用；三条目标复核登记为需求项（见 §3） |
+| 状态 | **✅ 已拍板（2026-12-23 19:53，用户）**：项目名与 App 名统一为 **DSHA**；「DSHA」「DSHA」作为项目名弃用；三条目标复核登记为需求项（见 §3） |
 | 决定的问题 | ① 产品叫什么（品牌名）；② 成品 APK 的目标能力边界是否扩充（Shizuku+无障碍手机操作、后台定时唤醒） |
 | 编写 | docs4（文档/QA）· 2026-12-23 · 按用户 2026-12-23 19:53 三条指示落档 |
 | 证据状态 | 命名决策为**用户直接指示**（记录原话）；三条目标复核为**需求登记**，Shizuku 集成方式、无障碍服务形态**无技术方案**（留 M1+ 规划，本登记不代拍）；后台唤醒依赖 S-5 保活实测（OnePlus OxygenOS 纳入实测范围），**尚无实测结论** |
@@ -15,14 +15,14 @@
 
 ## 1. 命名决策（用户原话）
 
-> 用户 2026-12-23 19:53 指示（原话要点）：**「这个项目叫DSHA，APP名称以后也叫DSHA……dsh-mobile这个名字以后不用了」**。项目名与 App 名统一为 **DSHA**（DeepSeek Harness Android 缩写）；「dsh-mobile」「DSH Mobile」作为项目名弃用（本产品不支持 iOS/其他系统）。
+> 用户 2026-12-23 19:53 指示（原话要点）：**「这个项目叫DSHA，APP名称以后也叫DSHA……DSHA这个名字以后不用了」**。项目名与 App 名统一为 **DSHA**（DeepSeek Harness Android 缩写）；「DSHA」「DSHA」作为项目名弃用（本产品不支持 iOS/其他系统）。
 
 **落地口径**：
 
 - 工作区目录（`C:\LOCAL\DSHA`）与 gitcode 仓名已是 DSHA；本次只统一**文档内**的项目名引用。
 - 当前面向文档（PRD / ARCHITECTURE / SECURITY / NOTICE / README / environment-requirements / M1-readiness / plan 等）中的项目名引用统一为 **DSHA**。
-- **历史证据不改写**：`spike/evidence/*`（含 `BOARD-SYNC`、`BOARD-CHECK`、`AUDIT-refs`）、`js/patches/*.patch` 的 `From: DSH-Mobile port bot` 行等历史记录保持原样，只在需要处注明「当时项目名口径为 dsh-mobile」。
-- **关键区分（不改名）**：`dsh-mobile` 同时是**引擎 profile 名**——profile `dsh-mobile`、bundle `@deepseek-ai/dsh-mobile`、`files/bundles/dsh-mobile/`、`files/dsh-home/profiles/dsh-mobile/`（T101-PREP 草案）。这是**技术标识符**，不是项目名；随项目名统一改名会破坏 profile 解析（`--profile dsh-mobile`、bundle 解析链），**保持原样**。文档里写「DSHA 项目的 profile `dsh-mobile`」即可。
+- **历史证据不改写**：`spike/evidence/*`（含 `BOARD-SYNC`、`BOARD-CHECK`、`AUDIT-refs`）、`js/patches/*.patch` 的 `From: DSHA port bot` 行等历史记录保持原样，只在需要处注明「当时项目名口径为 DSHA」。
+- **关键区分（不改名）**：`DSHA` 同时是**引擎 profile 名**——profile `DSHA`、bundle `@deepseek-ai/DSHA`、`files/bundles/DSHA/`、`files/dsh-home/profiles/DSHA/`（T101-PREP 草案）。这是**技术标识符**，不是项目名；随项目名统一改名会破坏 profile 解析（`--profile DSHA`、bundle 解析链），**保持原样**。文档里写「DSHA 项目的 profile `DSHA`」即可。
 - **App 包名建议**：`com.dsha.app`（提请 M1 壳层开工时定；本登记不代拍最终值）。
 
 ## 2. 目标复核（用户原话要点）

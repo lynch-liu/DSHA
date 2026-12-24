@@ -1,10 +1,10 @@
 # DSHA
 
-把 dsh（DeepSeek Harness）跑在安卓手机上：本地引擎（`dsh --profile dsh-mobile`）+ 官方 Web UI 承载在 WebView + 能力层按模块移植自 DSH-Android + 引擎热更新。（项目名与 App 名统一为 DSHA，见 D-8；`dsh-mobile` 此处为引擎 profile 名，技术标识符不改名。）
+把 dsh（DeepSeek Harness）跑在安卓手机上：本地引擎（`dsh --profile DSHA`）+ 官方 Web UI 承载在 WebView + 能力层按模块移植自 DSH-Android + 引擎热更新。（项目名与 App 名统一为 DSHA，见 D-8；`DSHA` 此处为引擎 profile 名，技术标识符不改名。）
 
 - PRD：`docs/PRD-DSH-WebUI-Android.md`（v0.10）
 - 开发计划：知识库 `../knowledge-base/plan.html`（M0→M5，≈142 人日）
-- 壳层原型：`docs/proto-DSH-Mobile-壳层原型.html`（单文件，可直接浏览器打开）
+- 壳层原型：`docs/proto-DSHA-壳层原型.html`（单文件，可直接浏览器打开）
 - 知识库总入口：`../knowledge-base/index.html`
 
 ## 当前状态

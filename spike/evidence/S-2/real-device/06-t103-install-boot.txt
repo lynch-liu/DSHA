@@ -1,0 +1,43 @@
+﻿--- state check ---
+total 23600
+drwxrwx--x  5 u0_a293 u0_a293     4096 2026-12-23 21:58 .
+drwx------ 11 u0_a293 u0_a293     4096 2026-12-23 21:58 ..
+lrwxrwxrwx  1 u0_a293 u0_a293       26 2026-12-23 21:57 engine -> engine-22ada28d0f500f2b
+drwx------  3 u0_a293 u0_a293     4096 2026-12-23 21:57 engine-22ada28d0f500f2b
+drwxrwxrwx  2 u0_a293 u0_a293     4096 2026-12-23 21:58 engine-adb.exe
+-rw-------  1 u0_a293 u0_a293       17 2026-12-23 21:57 engine-current
+drwx------  2 u0_a293 u0_a293     4096 2026-12-23 21:57 engine-staging
+-rw-rw-rw-  1 u0_a293 u0_a293 24108644 2026-12-23 21:56 engine.zip
+22ada28d0f500f2b
+Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: com.dsh.t103/.MainActivity
+WaitTime: 10106
+Complete
+12-23 21:58:50.971 14359 14359 I T103    : mode=install
+12-23 21:58:50.995 14359 14359 I T103    : install: engine.zip sha256=22ada28d0f500f2bbdb7f81a462261839db5469ab8941e4e1d8f1c802f8800bb sha16=22ada28d0f500f2b
+12-23 21:59:00.786  2816  2841 D TheiaManager: KEY:appNameVALUE:T103
+12-23 21:59:02.818  2816 14530 D TheiaManager: KEY:appNameVALUE:T103
+12-23 21:59:04.193 14359 14359 I T103    : install: unpacked 3260 files -> staging/22ada28d0f500f2b
+12-23 21:59:04.196 14359 14359 I T103    : install: renamed -> files/engine-22ada28d0f500f2b
+12-23 21:59:04.196 14359 14359 I T103    : read_current DEBUG: len=16 raw=[32326164613238643066353030663262] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 21:59:04.196 14359 14359 I T103    : finishInstall: previous version=22ada28d0f500f2b
+12-23 21:59:04.201 14359 14359 I T103    : finishInstall: current written -> 22ada28d0f500f2b
+12-23 21:59:04.201 14359 14359 I T103    : finishInstall: DONE sha=22ada28d0f500f2b (verify deferred to boot: libnode not yet staged)
+12-23 22:00:30.892 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep T103'
+v1 sha16 = 22ada28d0f500f2b
+Starting: Intent { cmp=com.dsh.t103/.MainActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.dsh.t103/.MainActivity
+WaitTime: 238
+Complete
+12-23 22:00:32.017 14976 14976 I T103    : mode=boot
+12-23 22:00:32.017 14976 14976 I T103    : read_current DEBUG: len=16 raw=[32326164613238643066353030663262] path=/data/user/0/com.dsh.t103/files/engine-current
+12-23 22:00:32.017 14976 14976 I T103    : BOOT: current=22ada28d0f500f2b dir exists
+12-23 22:00:32.017 14976 14976 I T103    : BOOT: symlink consistent -> engine-engine-22ada28d0f500f2b
+12-23 22:00:32.018 14976 14976 I T103    : PRELOAD t103log ok=0x3d994ddf9e3aadf dlsym(default)=0x7b81f0d648 dlsym(self)=0x7b81f0d648
+12-23 22:00:32.028 14976 14976 I T103    : VERIFY PASS: resolved=/data/user/0/com.dsh.t103/files/engine/libnode.so
+12-23 22:00:32.031 14976 14976 I T103    : BOOT: VERIFY PASS sha=22ada28d0f500f2b
+12-23 22:01:02.062 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep T103'

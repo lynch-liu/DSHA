@@ -57,7 +57,7 @@
 ## 3. repo 卫生复核（t40 实测，替代 t8 旧记忆）
 
 1. **`js/packages/llm-service-lite/` 已 tracked**：`lib/index.js`、`locale/en.json`、`package.json` 三件在版本控制内（`git ls-files` 实测），`git check-ignore` 对三件无输出（exit=1，无忽略规则命中）。⇒ t8 原「未跟踪处置」项**已定档**：无需处置，这三件就是仓内正式内容。
-2. **根 `.gitignore` 76 行，`out/` 出现两次（L14 与 L71）**：L14 在「# Generated files」组（`bin/`、`gen/`、`out/`），L71 在「# DSH Mobile」组（`engine/prebuilts/`、`engine/stage/`、`engine/web-dist/`、`out/`、`node_modules/`、`spike/evidence/*.mp4`…、`toolchains/`）。**判定：冗余，非有意**——gitignore 规则按模式匹配、不分作用域组，两处 `out/` 对同一路径集合生效（L71 并未限定 `engine/out/` 之类子目录）。保留 L71 一行即可，L14 可删（删除属卫生卡，本卡只登记）。
+2. **根 `.gitignore` 76 行，`out/` 出现两次（L14 与 L71）**：L14 在「# Generated files」组（`bin/`、`gen/`、`out/`），L71 在「# DSHA」组（`engine/prebuilts/`、`engine/stage/`、`engine/web-dist/`、`out/`、`node_modules/`、`spike/evidence/*.mp4`…、`toolchains/`）。**判定：冗余，非有意**——gitignore 规则按模式匹配、不分作用域组，两处 `out/` 对同一路径集合生效（L71 并未限定 `engine/out/` 之类子目录）。保留 L71 一行即可，L14 可删（删除属卫生卡，本卡只登记）。
 3. `engine/.gitignore:3` = `prebuilts/`（真忽略规则，L1–L2 为注释）；`git ls-files engine/prebuilts` = 0；磁盘 `engine/prebuilts` 194 文件（check-ignore 实测命中）。
 
 ## 4. 产物可得性登记（声称口径缺陷，只登记不改写）

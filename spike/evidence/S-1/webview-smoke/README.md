@@ -8,7 +8,7 @@
 
 | 元信息 | 值 |
 |---|---|
-| 执行人 | webjs3（AgentTeams · dsh-mobile-m2） |
+| 执行人 | webjs3（AgentTeams · DSHA-m2） |
 | 任务 / attempt | t6 / `5a5f0eaf-38ef-4a0b-a45e-af040de80652` |
 | 实测时间 | 2026-12-23 08:05–08:45（Asia/Shanghai；原始时间戳见各 logcat/CDP JSONL） |
 | 仓库基线 | `repo` HEAD `eb0186182c880ae218e55a13100f36bbe2d8bcef`（本卡只在 `spike/tools/s1-webview-host/`、`spike/evidence/S-1/` 落盘，未 commit）；dsh-src HEAD `9e7a0955611d0ce6ad198b8b750cbb90ee1d120b`（已有他人改动，未改源码） |

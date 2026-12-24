@@ -5,7 +5,7 @@
 | 状态 | v1.0 · 随 M0 定稿（2026-12-22） |
 | 适用 | DSHA（WebUI 承载版；项目名统一见 D-8） |
 | 依据 | `docs/PRD-DSH-WebUI-Android.md` §4.1 / §4.2 / §4.3 / §7.1；`spike/evidence/S-1-recon-0.3.0-rc.4.md` §2/§3 |
-| 拍板同步（2026-12-23） | 只同步口径，不改变「M0 已定稿、M1 未开工」的实现状态。**D-3＝首发引擎内嵌 APK**（不是首启下载；后续 OTA 不变，见 PRD §4.6）；**D-4＝APK `minSdk = 31`（Android 12）、`targetSdk = 36`**。APK `minSdk 31` 是壳的安装门槛；引擎 native 的 NDK 目标 **API 26** 是编译参数，T001/T001-X64 产物不作废、不需重编，两者不要混写。**D-8＝项目名与 App 名统一为 DSHA**（「dsh-mobile」「DSH Mobile」弃用作项目名；引擎 profile 名 `dsh-mobile` 是技术标识符不改名）；三条目标复核（Shizuku+无障碍手机操作＝新增能力项、后台定时唤醒＝S-5 实测范围）见 PRD §2.1 G7/G8 与 D-8 简报 |
+| 拍板同步（2026-12-23） | 只同步口径，不改变「M0 已定稿、M1 未开工」的实现状态。**D-3＝首发引擎内嵌 APK**（不是首启下载；后续 OTA 不变，见 PRD §4.6）；**D-4＝APK `minSdk = 31`（Android 12）、`targetSdk = 36`**。APK `minSdk 31` 是壳的安装门槛；引擎 native 的 NDK 目标 **API 26** 是编译参数，T001/T001-X64 产物不作废、不需重编，两者不要混写。**D-8＝项目名与 App 名统一为 DSHA**（「DSHA」「DSHA」弃用作项目名；引擎 profile 名 `DSHA` 是技术标识符不改名）；三条目标复核（Shizuku+无障碍手机操作＝新增能力项、后台定时唤醒＝S-5 实测范围）见 PRD §2.1 G7/G8 与 D-8 简报 |
 
 ---
 
@@ -23,7 +23,7 @@
 └───────────────┬──────────────────────────────────┬─────────────────────────────┘
        AIDL: start(fd) │                       socketpair DSH_BRIDGE_FD
 ┌───────────── :engine 前台服务（specialUse） ───────────── │  （JSON-RPC 2.0，双向）
-│ libdshengine.so → Node 24 (bionic) → dsh --profile dsh-mobile                    │
+│ libdshengine.so → Node 24 (bionic) → dsh --profile DSHA                    │
 │   bundle: dsh-base + dsh-web-app + @dshdroid/bundle-mobile(android)               │
 │   plugin: android-device(能力桥) · guard(hardline/预算) · android-host(设置/状态) │
 │   rows:   @deepseek-ai/dsh-web-frontend(dist 静态) · host-webserver(127.0.0.1:0)  │
@@ -71,7 +71,7 @@ EngineManager.ensure()
  ├─ 首发：校验并解压 APK assets 内的出厂 engine.zip → 暂存 → files/engine/<sha16>/（整树原子 rename、.installed 最后写）
  │    后续启动/OTA：按 current 装载已安装版本；OTA 升级走实线下载/验签/暂存/回滚（M3）
  │    首启没有联网下载引擎阶段；assets 是出厂包来源，不是第二份可热更的 dist
- ├─ node::Start → dsh --profile dsh-mobile --host 127.0.0.1 --port 0
+ ├─ node::Start → dsh --profile DSHA --host 127.0.0.1 --port 0
  ├─ 引擎 webserver 绑定 → 控制通道回报 android/host/listen {port, protocol, entryUrl}
  │    （entryUrl = 上游 token 载体贡献的签名入口 URL，token 与引擎进程同生命周期）
  └─ ShellActivity: WebView.loadUrl(entryUrl)
@@ -82,7 +82,7 @@ EngineManager.ensure()
 | **libdshengine.so** | 随 APK 分发（nativeLibraryDir）；Android 14+ 禁止从应用目录 dlopen 未随 APK 的 `.so`（AD-7） |
 | **APK 平台基线与 native 编译参数** | 壳 APK：`minSdk = 31`（Android 12）、`targetSdk = 36`（D-4，用户 2026-12-23 拍板；落地待建 Gradle 工程）。Node/libnode：NDK 目标 API **26** 是 native 编译参数，不因 APK minSdk 抬高而重编；API 31+ 向前兼容属平台常规预期，真机运行仍待 R4，不写成已验证 |
 | **Node 24 (bionic)** | 基线 **≥24.22.3**（dsh 0.3 硬要求，PRD §4.4-B `node-24-22-3`）；产物线 = T001 自建 libnode |
-| **profile `dsh-mobile`** | `dsh-base` + `dsh-web-app` + `bundle-mobile`：关 `otel`/`plugin-manager` 延迟挂载/`tool-terminal` 等无 native 支撑行，插 `android-device`/`android-host`/`guard`；`openBrowser:false`（Android 上平台 opener 必然失败，PRD §4.4-C.1） |
+| **profile `DSHA`** | `dsh-base` + `dsh-web-app` + `bundle-mobile`：关 `otel`/`plugin-manager` 延迟挂载/`tool-terminal` 等无 native 支撑行，插 `android-device`/`android-host`/`guard`；`openBrowser:false`（Android 上平台 opener 必然失败，PRD §4.4-C.1） |
 | **webserver** | `host=127.0.0.1`（字面量，通配地址被上游显式拒绝——侦察 §2）、`port=0` 系统分配随机端口；`trustedHosts = ["127.0.0.1:<port>", "[::1]:<port>"]` |
 | **前端 dist** | `@dsh-web-frontend` dist 静态行（workspace 包，不进 npm tarball → 每次引擎升级都要重建，侦察 §1 / R-2） |
 | **约束** | `node` 每进程只能初始化一次 → 引擎独占 `:engine`，退出即杀进程；壳超时 30s 判定启动失败（FR-ENG-4） |
@@ -113,7 +113,7 @@ EngineManager.ensure()
 | 进程图与壳/引擎分工 | PRD §4.1、§4.3 |
 | 无 SDK 客户端（AD-3）、控制副通道 | PRD §4.2 AD-3、§10.1 R-3 |
 | 能力桥协议与超时语义 | PRD §0、§6.3 FR-CAP-3 |
-| profile `dsh-mobile` 组成与 openBrowser 适配 | PRD §4.2 AD-2、§4.4-C |
+| profile `DSHA` 组成与 openBrowser 适配 | PRD §4.2 AD-2、§4.4-C |
 | webserver 127.0.0.1:0、通配地址拒绝、端口回报 | PRD §5.1；`spike/evidence/S-1-recon-0.3.0-rc.4.md` §2/§3 |
 | 签名入口 URL 喂 WebView | PRD §4.3、§4.4-C.3；侦察 §3 |
 | 热更新边界（JS OTA / .so 随 APK） | PRD §4.2 AD-7、§7.1 |

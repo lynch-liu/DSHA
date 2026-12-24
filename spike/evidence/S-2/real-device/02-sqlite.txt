@@ -1,0 +1,6 @@
+﻿preloaded /data/local/tmp/t30-device/libc++_shared.so -> 0xb725c222406f30e3
+dlopened /data/local/tmp/t30-device/libnode.so -> 0x9e883dae54b5d8cb
+node::Start resolved -> 0x7c67a6d29c, calling with argc=2
+SQLITE_BUILTIN_OK {"module":"node:sqlite","exports":["DatabaseSync","Session","StatementSync","backup","constants"],"sqliteVersion":"3.54.1","insertedChanges":1,"row":{"id":1,"value":"android-arm64-real"},"arch":"arm64","platform":"android"}
+node::Start returned rc=0
+

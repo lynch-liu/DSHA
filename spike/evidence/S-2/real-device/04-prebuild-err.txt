@@ -1,0 +1,6 @@
+﻿preloaded /data/local/tmp/t30-device/libc++_shared.so -> 0xda99ae87ad0d3e95
+dlopened /data/local/tmp/t30-device/libnode.so -> 0xd5d4f36092aee57f
+node::Start resolved -> 0x79b5a4529c, calling with argc=2
+DLOPEN node-pty alias prebuild (published linux-arm64 renamed) FAIL code=ERR_DLOPEN_FAILED name=Error msg=dlopen failed: library "libutil.so.1" not found: needed by /data/local/tmp/t30-device/probes/node-pty-alias/prebuilds/android-arm64/pty.node in namespace (default)
+node::Start returned rc=0
+

@@ -1,5 +1,5 @@
 {
-  "//": "DSH-Mobile 引擎升级台账配置。配合 tools/dsh-upgrade-ledger.mjs 使用：每次要换 dsh 基线或发引擎包前必须跑一次，PASS 才允许进 stable 引擎通道（PRD §4.4 / 开发计划 §3.2 第 6 步）。",
+  "//": "DSHA 引擎升级台账配置。配合 tools/dsh-upgrade-ledger.mjs 使用：每次要换 dsh 基线或发引擎包前必须跑一次，PASS 才允许进 stable 引擎通道（PRD §4.4 / 开发计划 §3.2 第 6 步）。",
   "baseDshVersion": "0.2.2-rc.5",
   "patchesDir": "js/patches",
   "guideSeen": "js/ledger/guides-seen.json",
@@ -45,7 +45,7 @@
     {
       "file": "07-android-profile-template.patch",
       "keep": false,
-      "why": "本项目自带 profile 模板（首次启动写 files/dsh-home/profiles/dsh-mobile），不再往 dsh-official-bundles 塞模板"
+      "why": "本项目自带 profile 模板（首次启动写 files/dsh-home/profiles/DSHA），不再往 dsh-official-bundles 塞模板"
     },
     {
       "file": "09-sharp-wasm-android.patch",

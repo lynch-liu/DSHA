@@ -1,4 +1,4 @@
-﻿# DSH Mobile shell · no-Gradle 构建管线（dev 冒烟口径）。
+﻿# DSHA shell · no-Gradle 构建管线（dev 冒烟口径）。
 # 链：clang -> kotlinc -> d8 -> aapt2 link -> 手写 zip（lib/<abi>/ + assets/engine/）-> zipalign -> apksigner。
 # D-4：minSdk 31 / targetSdk 36；D-3 A：libnode 内嵌 lib/<abi>/，engine.zip 内嵌 assets/engine/。
 # 用法：powershell -File build.ps1 [-Arm64Only] [-DualAbi] [-Out name.apk]
@@ -108,7 +108,7 @@ foreach ($n in @('engine-manifest.json', 'engine.sha256', 'engine-size-report.js
 # T102 engine.zip 只收 node_modules/（ENGINE-CONTRACT payload 口径，3260 条已验证）；
 # 壳首启还需（S-2-EMU 07 / T101-PREP 装配口径）：
 #   bin/dsh.mjs          CLI 入口（委托 node_modules/@deepseek-ai/dsh/lib/bin.js）
-#   files/bundles/dsh-mobile/   profile bundle 层（普通目录复制，无 symlink）
+#   files/bundles/DSHA/   profile bundle 层（普通目录复制，无 symlink）
 #   files/dsh-home/            profile 模板（壳迁到 filesDir/dsh-home 即 DSH_HOME）
 $RepoRoot = 'C:\LOCAL\DSHA\repo'
 # -CompletePayload：T102 engine-base.zip 的 node_modules 载荷树实测残缺（3260/16570 条，
@@ -129,7 +129,7 @@ if ($CompletePayload) {
 # t35 修复：Copy-Item -Recurse -Force 对已存在的同名文件实测不覆盖（staging 里
 # files/dsh-home 停留在 t33 旧版，profile 补丁层改动静默不出包）。改为先删后拷，
 # 与 plugin-device/android-shell 的 staging 口径一致。
-foreach ($pair in @(@('files\bundles\dsh-mobile'), @('files\dsh-home'))) {
+foreach ($pair in @(@('files\bundles\DSHA'), @('files\dsh-home'))) {
     $dst = Join-Path $PayloadSrc $pair[0]
     if (Test-Path $dst) { Remove-Item $dst -Recurse -Force }
     Copy-Item (Join-Path $RepoRoot $pair[0]) $dst -Recurse -Force

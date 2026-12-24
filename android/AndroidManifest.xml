@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DSH Mobile shell (M1 T103/T107/T110/T111/T112, dev smoke build).
+<!-- DSHA shell (M1 T103/T107/T110/T111/T112, dev smoke build).
      D-4 拍板：minSdk 31 / targetSdk 36。无 Gradle 管线（build.ps1），
      aapt2 link 直接吃 android-37.2 的 android.jar。 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -56,7 +56,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="dsh-mobile engine host: in-process libnode webserver + capability bridge (T103)" />
+                android:value="DSHA engine host: in-process libnode webserver + capability bridge (T103)" />
         </service>
     </application>
 </manifest>

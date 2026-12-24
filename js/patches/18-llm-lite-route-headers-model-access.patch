@@ -1,5 +1,5 @@
 From 9cd801bdb91c45398a9bf5c514c42b5a573b451a Mon Sep 17 00:00:00 2001
-From: DSH-Mobile port bot <port@dsh-mobile.invalid>
+From: DSHA port bot <port@DSHA.invalid>
 Date: Tue, 22 Dec 2026 19:43:17 +0800
 Subject: [PATCH] port(android): reanchor
  18-llm-lite-route-headers-model-access.patch for dsh 0.3.0-rc.4

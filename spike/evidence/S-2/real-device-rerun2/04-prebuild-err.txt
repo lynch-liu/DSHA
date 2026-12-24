@@ -1,0 +1,2 @@
+DLOPEN node-pty alias prebuild (published linux-arm64 renamed) FAIL code=ERR_DLOPEN_FAILED name=Error msg=dlopen failed: library "libutil.so.1" not found: needed by /data/data/com.dsh.shell/files/t30-matrix/probes/node-pty-alias/prebuilds/android-arm64/pty.node in namespace (default)
+preloaded /data/data/com.dsh.shell/files/t30-matrix/libc++_shared.so -> 0x3df3eab7ba8d0901 dlopened /data/data/com.dsh.shell/files/t30-matrix/libnode.so -> 0x1e5e9a4f9d5d55c3 node::Start resolved -> 0x7d8be8c29c, calling with argc=2 node::Start returned rc=0

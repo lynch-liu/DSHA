@@ -1,4 +1,4 @@
-# DSH Mobile 任务看板（KANBAN）
+# DSHA 任务看板（KANBAN）
 
 > 更新时间：2026-12-24 14:00 · 维护人：lead · 多 agent 并行开发唯一事实源
 > 设备：d25353bb（arm64 模拟器）· 引擎端口 37835 · payload sha `8c1b8e8177811687`

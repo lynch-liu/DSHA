@@ -1,0 +1,2 @@
+SQLITE_BUILTIN_OK {"module":"node:sqlite","exports":["DatabaseSync","Session","StatementSync","backup","constants"],"sqliteVersion":"3.54.1","insertedChanges":1,"row":{"id":1,"value":"android-arm64-real"},"arch":"arm64","platform":"android"}
+preloaded /data/data/com.dsh.shell/files/t30-matrix/libc++_shared.so -> 0xd39540efb3aee3e3 dlopened /data/data/com.dsh.shell/files/t30-matrix/libnode.so -> 0x38a45018bf0c8161 node::Start resolved -> 0x7a012d729c, calling with argc=2 node::Start returned rc=0

@@ -1,0 +1,17 @@
+﻿preloaded /data/local/tmp/t30-device/liblogshim.so -> 0x4af01f4fbe603505
+preloaded /data/local/tmp/t30-device/libc++_shared.so -> 0xe95400fc600fad9f
+dlopened /data/local/tmp/t30-device/libnode.so -> 0xce56b03b78a4506d
+node::Start resolved -> 0x7e7c63d29c, calling with argc=2
+ADDLON_SMOKE {
+  "arch": "arm64",
+  "checks": [
+    {
+      "dlopen": false,
+      "name": "Error",
+      "code": "ERR_DLOPEN_FAILED",
+      "message": "dlopen failed: library \"liblogshim.so\" not found: needed by /data/local/tmp/t30-device/hello-addon.node in namespace (default)"
+    }
+  ]
+}
+node::Start returned rc=1
+

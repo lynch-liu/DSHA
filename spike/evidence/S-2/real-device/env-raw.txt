@@ -1,0 +1,25 @@
+﻿=== t26 S-2 real-device re-run ===
+adb devices -l: 
+List of devices attached
+d25353bb               device product:OnePlus7TPro model:HD1913 device:OnePlus7TPro transport_id:1
+emulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:2
+getenforce = 
+Enforcing
+ro.product.model = HD1913
+ro.product.manufacturer = OnePlus
+ro.build.version.release = 12
+ro.build.version.sdk = 31
+ro.build.version.security_patch = 2022-12-05
+ro.product.cpu.abi = arm64-v8a
+ro.product.cpu.abilist = arm64-v8a,armeabi-v7a,armeabi
+ro.build.fingerprint = OnePlus/OnePlus7TPro/OnePlus7TPro:12/SKQ1.211113.001/Q.202303230244:user/release-keys
+ro.dalvik.vm.native.bridge = 0
+ro.dalvik.vm.isa.arm64 = 
+ro.hardware = qcom
+init.svc.adbd = running
+dumpsys webviewupdate (tail): Valid package com.google.android.webview (versionName: 159.0.8154.107, versionCode: 815410703, targetSdkVersion: 37) is  installed/enabled for all users
+    com.google.android.webview.beta is NOT installed.
+    com.google.android.webview.dev is NOT installed.
+    com.google.android.webview.canary is NOT installed.
+    com.google.android.webview.debug is NOT installed.
+    com.android.webview is NOT installed.

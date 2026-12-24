@@ -1,5 +1,5 @@
 From 4644fe5de13bb9f9733885e43cbf0fe773a8c842 Mon Sep 17 00:00:00 2001
-From: DSH-Mobile port bot <port@dsh-mobile.invalid>
+From: DSHA port bot <port@DSHA.invalid>
 Date: Tue, 22 Dec 2026 19:43:16 +0800
 Subject: [PATCH] port(android): reanchor
  16-llm-lite-usage-null-parse-errors.patch for dsh 0.3.0-rc.4

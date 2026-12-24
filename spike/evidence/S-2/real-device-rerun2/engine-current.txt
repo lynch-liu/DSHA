@@ -1,0 +1,3 @@
+engine-current -> f53f57659169b139
+engineDir = /data/data/com.dsh.shell/files/engine/f53f57659169b139
+node_modules = /data/data/com.dsh.shell/files/engine/f53f57659169b139/node_modules

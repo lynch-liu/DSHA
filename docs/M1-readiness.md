@@ -1,6 +1,6 @@
 # M1 就绪度简报（Alpha Readiness）
 
-> **评估**：docs3 · 团队 dsh-mobile-m2 · 任务 t4（初版基线）＋ **t7 增补（2026-12-23 第二波收口快照）**＋ **t12 拍板口径同步（2026-12-23）**；时区 Asia/Shanghai。
+> **评估**：docs3 · 团队 DSHA-m2 · 任务 t4（初版基线）＋ **t7 增补（2026-12-23 第二波收口快照）**＋ **t12 拍板口径同步（2026-12-23）**；时区 Asia/Shanghai。
 > **评估基线**：t4 初版定稿时 `repo` HEAD = `78dc4da`；需求基线 = `knowledge-base/plan.html` §5 M1 与 `docs/PRD-DSH-WebUI-Android.md` v0.9。**t12 已把 PRD 正文同步到 D-3/D-4 拍板口径（新增 §4.6，v0.9 同步注与 changelog）并把 `docs/decisions/D-3-engine-delivery.md` 更新为已拍板＋§7 决策记录；plan 正文仍由 plan 维护方回写。**
 > **口径声明**：只把仓库内可复核的证据、或证据文件里已落下原始输出的测值写成「已实测」；计划/PRD 里的数字一律是**目标或估算**，不当作实测。本文件是就绪度评估与决策请求，**不替用户/负责人拍板，不填任何未实测数值**；用户 2026-12-23 的拍板只按原话登记，不替用户扩权或猜实现细节。
 > **快照说明（t7 最新，优先于 t4 历史正文）**：t4 正文的基线是 `78dc4da`，当时 t1/t3 仍在进行、t2 阻塞、D-3/D-4 未决。**这些状态已变化**：t1 EMU-1 已实测落仓 `ad8fc42`（功能口径 Go）；t3 T102-PREP 草案已落仓 `008f221`；t2 T001-X64 进行中（native1）；t5 R4 探针进行中（ledger3）；t6 S-1-EMU 进行中（webjs3）；**用户已拍板 D-3＝引擎内嵌 APK、D-4＝minSdk Android 12（API 31）**。后文已在相关句子就地更新；逐项变化、证据与回改占位以 **§8** 为准。t4 的历史评估段落保留用于追溯，不当作当前状态。
@@ -60,7 +60,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 已交付 | commit `c343ef9`。`files/bundles/dsh-mobile/`（`package.json` + `cordis.patch.yml`，142 行、35 个目标行）、`files/dsh-home/profiles/dsh-mobile/`（`package.json` / `cordis.yml` / 空 `cordis.patch.yml` 占位 / `pnpm-workspace.yaml`）；证据 `spike/evidence/T101-prep/`（`dump-config.out`、`verify-dump.out`、可重放 `verify-dump.mjs` / `run-dump.ps1`） |
+| 已交付 | commit `c343ef9`。`files/bundles/DSHA/`（`package.json` + `cordis.patch.yml`，142 行、35 个目标行）、`files/dsh-home/profiles/DSHA/`（`package.json` / `cordis.yml` / 空 `cordis.patch.yml` 占位 / `pnpm-workspace.yaml`）；证据 `spike/evidence/T101-prep/`（`dump-config.out`、`verify-dump.out`、可重放 `verify-dump.mjs` / `run-dump.ps1`） |
 | 已实测 | **仅主机侧**：Windows + Node v24.22.3 对 0.3.0-rc.4 跑 `dsh --dump-config`，本次复核 `verify-dump.out` 共 **35 行 OK**（终态行值正确，如 `web-runtime.openBrowser: false` 整段重述、各类禁用行 `disabled: true`） |
 | 未证明 | 任何安卓 bionic 运行时装载/工作；真机起引擎、WebUI 可达、被禁插件语义化报错**全部未开始**；manifest 字段约定是提案、待 T102 采纳。**PREP ≠ T101 完成**（T101 出口「无 GPU/低内存机型可启动」需真机） |
 
@@ -112,7 +112,7 @@
 - plan §11 M1 出口：「alpha 内部包，**10 条主流程通过**」。
 
 **已具备**
-- 可构建的前端 dist（S-1a）；可组合的 `dsh-mobile` bundle/profile 草案，主机侧 35/35 终态行校验（T101-PREP）；arm64 libnode 交叉编译产物与 N-API 导出表对齐（T001，构建机侧）；台账与补丁门 PASS（T002/PATCH-1）；进程图/安全边界/许可文档（T114）；D-3 决策简报已备，**用户已拍板内嵌（见 §6/§8.3）**。第二波新增：EMU-1 x86_64 模拟器功能口径 Go（`ad8fc42`）与 T102-PREP 脚本草案 `008f221` 只是主机/模拟器前置，不是 G1 的 APK 或真机证据。
+- 可构建的前端 dist（S-1a）；可组合的 `DSHA` bundle/profile 草案，主机侧 35/35 终态行校验（T101-PREP）；arm64 libnode 交叉编译产物与 N-API 导出表对齐（T001，构建机侧）；台账与补丁门 PASS（T002/PATCH-1）；进程图/安全边界/许可文档（T114）；D-3 决策简报已备，**用户已拍板内嵌（见 §6/§8.3）**。第二波新增：EMU-1 x86_64 模拟器功能口径 Go（`ad8fc42`）与 T102-PREP 脚本草案 `008f221` 只是主机/模拟器前置，不是 G1 的 APK 或真机证据。
 - `engine/dist-payload-plan.md` v1.0 给出 `release-engine.yml` 的三段流水线设计与回滚矩阵，可作 T102/T103 的实现输入。
 
 **缺什么**
@@ -217,7 +217,7 @@
 | T114 文档 SECURITY/ARCHITECTURE/NOTICE + Upstream-Commit 约定 | 1.5d / — | ✅ 已完成（`6df3cb2`） | — |
 | T115 plugin-extensions 精简 + 拆除 webOnly 门禁 | 4d / T104 | 🔴 未开工 | T104；G6 范围口径；D-5 影响 T403 首发；无 owner |
 
-**观察（t7 更新）**：第二波（团队 dsh-mobile-m2，native1 / ledger3 / docs3 / webjs3 / emu17）在执行 t1–t12 的收口/探针/证据补强，属 M0 收尾与 M1 前置，不等于 M1 实现。截至 t7 快照：t1 EMU-1 ✅、t3 T102-PREP ✅、t4 简报 ✅；t2 T001-X64、t5 R4 探针、t6 S-1-EMU、t11 EMU-17 进行中；t8（看板 v3）、t9（libnode strip 体积实测，未测）、t10（T102 真实出包体积账）、t12（D-3/D-4 拍板文档落地）待启动/待调度。**plan M1 主体（尤其 Kotlin 壳层 T101/T103/T105/T107/T109/T110/T111/T112 与 JS 侧 T104/T106/T115）仍无实现 owner 与排期**。这是 M1 就绪度最大的「工作量缺口」，与 R4 的真机硬缺口相互独立；EMU-1 功能口径 Go、T102-PREP 草案与 D-3/D-4 拍板都不改变这一点。
+**观察（t7 更新）**：第二波（团队 DSHA-m2，native1 / ledger3 / docs3 / webjs3 / emu17）在执行 t1–t12 的收口/探针/证据补强，属 M0 收尾与 M1 前置，不等于 M1 实现。截至 t7 快照：t1 EMU-1 ✅、t3 T102-PREP ✅、t4 简报 ✅；t2 T001-X64、t5 R4 探针、t6 S-1-EMU、t11 EMU-17 进行中；t8（看板 v3）、t9（libnode strip 体积实测，未测）、t10（T102 真实出包体积账）、t12（D-3/D-4 拍板文档落地）待启动/待调度。**plan M1 主体（尤其 Kotlin 壳层 T101/T103/T105/T107/T109/T110/T111/T112 与 JS 侧 T104/T106/T115）仍无实现 owner 与排期**。这是 M1 就绪度最大的「工作量缺口」，与 R4 的真机硬缺口相互独立；EMU-1 功能口径 Go、T102-PREP 草案与 D-3/D-4 拍板都不改变这一点。
 
 ---
 
@@ -248,7 +248,7 @@
 
 > **⚠️ 内存红线实测登记（t31，2026-12-24，如实单列；负责人拍板项，不代拍）**：t31 真机验收（`283f026`）机器可采项全过（安装 Success/真·首屏 12.1s/10 轮启停 10/10 OK avg 549ms/crash 零/权限矩阵机器口径有效/OEM Doze 双档+无后台限制+5/15min 存活）。**内存红线：PRD 目标 RSS ≤300MB，t31 实测 480–728MB 均超线**——驱动项：Node native heap 61MB + WebView Graphics 80MB + 292.6MB 载荷闭包上限。**✅ 已拍板（2026-12-24 06:43，经队长转达）：A：功能优先，先接受超线，内存专项进 M2 backlog**——M1 功能口径不阻塞，超线事实登记为已知口径修订；PRD 内存预算行需按真机实测修订（落 PRD 由 docs/PRD 维护方执行，M2 内存专项卡负责治理）。历史快照行「真机三档仍缺」已过时（t60 `bfc8bc8` 已入真机内存三档），看板 §三 S-6 行已按追加式补注。
 | **D-7** | **引擎包发布位置：GitHub Releases（跟 DSH-Android 一致）还是自建发布服务 + 镜像**。**✅ 已拍板（2026-12-24 06:43，经队长转达）：A：GitHub Releases**——跟 DSH-Android 一致；国内可达性为已知风险如实登记（R-14 厂商拦截另计），M3 OTA 链路按此源配置，T302 前如实测不达标再按 plan §10 复评自建镜像 | **已拍板 2026-12-24**（原 plan §10：T302 前；用户提前给出方向） | **用户拍板**；技术输入：发布/运维侧（私钥托管、镜像、国内可达性）；ledger3（T302 清单获取方案）；QA 对源可达性的实测 | **按已定 A 执行**：T302 清单获取与源配置按 GitHub Releases 落地；T303/T304 验签/下载器链路按此源验收；M3 升级分发链路源已定；不卡 M1 的 T101–T115 编码与本次 alpha 出口 |
-| **D-8** | **✅ 已拍板（2026-12-23 19:53，用户）**：① **项目名与 App 名统一为 DSHA**（「dsh-mobile」「DSH Mobile」弃用作项目名；引擎 profile 名 `dsh-mobile` 是技术标识符不改名；App 包名建议 `com.dsha.app` 提请 M1 壳层开工时定）；② 三条目标复核：插件/皮肤可安装（既有 G5 确认）、**Shizuku+无障碍授权后进行手机操作（新增能力项，桌面 cua 的安卓等价物，需规划 spike+M1+ 里程碑，集成方式留 M1+ 规划不代拍）**、**后台运行/定时任务唤醒 app 照常跑（S-5 保活实测范围，OnePlus OxygenOS 纳入）** | 决策简报 [`docs/decisions/D-8-naming-and-goals.md`](decisions/D-8-naming-and-goals.md)；PRD §2.1 G7/G8、§4.6、FR-CAP-7 已同步；**Shizuku 集成方式与无障碍服务形态无技术方案**（M1+ 规划）；S-5 保活未实测 |
+| **D-8** | **✅ 已拍板（2026-12-23 19:53，用户）**：① **项目名与 App 名统一为 DSHA**（「DSHA」「DSHA」弃用作项目名；引擎 profile 名 `DSHA` 是技术标识符不改名；App 包名建议 `com.dsha.app` 提请 M1 壳层开工时定）；② 三条目标复核：插件/皮肤可安装（既有 G5 确认）、**Shizuku+无障碍授权后进行手机操作（新增能力项，桌面 cua 的安卓等价物，需规划 spike+M1+ 里程碑，集成方式留 M1+ 规划不代拍）**、**后台运行/定时任务唤醒 app 照常跑（S-5 保活实测范围，OnePlus OxygenOS 纳入）** | 决策简报 [`docs/decisions/D-8-naming-and-goals.md`](decisions/D-8-naming-and-goals.md)；PRD §2.1 G7/G8、§4.6、FR-CAP-7 已同步；**Shizuku 集成方式与无障碍服务形态无技术方案**（M1+ 规划）；S-5 保活未实测 |
 
 ### D-3 简报引用与拍板登记（不复制简报论证）
 
@@ -264,7 +264,7 @@
 
 | 项 | 处置 |
 |---|---|
-| 看板 v2 | `C:\LOCAL\DSHA\任务看板.md`（**repo 外，不入仓**）：登记 dsh-mobile-m2 的 t1 EMU-1 收口（native1 🚧）/ t2 T001-X64（native1 ⏸ 依赖 t1 Go）/ t3 T102-PREP（ledger3 🚧）/ t4 本卡（docs3 🚧）；S-2-EMU、S-1-EMU 标 ⛔ 并写明依赖 t1 Go（S-2-EMU 还需 t2 产出）；T101-PREP 改列 ✅ 已完成（`c343ef9`，注明 PREP≠T101）；R4、进展与决策行同步校正；删除已失效的旧第二波署名（dsh-mobile-m1、webjs3、「待重加 docs3」「ledger3 待派」「待重发」） |
+| 看板 v2 | `C:\LOCAL\DSHA\任务看板.md`（**repo 外，不入仓**）：登记 DSHA-m2 的 t1 EMU-1 收口（native1 🚧）/ t2 T001-X64（native1 ⏸ 依赖 t1 Go）/ t3 T102-PREP（ledger3 🚧）/ t4 本卡（docs3 🚧）；S-2-EMU、S-1-EMU 标 ⛔ 并写明依赖 t1 Go（S-2-EMU 还需 t2 产出）；T101-PREP 改列 ✅ 已完成（`c343ef9`，注明 PREP≠T101）；R4、进展与决策行同步校正；删除已失效的旧第二波署名（DSHA-m1、webjs3、「待重加 docs3」「ledger3 待派」「待重发」） |
 | repo 卫生：`js/packages/` | 核实为 PATCH-1 入库时漏 `git add` 的**台账 vendored 源**：`js/packages/llm-service-lite/` 仅 3 文件（`package.json` 2,194 B、`lib/index.js` 226,849 B、`locale/en.json` 268 B），mtime 2026-12-22 19:34–19:37（早于 PATCH-1 提交）；`js/ledger/dsh-ledger.config.json` 的 `vendored` 映射与补丁 14/16/17/18 等以它为唯一打补丁源；`git check-ignore` 表明它未被忽略。**处置：提交入仓**（commit `78dc4da`），不加入 `.gitignore`。未改任何 vendored 文件内容 |
 | 保持不动 | `engine/prebuilts/` 保持 gitignore（本次复核 `engine/.gitignore:3 prebuilts/`；`git ls-files engine/prebuilts` 为空；arm64 libnode 仍在构建机磁盘）；`spike/evidence/S-3-prep/` 产物已在仓，未动；未 add 任何他人文件或第二波进行中产物 |
 
@@ -433,7 +433,7 @@
 | **U-3**（装配通道：stored / legacy-deflate / AAB per-abi split） | **推荐 C＝AAB per-abi split（stored 档），待用户拍板，不得代拍**。三选项体积算术不受产物可得性影响；退路 A（单 ABI stored）保 mmap | `spike/evidence/T103-size-accounting/U-3-decision.md`（t40 终稿，LF=48；推荐段 L42–46） |
 | **产物可得性（新事实一）** | `engine/.gitignore:3 = prebuilts/`；`git ls-files engine/prebuilts` = **0**；SHA256SUMS 全仓 tracked = **0** ⇒ **新克隆须重建引擎产物**，不能靠 clone 取产物。基准：x86_64 产物 **140,568,104 B** / `b497c3cc5e40ce914098db5fc10df5a40c89ea77e1ecd7d4d3a6975269b897d6`（t17 `9f3173c` 复核一致） | 本卡实测（命令见 10.3）；`engine/.gitignore:3`；`9f3173c` |
 | **证据审计线（新事实二）** | **已关闭 @`2831df5`**（t38 十向量关闭：resolvability/line-number back-trace/byte gates/exemption safety rail/cross-piece consistency/dual-face counts/temporal anchoring/encoding round-trip/MALFORMED-ROW column order/exemption face）。此后缺陷附交付卡，**不再开审计套审计** | `2831df5`；`spike/evidence/AUDIT-refs/`、`BOARD-CHECK/` |
-| **D-8**（t24 登记，2026-12-23 19:53 用户拍板） | **✅ 已拍板**：项目名与 App 名统一为 DSHA（「dsh-mobile」「DSH Mobile」弃用作项目名；引擎 profile 名 `dsh-mobile` 技术标识符不改名；App 包名建议 `com.dsha.app` 提请 M1 定）；三条目标复核——插件/皮肤可安装（既有 G5 确认）、**Shizuku+无障碍授权后进行手机操作（新增能力项，桌面 cua 安卓等价物，需规划 spike+M1+ 里程碑，集成方式留 M1+ 规划不代拍）**、**后台运行/定时任务唤醒 app 照常跑（S-5 保活实测范围，OnePlus OxygenOS 纳入）** | [`docs/decisions/D-8-naming-and-goals.md`](decisions/D-8-naming-and-goals.md)；PRD §2.1 G7/G8、§4.6、FR-CAP-7、§8 兼容行已同步；SECURITY 登记 Shizuku/无障碍授权面扩大 |
+| **D-8**（t24 登记，2026-12-23 19:53 用户拍板） | **✅ 已拍板**：项目名与 App 名统一为 DSHA（「DSHA」「DSHA」弃用作项目名；引擎 profile 名 `DSHA` 技术标识符不改名；App 包名建议 `com.dsha.app` 提请 M1 定）；三条目标复核——插件/皮肤可安装（既有 G5 确认）、**Shizuku+无障碍授权后进行手机操作（新增能力项，桌面 cua 安卓等价物，需规划 spike+M1+ 里程碑，集成方式留 M1+ 规划不代拍）**、**后台运行/定时任务唤醒 app 照常跑（S-5 保活实测范围，OnePlus OxygenOS 纳入）** | [`docs/decisions/D-8-naming-and-goals.md`](decisions/D-8-naming-and-goals.md)；PRD §2.1 G7/G8、§4.6、FR-CAP-7、§8 兼容行已同步；SECURITY 登记 Shizuku/无障碍授权面扩大 |
 
 **D-5/D-6/D-7 仍待拍板**（不卡 M1 alpha 出口，见 §6 原表）；**U-1 首发双 ABI 已由用户拍板（m01236）**，连带 U-3 仍待拍板。
 

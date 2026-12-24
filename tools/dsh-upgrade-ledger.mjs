@@ -3,7 +3,7 @@
  * dsh-upgrade-ledger.mjs — 上游 dsh 版本升级台账 + 构建期补丁可应用性门禁
  *
  * 背景（PRD §4.4 / 开发计划 §3.2 第 6 步）：
- *   DSH-Mobile 不 fork dsh，只用 profile / bundle / 插件 + 构建期 `patches/NN-*.patch`。
+ *   DSHA 不 fork dsh，只用 profile / bundle / 插件 + 构建期 `patches/NN-*.patch`。
  *   引擎可以通过 engine.zip 热更新，于是"上游一个 rc"会直接推到用户手机上。
  *   本工具把两件事变成可执行门禁：
  *     1) 每个补丁在候选版本依赖树上的可应用性（按序 dry-run + 应用，统计 FAILED / offset / fuzz）；

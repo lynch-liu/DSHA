@@ -22,7 +22,7 @@
 | 项 | 看板 §六 | 仓内证据 | 重算状态 |
 |---|---|---|---|
 | **R4 libnode 产物** | t5 ✅ + t17 ✅状态① + 「arm64 真机未跑」 | t5 ✅1e0e26a（x86_64 + 双 ABI 证据在仓）；t17 ✅9fc18f3（arm64 libnode 就位，`spike/evidence/R4-PROBE/`） | **需真机**（arm64 真机 hello-node/引擎未跑） |
-| **R5 权限页三 ROM** | ❌ 未验 | 原型已确认（用户 2026-12-22）；`docs/proto-DSH-Mobile-壳层原型.html` 在仓 | **需真机**（MIUI/ColorOS/OriginOS 实机未验） |
+| **R5 权限页三 ROM** | ❌ 未验 | 原型已确认（用户 2026-12-22）；`docs/proto-DSHA-壳层原型.html` 在仓 | **需真机**（MIUI/ColorOS/OriginOS 实机未验） |
 | **R7 桥往返 P50≤15ms** | ❌ 未测 | 无实测数据（`spike/evidence/S-4/` 仅模板） | **需真机** |
 
 ## 3. U-2/U-3/U-4 重算

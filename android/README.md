@@ -1,4 +1,4 @@
-# DSH Mobile Shell（repo/android）
+# DSHA Shell（repo/android）
 
 M1 壳层工程（T103 引擎服务 / T107 WebView 壳 / T110 引导流 / T111 崩溃恢复口径 / T112 前台服务通知）。
 **dev 冒烟口径**：无 Gradle 管线（`build.ps1`：kotlinc → d8 → aapt2 → 手写 zip → zipalign → apksigner），
@@ -10,7 +10,7 @@ M1 壳层工程（T103 引擎服务 / T107 WebView 壳 / T110 引导流 / T111 �
 |---|---|
 | `AndroidManifest.xml` | D-4：minSdk 31 / targetSdk 36；`:engine` 前台服务（specialUse，T112）；回环明文仅 NSC 最小域 |
 | `res/xml/network_security_config.xml` | SECURITY.md 受控最小范围：仅 127.0.0.1/localhost 明文（引擎 webserver 随机端口） |
-| `jni/dshshell.c` | 进程内引擎宿主：dlopen libnode（先 RTLD_GLOBAL 预加载 libc++_shared）→ 守护线程 `node::Start(--expose-internals, --profile dsh-mobile --host 127.0.0.1 --port 0 --no-open)`；控制 write 端 dup2 到 fd 2；socketpair 以 `DSH_BRIDGE_FD` 交给引擎 |
+| `jni/dshshell.c` | 进程内引擎宿主：dlopen libnode（先 RTLD_GLOBAL 预加载 libc++_shared）→ 守护线程 `node::Start(--expose-internals, --profile DSHA --host 127.0.0.1 --port 0 --no-open)`；控制 write 端 dup2 到 fd 2；socketpair 以 `DSH_BRIDGE_FD` 交给引擎 |
 | `src/.../EngineInstaller.kt` | T103 首启装载状态机（定稿 D2，t29 修订）：assets `engine/engine.zip` → staging（无逐文件 fsync，见 §设备实测）→ `.installed` 最后写 → 整树 rename → current 指针（tmp+rename）→ symlink（NOFOLLOW 判断）→ GC 留 current+previous |
 | `src/.../EngineService.kt` | `:engine` 前台服务：ensure → 建 socketpair/pipe → JNI 拉起 → 控制通道回报 `android/host/listen` → 广播喂 WebView；START_STICKY（T111 退化口径） |
 | `src/.../ControlChannel.kt` | 控制副通道读端：换行分隔 JSON，`android/host/listen {port, protocol, entryUrl}` |

@@ -2,7 +2,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 代号 | **DSHA**（DeepSeek Harness Android 缩写；原代号「DSH-Mobile」已弃用作项目名，见 D-8）· 内部模块名 `dshdroid-web` |
+| 代号 | **DSHA**（DeepSeek Harness Android 缩写；原代号「DSHA」已弃用作项目名，见 D-8）· 内部模块名 `dshdroid-web` |
 | 版本 / 状态 | v0.10 · 待评审（Draft for review）· 2026-12-23 已同步 D-3/D-4 用户拍板口径与 **D-8 命名统一 + 三条目标复核**（见 §4.6；实现与真机验证仍未完成） |
 | 作者 | Lynch · 千问办公(QwenWork) 协助整理 |
 | 日期 | 2026-12-21 |
@@ -169,7 +169,7 @@ dsh 官方 Web 形态在 npm 上是**完整可安装**的（本次实测）：
 └───────────────┬────────────────────────────────────────────┬────────────────────────┘
        AIDL: start(fd) │                             socketpair DSH_BRIDGE_FD
 ┌───────────── :engine 前台服务（specialUse） ──────────────  │  （JSON-RPC 2.0，双向）
-│ libdshengine.so → Node 24 (bionic) → dsh --profile dsh-mobile                       │
+│ libdshengine.so → Node 24 (bionic) → dsh --profile DSHA                       │
 │   bundle: dsh-base + dsh-web-app + @dshdroid/bundle-mobile(android)                  │
 │   plugin: android-device(能力桥) · guard(hardline/预算) · android-host(设置/引擎状态) │
 │   rows:   @deepseek-ai/dsh-web-frontend(dist 静态) · host-webserver(127.0.0.1:0)     │
@@ -193,7 +193,7 @@ dsh 官方 Web 形态在 npm 上是**完整可安装**的（本次实测）：
 | ID | 决策 | 选项与取舍 | 结论 |
 |---|---|---|---|
 | **AD-1** | UI 承载方式 | (a) 继续用 Compose 复刻（DSH-Android 路线）→ 与 Web 插件生态永久分叉；(b) WebView 加载 dsh Web → 拿到全部官方能力，代价是系统权限流必须另外做 | **(b)** |
-| **AD-2** | 引擎 profile | (a) 直接 `dsh --profile web`：会用 `open` 命令打开浏览器、`--host 0.0.0.0` 语义、Desktop 默认值；(b) 新增 `dsh-mobile` profile 模板：叠 `dsh-base` + `dsh-web-app` + `bundle-mobile`（关 `otel`/`plugin-manager` 延迟挂载/关掉 `tool-terminal` 等无 native 支撑的行，插 `android-device`/`android-host`/`guard`） | **(b)**，与 DSH-Android 的 `bundle-android` 同构，dsh 仍零 fork |
+| **AD-2** | 引擎 profile | (a) 直接 `dsh --profile web`：会用 `open` 命令打开浏览器、`--host 0.0.0.0` 语义、Desktop 默认值；(b) 新增 `DSHA` profile 模板：叠 `dsh-base` + `dsh-web-app` + `bundle-mobile`（关 `otel`/`plugin-manager` 延迟挂载/关掉 `tool-terminal` 等无 native 支撑的行，插 `android-device`/`android-host`/`guard`） | **(b)**，与 DSH-Android 的 `bundle-android` 同构，dsh 仍零 fork |
 | **AD-3** | 引擎↔壳通道 | (a) App 继续当 SDK 客户端（stdin/stdout）+ 同时跑 Web：两个客户端抢同一份会话状态，双写风险；(b) 只留能力桥（socketpair）+ 一条**控制副通道**（同 socket，`android/*` 方法） | **(b)**。壳不再解析 `session.event`，Room 事件表取消；仅需 `android/host/*` 取状态（引擎版本、待审批数、活跃会话数）用于通知与体检 |
 | **AD-4** | 前端产物从哪来 | (a) 依赖 npm `@deepseek-ai/dsh-web-frontend` dist 打进 engine.zip（实测 2.53MB，随引擎一起升级）；(b) 自己 clone 仓库构建 vite（维护负担）；(c) 指向公网官方站点（离线不可用、隐私、断网白屏） | **(a)**；(c) 仅作为"远程主机"扩展场景且默认关闭 |
 | **AD-5** | 权限页归属 | (a) 全塞进 Web 设置页 → 无法跳系统页/申请运行时权限，体验断裂（且无障碍/通知使用权是受限设置）；(b) 原生页 `手机权限` 1:1 对齐 DSH-Android + Web 里放"仍缺 3 项权限"横幅与深链 | **(b)**：`dshdroid://permissions#<id>` 深链双向打通 |
@@ -202,7 +202,7 @@ dsh 官方 Web 形态在 npm 上是**完整可安装**的（本次实测）：
 | **AD-8** | 后台自动化 | (a) 交给 dsh 的 `schedule` 行（Web 平面有 `dsh-schedule`）→ 引擎被空闲停止后不动，且无法在锁屏下驱动无障碍；(b) 保留 App 侧 TriggerHub（AlarmManager / 事件源 / 规则白名单） | **(b)**，复用 DSH-Android `core/trigger/` |
 | **AD-9** | 兼容性 | **minSdk 31（Android 12，D-4 已由用户拍板）、targetSdk 36**；WebView 最低内核要求 Chromium **120+**（低于则只读降级页并提示升级 Android System WebView）；首发 ABI：**已拍板（用户 m01236，2026-12-23）：arm64+x86_64 双 ABI 同进首发 APK**（旧「待 U-1、x86_64 仅开发/模拟器」口径作废）；安装后磁盘占用口径见 §4.6 U-3（待 t14 出数后提请用户，不代拍） | APK 平台基线采纳；双 ABI 已定。注意 APK minSdk 31 与引擎 native 的 NDK 目标 API 26 是两个参数（§4.6） |
 | **AD-10** | 上游基线 | ① 先用 DSH-Android 已验证的 0.2.2-rc.5 打通再升版；② 直接 0.3.0-rc.4（Web 平面行齐全、内置插件设置、React 19 运行时、0.2.2 的若干遗留问题已修） | **已决：②直接 0.3.0-rc.4**。实测依据（§4.4-A）：23 个上游补丁中 **4 个随 SDK 通道一起丢弃、1 个（07 profile 模板）改为自带模板**，剩下 18 个里**真正需要重锚的只有 04 / 05 / 13 三个，且失败原因全是"上下文漂移"而非 API 删除**——代价可控，同时省掉"先做 0.2 再删 SDK 通道"的双份返工。新增硬成本：**dsh 0.3 要求 Node ≥24.22.3 → 必须自建 libnode 产物线**（关键路径 T001） |
-| **AD-11** | 复用方式 | ① fork DSH-Android 仓库改造；② 新建仓库、按模块移植并注明来源 | **已决：②新建仓库 `dsh-mobile` + 按模块移植**（移植清单与工作量见 §4.5）。理由：我们要删掉的是它最大的一块（`feature/conversation` 4.7k 行、`core/session` 3.8k 行、`feature/extensions` 2.6k 行的面板/权限卡逻辑），fork 会把"不该存在的代码"长期留在树里，且上游仍在快速演化（10 天内 rc.1→rc.4），保持"上游 + 移植来源"双线可追 |
+| **AD-11** | 复用方式 | ① fork DSH-Android 仓库改造；② 新建仓库、按模块移植并注明来源 | **已决：②新建仓库 `DSHA` + 按模块移植**（移植清单与工作量见 §4.5）。理由：我们要删掉的是它最大的一块（`feature/conversation` 4.7k 行、`core/session` 3.8k 行、`feature/extensions` 2.6k 行的面板/权限卡逻辑），fork 会把"不该存在的代码"长期留在树里，且上游仍在快速演化（10 天内 rc.1→rc.4），保持"上游 + 移植来源"双线可追 |
 
 ### 4.3 进程与启动时序
 
@@ -213,7 +213,7 @@ App 冷启
          ├─ startForegroundService(:engine) + bindService(BIND_IMPORTANT)
          ├─ IEngineService.start(env)：SDK 不再需要 → 只交Bridge fd ×1 + 控制 fd ×1
          ├─ EngineManager: 校验并解压**随 APK 内嵌的出厂 engine.zip**（assets；D-3）→ files/engine/<sha16>/（新：支持多版本目录，见 §7）
-         ├─ node::Start → dsh --profile dsh-mobile --host 127.0.0.1 --port 0
+         ├─ node::Start → dsh --profile DSHA --host 127.0.0.1 --port 0
          ├─ 引擎 webserver 绑定 → 控制通道回报 `android/host/listen {port, protocol, entryUrl}`
          │    （entryUrl = 上游 token 载体贡献的签名入口 URL，token 与引擎进程同生命周期）
          └─ ShellActivity: WebView.loadUrl(entryUrl)
@@ -229,7 +229,7 @@ App 冷启
 |---|---|---|
 | **可直接应用** | 02、06、09、12、15、20（+ llm-lite 系列 14/16/17/18/22/23 属 vendored 适配器，与 dsh 基线无关） | 无冲突或仅小偏移 |
 | **需重锚（本项目真正要动手的只有 3 个）** | **04 shell-system-bin-sh**、**05 hardlink-copy-fallback**、**13 attachment-dir-sync** | **全是上下文漂移、不是 API 删除**：`dsh-bash-local` 的 `execute(spec)` 上方多了几行；`dsh-attachment-local` 的 `node:fs/promises` import 增加了 `stat`。机械工作，估 2d 含回归 |
-| **需重锚但可被取代** | 07 android-profile-template（目标 `dsh-official-bundles` 的行结构已变） | 我们不打这个补丁：由 `bundle-mobile` 自带 profile 模板（首次启动写 `$DSH_HOME/profiles/dsh-mobile`），比塞补丁更干净 |
+| **需重锚但可被取代** | 07 android-profile-template（目标 `dsh-official-bundles` 的行结构已变） | 我们不打这个补丁：由 `bundle-mobile` 自带 profile 模板（首次启动写 `$DSH_HOME/profiles/DSHA`），比塞补丁更干净 |
 | **随 SDK 通道一起丢弃** | 10 sdk-extension-methods、11 sdk-prompt-time-zone、21 sdk-prompt-steer、25 sdk-query-plugin-commands（+ `plugin-account`） | AD-3 不用 stdio SDK；其中 11 的时区注入改由 `plugin-guard` 的 prompt section 承担（0.3 已有 time-context 机制，需验证） |
 | **待完整树确认** | 01 flock（目标 `@deepseek-ai/node-addon-system` 是 0.1.x 独立版本线，不随 dsh 版本号）、19/24 的第二目标文件（本轮未取样） | M0/S-2 用完整 stage 树复跑一次台账（已固化为 `tools/dsh-upgrade-ledger.mjs`） |
 
@@ -286,7 +286,7 @@ App 冷启
 |---|---|---|---|
 | **D-4** minSdk | **最低支持 Android 12，即 API 31** | APK 的 `minSdk = 31`；兼容矩阵以 Android 12–16（API 31–36）为目标档；Android 11 及以下不再支持。构建机尚未创建 Gradle 工程，`android/app/build.gradle.kts` 的 `defaultConfig.minSdk = 31` 是落地要求，当前未写入代码。 | 不代表 Android 12–16 已真机验证；不规定所有设备都必须有 Chromium 120+；首发 ABI 范围已由用户拍板（U-1：双 ABI 同进首发，2026-12-23），安装后磁盘口径见 U-3。 |
 | **D-3** 引擎交付 | **首发引擎包含在 APK 内**（出厂内嵌 `engine.zip` 于 APK `assets`，首次启动校验后解压到 `files/engine/<sha16>/` 再拉起） | 只覆盖首发/随 APK 出厂的引擎；M3 的引擎 OTA 双通道不变。**本阶段不实现"首启下载引擎"分支**，该备选仅作为历史方案保留在 D-3 简报中。 | 当前只有脚本草案（`engine/build-engine.sh`，T102-PREP）与文档口径；正式出厂包、嵌入 APK、首次装载与校验均未实现、未实测；具体 assets 路径/压缩容器由 T102/T103 落地时确认。 |
-| **D-8** 命名与目标复核 | **项目名与 App 名统一为 DSHA**（「dsh-mobile」「DSH Mobile」作为项目名弃用）；三条目标复核登记：插件/皮肤可安装（既有 G5）、**Shizuku+无障碍授权后进行手机操作（新增能力项）**、**后台运行/定时任务唤醒 app 照常跑（S-5 保活，OnePlus OxygenOS 纳入实测范围）** | 全部当前面向文档；App 包名建议 `com.dsha.app`（提请 M1 壳层开工时定）；引擎 profile 名 `dsh-mobile` 是技术标识符，**不随项目名改名** | 用户 2026-12-23 19:53 直接指示（原话见 [`docs/decisions/D-8-naming-and-goals.md`](decisions/D-8-naming-and-goals.md) §1）；Shizuku 集成方式、无障碍服务形态**无技术方案**（留 M1+ 规划）；S-5 保活未实测 |
+| **D-8** 命名与目标复核 | **项目名与 App 名统一为 DSHA**（「DSHA」「DSHA」作为项目名弃用）；三条目标复核登记：插件/皮肤可安装（既有 G5）、**Shizuku+无障碍授权后进行手机操作（新增能力项）**、**后台运行/定时任务唤醒 app 照常跑（S-5 保活，OnePlus OxygenOS 纳入实测范围）** | 全部当前面向文档；App 包名建议 `com.dsha.app`（提请 M1 壳层开工时定）；引擎 profile 名 `DSHA` 是技术标识符，**不随项目名改名** | 用户 2026-12-23 19:53 直接指示（原话见 [`docs/decisions/D-8-naming-and-goals.md`](decisions/D-8-naming-and-goals.md) §1）；Shizuku 集成方式、无障碍服务形态**无技术方案**（留 M1+ 规划）；S-5 保活未实测 |
 
 **两个不同的版本参数（不得混写）**
 
@@ -373,7 +373,7 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 
 | ID | 需求 | 优先级 | 验收 |
 |---|---|---|---|
-| FR-ENG-1 | `:engine` 前台服务（`specialUse`）内用 `libdshengine.so` 起 Node 24 → `dsh --profile dsh-mobile`，不依赖 root/Termux/proot | P0 | 在 Android 12–16 目标矩阵的主流机上通过（原计划的台数/ROM 覆盖不因 D-4 收缩；真机实测未做）；`adb shell dumpsys activity services` 可见服务与通知 |
+| FR-ENG-1 | `:engine` 前台服务（`specialUse`）内用 `libdshengine.so` 起 Node 24 → `dsh --profile DSHA`，不依赖 root/Termux/proot | P0 | 在 Android 12–16 目标矩阵的主流机上通过（原计划的台数/ROM 覆盖不因 D-4 收缩；真机实测未做）；`adb shell dumpsys activity services` 可见服务与通知 |
 | FR-ENG-2 | 引擎参数：`--expose-internals`（argv）、`--require mobile-env.cjs`、`--host 127.0.0.1 --port 0`、`NODE_OPTIONS=--max-old-space-size=768`；`AT_SECURE` 导致被忽略的 env 由预加载脚本恢复 | P0 | 与 DSH-Android `android-env.cjs` 等价测试通过 |
 | FR-ENG-3 | 目录与环境：`HOME=files/home`（工作区，经 DocumentsProvider 暴露为"DSH"）、`DSH_HOME=files/dsh-home`、`TMPDIR=cacheDir/tmp`、`NODE_EXTRA_CA_CERTS`（系统 CA ∪ 用户安装 CA − 用户停用）、`NODE_COMPILE_CACHE`、代理透传（`HTTP(S)_PROXY`/`NO_PROXY`，回环总走直连） | P0 | 改系统代理后重启引擎生效；自定义 CA 可访问 MITM 测试服务器 |
 | FR-ENG-4 | **绑定信息回报**：引擎通过控制通道把 `port`/`protocol` 告知壳；壳超时 30s 判定启动失败 | P0 | 端口变化后 WebView 重新加载，不残留旧 token |
@@ -400,7 +400,7 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 
 | ID | 需求 | 优先级 | 验收 |
 |---|---|---|---|
-| FR-CAP-1 | 上述工具在 dsh 里按 `--profile dsh-mobile` 正常注册、可被模型调用，结果回到 WebUI 的工具卡片（用 dsh 官方 `ui-tool`/`action-cards` 平面，不再自绘） | P0 | `capability/list` 单测 + 真机跑通 files/screen/system/notifications 各 2 个工具 |
+| FR-CAP-1 | 上述工具在 dsh 里按 `--profile DSHA` 正常注册、可被模型调用，结果回到 WebUI 的工具卡片（用 dsh 官方 `ui-tool`/`action-cards` 平面，不再自绘） | P0 | `capability/list` 单测 + 真机跑通 files/screen/system/notifications 各 2 个工具 |
 | FR-CAP-2 | 缺权限时桥返回 `permission_missing`，`android-host` 插件把它转成 Web 可见的授权卡（含"去开启"，点击跳原生页 `/android/host/grant#<id>`） | P0 | 授权完成后自动重试原调用 |
 | FR-CAP-3 | 超时与取消语义照搬 §3.1：`timeoutMs` 单源、App 提前 5s 应答、`capability/cancel`、动手前 re-check、引擎丢失全量取消 | P0 | 与 DSH-Android 相同的取消测试用例通过（陈旧坐标不点击、短信不重发） |
 | FR-CAP-4 | 后台屏（虚拟屏）：Android 14+ 且有 shell 身份时 `app_launch` 自动建后台屏（"它操作，我照常用手机"）；失败把原因带回（`lastDisplayError`） | P1 | 开启后 Agent 操作期间前台不被抢占 |
@@ -631,7 +631,7 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 
 | ID | 问题 | 备选 | 建议 |
 |---|---|---|---|
-| Q-1 | ~~是否直接 fork DSH-Android 仓库改造~~ | — | **已决（2026-12-21）：新建仓库 `dsh-mobile` + 按模块移植**（清单与 LOC 见 §4.5）。保留 Apache-2.0 归属声明（NOTICE + 提交注明来源）；不移植 `feature/conversation`、`feature/trajectory`、`core/session`、`core/remote` 等被 WebUI 取代的部分（≈12.5k 行） |
+| Q-1 | ~~是否直接 fork DSH-Android 仓库改造~~ | — | **已决（2026-12-21）：新建仓库 `DSHA` + 按模块移植**（清单与 LOC 见 §4.5）。保留 Apache-2.0 归属声明（NOTICE + 提交注明来源）；不移植 `feature/conversation`、`feature/trajectory`、`core/session`、`core/remote` 等被 WebUI 取代的部分（≈12.5k 行） |
 | Q-2 | 主界面是否需要原生 Tab 栏（对话/设置/自动化） | 全 WebView / 薄壳双 Tab（浏览器内导航 + 原生设置/权限页） | 薄壳双 Tab：默认停留 WebUI，原生页面只在权限/引擎/诊断/引导时出现，避免双重导航 |
 | Q-3 | 引擎升级通道与签名私钥管理 | GitHub Release + CI 签 / 自建发布服务 | GitHub Releases 为主（沿用 update.json 机制），发布私钥进 CI Secret，支持 `keyId` 轮换与吊销列表内置 |
 | Q-4 | 悬浮球/语音/输入法等入口是否首发 | P0 / P1 | P1：WebUI 首发不依赖；能力桥与授权链路首发完备，随后加壳层入口 |
@@ -644,8 +644,8 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 
 | 里程碑 | 目标 | 出口 |
 |---|---|---|
-| **M0 可行性 Spike（1–2 周）** | 真机上：`:engine` 起 **0.3.0-rc.4 的 profile `dsh-mobile`** → WebView 加载 → 能对话；同批启动 **libnode ≥24.22.3 产物线** | S-1…S-6 有实测结论、风险表更新、AD/Q 决策定稿。**注（2026-12-23）**：minSdk 不再等 S-1，已由用户 D-4 定为 31；S-1 尚未判定，且 arm64 真机（R4）仍缺；不以决策已定冒充 Spike 已通过 |
-| **M1 最小可用内核（4–5 周）** | **自建 libnode 预编译产物（Node ≥24.22.3，dsh 0.3 硬要求）** + profile `dsh-mobile`（0.3.0-rc.4 基线，重锚补丁 04/05/13、弃用 SDK 通道相关补丁）+ 能力桥 + 权限页 + 引擎生命周期 + 引导 + 崩溃恢复 | alpha 内部包，10 条主流程通过 |
+| **M0 可行性 Spike（1–2 周）** | 真机上：`:engine` 起 **0.3.0-rc.4 的 profile `DSHA`** → WebView 加载 → 能对话；同批启动 **libnode ≥24.22.3 产物线** | S-1…S-6 有实测结论、风险表更新、AD/Q 决策定稿。**注（2026-12-23）**：minSdk 不再等 S-1，已由用户 D-4 定为 31；S-1 尚未判定，且 arm64 真机（R4）仍缺；不以决策已定冒充 Spike 已通过 |
+| **M1 最小可用内核（4–5 周）** | **自建 libnode 预编译产物（Node ≥24.22.3，dsh 0.3 硬要求）** + profile `DSHA`（0.3.0-rc.4 基线，重锚补丁 04/05/13、弃用 SDK 通道相关补丁）+ 能力桥 + 权限页 + 引擎生命周期 + 引导 + 崩溃恢复 | alpha 内部包，10 条主流程通过 |
 | **M2 Shizuku/ADB 增强 + 后台屏（2–3 周）** | FR-SHK 全量、FR-CAP-4/5、保活与体检 | beta-1，能力对齐 DSH-Android |
 | **M3 引擎升级（2–3 周）** | §7 全量（含回滚、探针、多源、签名） | beta-2，升级演练 20 次全绿 |
 | **M4 入口/自动化/打磨（2–3 周）** | FR-AUTO、FR-ENTRY、i18n、无障碍、性能达标 | RC，公开测试（100 人） |
@@ -723,5 +723,5 @@ dshdroid://web/session/<id>          WebUI · 指定会话（需控制通道可�
 
 - v0.9（2026-12-21）：首版草稿，含 M0 Spike 计划与 6 项待决问题。
 - v0.9 同步（2026-12-23，D-3/D-4 用户拍板口径；实现与真机验证状态不变）：新增 §4.6（APK minSdk 31 与引擎 NDK 目标 API 26 分立、Android 12–16 平台约束与待核实项、D-3 首发内嵌/后续 OTA）；同步术语、非目标、AD-9、架构时序、供应链、FR-ENG-1/FR-UI-10/权限表/FR-AUTO-1、§7 首发路径说明与清单示例 minSdk、§8 包体/兼容（t14 主机实测体积风险）、R-1/R-10、Q-6、M0 注与真机矩阵。Q-6 关闭为已定；新增待用户确认 U-1（首发 ABI），未替用户作决定；无任何真机/成品 APK 数据被写成实测通过。
-- v0.10（2026-12-23，D-8 用户拍板口径）：项目名与 App 名统一为 **DSHA**（「dsh-mobile」「DSH Mobile」作为项目名弃用；引擎 profile 名 `dsh-mobile` 为技术标识符不改名；App 包名建议 `com.dsha.app` 提请 M1 定）；三条目标复核登记——插件/皮肤可安装（既有 G5 确认）、**Shizuku+无障碍授权后进行手机操作（新增能力项 G7/FR-CAP-7，集成方式留 M1+ 规划）**、**后台运行/定时任务唤醒 app 照常跑（G8，S-5 保活实测范围，OnePlus OxygenOS 纳入）**；决策登记表加 D-8 行；决策简报见 [`docs/decisions/D-8-naming-and-goals.md`](decisions/D-8-naming-and-goals.md)。历史证据文件（`spike/evidence/*` 等）不改写。
+- v0.10（2026-12-23，D-8 用户拍板口径）：项目名与 App 名统一为 **DSHA**（「DSHA」「DSHA」作为项目名弃用；引擎 profile 名 `DSHA` 为技术标识符不改名；App 包名建议 `com.dsha.app` 提请 M1 定）；三条目标复核登记——插件/皮肤可安装（既有 G5 确认）、**Shizuku+无障碍授权后进行手机操作（新增能力项 G7/FR-CAP-7，集成方式留 M1+ 规划）**、**后台运行/定时任务唤醒 app 照常跑（G8，S-5 保活实测范围，OnePlus OxygenOS 纳入）**；决策登记表加 D-8 行；决策简报见 [`docs/decisions/D-8-naming-and-goals.md`](decisions/D-8-naming-and-goals.md)。历史证据文件（`spike/evidence/*` 等）不改写。
 - v0.10（2026-12-23，t21 文档同步；实现与真机验证状态不变）：① **U-1 已由用户拍板（m01236）：arm64+x86_64 双 ABI 同进首发 APK**——§2.2、AD-9、D-4、§4.6、§8 兼容、R-10 各处旧「待 U-1」口径同步作废；旧队长建议「首发仅内嵌 arm64」留档不再适用；连带新待拍板项 **U-3**（PRD 缺「安装后磁盘占用」口径档，三档：stored 超线 4.39 MB / legacy deflate 丢 mmap / AAB split 无代价），待 t14 出数后提请用户，不代拍。② **P-9 更新**：T001/T001-X64 两枚 libnode.so 构建侧均已 16 KB 对齐（arm64 实测 3×PT_LOAD p_align=16384；x86_64 SHA256SUMS.json 全 16384），真机 16 KB 设备加载仍未测。③ **R-2 追加 t21 初查**：内置 `node:sqlite` 模拟器实测可用（利好，风险下调）；`node-pty`/`sharp` 未改包不可加载但均懒加载、有优雅降级，不阻断引擎启动，影响为功能级；node-pty 缺失疑为 bionic util 并入 libc，未验证，不下「Android 不可能」结论；模拟器口径 ≠ 真机（R4 未关闭）。实测与推断已分开标注。

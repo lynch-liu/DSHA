@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Collect real-device acceptance evidence for DSH Mobile.
+  Collect real-device acceptance evidence for DSHA.
 
 .DESCRIPTION
   Windows PowerShell 5.1 compatible. Read-only by default. The script first

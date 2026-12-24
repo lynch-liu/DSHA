@@ -1,0 +1,39 @@
+NATIVE_MATRIX {
+  "probes": "/data/data/com.dsh.shell/files/engine-f53f57659169b139/node_modules",
+  "checks": [
+    {
+      "label": "node-pty (stock, production payload)",
+      "loaded": false,
+      "name": "Error",
+      "message": "Failed to load native module: pty.node, checked: build/Release, build/Debug, prebuilds/android-arm64: Error: Cannot find module './prebuilds/android-arm64/pty.node'\nRequire stack:\n- /data/data/com.dsh.shell/files/engine-f53f57659169b139/node_modules/node-pty/lib/utils.js\n- /data/data/com.dsh.shell/f"
+    },
+    {
+      "label": "sharp (stock, production payload)",
+      "loaded": false,
+      "name": "Error",
+      "code": "MODULE_NOT_FOUND",
+      "message": "Cannot find module './internal/re'\nRequire stack:\n- /data/data/com.dsh.shell/files/engine-f53f57659169b139/node_modules/semver/index.js\n- /data/data/com.dsh.shell/files/engine-f53f57659169b139/node_modules/sharp/dist/libvips.cjs\n- /data/data/com.dsh.shell/files/engine-f53f57659169b139/node_modules/s"
+    },
+    {
+      "label": "koffi (FFI, production payload)",
+      "loaded": false,
+      "name": "Error",
+      "code": "MODULE_NOT_FOUND",
+      "message": "Cannot find module './src/koffi/index.cjs'\nRequire stack:\n- /data/data/com.dsh.shell/files/engine-f53f57659169b139/node_modules/koffi/index.cjs\n- /data/data/com.dsh.shell/files/t30-matrix/native-matrix.js"
+    },
+    {
+      "label": "sherpa-onnx-node (production payload)",
+      "loaded": false,
+      "name": "Error",
+      "message": "Could not find sherpa-onnx-node. Tried\n\n  ../build/Release/sherpa-onnx.node\n  ../build/Debug/sherpa-onnx.node\n  ./node_modules/sherpa-onnx-android-arm64/sherpa-onnx.node\n  ../sherpa-onnx-android-arm64/sherpa-onnx.node\n  ./sherpa-onnx.node\n"
+    },
+    {
+      "label": "hello-addon.node (DT_NEEDED libnode)",
+      "loaded": false,
+      "name": "Error",
+      "code": "ERR_DLOPEN_FAILED",
+      "message": "dlopen failed: library \"/data/data/com.dsh.shell/files/t30-matrix/hello-addon.node\" not found"
+    }
+  ]
+}
+preloaded /data/data/com.dsh.shell/files/t30-matrix/libc++_shared.so -> 0x13ba4e6402689a35 dlopened /data/data/com.dsh.shell/files/t30-matrix/libnode.so -> 0xcf1d6b86186f0a77 node::Start resolved -> 0x71f0e8b29c, calling with argc=2 node::Start returned rc=1

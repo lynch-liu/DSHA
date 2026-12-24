@@ -1,0 +1,7 @@
+﻿preloaded /data/local/tmp/t30-device/libc++_shared.so -> 0xa3fd4d21bc69673d
+dlopened /data/local/tmp/t30-device/libnode.so -> 0x83e4c120ddd1aa87
+node::Start resolved -> 0x7f1328e29c, calling with argc=2
+HELLO_FROM_NODE
+STDERR_LINE
+node::Start returned rc=0
+

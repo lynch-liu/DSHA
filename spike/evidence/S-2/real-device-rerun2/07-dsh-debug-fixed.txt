@@ -1,0 +1,5 @@
+EXIT=1
+234
+preloaded /data/data/com.dsh.shell/files/t30-matrix/libc++_shared.so -> 0xff871141a0cc520d
+dlopened /data/data/com.dsh.shell/files/t30-matrix/libnode.so -> 0x77c4536cb13c5751
+node::Start resolved -> 0x7cb748f29c, calling with argc=10

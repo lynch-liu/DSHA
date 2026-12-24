@@ -1,0 +1,4 @@
+(async () => {
+  const out = {href: location.href, bodyLen: (document.body.innerText||'').length, root: document.getElementById('root') ? document.getElementById('root').innerHTML.length : -1};
+  return JSON.stringify(out);
+})()

@@ -36,7 +36,7 @@
 | 前置 | 核验方式 | 实测结果 |
 |---|---|---|
 | S-2 通过，壳已能拉 WebView | S-2 结果与证据 | （待填） |
-| 权限页原型可对照 | `docs/proto-DSH-Mobile-壳层原型.html`（只读对照） | （待填） |
+| 权限页原型可对照 | `docs/proto-DSHA-壳层原型.html`（只读对照） | （待填） |
 | 测试壳 APK（含 `dshdroid://` intent filter 与权限页） | APK 路径/commit/sha256 | （待填） |
 | 产品支持矩阵 Android 12–16（API 31–36）各版本至少一台设备可用（真机优先；模拟器仅辅助且须注明；不是每版本都必须有真机才开工） | `adb devices -l` + 逐台 `getprop` | （待填：覆盖了几档/缺哪档） |
 

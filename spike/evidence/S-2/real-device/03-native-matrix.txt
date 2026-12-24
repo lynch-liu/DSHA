@@ -1,0 +1,43 @@
+﻿preloaded /data/local/tmp/t30-device/libc++_shared.so -> 0xc1ea59baafa99fd9
+dlopened /data/local/tmp/t30-device/libnode.so -> 0x792bcb73e8a43d3d
+node::Start resolved -> 0x74e569229c, calling with argc=2
+NATIVE_MATRIX {
+  "probes": "/data/local/tmp/t30-device/probes",
+  "checks": [
+    {
+      "label": "node-pty (stock, production payload)",
+      "loaded": false,
+      "name": "Error",
+      "message": "Failed to load native module: pty.node, checked: build/Release, build/Debug, prebuilds/android-arm64: Error: Cannot find module './prebuilds/android-arm64/pty.node'\nRequire stack:\n- /data/local/tmp/t30-device/probes/node-pty/lib/utils.js\n- /data/local/tmp/t30-device/probes/node-pty/lib/index.js\n- /d"
+    },
+    {
+      "label": "sharp (stock, production payload)",
+      "loaded": false,
+      "name": "Error",
+      "code": "MODULE_NOT_FOUND",
+      "message": "Cannot find module 'detect-libc'\nRequire stack:\n- /data/local/tmp/t30-device/probes/sharp/dist/sharp.cjs\n- /data/local/tmp/t30-device/probes/sharp/dist/constructor.cjs\n- /data/local/tmp/t30-device/probes/sharp/dist/index.cjs\n- /data/local/tmp/t30-device/native-matrix.js"
+    },
+    {
+      "label": "koffi (FFI, production payload)",
+      "loaded": false,
+      "name": "Error",
+      "code": "MODULE_NOT_FOUND",
+      "message": "Cannot find module './src/koffi/index.cjs'\nRequire stack:\n- /data/local/tmp/t30-device/probes/koffi/index.cjs\n- /data/local/tmp/t30-device/native-matrix.js"
+    },
+    {
+      "label": "sherpa-onnx-node (production payload)",
+      "loaded": false,
+      "name": "Error",
+      "message": "Could not find sherpa-onnx-node. Tried\n\n  ../build/Release/sherpa-onnx.node\n  ../build/Debug/sherpa-onnx.node\n  ./node_modules/sherpa-onnx-android-arm64/sherpa-onnx.node\n  ../sherpa-onnx-android-arm64/sherpa-onnx.node\n  ./sherpa-onnx.node\n"
+    },
+    {
+      "label": "hello-addon.node (DT_NEEDED libnode)",
+      "loaded": false,
+      "name": "Error",
+      "code": "ERR_DLOPEN_FAILED",
+      "message": "dlopen failed: library \"liblogshim.so\" not found: needed by /data/local/tmp/t30-device/hello-addon.node in namespace (default)"
+    }
+  ]
+}
+node::Start returned rc=1
+

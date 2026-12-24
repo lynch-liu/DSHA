@@ -1,0 +1,12 @@
+ADDLON_SMOKE {
+  "arch": "arm64",
+  "checks": [
+    {
+      "dlopen": false,
+      "name": "Error",
+      "code": "ERR_DLOPEN_FAILED",
+      "message": "dlopen failed: library \"/data/data/com.dsh.shell/files/t30-matrix/hello-addon.node\" not found"
+    }
+  ]
+}
+preloaded /data/data/com.dsh.shell/files/t30-matrix/liblogshim.so -> 0x4d04a76c9cb5409b preloaded /data/data/com.dsh.shell/files/t30-matrix/libc++_shared.so -> 0xdcd01fa0bc112b7d dlopened /data/data/com.dsh.shell/files/t30-matrix/libnode.so -> 0x41723506bcbabdc9 node::Start resolved -> 0x72cd0a529c, calling with argc=2 node::Start returned rc=1

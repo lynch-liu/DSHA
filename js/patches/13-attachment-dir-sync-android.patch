@@ -1,5 +1,5 @@
 From 1a952f248251749e2861592d2e0239354e21f54e Mon Sep 17 00:00:00 2001
-From: DSH-Mobile port bot <port@dsh-mobile.invalid>
+From: DSHA port bot <port@DSHA.invalid>
 Date: Tue, 22 Dec 2026 19:43:32 +0800
 Subject: [PATCH] port(android): reanchor attachment directory fsync for dsh
  0.3.0-rc.4
