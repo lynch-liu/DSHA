@@ -69,3 +69,25 @@ curl.exe -s -o NUL -w '%{http_code}' -H "Cookie: dsh-auth-<名>=<值>" "http://1
 3. 结论：**壳侧 stdout 转发是定位前置条件**（队长派工口径一致）。在拿到转发前，不再怀疑载荷组合；下一步建议：壳侧把 ControlChannel 管道内容落 logcat（或 dsh.mjs console 重定向到 dsh-home 日志文件），重启后即可看到 api-gateway/remote-access 的激活错误行。
 
 **冒烟判定不变**：FAIL（连接层），但失败层从"路由/组合缺件"修正为"运行期激活失败（stdout 不可见）"。证据文件：`raw/03-boot-logcat.txt`、`raw/dsh-base-cordis.patch.yml`、`raw/dsh-mobile-cordis.patch.yml`。
+
+## 8. t70 定位（shell-t70.apk，stdout 转发已生效；2026-12-24 15:05–15:08）
+
+**载荷**：shell-t70.apk（sha256 `60D3E908C7F6ACB4873EBAC38EC3C59D77986C9A8006F9DA662E05B8C3AE6271`，agent-14 壳侧 stdout 转发+重建，集成 c5f43c8）。装机后 engine.zip sha `70ed07beb9e3e384`（16,601 条目 6.2 s 解包，EngineInstaller 全序列见 raw/t70-capture-20261224-150458.log）。
+
+**转发链路：生效**。每 boot 3 行 DSH-ENGINE 进 logcat + 落 `files/dsh-home/engine-stdout.log`（两次 boot 后 6 行，raw/t70-restart-stdout.txt）。**但引擎 stdout 每 boot 只有三行**：
+```
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-70ed07beb9e3e384/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:42425/?token=JLfa2PYXM86DyVHWsCJTLpfdlOhhqyOp_fsm5zVIBAo
+```
+**零 api-gateway/remote-access 激活行——成功与失败都没有**。
+
+**复测（全新冷启动，端口 42425/新 token）**：REST `/api/{hello,health,capability,session/list}` **仍全 404**；WS mux 仍连不上（t70-capture 日志）。
+
+**静态复核**：`dsh-api-gateway/lib/index.js` 含 `remote.mux` 路由代码（WS 路由注册者即此包）；包在位、dsh-base patch 行在位（见 §7）。
+
+**定位结论**：壳侧转发已把引擎 stdout 全量暴露，但**引擎自身对 api 层零输出**——激活失败（或未激活）发生在引擎组合运行时内部，且不经过任何 console 出口（cordis 激活日志/taggedConsole 均无输出）。两种可能：① api-gateway 激活在 console 之前就失败（模块导入错误被吞/激活异常被静默处理）；② 激活成功但向 webServer 的路由注册静默失败。**两种都指向引擎内探针**：需要 payload 侧在 dsh.mjs 启动后打印组合态（已激活插件清单+激活异常），或对 api-gateway import/activate 包 try/catch 落日志——这是 agent-14 的载荷域。
+
+**给修复侧的最小探针建议**：`dsh.mjs` 在 `runCli()` 前/后打印 `process.argv` + 组合结果；或临时在 dsh-base patch 加一行 `console.log('[probe] composed:', ...)`。当前可见面（logcat DSH-ENGINE + engine-stdout.log）已具备接收条件。
+
+**证据**：`raw/t70-capture-20261224-150458.log`（装机/冷启动/REST/WS/激活 grep 全序列）、`raw/t70-boot-logcat-20261224-150458.txt`（1,894 行）、`raw/t70-restart-logcat.txt`、`raw/t70-restart-stdout.txt`（引擎 stdout 全文 6 行）、`raw/t70-engine-stdout.log`。

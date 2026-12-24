@@ -1,0 +1,49 @@
+install: C:\LOCAL\DSHA\repo\android\build\shell-t70.apk
+Performing Incremental Install
+Performing Streamed Install
+Success
+force-stop + logcat clear
+am start
+Starting: Intent { cmp=com.dsh.shell/.MainActivity }
+logcat lines: 1894
+port=37937 token=Q8BaxolbRQNKLrmqyLoXxIFOGnIYB4MlSwfWkiwHFDQ
+forward: 18427
+HTTP/1.1 303 See Other
+set-cookie: dsh-auth-1CROaZDfPadrjdMBS-z-gmqs4dzRdQwEO6V93hVli6A=v1.eyJ2ZXJzaW9uIjoxLCJkZXZpY2VLaW5kIjoidW5rbm93biIsIm5vbmNlIjoiZmhobldjMWJSekZVem1kOWlMcWRBdyIsImxvZ2luQXQiOjE3OTgwOTU5MzY0MjIsImF1dGhvcml0eSI6IjEyNy4wLjAuMToxODQyNyIsImlzc3VlZEF0IjoxNzk4MDk1OTM2NDIyLCJleHBpcmVzQXQiOjE4MDA2ODc5MzY0MjJ9.v4_1bD07otdPOpAmqV2y10mvo9d5tgkrSeDwTE6gkU8; Max-Age=2592000; Path=/; Expires=Sat, 23 Jan 2027 07:05:36 GMT; HttpOnly; SameSite=Strict
+REST /api/hello -> 404 not found
+REST /api/session/list -> 404 not found
+REST /api/models/catalog -> 404 not found
+REST /api/workspace/list -> 404 not found
+REST /api/capability -> 404 not found
+REST /api/health -> 404 not found
+WS err: Exception calling "GetResult" with "0" argument(s): "无法连接到远程服务器"
+--- activation grep ---
+activation hits: 27
+12-24 15:05:06.631  4475  4475 I cr_ChildProcLH: ScopedServiceBindingBatch.tryActivate: false
+12-24 15:05:06.995  4475  4741 I EngineInstaller: payload changed: current=51b747de106ad463 asset=70ed07beb9e3e384 -> reinstall
+12-24 15:05:07.172  4475  4741 I EngineInstaller: engine.zip sha256=70ed07beb9e3e38426fe74b2e31a2744b149e53aabb141bbd51c32bb68b1074c sha16=70ed07beb9e3e384
+12-24 15:05:07.865  4475  4741 I EngineInstaller: unpack progress 2000 entries
+12-24 15:05:08.468  4475  4741 I EngineInstaller: unpack progress 4000 entries
+12-24 15:05:09.239  4475  4741 I EngineInstaller: unpack progress 6000 entries
+12-24 15:05:09.818  4475  4741 I EngineInstaller: unpack progress 8000 entries
+12-24 15:05:10.367  4475  4741 I EngineInstaller: unpack progress 10000 entries
+12-24 15:05:10.868  4475  4741 I EngineInstaller: unpack progress 12000 entries
+12-24 15:05:11.303  4475  4741 I EngineInstaller: unpack progress 14000 entries
+12-24 15:05:11.735  4475  4741 I EngineInstaller: unpack progress 16000 entries
+12-24 15:05:13.361  4475  4741 I EngineInstaller: unpacked 16601 entries in 6187 ms
+12-24 15:05:13.370  4475  4741 I EngineInstaller: profile patch seeded -> /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/cordis.patch.yml
+12-24 15:05:13.370  4475  4741 I EngineInstaller: node_modules link seeded -> /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/node_modules
+12-24 15:05:13.372  4475  4741 I EngineInstaller: gc: removing engine-staging
+12-24 15:05:13.372  4475  4741 I EngineInstaller: installed files/engine/70ed07beb9e3e384
+12-24 15:05:13.372  4475  4741 I EngineInstaller: install wall=6377 ms
+12-24 15:05:13.372  4475  4741 I EngineService: engine dir=/data/data/com.dsh.shell/files/engine-70ed07beb9e3e384
+12-24 15:05:13.373  4475  4741 D nativeloader: Load /data/app/~~Z7pCpO0PwmHgdQpernTthw==/com.dsh.shell-5l9uiBJ6XnoqliIskxJOCg==/lib/arm64/libdshshell.so using class loader ns clns-4 (caller=/data/app/~~Z7pCpO0PwmHgdQpernTthw==/com.dsh.shell-5l9uiBJ6XnoqliIskxJOCg==/base.apk): ok
+12-24 15:05:13.385  4475  4741 I DSHSHELL: engine started: libnode=/data/app/~~Z7pCpO0PwmHgdQpernTthw==/com.dsh.shell-5l9uiBJ6XnoqliIskxJOCg==/lib/arm64/libnode.so engineDir=/data/data/com.dsh.shell/files/engine-70ed07beb9e3e384 dshHome=/data/user/0/com.dsh.shell/files/dsh-home bridgeFd=180
+12-24 15:05:13.503  4475  4771 I ControlChannel: control: ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-70ed07beb9e3e384/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+12-24 15:05:15.529  4475  4770 I CapabilityHub: bridge <- {"jsonrpc":"2.0","id":1,"method":"capability/list","params":{}}
+12-24 15:05:15.533  4475  4770 I CapabilityHub: bridge -> {"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"file_read","group":"files","description":"Read a file from the phone storage.","inputSchema":{"type":"object","properties":{}},"risk":"read","needsUnlock":false,"timeoutMs":30000},{"name":"file_list","group":"files","description":"List files in a directory.","inputSchema":{"type":"object","properties":{}},"risk":"read","needsUnlock":false,"timeoutMs":30000},{"name":"file_write","group":"files","description":"Write content to a file.","inputSchema":{"type":"object","properties":{}},"risk":"write","needsUnlock":false,"timeoutMs":30000},{"name":"screen_read","group":"screen","description":"Read the screen (element tree or pixels).","inputSchema":{"type":"object","properties":{}},"risk":"read","needsUnlock":false,"timeoutMs":30000},{"name":"screen_tap","group":"screen","description":"Tap a coordinate on the screen.","inputSchema":{"type":"object","properties":{}},"risk":"write","needsUnlock":true,"timeoutMs":60000},{"name":"device_status","group":"system","description":"Report device status (battery, connectivity, ...).","inputSchema":{"type":"object","properties":{}},"risk":"read","needsUnlock":false,"timeoutMs":15000},{"name":"setting_get","group":"system","description":"Read a system setting value.","inputSchema":{"type":"object","properties":{}},"risk":"read","needsUnlock":false,"timeoutMs":15000},{"name":"notification_list","group":"notifications","description":"List notifications.","inputSchema":{"type":"object","properties":{}},"risk":"sensitive","needsUnlock":false,"timeoutMs":30000},{"name":"notification_dismiss","group":"notifications","description":"Dismiss a notification.","inputSchema":{"type":"object","properties":{}},"risk":"write","needsUnlock":false,"timeoutMs":30000},{"name":"notification_reply","group":"notifications","description":"Reply to a notification.","inputSchema":{"type":"object","properties":{}},"risk":"dangerous","needsUnlock":false,"timeoutMs":60000},{"name":"app_list","group":"apps","description":"List installed apps.","inputSchema":{"type":"object","properties":{}},"risk":"read","needsUnlock":false,"timeoutMs":30000},{"name":"app_launch","group":"apps","description":"Launch an app by package name.","inputSchema":{"type":"object","properties":{}},"risk":"write","needsUnlock":true,"timeoutMs":60000},{"name":"contacts_search","group":"comms","description":"Search contacts.","inputSchema":{"type":"object","properties":{}},"risk":"sensitive","needsUnlock":false,"timeoutMs":30000},{"name":"clipboard_get","group":"clipboard","description":"Read the clipboard.","inputSchema":{"type":"object","properties":{}},"risk":"sensitive","needsUnlock":false,"timeoutMs":15000}]}}
+12-24 15:05:16.097  4475  4771 I ControlChannel: control: [android-device] device tools: 14 registered (14 new)
+12-24 15:05:16.189  4475  4771 I ControlChannel: control: dsh web: http://127.0.0.1:37937/?token=Q8BaxolbRQNKLrmqyLoXxIFOGnIYB4MlSwfWkiwHFDQ
+12-24 15:05:16.190  4475  4771 I ControlChannel: fallback listen from stdout: port=37937 entryUrl=http://127.0.0.1:37937/?token=Q8BaxolbRQNKLrmqyLoXxIFOGnIYB4MlSwfWkiwHFDQ
+12-24 15:05:16.190  4475  4771 I EngineService: engine listening http://127.0.0.1:37937 entryUrl=http://127.0.0.1:37937/?token=Q8BaxolbRQNKLrmqyLoXxIFOGnIYB4MlSwfWkiwHFDQ
+=== done ===
