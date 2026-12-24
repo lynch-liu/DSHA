@@ -2,8 +2,8 @@
     "abi":  "x86_64",
     "apk":  {
                 "path":  "spike/evidence/T103-split/split-x86_64.apk",
-                "bytes":  191910871,
-                "sha256":  "98d70d5c7245e806dedfa60807a32aeb6ca53df245dc85c7461e4d7ac51e3d8f"
+                "bytes":  173282263,
+                "sha256":  "6daa75b6b64624403f5d65ea4714e7f9a19e94924be5c83718ce4162369979c7"
             },
     "libnode":  {
                     "storedBytes":  140568104,
@@ -11,8 +11,8 @@
                     "sha256":  "b497c3cc5e40ce914098db5fc10df5a40c89ea77e1ecd7d4d3a6975269b897d6"
                 },
     "bridge":  {
-                   "bytes":  8400,
-                   "sha256":  "b5bf17571c9b70c84d36fb83bb8490d037161416ba0c93004c8bb7c9c2a704e1"
+                   "bytes":  10768,
+                   "sha256":  "e7353683be3b77a4af6e57a0ec768b3ca633de954c9c81050cb83d7ff4d8e842"
                },
     "logshim":  {
                     "bytes":  6112
@@ -21,9 +21,8 @@
                       "bytes":  9091400
                   },
     "closureExtraZip":  {
-                            "bytes":  21337227,
-                            "sha256":  "2535bd67c3a3febf91ca0365ea4713d6bec3f734bed1ba7554449933b3ffed9b",
-                            "filesCopied":  13311
+                            "skipped":  true,
+                            "note":  "t30 鍙ｅ緞 payload (matrix cell C)"
                         },
     "engineZip":  {
                       "bytes":  24108644,

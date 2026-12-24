@@ -8,3 +8,9 @@
 - 降级路径：主版本 159 ≥120，降级分支不适用本机。
 
 **证据**：`20261223T131700Z/03-webview-sockets.txt`（空，原样）；`../01-device-baseline/20261223T131400Z/06-dumpsys-webviewupdate.txt`；`../05-startup-latency/20261223T131600Z/screens/*.png`。
+
+## t28 真机补记（2026-12-23，OnePlus 7T Pro / com.dsh.s1apk）
+
+- **devtools 更正**：s1apkform 构建的 WebView **可调试**——`/proc/net/unix` 有 `webview_devtools_remote_<pid>`，`adb forward tcp:9222` 后 CDP `/json/version` 返回 Chrome/159.0.8154.107。上文「本测试构建 WebView 不可调试」不适用于 s1apkform 构建（那是 t25 另一构建的口径），以本条为准。
+- **交互 P0 六项真机执行**：①冷启首屏 PASS ②点击 PASS ③输入回显 PASS/产品级发送 NOT RUN ④滚动 PASS ⑤HOME/回前台 PASS ⑥不适用。证据与逐条原文：`repo/spike/evidence/S-3/15-p0-interaction-result.md`（01–14 编号）。
+- **GPU ③④**：真 Adreno（`ro.hardware.egl/vulkan=adreno`、`ro.gfx.driver.1=com.qualcomm.qti.gpudrivers.msmnile.api30`），gfxinfo 50th gpu=3 ms，截图无黑块 → PASS（人工目检建议补签）。证据 `S-3/13-gpu-props.txt`、`14-gfxinfo.txt`。
