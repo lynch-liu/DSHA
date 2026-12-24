@@ -2,7 +2,7 @@
 
 - 日期：2026-12-24 · 执行：device2（agent-16）· 任务：t69（队长统筹接管派工）
 - 载荷：`repo/android/build/shell-t69.apk`（213,169,209 B，agent-14/native2 出，内嵌 engine.zip 90,778,827 B，sha256 `51b747de106ad463f3078f2545033076ae4adf09c690b3891cb2f4e9ea56ba83`；manifest 声明 22ada28d…=t10 载荷与实际不符，t69 为完整组合载荷）
-- 判定：**FAIL（路由/数据层）**——认证层 PASS、SPA 壳 PASS、引擎启动 PASS，但 /api/* 全 404、WS mux 无法握手。与 t65（R4-RUNNER 载荷）同签名：**api-gateway/remote-access 组合行未进组合**，包在 node_modules、行不在 patch。
+- 判定：**FAIL（连接层；归因见 §7：运行期激活失败，stdout 不可见——非载荷缺件）**——认证层 PASS、SPA 壳 PASS、引擎启动 PASS，但 /api/* 全 404、WS mux 无法握手。与 t65（R4-RUNNER 载荷）同签名：**api-gateway/remote-access 组合行未进组合**，包在 node_modules、行不在 patch。
 
 ## 1. 执行序列（证据：raw/smoke-20261224-143706.log）
 
@@ -20,7 +20,7 @@
 | WS mux | **FAIL** | `ws://127.0.0.1:18427/api/remote.mux?token=` connect exception（smoke 日志） |
 | SPA 壳 | PASS | WebView 加载正常（CDP + uiautomator dump raw/01-ui.xml） |
 
-## 3. 归因（对照 t65 诊断口径）
+## 3. 归因（对照 t65 诊断口径）【⚠ 本节归因已被 §7 修正——当时 adb 内 grep 引号转义失效导致误判"行缺失"，以 §7 为准】
 
 - **不是认证层**：303+cookie 交换成立；无效 cookie 才 401（smoke.ps1 首跑因 PowerShell 5.1 多值 Set-Cookie 头折叠捕获为空 → 发了空 cookie → 401，属工具限制非引擎缺陷；curl.exe 复测证伪）。
 - **不是包缺失**：`dsh-api-gateway`（8 条目）、`dsh-api-remote-access`（5+ 条目）均在 `node_modules/@deepseek-ai/`。
@@ -40,6 +40,8 @@
 - `01-ui.xml` — uiautomator dump（「DSH Shell | engine ready」）
 - `02-logcat.txt` — logcat 5,093 行（含 WebView console 检索：无 /api/ 命中）
 - `cdp-apiprobe-*.log` — CDP 页面内探测尝试（工具限制记录）
+- `03-boot-logcat.txt` — 全新冷启动全量 logcat（1,258 行，§7 复测依据）
+- `dsh-base-cordis.patch.yml`、`dsh-mobile-cordis.patch.yml` — 落盘补丁行本地复核（§7）
 - `cdp-apiprobe.ps1`（tools/t69-smoke/）— 修正括号 bug 后的探测脚本
 
 ## 6. 复现命令
@@ -51,3 +53,19 @@ adb -s d25353bb forward tcp:18427 tcp:<端口>
 curl.exe -s -i "http://127.0.0.1:18427/?token=<token>"          # 303 + set-cookie
 curl.exe -s -o NUL -w '%{http_code}' -H "Cookie: dsh-auth-<名>=<值>" "http://127.0.0.1:18427/api/hello"
 ```
+
+## 7. 归因修正（队长转达 agent-14 载荷核对后复核，14:47）
+
+**本节修正 §3 的归因**。§3 依据的是经 `adb shell` 内 grep 的结果——PowerShell→adb→sh 三层引号转义把模式弄坏，grep 静默失败（无匹配≠行不存在）。本地复核（`run-as cat` 落盘后本机 grep）：
+
+- `dsh-base/cordis.patch.yml`（46,344 B）**第 52–53 行有** `- id: typert-gateway / name: '@deepseek-ai/dsh-api-gateway'`，**第 57–58 行有** `- id: remote-access / name: '@deepseek-ai/dsh-api-remote-access'`（raw/dsh-base-cordis.patch.yml）。
+- `dsh-mobile` profile 补丁（3,692 B）无 api 行——符合分层（base 层承载，raw/dsh-mobile-cordis.patch.yml）。
+- 与 agent-14 静态核对一致：api 两行在位、api 包 0.3.0-rc.4、payload 为 t10 内容超集。
+
+**修正后归因：运行期激活失败（不可见）**。载荷组合完整（行+包+dsh-base patch 全在），但 /api/* 仍 404：
+
+1. **全新冷启动复测**（force-stop → am start → 清 logcat → 全量捕获 1,258 行，raw/03-boot-logcat.txt）：引擎启动正常（EngineInstaller seeded → bridgeFd=180 → 14 工具注册 → engine listening :37081），认证 303+cookie 正常，`/api/{hello,health,capability}` **仍全 404**——排除陈旧状态。
+2. 全量 logcat 检索 `api|gateway|remote|activation|cordis|typert`：94 条命中全为系统噪声（ORMS_HAL/PerformanceManager/chromium DNS 等），**引擎侧零 api/激活行**——引擎 stdout 走 ControlChannel 管道不进 logcat（t65 诊断同口径），激活失败原因在可见面之外。
+3. 结论：**壳侧 stdout 转发是定位前置条件**（队长派工口径一致）。在拿到转发前，不再怀疑载荷组合；下一步建议：壳侧把 ControlChannel 管道内容落 logcat（或 dsh.mjs console 重定向到 dsh-home 日志文件），重启后即可看到 api-gateway/remote-access 的激活错误行。
+
+**冒烟判定不变**：FAIL（连接层），但失败层从"路由/组合缺件"修正为"运行期激活失败（stdout 不可见）"。证据文件：`raw/03-boot-logcat.txt`、`raw/dsh-base-cordis.patch.yml`、`raw/dsh-mobile-cordis.patch.yml`。

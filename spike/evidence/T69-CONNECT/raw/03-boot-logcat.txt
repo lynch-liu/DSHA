@@ -1,0 +1,1258 @@
+﻿--------- beginning of main
+12-24 14:46:57.522 28785 28785 I adbd    : adbd service requested 'shell,v2,raw:am start -n com.dsh.shell/.MainActivity'
+12-24 14:46:57.574 32728 32728 D ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+--------- beginning of system
+12-24 14:46:57.582  2816  3736 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.dsh.shell/.MainActivity mCallingUid=2000} from uid 2000
+12-24 14:46:57.583  1451  1451 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+12-24 14:46:57.587  1400  1400 E vendor.qti.hardware.perf@2.2-service: Unknown params
+12-24 14:46:57.588  1400  1400 E vendor.qti.hardware.perf@2.2-service: Unknown params
+12-24 14:46:57.588  1400  1400 E vendor.qti.hardware.perf@2.2-service: Unknown params
+12-24 14:46:57.589  1400  1457 E ANDR-PERF-LM: GAMEOPT: getData() 987: isHeavy hint type 1 for app com.dsh.shell
+12-24 14:46:57.589   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-24 14:46:57.591  2816  3736 D CompactWindowManagerService: handleTaskCreated task: Task{f78d0e4 #361 type=undefined ?? U=0 visible=false mode=undefined translucent=true sz=0}
+12-24 14:46:57.591  2816  3736 W ActivityTaskManager: Can't find TaskDisplayArea to determine support for multi window. Task id=361 attached=false
+12-24 14:46:57.592  2816  3736 D OplusZoomWindowManagerService: onConfigurationChanged rotation not changed - prevRotation: 0
+12-24 14:46:57.593  2816  3736 D CompactWindowManagerService: notifyCompactWindowState task: Task{441bc83 #337 type=standard A=10292:com.uneed.yuni U=0 visible=true mode=fullscreen translucent=false sz=1}; hasFocus: true
+12-24 14:46:57.593  2816  3736 I OplusScreenSecurityMask: onStackAdded task = Task{f78d0e4 #361 type=undefined ?? U=0 visible=false mode=fullscreen translucent=true sz=0} record = null displayId = 0
+12-24 14:46:57.594  1400  1400 E vendor.qti.hardware.perf@2.2-service: Unknown params
+12-24 14:46:57.594  2816  3736 I OplusScreenSecurityMask: onStackAdded task = Task{f78d0e4 #361 type=standard A=10302:com.dsh.shell U=0 visible=false mode=fullscreen translucent=true sz=0} record = null displayId = 0
+12-24 14:46:57.594  1400  1400 E vendor.qti.hardware.perf@2.2-service: Unknown params
+12-24 14:46:57.595  2816  3736 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10302; state: DISABLED
+12-24 14:46:57.595  2816  3736 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10302; state: DISABLED
+12-24 14:46:57.595  2816  3736 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10302; state: DISABLED
+12-24 14:46:57.595  2816  3736 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10302; state: DISABLED
+12-24 14:46:57.595  2816  3736 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10302; state: DISABLED
+12-24 14:46:57.596  2816  3736 D CompactWindowManagerService: onOriginListAdded child: ActivityRecord{a6e994d u0 com.dsh.shell/.MainActivity t361}; parent: Task{f78d0e4 #361 type=standard A=10302:com.dsh.shell U=0 visible=true mode=fullscreen translucent=true sz=1}
+12-24 14:46:57.596  2816  3736 D TaskExtImpl: add ActivityRecord{a6e994d u0 com.dsh.shell/.MainActivity t361} to mActivityRecordSum = Counter{ com.dsh.shell/.MainActivity(1) }
+12-24 14:46:57.597  2816  3736 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10302; state: DISABLED
+12-24 14:46:57.598  2816  3736 D ActivityTaskManager: getStartingWindowType: newTask=true, taskSwitch=true, processRunning=false, allowTaskSnapshot=true, activityCreated=false, snapshot=null, record:ActivityRecord{a6e994d u0 com.dsh.shell/.MainActivity t361}
+12-24 14:46:57.598  2816  3736 D OplusStartingWindowManager: window attributes color: 0 icon null duration 0 brandImage null
+12-24 14:46:57.598  2816  3736 D OplusZoomWindowRUSConfigManager: isSupportZoomModeWithPolicyLocked: target = com.dsh.shell/.MainActivity
+12-24 14:46:57.599  2816  3736 D OplusZoomWindowRUSConfigManager: targetPkg = com.dsh.shell
+12-24 14:46:57.599  2816  3736 V OplusZoomWindowManagerService: unSupportZoom: false ,callingPid: 32728 ,sourceStack: null
+12-24 14:46:57.599  2816  3736 D ActivityTrigger: ActivityTrigger activityPauseTrigger 
+12-24 14:46:57.600  1451  1451 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+12-24 14:46:57.600  1451  1451 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+12-24 14:46:57.603  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.603  3703  3838 D WindowManager: Add to mViews: android.widget.FrameLayout{efff130 V.E...... ......I. 0,0-0,0},pkg= com.dsh.shell
+12-24 14:46:57.608  2816  4794 D OplusDisplayPolicy: com.dsh.shell, no change cutoutMode: 0
+12-24 14:46:57.610  2816  4823 I OplusAccessController: enter isIgnoreAppSwitchActivity
+12-24 14:46:57.610  2816  4823 I OplusAccessController: enter isIgnoreAppSwitchActivity and intent != null
+12-24 14:46:57.610  2816  4823 I OplusAccessController: enter isIgnoreAppSwitchActivity and componentName != null
+12-24 14:46:57.610  2816  4823 I OplusAccessController: enter isIgnoreAppSwitchActivity and packageName&activity is not Empty
+12-24 14:46:57.611  1400  1400 E vendor.qti.hardware.perf@2.2-service: Unknown params
+12-24 14:46:57.611  2816  4823 V SensorManager: call sensorServiceCommonInterface name: setScreenShotDisable
+12-24 14:46:57.611  2816  4823 D SensorService: SensorService sensorServiceCommonInterface = setScreenShotDisable
+12-24 14:46:57.611  2816  4823 D SensorServiceImpl: SensorServiceExtImpl sensorServiceCommonInterface funcName= setScreenShotDisable , flag =0, status =0
+12-24 14:46:57.611  2816  4823 D OplusSecurePayManager: resume secure pay app : com.dsh.shell
+12-24 14:46:57.611  2816  4823 I OplusHansManager : front pkg: com.dsh.shell, uid: 10302, prev pkg: com.uneed.yuni, prev uid: 10292
+12-24 14:46:57.611  2816  2890 D OplusSecurePayManager: startSecurePayIntent,pkgName:com.dsh.shell UserHandle.CURRENT=UserHandle{-2}, mCurrentUserId=0
+12-24 14:46:57.611  2816  4823 V SensorManager: call sensorServiceCommonInterface name: setScreenShotDisable
+12-24 14:46:57.612  2816  4823 D SensorService: SensorService sensorServiceCommonInterface = setScreenShotDisable
+12-24 14:46:57.612  2816  4823 D SensorServiceImpl: SensorServiceExtImpl sensorServiceCommonInterface funcName= setScreenShotDisable , flag =0, status =0
+12-24 14:46:57.612  2816  3719 I Osense-DecisionMaker: notifySceneToPolicy...SCENE_APP_SWITCH
+12-24 14:46:57.612  2816  3719 D Osense-DecisionMaker: getCurrentSysStats, memMb: 6244, freememMb: 648
+12-24 14:46:57.612  2816  3719 D Osense-MemoryReaderUtils: actualSwapTotalMem: 0, actualSwapFreeMem: 0
+12-24 14:46:57.612  2816  3719 D Osense-DecisionMaker: getCurrentSysStats, zramLoad: 0
+12-24 14:46:57.612  2816  5004 I OplusHansManager : notifyAppGoForeground, uid=10302
+12-24 14:46:57.612  2816  4823 V SensorManager: call sensorServiceCommonInterface name: setScreenShotDisable
+12-24 14:46:57.612  2816  4823 D SensorService: SensorService sensorServiceCommonInterface = setScreenShotDisable
+12-24 14:46:57.612  2816  4823 D SensorServiceImpl: SensorServiceExtImpl sensorServiceCommonInterface funcName= setScreenShotDisable , flag =0, status =0
+12-24 14:46:57.613  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.614  2816  3719 I Osense-DecisionMaker: scene: SCENE_APP_SWITCH, excutingPolicy: freezer
+12-24 14:46:57.615  2816  4794 D OplusDisplayPolicy: com.dsh.shell, no change cutoutMode: 0
+12-24 14:46:57.615  2816  5004 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOn|FastFreezer from: enterFF
+12-24 14:46:57.615  2816  3960 I OplusResourcePreloadManager: resume pkg: com.dsh.shell, uid:10302, prev pkg: com.uneed.yuni, prev uid: 10292
+12-24 14:46:57.616  2816  5004 I OplusHansManager : freeze uid: 10234 com.oneplus.note pids: [23414] scene: LcdOn|FastFreezer from: enterFF
+12-24 14:46:57.617  2816  5004 I OplusHansManager : freeze uid: 10278 org.adblockplus.browser pids: [24686, 24541, 24665, 24757] scene: LcdOn|FastFreezer from: enterFF
+12-24 14:46:57.617  2816  5004 I OplusHansManager : freeze uid: 10236 com.google.android.apps.youtube.music pids: [18880] scene: LcdOn|FastFreezer from: enterFF
+12-24 14:46:57.618  2816  4794 V WindowManager: Changing focus from Window{a1f71d8 u0 com.uneed.yuni/yuni.mainapp.view.YNMainActivity} to null,diplayid=0
+12-24 14:46:57.618  2816  4794 D CompactWindowManagerService: notifyCompactWindowState task: Task{441bc83 #337 type=standard A=10292:com.uneed.yuni U=0 visible=false mode=fullscreen translucent=true sz=1}; hasFocus: false
+12-24 14:46:57.618  2816  5004 I OplusHansManager : freeze uid: 10276 com.eg.android.AlipayGphone pids: [21961, 20487] scene: LcdOn|FastFreezer from: enterFF
+12-24 14:46:57.618  2816  4794 D Theia.NoFocusWindow: FocusWindowErrorScene CheckFreezeScreen
+12-24 14:46:57.619  2816  5004 I OplusHansManager : freeze uid: 10288 com.tencent.android.qqdownloader pids: [27259, 25850, 25701] scene: LcdOn|FastFreezer from: enterFF
+12-24 14:46:57.620  2816  5004 I OplusHansManager : freeze uid: 10279 com.google.android.apps.photos pids: [22585] scene: LcdOn|FastFreezer from: enterFF
+12-24 14:46:57.621  2816  5004 I OplusHansManager : freeze uid: 10277 com.taobao.taobao pids: [12983, 13066, 12258] scene: LcdOn|FastFreezer from: enterFF
+12-24 14:46:57.621  2816  5004 I OplusHansManager : enter FastFreezer, frontApp: 10302, frozen uids: [10288, 10276, 10277, 10278, 10279, 10266, 10234, 10236], important uids: [10292]
+12-24 14:46:57.622  2816  5004 I OplusHansManager : notifyAppGoBackground, uid=10292
+12-24 14:46:57.622  2816  2890 W ActivityManager: Unable to start service Intent { act=oplus.intent.action.SECURE_PAY_SCAN_RISK pkg=com.coloros.securepay (has extras) } U=0: not found
+12-24 14:46:57.622  2816  3943 I OplusHansManager : uid=10292, pkg=com.uneed.yuni enter SM
+12-24 14:46:57.622  2816  3943 I OplusHansManager : uid=10292, pkg=com.uneed.yuni R enter()
+12-24 14:46:57.622  2816  2841 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10302; state: DISABLED
+12-24 14:46:57.623  2816  2841 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10302; state: DISABLED
+12-24 14:46:57.623  2816  2841 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10302; state: DISABLED
+12-24 14:46:57.623  2816  2841 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10302; state: ENABLED
+12-24 14:46:57.623  2816  4823 I FocusResolver: updateFocusedWindow,  on display 0, reason: NO_WINDOW, result:   FocusedWindows: <none>
+12-24 14:46:57.623  2816  2854 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10302; state: ENABLED
+12-24 14:46:57.623  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.628  2816  2842 D CompactWindowManagerService: updateBackgroundSurface openingApp: ActivityRecord{a6e994d u0 com.dsh.shell/.MainActivity t361}
+12-24 14:46:57.629  1255  1255 I app_process64: PreZygoteFork(): stray_non_movable_objects_.size() = 7
+12-24 14:46:57.629  2816  2842 D OplusSplitScreenManagerService: isDragToSplitState mOplusSpiltScreenDnDUI is null, just return!
+12-24 14:46:57.633  1510  1510 D OplusLayer: setBuffer sequence=24245, name=Splash Screen com.dsh.shell#0
+12-24 14:46:57.633  1510  1510 I OplusLayer: VRR [FRTC] update from -1 to 0
+12-24 14:46:57.634  3703 15671 D SurfaceComposerClient: VRR [FRTC] client handle [bufferId:18446744073709551615 framenumber:0] [ffffffff, ffffffff]
+12-24 14:46:57.635  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.641  1510  1510 D OplusLayer: ~Layer() sequence=24248, name=Screenshot Parent 0xb400007b4f31d280
+12-24 14:46:57.644  1255  1255 D Zygote  : Forked child process 32737
+12-24 14:46:57.647  2816  2854 E PerformanceManager: addTaskTrackPid failed.
+12-24 14:46:57.647  2816  2854 E PerformanceManager: android.os.RemoteException: HwBinder Error: (-74)
+12-24 14:46:57.647  2816  2854 E PerformanceManager: 	at android.os.HwRemoteBinder.transact(Native Method)
+12-24 14:46:57.647  2816  2854 E PerformanceManager: 	at vendor.oplus.hardware.performance.V1_0.IPerformance$Proxy.addTaskTrackPid(IPerformance.java:2623)
+12-24 14:46:57.647  2816  2854 E PerformanceManager: 	at android.os.PerformanceManager.addTaskTrackPid(PerformanceManager.java:859)
+12-24 14:46:57.647  2816  2854 E PerformanceManager: 	at com.android.server.am.ProcessList.startProcess(ProcessList.java:2542)
+12-24 14:46:57.647  2816  2854 E PerformanceManager: 	at com.android.server.am.ProcessList.handleProcessStart(ProcessList.java:2269)
+12-24 14:46:57.647  2816  2854 E PerformanceManager: 	at com.android.server.am.ProcessList.lambda$startProcessLocked$0$ProcessList(ProcessList.java:2188)
+12-24 14:46:57.647  2816  2854 E PerformanceManager: 	at com.android.server.am.ProcessList$$ExternalSyntheticLambda1.run(dex-id-d905182120359ca3b8aad510c8f972634e516424:22)
+12-24 14:46:57.647  2816  2854 E PerformanceManager: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-24 14:46:57.647  2816  2854 E PerformanceManager: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-24 14:46:57.647  2816  2854 E PerformanceManager: 	at android.os.Looper.loopOnce(Looper.java:233)
+12-24 14:46:57.647  2816  2854 E PerformanceManager: 	at android.os.Looper.loop(Looper.java:344)
+12-24 14:46:57.647  2816  2854 E PerformanceManager: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-24 14:46:57.647  2816  2854 E PerformanceManager: 	at com.android.server.ServiceThread.run(ServiceThread.java:44)
+12-24 14:46:57.647  2816  2842 I WindowStateExtImpl: onSurfaceShowChange show = true mPackageName = com.dsh.shell parentPkgName = com.dsh.shell
+12-24 14:46:57.649  2816  2841 D TaskChangeNotificationControllerExtImpl: Skip pass Snapshot to listener:android.app.ITaskStackListener$Stub$Proxy@d82ca3d
+12-24 14:46:57.649  1400  1400 E vendor.qti.hardware.perf@2.2-service: Unknown params
+12-24 14:46:57.652  2816  2854 I ActivityManager: Start proc 32737:com.dsh.shell/u0a302 for pre-top-activity {com.dsh.shell/com.dsh.shell.MainActivity}
+12-24 14:46:57.652  2816  2854 D OplusAppStartupManager: Now Begin Monitor App StartInfo's Time == 78457513
+12-24 14:46:57.654 32737 32737 I com.dsh.shell: Late-enabling -Xcheck:jni
+12-24 14:46:57.656  1510  1510 D OplusLayer: ~Layer() sequence=24238, name=Surface(name=a0ddafc StatusBar)/@0xe6696fe - animation-leash of insets_animation#1 0xb400007b4f3c1480
+12-24 14:46:57.656  1510  1510 D OplusLayer: ~Layer() sequence=24239, name=Surface(name=5f6f588 NavigationBar0)/@0xa23de5f - animation-leash of insets_animation#0 0xb400007b4f3c6d40
+12-24 14:46:57.657  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.667  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.669  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:57.674 32737 32737 E com.dsh.shell: Unknown bits set in runtime_flags: 0x40000000
+12-24 14:46:57.674 32737 32737 I com.dsh.shell: Using generational CollectorTypeCC GC.
+12-24 14:46:57.678 28785 28792 I adbd    : jdwp connection from 32737
+12-24 14:46:57.679  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.681 32737 32737 D ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-24 14:46:57.684  4155  4185 W System  : A resource failed to call close. 
+12-24 14:46:57.685 32737 32737 I OneTrace: Mark active for pid=32737? true
+12-24 14:46:57.685 32737 32737 D cutils-dev: otrace_set_tracing_enabled? true
+12-24 14:46:57.686 32737 32753 D cutils-dev: properties changed in otrace_seq_number_changed!
+12-24 14:46:57.687  1400  1400 E vendor.qti.hardware.perf@2.2-service: Unknown params
+12-24 14:46:57.690  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.691  2816  3736 D OplusDexOptimizeManager: Do not in AppLaunchOptList!
+12-24 14:46:57.695  2816  3736 I OplusAppSwitchManagerService: appswitch hasProcess ActivityRecord{a6e994d u0 com.dsh.shell/.MainActivity t361}
+12-24 14:46:57.695  1455  1455 E PerformanceService: Failed to open /proc/sys/kernel/sched_impt_tgid (2): No such file or directory, Linux version 4.14.180
+12-24 14:46:57.695  2816  3736 I OplusJoystickManager: handleApplicationSwitch deprecated!
+12-24 14:46:57.695  2816  4252 D OplusEapManager: mTargetExitName :com.uneed.yuni
+12-24 14:46:57.696  2816  4252 V DCSEX-AppSwitchManager: OnAppSwitchObserver: onAppExit, resuming = com.dsh.shell, target = com.uneed.yuni, is ResumingFirstStart =  true, is ResumingMultiApp =  false, extensionInfo =  Bundle[{taskId=361, uid=10302}]
+12-24 14:46:57.696  2816  4252 D VRR [OPlusFrontAppManager]: OnAppSwitchObserver: onAppExit , info.targetName = com.uneed.yuni
+12-24 14:46:57.696  2816  4252 D VRR [OPlusFrontAppManager]: packageName: null
+12-24 14:46:57.696  2816  3736 I OplusAppSwitchManagerService: appswitch hasProcess ActivityRecord{a6e994d u0 com.dsh.shell/.MainActivity t361}
+12-24 14:46:57.696  2816  2880 D VRR [OPlusRefreshRateService]: handleFrontAppChange pkgName: null
+12-24 14:46:57.696  2816  2880 D VRR [OPlusExternalRefreshRateManager]: setFrontPackageName pkgName: null CurPkgName: com.uneed.yuni
+12-24 14:46:57.696  2816  8899 D DCSEX-AppLaunchEventRecorder: onAppSwitch from = com.uneed.yuni to = com.dsh.shell
+12-24 14:46:57.696  2816  8899 D DCSEX-AppLaunchEventRecorder: recordExitApp = com.uneed.yuni
+12-24 14:46:57.696  2816  3286 I MotorManagerService: notifyActivityChanged: mBackgroudPkg = com.uneed.yuni mFocusPkg = com.dsh.shell mBackActivity = yuni.mainapp.view.YNMainActivity mFocusActivity = com.dsh.shell.MainActivity
+12-24 14:46:57.696  2816  3286 D MotorManagerService: isInSplitScreenMode result: false
+12-24 14:46:57.696  2816  3736 I InputDispatcher: setFocusedApplication displayId=0 ActivityRecord{a6e994d u0 com.dsh.shell/.MainActivity t361}
+12-24 14:46:57.696  2816  8899 E OplusTrack-ApkInfoUtil: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object android.os.Bundle.get(java.lang.String)' on a null object reference
+12-24 14:46:57.696  2816  8899 W System.err: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object android.os.Bundle.get(java.lang.String)' on a null object reference
+12-24 14:46:57.696  2816  8899 W System.err: 	at com.oplus.statistics.h.b.d(ApkInfoUtil.java:136)
+12-24 14:46:57.696  2816  8899 W System.err: 	at com.oplus.statistics.b.b.a(TrackEvent.java:141)
+12-24 14:46:57.696  2816  8899 W System.err: 	at com.oplus.statistics.b.b.<init>(TrackEvent.java:47)
+12-24 14:46:57.696  2816  8899 W System.err: 	at com.oplus.statistics.b.a.<init>(CommonBean.java:37)
+12-24 14:46:57.696  2816  8899 W System.err: 	at com.oplus.statistics.c.a(OplusTrack.java:223)
+12-24 14:46:57.696  2816  8899 W System.err: 	at com.oplus.statistics.e.a.a$a.a(AppLaunchEventRecorder.java:119)
+12-24 14:46:57.696  2816  8899 W System.err: 	at com.oplus.statistics.e.a.a$a.a(AppLaunchEventRecorder.java:79)
+12-24 14:46:57.696  2816  8899 W System.err: 	at com.oplus.statistics.e.a.-$$Lambda$2fHLmT8JZlr5OzkT2xnqiCVdLEk.onAppSwitch(lambda:2)
+12-24 14:46:57.696  2816  8899 W System.err: 	at com.oplus.statistics.c.b.a(AppSwitchMonitor.java:102)
+12-24 14:46:57.696  2816  8899 W System.err: 	at com.oplus.statistics.c.b.lambda$yF2sSrETF4wpk07pjuI1ubPVnB8(AppSwitchMonitor.java:0)
+12-24 14:46:57.696  2816  8899 W System.err: 	at com.oplus.statistics.c.-$$Lambda$b$yF2sSrETF4wpk07pjuI1ubPVnB8.accept(lambda:4)
+12-24 14:46:57.696  2816  8899 W System.err: 	at java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:909)
+12-24 14:46:57.696  2816  8899 W System.err: 	at com.oplus.statistics.c.b.b(AppSwitchMonitor.java:102)
+12-24 14:46:57.696  2816  8899 W System.err: 	at com.oplus.statistics.c.b.lambda$fX4Hi7f3z5t3AW9aa0q-E6iGF5w(AppSwitchMonitor.java:0)
+12-24 14:46:57.696  2816  8899 W System.err: 	at com.oplus.statistics.c.-$$Lambda$b$fX4Hi7f3z5t3AW9aa0q-E6iGF5w.run(lambda:4)
+12-24 14:46:57.697  2816  8899 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-24 14:46:57.697  2816  8899 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-24 14:46:57.697  2816  8899 W System.err: 	at java.lang.Thread.run(Thread.java:1571)
+12-24 14:46:57.697  2816  8899 W OplusTrack-TrackEvent: appId is empty
+12-24 14:46:57.697  1451  1451 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+12-24 14:46:57.697  1451  1451 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+12-24 14:46:57.698  4241  5652 D AppSwitchListener: onAppExit() called !
+12-24 14:46:57.699  2816  4252 D OplusEapManager: mTargetEnterName :com.dsh.shell
+12-24 14:46:57.699  2816  4252 V DCSEX-AppSwitchManager: OnAppSwitchObserver: onAppEnter, launchedFrom =  com.android.shell, target =  com.dsh.shell, is firstStart =  true, is multiApp =  false, extensionInfo =  Bundle[{taskId=361, pid=32737, uid=10302}]
+12-24 14:46:57.699  2816  4252 D VRR [OPlusFrontAppManager]: OnAppSwitchObserver: onAppEnter , info.targetName = com.dsh.shell
+12-24 14:46:57.699  2816  4252 D VRR [OPlusFrontAppManager]: packageName: com.dsh.shell
+12-24 14:46:57.699  2816  3106 E AthenaService: MemoryGuardAction: handleAppChange
+12-24 14:46:57.699 23349 18147 D ZoomAppController: ignore onAppEnter: mCurrentZoomInfo is null
+12-24 14:46:57.701  4241  5652 W Battery : ThermalControlUtils: mForegroundPkg=com.dsh.shell
+12-24 14:46:57.701  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.701 32737 32737 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10302; state: ENABLED
+12-24 14:46:57.701  2816  2880 D VRR [OPlusRefreshRateService]: handleFrontAppChange pkgName: com.dsh.shell
+12-24 14:46:57.701  2816  2880 D VRR [OPlusExternalRefreshRateManager]: setFrontPackageName pkgName: com.dsh.shell CurPkgName: null
+12-24 14:46:57.701 32737 32737 I oplus.android.OplusFrameworkFactoryImpl: get feature:IOplusAutoResolutionFeature
+12-24 14:46:57.701 32737 32737 I oplus.android.OplusFrameworkFactoryImpl: getOplusAutoResolutionFeature
+12-24 14:46:57.702 32737 32737 D CompactWindowAppManager: initCompactApplicationInfo 
+12-24 14:46:57.703  2816  3736 D VRR [OPlusRefreshRateService]:  setFrameRateTargetControl [ 0.0 , com.uneed.yuni , false , com.oplus.battery ]
+12-24 14:46:57.703  2816  3736 D VRR [OPlusExternalRefreshRateManager]:  [FRTC] FrameRate : 0 com.uneed.yuni false com.oplus.battery
+12-24 14:46:57.703  2816  2880 D VRR [OPlusSurfaceFlingerController]:  add frtc FrameRate : 0 com.uneed.yuni false com.oplus.battery
+12-24 14:46:57.704  2816  3736 W AthenaService: NandSwap: next app list is null or empty
+12-24 14:46:57.705  1510  4945 I VRR [FRTC]: setFrameRateTarget with [0, com.uneed.yuni, 0, com.oplus.battery]
+12-24 14:46:57.705  1510  4945 W VRR [FRTC]: invalid param { fps 0, proc_name com.uneed.yuni, strict_mode 0, description com.oplus.battery, rate_status 0, backend Surface, enable at 2026-12-24 14:46:57, disable waiting } for current status.
+12-24 14:46:57.705  1510  4945 W VRR [FRTC]: CurrentTarget size 0:
+12-24 14:46:57.706  2816  2862 E OplusThermalStats: Error getting package info: com.dsh.shell
+12-24 14:46:57.706  2816 11916 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-24 14:46:57.706  2816 11916 W Binder  : java.lang.Throwable
+12-24 14:46:57.706  2816 11916 W Binder  : 	at android.os.BinderProxy.transact(BinderProxy.java:567)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at android.content.ContentProviderProxy.insert(ContentProviderNative.java:555)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at android.content.ContentProviderClient.insert(ContentProviderClient.java:347)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at android.content.ContentProviderClient.insert(ContentProviderClient.java:336)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at com.oplus.statistics.d.b.a(ContentProviderRecorder.java:81)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at com.oplus.statistics.d.b.a(ContentProviderRecorder.java:29)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at com.oplus.statistics.d.d.a(ProxyRecorder.java:28)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at com.oplus.statistics.a.c.a(CommonAgent.java:14)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at com.oplus.statistics.c.c(OplusTrack.java:264)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at com.oplus.statistics.c.lambda$PPWtKXWI0DlTcxUrOHoqM4tRcIQ(OplusTrack.java:0)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at com.oplus.statistics.-$$Lambda$c$PPWtKXWI0DlTcxUrOHoqM4tRcIQ.run(lambda:2)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at android.os.Handler.handleCallback(Handler.java:938)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at android.os.Looper.loopOnce(Looper.java:233)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at android.os.Looper.loop(Looper.java:344)
+12-24 14:46:57.706  2816 11916 W Binder  : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-24 14:46:57.706  2816  2841 D OplusKeepAliveManager: TOP_APP is ProcessRecord{12083ae 32737:com.dsh.shell/u0a302} uid is 10302
+12-24 14:46:57.695  2816  2816 W android.display: type=1400 audit(0.0:95673): avc: denied { write } for name="fg_uids" dev="proc" ino=4026532257 scontext=u:r:system_server:s0 tcontext=u:object_r:oplus_fg_uid_proc:s0 tclass=file permissive=0
+12-24 14:46:57.707 23417 23469 I [0]DCS-StrategyManager: isNeedUpload: true, type: 1, appID: 0, logTag: , eventID: 
+12-24 14:46:57.710  5024  8732 D OplusAtlas.OplusAtlasEventDispatch: setEvent:atlas_event_on_foreground_activities_changed info:pid:32737,uid:10302,hasForegroundActivities:1
+12-24 14:46:57.710  5024  5759 D OplusAtlas.OplusAudioScene: callback success event:atlas_event_on_foreground_activities_changed eventInfo:pid:32737,uid:10302,hasForegroundActivities:1
+12-24 14:46:57.711  5024  5988 D OplusAtlas.OplusMessageHandler: handleMessage: Msg { when=0 what=2 obj=com.oplus.atlas.OplusAtlasEvent@75424aa target=com.oplus.atlas.OplusMessageHandler$MyHandler }
+12-24 14:46:57.711  6365 20691 V DeepThinker: ProcessManager: onForegroundActivitiesChanged pid:32737, uid:10302, foregroundActivities:true
+12-24 14:46:57.712  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.718  2816  4823 D OplusGameRotationService: lockRotationInGame: change state to 0
+12-24 14:46:57.720  4421  9975 V OplusProvider: query() for user: 10146
+12-24 14:46:57.720  4421  9975 V OplusProvider: getSystemSetting(key_com_oplus_cosa, 10146)
+12-24 14:46:57.723  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.729  3703  3714 W System  : A resource failed to call close. 
+12-24 14:46:57.729  3703  3714 W System  : A resource failed to call close. 
+12-24 14:46:57.734  3703  3714 W System  : A resource failed to call close. 
+12-24 14:46:57.734  3703  3714 W System  : A resource failed to call release. 
+12-24 14:46:57.734  1510  1510 D OplusLayer: ~Layer() sequence=24230, name=Surface(name=a8c9926 com.dsh.shell/com.dsh.shell.MainActivity)/@0x5df85b0 - animation-leash of starting_reveal#0 0xb400007b4a638800
+12-24 14:46:57.737  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.745 32737 32737 I OplusFeatureCache: Milliseconds spent on init(): 18
+12-24 14:46:57.745  1510  1510 D OplusLayer: ~Layer() sequence=24217, name=Task=360#0 0xb400007b4a812780
+12-24 14:46:57.747 32737 32737 D LoadedApk: mApplicationInfo overrideDisplayId:null
+12-24 14:46:57.749  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.757  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.764 32737 32737 D nativeloader: Configuring clns-4 for other apk /data/app/~~l40TgeeoT93cO9MjRm7Ceg==/com.dsh.shell-vzpEUEkhw5HaNnBcpuR0nw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~l40TgeeoT93cO9MjRm7Ceg==/com.dsh.shell-vzpEUEkhw5HaNnBcpuR0nw==/lib/arm64:/data/app/~~l40TgeeoT93cO9MjRm7Ceg==/com.dsh.shell-vzpEUEkhw5HaNnBcpuR0nw==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.dsh.shell
+12-24 14:46:57.768  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.776  4241  5652 W Battery : ThermalControllHandler: tempLevel=4,userMode=2,gameUserMode=-1,appType=-1,envTempType=0,appStates=[]
+12-24 14:46:57.776  4241  5652 W Battery : ThermalControllerCenter: mSafetyState=10000
+12-24 14:46:57.776  4241  5652 W Battery : ThermalControllHandler: tempGear=4,configItemName=common_config
+12-24 14:46:57.776  4241  6029 W Battery : ThermalControllHandler: MSG_THERMAL_CONTROL_CATEGORY_CHANGED
+12-24 14:46:57.776  4241  6029 W Battery : ThermalControllerCenter: stopCollingMethods
+12-24 14:46:57.777  1451  1451 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+12-24 14:46:57.777  1451  1451 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+12-24 14:46:57.777  2816  4794 D DisplayManagerService: setSpecBrightness gear = 0 reason = com.dsh.shell@temperature@33@normal rate = -1
+12-24 14:46:57.780  2816  4794 D MaxBrightnessController: new parameter! gear = 0 set reason = com.dsh.shell@temperature@33@normal brightness = 2047 package = com.dsh.shell type = temperature temperature = 33 priority = normal rate = -1 HadDragPoint = true mode = 1
+12-24 14:46:57.780  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.785 32737 32737 V GraphicsEnvironment: ANGLE Developer option for 'com.dsh.shell' set to: 'default'
+12-24 14:46:57.786 32737 32737 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+12-24 14:46:57.787 32737 32737 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: true
+12-24 14:46:57.788 32737 32737 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: true
+12-24 14:46:57.790  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.791  1451  1451 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+12-24 14:46:57.791  1451  1451 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+12-24 14:46:57.801  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.806  2816  3736 W ActivityManager: setGlThreads detect 32737 32763
+12-24 14:46:57.809  2816  2874 D OplusDisplayPowerControllerExtImpl: original brightness to dataBase:7 final brightness:4.0 scale:0.59977645 reason:4 darkLevel:2
+12-24 14:46:57.809  2816  2874 D DisplayPowerController[0]: Animating brightness: target=4.0, rate=124.0, source= 7
+12-24 14:46:57.809  2816  2874 V DisplayPowerController[0]: Brightness [4.0] reason changing to: 'automatic [ auto_adj ]', previous reason: 'automatic'.
+12-24 14:46:57.809  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-24 14:46:57.810  4241  6029 W Battery : ThermalControlUtils:  set modem=0
+12-24 14:46:57.810  2816  4794 D VRR [OPlusRefreshRateService]:  setFrameRateTargetControl [ 0.0 , com.dsh.shell , false , com.oplus.battery ]
+12-24 14:46:57.810  2816  4794 D VRR [OPlusExternalRefreshRateManager]:  [FRTC] FrameRate : 0 com.dsh.shell false com.oplus.battery
+12-24 14:46:57.810  2816  2880 D VRR [OPlusSurfaceFlingerController]:  add frtc FrameRate : 0 com.dsh.shell false com.oplus.battery
+12-24 14:46:57.810  1510  4945 I VRR [FRTC]: setFrameRateTarget with [0, com.dsh.shell, 0, com.oplus.battery]
+12-24 14:46:57.810  1510  4945 W VRR [FRTC]: invalid param { fps 0, proc_name com.dsh.shell, strict_mode 0, description com.oplus.battery, rate_status 0, backend Surface, enable at 2026-12-24 14:46:57, disable waiting } for current status.
+12-24 14:46:57.810  1510  4945 W VRR [FRTC]: CurrentTarget size 0:
+12-24 14:46:57.812  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.812  2816  4794 I android_os_HwBinder: HwBinder: Starting thread pool for getting: vendor.oplus.hardware.charger@1.0::ICharger/default
+12-24 14:46:57.813  2816  4794 D OplusGuardElfFeature: ICharger set value = 0
+12-24 14:46:57.813  2816  4794 D OplusGuardElfFeature: calling class name = ThermalControlUtils
+12-24 14:46:57.813  4241  6029 D OplusBatteryManager: set charge value = 0
+12-24 14:46:57.823  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.828 32737 32737 I oplus.android.OplusFrameworkFactoryImpl: Unknow feature:IOplusTextViewRTLUtilForUG
+12-24 14:46:57.834  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.839 32737 32737 E OplusCustomizeRestrictionManager: sInstance is null, start a new sInstance
+12-24 14:46:57.846  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.849 32737 32737 I WebViewFactory: Loading com.google.android.webview version 159.0.8154.107 (code 815410703)
+12-24 14:46:57.852 32737 32737 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-24 14:46:57.855 32737 32737 D nativeloader: Configuring clns-5 for other apk /apex/com.android.extservices/javalib/android.ext.adservices.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/lib/arm64:/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-24 14:46:57.855 32737 32737 D nativeloader: Extending system_exposed_libraries: libvraudio_client.qti.so:libbinauralrenderer_wrapper.qti.so:libhoaeffects.qti.so:libQOC.qti.so:libSloganJni.oplus.so:libsuperNight_mtk.oplus.so:libupdateprof.qti.so:libQOC.qti.so:libdiag_system.qti.so:libqape.qti.so:libqesdk_ndk_platform.qti.so:liblistenjni.qti.so
+12-24 14:46:57.856 32737 32737 D nativeloader: InitApexLibraries:
+12-24 14:46:57.856 32737 32737 D nativeloader:   com_android_appsearch: libicing.so
+12-24 14:46:57.856 32737 32737 D nativeloader:   com_android_art: libartservice.so
+12-24 14:46:57.856 32737 32737 D nativeloader:   com_android_conscrypt: libjavacrypto.so
+12-24 14:46:57.856 32737 32737 D nativeloader:   com_android_extservices: libtflite_support_classifiers_native.so
+12-24 14:46:57.856 32737 32737 D nativeloader:   com_android_mediaprovider: libpdfclient.so
+12-24 14:46:57.856 32737 32737 D nativeloader:   com_android_os_statsd: libstats_jni.so
+12-24 14:46:57.856 32737 32737 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libandroid_net_connectivity_com_android_net_module_util_jni_CommonConnectivityJni.so:libcrypto_httpengine.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libhttpengine.so:libservice-connectivity.so:libservice-thread-jni.so
+12-24 14:46:57.857  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.857 32737 32737 D nativeloader: Configuring clns-6 for other apk /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/lib/arm64:/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-24 14:46:57.868  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.871 32737 32737 E MultiApp.Impl: OplusMultiAppImpl
+12-24 14:46:57.874 32737 32737 I cr_WVCFactoryProvider: version=159.0.8154.107 (815410703) minSdkVersion=29 multiprocess=true packageId=127 splits=<none>
+12-24 14:46:57.880  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.881  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:57.882 32737 32737 D nativeloader: Load /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!/lib/arm64-v8a/libwebviewchromium.so using class loader ns clns-6 (caller=/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk): ok
+12-24 14:46:57.884 32737 32737 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-6 (caller=/data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk): ok
+12-24 14:46:57.886 32737   313 I chromium: [1224/144657.885808:INFO:android_webview/browser/variations/variations_seed_loader.cc:63] Failed to open file for reading.: No such file or directory (2)
+12-24 14:46:57.890  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.892  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:57.901  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.903  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:57.908 32737 32737 I cr_LibraryLoader: Successfully loaded native library
+12-24 14:46:57.909 32737 32737 I cr_CachingUmaRecorder: Flushed 45 samples from 20 histograms, 0 samples were dropped.
+12-24 14:46:57.909 32737 32737 I cr_ChildProcLH: ScopedServiceBindingBatch.tryActivate: false
+12-24 14:46:57.910 32737 32737 I cr_CombinedPProvider: #registerProvider() provider:WV.nj@fab5d49 isPolicyCacheEnabled:false policyProvidersSize:0
+12-24 14:46:57.910 32737 32737 I cr_PolicyProvider: #setManagerAndSource() 0
+12-24 14:46:57.912 32737 32737 I cr_DisplayManager: Is Display Topology available: false
+12-24 14:46:57.913  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.913 32737   313 I cr_policy: registerReceiver succeeded after 1ms
+12-24 14:46:57.914  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:57.916  2816  4823 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10302; state: DISABLED
+12-24 14:46:57.916  2816  4823 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10302; state: DISABLED
+12-24 14:46:57.916  2816  4823 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10302; state: DISABLED
+12-24 14:46:57.916  2816  4823 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10302; state: ENABLED
+12-24 14:46:57.917  2816  2854 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10302; state: ENABLED
+12-24 14:46:57.918 18424 18424 I webview_zygote: PreZygoteFork(): stray_non_movable_objects_.size() = 7
+12-24 14:46:57.924  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.926 32737 32737 I com.dsh.shell: hiddenapi: Accessing hidden field Landroid/content/pm/ApplicationInfo;->primaryCpuAbi:Ljava/lang/String; (runtime_flags=0, domain=platform, api=unsupported) from Lorg/chromium/android_webview/SystemStateUtil; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-24 14:46:57.926  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:57.927 18424 18424 D Zygote  : Forked child process 317
+12-24 14:46:57.930  2816  2854 I ActivityManager: Start proc 317:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i221 for  {com.dsh.shell/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 14:46:57.930   317   317 E libc    : SetHeapTaggingLevel: re-enabling tagging after it was disabled is not supported
+12-24 14:46:57.931 32737 32737 I cr_CombinedPProvider: #linkNativeInternal() 1
+12-24 14:46:57.932 32737 32737 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-24 14:46:57.932 32737 32737 I cr_PolicyProvider: #notifySettingsAvailable() 0
+12-24 14:46:57.932 32737 32737 I cr_CombinedPProvider: #onSettingsAvailable() 0
+12-24 14:46:57.932 32737 32737 I cr_CombinedPProvider: #flushPolicies()
+12-24 14:46:57.932   317   317 E ocessService0:: Unknown bits set in runtime_flags: 0x40000000
+12-24 14:46:57.932   317   317 I ocessService0:: Using generational CollectorTypeCC GC.
+12-24 14:46:57.935  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.937  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:57.937   317   317 D ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-24 14:46:57.938   317   317 I OneTrace: Mark active for pid=317? true
+12-24 14:46:57.938   317   317 D cutils-dev: otrace_set_tracing_enabled? true
+12-24 14:46:57.939   317   328 D cutils-dev: properties changed in otrace_seq_number_changed!
+12-24 14:46:57.945   317   317 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99221; state: ENABLED
+12-24 14:46:57.945   317   317 I oplus.android.OplusFrameworkFactoryImpl: get feature:IOplusAutoResolutionFeature
+12-24 14:46:57.945   317   317 I oplus.android.OplusFrameworkFactoryImpl: getOplusAutoResolutionFeature
+12-24 14:46:57.945   317   317 D CompactWindowAppManager: initCompactApplicationInfo 
+12-24 14:46:57.948  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.948 32737   341 W chromium: [WARNING:net/dns/dns_config_service_android.cc:69] Failed to read DnsConfig.
+12-24 14:46:57.950  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:57.952 32737 32737 W libc    : Access denied finding property "ro.vendor.api_level"
+12-24 14:46:57.957  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.959  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:57.962   317   317 I OplusFeatureCache: Milliseconds spent on init(): 9
+12-24 14:46:57.963   317   317 D LoadedApk: mApplicationInfo overrideDisplayId:null
+12-24 14:46:57.963   317   317 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-24 14:46:57.966 32737 32737 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10302; state: ENABLED
+12-24 14:46:57.967   317   317 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-24 14:46:57.967   317   317 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-24 14:46:57.968   317   317 I cr_WebViewApkApp: version= (815410703) minSdkVersion=29 processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 splits=<none>
+12-24 14:46:57.969   317   317 I cr_ChildProcessService: Creating new ChildProcessService pid=317
+12-24 14:46:57.970  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.971   789   789 E SELinux : avc:  denied  { find } for pid=317 uid=99221 name=content_capture scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:content_capture_service:s0 tclass=service_manager permissive=0
+12-24 14:46:57.972  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:57.979  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.981  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:57.985  2816  2835 I ClipboardManagerTransactionHelper: Invalid transaction code = 7
+12-24 14:46:57.985  3682  4416 I BtGatt.ScanManager: msg.what = 6
+12-24 14:46:57.991  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:57.992  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:57.993 27530 27530 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.safebrowsing.SafeBrowsingService.START dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsApiService }
+12-24 14:46:57.994 32737 32737 D ScrollOptimizationHelper: can't find the config file for optimizaiton
+12-24 14:46:57.994 32737 32737 D ScrollOptimizationHelper: will not debug for debug is false
+12-24 14:46:57.994 32737 32737 I oplus.android.OplusFrameworkFactoryImpl: get feature:IOplusDynamicVsyncFeature
+12-24 14:46:57.994 32737 32737 I oplus.android.OplusFrameworkFactoryImpl: get feature:IOplusDynamicVsyncFeature
+12-24 14:46:57.995 32737 32737 I oplus.android.OplusFrameworkFactoryImpl: get feature:IOplusDynamicVsyncFeature
+12-24 14:46:58.002  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.003  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:58.007 32737 32737 I OplusUXIconLoader: theme=2; uxIconConfig = 216965933744816130
+12-24 14:46:58.007 32737 32737 I OplusUXIconLoader: themeCustomPos=3;commonStylePathArray size=3
+12-24 14:46:58.007 32737 32737 I UXIconPaser: theme=2; pathData =M46.1499336,-1.86451255e-15 L103.850066,1.86451255e-15 C119.897404,-1.08333549e-15 125.716556,1.670861 131.583223,4.80838867 C137.449889,7.94591634 142.054084,12.5501107 145.191611,18.4167773 C148.329139,24.283444 150,30.1025963 150,46.1499336 L150,103.850066 C150,119.897404 148.329139,125.716556 145.191611,131.583223 C142.054084,137.449889 137.449889,142.054084 131.583223,145.191611 C125.716556,148.329139 119.897404,150 103.850066,150 L46.1499336,150 C30.1025963,150 24.283444,148.329139 18.4167773,145.191611 C12.5501107,142.054084 7.94591634,137.449889 4.80838867,131.583223 C1.670861,125.716556 7.22223659e-16,119.897404 -1.24300837e-15,103.850066 L1.24300837e-15,46.1499336 C-7.22223659e-16,30.1025963 1.670861,24.283444 4.80838867,18.4167773 C7.94591634,12.5501107 12.5501107,7.94591634 18.4167773,4.80838867 C24.283444,1.670861 30.1025963,1.08333549e-15 46.1499336,-1.86451255e-15 Z
+12-24 14:46:58.007 32737 32737 I OplusUXIconLoader: path = android.graphics.Path@c87b1e9; config = OplusIconConfig = [ isForeign : true,theme : 2,iconSize : 5000,iconShape : 0,foregroundSize : 5600,artPlusOn : false,shapePath ：null, nightMode : true;enableDarkModeIcon = true, userId = -1 ]
+12-24 14:46:58.008 32737 32737 V OplusUXIconLoader: checkConfig sIconConfig =:OplusIconConfig = [ isForeign : true,theme : 2,iconSize : 5000,iconShape : 0,foregroundSize : 5600,artPlusOn : false,shapePath ：android.graphics.Path@131ee6e, nightMode : true;enableDarkModeIcon = true, userId = 0 ]
+12-24 14:46:58.013  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.014  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:58.017 32737 32737 I Quality : ActivityThread: activityStart delay 227 com.dsh.shell 32737
+12-24 14:46:58.024  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.025  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:58.027 32737 32737 D OplusInputMethodUtil: init DEBUG to false, update DEBUG_IME to false
+12-24 14:46:58.027 32737 32737 D OplusInputMethodUtil: init DEBUG to false, update DEBUG_IME to false
+12-24 14:46:58.030 32737 32737 D OplusSlideAnimOptHelper: com.dsh.shell scrollEffectOpt enable = false
+12-24 14:46:58.033 32737 32737 D WindowManager: Add to mViews: DecorView@5483b07[MainActivity],pkg= com.dsh.shell
+12-24 14:46:58.035  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.035 32737 32763 D ExtensionsLoader: createInstance(64bit) : createExtendedFactory
+12-24 14:46:58.037 32737 32763 D ExtensionsLoader: Opened libhwuiextimpl.so
+12-24 14:46:58.037  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:58.037 32737 32737 D ExtensionsLoader: createInstance(64bit) : createExtendedFactory
+12-24 14:46:58.037 32737 32737 D ExtensionsLoader: Opened libSchedAssistExtImpl.so
+12-24 14:46:58.037 32737 32737 E com.dsh.shell: ofbOpen failed with error=No such file or directory
+12-24 14:46:58.037 32737 32737 E com.dsh.shell: sysOpen failed with error=No such file or directory
+12-24 14:46:58.042  2816  2835 D OplusDisplayPolicy: com.dsh.shell, no change cutoutMode: 0
+12-24 14:46:58.047  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.048 32737 32737 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-24 14:46:58.048 32737 32737 I cr_PolicyProvider: #notifySettingsAvailable() 0
+12-24 14:46:58.048 32737 32737 I cr_CombinedPProvider: #onSettingsAvailable() 0
+12-24 14:46:58.048 32737 32737 I cr_CombinedPProvider: #flushPolicies()
+12-24 14:46:58.049  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:58.049 32737   434 I CameraManagerExtImpl: getInstance success!
+12-24 14:46:58.049 32737   434 I CameraManagerExtImpl: packagename is com.dsh.shell
+12-24 14:46:58.049 32737   434 I OplusCameraManager: saveOpPackageName, mOpPackageName: com.dsh.shell
+12-24 14:46:58.050 32737   434 I OplusCameraManagerGlobal: setClientInfo, packageName: com.dsh.shell, uid: 10302, pid: 32737
+12-24 14:46:58.050 32737   434 I OplusCameraManagerGlobal: Connecting to camera service
+12-24 14:46:58.051 32737   434 I CameraManagerGlobal: Connecting to camera service
+12-24 14:46:58.053  1883  3557 W ServiceManager: Permission failure: android.permission.CAMERA_OPEN_CLOSE_LISTENER from uid=10302 pid=32737
+12-24 14:46:58.053  1883  3557 W ServiceManager: Permission failure: android.permission.SYSTEM_CAMERA from uid=10302 pid=32737
+12-24 14:46:58.053  1883  3557 W ServiceManager: Permission failure: android.permission.SYSTEM_CAMERA from uid=10302 pid=32737
+12-24 14:46:58.053  1883  3557 W ServiceManager: Permission failure: android.permission.SYSTEM_CAMERA from uid=10302 pid=32737
+12-24 14:46:58.053  1883  3557 W ServiceManager: Permission failure: android.permission.SYSTEM_CAMERA from uid=10302 pid=32737
+12-24 14:46:58.053 32737   434 W libc    : Access denied finding property "vendor.camera.aux.packagelist"
+12-24 14:46:58.053 32737   434 W libc    : Access denied finding property "vendor.camera.aux.packagelist"
+12-24 14:46:58.055  2816  2853 I OplusNotificationManagerServiceExtImpl: reportForegroundServiceUpdate notification=Notification(channel=engine shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE) id=1 pkg=com.dsh.shell userId=0
+12-24 14:46:58.055 32737   431 W libc    : Access denied finding property "vendor.camera.aux.packagelist"
+12-24 14:46:58.056 32737   431 D OplusCameraUtils: new OplusCameraUtils!
+12-24 14:46:58.056 32737 32737 D nativeloader: Load libSchedAssistJni.so using system ns (caller=/system/framework/oplus-framework.jar): ok
+12-24 14:46:58.056 32737 32737 D ExtensionsLoader: createInstance(64bit) : createExtendedFactory
+12-24 14:46:58.056 32737 32737 D ExtensionsLoader: Opened libSchedAssistExtImpl.so
+12-24 14:46:58.058  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.058  2816  2842 V OplusZoomWindowManagerService: onAnimationFinished:  r = ActivityRecord{74c7e51 u0 com.uneed.yuni/yuni.mainapp.view.YNMainActivity t337}
+12-24 14:46:58.060  1510  1635 W RenderEngine: getBoundsAndClip there is no fast paths, enter sw clip with path!!!
+12-24 14:46:58.068  2816  2842 V OplusZoomWindowManagerService: onAnimationFinished:  r = ActivityRecord{a6e994d u0 com.dsh.shell/.MainActivity t361}
+12-24 14:46:58.068  2816  2842 I OplusAppSwitchManagerService:  handleAppVisible , r = ActivityRecord{a6e994d u0 com.dsh.shell/.MainActivity t361}
+12-24 14:46:58.069  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.074 25629 28010 E BLASTBufferQueue: BLASTBufferItemConsumer::onDisconnect()
+12-24 14:46:58.074  2816  2835 D OplusDisplayPolicy: com.dsh.shell, no change cutoutMode: 0
+12-24 14:46:58.076  2816  2835 V WindowManager: Changing focus from null to Window{f967732 u0 com.dsh.shell/com.dsh.shell.MainActivity},diplayid=0
+12-24 14:46:58.076  2816  2835 D CompactWindowManagerService: notifyCompactWindowState task: Task{f78d0e4 #361 type=standard A=10302:com.dsh.shell U=0 visible=true mode=fullscreen translucent=false sz=1}; hasFocus: true
+12-24 14:46:58.076  2816  2835 D ActivityTaskManager: onWindowFocusChanged Task{f78d0e4 #361 type=standard A=10302:com.dsh.shell U=0 visible=true mode=fullscreen translucent=false sz=1} would transfer to compact
+12-24 14:46:58.079  2816  2835 D Theia.NoFocusWindow: FocusWindowErrorScene cancelCheckFreezeScreen
+12-24 14:46:58.080  1510  1510 D OplusLayer: ~Layer() sequence=24247, name=Surface(name=Task=337)/@0x93f0d65 - animation-leash of app_transition#0 0xb400007b4a81e440
+12-24 14:46:58.080  1510  1510 D OplusLayer: ~Layer() sequence=24246, name=Surface(name=Task=361)/@0xb0752c8 - animation-leash of app_transition#0 0xb400007b4f3909c0
+12-24 14:46:58.080 27530 27530 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.auth.aang.events.services.START dat=chimera-action: cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-24 14:46:58.081  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.081 32737 32737 D ExtensionsLoader: createInstance(64bit) : createExtendedFactory
+12-24 14:46:58.081 32737 32737 D ExtensionsLoader: Opened libSchedAssistExtImpl.so
+12-24 14:46:58.084 32737 32737 V OplusZoomWindowDecorViewHelper: setLastReportedMergedConfiguration mZoomDisplayHeight: 3120 getDecorView.88619783
+12-24 14:46:58.087  2816  2842 D CompatibilityChangeReporter: Compat change id reported: 158002302; UID 10302; state: ENABLED
+12-24 14:46:58.088 32737 32763 I AdrenoGLES-0: QUALCOMM build                   : 2f950bf, I802c3b73eb
+12-24 14:46:58.088 32737 32763 I AdrenoGLES-0: Build Date                       : 06/14/21
+12-24 14:46:58.088 32737 32763 I AdrenoGLES-0: OpenGL ES Shader Compiler Version: EV031.32.02.12
+12-24 14:46:58.088 32737 32763 I AdrenoGLES-0: Local Branch                     : mybranchebcd58da-bf05-f13c-94fa-5cb90179c3d8
+12-24 14:46:58.088 32737 32763 I AdrenoGLES-0: Remote Branch                    : quic/gfx-adreno.lnx.1.0.r99-rel
+12-24 14:46:58.088 32737 32763 I AdrenoGLES-0: Remote Branch                    : NONE
+12-24 14:46:58.088 32737 32763 I AdrenoGLES-0: Reconstruct Branch               : NOTHING
+12-24 14:46:58.088 32737 32763 I AdrenoGLES-0: Build Config                     : S P 10.0.7 AArch64
+12-24 14:46:58.088 32737 32763 I AdrenoGLES-0: Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+12-24 14:46:58.091  1510  1510 D OplusLayer: ~Layer() sequence=24249, name=Surface(name=a0ddafc StatusBar)/@0xe6696fe - animation-leash of insets_animation#0 0xb400007b4a823d00
+12-24 14:46:58.091  1510  1510 D OplusLayer: ~Layer() sequence=24250, name=Surface(name=5f6f588 NavigationBar0)/@0xa23de5f - animation-leash of insets_animation#1 0xb400007b4f2d0740
+12-24 14:46:58.091 32737 32763 I AdrenoGLES-0: PFP: 0x016ee190, ME: 0x00000000
+12-24 14:46:58.092  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.097  1363  8330 I SDM     : HWCDisplay::GetColorModeCount: Supported color mode count = 3
+12-24 14:46:58.097  1363  8330 I SDM     : HWCDisplay::GetColorModes: Color mode = 0 is supported
+12-24 14:46:58.097  1363  8330 I SDM     : HWCDisplay::GetColorModes: Color mode = 7 is supported
+12-24 14:46:58.097  1363  8330 I SDM     : HWCDisplay::GetColorModes: Color mode = 9 is supported
+12-24 14:46:58.098 32737 32763 D hw-ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-24 14:46:58.108  1510  1510 D OplusLayer: setBuffer sequence=24252, name=com.dsh.shell/com.dsh.shell.MainActivity#0
+12-24 14:46:58.108  1510  1510 I OplusLayer: VRR [FRTC] update from -1 to 0
+12-24 14:46:58.108 32737 32753 D SurfaceComposerClient: VRR [FRTC] client handle [bufferId:18446744073709551615 framenumber:0] [ffffffff, ffffffff]
+12-24 14:46:58.111  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.114  2816  3126 D SensorService: 0xb4000079f07eb700 addFd fd=920
+12-24 14:46:58.116  2816  2842 D OplusStartingWindowManager: interceptRemoveStartingWindow activity.packageName=com.dsh.shell isSnapshot=false mStartingSurfaceRunnable=null
+12-24 14:46:58.116  2816  2842 D OplusSplitScreenManagerService: notifyRemoveStartingWindow mOplusSpiltScreenDnDUI is null, just return!
+12-24 14:46:58.117 32737 32737 I Quality : Skipped: false 4 cost 48.25665 refreshRate 0 processName com.dsh.shell
+12-24 14:46:58.118  2816  2842 E PerformanceManager: addTaskTrackPid failed.
+12-24 14:46:58.118  2816  2842 E PerformanceManager: android.os.RemoteException: HwBinder Error: (-74)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at android.os.HwRemoteBinder.transact(Native Method)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at vendor.oplus.hardware.performance.V1_0.IPerformance$Proxy.addTaskTrackPid(IPerformance.java:2623)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at android.os.PerformanceManager.addTaskTrackPid(PerformanceManager.java:859)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at android.os.OplusJankMonitor$LaunchTracker.stopLaunchTrace(OplusJankMonitor.java:68)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at android.os.OplusJankMonitorExtImpl.stopLaunchTrace(OplusJankMonitorExtImpl.java:81)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.oplus.reflect.RefStaticMethod.call(RefStaticMethod.java:123)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.ActivityMetricsLogger.done(ActivityMetricsLogger.java:958)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.ActivityMetricsLogger.notifyWindowsDrawn(ActivityMetricsLogger.java:760)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.ActivityRecord.onWindowsDrawn(ActivityRecord.java:6542)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.ActivityRecord.updateReportedVisibilityLocked(ActivityRecord.java:6682)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.ActivityRecord.onFirstWindowDrawn(ActivityRecord.java:6511)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowState.performShowLocked(WindowState.java:4976)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowStateAnimator.commitFinishDrawingLocked(WindowStateAnimator.java:293)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.DisplayContent.lambda$new$8$DisplayContent(DisplayContent.java:1020)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.DisplayContent$$ExternalSyntheticLambda27.accept(dex-id-f65203ee713e657fd4be8c15de517ba2fcc4c6a6:4)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowContainer$ForAllWindowsConsumerWrapper.apply(WindowContainer.java:2532)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowContainer$ForAllWindowsConsumerWrapper.apply(WindowContainer.java:2522)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowState.applyInOrderWithImeWindows(WindowState.java:5201)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowState.forAllWindows(WindowState.java:5096)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowContainer.forAllWindows(WindowContainer.java:1476)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.ActivityRecord.forAllWindowsUnchecked(ActivityRecord.java:4489)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.ActivityRecord.forAllWindows(ActivityRecord.java:4484)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowContainer.forAllWindows(WindowContainer.java:1476)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowContainer.forAllWindows(WindowContainer.java:1476)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.TaskDisplayArea.forAllWindows(TaskDisplayArea.java:722)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowContainer.forAllWindows(WindowContainer.java:1476)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowContainer.forAllWindows(WindowContainer.java:1476)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowContainer.forAllWindows(WindowContainer.java:1476)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowContainer.forAllWindows(WindowContainer.java:1476)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowContainer.forAllWindows(WindowContainer.java:1476)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowContainer.forAllWindows(WindowContainer.java:1500)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.DisplayContent.applySurfaceChangesTransaction(DisplayContent.java:4709)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.RootWindowContainer.applySurfaceChangesTransaction(RootWindowContainer.java:1137)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.RootWindowContainer.performSurfacePlacementNoTrace(RootWindowContainer.java:877)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.RootWindowContainer.performSurfacePlacement(RootWindowContainer.java:830)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacementLoop(WindowSurfacePlacer.java:177)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:126)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:115)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.wm.WindowSurfacePlacer$Traverser.run(WindowSurfacePlacer.java:57)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at android.os.Looper.loopOnce(Looper.java:233)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at android.os.Looper.loop(Looper.java:344)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-24 14:46:58.118  2816  2842 E PerformanceManager: 	at com.android.server.ServiceThread.run(ServiceThread.java:44)
+12-24 14:46:58.118  2816  2842 I Quality : LaunchTime2.0: com.dsh.shell/.MainActivity 1 514
+12-24 14:46:58.119  1400  1400 E vendor.qti.hardware.perf@2.2-service: Unknown params
+12-24 14:46:58.122  1400  1400 E vendor.qti.hardware.perf@2.2-service: Unknown params
+12-24 14:46:58.122   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-24 14:46:58.123  2816  2838 I ActivityTaskManager: Displayed com.dsh.shell/.MainActivity: +537ms
+12-24 14:46:58.124  2816  2835 D OplusAthena: com.google.android.gm in recent lock list
+12-24 14:46:58.125  2816  4794 I FocusResolver: updateFocusedWindow, f967732 com.dsh.shell/com.dsh.shell.MainActivity on display 0, reason: Window became focusable. Previous reason: NOT_VISIBLE, result:   FocusedWindows:
+12-24 14:46:58.125  2816  4794 I FocusResolver:     displayId=0, name='f967732 com.dsh.shell/com.dsh.shell.MainActivity'
+12-24 14:46:58.125   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-24 14:46:58.126  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.127  2816  4794 I ClipboardManagerTransactionHelper: Invalid transaction code = 5
+12-24 14:46:58.128 25629 25629 D YuniApp : 页面stop YNMainActivity
+12-24 14:46:58.128 25629 25629 D YuniApp : AppState updateAppState curState: Foreground activityCount: 0
+12-24 14:46:58.128 25629 25629 D YuniApp : AppState changed: Background
+12-24 14:46:58.129 25629 25629 W PRETTY_LOGGER-push.MainAppDelegate: └────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+12-24 14:46:58.130 25629 25629 W BaseLoadAdapter: log: msg: 1798094818129,2026.12.24 14:46:58.129,WARN,Yuni-push.MainAppDelegate,support vPush on appState change : false
+12-24 14:46:58.131  2816  4794 D InputMethodManagerService: isSecurity: attribute.packageName=com.dsh.shell mCurMethodId=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+12-24 14:46:58.131  2816  4794 D InputMethodManagerService: isSecurity= false (  enable=false needShow=false inBlackList=false isExist=true )
+12-24 14:46:58.144  2816  3385 V ListServiceUtils: checkInListByUid start module:custom-icc uid:1000  time 77701759289us
+12-24 14:46:58.144  2816  3385 V ListServiceUtils: checkInListByUid end module:custom-icc uid:1000  time 77701759580us
+12-24 14:46:58.144  2816  3385 D ListServiceUtils: checkInListByUid module:custom-icc uid:1000 cost 289us return 0
+12-24 14:46:58.144  2003  6950 D MMListService: getListValueByUid module:image-processing, uid:1000
+12-24 14:46:58.144  2816  3385 V ListServiceUtils: checkInListByUid module:image-processing uid:1000 cost 112us return (null)
+12-24 14:46:58.144  2816  3385 V JpegEncoderExtImpl: Resolution: 1440 x 3120,support: 0;
+12-24 14:46:58.148  2816  2835 D OplusDisplayPolicy: com.uneed.yuni, no change cutoutMode: 0
+12-24 14:46:58.149  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.151  2816  4794 V AutofillInlineSuggestionsRequestSession: onInputMethodFinishInput() received
+12-24 14:46:58.151 28424 28424 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2530 
+12-24 14:46:58.155  2816  4794 V AutofillInlineSuggestionsRequestSession: onInputMethodStartInput() received on 0
+12-24 14:46:58.155 28424 28424 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1658 onStartInput(EditorInfo{EditorInfo{packageName=com.dsh.shell, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=-1, fieldName=null, extras=null, hintText=null, hintLocales=[], initialToolType=-1}}, false)
+12-24 14:46:58.156 28424 28424 I LatinInputMethodServiceBase: LatinInputMethodServiceBase.updateInputViewCoverNavigation():347 Update input view padding, isNavbarOverInputWindow=false, bottom inset=165
+12-24 14:46:58.158  1510  1510 D OplusLayer: ~Layer() sequence=24241, name=Surface(name=6a441f5 InputMethod)/@0x3f285fb - animation-leash of insets_animation#0 0xb400007b4f255580
+12-24 14:46:58.159  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.161 28424   447 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 0, locked = false
+12-24 14:46:58.162  6365 20689 V DeepThinker: ProcessManager: onForegroundActivitiesChanged pid:25629, uid:10292, foregroundActivities:false
+12-24 14:46:58.162  5024 11272 D OplusAtlas.OplusAtlasEventDispatch: setEvent:atlas_event_on_foreground_activities_changed info:pid:25629,uid:10292,hasForegroundActivities:0
+12-24 14:46:58.163  5024  5759 D OplusAtlas.OplusAudioScene: callback success event:atlas_event_on_foreground_activities_changed eventInfo:pid:25629,uid:10292,hasForegroundActivities:0
+12-24 14:46:58.163  5024  5988 D OplusAtlas.OplusMessageHandler: handleMessage: Msg { when=0 what=2 obj=com.oplus.atlas.OplusAtlasEvent@77b989b target=com.oplus.atlas.OplusMessageHandler$MyHandler }
+12-24 14:46:58.163 28424   447 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 1, locked = false
+12-24 14:46:58.169  1510  1510 D OplusLayer: ~Layer() sequence=24237, name=com.uneed.yuni/yuni.mainapp.view.YNMainActivity#0 0xb400007b4bf249c0
+12-24 14:46:58.170  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.183  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.192  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.200  2816  2874 D CameraDelegate: handleMessage:200
+12-24 14:46:58.201  4241  4536 D AppSwitchListener: onAppEnter: Uid = 10302
+12-24 14:46:58.201  4241  4536 W AuthDialogHelper: checkNotificationSwitchFirst() called with: context = [com.oplus.notification.NotificationCenterService@3c93c77], pkg = [com.dsh.shell], uid = [10302], userId = [0], init checker
+12-24 14:46:58.201  4241  4536 E AuthDialogHelper: CheckNotificationCanBeSetSecond: check com.dsh.shell , Notification master switch on, unable to pop dialog
+12-24 14:46:58.203  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.208  2816  3385 V ListServiceUtils: checkInListByUid start module:custom-icc uid:1000  time 77701823818us
+12-24 14:46:58.209  2816  3385 V ListServiceUtils: checkInListByUid end module:custom-icc uid:1000  time 77701823999us
+12-24 14:46:58.209  2816  3385 D ListServiceUtils: checkInListByUid module:custom-icc uid:1000 cost 180us return 0
+12-24 14:46:58.209  2003  6950 D MMListService: getListValueByUid module:image-processing, uid:1000
+12-24 14:46:58.209  2816  3385 V ListServiceUtils: checkInListByUid module:image-processing uid:1000 cost 104us return (null)
+12-24 14:46:58.209  2816  3385 V JpegEncoderExtImpl: Resolution: 720 x 1560,support: 0;
+12-24 14:46:58.216  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.225  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.236  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.247  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.260  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.269  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.281  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.281 32737   436 I EngineInstaller: profile patch seeded -> /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/cordis.patch.yml
+12-24 14:46:58.282 32737   436 I EngineInstaller: node_modules link seeded -> /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/node_modules
+12-24 14:46:58.282 32737   436 I EngineService: engine dir=/data/data/com.dsh.shell/files/engine-51b747de106ad463
+12-24 14:46:58.283 32737   436 D nativeloader: Load /data/app/~~l40TgeeoT93cO9MjRm7Ceg==/com.dsh.shell-vzpEUEkhw5HaNnBcpuR0nw==/lib/arm64/libdshshell.so using class loader ns clns-4 (caller=/data/app/~~l40TgeeoT93cO9MjRm7Ceg==/com.dsh.shell-vzpEUEkhw5HaNnBcpuR0nw==/base.apk): ok
+12-24 14:46:58.292  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.297 32737   436 I DSHSHELL: engine started: libnode=/data/app/~~l40TgeeoT93cO9MjRm7Ceg==/com.dsh.shell-vzpEUEkhw5HaNnBcpuR0nw==/lib/arm64/libnode.so engineDir=/data/data/com.dsh.shell/files/engine-51b747de106ad463 dshHome=/data/user/0/com.dsh.shell/files/dsh-home bridgeFd=180
+12-24 14:46:58.303  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.314  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.327  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.336  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.347  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.359  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.360  2816  2830 I system_server: NativeAlloc concurrent copying GC freed 38MB AllocSpace bytes, 335(10MB) LOS objects, 38% free, 76MB/124MB, paused 146us,105us total 216.848ms
+12-24 14:46:58.368  2816  2832 W System  : A resource failed to call release. 
+12-24 14:46:58.369  2816  2832 W System  : A resource failed to call close. 
+12-24 14:46:58.370  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.372  2816  2832 W System  : A resource failed to call close. 
+12-24 14:46:58.373  2816  2832 W System  : A resource failed to call close. 
+12-24 14:46:58.373  2816  2832 W System  : A resource failed to call close. 
+12-24 14:46:58.381  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.392  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.395  3703  4583 E BLASTBufferQueue: BLASTBufferItemConsumer::onDisconnect()
+12-24 14:46:58.398  3703  3838 D OplusScrollToTopManager: unregisterGuidePopupDismissReceiverInSystemUI
+12-24 14:46:58.399  3703  3838 D OplusScrollToTopManager: Receiver not registered: android.view.OplusScrollToTopManager$1@948043a
+12-24 14:46:58.399  3703  3838 D OplusScrollToTopManager: unregisterSystemUIBroadcastReceiver 
+12-24 14:46:58.399  3703  3838 D OplusScrollToTopManager: java.lang.IllegalArgumentException: Receiver not registered: android.view.OplusScrollToTopManager$2@3cfa8eb
+12-24 14:46:58.399  3703  3838 V OplusZoomWindowDecorViewHelper: removeZoomView
+12-24 14:46:58.399  2816  3899 W InputManager-JNI: Input channel object '2f7636f Splash Screen com.dsh.shell (client)' was disposed without first being removed with the input manager!
+12-24 14:46:58.404  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.414  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.424 32737   492 I ControlChannel: control: ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-51b747de106ad463/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+12-24 14:46:58.425  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.437  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.448  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.459  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.470  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.481  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.492  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.503  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.515  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.526  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.530  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm M FastFreeze is on, delay the transition to F until FastFreezerExit
+12-24 14:46:58.537  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.548  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.559  2816  2842 I WindowStateExtImpl: onSurfaceShowChange show = false mPackageName = com.dsh.shell parentPkgName = com.dsh.shell
+12-24 14:46:58.559  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.570  1510  1510 D OplusLayer: ~Layer() sequence=24257, name=Surface(name=2f7636f Splash Screen com.dsh.shell)/@0x69c40db - animation-leash of window_animation#0 0xb400007b4bfafc00
+12-24 14:46:58.570  1510  1510 D OplusLayer: ~Layer() sequence=24244, name=2f7636f Splash Screen com.dsh.shell#0 0xb400007b4f37c8c0
+12-24 14:46:58.572  1510  1510 D OplusLayer: ~Layer() sequence=24245, name=Splash Screen com.dsh.shell#0 0xb400007b4f25a4c0
+12-24 14:46:58.572  1510  1510 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-24 14:46:58.705 27530 27530 W ThreadPoolForeg: type=1400 audit(0.0:95674): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-24 14:46:58.823  2816  5004 I OplusHansManager : unfreeze uid: 10234 com.oneplus.note pids: [23414] reason: exitFF scene: LcdOn|FastFreezer
+12-24 14:46:58.823  2816  5004 I OplusHansManager : unfreeze uid: 10278 org.adblockplus.browser pids: [24686, 24541, 24665, 24757] reason: exitFF scene: LcdOn|FastFreezer
+12-24 14:46:58.824  2816  5004 I OplusHansManager : unfreeze uid: 10236 com.google.android.apps.youtube.music pids: [18880] reason: exitFF scene: LcdOn|FastFreezer
+12-24 14:46:58.824 25850 25850 I Choreographer: Skipped 108 frames!  The application may be doing too much work on its main thread.
+12-24 14:46:58.825  2816  5004 I OplusHansManager : unfreeze uid: 10288 com.tencent.android.qqdownloader pids: [27259, 25850, 25701] reason: exitFF scene: LcdOn|FastFreezer
+12-24 14:46:58.825  2816  5004 I OplusHansManager : unfreeze uid: 10279 com.google.android.apps.photos pids: [22585] reason: exitFF scene: LcdOn|FastFreezer
+12-24 14:46:58.826 12258 12258 I Choreographer: Skipped 108 frames!  The application may be doing too much work on its main thread.
+12-24 14:46:58.826  2816  5004 I OplusHansManager : unfreeze uid: 10277 com.taobao.taobao pids: [12983, 13066, 12258] reason: exitFF scene: LcdOn|FastFreezer
+12-24 14:46:58.826  2816  5004 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: exitFF scene: LcdOn|FastFreezer
+12-24 14:46:58.827  2816  5004 I OplusHansManager : unfreeze uid: 10276 com.eg.android.AlipayGphone pids: [21961, 20487] reason: exitFF scene: LcdOn|FastFreezer
+12-24 14:46:58.827  2816  5004 I OplusHansManager : exit FastFreezer, unfreeze uids: [10234, 10278, 10236, 10288, 10279, 10277, 10266, 10276] thaw: [], reason: exitFF
+12-24 14:46:58.827  2816  5004 I OplusHansManager : notify state machine event=FF_EXIT to uids=[10302, 10266, 10277, 10278, 10279, 10288, 10292, 10236]
+12-24 14:46:58.827  2816  3943 I OplusHansManager : FF exit, uid=10266, pkg=com.tencent.mm M transition to F
+12-24 14:46:58.829  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-24 14:46:58.829  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-24 14:46:58.830  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOn
+12-24 14:46:58.830  2816  3125 D SensorService: wrote all events from cache size=455 
+12-24 14:46:58.830  2816  3125 D SensorService: removeFd fd=920
+12-24 14:46:58.830  6835 11833 D IHansComunication: HansComunication::addUid-- 10266
+12-24 14:46:58.830  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-24 14:46:58.836  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 2
+12-24 14:46:58.886  2816  2816 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 1000; state: DISABLED
+12-24 14:46:58.889  2816  3674 D SyncManagerExtImpl: isSyncValid: 
+12-24 14:46:58.891  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 1883, caller_uid = 1047, target_pid = 8837, target_uid = 10266, pkg_cmd = -1
+12-24 14:46:58.891  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 1883, caller_uid = 1047, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-24 14:46:58.891  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 1883, caller_uid = 1047, target_pid = 18611, target_uid = 10300, pkg_cmd = -1
+12-24 14:46:58.893  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: AsyncBinder scene: LcdOn
+12-24 14:46:58.893  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 11576 reason= unfreezeForKernel: AsyncBinder
+12-24 14:46:58.894  2816  3953 I OplusHansManager : unfreeze uid: 10300 com.dsh.s1apk pids: [18684, 18611] reason: AsyncBinder scene: LcdOn
+12-24 14:46:58.894  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=AsyncBinder
+12-24 14:46:58.894  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=AsyncBinder
+12-24 14:46:58.894  2816  3943 I OplusHansManager : uid=10300, pkg=com.dsh.s1apk, transition from Frozen to Middle, reason=AsyncBinder
+12-24 14:46:58.894  2816  3943 I OplusHansManager : uid=10300, pkg=com.dsh.s1apk F exit(), reason=AsyncBinder
+12-24 14:46:58.896  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-24 14:46:58.896  2816  5004 D OplusProxyWakeLock: remove uid: 10300 wiht all pids from wakelockUidInfo list
+12-24 14:46:58.896  2816  3899 W ActivityManager: Background start not allowed: service Intent { cmp=com.tencent.android.qqdownloader/com.tencent.assistant.sdk.SDKSupportService (has extras) } to com.tencent.android.qqdownloader/com.tencent.assistant.sdk.SDKSupportService from pid=27259 uid=10288 pkg=com.tencent.android.qqdownloader startFg?=false
+12-24 14:46:58.902  2816  3899 W ActivityManager: Background start not allowed: service Intent { cmp=com.tencent.android.qqdownloader/com.tencent.assistant.sdk.SDKSupportService (has extras) } to com.tencent.android.qqdownloader/com.tencent.assistant.sdk.SDKSupportService from pid=27259 uid=10288 pkg=com.tencent.android.qqdownloader startFg?=false
+12-24 14:46:58.917  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-24 14:46:58.921  2816  3674 D SyncManagerExtImpl: isSyncValid: 
+12-24 14:46:58.929  2816  4738 W ActivityManager: Background start not allowed: service Intent { cmp=com.tencent.android.qqdownloader/com.tencent.assistant.sdk.SDKSupportService (has extras) } to com.tencent.android.qqdownloader/com.tencent.assistant.sdk.SDKSupportService from pid=27259 uid=10288 pkg=com.tencent.android.qqdownloader startFg?=false
+12-24 14:46:58.932  2816  4738 W ActivityManager: Background start not allowed: service Intent { cmp=com.tencent.android.qqdownloader/com.tencent.assistant.sdk.SDKSupportService (has extras) } to com.tencent.android.qqdownloader/com.tencent.assistant.sdk.SDKSupportService from pid=27259 uid=10288 pkg=com.tencent.android.qqdownloader startFg?=false
+12-24 14:46:58.939  2816  3674 W SyncManager: failed sync operation JobId=100562 ***/com.tencent.android.qqdownloader.YYBLiveAccountProvider.account u0 [com.tencent.android.qqdownloader.YYBLiveAccountProvider] USER ExpectedIn=0s Reason=10288, SyncResult: syncAlreadyInProgress: true stats []
+12-24 14:46:58.950 27530 32580 W CCTFlatFileLogStore: Dropped 1 logs for source CHIME due to ExceedLogSourceLogCap
+12-24 14:46:58.971 27530 32580 W CCTFlatFileLogStore: Dropped 1 logs for source MEET_HUB_LOG_REQUEST due to ExceedLogSourceLogCap
+12-24 14:46:59.009  2816  4738 D ConnectivityService: requestNetwork for uid/pid:10153/28513 activeRequest: null callbackRequest: 3276 [NetworkRequest [ REQUEST id=3277, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10153 RequestorUid: 10153 RequestorPkg: com.google.android.gm UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC|BLK
+12-24 14:46:59.010  2816  3191 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=3277, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10153 RequestorUid: 10153 RequestorPkg: com.google.android.gm UnderlyingNetworks: Null] ]
+12-24 14:46:59.010  2816  3191 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=3277, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10153 RequestorUid: 10153 RequestorPkg: com.google.android.gm UnderlyingNetworks: Null] ]
+12-24 14:46:59.010  2816  3191 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=3277, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10153 RequestorUid: 10153 RequestorPkg: com.google.android.gm UnderlyingNetworks: Null] ]
+12-24 14:46:59.010  2816  3222 D ConnectivityService: NetReassign [3277 : null → 102] [c 0] [a 0] [i 1]
+12-24 14:46:59.010 28513 28662 W ConnectivityManager.CallbackHandler: callback not found for CALLBACK_AVAILABLE message
+12-24 14:46:59.018 28513 28592 W atht    : No input data for worker key null for task with tags: [com.google.android.libraries.notifications.platform.entrypoints.job.GnpWorker, GNP_SDK_JOB]
+12-24 14:46:59.022  2816  4738 D ConnectivityService: requestNetwork for uid/pid:10153/28513 activeRequest: null callbackRequest: 3278 [NetworkRequest [ REQUEST id=3279, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10153 RequestorUid: 10153 RequestorPkg: com.google.android.gm UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC|BLK
+12-24 14:46:59.023  2816  3191 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=3279, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10153 RequestorUid: 10153 RequestorPkg: com.google.android.gm UnderlyingNetworks: Null] ]
+12-24 14:46:59.023  2816  3191 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=3279, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10153 RequestorUid: 10153 RequestorPkg: com.google.android.gm UnderlyingNetworks: Null] ]
+12-24 14:46:59.023  2816  3191 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=3279, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10153 RequestorUid: 10153 RequestorPkg: com.google.android.gm UnderlyingNetworks: Null] ]
+12-24 14:46:59.023  2816  3222 D ConnectivityService: NetReassign [3279 : null → 102] [c 1] [a 0] [i 1]
+12-24 14:46:59.034 27530 32580 W CCTFlatFileLogStore: Dropped 1 logs for source MEET_HUB_LOG_REQUEST due to ExceedLogSourceLogCap
+12-24 14:46:59.600  1451  1451 E ORMS_HAL: open /sys/devices/platform/soc/soc:oplus-omrg/oplus-omrg0/ruler_enable failed(No such file or directory)
+12-24 14:46:59.612  2816  3298 D Osense-DecisionMaker: notifyDelayedSceneToPolicy
+12-24 14:46:59.612  2816  3298 I Osense-DecisionMaker: notifySceneToPolicy...SCENE_APP_SWITCH
+12-24 14:46:59.613  2816  3298 D Osense-DecisionMaker: getCurrentSysStats, memMb: 6035, freememMb: 591
+12-24 14:46:59.613  2816  3298 D Osense-MemoryReaderUtils: actualSwapTotalMem: 0, actualSwapFreeMem: 0
+12-24 14:46:59.613  2816  3298 D Osense-DecisionMaker: getCurrentSysStats, zramLoad: 0
+12-24 14:46:59.706 27530 30288 W Auth    : [TokenResponseCallback] TokenResponse failed with exception [CONTEXT service_id=343 ]
+12-24 14:46:59.706 27530 30288 W Auth    : drzr: Failed to process request
+12-24 14:46:59.706 27530 30288 W Auth    : 	at drzy.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):23)
+12-24 14:46:59.706 27530 30288 W Auth    : 	at dsdv.b(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):17)
+12-24 14:46:59.706 27530 30288 W Auth    : 	at dsdy.b(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):22)
+12-24 14:46:59.706 27530 30288 W Auth    : 	at dseq.onFailed(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):13)
+12-24 14:46:59.706 27530 30288 W Auth    : 	at ktvj.onFailed(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):14)
+12-24 14:46:59.706 27530 30288 W Auth    : 	at android.net.http.UrlRequestCallbackWrapper.onFailed(UrlRequestCallbackWrapper.java:105)
+12-24 14:46:59.706 27530 30288 W Auth    : 	at android.net.http.internal.org.chromium.net.impl.VersionSafeCallbacks$UrlRequestCallback.onFailed(VersionSafeCallbacks.java:65)
+12-24 14:46:59.706 27530 30288 W Auth    : 	at android.net.http.internal.org.chromium.net.impl.CronetUrlRequest$8.run(CronetUrlRequest.java:943)
+12-24 14:46:59.706 27530 30288 W Auth    : 	at bvfx.d(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):50)
+12-24 14:46:59.706 27530 30288 W Auth    : 	at bvfx.c(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):5)
+12-24 14:46:59.706 27530 30288 W Auth    : 	at bvfx.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):32)
+12-24 14:46:59.706 27530 30288 W Auth    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-24 14:46:59.706 27530 30288 W Auth    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-24 14:46:59.706 27530 30288 W Auth    : 	at bvmc.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):8)
+12-24 14:46:59.706 27530 30288 W Auth    : 	at java.lang.Thread.run(Thread.java:1571)
+12-24 14:46:59.706 27530 30288 W Auth    : Caused by: ktvb: Exception in CronetUrlRequest: net::ERR_TIMED_OUT, ErrorCode=4, InternalErrorCode=-7, Retryable=true
+12-24 14:46:59.706 27530 30288 W Auth    : 	at android.net.http.internal.org.chromium.net.impl.CronetUrlRequest.onError(CronetUrlRequest.java:807)
+12-24 14:46:59.706 27530 30288 W Auth    : 	Suppressed: android.net.http.NetworkExceptionWrapper: Exception in CronetUrlRequest: net::ERR_TIMED_OUT, ErrorCode=4, InternalErrorCode=-7, Retryable=true
+12-24 14:46:59.706 27530 30288 W Auth    : 		at android.net.http.CronetExceptionTranslationUtils.translateException(CronetExceptionTranslationUtils.java:45)
+12-24 14:46:59.706 27530 30288 W Auth    : 		at android.net.http.UrlRequestCallbackWrapper.onFailed(UrlRequestCallbackWrapper.java:104)
+12-24 14:46:59.706 27530 30288 W Auth    : 		at android.net.http.internal.org.chromium.net.impl.VersionSafeCallbacks$UrlRequestCallback.onFailed(VersionSafeCallbacks.java:65)
+12-24 14:46:59.706 27530 30288 W Auth    : 		at android.net.http.internal.org.chromium.net.impl.CronetUrlRequest$8.run(CronetUrlRequest.java:943)
+12-24 14:46:59.706 27530 30288 W Auth    : 		at bvfx.d(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):50)
+12-24 14:46:59.706 27530 30288 W Auth    : 		at bvfx.c(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):5)
+12-24 14:46:59.706 27530 30288 W Auth    : 		at bvfx.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):32)
+12-24 14:46:59.706 27530 30288 W Auth    : 		at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-24 14:46:59.706 27530 30288 W Auth    : 		at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-24 14:46:59.706 27530 30288 W Auth    : 		at bvmc.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):8)
+12-24 14:46:59.706 27530 30288 W Auth    : 		at java.lang.Thread.run(Thread.java:1571)
+12-24 14:46:59.706 27530 30288 W Auth    : 	Caused by: android.net.http.internal.org.chromium.net.impl.NetworkExceptionImpl: Exception in CronetUrlRequest: net::ERR_TIMED_OUT, ErrorCode=4, InternalErrorCode=-7, Retryable=true
+12-24 14:46:59.706 27530 30288 W Auth    : 		at android.net.http.internal.org.chromium.net.impl.CronetUrlRequest.onError(CronetUrlRequest.java:807)
+12-24 14:47:00.004  2816  2860 I OplusHansManager : unfreeze uid: 10289 com.hpplay.happycast pids: [25181, 24971, 25153] reason: Broadcast scene: LcdOn
+12-24 14:47:00.007 24971 17126 I hpplay-java: IM_AbstractBlockingClient:[pool-102-thread-1]:IM_AbstractBlockingClient:heartBeatWrite success
+12-24 14:47:00.009  2816  3943 I OplusHansManager : uid=10289, pkg=com.hpplay.happycast, transition from Frozen to Middle, reason=Broadcast
+12-24 14:47:00.009  2816  3943 I OplusHansManager : uid=10289, pkg=com.hpplay.happycast F exit(), reason=Broadcast
+12-24 14:47:00.009  2816  5004 D OplusProxyWakeLock: remove uid: 10289 wiht all pids from wakelockUidInfo list
+12-24 14:47:00.027  3703  3703 I OpColorTextView: index:0
+12-24 14:47:00.030  2816  4738 E OplusCustomizeRestrictionManagerService: isBiometricDisabled start
+12-24 14:47:00.031  2816  4794 E OplusCustomizeRestrictionManagerService: isBiometricDisabled start
+12-24 14:47:00.041 24971 16592 I hpplay-java: IM_MessageClient:[IM:1]:IM_MessageClient:heartBeatReceived
+12-24 14:47:00.086 32737   490 W libc    : Access denied finding property "net.dns1"
+12-24 14:47:00.489 32737   491 I CapabilityHub: bridge <- {"jsonrpc":"2.0","id":1,"method":"capability/list","params":{}}
+12-24 14:47:00.494 32737   491 I CapabilityHub: bridge -> {"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"file_read","group":"files","description":"Read a file from the phone storage.","inputSchema":{"type":"object","properties":{}},"risk":"read","needsUnlock":false,"timeoutMs":30000},{"name":"file_list","group":"files","description":"List files in a directory.","inputSchema":{"type":"object","properties":{}},"risk":"read","needsUnlock":false,"timeoutMs":30000},{"name":"file_write","group":"files","description":"Write content to a file.","inputSchema":{"type":"object","properties":{}},"risk":"write","needsUnlock":false,"timeoutMs":30000},{"name":"screen_read","group":"screen","description":"Read the screen (element tree or pixels).","inputSchema":{"type":"object","properties":{}},"risk":"read","needsUnlock":false,"timeoutMs":30000},{"name":"screen_tap","group":"screen","description":"Tap a coordinate on the screen.","inputSchema":{"type":"object","properties":{}},"risk":"write","needsUnlock":true,"timeoutMs":60000},{"name":"device_status","group":"system","description":"Report device status (battery, connectivity, ...).","inputSchema":{"type":"object","properties":{}},"risk":"read","needsUnlock":false,"timeoutMs":15000},{"name":"setting_get","group":"system","description":"Read a system setting value.","inputSchema":{"type":"object","properties":{}},"risk":"read","needsUnlock":false,"timeoutMs":15000},{"name":"notification_list","group":"notifications","description":"List notifications.","inputSchema":{"type":"object","properties":{}},"risk":"sensitive","needsUnlock":false,"timeoutMs":30000},{"name":"notification_dismiss","group":"notifications","description":"Dismiss a notification.","inputSchema":{"type":"object","properties":{}},"risk":"write","needsUnlock":false,"timeoutMs":30000},{"name":"notification_reply","group":"notifications","description":"Reply to a notification.","inputSchema":{"type":"object","properties":{}},"risk":"dangerous","needsUnlock":false,"timeoutMs":60000},{"name":"app_list","group":"apps","description":"List installed apps.","inputSchema":{"type":"object","properties":{}},"risk":"read","needsUnlock":false,"timeoutMs":30000},{"name":"app_launch","group":"apps","description":"Launch an app by package name.","inputSchema":{"type":"object","properties":{}},"risk":"write","needsUnlock":true,"timeoutMs":60000},{"name":"contacts_search","group":"comms","description":"Search contacts.","inputSchema":{"type":"object","properties":{}},"risk":"sensitive","needsUnlock":false,"timeoutMs":30000},{"name":"clipboard_get","group":"clipboard","description":"Read the clipboard.","inputSchema":{"type":"object","properties":{}},"risk":"sensitive","needsUnlock":false,"timeoutMs":15000}]}}
+12-24 14:47:00.682 24971 17126 I hpplay-java: IM_AbstractBlockingClient:[pool-102-thread-1]:IM_AbstractBlockingClient:heartBeatWrite success
+12-24 14:47:00.714 24971 16592 I hpplay-java: IM_MessageClient:[IM:1]:IM_MessageClient:heartBeatReceived
+12-24 14:47:00.717 20487 20596 W Settings: Setting adb_enabled has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+12-24 14:47:00.833  6835 11833 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-24 14:47:00.833  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-24 14:47:00.835 25850 26159 I KcSdk   : [KcState] auto_check_msg: NET_RETRY
+12-24 14:47:00.836 25850 26159 I KcSdk   : [KcState] [checkChange]: errorCode:-10001subErrorCode:0, isKingCard:false, apn:null, requestParamType:0, requestParamValue:null, unicomRet:0, Product:0
+12-24 14:47:00.837 25850 26159 I KcSdk   : [KcState] [notifyNetworkChange] - (true) OrderCheckResult{kingcard=0, errorCode=-10001, subErrorCode=0, product=0, phoneNum='null', operator=-2, activationUrl='https://personalkingcard.3g.qq.com/activity/personal/index.html#/?logintype=2&j=1&src=76_1_u&sdi_from=20', stateTag='null', extra='null'}
+12-24 14:47:00.837 25850 26159 I KcSdk   : [KcState] [notifyNetworkChange] - (false) OrderCheckResult{kingcard=0, errorCode=-10001, subErrorCode=0, product=0, phoneNum='null', operator=-2, activationUrl='https://personalkingcard.3g.qq.com/activity/personal/index.html#/?logintype=2&j=1&src=76_1_u&sdi_from=20', stateTag='null', extra='null'}
+12-24 14:47:00.862  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 2
+12-24 14:47:01.062 32737   492 I ControlChannel: control: [android-device] device tools: 14 registered (14 new)
+12-24 14:47:01.149 32737   492 I ControlChannel: control: dsh web: http://127.0.0.1:37081/?token=CNsIqL96YYhSSINDdIaoGhDAErF4oYQ6p11rbA2REpQ
+12-24 14:47:01.151 32737   492 I ControlChannel: fallback listen from stdout: port=37081 entryUrl=http://127.0.0.1:37081/?token=CNsIqL96YYhSSINDdIaoGhDAErF4oYQ6p11rbA2REpQ
+12-24 14:47:01.151 32737   492 I EngineService: engine listening http://127.0.0.1:37081 entryUrl=http://127.0.0.1:37081/?token=CNsIqL96YYhSSINDdIaoGhDAErF4oYQ6p11rbA2REpQ
+12-24 14:47:01.153 32737 32737 I ShellActivity: engine listening: http://127.0.0.1:37081/?token=CNsIqL96YYhSSINDdIaoGhDAErF4oYQ6p11rbA2REpQ
+12-24 14:47:01.160 32737   356 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-24 14:47:01.160 32737   356 W cr_media: getBluetoothAdapter() requires BLUETOOTH permission
+12-24 14:47:01.160 32737   356 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-24 14:47:01.169 32737   341 I ShellActivity: CSP intercept: main-frame http://127.0.0.1:37081/?token=CNsIqL96YYhSSINDdIaoGhDAErF4oYQ6p11rbA2REpQ
+12-24 14:47:01.171   317   430 I cr_LibraryLoader: Successfully loaded native library
+12-24 14:47:01.175   317   430 W chromium: [WARNING:content/app/android/content_main_android.cc:82] android_setCpu already initialized
+12-24 14:47:01.193   317   774 I chromium: [INFO:third_party/skia/src/ports/SkFontMgr_android_parser.cpp:727] [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+12-24 14:47:01.193   317   774 I chromium: 
+12-24 14:47:01.222 27530 27545 I FontLog : (REDACTED) Received query %s, URI %s
+12-24 14:47:01.222 27530 27545 I FontLog : (REDACTED) Query [%s] resolved to %s
+12-24 14:47:01.223 27530 27545 I FontLog : (REDACTED) Font PFD returned from cache for %s
+12-24 14:47:01.223 27530 27545 I FontLog : (REDACTED) Fetch %s end status %s
+12-24 14:47:01.230 32737   427 W AudioCapabilities: Unsupported mime audio/ffmpeg
+12-24 14:47:01.233 27530 27545 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-24 14:47:01.233 32737   427 W VideoCapabilities: Unsupported mime video/ffmpeg
+12-24 14:47:01.235 27530 27545 I FontLog : (REDACTED) Received query %s, URI %s
+12-24 14:47:01.235 27530 27545 I FontLog : (REDACTED) Query [%s] resolved to %s (compat=%s)
+12-24 14:47:01.236 27530 27545 I FontLog : (REDACTED) Fetch %s end status %s
+12-24 14:47:01.237 27530 27545 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-24 14:47:01.239 32737   427 W VideoCapabilities: Unrecognized profile/level 0/3 for video/mpeg2
+12-24 14:47:01.239 27530 27545 I FontLog : (REDACTED) Received query %s, URI %s
+12-24 14:47:01.240 27530 27545 I FontLog : (REDACTED) Query [%s] resolved to %s
+12-24 14:47:01.240 32737   427 W VideoCapabilities: Unrecognized profile/level 0/3 for video/mpeg2
+12-24 14:47:01.240 27530 27545 I FontLog : (REDACTED) Font PFD returned from cache for %s
+12-24 14:47:01.240 27530 27545 I FontLog : (REDACTED) Fetch %s end status %s
+12-24 14:47:01.242 27530 27545 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-24 14:47:01.244 27530 27545 I FontLog : (REDACTED) Received query %s, URI %s
+12-24 14:47:01.244 27530 27545 I FontLog : (REDACTED) Query [%s] resolved to %s
+12-24 14:47:01.244 27530 27545 I FontLog : (REDACTED) Font PFD returned from cache for %s
+12-24 14:47:01.245 27530 27545 I FontLog : (REDACTED) Fetch %s end status %s
+12-24 14:47:01.248 27530 27545 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-24 14:47:01.250 27530 27545 I FontLog : (REDACTED) Received query %s, URI %s
+12-24 14:47:01.250 27530 27545 I FontLog : (REDACTED) Query [%s] resolved to %s
+12-24 14:47:01.250 27530 27545 I FontLog : (REDACTED) Font PFD returned from cache for %s
+12-24 14:47:01.250 27530 27545 I FontLog : (REDACTED) Fetch %s end status %s
+12-24 14:47:01.252 27530 27545 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-24 14:47:01.253 27530 32546 I SQLiteConnectionPool: The connection pool for /data/user/0/com.google.android.gms/databases/metadata.db has been closed but there are still 1 connections in use.  They will be closed as they are released back to the pool.
+12-24 14:47:01.254 27530 27545 I FontLog : (REDACTED) Received query %s, URI %s
+12-24 14:47:01.254 27530 27545 I FontLog : (REDACTED) Query [%s] resolved to %s
+12-24 14:47:01.254 27530 27545 I FontLog : (REDACTED) Font PFD returned from cache for %s
+12-24 14:47:01.254 27530 27545 I FontLog : (REDACTED) Fetch %s end status %s
+12-24 14:47:01.254 27530 32680 W FontLog : Error updating last accessed time for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false}, isVf false}. [CONTEXT service_id=132 ]
+12-24 14:47:01.254 27530 32680 W FontLog : java.lang.IllegalStateException: Cannot perform this operation because the connection pool has been closed.
+12-24 14:47:01.254 27530 32680 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.throwIfClosedLocked(SQLiteConnectionPool.java:1071)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.waitForConnection(SQLiteConnectionPool.java:763)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at android.database.sqlite.SQLiteConnectionPool.acquireConnection(SQLiteConnectionPool.java:380)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at android.database.sqlite.SQLiteSession.acquireConnection(SQLiteSession.java:896)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at android.database.sqlite.SQLiteSession.executeForChangedRowCount(SQLiteSession.java:754)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at android.database.sqlite.SQLiteStatement.executeUpdateDelete(SQLiteStatement.java:67)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at android.database.sqlite.SQLiteDatabase.executeSql(SQLiteDatabase.java:1921)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at android.database.sqlite.SQLiteDatabase.execSQL(SQLiteDatabase.java:1898)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at cqrw.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):63)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at bvfx.d(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):50)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at bvfx.c(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):5)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at bvfx.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):32)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at bvmc.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):8)
+12-24 14:47:01.254 27530 32680 W FontLog : 	at java.lang.Thread.run(Thread.java:1571)
+12-24 14:47:01.256 27530 27545 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-24 14:47:01.258 27530 27545 I FontLog : (REDACTED) Received query %s, URI %s
+12-24 14:47:01.258 27530 27545 I FontLog : (REDACTED) Query [%s] resolved to %s
+12-24 14:47:01.258 27530 27545 I FontLog : (REDACTED) Font PFD returned from cache for %s
+12-24 14:47:01.258 27530 27545 I FontLog : (REDACTED) Fetch %s end status %s
+12-24 14:47:01.262 27530 27545 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-24 14:47:01.265 27530 27545 I FontLog : (REDACTED) Received query %s, URI %s
+12-24 14:47:01.265 27530 27545 I FontLog : (REDACTED) Query [%s] resolved to %s
+12-24 14:47:01.265 27530 27545 I FontLog : (REDACTED) Font PFD returned from cache for %s
+12-24 14:47:01.266 27530 27545 I FontLog : (REDACTED) Fetch %s end status %s
+12-24 14:47:01.267 27530 27545 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-24 14:47:01.277 27530 27543 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.google.android.gms/databases/metadata.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
+12-24 14:47:01.277 27530 27543 W System  : A resource failed to call close. 
+12-24 14:47:01.433  2816  3190 W system_server: Unknown chunk type '200'.
+12-24 14:47:01.437  2816  3190 W system_server: Unknown chunk type '200'.
+12-24 14:47:01.438  2816  3190 W system_server: Unknown chunk type '200'.
+12-24 14:47:01.438  2816  3190 W system_server: Unknown chunk type '200'.
+12-24 14:47:01.578 32737   341 I ShellActivity: CSP meta injected into main document (44380 B)
+12-24 14:47:01.591 32737 32737 V AutofillManager: receiver results: flags=7 enabled=true, enabledForAugmentedOnly: false
+12-24 14:47:01.598   317   430 W libc    : Access denied finding property "ro.vendor.api_level"
+12-24 14:47:01.840 32737 32737 I Quality : Skipped: false 1 cost 15.728939 refreshRate 0 processName com.dsh.shell
+12-24 14:47:01.887  2816  3899 I GameManagerServiceExt: re: 2, Bundle[mParcelledData.dataSize=4548] .
+12-24 14:47:01.887  2816  3899 W GameManagerServiceExt: unknown: 2
+12-24 14:47:02.217  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-24 14:47:02.229  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-24 14:47:02.437  1510  1510 D OplusSurfaceFlinger: RESOLUTION > bounds(0,0,1440,3120), frame(0,0,1440,3120) FHD(1080, 2340), QHD(1440, 3120) mCurrentResolution=1 orientation = 0
+12-24 14:47:02.704  4241  5557 D AppSwitchObserverHelper: packageName: com.uneed.yuni,com.uneed.yuni
+12-24 14:47:02.706  2816  3960 I OplusResourcePreloadManager: getAiSlotMax, defaultAiSlotMax = 5
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50138, delta: -8
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50193, delta: -28
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50248, delta: -25
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10090, delta: -6
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50070, delta: -9
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50057, delta: -4
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10221, delta: -26
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50201, delta: -15
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50112, delta: -9
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50023, delta: -7
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50167, delta: -9
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50078, delta: -7
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50188, delta: -9
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50099, delta: -11
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10085, delta: -12
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50120, delta: -10
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10284, delta: -10
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50031, delta: -13
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10106, delta: -10
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10072, delta: -742
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50052, delta: -19
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50107, delta: -23
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50183, delta: -3
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50005, delta: -2
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50060, delta: -14
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50204, delta: -8
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10135, delta: -52
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10190, delta: -5
+12-24 14:47:02.713  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50170, delta: -35
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50081, delta: -4
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50225, delta: -1
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50136, delta: -12
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10067, delta: -23
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50246, delta: -23
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50068, delta: -4
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10198, delta: -7
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50178, delta: -7
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50089, delta: -13
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50233, delta: -23
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50199, delta: -10
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50076, delta: -1
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10117, delta: -36
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50097, delta: -9
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50063, delta: -11
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10104, delta: -11
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50228, delta: -5
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50139, delta: -7
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50016, delta: -10
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50160, delta: -3
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50071, delta: -10
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50215, delta: -13
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50126, delta: -1
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10167, delta: -14
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50291, delta: -29
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 1072, delta: -3
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50079, delta: -6
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50223, delta: -12
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10154, delta: -61
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50011, delta: -9
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50155, delta: -1
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10086, delta: -15
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50176, delta: -14
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10107, delta: -9
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50142, delta: -20
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10073, delta: -29
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50053, delta: -11
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50108, delta: -7
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50074, delta: -25
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50218, delta: -9
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10149, delta: -74
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50129, delta: -10
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50205, delta: -6
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50082, delta: -1
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10246, delta: -9097
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50137, delta: -6
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50158, delta: -13
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10089, delta: -17
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50124, delta: -3
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50179, delta: -9
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10110, delta: -15
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50200, delta: -1
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50111, delta: -3
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50022, delta: -22
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50077, delta: -18
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50132, delta: -8
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50276, delta: -85
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50187, delta: -3
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10118, delta: -8
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50009, delta: -7
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50208, delta: -11
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10139, delta: -1
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50119, delta: -2
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10194, delta: -14
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50174, delta: -13
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50085, delta: -10
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50140, delta: -9
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50051, delta: -13
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50195, delta: -11
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50106, delta: -8
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50250, delta: -105
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50161, delta: -11
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10092, delta: -8
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50237, delta: -12
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50004, delta: -12
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50148, delta: -1
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 10134, delta: -7
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50169, delta: -4
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50080, delta: -9
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50135, delta: -21
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50101, delta: -26
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50156, delta: -4
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50211, delta: -9
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50177, delta: -12
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50088, delta: -13
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50054, delta: -16
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50198, delta: -16
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 1068, delta: -25
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50219, delta: -22
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50130, delta: -7
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50007, delta: -14
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50206, delta: -3
+12-24 14:47:02.714  2816  2968 E KernelCpuUidActiveTimeReader: Negative delta from active time for uid: 50117, delta: -2
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; CpuFgTime = 0 ms; CpuBgTime = 0 ms.
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; CpuKernelFgTime = 0 ms; CpuKernelBgTime = 0 ms.
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; CpuUserFgTime = 0 ms ; CpuUserBgTime = 0 ms.
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; CpuFgPower = 0.0 mAh.; CpuBgPower = 0.0 mAh.
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; AlarmFgWakeupCount = 0; AlarmBgWakeupCount = 0
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; JobFgCount = 0; JobBgCount = 0; JobFgTime = 0; JobBgTime = 0
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; SyncFgCount = 0; SyncBgCount = 0; SyncFgTime = 0; SyncBgTime = 0
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; WakeLockFgTime = 0 ms; WakeLockFgPower = 0.0 mAh.; WakeLockBgTime = 0 ms; WakeLockBgPower = 0.0 mAh.
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; ScreenFgTime = 33 ms; ScreenFgPower = 6.325E-4 mAh.
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgWifiRxBytes = 1 Bytes; BgWifiRxBytes = 1817456 Bytes; FgWifiTxBytes = 1 Bytes; BgWifiTxBytes = 880211 Bytes; FgWifiRxPackets = 0 ; BgWifiRxPackets = 4252 ; FgWifiTxPackets = 0 ; BgWifiTxPackets = 5346 ; FgWiFiScanTimeMs = 0 ; BgWiFiScanTimeMs = 0 ; FgWiFiBatchScanTimeMs = 0 ; BgWiFiBatchScanTimeMs = 0 
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgWifiRxPacketsPower = 0.0 mAh; BgWifiRxPacketsPower = 0.2805138826370239 mAh; FgWifiTxPacketsPower = 0.0 mAh; BgWifiTxPacketsPower = 0.3526875078678131 mAh; FgWifiScanPower = 0.0 mAh; BgWifiScanPower = 0.0 mAh; FgWifiBatchScanPower = 0.0 mAh; BgWifiBatchScanPower = 0.0 mAh; FgWiFiTotalPower = 0.0 mAh; BgWiFiTotalPower = 0.633201390504837 mAh.
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgGpsTime = 0 ms; BgGpsTime = 0 ms.
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgGpsPower = 0.0 mAh; BgGpsPower = 0.0 mAh.
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgSensorTime = 0 ms; BgSensorTime = 0 ms.
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgSensorPower = 0.0 mAh; BgSensorPower = 0.0 mAh.
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgCameraTime = 0 ms; BgCameraTime = 0 ms
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgCameraPower = 0.0 mAh; BgCameraPower = 0.0 mAh
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgFlashLightTime = 0 ms; BgFlashLightTime = 0 ms
+12-24 14:47:02.723  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgFlashLightPower = 0.0 mAh; BgFlashLightPower = 0.0 mAh
+12-24 14:47:02.724  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; CpuFgTime = 0 ms; CpuBgTime = 0 ms.
+12-24 14:47:02.724  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; CpuKernelFgTime = 0 ms; CpuKernelBgTime = 0 ms.
+12-24 14:47:02.724  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; CpuUserFgTime = 0 ms ; CpuUserBgTime = 0 ms.
+12-24 14:47:02.724  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; CpuFgPower = 0.0 mAh.; CpuBgPower = 0.0 mAh.
+12-24 14:47:02.724  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; AlarmFgWakeupCount = 0; AlarmBgWakeupCount = 0
+12-24 14:47:02.724  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; JobFgCount = 0; JobBgCount = 0; JobFgTime = 0; JobBgTime = 0
+12-24 14:47:02.724  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; SyncFgCount = 0; SyncBgCount = 0; SyncFgTime = 0; SyncBgTime = 0
+12-24 14:47:02.724  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; WakeLockFgTime = 0 ms; WakeLockFgPower = 0.0 mAh.; WakeLockBgTime = 0 ms; WakeLockBgPower = 0.0 mAh.
+12-24 14:47:02.724  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; ScreenFgTime = 34 ms; ScreenFgPower = 6.516666666666667E-4 mAh.
+12-24 14:47:02.724  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgWifiRxBytes = 1 Bytes; BgWifiRxBytes = 1817456 Bytes; FgWifiTxBytes = 1 Bytes; BgWifiTxBytes = 880211 Bytes; FgWifiRxPackets = 0 ; BgWifiRxPackets = 4252 ; FgWifiTxPackets = 0 ; BgWifiTxPackets = 5346 ; FgWiFiScanTimeMs = 0 ; BgWiFiScanTimeMs = 0 ; FgWiFiBatchScanTimeMs = 0 ; BgWiFiBatchScanTimeMs = 0 
+12-24 14:47:02.725  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgWifiRxPacketsPower = 0.0 mAh; BgWifiRxPacketsPower = 0.2805138826370239 mAh; FgWifiTxPacketsPower = 0.0 mAh; BgWifiTxPacketsPower = 0.3526875078678131 mAh; FgWifiScanPower = 0.0 mAh; BgWifiScanPower = 0.0 mAh; FgWifiBatchScanPower = 0.0 mAh; BgWifiBatchScanPower = 0.0 mAh; FgWiFiTotalPower = 0.0 mAh; BgWiFiTotalPower = 0.633201390504837 mAh.
+12-24 14:47:02.725  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgGpsTime = 0 ms; BgGpsTime = 0 ms.
+12-24 14:47:02.725  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgGpsPower = 0.0 mAh; BgGpsPower = 0.0 mAh.
+12-24 14:47:02.725  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgSensorTime = 0 ms; BgSensorTime = 0 ms.
+12-24 14:47:02.725  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgSensorPower = 0.0 mAh; BgSensorPower = 0.0 mAh.
+12-24 14:47:02.725  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgCameraTime = 0 ms; BgCameraTime = 0 ms
+12-24 14:47:02.725  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgCameraPower = 0.0 mAh; BgCameraPower = 0.0 mAh
+12-24 14:47:02.725  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgFlashLightTime = 0 ms; BgFlashLightTime = 0 ms
+12-24 14:47:02.725  4241  5557 E Battery : AppStats: Uid = 10292; pkgName = com.uneed.yuni; FgFlashLightPower = 0.0 mAh; BgFlashLightPower = 0.0 mAh
+12-24 14:47:02.887  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 2
+12-24 14:47:03.012 30633 30749 W push.DaemonEnv: startServiceMayBind: 要启动的服务类名DaemonPushService
+12-24 14:47:03.013 30633 30749 D ComponentUtils: setComponentEnable: cls: DaemonPushService toeEnable: true  sourceEnable: true
+12-24 14:47:03.013 30633 30749 W push.DaemonEnv: startServiceSafely: 尝试启动指定的服务: i: DaemonPushService
+12-24 14:47:03.021 25629 25629 E push.AbsWorkService: onStartCommand: flags： 0 startId: 29 class: DaemonPushService hash: 99857161
+12-24 14:47:03.021 25629 25629 E push.DaemonPushService: onStart: DaemonPushService
+12-24 14:47:03.021 25629 25629 E push.AbsWorkService: 唤起了AbsWorkService onStart: intent: nullclass: DaemonPushService
+12-24 14:47:03.021 25629 25629 W push.DaemonEnv: startServiceMayBind: 要启动的服务类名PushWatchDogService
+12-24 14:47:03.022 25629 25629 D ComponentUtils: setComponentEnable: cls: PushWatchDogService toeEnable: true  sourceEnable: true
+12-24 14:47:03.022 25629 25629 W push.DaemonEnv: startServiceSafely: 尝试启动指定的服务: i: PushWatchDogService
+12-24 14:47:03.028 30633 30633 W push.WatchDogService: onStart: 启动了 WatchDogService hash: 252080285
+12-24 14:47:03.028 25629 25629 E push.AbsWorkService: startService: workRunning: true hash: 99857161
+12-24 14:47:03.028 12258 12806 W Settings: Setting adb_enabled has moved from android.provider.Settings.Secure to android.provider.Settings.Global.
+12-24 14:47:03.030   789   789 E SELinux : avc:  denied  { find } for pid=12258 uid=10277 name=service_hide_root scontext=u:r:untrusted_app:s0:c21,c257,c512,c768 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+12-24 14:47:03.030   789   789 E SELinux : avc:  denied  { find } for pid=12258 uid=10277 name=service_mock_antidetection scontext=u:r:untrusted_app:s0:c21,c257,c512,c768 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+12-24 14:47:03.030   789   789 E SELinux : avc:  denied  { find } for pid=12258 uid=10277 name=service_mock_location scontext=u:r:untrusted_app:s0:c21,c257,c512,c768 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+12-24 14:47:03.031   789   789 E SELinux : avc:  denied  { find } for pid=12258 uid=10277 name=service_mock_wifi scontext=u:r:untrusted_app:s0:c21,c257,c512,c768 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+12-24 14:47:03.031   789   789 E SELinux : avc:  denied  { find } for pid=12258 uid=10277 name=service_nativecatch scontext=u:r:untrusted_app:s0:c21,c257,c512,c768 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+12-24 14:47:03.031   789   789 E SELinux : avc:  denied  { find } for pid=12258 uid=10277 name=service_fl_ha scontext=u:r:untrusted_app:s0:c21,c257,c512,c768 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+12-24 14:47:03.031   789   789 E SELinux : avc:  denied  { find } for pid=12258 uid=10277 name=service_fl_hr scontext=u:r:untrusted_app:s0:c21,c257,c512,c768 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+12-24 14:47:03.032   789   789 E SELinux : avc:  denied  { find } for pid=12258 uid=10277 name=service_fl_ml scontext=u:r:untrusted_app:s0:c21,c257,c512,c768 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+12-24 14:47:03.032   789   789 E SELinux : avc:  denied  { find } for pid=12258 uid=10277 name=service_fl_mw scontext=u:r:untrusted_app:s0:c21,c257,c512,c768 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+12-24 14:47:03.032   789   789 E SELinux : avc:  denied  { find } for pid=12258 uid=10277 name=service_fl_na scontext=u:r:untrusted_app:s0:c21,c257,c512,c768 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+12-24 14:47:03.032   789   789 E SELinux : avc:  denied  { find } for pid=12258 uid=10277 name=service_fl_xp scontext=u:r:untrusted_app:s0:c21,c257,c512,c768 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+12-24 14:47:03.025 12258 12258 W NativeThread: type=1400 audit(0.0:95675): avc: denied { read } for name="unix" dev="proc" ino=4026532229 scontext=u:r:untrusted_app:s0:c21,c257,c512,c768 tcontext=u:object_r:proc_net:s0 tclass=file permissive=0 app=com.taobao.taobao
+12-24 14:47:03.543  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-24 14:47:03.850  2816  3899 I GameManagerServiceExt: re: 4, Bundle[mParcelledData.dataSize=196] .
+12-24 14:47:03.850  2816  3899 W GameManagerServiceExt: unknown: 4
+12-24 14:47:04.913  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 2
+12-24 14:47:05.401  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music can transition from M to F
+12-24 14:47:05.401  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F enter()
+12-24 14:47:05.406  2816  3943 I OplusHansManager : freeze uid: 10236 com.google.android.apps.youtube.music pids: [18880] scene: LcdOn
+12-24 14:47:05.411  2816  5004 I OplusProxyWakeLock: add uid: 10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})  heled by system to FroceReleaseWakeLock list
+12-24 14:47:05.413  2816  5004 D OplusBrightUtils: ---> setBrightnessNoAnimation false
+12-24 14:47:05.415  2816  3943 I OplusHansManager : uid=10279, pkg=com.google.android.apps.photos can transition from M to F
+12-24 14:47:05.415  2816  3943 I OplusHansManager : uid=10279, pkg=com.google.android.apps.photos F enter()
+12-24 14:47:05.416  2816  2874 D OplusDisplayPowerControllerExtImpl: original brightness to dataBase:7 final brightness:4.0 scale:0.59977645 reason:4 darkLevel:2
+12-24 14:47:05.416  2816  2874 D DisplayPowerController[0]: Animating brightness: target=4.0, rate=124.0, source= 7
+12-24 14:47:05.416  2816  2874 V DisplayPowerController[0]: Brightness [4.0] reason changing to: 'automatic [ auto_adj ]', previous reason: 'automatic'.
+12-24 14:47:05.416  2816  2874 D OplusDisplayPowerControllerFeature: RECORD:onUpdatePowerState policy:3 state:2 brightness:4
+12-24 14:47:05.416  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-24 14:47:05.418  2816  3943 I OplusHansManager : freeze uid: 10279 com.google.android.apps.photos pids: [22585] scene: LcdOn
+12-24 14:47:05.420  6835 11833 D IHansComunication: HansComunication::addUid-- 10279
+12-24 14:47:05.420  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10279, pkgCmd = ADD_ONE_UID
+12-24 14:47:05.619 24541 24541 E chromium: [ERROR:components/abb_reporting/filter_hits_service.cc:143] [ABB] Cannot open the log file for reading [/data/user/0/org.adblockplus.browser/app_chrome/Default/filter_hits/hits-20260313173041640.log]
+12-24 14:47:05.816 24541 24726 W chromium: [WARNING:net/cert/ev_root_ca_metadata.cc:118] Not implemented
+12-24 14:47:05.841  2816  3943 I OplusHansManager : uid=10278, pkg=org.adblockplus.browser can transition from M to F
+12-24 14:47:05.841  2816  3943 I OplusHansManager : uid=10278, pkg=org.adblockplus.browser F enter()
+12-24 14:47:05.843  2816  3943 I OplusHansManager : freeze uid: 10278 org.adblockplus.browser pids: [24686, 24541, 24665, 24757] scene: LcdOn
+12-24 14:47:05.851 12983 13151 E Utils   : getMemoryInfo time:110
+12-24 14:47:05.852  2816  3943 I OplusHansManager : uid=10288, pkg=com.tencent.android.qqdownloader can transition from M to F
+12-24 14:47:05.852  2816  3943 I OplusHansManager : uid=10288, pkg=com.tencent.android.qqdownloader F enter()
+12-24 14:47:05.855  2816  3943 I OplusHansManager : freeze uid: 10288 com.tencent.android.qqdownloader pids: [27259, 25850, 25701] scene: LcdOn
+12-24 14:47:05.857  2816  3943 I OplusHansManager : uid=10277, pkg=com.taobao.taobao can transition from M to F
+12-24 14:47:05.857  2816  3943 I OplusHansManager : uid=10277, pkg=com.taobao.taobao F enter()
+12-24 14:47:05.860  2816  3943 I OplusHansManager : freeze uid: 10277 com.taobao.taobao pids: [12983, 13066, 12258] scene: LcdOn
+12-24 14:47:05.881  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 4, port = 86870, caller_pid = -1, caller_uid = -1, target_pid = -1, target_uid = 10266, pkg_cmd = -1
+12-24 14:47:06.938  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 2
+12-24 14:47:07.412  6835 11833 D IHansComunication: HansComunication::configCheckedUid-- 10236, type = 0
+12-24 14:47:07.412  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10236, pkgCmd = PKG_CMD_MAX
+12-24 14:47:07.420  6835 11833 D IHansComunication: HansComunication::configCheckedUid-- 10279, type = 0
+12-24 14:47:07.420  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10279, pkgCmd = PKG_CMD_MAX
+12-24 14:47:07.779  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-24 14:47:07.791  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-24 14:47:07.797  2816  2860 I OplusHansManager : unfreeze uid: 10236 com.google.android.apps.youtube.music pids: [18880] reason: Broadcast scene: LcdOn
+12-24 14:47:07.799  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music, transition from Frozen to Middle, reason=Broadcast
+12-24 14:47:07.799  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F exit(), reason=Broadcast
+12-24 14:47:07.800  2816  5004 D OplusProxyWakeLock: remove uid: 10236 wiht all pids from wakelockUidInfo list
+12-24 14:47:07.800  2816  5004 D OplusProxyWakeLock: restore uid :10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})
+12-24 14:47:07.801  2816  2860 I OplusHansManager : unfreeze uid: 10278 org.adblockplus.browser pids: [24686, 24541, 24665, 24757] reason: Broadcast scene: LcdOn
+12-24 14:47:07.802  2816  3943 I OplusHansManager : uid=10278, pkg=org.adblockplus.browser, transition from Frozen to Middle, reason=Broadcast
+12-24 14:47:07.802  2816  3943 I OplusHansManager : uid=10278, pkg=org.adblockplus.browser F exit(), reason=Broadcast
+12-24 14:47:07.804 25850 25850 I Choreographer: Skipped 174 frames!  The application may be doing too much work on its main thread.
+12-24 14:47:07.805  2816  5004 D OplusProxyWakeLock: remove uid: 10278 wiht all pids from wakelockUidInfo list
+12-24 14:47:07.806  2816  2860 I OplusHansManager : unfreeze uid: 10288 com.tencent.android.qqdownloader pids: [27259, 25850, 25701] reason: Broadcast scene: LcdOn
+12-24 14:47:07.807  2816  3943 I OplusHansManager : uid=10288, pkg=com.tencent.android.qqdownloader, transition from Frozen to Middle, reason=Broadcast
+12-24 14:47:07.807  2816  3943 I OplusHansManager : uid=10288, pkg=com.tencent.android.qqdownloader F exit(), reason=Broadcast
+12-24 14:47:07.808  2816  5004 D OplusProxyWakeLock: remove uid: 10288 wiht all pids from wakelockUidInfo list
+12-24 14:47:07.810 12258 12258 I Choreographer: Skipped 175 frames!  The application may be doing too much work on its main thread.
+12-24 14:47:07.811  2816  2860 I OplusHansManager : unfreeze uid: 10277 com.taobao.taobao pids: [12983, 13066, 12258] reason: Broadcast scene: LcdOn
+12-24 14:47:07.811  2816  3943 I OplusHansManager : uid=10277, pkg=com.taobao.taobao, transition from Frozen to Middle, reason=Broadcast
+12-24 14:47:07.812  2816  3943 I OplusHansManager : uid=10277, pkg=com.taobao.taobao F exit(), reason=Broadcast
+12-24 14:47:07.818  2816  5004 D OplusProxyWakeLock: remove uid: 10277 wiht all pids from wakelockUidInfo list
+12-24 14:47:07.844  6835 11833 D IHansComunication: HansComunication::configCheckedUid-- 10278, type = 0
+12-24 14:47:07.844  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10278, pkgCmd = PKG_CMD_MAX
+12-24 14:47:07.857  6835 11833 D IHansComunication: HansComunication::configCheckedUid-- 10288, type = 0
+12-24 14:47:07.857  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10288, pkgCmd = PKG_CMD_MAX
+12-24 14:47:07.862  6835 11833 D IHansComunication: HansComunication::configCheckedUid-- 10277, type = 0
+12-24 14:47:07.862  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10277, pkgCmd = PKG_CMD_MAX
+12-24 14:47:08.278  2816  2816 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-24 14:47:08.283  2816  2968 D UserManagerServiceExtImpl: getMultiSystemUserId  res = -10000
+12-24 14:47:08.308  3703  3703 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.dsh.shell|1|null|10302
+12-24 14:47:08.309  3703  3703 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.dsh.shell|1|null|10302
+12-24 14:47:08.309  3703  3703 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.dsh.shell|1|null|10302
+12-24 14:47:08.310  3703  3856 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.dsh.shell
+12-24 14:47:08.333 23417 23469 I [0]DCS-StrategyManager: isNeedUpload: false, type: 2006, appID: 20082, logTag: 20082, eventID: notification_post
+12-24 14:47:08.333 23417 23469 W [0]DCS  : Record event failed. DCS reject event: [appId=20082,logTag=20082,eventId=notification_post] . Pls check server config.
+12-24 14:47:08.373  3703  3703 D OPSystemUIWLBHelper: inside onNotificationAdded
+12-24 14:47:08.381  3703  3703 D OPSystemUIWLBHelper: sendNotificationAddedBroadcast com.dsh.shell
+12-24 14:47:08.387 24693 24693 D com.oneplus.opwlb.receivers.WLBReceiver: received action:com.oneplus.intent.NOTIFICATION_ADDED
+12-24 14:47:08.391 24693 24693 D WLBNotificationEntryManager: calculated days 20811 system 1798094828391 current 0
+12-24 14:47:08.391 24693 24693 D WLBNotificationEntryManager: onNotificationAdded days 20811 pkgName com.dsh.shell
+12-24 14:47:08.898  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-24 14:47:08.898  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-24 14:47:08.901  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOn
+12-24 14:47:08.905  6835 11833 D IHansComunication: HansComunication::addUid-- 10266
+12-24 14:47:08.905  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-24 14:47:08.906  2816  3943 I OplusHansManager : uid=10300, pkg=com.dsh.s1apk can transition from M to F
+12-24 14:47:08.906  2816  3943 I OplusHansManager : uid=10300, pkg=com.dsh.s1apk F enter()
+12-24 14:47:08.908  2816  3943 I OplusHansManager : freeze uid: 10300 com.dsh.s1apk pids: [18684, 18611] scene: LcdOn
+12-24 14:47:08.966  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 2
+12-24 14:47:09.071   853 32725 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
+12-24 14:47:10.014  2816  3943 I OplusHansManager : uid=10289, pkg=com.hpplay.happycast can transition from M to F
+12-24 14:47:10.015  2816  3943 I OplusHansManager : uid=10289, pkg=com.hpplay.happycast F enter()
+12-24 14:47:10.022  2816  3943 I OplusHansManager : freeze uid: 10289 com.hpplay.happycast pids: [25181, 24971, 25153] scene: LcdOn
+12-24 14:47:10.906  6835 11833 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-24 14:47:10.906  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-24 14:47:10.909  6835 11833 D IHansComunication: HansComunication::configCheckedUid-- 10300, type = 0
+12-24 14:47:10.909  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10300, pkgCmd = PKG_CMD_MAX
+12-24 14:47:10.991  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 2
+12-24 14:47:11.518 27530 27530 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.auth.service.START pkg=com.google.android.gms }
+12-24 14:47:11.873  1380  5349 E sensors-hal: ssc_conn_event_cb:661, event[0] msg_id=1025, ts=1506761632547 sensor_type = pedometer_minute  Wakeup
+12-24 14:47:11.873  1380  5349 E sensors-hal: handle_sns_client_event:83, pedometer_minute: report_ts=1307,counter=257.000000 move_status =[SNS_CMC_STATIONARY] time_gap = 0 run_counter=0.000000 walk_counter=209.000000
+12-24 14:47:11.882  4241  4241 I StepApp_StepDataPreHandler: (main)onSensorChanged raw data: step=257.0 state=3.0 minuteDelta=0.0 timestamp=78471733771666 steprun=0.0 stepwalk=209.0 formatted data: step=257 state=3 timestamp=78471733771666 time=1798094831873 steprun=0 stepwalk=209
+12-24 14:47:12.028  6835 11833 D IHansComunication: HansComunication::configCheckedUid-- 10289, type = 0
+12-24 14:47:12.028  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10289, pkgCmd = PKG_CMD_MAX
+12-24 14:47:12.246  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-24 14:47:12.729  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 2816, caller_uid = 1000, target_pid = 8837, target_uid = 10266, pkg_cmd = -1
+12-24 14:47:12.730  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 2816, caller_uid = 1000, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-24 14:47:12.731  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 2816, caller_uid = 1000, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-24 14:47:12.749  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: AsyncBinder scene: LcdOn
+12-24 14:47:12.751  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=AsyncBinder
+12-24 14:47:12.751  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=AsyncBinder
+12-24 14:47:12.752  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-24 14:47:12.752  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 11576 reason= unfreezeForKernel: AsyncBinder
+12-24 14:47:12.753  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 11576 reason= unfreezeForKernel: AsyncBinder
+12-24 14:47:13.014  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 2
+12-24 14:47:13.096 27530 27530 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.auth.aang.events.services.START dat=chimera-action: cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-24 14:47:13.124 27530 27530 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.safebrowsing.SafeBrowsingService.START dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsApiService }
+12-24 14:47:13.134 32737 32737 I Quality : Skipped: true 2 cost 22.35092 refreshRate 0 processName com.dsh.shell
+12-24 14:47:13.134  3682  4416 I BtGatt.ScanManager: msg.what = 6
+12-24 14:47:13.916  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-24 14:47:14.202  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-24 14:47:14.218  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-24 14:47:15.039  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 2
+12-24 14:47:16.549 32700 32700 I Process : Sending signal. PID: 32700 SIG: 9
+12-24 14:47:16.614  2816  3899 I ActivityManager: Process com.heytap.mcs.appservice (pid 32700) has died: cch+25 CEM 
+12-24 14:47:16.615  2816  3899 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1175 com.android.server.am.OplusExtraActivityManagerService.setKeyLockModeNormal:51 com.android.server.am.ActivityManagerServiceExtImpl.setKeyLockModeNormal:851 com.android.server.am.ActivityManagerService.appDiedLocked:3389 com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied:1531 
+12-24 14:47:16.615  2816  2855 I libprocessgroup: Successfully killed process cgroup uid 1000 pid 32700 in 0ms
+12-24 14:47:16.615  1255  1255 I Zygote  : Process 32700 exited due to signal 9 (Killed)
+12-24 14:47:16.617   790   790 I hwservicemanager: getTransport: Cannot find entry vendor.qti.hardware.iop@2.0::IIop/default in either framework or device VINTF manifest.
+12-24 14:47:16.624  6365 20689 V DeepThinker: ProcessManager: onProcessDied pid:32700, uid:1000
+12-24 14:47:17.066  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 2
+12-24 14:47:17.629  2816  3943 I OplusHansManager : uid=10292, pkg=com.uneed.yuni can transition from R to M
+12-24 14:47:17.629  2816  3943 I OplusHansManager : uid=10292, pkg=com.uneed.yuni M enter()
+12-24 14:47:17.810  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music can transition from M to F
+12-24 14:47:17.810  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F enter()
+12-24 14:47:17.814  2816  3943 I OplusHansManager : freeze uid: 10236 com.google.android.apps.youtube.music pids: [18880] scene: LcdOn
+12-24 14:47:17.820  2816  5004 I OplusProxyWakeLock: add uid: 10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})  heled by system to FroceReleaseWakeLock list
+12-24 14:47:17.821  2816  5004 D OplusBrightUtils: ---> setBrightnessNoAnimation false
+12-24 14:47:17.822  2816  2874 D OplusDisplayPowerControllerExtImpl: original brightness to dataBase:7 final brightness:4.0 scale:0.59977645 reason:4 darkLevel:2
+12-24 14:47:17.822  2816  2874 D DisplayPowerController[0]: Animating brightness: target=4.0, rate=124.0, source= 7
+12-24 14:47:17.822  2816  2874 V DisplayPowerController[0]: Brightness [4.0] reason changing to: 'automatic [ auto_adj ]', previous reason: 'automatic'.
+12-24 14:47:17.822  2816  2874 D OplusDisplayPowerControllerFeature: RECORD:onUpdatePowerState policy:3 state:2 brightness:4
+12-24 14:47:17.822  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 4.0
+12-24 14:47:17.825  2816  3943 I OplusHansManager : uid=10278, pkg=org.adblockplus.browser can transition from M to F
+12-24 14:47:17.825  2816  3943 I OplusHansManager : uid=10278, pkg=org.adblockplus.browser F enter()
+12-24 14:47:17.832  2816  3943 I OplusHansManager : freeze uid: 10278 org.adblockplus.browser pids: [24686, 24541, 24665, 24757] scene: LcdOn
+12-24 14:47:17.839  2816  3943 I OplusHansManager : uid=10288, pkg=com.tencent.android.qqdownloader can transition from M to F
+12-24 14:47:17.839  2816  3943 I OplusHansManager : uid=10288, pkg=com.tencent.android.qqdownloader F enter()
+12-24 14:47:17.846  2816  3943 I OplusHansManager : freeze uid: 10288 com.tencent.android.qqdownloader pids: [27259, 25850, 25701] scene: LcdOn
+12-24 14:47:17.849  2816  3943 I OplusHansManager : uid=10277, pkg=com.taobao.taobao can transition from M to F
+12-24 14:47:17.849  2816  3943 I OplusHansManager : uid=10277, pkg=com.taobao.taobao F enter()
+12-24 14:47:17.853  2816  3943 I OplusHansManager : freeze uid: 10277 com.taobao.taobao pids: [12983, 13066, 12258] scene: LcdOn
+12-24 14:47:17.986 27530 30288 W Auth    : [TokenResponseCallback] TokenResponse failed with exception [CONTEXT service_id=343 ]
+12-24 14:47:17.986 27530 30288 W Auth    : drzr: Failed to process request
+12-24 14:47:17.986 27530 30288 W Auth    : 	at drzy.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):23)
+12-24 14:47:17.986 27530 30288 W Auth    : 	at dsdv.b(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):17)
+12-24 14:47:17.986 27530 30288 W Auth    : 	at dsdy.b(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):22)
+12-24 14:47:17.986 27530 30288 W Auth    : 	at dseq.onFailed(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):13)
+12-24 14:47:17.986 27530 30288 W Auth    : 	at ktvj.onFailed(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):14)
+12-24 14:47:17.986 27530 30288 W Auth    : 	at android.net.http.UrlRequestCallbackWrapper.onFailed(UrlRequestCallbackWrapper.java:105)
+12-24 14:47:17.986 27530 30288 W Auth    : 	at android.net.http.internal.org.chromium.net.impl.VersionSafeCallbacks$UrlRequestCallback.onFailed(VersionSafeCallbacks.java:65)
+12-24 14:47:17.986 27530 30288 W Auth    : 	at android.net.http.internal.org.chromium.net.impl.CronetUrlRequest$8.run(CronetUrlRequest.java:943)
+12-24 14:47:17.986 27530 30288 W Auth    : 	at bvfx.d(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):50)
+12-24 14:47:17.986 27530 30288 W Auth    : 	at bvfx.c(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):5)
+12-24 14:47:17.986 27530 30288 W Auth    : 	at bvfx.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):32)
+12-24 14:47:17.986 27530 30288 W Auth    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-24 14:47:17.986 27530 30288 W Auth    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-24 14:47:17.986 27530 30288 W Auth    : 	at bvmc.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):8)
+12-24 14:47:17.986 27530 30288 W Auth    : 	at java.lang.Thread.run(Thread.java:1571)
+12-24 14:47:17.986 27530 30288 W Auth    : Caused by: ktvb: Exception in CronetUrlRequest: net::ERR_TIMED_OUT, ErrorCode=4, InternalErrorCode=-7, Retryable=true
+12-24 14:47:17.986 27530 30288 W Auth    : 	at android.net.http.internal.org.chromium.net.impl.CronetUrlRequest.onError(CronetUrlRequest.java:807)
+12-24 14:47:17.986 27530 30288 W Auth    : 	Suppressed: android.net.http.NetworkExceptionWrapper: Exception in CronetUrlRequest: net::ERR_TIMED_OUT, ErrorCode=4, InternalErrorCode=-7, Retryable=true
+12-24 14:47:17.986 27530 30288 W Auth    : 		at android.net.http.CronetExceptionTranslationUtils.translateException(CronetExceptionTranslationUtils.java:45)
+12-24 14:47:17.986 27530 30288 W Auth    : 		at android.net.http.UrlRequestCallbackWrapper.onFailed(UrlRequestCallbackWrapper.java:104)
+12-24 14:47:17.986 27530 30288 W Auth    : 		at android.net.http.internal.org.chromium.net.impl.VersionSafeCallbacks$UrlRequestCallback.onFailed(VersionSafeCallbacks.java:65)
+12-24 14:47:17.986 27530 30288 W Auth    : 		at android.net.http.internal.org.chromium.net.impl.CronetUrlRequest$8.run(CronetUrlRequest.java:943)
+12-24 14:47:17.986 27530 30288 W Auth    : 		at bvfx.d(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):50)
+12-24 14:47:17.986 27530 30288 W Auth    : 		at bvfx.c(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):5)
+12-24 14:47:17.986 27530 30288 W Auth    : 		at bvfx.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):32)
+12-24 14:47:17.986 27530 30288 W Auth    : 		at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-24 14:47:17.986 27530 30288 W Auth    : 		at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-24 14:47:17.986 27530 30288 W Auth    : 		at bvmc.run(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):8)
+12-24 14:47:17.986 27530 30288 W Auth    : 		at java.lang.Thread.run(Thread.java:1571)
+12-24 14:47:17.986 27530 30288 W Auth    : 	Caused by: android.net.http.internal.org.chromium.net.impl.NetworkExceptionImpl: Exception in CronetUrlRequest: net::ERR_TIMED_OUT, ErrorCode=4, InternalErrorCode=-7, Retryable=true
+12-24 14:47:17.986 27530 30288 W Auth    : 		at android.net.http.internal.org.chromium.net.impl.CronetUrlRequest.onError(CronetUrlRequest.java:807)
+12-24 14:47:18.543  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-24 14:47:19.090  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 2
+12-24 14:47:19.746  3703  3703 D SystemUi--: getDebugState, e = android.provider.Settings$SettingNotFoundException: systemui_internal_debug
+12-24 14:47:19.822  6835 11833 D IHansComunication: HansComunication::configCheckedUid-- 10236, type = 0
+12-24 14:47:19.823  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10236, pkgCmd = PKG_CMD_MAX
+12-24 14:47:19.836  6835 11833 D IHansComunication: HansComunication::configCheckedUid-- 10278, type = 0
+12-24 14:47:19.837  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10278, pkgCmd = PKG_CMD_MAX
+12-24 14:47:19.848  6835 11833 D IHansComunication: HansComunication::configCheckedUid-- 10288, type = 0
+12-24 14:47:19.849  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10288, pkgCmd = PKG_CMD_MAX
+12-24 14:47:19.857  6835 11833 D IHansComunication: HansComunication::configCheckedUid-- 10277, type = 0
+12-24 14:47:19.857  6835 11833 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10277, pkgCmd = PKG_CMD_MAX
+12-24 14:47:19.963  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-24 14:47:19.974  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-24 14:47:19.987  2816  2860 I OplusHansManager : unfreeze uid: 10236 com.google.android.apps.youtube.music pids: [18880] reason: Broadcast scene: LcdOn
+12-24 14:47:19.989  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music, transition from Frozen to Middle, reason=Broadcast
+12-24 14:47:19.989  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F exit(), reason=Broadcast
+12-24 14:47:19.989  2816  5004 D OplusProxyWakeLock: remove uid: 10236 wiht all pids from wakelockUidInfo list
+12-24 14:47:19.989  2816  5004 D OplusProxyWakeLock: restore uid :10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})
+12-24 14:47:19.990  2816  2860 I OplusHansManager : unfreeze uid: 10278 org.adblockplus.browser pids: [24686, 24541, 24665, 24757] reason: Broadcast scene: LcdOn
+12-24 14:47:19.992  2816  3943 I OplusHansManager : uid=10278, pkg=org.adblockplus.browser, transition from Frozen to Middle, reason=Broadcast
+12-24 14:47:19.992  2816  3943 I OplusHansManager : uid=10278, pkg=org.adblockplus.browser F exit(), reason=Broadcast
+12-24 14:47:20.004 25850 25850 I Choreographer: Skipped 194 frames!  The application may be doing too much work on its main thread.
+12-24 14:47:20.005  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 14:47:20.005  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 14:47:20.005  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 14:47:20.006  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 14:47:20.006  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 14:47:20.006  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 14:47:20.006  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 14:47:20.006  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 14:47:20.006  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 14:47:20.006  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 14:47:20.008  2816  2860 I OplusHansManager : unfreeze uid: 10288 com.tencent.android.qqdownloader pids: [27259, 25850, 25701] reason: Broadcast scene: LcdOn
+12-24 14:47:20.012 12258 12258 I Choreographer: Skipped 193 frames!  The application may be doing too much work on its main thread.
+12-24 14:47:20.012  2816  2860 I OplusHansManager : unfreeze uid: 10277 com.taobao.taobao pids: [12983, 13066, 12258] reason: Broadcast scene: LcdOn
+12-24 14:47:20.013  2816  3943 I OplusHansManager : uid=10288, pkg=com.tencent.android.qqdownloader, transition from Frozen to Middle, reason=Broadcast
+12-24 14:47:20.013  2816  3943 I OplusHansManager : uid=10288, pkg=com.tencent.android.qqdownloader F exit(), reason=Broadcast
+12-24 14:47:20.013  2816  3943 I OplusHansManager : uid=10277, pkg=com.taobao.taobao, transition from Frozen to Middle, reason=Broadcast
+12-24 14:47:20.013  2816  3943 I OplusHansManager : uid=10277, pkg=com.taobao.taobao F exit(), reason=Broadcast
+12-24 14:47:20.014  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 14:47:20.014  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 14:47:20.014  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 14:47:20.015  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 14:47:20.015  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 14:47:20.015  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 14:47:20.016  2816  5004 D OplusProxyWakeLock: remove uid: 10278 wiht all pids from wakelockUidInfo list
+12-24 14:47:20.016  2816  5004 D OplusProxyWakeLock: remove uid: 10288 wiht all pids from wakelockUidInfo list
+12-24 14:47:20.016  2816  5004 D OplusProxyWakeLock: remove uid: 10277 wiht all pids from wakelockUidInfo list
+12-24 14:47:20.017  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 14:47:20.018  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 14:47:20.018  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 14:47:20.019  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 14:47:21.117  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 2
+12-24 14:47:22.656 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d''
