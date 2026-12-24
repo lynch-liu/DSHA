@@ -1,0 +1,2 @@
+﻿java marker filesDir=/data/user/0/com.dsh.s1apk/files
+

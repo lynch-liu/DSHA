@@ -1,0 +1,5 @@
+﻿ENTER filesDir=/data/user/0/com.dsh.s1apk/files abi=x86_64
+dlopen c++ rc=0x23efac1c8f20ae09 err=(ok)
+dlopen liblog.so rc=0x5cd48ac2c2905a1 err=(ok)
+dlopen node rc=0x0 err=dlopen failed: cannot locate symbol "__android_log_print" referenced by "/data/data/com.dsh.s1apk/files/engine/native/x86_64/libnode.so"...
+

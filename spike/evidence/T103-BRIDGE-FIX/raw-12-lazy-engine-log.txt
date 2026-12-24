@@ -1,0 +1,8 @@
+﻿adb.exe : tail: files/engine.log: No such file or directory
+At C:\LOCAL\DSHA\.tmp-t63\capture-pass2.ps1:23 char:8
++ $eng = & $adb -s emulator-5554 shell "run-as $pkg tail -c 4000 files/ ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (tail: files/eng...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
