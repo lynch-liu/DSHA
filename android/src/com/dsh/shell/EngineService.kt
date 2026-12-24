@@ -81,6 +81,12 @@ class EngineService : Service() {
                 }
 
                 CapabilityHub.start(appFd)
+                // t70：引擎 stdout（含 stderr，native dup2 到管道）tee 到
+                // logcat（DSH-ENGINE）+ dsh-home/engine-stdout.log，运行期激活
+                // 错误可见；不动 ControlChannel 协议解析。
+                ControlChannel.setTeeLogFile(
+                    java.io.File(filesDir, "dsh-home/engine-stdout.log"),
+                )
                 ControlChannel.start(ctrlRead) { port, protocol, entryUrl ->
                     Log.i(TAG, "engine listening $protocol://127.0.0.1:$port entryUrl=$entryUrl")
                     sendBroadcast(Intent(ACTION_LISTEN).putExtra(EXTRA_ENTRY_URL, entryUrl))
