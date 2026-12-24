@@ -1,0 +1,9 @@
+--- attempt 1 ---
+resp: {"id":1,"result":{"result":{"type":"object","subtype":"error","className":"SyntaxError","description":"SyntaxError: missing ) after argument list","objectId":"-1641434878165015673.1.1"},"exceptionDetails":{"exceptionId":3,"text":"Uncaught","lineNumber":0,"columnNumber":435,"scriptId":"25","exception":{"type":"object","subtype":"error","className":"SyntaxError","description":"SyntaxError: missing ) after argument list","objectId":"-1641434878165015673.1.2"}}}}
+--- attempt 2 ---
+resp: 
+--- attempt 3 ---
+resp: 
+--- attempt 4 ---
+resp: 
+=== done ===

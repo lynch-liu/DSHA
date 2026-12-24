@@ -1,0 +1,51 @@
+=== t69 smoke 20261224-142244 device=d25353bb ===
+--- stage 0: launch + entryUrl ---
+am start: Starting: Intent { cmp=com.dsh.shell/.MainActivity }
+am start: Warning: Activity not started, intent has been delivered to currently running top-most instance.
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+FAIL: no entryUrl within 120s
+RESULT: FAIL (no entryUrl)

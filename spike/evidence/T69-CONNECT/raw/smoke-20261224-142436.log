@@ -1,0 +1,15 @@
+=== t69 smoke 20261224-142436 device=d25353bb ===
+--- stage 0: launch + entryUrl ---
+am start: Starting: Intent { cmp=com.dsh.shell/.MainActivity }
+am start: Warning: Activity not started, intent has been delivered to currently running top-most instance.
+logcat entryUrl line: 12-24 14:20:21.404 29176 29281 I EngineService: engine listening http://127.0.0.1:40099 entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+parsed entryUrl=entryUrl=http://127.0.0.1:40099/?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+--- stage 1: REST /api/* ---
+forward: adb.exe: error: Invalid destination port: ''
+REST home failed: 无法连接到远程服务器
+--- stage 2: WS /api/remote.mux ---
+connecting ws://127.0.0.1:18427/api/remote.mux?token=Or9IA7r1O-5K9M-cqJuiNLOvVx3SEFCNxFJQYPb_flA
+WS connect exception: Exception calling "Wait" with "0" argument(s): "One or more errors occurred."
+RESULT: WS FAIL
+=== smoke done ===

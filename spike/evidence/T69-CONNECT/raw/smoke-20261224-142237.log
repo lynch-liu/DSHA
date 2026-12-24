@@ -1,0 +1,3 @@
+=== t69 smoke 20261224-142237 device=d25353bb ===
+--- stage 0: launch + entryUrl ---
+am start: Starting: Intent { cmp=com.dsh.shell/.MainActivity }

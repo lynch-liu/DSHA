@@ -1,0 +1,53 @@
+# T69-CONNECT · 连接层冒烟（真机 d25353bb，完整组合载荷）
+
+- 日期：2026-12-24 · 执行：device2（agent-16）· 任务：t69（队长统筹接管派工）
+- 载荷：`repo/android/build/shell-t69.apk`（213,169,209 B，agent-14/native2 出，内嵌 engine.zip 90,778,827 B，sha256 `51b747de106ad463f3078f2545033076ae4adf09c690b3891cb2f4e9ea56ba83`；manifest 声明 22ada28d…=t10 载荷与实际不符，t69 为完整组合载荷）
+- 判定：**FAIL（路由/数据层）**——认证层 PASS、SPA 壳 PASS、引擎启动 PASS，但 /api/* 全 404、WS mux 无法握手。与 t65（R4-RUNNER 载荷）同签名：**api-gateway/remote-access 组合行未进组合**，包在 node_modules、行不在 patch。
+
+## 1. 执行序列（证据：raw/smoke-20261224-143706.log）
+
+1. `adb install -r shell-t69.apk` → Success；引擎目录 `engine-51b747de106ad463`（目录名=engine.zip sha 前缀，核对一致）。
+2. `am start` → `ControlChannel: fallback listen from stdout: port=42661 entryUrl=http://127.0.0.1:42661/?token=3vuAqA46aWiS5o8sDzce6T9YjoEbQoF63FnUKt5e1TA`（端口/token 每 boot 轮换，按 t65 §6 口径从 logcat 取）。
+3. `adb forward tcp:18427 tcp:42661` → REST 探测。
+
+## 2. 分层实测
+
+| 层 | 结果 | 证据 |
+|---|---|---|
+| 引擎启动 | PASS | ControlChannel entryUrl；UI dump「DSH Shell \| engine ready」；CDP page title「DSH 本地构建」 |
+| 认证层 | **PASS** | `GET /?token=` → **303** + `set-cookie: dsh-auth-1CROaZDfPadrjdMBS-z-gmqs4dzRdQwEO6V93hVli6A=v1.eyJ…`（curl.exe 捕获；Invoke-WebRequest 跟随 303 得 200/44,025 B）。cookie 有效期 Max-Age=2592000 |
+| 路由层（REST） | **FAIL** | 带有效 cookie：`/api/hello`、`/api/session/list`、`/api/models/catalog`、`/api/workspace/list`、`/api/capability`、`/api/health` **全 404**（非 401——认证已过，路由缺失，webServer 回落静态） |
+| WS mux | **FAIL** | `ws://127.0.0.1:18427/api/remote.mux?token=` connect exception（smoke 日志） |
+| SPA 壳 | PASS | WebView 加载正常（CDP + uiautomator dump raw/01-ui.xml） |
+
+## 3. 归因（对照 t65 诊断口径）
+
+- **不是认证层**：303+cookie 交换成立；无效 cookie 才 401（smoke.ps1 首跑因 PowerShell 5.1 多值 Set-Cookie 头折叠捕获为空 → 发了空 cookie → 401，属工具限制非引擎缺陷；curl.exe 复测证伪）。
+- **不是包缺失**：`dsh-api-gateway`（8 条目）、`dsh-api-remote-access`（5+ 条目）均在 `node_modules/@deepseek-ai/`。
+- **是组合行缺失**：t69 载荷的 `dsh-base/cordis.patch.yml` 仅 2 条 insert 行，**无 typert-gateway/remote-access 行**；`dsh-mobile` profile 补丁同样无 api 行（两处 grep 均空）。包在、行不在 → api 层永不挂载 → /api/* 404 + WS 无路由。
+- 与 t65 的差异：t65 载荷的 dsh-base **有** api 行（挂载失败或组合面不含）；t69 载荷连行都没有——重建时组合面未纳入 api 行。
+
+## 4. 修复建议（交载荷侧）
+
+1. 重建 engine.zip 时在 `dsh-base/cordis.patch.yml` 补 `typert-gateway → @deepseek-ai/dsh-api-gateway`、`remote-access → @deepseek-ai/dsh-api-remote-access` 两行（对照 t65 诊断 §3.1 的行样例），或确认 T101/T102 组合面清单并核对打包脚本为何丢行。
+2. smoke.ps1 的 cookie 捕获改用 curl.exe 或 .NET 多值头遍历（PowerShell 5.1 `$r.Headers['Set-Cookie']` 折叠为空，首跑误判 401）。
+3. CDP in-page 探测（cdp-apiprobe.ps1）受本机 CDP recv 限制（帧到达但 payload 空），REST 侧以 curl+forward 为准即可。
+
+## 5. 证据清单（raw/）
+
+- `smoke-20261224-143706.log` — smoke.ps1 全序列（install/start/forward/REST/WS）
+- `01-screen.png` — 设备屏幕（93,026 B）
+- `01-ui.xml` — uiautomator dump（「DSH Shell | engine ready」）
+- `02-logcat.txt` — logcat 5,093 行（含 WebView console 检索：无 /api/ 命中）
+- `cdp-apiprobe-*.log` — CDP 页面内探测尝试（工具限制记录）
+- `cdp-apiprobe.ps1`（tools/t69-smoke/）— 修正括号 bug 后的探测脚本
+
+## 6. 复现命令
+
+```powershell
+adb -s d25353bb install -r repo\android\build\shell-t69.apk
+adb -s d25353bb logcat -d | Select-String 'entryUrl'           # 取当次端口/token
+adb -s d25353bb forward tcp:18427 tcp:<端口>
+curl.exe -s -i "http://127.0.0.1:18427/?token=<token>"          # 303 + set-cookie
+curl.exe -s -o NUL -w '%{http_code}' -H "Cookie: dsh-auth-<名>=<值>" "http://127.0.0.1:18427/api/hello"
+```
