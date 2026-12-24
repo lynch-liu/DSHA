@@ -80,6 +80,10 @@ class MainActivity : Activity() {
             // t33 根因（设备实测）：脚本元素从未执行（内联/外部均不跑，eval/fetch 正常）
             // ——javaScriptEnabled 未显式开启。显式打开，data: URL 探针证实修复口径。
             settings.javaScriptEnabled = true
+            // t67 修复（G5，t63 实测）：WebView 默认 domStorage 关闭 → localStorage=null
+            // （opaque origin），SPA snapshot store rehydration 失败约 15 条非致命 console
+            // 错误。显式开启 DOM 存储，loopback http origin 下 localStorage 可用。
+            settings.domStorageEnabled = true
         }
         root.addView(status)
         root.addView(webView)
@@ -160,7 +164,16 @@ class MainActivity : Activity() {
                     Log.i(TAG, "CSP intercept: empty body for ${request.url}")
                     return resp
                 }
-                val csp = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self' http://127.0.0.1:* http://localhost:* 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http://127.0.0.1:* http://localhost:*; connect-src 'self' http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:*\">"
+                // t64 修复：directive 值与 meta 包装分离——诊断（t63）发现 content 属性尾
+                // `ws://localhost:*">` 字面量导致 meta directive 解析错误 + connect-src
+                // 非法源；同时原实现把整段 `<meta ...>` 字面量塞进 Content-Security-Policy
+                // 响应头（应只放 directive 值），双策略解析互相污染。拆开构造：
+                //   cspDirectives = 纯 directive 列表（header 与 meta 共用同一份合法值）
+                //   csp          = 包好的 meta 标签（只进 HTML body）
+                val cspDirectives = "default-src 'self' http://127.0.0.1:* http://localhost:* 'unsafe-inline' 'unsafe-eval'; " +
+                    "script-src 'self' 'unsafe-inline' 'unsafe-eval' http://127.0.0.1:* http://localhost:*; " +
+                    "connect-src 'self' http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:* wss://127.0.0.1:* wss://localhost:*"
+                val csp = "<meta http-equiv=\"Content-Security-Policy\" content=\"$cspDirectives\">";
                 val patched = if (body.contains("</head>")) {
                     "${body.substring(0, body.indexOf("</head>"))}$csp</head>${body.substring(body.indexOf("</head>") + 7)}"
                 } else body
@@ -176,7 +189,8 @@ class MainActivity : Activity() {
                     "OK",
                     java.util.HashMap<String, String>().apply {
                         put("Content-Type", contentType ?: "text/html")
-                        put("Content-Security-Policy", csp)
+                        // t64：header 只放 directive 值（与 meta 同源同值），不放 `<meta ...>` 包装字面量
+                        put("Content-Security-Policy", cspDirectives)
                     },
                     patched.byteInputStream(),
                 )

@@ -1,0 +1,9 @@
+﻿{
+    "apk":  "shell-t64.apk",
+    "apk_bytes":  213169209,
+    "device":  "d25353bb",
+    "launch":  "fresh force-stop + monkey launch",
+    "console_error_warning_count":  0,
+    "csp_rehydration_noise_count":  0,
+    "cdp":  "\"{\\\"localStorageType\\\":\\\"object\\\",\\\"localStorageNull\\\":false,\\\"localStorageLen\\\":1,\\\"localStorageKeysSample\\\":[\\\"dsh.workspace.view.v5\\\"],\\\"cspMetaPresent\\\":true,\\\"cspMetaContent\\\":\\\"default-src \u0027self\u0027 http://127.0.0.1:* http://localhost:* \u0027unsafe-inline\u0027 \u0027unsafe-eval\u0027; script-src \u0027self\u0027 \u0027unsafe-inline\u0027 \u0027unsafe-eval\u0027 http://127.0.0.1:* http://localhost:*; connect-src \u0027self\u0027 http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:* wss://127.0.0.1:* wss://localhost:*\\\",\\\"cspMetaWellFormed\\\":true,\\\"title\\\":\\\"DSH 本地构建\\\",\\\"readyState\\\":\\\"complete\\\",\\\"scriptsLoaded\\\":9}\""
+}
