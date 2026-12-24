@@ -1,0 +1,1 @@
+﻿{"type":"server-response","rpcId":"r66","result":{"ok":true,"value":{"workspace":{"workspaceId":"3900ed98-ab3e-43f3-9523-2d81444d320e","path":"/storage/emulated/0/Download","title":"Download","sessionIds":[],"createdAt":"2026-12-24T10:59:37.169Z","updatedAt":"2026-12-24T10:59:37.169Z"},"created":true}}}

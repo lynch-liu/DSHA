@@ -1,0 +1,25 @@
+=== t66 smoke 20261224-184801 device=d25353bb fwd=18430 ===
+--- stage 0: wake + unlock + cold start ---
+am start: Starting: Intent { cmp=com.dsh.shell/.MainActivity }
+--- stage 1: poll entryUrl from logcat ---
+logcat: 12-24 18:48:09.951  7254  7345 I EngineService: engine listening http://127.0.0.1:38185 entryUrl=http://127.0.0.1:38185/?token=YXHyYbuhUwNKCVwbnIzmRQ0pW2m_57wdAern5acJZcE
+parsed port=38185 token=YXHyYbuhUwNKCVwbnIzmRQ0pW2m_57wdAern5acJZcE
+--- stage 2: forward + entry redirect + auth cookie ---
+forward: 18430
+cookie captured: dsh-auth-72G-WNAC_tzIG_TRVJDdMQVI0SQu7cXzTYfG60TFV9Q=v1.eyJ2...
+--- stage 3: wait for SPA first screen (engine boot + webview load) ---
+dump cmd: UI hierchary dumped to: /data/local/tmp/t66-ui.xml
+ui xml saved: C:\LOCAL\DSHA\repo\spike\evidence\T66-PICKER\raw\t66-ui-20261224-184801.xml len=3468
+has WebView node: False
+clickable nodes: 0
+texts: DSH Shell | engine ready
+--- stage 4: screenshot ---
+pull: /sdcard/t66-screen.png: 1 file pulled, 0 skipped. 8.4 MB/s (48852 bytes in 0.006s)
+screenshot bytes: 48852
+--- stage 5: shell activity logcat excerpt ---
+  LC: 12-24 18:48:07.094  7254  7337 I EngineService: engine dir=/data/data/com.dsh.shell/files/engine-68057dc908a43468
+  LC: 12-24 18:48:09.951  7254  7345 I EngineService: engine listening http://127.0.0.1:38185 entryUrl=http://127.0.0.1:38185/?token=YXHyYbuhUwNKCVwbnIzmRQ0pW2m_57wdAern5acJZcE
+  LC: 12-24 18:48:09.953  7254  7254 I ShellActivity: engine listening: http://127.0.0.1:38185/?token=YXHyYbuhUwNKCVwbnIzmRQ0pW2m_57wdAern5acJZcE
+  LC: 12-24 18:48:09.966  7254  7308 I ShellActivity: CSP intercept: main-frame http://127.0.0.1:38185/?token=YXHyYbuhUwNKCVwbnIzmRQ0pW2m_57wdAern5acJZcE
+  LC: 12-24 18:48:10.379  7254  7308 I ShellActivity: CSP meta injected into main document (44380 B)
+=== t66 smoke done port=38185 ===

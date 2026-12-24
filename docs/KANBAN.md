@@ -1,7 +1,8 @@
 # DSHA 任务看板（KANBAN）
 
-> 更新时间：2026-12-24 18:49 · 维护人：lead · 多 agent 并行开发唯一事实源
-> 设备：d25353bb（**真机** OnePlus 7T Pro / HD1913 / Android 12 / API 31 / qcom arm64；v27 及以前误记「arm64 模拟器」，历史 S-2-EMU 证据另属 `emulator-5556`）· 引擎端口 `--port 0` 每次轮换 · 当前 APK `repo/android/build/shell-t71.apk`（213,177,401 B）· engine.zip sha `68057dc908a43468`
+> 更新时间：2026-12-24 19:15 · 维护人：lead · 多 agent 并行开发唯一事实源
+> 设备：d25353bb（**真机** OnePlus 7T Pro / HD1913 / Android 12 / API 31 / qcom arm64；v27 及以前误记「arm64 模拟器」，历史 S-2-EMU 证据另属 `emulator-5556`）· 引擎端口 `--port 0` 每次轮换 · 当前 APK `repo/android/build/shell-t77.apk`（213,177,401 B · sha256 `1AB94EC28261B02F…`）· payload sha `1cae666db2211afb`（设备解包目录 `files/engine-1cae666db2211afb`）
+> v29：**t66 改判 PASS（真机 UI 端到端，19:13）**——黑屏真因不是 t63 bridge / t64 CSP，而是 `MainActivity.kt:88-89` 缺 LayoutParams 使 WebView 高 0（`ea207cb` t32 引入的回归）；修复出包 `shell-t77.apk` 后首屏真渲染（nearBlack 3.0%、WebView `0,86-1440,2731`），点「添加工作区」→ browse 列表 → 进子目录 → 打开 → 芯片变「WeiXin」、composer 可见。新增 **t78**（picker 默认 home 解析 `/data` → EACCES，已有像素证据）；§四 加入「像素面验收口径」硬要求。
 > v28：**M2 出口盘点落仓 `docs/M2-exit-review.md`**——按 PRD §11 L649 逐条判 → **M2 ❌ 未满足**（FR-SHK-1…5 与 FR-CAP-4 代码级 0 命中，保活 ◐、体检 ❌，beta-1 与「能力对齐 DSH-Android」不成立：14 条工具在 `CapabilityHub.kt:91-100` 仍是 dev stub）；本轮 t69/t71/t72 属 **M1** 连接层，不折算 M2
 > v27：t71 探针定位 + t72 冒烟 → **t69 判 PASS**（口径修正：`/api` 是 POST-only RPC 通道，GET 404 为设计行为）
 > v26：D-8 项目名统一为 DSHA（commit 56898ee）；引擎 profile 名 `dsh-mobile` 为技术标识符保留
@@ -18,25 +19,27 @@
 |---|------|------|--------|
 | G1 | ~~设备引擎 `/api/*` REST 全 404（带 token 后 401 → 会话 cookie 后 404）~~ | **误判**（t71 证伪）：`/api` 是 POST-only RPC 通道（`rpc-host.js:169-176`：非 POST 直接 404），t65/t69 用 GET 探测故全 404；网关与路由在位且已激活 | ✅ t72 修正口径 PASS（POST `ok:true` ×4） |
 | G2 | ~~WS mux `/api/remote.mux` 不可达~~ | 同 G1 的探测口径问题；换口径后握手 101 | ✅ t72 PASS（ws101=True） |
-| G3 | 工作区选择器点击无反应 | 连接层本身通（G1/G2 ✅），picker 后端 browse 已通告；剩余为端到端交互复验 | 🟠 归 t66 继续 |
+| G3 | ~~工作区选择器点击无反应~~ | 真因 = **壳层 WebView 高 0**（`MainActivity.kt:88-89` `addView` 无 LayoutParams，LinearLayout 默认 WRAP_CONTENT）⇒ 页面在跑但零像素；t77 修复后 t66 端到端走通 | ✅ t66/t77（19:13 真机） |
 | G4 | ~~MainActivity.kt:163 CSP 引号 bug~~ ✅ t64 修复（directive/meta 分离 + 响应头只放 directive 值） | 真机 console error=0 | ✅ 已验证 |
 | G5 | ~~WebView localStorage=null（opaque origin）~~ ✅ t67 修复（domStorageEnabled=true） | localStorageType=object、rehydration 错误清零 | ✅ 已验证 |
 
 **t65 关键证据**：profile patch 行格式正确、android-device/android-shell 均激活（logcat 实证 14 工具注册）；`node-runner.sh` 头注自述 "proof-of-capability payload only, NOT a shipping payload"。与 t63 不同族（t63 是行格式 bug，已修）。
 
 ### 已验证可用
-- SPA 首屏（软渲 WebView149/411x914）、console error=0（除 G4/G5 的 CSP/storage 噪音）、引擎 RSS ~262MB、domContentLoaded ~12.6s
+- SPA 首屏**真渲染**（t77 后 WebView `0,86-1440,2731`、nearBlack 3.0%、meanRGB 200/200/200；t63 时代「软渲 WebView149/411x914」口径作废）、console error=0、引擎 RSS ~262MB、domContentLoaded ~12.6s
 
 ## 二、接下来的开发计划
 
 ```
 M1 收尾（已闭）        M2 并行面
 ├─ t64 ✅ CSP 引号修复  ├─ t69 ✅ 连接层验收（t72 修正口径 PASS）
-├─ t65 ✅ 连接层诊断    ├─ t66 选择器 E2E（进行中）
+├─ t65 ✅ 连接层诊断    ├─ t66 ✅ 选择器 E2E（t77 修复后 PASS）
 ├─ t67 ✅ opaque-origin ├─ t71 ✅ 引擎内探针定位（口径工具）
 ├─ t72 ✅ 冒烟脚本落盘  ├─ t73 壳侧 background start（新）
 └─ shell-t71.apk 现役  ├─ t74 壳侧 home 层增量同步（新）
                        ├─ t76 组合补 execHosts 提供端（新）
+                       ├─ t77 ✅ 壳层 WebView 0 高度（已修）
+                       ├─ t78 picker 默认 home 解析 /data（新）
                        └─ M2 特性（FR-SHK / 后台屏 / 保活体检…）
 ```
 
@@ -52,10 +55,12 @@ M1 收尾（已闭）        M2 并行面
 | t69 ✅ 连接层验收换载荷 | 设备验证（T101/T102 完整组合载荷出包 + REST/WS 冒烟） | t65 结论 | **PASS**（t72）：`POST /api/models/catalog`、`/api/settings/describe`、`/api/session/list`、`/api/account/getState` 均 200 `ok:true`；WS mux 101；picker 端到端移交 t66 |
 | t71 ✅ 载荷侧引擎内探针 | `repo/spike/tools/t71-probe/`、`repo/android/build.ps1`（`-ProbeT71`） | t69 首跑 FAIL | 定位「静默失败」不存在；根因 = 探测口径（POST-only）；证据 `repo/spike/evidence/T69-CONNECT/README.md` §9 |
 | t72 ✅ 冒烟脚本修正口径 | `repo/spike/tools/t69-smoke/smoke-t72.ps1` | t71 | 连跑两次 PASS，落盘证据 + 可复现命令（§10） |
-| t66 选择器 E2E | 设备验证脚本 | t69 ✅ | 点击添加工作区 → browse picker → 选目录 → composer 激活（连接层已通，剩交互） |
+| t66 ✅ 选择器 E2E | 设备验证；产出 `repo/spike/evidence/T66-PICKER/` | t69 ✅、t77 | **PASS**（19:13 真机）：添加工作区 → browse 列表（Bluetooth/Lark/netease/update/WeiXin）→ 进子目录 → 打开 → 芯片变「WeiXin」、composer 可见；10 张截屏 + dumpsys + uiautomator 落 `raw/` |
 | t73 壳侧 background start | `repo/android/src/com/dsh/shell/`（启动路径） | t72 首跑 FAIL 记录 | 屏灭/锁屏（无前台）也能起引擎并出 entryUrl —— 现需先点亮屏幕，M2 无人值守前置 |
 | t74 壳侧 home 层增量同步 | `repo/android/src/com/dsh/shell/EngineInstaller.kt:163-230` | 无 | 载荷 `files/dsh-home/` 非 profiles 内容随 APK 更新（现仅首启一次性迁移，`.home-migrated` 标记后不再同步） |
 | t76 组合补 execHosts 提供端 | `repo/files/`（bundle/profile 层 `cordis.patch.yml`）+ 装载复验 | t71 读数 | 17 条 `MISSING=[execHosts]` 转 ACTIVE；`tool-fs`/`tool-fs-search`/`skill-filesystem`/`agent-instructions`/`LocalFileReferenceService` 在设备上真能调用（RPC 实证，不看探针自报） |
+| t77 ✅ 壳层 WebView 0 高度 | `repo/android/src/com/dsh/shell/MainActivity.kt` | t66 首跑 BLOCKED | `root.addView(webView, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))`；复验判据 ①–⑤ 全中（`T66-PICKER/README.md` §⑦/§⑧） |
+| t78 picker 默认 home 解析 | `repo/files/`（profile 层）或上游 `dsh-host-directory-picker-*` | t66 像素证据 | 打开选择器即列 `/data` → EACCES；应落可读目录（`/storage/emulated/0` 或 app 外部目录）；同因还包括 `workspace/initializeDefault` 报 `system Documents directory is unavailable on android` |
 | docs v6 快照 | `repo/docs/`（M1-readiness 增量） | t69 ✅ | 看板与仓一致 |
 
 并行规则：写域互斥；设备验证串行（同一模拟器单写者）；诊断与修复分离（t65 只读不写）。
@@ -70,4 +75,7 @@ M1 收尾（已闭）        M2 并行面
 - **载荷 patch 双层**：bundle 层实际生效的是 `node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml`（staging 内层比 `repo/files/bundles/dsh-mobile/` 权威副本旧 590 B：sha 前 16 位 `2154D0252450CD3E` vs `43216AE6D24210E1`）；改 patch 要认准内层，且 build.ps1 出包时先删后拷 `repo/files/dsh-home/profiles/dsh-mobile/` 覆盖 staging 同名文件（故设备看到真名 `dsh-profile-dsh-mobile`，staging 里的 `DSHA` 脏值是 D-8 改名脚本改构建产物留下的）
 - **引擎可见性（t65 §5.2 已闭）**：引擎 stdout/stderr 经 t70 的 ControlChannel tee 落 `files/dsh-home/engine-stdout.log`；引擎内部激活态由 t71 探针件（cordis 插件 `@dsh-android/probe-t71`）写 `files/dsh-home/engine-probe.log`，`--dump-config` 在主机同树可复现
 - **复跑口径**：t19 的 run-capture.ps1 出包后 HostUrl 换设备内 `:engine` 端口即闭合 APK 形态判定（已记入 t10 集成验收）
+- **像素面验收口径（t77 教训）**：任何「UI 可用 / 真机 PASS」判定必须含**截屏非黑** + `dumpsys activity top` 里 WebView **非零高度**；`console errors=0`、`RPC ok:true`、CDP `Runtime.evaluate` 只证明后端。t33（`25ba929`）与 t64/t67（`6e73f53`）的「真机 PASS」正是在同一份坏布局上靠 console 口径通过、从未看像素
+- **tap 坐标口径（t66）**：预览图 1391x3014 vs 设备 1440x3120（系数 1.0352），**目测比例可偏 >800px**（「打开」目测 y≈1663、实测中心 (293,2498)）；须先用 `System.Drawing` 扫像素取 bbox 再 tap。web 无障碍树默认不展开（`uiautomator` 只见壳层 11 节点）
+- **RPC 鉴权口径（t66）**：`GET /?token=` → `set-cookie: dsh-auth-<…>` → 带 Cookie `POST /api/<method>`；**没有 `workspace/list`**（实测 `not found`），可用方法清单见 `T66-PICKER/README.md` §⑧
 - **端口/token 轮换**：设备引擎每次启动 `--port 0` 随机端口、token 随之轮换——复测必须从**当次 logcat 的 entryUrl** 取端口与 token（t65 实测：沿用旧端口得到 connection refused）

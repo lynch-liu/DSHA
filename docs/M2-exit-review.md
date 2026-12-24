@@ -1,6 +1,6 @@
 # M2 出口盘点（原文 → 判定）
 
-> 2026-12-24 18:48 · lead · 判定格式沿用 M0 出口盘点（仓外 `..\任务看板.md` §二）。
+> 2026-12-24 18:48 · 19:17 补 t66/t77/t78 结论 · lead · 判定格式沿用 M0 出口盘点（仓外 `..\任务看板.md` §二）。
 > 本文只做**判据核对**，不是对已完成工作的否定，也不是项目层面的 No-Go 决议。
 > 实测方法：`repo/android/src`（8 个 .kt）与 `repo/js/packages`（plugin-device / android-shell / llm-service-lite）全文关键词扫描 + `adb -s d25353bb shell getprop` + 引擎内探针读数（`spike/evidence/T69-CONNECT/`）。
 
@@ -22,7 +22,7 @@
 | 4 | FR-SHK-4 `DeviceShell` 统一入口（Shizuku 优先否则自连 ADB，结果标 `via Shizuku`/`via ADB`；仅 binder 可用能力单独标注）（L465，P0） | ❌ 未开工 | `DeviceShell` 全仓 **0 命中** |
 | 5 | FR-SHK-5 必需 Shizuku 的调用未就绪时显示卡片、就绪后自动继续（L466，P0，与 FR-CAP-2 同机制） | ❌ 未开工 | `permission_missing` 在壳侧 **0 命中**；FR-CAP-2 授权卡本身也未落地（见 #11） |
 | 6 | FR-CAP-4 后台屏（虚拟屏）：Android 14+ 且有 shell 身份时 `app_launch` 自动建后台屏，失败带回 `lastDisplayError`（L406，P1） | ❌ 未开工 | `VirtualDisplay` **0 命中**；`app_launch` 只有清单描述符（`CapabilityHub.kt:41`），无可执行路径；且前置条件（shell 身份）随 #3 未做而不存在 |
-| 7 | FR-CAP-5 工作目录：会话可选 `home` 子目录或外部存储/SD（树 URI → 真实路径），每次 prompt 前校验权限/存在性（L407，P1） | ◐ 在途（不计入达成） | t66 端到端正由子代理在真机跑（`spike/evidence/T66-PICKER/`）。两点结构性缺口：① PRD `:250` `directory-picker-composition` 要求把选择入口改指向**壳侧存储/工作目录页**，壳侧无该页；② 选完目录之后的文件操作依赖引擎 `tool-fs` 族，而 `execHosts` 提供端未进组合（本文 §4，卡 t76）⇒ 即便选择器通了，「真实路径 + prompt 前校验」仍验不了 |
+| 7 | FR-CAP-5 工作目录：会话可选 `home` 子目录或外部存储/SD（树 URI → 真实路径），每次 prompt 前校验权限/存在性（L407，P1） | ◐ 部分（不计入达成） | t66 已 **PASS**（19:13 真机 UI 端到端：添加工作区 → browse 列表 → 进子目录 → 打开 → 芯片变「WeiXin」、composer 可见，见 `spike/evidence/T66-PICKER/README.md` §⑦/§⑧）。剩余结构性缺口：① PRD `:250` `directory-picker-composition` 要求把选择入口改指向**壳侧存储/工作目录页**，壳侧无该页；② 选完目录之后的文件操作依赖引擎 `tool-fs` 族，而 `execHosts` 提供端未进组合（本文 §4，卡 t76）⇒ 即便选择器通了，「真实路径 + prompt 前校验」仍验不了；③ 选择器默认 home 在 Android 解析为 `/data` → `EACCES` 空列表（**t78**，像素证据 `raw/t77-screen-05-picker-eacces-data-20261224-191015.png`），需手输路径才可用 |
 | 8 | 保活（PRD L649 第三项；关联 FR-PERM-*、`RestartPolicy` 单测见 DoD L674） | ◐ 部分 | 已有：前台服务 + 常驻通知（`EngineService.kt:41`、`:115` `FOREGROUND_SERVICE`）、stdout/stderr tee 落盘（t70）、t36 的 14 项权限页。缺口：`RestartPolicy`/watchdog/开机自启/被杀恢复 **0 命中**；**t73 未修**——屏灭/锁屏无前台时 `START` 被 ActivityManager 拒（`Background start not allowed`，`spike/evidence/T69-CONNECT/README.md` §9.5-2），即「后台常驻」这条在最基础的冷启路径上就不成立 |
 | 9 | 体检（关联 FR-PERM-4 一键体检 `ReliabilityDoctor` L454；FR-DIAG-1..4 日志轮转/自检页/诊断包/安全模式 L509-512） | ❌ 未开工 | `ReliabilityDoctor`/`Doctor`/`ApplicationExitInfo`/`tombstone` 全 **0 命中**；`files/logs/engine.log` 轮转 `.1..3` 未实现（现只有 `engine-stdout.log`/`engine-probe.log` 两个追加文件）；诊断包导出、safe-mode 未做 |
 | 10 | 出口 = **beta-1** | ❌ 不具备 | #1–#9 无一条达成；beta-1 要求的两条 shell 通道与后台屏均无代码；发布验收清单里 M2 相关条目（`PRD:665` Shizuku 一键装 + 自连 ADB 配对一次成功 + `via …` 标注、`:666` 后台屏）为空 |
@@ -38,7 +38,10 @@
 | t71 引擎内探针定位 | ✅ 结论 | 「api 激活静默失败」**不存在**：稳态 345 ACTIVE / 19 PENDING，api 纤维（`typert-loader` #60、`TypertGatewayService` #61/#211/#212、`WebServer` #85、`registerWebCarrier` #111、`RemoteAccessService` #121/#144、`TypertRegistry` #167）全 ACTIVE，零 FAILED；根因是**探测口径**——`/api` 是 POST-only RPC 通道（`node_modules/@deepseek-ai/dsh-client-connection/lib/types/rpc-host.js:169-176`），GET 一律 404 且属设计行为 → README §9 |
 | t72 冒烟脚本修正口径 | ✅ 落盘 | `spike/tools/t69-smoke/smoke-t72.ps1`（stage 0 含点亮/解锁/`logcat -c`，60×2s 轮询），UTF-8 with BOM，PSParser 0 错误 |
 | t64 / t65 / t67 | ✅ 已闭（前序） | CSP 引号、连接层诊断（其载荷级归因已被 t71 推翻）、opaque-origin storage |
-| 当前产物 | — | `repo/android/build/shell-t71.apk` 213,177,401 B，sha256 `3617EA69…8BB271C1`，payload 16,606 文件，engine.zip sha `68057dc908a43468`；已装 `d25353bb` |
+| t66 选择器端到端 | ✅ PASS（19:13） | 真机 UI 全链路 + 后端 RPC 双证；`spike/evidence/T66-PICKER/`（README §⑦ 根因、§⑧ 判据表；`raw/` 45 件，含 10 张 t77 截屏） |
+| t77 壳层 WebView 0 高度 | ✅ 已修（回归自 `ea207cb` t32） | `MainActivity.kt:88-89` 补 `LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f)`；修前 `WebView{… 0,86-1440,86}` 高 0、nearBlack≈89%，修后 `0,86-1440,2731`、nearBlack 3.0%，`uiautomator` 出现 WebView 节点 |
+| ⚠ M1 出口口径回补 | 修正 | 「SPA 首屏真渲染」自 t32 起并不成立；t33（`25ba929`）与 t64/t67（`6e73f53`）的「真机 PASS」取证面是 CDP/console，从未看像素 ⇒ 验收必须含**像素面证据**（已入 KANBAN §四 v29） |
+| 当前产物 | — | `repo/android/build/shell-t77.apk` 213,177,401 B，sha256 `1AB94EC28261B02F…`（t71 为 `3617EA69…8BB271C1`），payload 16,606 文件 sha `1cae666db2211afb…`，设备解包目录 `files/engine-1cae666db2211afb`；已装 `d25353bb` |
 
 **本轮新开的卡**（都不是 M2 判据，是过程挖出的真缺陷）：
 
@@ -46,11 +49,14 @@
 - **t74** 壳侧 home 层增量不同步：`EngineInstaller.kt:163-168` 每次 boot 只迁 `files/dsh-home/profiles/dsh-mobile/cordis.patch.yml`，`files/dsh-home/` 其余内容仅首启一次性迁移（`:221-230`，`.home-migrated`）⇒ APK 里新增的 home 层补丁落不到已装机设备。写域同上。
 - **t75** 出包树 D-8 脏改名残留：`payload-staging` 内 `files/dsh-home/profiles/dsh-mobile/package.json` name=`dsh-profile-DSHA`、bundles 含 `@deepseek-ai/DSHA`（不可解析，`--dump-config` 如实出声 `skipping profile bundle`），`node_modules/@deepseek-ai/dsh-mobile/package.json` name 也被改成 `@deepseek-ai/DSHA`，其内层 `cordis.patch.yml`（30,057 B，sha 前 16 `2154D025…`）比 repo 权威层（30,647 B，`43216AE6…`）旧 590 B。
 - **t76** 组合层补 `execHosts` 提供端（详见 §4）。
-- **t66** 工作区选择器端到端：在途（子代理），PRD 口径属 M1/M2 交界（FR-CAP-5）。
+- **t66** 工作区选择器端到端：✅ 已闭（19:13 真机 PASS；PRD 口径属 M1/M2 交界，FR-CAP-5）。
+- **t77** 壳层 WebView 0 高度黑屏：✅ 已修并真机复验（根因、回归点、复验判据见 `spike/evidence/T66-PICKER/README.md` §⑦）。
+- **t78** 选择器默认 home 解析 `/data`：打开即 `EACCES` 空列表；同因还包括 `workspace/initializeDefault` 报 `system Documents directory is unavailable on android`。写域 `repo/files/`（profile 层）或上游 `dsh-host-directory-picker-*`。
 
 ## 3. 出口判据未达成项 → 建议开工顺序（待负责人拍板，不代拍）
 
 1. **t76**（组合缺件，卡住五族工具与 FR-CAP-5 后半，且**与 Android 无关**，主机同 profile 同现）——修完才有「能力对齐」的分母。
+1b. **t78**（选择器默认 home 解析 `/data` → EACCES；改动小，直接决定 FR-CAP-5 的首屏可用性）。
 2. **t73**（无人值守前置）→ **t74/t75**（出包可信度：home 层同步、staging 脏改名清理）。
 3. **FR-SHK-3 自连 ADB**（M2 最重的一块：mDNS/SPAKE2/RemoteInput/状态机 + DSH-Android `core/platform/adb/` 单测移植）——它同时是 FR-CAP-4 后台屏与 `ShellFiles` 的前置。
 4. **FR-SHK-1/2/4/5**（内置 Shizuku 装、指引、`DeviceShell` 统一入口、Shizuku 卡片）与 **FR-CAP-2/3**（授权卡、超时/取消语义，DoD `PRD:674` 的单测要求）。
@@ -69,4 +75,4 @@
 - **内存**：PRD 目标 RSS ≤300MB；稳态实测约 262MB（KANBAN §一已验证），但 `docs/M1-readiness.md:249` 记 t31 真机**长会话峰值超标**仍待负责人拍板（D-9 拍板 A：功能优先、内存专项进 M2 backlog）。
 - **RD-12 16KB 页**：`PAGESIZE=4096` 是 x86_64 宿主页口径，arm64 真机 16KB 页加载**未测**（KANBAN §四）。
 - **真机矩阵**：DoD `PRD:676` 要求 Android 12–16（API 31–36）× 5 厂 ≥8 台；当前只有 1 台（OnePlus 7T Pro / Android 12 / API 31，即最低档）。
-- **docs 同步**：`docs/M1-readiness.md`、`docs/ARCHITECTURE.md`、`docs/t65-connection-diag.md` 里 t65 的载荷级归因尚未按 t71 的反转结论改写（只改了 KANBAN 与 `spike/evidence/T69-CONNECT/README.md`）。
+- **docs 同步**：`docs/t65-connection-diag.md`（新增 §7）与 `docs/M1-readiness.md`（新增 §11）已按 t71 反转结论改写（commit `c09558b`）；`docs/ARCHITECTURE.md` 仍留 t65 的载荷级归因，待后续同步。

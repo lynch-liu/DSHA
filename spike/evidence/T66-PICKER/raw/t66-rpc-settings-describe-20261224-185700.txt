@@ -1,0 +1,9 @@
+﻿HTTP/1.1 400 Bad Request
+content-type: text/plain;charset=UTF-8
+Vary: Accept-Encoding
+Date: Thu, 24 Dec 2026 10:57:05 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+body is not JSON

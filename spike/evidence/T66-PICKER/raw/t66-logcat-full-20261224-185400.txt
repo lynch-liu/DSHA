@@ -1,0 +1,436 @@
+﻿--------- beginning of main
+12-24 18:53:19.868  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 24971 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:19.869  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25181 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:19.869  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25181 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:19.882 24971 25165 D [ui]NetworkListenerHelper: 5704/onCapabilitiesChanged#网络类型为wifi
+12-24 18:53:19.882 19953 20066 I streamer_controlled_callback: OnConnectionStateCode start
+12-24 18:53:19.882 19953 20066 I streamer_controlled_callback: OnConnectionStateCode end
+12-24 18:53:19.883 19953 20066 I streamer_controlled_callback: OnRoomState start
+12-24 18:53:19.883 19953 20066 I streamer_controlled_callback: OnRoomState end
+12-24 18:53:19.892 25629 25754 W ApiExceptionInterceptor: intercept: url:  https://ap.uneed.com/v2/lobby/im/wire/1331685269463642112
+12-24 18:53:19.893 27530  4801 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+12-24 18:53:19.896 30633 30749 D ComponentUtils: setComponentEnable: cls: DaemonPushService toeEnable: true  sourceEnable: true
+12-24 18:53:19.896 30633 30749 W push.DaemonEnv: startServiceSafely: 尝试启动指定的服务: i: DaemonPushService
+12-24 18:53:19.898 27530  4801 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+--------- beginning of system
+12-24 18:53:19.899  2816  8558 W ActivityManager: Background start not allowed: service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService } to com.uneed.yuni/com.uneed.push.server.DaemonPushService from pid=30633 uid=10292 pkg=com.uneed.yuni startFg?=false
+12-24 18:53:19.903 24971 25165 W [ui]NetworkUtil: 5704/getNetworkOperatorName without permission to READ_PHONE_STATE
+12-24 18:53:19.903 30633 30749 E push.DaemonEnv: startServiceSafely: 尝试启动指定的服务遇到异常Exception ignored: Not allowed to start service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService }: app is in background uid UidRecord{f57c935 u0a292 LAST bg:+5m12s937ms idle change:cached procs:0 seq(0,0,0)}
+12-24 18:53:19.903 30633 30749 W System.err: android.app.BackgroundServiceStartNotAllowedException: Not allowed to start service Intent { cmp=com.uneed.yuni/com.uneed.push.server.DaemonPushService }: app is in background uid UidRecord{f57c935 u0a292 LAST bg:+5m12s937ms idle change:cached procs:0 seq(0,0,0)}
+12-24 18:53:19.903 30633 30749 W System.err: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1870)
+12-24 18:53:19.903 30633 30749 W System.err: 	at android.app.ContextImpl.startService(ContextImpl.java:1820)
+12-24 18:53:19.903 30633 30749 W System.err: 	at android.content.ContextWrapper.startService(ContextWrapper.java:786)
+12-24 18:53:19.903 30633 30749 W System.err: 	at com.uneed.daemon.DaemonEnv.startServiceSafely(DaemonEnv.kt:83)
+12-24 18:53:19.903 30633 30749 W System.err: 	at com.uneed.daemon.DaemonEnv.doStartServiceMayBind(DaemonEnv.kt:57)
+12-24 18:53:19.903 30633 30749 W System.err: 	at com.uneed.daemon.DaemonEnv.startServiceMayBind(DaemonEnv.kt:49)
+12-24 18:53:19.903 30633 30749 W System.err: 	at com.uneed.daemon.PushWatchDogService.lambda$onStart$0(PushWatchDogService.java:59)
+12-24 18:53:19.903 30633 30749 W System.err: 	at com.uneed.daemon.-$$Lambda$PushWatchDogService$Av2ovZny0TgybGc39xcx8hGTAFI.accept(lambda:2)
+12-24 18:53:19.903 30633 30749 W System.err: 	at io.reactivex.internal.subscribers.LambdaSubscriber.onNext(LambdaSubscriber.java:65)
+12-24 18:53:19.903 30633 30749 W System.err: 	at hu.akarnokd.rxjava2.debug.FlowableOnAssembly$OnAssemblySubscriber.onNext(FlowableOnAssembly.java:61)
+12-24 18:53:19.903 30633 30749 W System.err: 	at io.reactivex.internal.operators.flowable.FlowableInterval$IntervalSubscriber.run(FlowableInterval.java:93)
+12-24 18:53:19.903 30633 30749 W System.err: 	at io.reactivex.internal.schedulers.ScheduledDirectPeriodicTask.run(ScheduledDirectPeriodicTask.java:38)
+12-24 18:53:19.903 30633 30749 W System.err: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+12-24 18:53:19.903 30633 30749 W System.err: 	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:369)
+12-24 18:53:19.903 30633 30749 W System.err: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:324)
+12-24 18:53:19.903 30633 30749 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-24 18:53:19.903 30633 30749 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-24 18:53:19.903 30633 30749 W System.err: 	at java.lang.Thread.run(Thread.java:1571)
+12-24 18:53:20.081 25629 25754 D EnvManager: getCurrentEnvConfig current: 0
+12-24 18:53:20.081 25629 25754 D NimoClient: addr:  wss://sh.im.uneedx.com:443/v2/gas/nimo  wireUrl: null
+12-24 18:53:20.161  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:20.365 27530 27690 I NearbySharing: Network state changed: NetworkState(isRestricted=false, isOnline=true, isCongested=false, isMetered=false, isWifiConnected=true)
+12-24 18:53:20.458 25629 25739 E MessageDispatcher: dispatchMessage start
+12-24 18:53:20.460 25629 25737 E MessageDispatcher: dispatch start
+12-24 18:53:20.461 25629 25737 E MessageDispatcher: dispatch start
+12-24 18:53:20.461 25629 25737 E MessageDispatcher: dispatch start
+12-24 18:53:20.461 25629 25737 E MessageDispatcher: dispatch start
+12-24 18:53:20.461 25629 25737 E MessageDispatcher: dispatch start
+12-24 18:53:21.087 19953 20066 I streamer_controlled_callback: OnEventReport start
+12-24 18:53:21.087 19953 20066 I streamer_controlled_callback: OnEventReport end
+12-24 18:53:21.088 19953 20066 I streamer_controlled_callback: OnConnectionStateCode start
+12-24 18:53:21.088 19953 20066 I streamer_controlled_callback: OnConnectionStateCode end
+12-24 18:53:21.089 19953 20066 I streamer_controlled_callback: OnRoomState start
+12-24 18:53:21.089 19953 20066 I streamer_controlled_callback: OnRoomState end
+12-24 18:53:21.110 19953  7207 D HelpersAndroid: Attaching thread to JVM[tid=7207]
+12-24 18:53:21.111 19953  7207 D HelpersAndroid: Detaching thread from JVM[tid=7207]
+12-24 18:53:21.117 19953  7202 D HelpersAndroid: Attaching thread to JVM[tid=7202]
+12-24 18:53:21.117 19953  7202 D HelpersAndroid: Detaching thread from JVM[tid=7202]
+12-24 18:53:21.576  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:21.975 12983 12983 W CrashSDKBkgdHan: type=1400 audit(0.0:109529): avc: denied { read } for name="loadavg" dev="proc" ino=4026532195 scontext=u:r:untrusted_app:s0:c21,c257,c512,c768 tcontext=u:object_r:proc_loadavg:s0 tclass=file permissive=0 app=com.taobao.taobao
+12-24 18:53:22.025 12258 12258 W CrashSDKBkgdHan: type=1400 audit(0.0:109530): avc: denied { read } for name="loadavg" dev="proc" ino=4026532195 scontext=u:r:untrusted_app:s0:c21,c257,c512,c768 tcontext=u:object_r:proc_loadavg:s0 tclass=file permissive=0 app=com.taobao.taobao
+12-24 18:53:22.793  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:22.863  2816  3246 D WN_S    : onCapabilitiesChanged for 102
+12-24 18:53:22.879 27530 27690 I NearbyMediums: Wifi changed new SSID: [REDACTED]
+12-24 18:53:22.881 27530 27690 I NearbyMediums: WifiLanConnectivityInfo is not changed, skip notify.
+12-24 18:53:22.881 27530  4801 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+12-24 18:53:22.887 24971 25165 D [ui]NetworkListenerHelper: 5704/onCapabilitiesChanged#网络类型为wifi
+12-24 18:53:22.889 24971 25165 W [ui]NetworkUtil: 5704/getNetworkOperatorName without permission to READ_PHONE_STATE
+12-24 18:53:22.892 27530  4801 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+12-24 18:53:23.275  9730  9730 W ThreadPoolForeg: type=1400 audit(0.0:109531): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-24 18:53:23.320 19953  7933 D HelpersAndroid: Attaching thread to JVM[tid=7933]
+12-24 18:53:23.320 19953  7933 D HelpersAndroid: Detaching thread from JVM[tid=7933]
+12-24 18:53:23.320 19953  7933 D HelpersAndroid: Attaching thread to JVM[tid=7933]
+12-24 18:53:23.320 19953  7933 I org.webrtc.Logging: WebRtcAudioManager: ctor@[name=Thread-2688, id=9029]
+12-24 18:53:23.325 19953  7933 I org.webrtc.Logging: WebRtcAudioManager: Sample rate is set to 48000 Hz
+12-24 18:53:23.325 19953  7933 I org.webrtc.Logging: WebRtcAudioEffects: canUseAcousticEchoCanceler: true
+12-24 18:53:23.326 19953  7933 I org.webrtc.Logging: WebRtcAudioEffects: canUseNoiseSuppressor: true
+12-24 18:53:23.326 19953  7933 W org.webrtc.Logging: WebRtcAudioManager: AAudio support is currently disabled on all devices!
+12-24 18:53:23.327 19953  7933 I org.webrtc.Logging: WebRtcAudioManager: Android SDK: 31, Release: 12, Brand: OnePlus, Device: OnePlus7TPro, Id: SKQ1.211113.001, Hardware: qcom, Manufacturer: OnePlus, Model: HD1913, Product: OnePlus7TPro
+12-24 18:53:23.328 19953  7933 I AudioManager: In isSpeakerphoneOn(), calling application: com.netease.uuremote
+12-24 18:53:23.329 19953  7933 I AudioManager: In isBluetoothScoOn(), calling application: com.netease.uuremote
+12-24 18:53:23.329  5024  5045 D OplusAtlasService: checkIsInDaemonlistByUid module:judge-sco-actualy uid:10248
+12-24 18:53:23.331 19953  7933 I org.webrtc.Logging: WebRtcAudioManager: Audio State: audio mode: MODE_NORMAL, has mic: true, mic muted: false, music active: false, speakerphone: false, BT SCO: false
+12-24 18:53:23.331 19953  7933 I org.webrtc.Logging: WebRtcAudioManager: Audio State: 
+12-24 18:53:23.331 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   fixed volume=false
+12-24 18:53:23.332 19953  7933 D AudioManagerExtImpl: getStreamVolume packageName=com.netease.uuremote, index=4, streamType=0
+12-24 18:53:23.332 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   STREAM_VOICE_CALL: volume=4, max=6, muted=false
+12-24 18:53:23.333 19953  7933 D AudioManagerExtImpl: getStreamVolume packageName=com.netease.uuremote, index=2, streamType=3
+12-24 18:53:23.333  5024  5045 D OplusAtlasService: getAttributeByAppName module:oplus-getStreamMaxVolume packageName:com.netease.uuremote
+12-24 18:53:23.334 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   STREAM_MUSIC: volume=2, max=30, muted=false
+12-24 18:53:23.334 19953  7933 D AudioManagerExtImpl: getStreamVolume packageName=com.netease.uuremote, index=14, streamType=2
+12-24 18:53:23.335 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   STREAM_RING: volume=14, max=16, muted=false
+12-24 18:53:23.338 19953  7933 D AudioManagerExtImpl: getStreamVolume packageName=com.netease.uuremote, index=1, streamType=4
+12-24 18:53:23.339 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   STREAM_ALARM: volume=1, max=16, muted=false
+12-24 18:53:23.340 19953  7933 D AudioManagerExtImpl: getStreamVolume packageName=com.netease.uuremote, index=11, streamType=5
+12-24 18:53:23.340 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   STREAM_NOTIFICATION: volume=11, max=16, muted=false
+12-24 18:53:23.342 19953  7933 D AudioManagerExtImpl: getStreamVolume packageName=com.netease.uuremote, index=14, streamType=1
+12-24 18:53:23.343 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   STREAM_SYSTEM: volume=14, max=16, muted=false
+12-24 18:53:23.343 19953  7933 I org.webrtc.Logging: WebRtcAudioManager: Audio Devices: 
+12-24 18:53:23.343 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_BUILTIN_EARPIECE(out): channels=[1], encodings=[2], sample rates=[48000], id=2
+12-24 18:53:23.343 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_BUILTIN_SPEAKER(out): channels=[2], encodings=[2], sample rates=[48000], id=3
+12-24 18:53:23.343 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_TELEPHONY(out): channels=[1, 2], encodings=[2], sample rates=[8000, 16000], id=11
+12-24 18:53:23.343 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_BUILTIN_MIC(in): channels=[1, 2], encodings=[2], sample rates=[8000, 12000, 16000, 24000, 32000, 48000, 11025, 22050, 44100], id=17
+12-24 18:53:23.343 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_BUILTIN_MIC(in): channels=[1, 2], encodings=[2], sample rates=[8000, 12000, 16000, 24000, 32000, 48000, 11025, 22050, 44100], id=18
+12-24 18:53:23.343 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_FM_TUNER(in): channels=[1, 2], encodings=[2], sample rates=[48000, 8000, 12000, 16000, 24000, 32000, 11025, 22050, 44100], id=19
+12-24 18:53:23.343 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_TELEPHONY(in): channels=[1, 2], encodings=[2], sample rates=[8000, 16000, 48000, 12000, 24000, 32000, 11025, 22050, 44100], id=20
+12-24 18:53:23.343 19953  7933 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_UNKNOWN(in): channels=[2], encodings=[2], sample rates=[48000], id=27
+12-24 18:53:23.343 19953  7933 D HelpersAndroid: Detaching thread from JVM[tid=7933]
+12-24 18:53:23.344 19953  7933 D HelpersAndroid: Attaching thread to JVM[tid=7933]
+12-24 18:53:23.344 19953  7933 D HelpersAndroid: Detaching thread from JVM[tid=7933]
+12-24 18:53:23.350 19953  7938 D HelpersAndroid: Attaching thread to JVM[tid=7938]
+12-24 18:53:23.350 19953  7938 D HelpersAndroid: Detaching thread from JVM[tid=7938]
+12-24 18:53:23.350 19953  7938 D HelpersAndroid: Attaching thread to JVM[tid=7938]
+12-24 18:53:23.351 19953  7938 I org.webrtc.Logging: WebRtcAudioManager: ctor@[name=Thread-2692, id=9033]
+12-24 18:53:23.351 19953  7938 I org.webrtc.Logging: WebRtcAudioManager: Sample rate is set to 48000 Hz
+12-24 18:53:23.351 19953  7938 I org.webrtc.Logging: WebRtcAudioEffects: canUseAcousticEchoCanceler: true
+12-24 18:53:23.351 19953  7938 I org.webrtc.Logging: WebRtcAudioEffects: canUseNoiseSuppressor: true
+12-24 18:53:23.352 19953  7938 W org.webrtc.Logging: WebRtcAudioManager: AAudio support is currently disabled on all devices!
+12-24 18:53:23.352 19953  7938 I org.webrtc.Logging: WebRtcAudioManager: Android SDK: 31, Release: 12, Brand: OnePlus, Device: OnePlus7TPro, Id: SKQ1.211113.001, Hardware: qcom, Manufacturer: OnePlus, Model: HD1913, Product: OnePlus7TPro
+12-24 18:53:23.353 19953  7938 I AudioManager: In isSpeakerphoneOn(), calling application: com.netease.uuremote
+12-24 18:53:23.353 19953  7938 I AudioManager: In isBluetoothScoOn(), calling application: com.netease.uuremote
+12-24 18:53:23.354  5024  5045 D OplusAtlasService: checkIsInDaemonlistByUid module:judge-sco-actualy uid:10248
+12-24 18:53:23.354 19953  7938 I org.webrtc.Logging: WebRtcAudioManager: Audio State: audio mode: MODE_NORMAL, has mic: true, mic muted: false, music active: false, speakerphone: false, BT SCO: false
+12-24 18:53:23.354 19953  7938 I org.webrtc.Logging: WebRtcAudioManager: Audio State: 
+12-24 18:53:23.354 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   fixed volume=false
+12-24 18:53:23.355 19953  7938 D AudioManagerExtImpl: getStreamVolume packageName=com.netease.uuremote, index=4, streamType=0
+12-24 18:53:23.356 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   STREAM_VOICE_CALL: volume=4, max=6, muted=false
+12-24 18:53:23.356 19953  7938 D AudioManagerExtImpl: getStreamVolume packageName=com.netease.uuremote, index=2, streamType=3
+12-24 18:53:23.357  5024  5045 D OplusAtlasService: getAttributeByAppName module:oplus-getStreamMaxVolume packageName:com.netease.uuremote
+12-24 18:53:23.357 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   STREAM_MUSIC: volume=2, max=30, muted=false
+12-24 18:53:23.358 19953  7938 D AudioManagerExtImpl: getStreamVolume packageName=com.netease.uuremote, index=14, streamType=2
+12-24 18:53:23.358 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   STREAM_RING: volume=14, max=16, muted=false
+12-24 18:53:23.359 19953  7938 D AudioManagerExtImpl: getStreamVolume packageName=com.netease.uuremote, index=1, streamType=4
+12-24 18:53:23.359 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   STREAM_ALARM: volume=1, max=16, muted=false
+12-24 18:53:23.360 19953  7938 D AudioManagerExtImpl: getStreamVolume packageName=com.netease.uuremote, index=11, streamType=5
+12-24 18:53:23.360 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   STREAM_NOTIFICATION: volume=11, max=16, muted=false
+12-24 18:53:23.361 19953  7938 D AudioManagerExtImpl: getStreamVolume packageName=com.netease.uuremote, index=14, streamType=1
+12-24 18:53:23.361 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   STREAM_SYSTEM: volume=14, max=16, muted=false
+12-24 18:53:23.361 19953  7938 I org.webrtc.Logging: WebRtcAudioManager: Audio Devices: 
+12-24 18:53:23.361 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_BUILTIN_EARPIECE(out): channels=[1], encodings=[2], sample rates=[48000], id=2
+12-24 18:53:23.361 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_BUILTIN_SPEAKER(out): channels=[2], encodings=[2], sample rates=[48000], id=3
+12-24 18:53:23.361 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_TELEPHONY(out): channels=[1, 2], encodings=[2], sample rates=[8000, 16000], id=11
+12-24 18:53:23.361 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_BUILTIN_MIC(in): channels=[1, 2], encodings=[2], sample rates=[8000, 12000, 16000, 24000, 32000, 48000, 11025, 22050, 44100], id=17
+12-24 18:53:23.362 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_BUILTIN_MIC(in): channels=[1, 2], encodings=[2], sample rates=[8000, 12000, 16000, 24000, 32000, 48000, 11025, 22050, 44100], id=18
+12-24 18:53:23.362 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_FM_TUNER(in): channels=[1, 2], encodings=[2], sample rates=[48000, 8000, 12000, 16000, 24000, 32000, 11025, 22050, 44100], id=19
+12-24 18:53:23.362 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_TELEPHONY(in): channels=[1, 2], encodings=[2], sample rates=[8000, 16000, 48000, 12000, 24000, 32000, 11025, 22050, 44100], id=20
+12-24 18:53:23.362 19953  7938 I org.webrtc.Logging: WebRtcAudioManager:   TYPE_UNKNOWN(in): channels=[2], encodings=[2], sample rates=[48000], id=27
+12-24 18:53:23.362 19953  7938 D HelpersAndroid: Detaching thread from JVM[tid=7938]
+12-24 18:53:23.362 19953  7938 D HelpersAndroid: Attaching thread to JVM[tid=7938]
+12-24 18:53:23.362 19953  7938 D HelpersAndroid: Detaching thread from JVM[tid=7938]
+12-24 18:53:23.366 19953 20066 I streamer_controlled_callback: OnConnectionStateCode start
+12-24 18:53:23.367 19953 20066 I streamer_controlled_callback: OnConnectionStateCode end
+12-24 18:53:23.367 19953 20066 I streamer_controlled_callback: OnRoomState start
+12-24 18:53:23.367 19953 20066 I streamer_controlled_callback: OnRoomState end
+12-24 18:53:23.384 27530  4205 I NearbySharing: Network state changed: NetworkState(isRestricted=false, isOnline=true, isCongested=false, isMetered=false, isWifiConnected=true)
+12-24 18:53:23.493 27530 27858 W Auth    : [RequestTokenManager] getToken() -> NETWORK_ERROR. App: com.google.android.gm, Service: oauth2:https://www.googleapis.com/auth/notifications [CONTEXT service_id=343 ]
+12-24 18:53:23.493 27530 27858 W Auth    : btvw: Error when calling server using GmsNetworkStack.
+12-24 18:53:23.493 27530 27858 W Auth    : 	at ancx.b(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):1638)
+12-24 18:53:23.493 27530 27858 W Auth    : 	at ancv.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):554)
+12-24 18:53:23.493 27530 27858 W Auth    : 	at ancu.b(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):125)
+12-24 18:53:23.493 27530 27858 W Auth    : 	at agdh.h(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):1083)
+12-24 18:53:23.493 27530 27858 W Auth    : 	at agdh.dispatchTransaction(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):153)
+12-24 18:53:23.493 27530 27858 W Auth    : 	at crbi.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):43)
+12-24 18:53:23.493 27530 27858 W Auth    : 	at adki.onTransact(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):23)
+12-24 18:53:23.493 27530 27858 W Auth    : 	at android.os.Binder.transact(Binder.java:1084)
+12-24 18:53:23.493 27530 27858 W Auth    : 	at dhac.onTransact(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):8)
+12-24 18:53:23.493 27530 27858 W Auth    : 	at android.os.Binder.transact(Binder.java:1084)
+12-24 18:53:23.493 27530 27858 W Auth    : 	at crbx.onTransact(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):235)
+12-24 18:53:23.493 27530 27858 W Auth    : 	at android.os.Binder.execTransactInternal(Binder.java:1226)
+12-24 18:53:23.493 27530 27858 W Auth    : 	at android.os.Binder.execTransact(Binder.java:1163)
+12-24 18:53:23.493 27530 27858 W Auth    : Caused by: btvw: Error requesting token.
+12-24 18:53:23.493 27530 27858 W Auth    : 	at ancx.d(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):220)
+12-24 18:53:23.493 27530 27858 W Auth    : 	at ancx.b(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):47)
+12-24 18:53:23.493 27530 27858 W Auth    : 	... 12 more
+12-24 18:53:23.493 27530 27858 W Auth    : Caused by: java.util.concurrent.TimeoutException: Waited 30 seconds (plus 246760 nanoseconds delay) for isuy@ba3dea9[status=PENDING, info=[inputFuture=[isuy@2537c2e[status=PENDING, info=[inputFuture=[mrq@6f613cf[status=PENDING, info=[tag=[GmsUrlRequestImpl.startWithFuture()]]]], function=[amdg@1e9b15c]]]], function=[ancw@db2bc65]]]
+12-24 18:53:23.493 27530 27858 W Auth    : 	at isuv.v(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):368)
+12-24 18:53:23.493 27530 27858 W Auth    : 	at ancx.d(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):205)
+12-24 18:53:23.493 27530 27858 W Auth    : 	... 13 more
+12-24 18:53:23.494 27530 27858 W Auth    : [RequestTokenManager] Message is Error when calling server using GmsNetworkStack. [CONTEXT service_id=343 ]
+12-24 18:53:23.497 27530 27858 I Auth    : (REDACTED) [GetToken] GetToken failed for app=%s with non recoverable status code: %s 
+12-24 18:53:23.501 27530 27858 W Auth    : [ChimeraGetToken] exception while trying to fetch auth tokens for app=com.google.android.gm, scope=oauth2:https://www.googleapis.com/auth/notifications [CONTEXT service_id=153 ]
+12-24 18:53:23.501 27530 27858 W Auth    : ancp: GetToken failed with status code: NetworkError
+12-24 18:53:23.501 27530 27858 W Auth    : 	at ancu.b(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):325)
+12-24 18:53:23.501 27530 27858 W Auth    : 	at agdh.h(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):1083)
+12-24 18:53:23.501 27530 27858 W Auth    : 	at agdh.dispatchTransaction(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):153)
+12-24 18:53:23.501 27530 27858 W Auth    : 	at crbi.a(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):43)
+12-24 18:53:23.501 27530 27858 W Auth    : 	at adki.onTransact(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):23)
+12-24 18:53:23.501 27530 27858 W Auth    : 	at android.os.Binder.transact(Binder.java:1084)
+12-24 18:53:23.501 27530 27858 W Auth    : 	at dhac.onTransact(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):8)
+12-24 18:53:23.501 27530 27858 W Auth    : 	at android.os.Binder.transact(Binder.java:1084)
+12-24 18:53:23.501 27530 27858 W Auth    : 	at crbx.onTransact(:com.google.android.gms@265031029@26.50.31 (190400-1043742057):235)
+12-24 18:53:23.501 27530 27858 W Auth    : 	at android.os.Binder.execTransactInternal(Binder.java:1226)
+12-24 18:53:23.501 27530 27858 W Auth    : 	at android.os.Binder.execTransact(Binder.java:1163)
+12-24 18:53:23.504 28513  7687 W Auth    : [GoogleAuthUtil] [GoogleAuthUtil] error status:NETWORK_ERROR with method:getTokenWithDetails
+12-24 18:53:23.517 27530  7874 W CCTFlatFileLogStore: Dropped 1 logs for source CHIME due to ExceedLogSourceLogCap
+12-24 18:53:23.525 19953 20066 I streamer_controlled_callback: OnEventReport start
+12-24 18:53:23.525 19953 20066 I streamer_controlled_callback: OnEventReport end
+12-24 18:53:23.526 19953 20066 I streamer_controlled_callback: OnConnectionStateCode start
+12-24 18:53:23.526 19953 20066 I streamer_controlled_callback: OnConnectionStateCode end
+12-24 18:53:23.535 19953 20066 I streamer_controlled_callback: OnRoomState start
+12-24 18:53:23.535 19953 20066 I streamer_controlled_callback: OnRoomState end
+12-24 18:53:23.536 19953 20066 I streamer_controlled_callback: OnConnectionStateCode start
+12-24 18:53:23.536 19953 20066 I streamer_controlled_callback: OnConnectionStateCode end
+12-24 18:53:23.562 19953 20066 I streamer_controlled_callback: OnConnectionStateCode start
+12-24 18:53:23.562 19953 20066 I streamer_controlled_callback: OnConnectionStateCode end
+12-24 18:53:23.599 19953  7943 I streamer_controlled_callback: OnSignalPush start
+12-24 18:53:23.600 19953  7943 I streamer_controlled_callback: OnSignalPush end
+12-24 18:53:23.639  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-24 18:53:23.876 19953 19953 D WM-DelayedWorkTracker: Scheduling work 977b2125-8116-4875-b2ca-aca7122d57ce
+12-24 18:53:23.876 19953 19953 D WM-GreedyScheduler: Starting work for 977b2125-8116-4875-b2ca-aca7122d57ce
+12-24 18:53:23.881 19953 20000 D WM-Processor: e: processing WorkGenerationalId(workSpecId=977b2125-8116-4875-b2ca-aca7122d57ce, generation=202)
+12-24 18:53:23.888 19953 19953 D WM-WorkerWrapper: Starting work for com.remote.provider.event.ClientHearBeatWorker
+12-24 18:53:23.893 19953 19996 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=977b2125-8116-4875-b2ca-aca7122d57ce, tags={ com.remote.provider.event.ClientHearBeatWorker } ]
+12-24 18:53:23.898 19953 19953 D WM-Processor: e 977b2125-8116-4875-b2ca-aca7122d57ce executed; reschedule = false
+12-24 18:53:23.907 19953 19996 D WM-GreedyScheduler: Cancelling work ID 977b2125-8116-4875-b2ca-aca7122d57ce
+12-24 18:53:23.912 19953 19996 D WM-SystemJobScheduler: Scheduling work ID 977b2125-8116-4875-b2ca-aca7122d57ceJob ID 3104
+12-24 18:53:24.008  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:25.224  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:25.898  2816  3246 D WN_S    : onCapabilitiesChanged for 102
+12-24 18:53:25.916 27530  1770 I NearbyMediums: Wifi changed new SSID: [REDACTED]
+12-24 18:53:25.916 27530  1770 I NearbyMediums: WifiLanConnectivityInfo is not changed, skip notify.
+12-24 18:53:25.923 24971 25165 D [ui]NetworkListenerHelper: 5704/onCapabilitiesChanged#网络类型为wifi
+12-24 18:53:25.923 24971 25165 W [ui]NetworkUtil: 5704/getNetworkOperatorName without permission to READ_PHONE_STATE
+12-24 18:53:25.927 27530  4801 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+12-24 18:53:25.938 27530  4801 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+12-24 18:53:26.019  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-24 18:53:26.422 27530  1770 I NearbySharing: Network state changed: NetworkState(isRestricted=false, isOnline=true, isCongested=false, isMetered=false, isWifiConnected=true)
+12-24 18:53:26.641  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:26.802  1455  1455 E PerformanceService: nandswap: open /proc/nandswap_vnd/fn_enable fail
+12-24 18:53:27.801  1455  1455 E PerformanceService: nandswap: open /proc/nandswap_vnd/fn_enable fail
+12-24 18:53:27.853  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:28.374 19953 19968 W etease.uuremot: Suspending all threads took: 15.566ms
+12-24 18:53:28.536  2816  3943 I OplusHansManager : uid=10288, pkg=com.tencent.android.qqdownloader can transition from M to F
+12-24 18:53:28.536  2816  3943 I OplusHansManager : uid=10288, pkg=com.tencent.android.qqdownloader F enter()
+12-24 18:53:28.549  2816  3943 I OplusHansManager : freeze uid: 10288 com.tencent.android.qqdownloader pids: [27259, 25850, 25701] scene: LcdOn
+12-24 18:53:28.570  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-24 18:53:28.571  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-24 18:53:28.578  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOn
+12-24 18:53:28.581  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-24 18:53:28.582  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-24 18:53:28.585  2816  3943 I OplusHansManager : uid=10300, pkg=com.dsh.s1apk can transition from M to F
+12-24 18:53:28.585  2816  3943 I OplusHansManager : uid=10300, pkg=com.dsh.s1apk F enter()
+12-24 18:53:28.589  2816  3943 I OplusHansManager : freeze uid: 10300 com.dsh.s1apk pids: [18684, 18611] scene: LcdOn
+12-24 18:53:28.596  2816  3943 I OplusHansManager : uid=10278, pkg=org.adblockplus.browser can transition from M to F
+12-24 18:53:28.597  2816  3943 I OplusHansManager : uid=10278, pkg=org.adblockplus.browser F enter()
+12-24 18:53:28.603  2816  3943 I OplusHansManager : freeze uid: 10278 org.adblockplus.browser pids: [24686, 24541, 24665, 24757] scene: LcdOn
+12-24 18:53:28.607  2816  3943 I OplusHansManager : uid=10277, pkg=com.taobao.taobao can transition from M to F
+12-24 18:53:28.607  2816  3943 I OplusHansManager : uid=10277, pkg=com.taobao.taobao F enter()
+12-24 18:53:28.613  2816  3943 I OplusHansManager : freeze uid: 10277 com.taobao.taobao pids: [12983, 13066, 12258] scene: LcdOn
+12-24 18:53:28.802  1455  1455 E PerformanceService: nandswap: open /proc/nandswap_vnd/fn_enable fail
+12-24 18:53:29.073  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:29.802  1455  1455 E PerformanceService: nandswap: open /proc/nandswap_vnd/fn_enable fail
+12-24 18:53:29.858  2816  3943 I OplusHansManager : uid=10292, pkg=com.uneed.yuni can transition from M to F
+12-24 18:53:29.859  2816  3943 I OplusHansManager : uid=10292, pkg=com.uneed.yuni F enter()
+12-24 18:53:29.862  2816  3943 I OplusHansManager : freeze uid: 10292 com.uneed.yuni pids: [25629, 30633, 9418] scene: LcdOn
+12-24 18:53:29.864  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music can transition from M to F
+12-24 18:53:29.864  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F enter()
+12-24 18:53:29.865  2816  3943 I OplusHansManager : freeze uid: 10236 com.google.android.apps.youtube.music pids: [18880] scene: LcdOn
+12-24 18:53:29.866  2816  5004 I OplusProxyWakeLock: add uid: 10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})  heled by system to FroceReleaseWakeLock list
+12-24 18:53:29.866  2816  5004 D OplusBrightUtils: ---> setBrightnessNoAnimation false
+12-24 18:53:29.867  2816  3943 I OplusHansManager : uid=10248, pkg=com.netease.uuremote can transition from M to F
+12-24 18:53:29.867  2816  3943 I OplusHansManager : uid=10248, pkg=com.netease.uuremote F enter()
+12-24 18:53:29.867  2816  2874 D OplusDisplayPowerControllerExtImpl: original brightness to dataBase:206 final brightness:206.0 scale:1.0 reason:4 darkLevel:0
+12-24 18:53:29.868  2816  2874 D DisplayPowerController[0]: Animating brightness: target=206.0, rate=25.0, source= 7
+12-24 18:53:29.868  2816  2874 V DisplayPowerController[0]: Brightness [206.0] reason changing to: 'automatic [ auto_adj ]', previous reason: 'automatic'.
+12-24 18:53:29.868  2816  2874 D OplusDisplayPowerControllerFeature: RECORD:onUpdatePowerState policy:3 state:2 brightness:206
+12-24 18:53:29.868  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 206.0
+12-24 18:53:29.869  2816  3943 I OplusHansManager : freeze uid: 10248 com.netease.uuremote pids: [19988, 19953] scene: LcdOn
+12-24 18:53:29.870  2816  3943 I OplusHansManager : uid=10279, pkg=com.google.android.apps.photos can transition from M to F
+12-24 18:53:29.870  2816  3943 I OplusHansManager : uid=10279, pkg=com.google.android.apps.photos F enter()
+12-24 18:53:29.871  2816  3943 I OplusHansManager : freeze uid: 10279 com.google.android.apps.photos pids: [22585] scene: LcdOn
+12-24 18:53:29.872  6835 16858 D IHansComunication: HansComunication::addUid-- 10279
+12-24 18:53:29.872  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10279, pkgCmd = ADD_ONE_UID
+12-24 18:53:29.872  2816  3943 I OplusHansManager : uid=10289, pkg=com.hpplay.happycast can transition from M to F
+12-24 18:53:29.872  2816  3943 I OplusHansManager : uid=10289, pkg=com.hpplay.happycast F enter()
+12-24 18:53:29.874  2816  3943 I OplusHansManager : freeze uid: 10289 com.hpplay.happycast pids: [25181, 24971, 25153] scene: LcdOn
+12-24 18:53:30.286  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:30.553  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10288, type = 0
+12-24 18:53:30.554  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10288, pkgCmd = PKG_CMD_MAX
+12-24 18:53:30.582  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-24 18:53:30.583  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-24 18:53:30.594  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10300, type = 0
+12-24 18:53:30.594  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10300, pkgCmd = PKG_CMD_MAX
+12-24 18:53:30.606  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10278, type = 0
+12-24 18:53:30.606  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10278, pkgCmd = PKG_CMD_MAX
+12-24 18:53:30.615  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10277, type = 0
+12-24 18:53:30.616  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10277, pkgCmd = PKG_CMD_MAX
+12-24 18:53:31.107  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 2816, caller_uid = 1000, target_pid = 8837, target_uid = 10266, pkg_cmd = -1
+12-24 18:53:31.108  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 2816, caller_uid = 1000, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-24 18:53:31.108  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 2816, caller_uid = 1000, target_pid = 11576, target_uid = 10266, pkg_cmd = -1
+12-24 18:53:31.113  2816  3953 I OplusHansManager : unfreeze uid: 10266 com.tencent.mm pids: [11576, 8837] reason: AsyncBinder scene: LcdOn
+12-24 18:53:31.115  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm, transition from Frozen to Middle, reason=AsyncBinder
+12-24 18:53:31.115  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F exit(), reason=AsyncBinder
+12-24 18:53:31.115  2816  5004 D OplusProxyWakeLock: remove uid: 10266 wiht all pids from wakelockUidInfo list
+12-24 18:53:31.116  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 11576 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.117  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 11576 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.703  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:31.785  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-24 18:53:31.803  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-24 18:53:31.810  2816  2860 I OplusHansManager : unfreeze uid: 10236 com.google.android.apps.youtube.music pids: [18880] reason: Broadcast scene: LcdOn
+12-24 18:53:31.811  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music, transition from Frozen to Middle, reason=Broadcast
+12-24 18:53:31.811  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F exit(), reason=Broadcast
+12-24 18:53:31.811  2816  5004 D OplusProxyWakeLock: remove uid: 10236 wiht all pids from wakelockUidInfo list
+12-24 18:53:31.812  2816  5004 D OplusProxyWakeLock: restore uid :10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})
+12-24 18:53:31.812  2816  2860 I OplusHansManager : unfreeze uid: 10278 org.adblockplus.browser pids: [24686, 24541, 24665, 24757] reason: Broadcast scene: LcdOn
+12-24 18:53:31.814  2816  3943 I OplusHansManager : uid=10278, pkg=org.adblockplus.browser, transition from Frozen to Middle, reason=Broadcast
+12-24 18:53:31.814  2816  3943 I OplusHansManager : uid=10278, pkg=org.adblockplus.browser F exit(), reason=Broadcast
+12-24 18:53:31.814  2816  5004 D OplusProxyWakeLock: remove uid: 10278 wiht all pids from wakelockUidInfo list
+12-24 18:53:31.821  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 25850, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.821  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.821  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 25850, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.822  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.822  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 25850, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.822  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.822  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 25850, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.822  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.822  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 25850, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.822  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.822  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 25850, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.822  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.823  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 25850, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.823  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.823  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 25850, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.823  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.823  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 25850, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.823  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.823  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 25850, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.823  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.823  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 25850, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.824  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 27259, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.824  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 0, port = 86870, caller_pid = 25701, caller_uid = 10288, target_pid = 25850, target_uid = 10288, pkg_cmd = -1
+12-24 18:53:31.824  2816  2860 I OplusHansManager : unfreeze uid: 10288 com.tencent.android.qqdownloader pids: [27259, 25850, 25701] reason: Broadcast scene: LcdOn
+12-24 18:53:31.826  2816  3943 I OplusHansManager : uid=10288, pkg=com.tencent.android.qqdownloader, transition from Frozen to Middle, reason=Broadcast
+12-24 18:53:31.826  2816  3943 I OplusHansManager : uid=10288, pkg=com.tencent.android.qqdownloader F exit(), reason=Broadcast
+12-24 18:53:31.826  2816  5004 D OplusProxyWakeLock: remove uid: 10288 wiht all pids from wakelockUidInfo list
+12-24 18:53:31.826  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25850 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.828 25850 25850 I Choreographer: Skipped 295 frames!  The application may be doing too much work on its main thread.
+12-24 18:53:31.830 12258 12258 I Choreographer: Skipped 289 frames!  The application may be doing too much work on its main thread.
+12-24 18:53:31.832  2816  2860 I OplusHansManager : unfreeze uid: 10277 com.taobao.taobao pids: [12983, 13066, 12258] reason: Broadcast scene: LcdOn
+12-24 18:53:31.834  2816  3943 I OplusHansManager : uid=10277, pkg=com.taobao.taobao, transition from Frozen to Middle, reason=Broadcast
+12-24 18:53:31.834  2816  3943 I OplusHansManager : uid=10277, pkg=com.taobao.taobao F exit(), reason=Broadcast
+12-24 18:53:31.834  2816  5004 D OplusProxyWakeLock: remove uid: 10277 wiht all pids from wakelockUidInfo list
+12-24 18:53:31.837  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.838  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25850 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.838  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.839  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25850 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.839  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.845  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25850 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.846  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.846  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25850 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.847  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.847  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25850 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.848  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.848  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25850 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.848  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.849  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25850 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.849  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.850  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25850 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.850  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.850  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25850 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.851  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.851  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25850 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.852  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 27259 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.852  2816  3953 I OplusHansManager : forceUnfreezeByPid pid= 25850 reason= unfreezeForKernel: AsyncBinder
+12-24 18:53:31.863  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10292, type = 0
+12-24 18:53:31.864  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10292, pkgCmd = PKG_CMD_MAX
+12-24 18:53:31.867  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10236, type = 0
+12-24 18:53:31.867  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10236, pkgCmd = PKG_CMD_MAX
+12-24 18:53:31.869  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10248, type = 0
+12-24 18:53:31.870  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10248, pkgCmd = PKG_CMD_MAX
+12-24 18:53:31.871  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10279, type = 0
+12-24 18:53:31.871  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10279, pkgCmd = PKG_CMD_MAX
+12-24 18:53:31.876  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10289, type = 0
+12-24 18:53:31.876  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10289, pkgCmd = PKG_CMD_MAX
+12-24 18:53:32.818   758   865 I PlayCommon: [7093] Preparing logs for uploading
+12-24 18:53:32.822   758   865 I PlayCommon: [7093] Connecting to server for timestamp: https://play.googleapis.com/play/log/timestamp
+12-24 18:53:32.918  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:33.599   853  7948 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
+12-24 18:53:34.132  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:34.629  1870  1938 D SwtpMonitorThread: read swtp_status_buf: 0
+12-24 18:53:35.348  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:35.999  3876  4555 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 30 up
+12-24 18:53:36.766  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:37.605 27530 27530 W ThreadPoolForeg: type=1400 audit(0.0:109532): avc: denied { write } for name="traced_producer" dev="tmpfs" ino=37945 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+12-24 18:53:37.979  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:38.192  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-24 18:53:38.206  4241  5987 E Battery : a: getAISleepDuration: predictResult is null.
+12-24 18:53:38.803  1455  1455 E PerformanceService: nandswap: open /proc/nandswap_vnd/fn_enable fail
+12-24 18:53:39.196  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:39.967  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-24 18:53:40.409  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:41.132  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm can transition from M to F
+12-24 18:53:41.132  2816  3943 I OplusHansManager : uid=10266, pkg=com.tencent.mm F enter()
+12-24 18:53:41.139  2816  3943 I OplusHansManager : freeze uid: 10266 com.tencent.mm pids: [11576, 8837] scene: LcdOn
+12-24 18:53:41.143  6835 16858 D IHansComunication: HansComunication::addUid-- 10266
+12-24 18:53:41.143  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = PKG, targetUid = 10266, pkgCmd = ADD_ONE_UID
+12-24 18:53:41.624  2816  3126 D SensorServiceImpl: FusionLight processRawLux, stop to shot
+12-24 18:53:41.628  2816  3126 D SensorServiceImpl: ShotOnce, after outEvent->light = 63.216988, comp_lux = 2.254277, RGB(27.000000,27.000000,29.000000), C = 25.000000, threshold = 1000, mBrightLevel = 206
+12-24 18:53:41.818  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music can transition from M to F
+12-24 18:53:41.819  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F enter()
+12-24 18:53:41.823  2816  3943 I OplusHansManager : freeze uid: 10236 com.google.android.apps.youtube.music pids: [18880] scene: LcdOn
+12-24 18:53:41.828  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:41.829  2816  5004 I OplusProxyWakeLock: add uid: 10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})  heled by system to FroceReleaseWakeLock list
+12-24 18:53:41.830  2816  5004 D OplusBrightUtils: ---> setBrightnessNoAnimation false
+12-24 18:53:41.836  2816  2874 D OplusDisplayPowerControllerExtImpl: original brightness to dataBase:206 final brightness:206.0 scale:1.0 reason:4 darkLevel:0
+12-24 18:53:41.836  2816  2874 D DisplayPowerController[0]: Animating brightness: target=206.0, rate=25.0, source= 7
+12-24 18:53:41.837  2816  2874 V DisplayPowerController[0]: Brightness [206.0] reason changing to: 'automatic [ auto_adj ]', previous reason: 'automatic'.
+12-24 18:53:41.837  2816  2874 D OplusDisplayPowerControllerFeature: RECORD:onUpdatePowerState policy:3 state:2 brightness:206
+12-24 18:53:41.837  2816  2874 D VRR [OPlusRefreshRateService]: notifyBrightnessChange brightness: 206.0
+12-24 18:53:41.838  2816  3943 I OplusHansManager : uid=10278, pkg=org.adblockplus.browser can transition from M to F
+12-24 18:53:41.838  2816  3943 I OplusHansManager : uid=10278, pkg=org.adblockplus.browser F enter()
+12-24 18:53:41.845  2816  3943 I OplusHansManager : freeze uid: 10278 org.adblockplus.browser pids: [24686, 24541, 24665, 24757] scene: LcdOn
+12-24 18:53:41.849  2816  3943 I OplusHansManager : uid=10288, pkg=com.tencent.android.qqdownloader can transition from M to F
+12-24 18:53:41.849  2816  3943 I OplusHansManager : uid=10288, pkg=com.tencent.android.qqdownloader F enter()
+12-24 18:53:41.854  2816  3943 I OplusHansManager : freeze uid: 10288 com.tencent.android.qqdownloader pids: [27259, 25850, 25701] scene: LcdOn
+12-24 18:53:41.856  2816  3943 I OplusHansManager : uid=10277, pkg=com.taobao.taobao can transition from M to F
+12-24 18:53:41.857  2816  3943 I OplusHansManager : uid=10277, pkg=com.taobao.taobao F enter()
+12-24 18:53:41.860  2816  3943 I OplusHansManager : freeze uid: 10277 com.taobao.taobao pids: [12983, 13066, 12258] scene: LcdOn
+12-24 18:53:43.041  2816  2874 D OplusFeatureBrightnessBarController: mDarkLevel: 0
+12-24 18:53:43.145  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10266, type = 0
+12-24 18:53:43.146  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10266, pkgCmd = PKG_CMD_MAX
+12-24 18:53:43.830  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10236, type = 0
+12-24 18:53:43.830  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10236, pkgCmd = PKG_CMD_MAX
+12-24 18:53:43.832  6835  6849 E IHansComunication: HANS printMessageBody: RCVed message body: type = 2, port = 86870, caller_pid = -1, caller_uid = 1000, target_pid = 18880, target_uid = 10236, pkg_cmd = -1
+12-24 18:53:43.837  2816  3953 I OplusHansManager : unfreeze uid: 10236 com.google.android.apps.youtube.music pids: [18880] reason: TransBinder scene: LcdOn
+12-24 18:53:43.839  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music, transition from Frozen to Middle, reason=TransBinder
+12-24 18:53:43.839  2816  3943 I OplusHansManager : uid=10236, pkg=com.google.android.apps.youtube.music F exit(), reason=TransBinder
+12-24 18:53:43.840  2816  5004 D OplusProxyWakeLock: remove uid: 10236 wiht all pids from wakelockUidInfo list
+12-24 18:53:43.840  2816  5004 D OplusProxyWakeLock: restore uid :10236 wakelock: PARTIAL_WAKE_LOCK              '*job*' (uid=1000 pid=2816 ws=WorkSource{10236})
+12-24 18:53:43.847  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10278, type = 0
+12-24 18:53:43.848  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10278, pkgCmd = PKG_CMD_MAX
+12-24 18:53:43.856  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10288, type = 0
+12-24 18:53:43.856  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10288, pkgCmd = PKG_CMD_MAX
+12-24 18:53:43.862  6835 16858 D IHansComunication: HansComunication::configCheckedUid-- 10277, type = 0
+12-24 18:53:43.862  6835 16858 D IHansComunication: HANS sendMessageToKernel: threadId = 484972674224, netLinkSetup = 1, type = FROZEN_TRANS, targetUid = 10277, pkgCmd = PKG_CMD_MAX
+12-24 18:53:43.949  1429  1429 D vendor.oplus.hardware.charger@1.0-service: wireless adapter power -2147483648
+12-24 18:53:43.979 28785 28785 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '400''

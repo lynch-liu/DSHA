@@ -86,7 +86,19 @@ class MainActivity : Activity() {
             settings.domStorageEnabled = true
         }
         root.addView(status)
-        root.addView(webView)
+        // t77 根因（12-24 19:04 真机 dumpsys 实证）：无 LayoutParams 的 addView 让 LinearLayout
+        // 默认 WRAP_CONTENT×WRAP_CONTENT，WebView 对 wrap_content 高度测得 0 →
+        // `WebView{... 0,86-1440,86}`（h=0），SPA 实际在跑但一个像素不画 = 黑屏。
+        // 637cbe8（M1-ACCEPT）用 addContentView(MATCH_PARENT, MATCH_PARENT) 时正常显示，
+        // ea207cb(t32) 改成 LinearLayout 时丢了参数。修复：宽度满幅、高度 weight=1 吃掉剩余空间。
+        root.addView(
+            webView,
+            android.widget.LinearLayout.LayoutParams(
+                android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                0,
+                1f,
+            ),
+        )
         setContentView(root)
         // t33：dev/local 构建口径开启 WebView CDP 调试（真机验证 plugin bundle 加载）。
         WebView.setWebContentsDebuggingEnabled(true)
