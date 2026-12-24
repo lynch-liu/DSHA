@@ -287,6 +287,8 @@ App 冷启
 | **D-4** minSdk | **最低支持 Android 12，即 API 31** | APK 的 `minSdk = 31`；兼容矩阵以 Android 12–16（API 31–36）为目标档；Android 11 及以下不再支持。构建机尚未创建 Gradle 工程，`android/app/build.gradle.kts` 的 `defaultConfig.minSdk = 31` 是落地要求，当前未写入代码。 | 不代表 Android 12–16 已真机验证；不规定所有设备都必须有 Chromium 120+；首发 ABI 范围已由用户拍板（U-1：双 ABI 同进首发，2026-12-23），安装后磁盘口径见 U-3。 |
 | **D-3** 引擎交付 | **首发引擎包含在 APK 内**（出厂内嵌 `engine.zip` 于 APK `assets`，首次启动校验后解压到 `files/engine/<sha16>/` 再拉起） | 只覆盖首发/随 APK 出厂的引擎；M3 的引擎 OTA 双通道不变。**本阶段不实现"首启下载引擎"分支**，该备选仅作为历史方案保留在 D-3 简报中。 | 当前只有脚本草案（`engine/build-engine.sh`，T102-PREP）与文档口径；正式出厂包、嵌入 APK、首次装载与校验均未实现、未实测；具体 assets 路径/压缩容器由 T102/T103 落地时确认。 |
 | **D-8** 命名与目标复核 | **项目名与 App 名统一为 DSHA**（「DSHA」「DSHA」作为项目名弃用）；三条目标复核登记：插件/皮肤可安装（既有 G5）、**Shizuku+无障碍授权后进行手机操作（新增能力项）**、**后台运行/定时任务唤醒 app 照常跑（S-5 保活，OnePlus OxygenOS 纳入实测范围）** | 全部当前面向文档；App 包名建议 `com.dsha.app`（提请 M1 壳层开工时定）；引擎 profile 名 `DSHA` 是技术标识符，**不随项目名改名** | 用户 2026-12-23 19:53 直接指示（原话见 [`docs/decisions/D-8-naming-and-goals.md`](decisions/D-8-naming-and-goals.md) §1）；Shizuku 集成方式、无障碍服务形态**无技术方案**（留 M1+ 规划）；S-5 保活未实测 |
+| **D-4 追认**（2026-12-24 19:35，用户）兼容性下限 | **维持最低 Android 12 / API 31，不上抬不下探**；并写死一条此前未明写的硬约束：高 API 能力**不得**靠抬 `minSdk` 实现，必须运行时门控 + 优雅降级（当前唯一条目 = FR-CAP-4 后台屏 `:406`） | 只补「门控而非抬 minSdk」这一面；`:106`/`:287`/`:203`/`:639`/`:676` 与 RUNBOOK `:4`、M1-readiness `:245` 原口径不变 | 不代表 Android 12–16 已真机验证；不代表已具备 Android 14 设备；登记见 [`docs/decisions/D-10-compat-floor-and-m2-revision.md`](decisions/D-10-compat-floor-and-m2-revision.md) ① |
+| **D-10** M2 里程碑定义修订 | **M2 拆为 M2a / M2b**：**M2a 载荷与工具面真实化**（组合层 execHosts、14 项设备工具从桩转真、保活与体检、FR-CAP-5 工作目录、内存红线治理）出口 **alpha-2**；**M2b Shizuku/ADB 增强 + 后台屏**（FR-SHK-1..5、FR-CAP-4）出口 **beta-1** | 只改排期语义与 FR 归属（§11 `:649` 已拆两行、`:406`/`:407`、DoD `:665`/`:666` 已加注）；FR 编号、优先级、判据实质不变 | **仅文档口径，未开工**（用户：「做完之后先别急着开工，等我指示」）；登记见 [`docs/decisions/D-10-compat-floor-and-m2-revision.md`](decisions/D-10-compat-floor-and-m2-revision.md) |
 
 **两个不同的版本参数（不得混写）**
 
@@ -403,8 +405,8 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 | FR-CAP-1 | 上述工具在 dsh 里按 `--profile DSHA` 正常注册、可被模型调用，结果回到 WebUI 的工具卡片（用 dsh 官方 `ui-tool`/`action-cards` 平面，不再自绘） | P0 | `capability/list` 单测 + 真机跑通 files/screen/system/notifications 各 2 个工具 |
 | FR-CAP-2 | 缺权限时桥返回 `permission_missing`，`android-host` 插件把它转成 Web 可见的授权卡（含"去开启"，点击跳原生页 `/android/host/grant#<id>`） | P0 | 授权完成后自动重试原调用 |
 | FR-CAP-3 | 超时与取消语义照搬 §3.1：`timeoutMs` 单源、App 提前 5s 应答、`capability/cancel`、动手前 re-check、引擎丢失全量取消 | P0 | 与 DSH-Android 相同的取消测试用例通过（陈旧坐标不点击、短信不重发） |
-| FR-CAP-4 | 后台屏（虚拟屏）：Android 14+ 且有 shell 身份时 `app_launch` 自动建后台屏（"它操作，我照常用手机"）；失败把原因带回（`lastDisplayError`） | P1 | 开启后 Agent 操作期间前台不被抢占 |
-| FR-CAP-5 | 工作目录：会话可选 `home` 子目录或外部存储/SD 卡路径（树 URI → 真实路径），每次 prompt 前校验权限/存在性 | P1 | 无权限时卡片引导，用户选择不丢失（不被 dsh 静默回落 HOME） |
+| FR-CAP-4 | 后台屏（虚拟屏）：Android 14+ 且有 shell 身份时 `app_launch` 自动建后台屏（"它操作，我照常用手机"）；失败把原因带回（`lastDisplayError`） | P1 | 开启后 Agent 操作期间前台不被抢占。**归 M2b（D-10）**；Android 14+ 是**运行时门控**，API 31–33 上须给出 `lastDisplayError` 并以非虚拟屏路径继续，不得靠抬 minSdk 规避（D-4 追认 2026-12-24） |
+| FR-CAP-5 | 工作目录：会话可选 `home` 子目录或外部存储/SD 卡路径（树 URI → 真实路径），每次 prompt 前校验权限/存在性 | P1 | 无权限时卡片引导，用户选择不丢失（不被 dsh 静默回落 HOME）。**归 M2a（D-10）**：t66 已于 2026-12-24 19:13 真机 UI 端到端 PASS（`spike/evidence/T66-PICKER/`），余 android `home`/`documentDir` 分支 = t78 |
 | FR-CAP-6 | 只给用户看的卡片（`ToolResult.card`）由 `android-host` 转成 dsh 前端自定义 tool renderer，或退化为纯文本 | P1 | 不进入发给模型的结果、不改变计费 |
 | FR-CAP-7 | **Shizuku + 无障碍授权后进行手机操作**（桌面端 cua/computer-use 的安卓等价能力，**新增能力项**，D-8 目标复核登记）：在 Shizuku（shell 身份）与无障碍授权就绪后，Agent 可执行手机级操作（读屏/点按/输入等），等价于桌面端 cua 的安卓形态 | P1 | 需规划 spike（新增）+ M1+ 里程碑落点；集成方式（Shizuku 集成路径、无障碍服务形态）留 M1+ 规划；依赖真机实测 |
 
@@ -646,7 +648,9 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 |---|---|---|
 | **M0 可行性 Spike（1–2 周）** | 真机上：`:engine` 起 **0.3.0-rc.4 的 profile `DSHA`** → WebView 加载 → 能对话；同批启动 **libnode ≥24.22.3 产物线** | S-1…S-6 有实测结论、风险表更新、AD/Q 决策定稿。**注（2026-12-23）**：minSdk 不再等 S-1，已由用户 D-4 定为 31；S-1 尚未判定，且 arm64 真机（R4）仍缺；不以决策已定冒充 Spike 已通过 |
 | **M1 最小可用内核（4–5 周）** | **自建 libnode 预编译产物（Node ≥24.22.3，dsh 0.3 硬要求）** + profile `DSHA`（0.3.0-rc.4 基线，重锚补丁 04/05/13、弃用 SDK 通道相关补丁）+ 能力桥 + 权限页 + 引擎生命周期 + 引导 + 崩溃恢复 | alpha 内部包，10 条主流程通过 |
-| **M2 Shizuku/ADB 增强 + 后台屏（2–3 周）** | FR-SHK 全量、FR-CAP-4/5、保活与体检 | beta-1，能力对齐 DSH-Android |
+| **M2a 载荷与工具面真实化（2–3 周）** | 组合层补 execHosts 提供端 + 14 项设备工具从桩转真 + 保活/重启策略与体检页 + FR-CAP-5 工作目录端到端 + 壳侧 `files/dsh-home` 增量同步 + 息屏/锁屏冷启 + 内存红线治理（D-9 ①） | **alpha-2**：现有 Android 12（API 31）真机上工具面经 RPC 实测可调、息屏后可自恢复、工作目录端到端可用；**无 Shizuku 依赖、无新硬件依赖，可立即开工** |
+| **M2b Shizuku/ADB 增强 + 后台屏（2–3 周）** | FR-SHK-1..5 全量、FR-CAP-4（Android 14+ 运行时门控，API 31–33 走 `lastDisplayError` 降级，**不抬 minSdk**——D-4 追认） | **beta-1**，能力对齐 DSH-Android 的 shell 侧部分；**进入条件**：Android 14+ 机型 + 16KB page 机型（RD-12）+ DoD `:676` 真机矩阵台数 |
+| *（D-10 注，2026-12-24）* | 原单行「**M2 Shizuku/ADB 增强 + 后台屏**｜FR-SHK 全量、FR-CAP-4/5、保活与体检」按用户拍板拆为上方两行：**FR-CAP-5、保活、体检归 M2a**；**FR-SHK 全量与 FR-CAP-4 归 M2b**；beta-1 档位定义不变，只是推迟到有 shell 身份与 Android 14+ 机型的阶段 | 登记 [`docs/decisions/D-10-compat-floor-and-m2-revision.md`](decisions/D-10-compat-floor-and-m2-revision.md)；本轮只改口径，未开工 |
 | **M3 引擎升级（2–3 周）** | §7 全量（含回滚、探针、多源、签名） | beta-2，升级演练 20 次全绿 |
 | **M4 入口/自动化/打磨（2–3 周）** | FR-AUTO、FR-ENTRY、i18n、无障碍、性能达标 | RC，公开测试（100 人） |
 | **M5 发布（1 周）** | 三签名发布 + 引擎清单 + 文档 | v1.0 GA |
@@ -663,7 +667,7 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 - [ ] 对话 / 轨迹 / 审批 / 提问 / 停止 / 插话在 WebUI 中可用；权限模式（仅可查看 / 询问 / 完全访问）行为与上游一致且 `dangerous` 设备工具总要确认
 - [ ] 14 项权限页 1:1 对齐；授权后自动重试；「去系统设置」路径正确；体检页在 4 个主流 ROM 上给出可执行修复
 - [ ] Shizuku 一键安装 + 开机启动引导；自连 ADB 配对一次成功；两条 shell 通道结果标注 `via …`
-- [ ] 后台屏（Android 14+）：Agent 操作时前台不被占用；失败原因可见
+- [ ] 后台屏（Android 14+）：Agent 操作时前台不被占用；失败原因可见。**属 M2b（D-10）**；Android 14+ 机型是 M2b 进入条件，**不是全项目门槛**——在 API 31–33 设备上本条的预期结果是「降级原因可见」而非判失败（D-4 追认）
 - [ ] 装一个 Web-only 插件（皮肤市场）→ 安装成功，其面板出现在 **dsh 原生设置页**，保存生效
 - [ ] 引擎升级：正常链路 + 校验失败 + 探针失败自动回滚 + 回滚到上一版 + 本地导入，5 条用例全绿
 - [ ] 自动化：定时/通知/充电/区域四类各 1 条规则 24h 内准点（±1min）跑通；漏跑有可见原因

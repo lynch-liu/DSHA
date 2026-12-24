@@ -1,7 +1,8 @@
 # DSHA 任务看板（KANBAN）
 
-> 更新时间：2026-12-24 19:15 · 维护人：lead · 多 agent 并行开发唯一事实源
+> 更新时间：2026-12-24 19:40 · 维护人：lead · 多 agent 并行开发唯一事实源
 > 设备：d25353bb（**真机** OnePlus 7T Pro / HD1913 / Android 12 / API 31 / qcom arm64；v27 及以前误记「arm64 模拟器」，历史 S-2-EMU 证据另属 `emulator-5556`）· 引擎端口 `--port 0` 每次轮换 · 当前 APK `repo/android/build/shell-t77.apk`（213,177,401 B · sha256 `1AB94EC28261B02F…`）· payload sha `1cae666db2211afb`（设备解包目录 `files/engine-1cae666db2211afb`）
+> v30：**用户 19:35 两项拍板已落档**——① **D-4 追认**：兼容性下限维持 **Android 12 / API 31**，并新增硬约束「高 API 能力不得靠抬 minSdk，必须运行时门控 + 优雅降级」（FR-CAP-4 是项目内唯一条目，PRD `:406`/DoD 已加注）；② **D-10：M2 定义修订**，PRD §11 原 M2 单行拆为 **M2a 载荷与工具面真实化**（组合层 execHosts + 14 工具从桩转真 + 保活与体检 + FR-CAP-5 + t73/t74/t75/t78 + 内存治理；出口 **alpha-2**；现有 API 31 真机即可全验，**无新硬件依赖**）与 **M2b Shizuku/ADB 增强 + 后台屏**（FR-SHK-1..5 + FR-CAP-4；出口 **beta-1**；Android 14+ 与多厂矩阵是它的进入条件）。登记 `docs/decisions/D-10-compat-floor-and-m2-revision.md`、出口盘点新增 §0.5 逐项归属（**达成计数不变：M2a 0 达成/2 部分，M2b 0 达成**）。**本轮只改文档口径，未开工——开工时点等用户指示。**
 > v29：**t66 改判 PASS（真机 UI 端到端，19:13）**——黑屏真因不是 t63 bridge / t64 CSP，而是 `MainActivity.kt:88-89` 缺 LayoutParams 使 WebView 高 0（`ea207cb` t32 引入的回归）；修复出包 `shell-t77.apk` 后首屏真渲染（nearBlack 3.0%、WebView `0,86-1440,2731`），点「添加工作区」→ browse 列表 → 进子目录 → 打开 → 芯片变「WeiXin」、composer 可见。新增 **t78**（picker 默认 home 解析 `/data` → EACCES，已有像素证据）；§四 加入「像素面验收口径」硬要求。
 > v28：**M2 出口盘点落仓 `docs/M2-exit-review.md`**——按 PRD §11 L649 逐条判 → **M2 ❌ 未满足**（FR-SHK-1…5 与 FR-CAP-4 代码级 0 命中，保活 ◐、体检 ❌，beta-1 与「能力对齐 DSH-Android」不成立：14 条工具在 `CapabilityHub.kt:91-100` 仍是 dev stub）；本轮 t69/t71/t72 属 **M1** 连接层，不折算 M2
 > v27：t71 探针定位 + t72 冒烟 → **t69 判 PASS**（口径修正：`/api` 是 POST-only RPC 通道，GET 404 为设计行为）
@@ -31,7 +32,7 @@
 ## 二、接下来的开发计划
 
 ```
-M1 收尾（已闭）        M2 并行面
+M1 收尾（已闭）        M2a 并行面（D-10 拆分后）
 ├─ t64 ✅ CSP 引号修复  ├─ t69 ✅ 连接层验收（t72 修正口径 PASS）
 ├─ t65 ✅ 连接层诊断    ├─ t66 ✅ 选择器 E2E（t77 修复后 PASS）
 ├─ t67 ✅ opaque-origin ├─ t71 ✅ 引擎内探针定位（口径工具）
@@ -40,7 +41,8 @@ M1 收尾（已闭）        M2 并行面
                        ├─ t76 组合补 execHosts 提供端（新）
                        ├─ t77 ✅ 壳层 WebView 0 高度（已修）
                        ├─ t78 picker 默认 home 解析 /data（新）
-                       └─ M2 特性（FR-SHK / 后台屏 / 保活体检…）
+                       ├─ M2a 工具面真实化+保活体检（D-10）
+                       └─ M2b FR-SHK + 后台屏（需 Android 14+）
 ```
 
 关键判断更新（t71 推翻 t65 的载荷级归因）：换 T101/T102 完整组合载荷后，引擎内探针实证 api 纤维**全部 ACTIVE**（`typert-loader` #60、`TypertGatewayService` #61/#211/#212、`WebServer` #85、`registerWebCarrier` #111、`RemoteAccessService` #121/#144，零 FAILED），主机与设备同构；t65/t69 看到的 404 出自探测方法本身——用 GET 打 POST-only 通道。⇒ 载荷层无需修补，M2 连接面已打开。t65 的格式结论（扁平 id-addressed 条目）仍有效。
@@ -71,7 +73,7 @@ M1 收尾（已闭）        M2 并行面
 - **t19 证据口径**：S-1 的 API 200 全部来自 host 引擎（开发桥）；设备引擎 API 面自 t72 起为**已验证区**（G1/G2 转 ✅，同端口同 token 口径下 POST `ok:true`）
 - **`/api` 探测口径（t71）**：`/api` 是 POST-only RPC 通道（`node_modules/@deepseek-ai/dsh-client-connection/lib/types/rpc-host.js:169-176`），GET 一律 404 且属设计行为。任何连接层验收必须 `GET /?token=` 取 `set-cookie` → `POST /api/<method>`；**GET 404 可留作回归标记，但不得作为挂载缺失的证据**
 - **组合层缺 `execHosts` 提供端（t71 → t76）**：稳态 345 ACTIVE / 19 PENDING，其中 17 条 `MISSING=[execHosts]`（`tool-fs`、`tool-fs-search`、`skill-filesystem`、`agent-instructions`、`LocalFileReferenceService`）+ `scope` #270 `MISSING=[pluginMarket]`。**主机跑同一 `dsh-mobile` profile 得到同一批纤维名** ⇒ 载荷组合缺口，非 Android 专属。`execHosts` 的 API 目录项在 `@deepseek-ai/dsh-cordis-host-runner/lib/api-catalog.js:3241`，而组合里无 `cordis-host-runner` 行（`repo/files/` 与内层 patch 均无）⇒ 装载端缺件。影响 t66 目录列举与一切文件/搜索类验收
-- **里程碑口径撞车（三个「M2」）**：本板「M2 并行面」= 连接层收口批次（t64–t76）；PRD §11 L649 的 M2 = Shizuku/ADB + 后台屏（判定见 `docs/M2-exit-review.md`，❌ 未满足）；根看板 v22「M2 四卡全收（t34/t35/t36/t37）」是卡号批次。行文须指名
+- **里程碑口径撞车（三个「M2」）→ 已按 D-10 修订（v30）**：PRD §11 的 M2 行已拆 **M2a（载荷与工具面真实化，出口 alpha-2）/ M2b（Shizuku/ADB + 后台屏，出口 beta-1）**，本板的连接层与工具面条目归 M2a，撞车消除；`docs/decisions/D-10-compat-floor-and-m2-revision.md` 为正式登记。原句：- **里程碑口径撞车（三个「M2」）**：本板「M2 并行面」= 连接层收口批次（t64–t76）；PRD §11 L649 的 M2 = Shizuku/ADB + 后台屏（判定见 `docs/M2-exit-review.md`，❌ 未满足）；根看板 v22「M2 四卡全收（t34/t35/t36/t37）」是卡号批次。行文须指名
 - **载荷 patch 双层**：bundle 层实际生效的是 `node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml`（staging 内层比 `repo/files/bundles/dsh-mobile/` 权威副本旧 590 B：sha 前 16 位 `2154D0252450CD3E` vs `43216AE6D24210E1`）；改 patch 要认准内层，且 build.ps1 出包时先删后拷 `repo/files/dsh-home/profiles/dsh-mobile/` 覆盖 staging 同名文件（故设备看到真名 `dsh-profile-dsh-mobile`，staging 里的 `DSHA` 脏值是 D-8 改名脚本改构建产物留下的）
 - **引擎可见性（t65 §5.2 已闭）**：引擎 stdout/stderr 经 t70 的 ControlChannel tee 落 `files/dsh-home/engine-stdout.log`；引擎内部激活态由 t71 探针件（cordis 插件 `@dsh-android/probe-t71`）写 `files/dsh-home/engine-probe.log`，`--dump-config` 在主机同树可复现
 - **复跑口径**：t19 的 run-capture.ps1 出包后 HostUrl 换设备内 `:engine` 端口即闭合 APK 形态判定（已记入 t10 集成验收）
