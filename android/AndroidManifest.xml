@@ -14,6 +14,14 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <!-- T110/T112：安装/就绪通知通道（API 33+ 运行时申请，dev 冒烟走 notification manager 直发） -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- T109 权限页运行时申请项（PRD §6.5；逐项请求/结果冒烟口径） -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
 
     <application
         android:label="DSH Shell"
@@ -33,6 +41,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- T109 权限页（PRD §6.5；exported=true：dev 冒烟 adb am start 可达，
+             逐项请求/结果机器可采口径；FR-PERM-5 深链入口 M1 后接 T105/T108） -->
+        <activity
+            android:name=".PermissionActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
 
         <!-- T103 引擎服务：前台服务独占 :engine，进程内托管 libnode（dlopen + node::Start 守护线程） -->
         <service

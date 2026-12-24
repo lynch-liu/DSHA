@@ -1,0 +1,114 @@
+﻿[
+    {
+        "Item":  "notifications",
+        "First":  "permanently-denied (POST_NOTIFICATIONS)",
+        "TickState":  "idle",
+        "States":  "permanently-deniedx8,auto-requestx8,runtimex8",
+        "Ticks":  8,
+        "File":  "C:\\LOCAL\\DSHA\\repo\\android\\evidence\\t36\\items\\notifications.log"
+    },
+    {
+        "Item":  "battery",
+        "First":  "auto-request on load",
+        "TickState":  "idle",
+        "States":  "auto-requestx8,opened-settingsx8",
+        "Ticks":  8,
+        "File":  "C:\\LOCAL\\DSHA\\repo\\android\\evidence\\t36\\items\\battery.log"
+    },
+    {
+        "Item":  "files",
+        "First":  "auto-request on load",
+        "TickState":  "idle",
+        "States":  "auto-requestx1,opened-settingsx1",
+        "Ticks":  2,
+        "File":  "C:\\LOCAL\\DSHA\\repo\\android\\evidence\\t36\\items\\files.log"
+    },
+    {
+        "Item":  "accessibility",
+        "First":  "auto-request on load",
+        "TickState":  "idle",
+        "States":  "auto-requestx1,opened-settingsx1",
+        "Ticks":  1,
+        "File":  "C:\\LOCAL\\DSHA\\repo\\android\\evidence\\t36\\items\\accessibility.log"
+    },
+    {
+        "Item":  "notif_access",
+        "First":  "auto-request on load",
+        "TickState":  "idle",
+        "States":  "auto-requestx1,opened-settingsx1",
+        "Ticks":  1,
+        "File":  "C:\\LOCAL\\DSHA\\repo\\android\\evidence\\t36\\items\\notif_access.log"
+    },
+    {
+        "Item":  "exact_alarm",
+        "First":  "auto-request on load",
+        "TickState":  "idle",
+        "States":  "auto-requestx1,opened-settingsx1",
+        "Ticks":  1,
+        "File":  "C:\\LOCAL\\DSHA\\repo\\android\\evidence\\t36\\items\\exact_alarm.log"
+    },
+    {
+        "Item":  "dnd",
+        "First":  "granted",
+        "TickState":  "granted",
+        "States":  "grantedx8,auto-requestx8,runtimex8",
+        "Ticks":  8,
+        "File":  "C:\\LOCAL\\DSHA\\repo\\android\\evidence\\t36\\items\\dnd.log"
+    },
+    {
+        "Item":  "write_settings",
+        "First":  "permanently-denied (WRITE_SETTINGS)",
+        "TickState":  "idle",
+        "States":  "permanently-deniedx8,auto-requestx8,runtimex8",
+        "Ticks":  8,
+        "File":  "C:\\LOCAL\\DSHA\\repo\\android\\evidence\\t36\\items\\write_settings.log"
+    },
+    {
+        "Item":  "location",
+        "First":  "auto-request on load",
+        "TickState":  "idle",
+        "States":  "auto-requestx1,runtimex1",
+        "Ticks":  2,
+        "File":  "C:\\LOCAL\\DSHA\\repo\\android\\evidence\\t36\\items\\location.log"
+    },
+    {
+        "Item":  "bg_location",
+        "First":  "denied (ACCESS_BACKGROUND_LOCATION)",
+        "TickState":  "idle",
+        "States":  "deniedx8,auto-requestx8,runtimex8",
+        "Ticks":  8,
+        "File":  "C:\\LOCAL\\DSHA\\repo\\android\\evidence\\t36\\items\\bg_location.log"
+    },
+    {
+        "Item":  "bluetooth",
+        "First":  "auto-request on load",
+        "TickState":  "granted",
+        "States":  "auto-requestx6,runtimex7,grantedx5",
+        "Ticks":  7,
+        "File":  "C:\\LOCAL\\DSHA\\repo\\android\\evidence\\t36\\items\\bluetooth.log"
+    },
+    {
+        "Item":  "comms",
+        "First":  "auto-request on load",
+        "TickState":  "granted",
+        "States":  "auto-requestx5,runtimex5,grantedx4",
+        "Ticks":  6,
+        "File":  "C:\\LOCAL\\DSHA\\repo\\android\\evidence\\t36\\items\\comms.log"
+    },
+    {
+        "Item":  "termux",
+        "First":  "auto-request on load",
+        "TickState":  "idle",
+        "States":  "auto-requestx1,opened-settingsx1",
+        "Ticks":  2,
+        "File":  "C:\\LOCAL\\DSHA\\repo\\android\\evidence\\t36\\items\\termux.log"
+    },
+    {
+        "Item":  "overlay",
+        "First":  "auto-request on load",
+        "TickState":  "idle",
+        "States":  "auto-requestx1,opened-settingsx1",
+        "Ticks":  1,
+        "File":  "C:\\LOCAL\\DSHA\\repo\\android\\evidence\\t36\\items\\overlay.log"
+    }
+]
