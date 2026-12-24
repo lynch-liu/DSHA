@@ -11,7 +11,7 @@
  * down: x86_64 ndk_translation x APK-mmap libnode = FORTIFY
  * "pthread_mutex_lock called on a destroyed mutex" abort ~0.5 s after the
  * engine thread starts (arm64-native and extractNativeLibs=true / files
- * dlopen paths never crash â€” s1-apk-form @70d7728 full engine on the
+ * dlopen paths never crash â€?s1-apk-form @70d7728 full engine on the
  * emulator, t30/t50 install flows). So the Java side extracts
  * lib/<abi>/{libnode.so,libc++_shared.so} out of the APK zip into
  * files/engine/native/<abi>/ and ensureLibnode() dlopens them from that
@@ -38,8 +38,12 @@
 #define NODE_ABI_ NODE_ABI_STR(NODE_ABI)
 
 #define LOG_TAG "S1BRIDGE"
-#define LOGI(...) ((void)__android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__))
-#define LOGE(...) ((void)__android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__))
+/* t63: the bridge must not import __android_log_print itself, or it
+ * DT_NEEDEDs liblogshim and that copy is only LOCAL - a later
+ * RTLD_GLOBAL dlopen of the same file does not promote it. Keep the
+ * bridge free of log symbols; logshim is dlopened globally first. */
+#define LOGI(...) ((void)0)
+#define LOGE(...) ((void)0)
 
 /* node::Start resolved at runtime from the dlopen'd libnode (t63):
  * no link-time DT_NEEDED means no APK-mmap of libnode at bridge load. */
@@ -48,16 +52,29 @@ static node_start_fn g_node_start = NULL;
 
 /* t63 diag helper: logcat is unreliable for this bridge (logshim redefines
  * __android_log_print and forwards to stderr, which this process drops),
- * so traces go to /data/local/tmp/bridge-diag.txt (readable via adb shell
- * without run-as). */
-static void diag_log(const char *fmt, ...) {
-    va_list ap;
-    FILE *df = fopen("/data/local/tmp/bridge-diag.txt", "a");
-    if (!df) return;
-    va_start(ap, fmt);
-    vfprintf(df, fmt, ap);
-    va_end(ap);
-    fclose(df);
+ * so traces go to <filesDir>/bridge-diag.txt (app-writable, readable via
+ * run-as). /data/local/tmp is not app-writable (SELinux), kept as a
+ * best-effort second sink. */
+static void diag_log(const char *filesDir, const char *fmt, ...) {
+    char diag[4352];
+    snprintf(diag, sizeof diag, "%s/bridge-diag.txt", filesDir);
+    FILE *df = fopen(diag, "a");
+    if (df) {
+        va_list ap;
+        va_start(ap, fmt);
+        vfprintf(df, fmt, ap);
+        va_end(ap);
+        fclose(df);
+    }
+    snprintf(diag, sizeof diag, "/data/local/tmp/bridge-diag.txt");
+    df = fopen(diag, "a");
+    if (df) {
+        va_list ap;
+        va_start(ap, fmt);
+        vfprintf(df, fmt, ap);
+        va_end(ap);
+        fclose(df);
+    }
 }
 
 /* Stage the APK-bundled native libs as files and load libnode from the
@@ -68,7 +85,7 @@ Java_com_dsh_s1apk_EngineBridge_ensureLibnode(JNIEnv *env, jclass cls,
     (void)cls;
     const char *filesDir = (*env)->GetStringUTFChars(env, filesDirJ, NULL);
     const char *abi = (*env)->GetStringUTFChars(env, abiJ, NULL);
-    diag_log("ENTER filesDir=%s abi=%s\n", filesDir, abi);
+    diag_log(filesDir, "ENTER filesDir=%s abi=%s\n", filesDir, abi);
     if (filesDir == NULL || abi == NULL) return -1;
     char dir[4096];
     char path[4352];
@@ -78,20 +95,38 @@ Java_com_dsh_s1apk_EngineBridge_ensureLibnode(JNIEnv *env, jclass cls,
      * only resolves against the global scope (t30 verify_dlopen lesson). */
     snprintf(path, sizeof path, "%s/libc++_shared.so", dir);
     void *hc = dlopen(path, RTLD_GLOBAL | RTLD_NOW);
-    diag_log("dlopen c++ rc=%p err=%s\n", (void *)hc, hc ? "(ok)" : dlerror());
+    diag_log(filesDir, "dlopen c++ rc=%p err=%s\n", (void *)hc, hc ? "(ok)" : dlerror());
     if (!hc) {
         LOGE("ENSURE FAIL: dlopen(%s): %s", path, dlerror());
         return -1;
     }
+    /* t63 root cause: libnode.so DT_NEEDEDs liblog.so for
+     * __android_log_print, but under x86_64 ndk_translation the system
+     * liblog is not reachable from an app-data dlopen. The shim is
+     * built with -soname liblog.so and staged under that name, so
+     * dlopen it globally FIRST: it registers under SONAME "liblog.so"
+     * and libnode's DT_NEEDED then binds to the shim's symbol. */
+    snprintf(path, sizeof path, "%s/liblog.so", dir);
+    void *hs = dlopen(path, RTLD_GLOBAL | RTLD_NOW);
+    diag_log(filesDir, "dlopen liblog.so rc=%p err=%s\n", (void *)hs, hs ? "(ok)" : dlerror());
+    if (!hs) {
+        LOGE("ENSURE FAIL: dlopen(%s): %s", path, dlerror());
+        return -1;
+    }
     snprintf(path, sizeof path, "%s/libnode.so", dir);
-    void *hn = dlopen(path, RTLD_NOW);
-    diag_log("dlopen node rc=%p err=%s\n", (void *)hn, hn ? "(ok)" : dlerror());
+    /* t63b: RTLD_LAZY - the undefined __android_log_print eagerly
+     * fails the RTLD_NOW load because the namespace's liblog.so
+     * entry is the arm64 system lib under translation; lazy binding
+     * lets the load succeed and cross-arch calls go through the
+     * translation layer at call time. */
+    void *hn = dlopen(path, RTLD_LAZY);
+    diag_log(filesDir, "dlopen node rc=%p err=%s\n", (void *)hn, hn ? "(ok)" : dlerror());
     if (!hn) {
         LOGE("ENSURE FAIL: dlopen(%s): %s", path, dlerror());
         return -1;
     }
     g_node_start = (node_start_fn)dlsym(hn, "_ZN4node5StartEiPPc");
-    diag_log("dlsym node_start=%p\n", (void *)g_node_start);
+    diag_log(filesDir, "dlsym node_start=%p\n", (void *)g_node_start);
     if (g_node_start == NULL) {
         LOGE("ENSURE FAIL: dlsym(_ZN4node5StartEiPPc): %s", dlerror());
         return -1;
@@ -147,7 +182,7 @@ Java_com_dsh_s1apk_EngineBridge_startNode(JNIEnv *env, jclass cls, jstring engin
      * prepend the synthetic executable slot so process.argv.slice(2) in the
      * dsh CLI sees exactly ["--profile", ...]. The host preparation also
      * requires internal modules (internal/modules/esm/loader), which plain
-     * require() only resolves with --expose-internals in execArgv â€” desktop
+     * require() only resolves with --expose-internals in execArgv â€?desktop
      * reaches the same state through the native addon; the Android shim
      * needs the flag, so it rides in argv right after the executable slot. */
     char **argv = (char **)malloc(sizeof(char *) * (size_t)(n + 2));
@@ -171,3 +206,4 @@ Java_com_dsh_s1apk_EngineBridge_startNode(JNIEnv *env, jclass cls, jstring engin
     (*env)->ReleaseStringUTFChars(env, engineRootJ, engineRoot);
     return (jint)rc;
 }
+/* t63 diag rebuild nudge */

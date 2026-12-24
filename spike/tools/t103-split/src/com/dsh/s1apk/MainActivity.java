@@ -171,8 +171,21 @@ public class MainActivity extends Activity {
                         new File(nativeDir, "libnode.so"));
                 extractApkNativeLib("lib/" + abi + "/libc++_shared.so",
                         new File(nativeDir, "libc++_shared.so"));
+                // t63: libnode.so imports __android_log_print and
+                // DT_NEEDEDs liblog.so; under x86_64 ndk_translation the
+                // system liblog is not reachable from an app-data dlopen.
+                // The shim is built with -soname liblog.so and staged
+                // under that exact name, so the bridge can dlopen it
+                // globally first and libnode's DT_NEEDED resolves to it.
+                extractApkNativeLib("lib/" + abi + "/liblogshim.so",
+                        new File(nativeDir, "liblog.so"));
+                try {
+                    java.nio.file.Files.write(new File(files, "java-marker.txt").toPath(),
+                            ("java marker filesDir=" + files.getAbsolutePath() + "\n").getBytes());
+                } catch (Exception ignored) { }
                 if (EngineBridge.ensureLibnode(files.getAbsolutePath(), abi) != 0) {
-                    Log.e(TAG, "ensureLibnode failed");
+                    Log.e(TAG, "ensureLibnode failed filesDir=" + files.getAbsolutePath()
+                            + " abi=" + abi);
                     finishWithError(web, "native lib staging failed");
                     return;
                 }

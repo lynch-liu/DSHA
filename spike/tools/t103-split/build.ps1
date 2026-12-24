@@ -190,7 +190,11 @@ Write-Output ("closure-extra staged: {0:N1} MB" -f ((Get-Item $ExtraZip).Length 
 $Triple = if ($Abi -eq 'arm64-v8a') { 'aarch64-linux-android21' } else { 'x86_64-linux-android21' }
 $JniDir = Join-Path $Build "jni\$Abi"
 New-Item -ItemType Directory -Force -Path $JniDir | Out-Null
-& $Clang --target=$Triple -shared -fPIC -o (Join-Path $JniDir "liblogshim.so") `
+# t63: soname the shim "liblog.so" so a dlopen'd copy registers under the
+# SONAME libnode.so declares in DT_NEEDED; its relocations then bind to the
+# shim's __android_log_print instead of hunting a system liblog that the
+# x86_64 translation namespace does not expose to app-data dlopens.
+& $Clang --target=$Triple -shared -fPIC '-Wl,-soname,liblog.so' -o (Join-Path $JniDir "liblogshim.so") `
     (Join-Path $RepoRoot "spike\tools\r4-runner\src\logshim.c")
 if ($LASTEXITCODE -ne 0) { throw "logshim build failed: $LASTEXITCODE" }
 $BridgeSo = Join-Path $JniDir "libnode-runner-bridge.so"

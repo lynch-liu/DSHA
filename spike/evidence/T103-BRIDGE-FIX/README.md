@@ -33,14 +33,33 @@ failed`（04:44:54）。桥 .so（sha 7a4ebfc0…）含 ensureLibnode/startNode 
   zipalign -f -P 16 4 路径）。【遗留：build.ps1 直出包装机失败未根治，本卡以 swap 法
   交付 PASS；根治属独立卡】
 
-## 阶段 3：ensureLibnode 失败根因定位（进行中）
-- 桥 .so 在 swap5-signed.apk 内（设备 base.apk sha f218d9a4… 与本地逐位一致）含
-  bridge-diag 代码；swap5 装机 Success、am start 后 ensureLibnode 仍 failed，
-  files/bridge-diag.txt 从未创建 ⇒ 桥体 fopen 诊断也未见（logcat 盲区确认）。
-- 修复：diag_log() 写 /data/local/tmp/bridge-diag.txt（adb shell 可直读）【已改未构建】
+## 阶段 3：ensureLibnode 失败根因定位（完成）
+- 修复：diag_log() 写 filesDir + /data/local/tmp 双写（logcat 盲区绕行）→ swap6 装机
+  diag 落盘，坐实失败点 = 桥内 dlopen(libnode.so)：**RTLD_NOW 急切绑定找不到
+  `__android_log_print`**（diag: `dlopen node rc=0x0 err=cannot locate symbol
+  "__android_log_print"`）。
+- 根因链（全部实测）：① libnode.so DT_NEEDED 含 liblog.so、__android_log_print 为 U；
+  ② app 命名空间里 liblog.so 条目已存在＝**/system/lib64/liblog.so（arm64 系统库，
+  ndk_translation 下）**——`run-as cat /proc/self/maps` 实测四段映射；③ 我们抽出的
+  x86_64 shim 无论 soname 叫什么（liblogshim.so / liblog.so）都因条目已存在而**不加载**；
+  ④ RTLD_NOW 在错误架构的未定义符号上 abort。LOGI/LOGE 已改 no-op（消掉桥自身对
+  __android_log_print 的引用），但 libnode 自身的 U 符号仍无解。
+
+## 阶段 4：RTLD_LAZY 实验（attempt 3，用户暂停时中断，未完成）
+- 假设：RTLD_LAZY 让 libnode 加载成功，跨架构调用在调用时经翻译层走。
+- 已构建：build.ps1 -Abi x86_64 → bridge（RTLD_LAZY 版）入 swap-final 管线
+  （壳 = swap4-signed.apk 可装壳，换 classes.dex + bridge + logshim）→ zipalign
+  （build-tools **37.0.0**，36.1.0 不存在）→ apksigner sign →
+  **swap-final-signed.apk sha256 9A62DC31BB416D2A9D6D3C8423B0DEC026CEF47DA3756906D34EDD67FF50B3E0**。
+- **装机/取证被用户暂停令中断（14:27）**，PASS/FAIL 均未取得；现场保留在
+  C:\LOCAL\DSHA\.tmp-t63-apks\（脚本 swap-final.py / capture-pass.ps1 / patch-lazy.py
+  在 C:\LOCAL\DSHA\.tmp-t63\，随时可续跑）。
+- 结论口径：**t63 未完成 PASS 证据**；下一步若续跑：直接 capture-pass.ps1 装机看
+  raw-07 diag 的 `dlopen node rc=` 是否非 0。若 LAZY 仍失败 ⇒ 如实收卡。
 
 ## 遗留
 1. build.ps1 直出 x64 包 install 失败（swap 法绕过，根治未做）。
-2. ensureLibnode 失败根因（dlopen? dlsym? 桥体未执行?）——待 /data/local/tmp 诊断。
-3. 大 APK 已移出证据目录（C:\LOCAL\DSHA\.tmp-t63-apks，6×183MB + install-t63.apk +
-   symbols/libnode.so 134MB），zip_stored.py 可随时重打。
+2. ensureLibnode 失败根因已定位（liblog.so 命名空间条目 = arm64 系统库，见阶段 3）；
+   修复未达成——RTLD_LAZY 实验被中断。
+3. 大 APK 已移出证据目录（C:\LOCAL\DSHA\.tmp-t63-apks），swap-final.py 可随时重打。
+4. HANDOFF.md 为续跑指南（attempt 3 中断现场）。
