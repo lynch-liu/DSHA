@@ -31,10 +31,12 @@
 ```
 M1 收尾（已闭）        M2 并行面
 ├─ t64 ✅ CSP 引号修复  ├─ t69 ✅ 连接层验收（t72 修正口径 PASS）
-├─ t65 ✅ 连接层诊断    ├─ t66 选择器 E2E（未闭，下一优先）
-├─ t67 ✅ opaque-origin ├─ t73 壳侧 background start 启动（新）
-├─ t71 ✅ 引擎内探针定位 ├─ t74 壳侧 home 层增量同步（新）
-└─ t72 ✅ 冒烟脚本落盘  └─ M2 特性（preset/composer 深链…）
+├─ t65 ✅ 连接层诊断    ├─ t66 选择器 E2E（进行中）
+├─ t67 ✅ opaque-origin ├─ t71 ✅ 引擎内探针定位（口径工具）
+├─ t72 ✅ 冒烟脚本落盘  ├─ t73 壳侧 background start（新）
+└─ shell-t71.apk 现役  ├─ t74 壳侧 home 层增量同步（新）
+                       ├─ t76 组合补 execHosts 提供端（新）
+                       └─ M2 特性（FR-SHK / 后台屏 / 保活体检…）
 ```
 
 关键判断更新（t71 推翻 t65 的载荷级归因）：换 T101/T102 完整组合载荷后，引擎内探针实证 api 纤维**全部 ACTIVE**（`typert-loader` #60、`TypertGatewayService` #61/#211/#212、`WebServer` #85、`registerWebCarrier` #111、`RemoteAccessService` #121/#144，零 FAILED），主机与设备同构；t65/t69 看到的 404 出自探测方法本身——用 GET 打 POST-only 通道。⇒ 载荷层无需修补，M2 连接面已打开。t65 的格式结论（扁平 id-addressed 条目）仍有效。
@@ -52,6 +54,7 @@ M1 收尾（已闭）        M2 并行面
 | t66 选择器 E2E | 设备验证脚本 | t69 ✅ | 点击添加工作区 → browse picker → 选目录 → composer 激活（连接层已通，剩交互） |
 | t73 壳侧 background start | `repo/android/src/com/dsh/shell/`（启动路径） | t72 首跑 FAIL 记录 | 屏灭/锁屏（无前台）也能起引擎并出 entryUrl —— 现需先点亮屏幕，M2 无人值守前置 |
 | t74 壳侧 home 层增量同步 | `repo/android/src/com/dsh/shell/EngineInstaller.kt:163-230` | 无 | 载荷 `files/dsh-home/` 非 profiles 内容随 APK 更新（现仅首启一次性迁移，`.home-migrated` 标记后不再同步） |
+| t76 组合补 execHosts 提供端 | `repo/files/`（bundle/profile 层 `cordis.patch.yml`）+ 装载复验 | t71 读数 | 17 条 `MISSING=[execHosts]` 转 ACTIVE；`tool-fs`/`tool-fs-search`/`skill-filesystem`/`agent-instructions`/`LocalFileReferenceService` 在设备上真能调用（RPC 实证，不看探针自报） |
 | docs v6 快照 | `repo/docs/`（M1-readiness 增量） | t69 ✅ | 看板与仓一致 |
 
 并行规则：写域互斥；设备验证串行（同一模拟器单写者）；诊断与修复分离（t65 只读不写）。
@@ -61,7 +64,7 @@ M1 收尾（已闭）        M2 并行面
 - **16KB 页边界**：PAGESIZE=4096 是 x86_64 宿主页口径，arm64 真机 16KB 加载未测（RD-12），不得读作已了结
 - **t19 证据口径**：S-1 的 API 200 全部来自 host 引擎（开发桥）；设备引擎 API 面自 t72 起为**已验证区**（G1/G2 转 ✅，同端口同 token 口径下 POST `ok:true`）
 - **`/api` 探测口径（t71）**：`/api` 是 POST-only RPC 通道（`node_modules/@deepseek-ai/dsh-client-connection/lib/types/rpc-host.js:169-176`），GET 一律 404 且属设计行为。任何连接层验收必须 `GET /?token=` 取 `set-cookie` → `POST /api/<method>`；**GET 404 可留作回归标记，但不得作为挂载缺失的证据**
-- **设备工具面缺口（t71 探针读数）**：设备稳态 345 ACTIVE / 19 PENDING，全部 PENDING 是 `MISSING=[execHosts]`（`tool-fs` #331/333/335/337、`tool-fs-search` #290-295、`skill-filesystem` #339-341、`agent-instructions` #287-289、`LocalFileReferenceService` #234）+ `scope` #270 `MISSING=[pluginMarket]`。与连接层无关，但会影响 t66 之后的文件/搜索类验收，属 M2 载荷面待办
+- **组合层缺 `execHosts` 提供端（t71 → t76）**：稳态 345 ACTIVE / 19 PENDING，其中 17 条 `MISSING=[execHosts]`（`tool-fs`、`tool-fs-search`、`skill-filesystem`、`agent-instructions`、`LocalFileReferenceService`）+ `scope` #270 `MISSING=[pluginMarket]`。**主机跑同一 `dsh-mobile` profile 得到同一批纤维名** ⇒ 载荷组合缺口，非 Android 专属。`execHosts` 的 API 目录项在 `@deepseek-ai/dsh-cordis-host-runner/lib/api-catalog.js:3241`，而组合里无 `cordis-host-runner` 行（`repo/files/` 与内层 patch 均无）⇒ 装载端缺件。影响 t66 目录列举与一切文件/搜索类验收
 - **载荷 patch 双层**：bundle 层实际生效的是 `node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml`（staging 内层比 `repo/files/bundles/dsh-mobile/` 权威副本旧 590 B：sha 前 16 位 `2154D0252450CD3E` vs `43216AE6D24210E1`）；改 patch 要认准内层，且 build.ps1 出包时先删后拷 `repo/files/dsh-home/profiles/dsh-mobile/` 覆盖 staging 同名文件（故设备看到真名 `dsh-profile-dsh-mobile`，staging 里的 `DSHA` 脏值是 D-8 改名脚本改构建产物留下的）
 - **引擎可见性（t65 §5.2 已闭）**：引擎 stdout/stderr 经 t70 的 ControlChannel tee 落 `files/dsh-home/engine-stdout.log`；引擎内部激活态由 t71 探针件（cordis 插件 `@dsh-android/probe-t71`）写 `files/dsh-home/engine-probe.log`，`--dump-config` 在主机同树可复现
 - **复跑口径**：t19 的 run-capture.ps1 出包后 HostUrl 换设备内 `:engine` 端口即闭合 APK 形态判定（已记入 t10 集成验收）
