@@ -55,7 +55,40 @@
 - **做了（仅文档）**：新建本登记；PRD §4.6 决策表加 D-4 追认行与 D-10 行；PRD §11 M2 行改为 M2a/M2b 两行；PRD `:406` 与 DoD `:666` 就地加门控注记；`docs/M2-exit-review.md` 补决策记录与逐项归属；`docs/KANBAN.md` 升 v30 并把「里程碑口径撞车」条目改为已按 D-10 修订。
 - **没做**：任何代码、出包、设备侧改动，M2a 任务卡的正式排期进计划树（等指示）。当前工作树只有 `docs/` 与本文件的差异。
 
-## 待用户指示时一并确认的两点
+## 已确认：开工与口径（2026-12-24 20:17 用户拍板）
 
-1. **M2a 开工时点**与建议顺序：`t73`（息屏/锁屏冷启，影响一切真机自动化与后台常驻）→ `t76`（组合层补 execHosts，一次解 17 条 PENDING，是 14 工具真实化的前置）→ `t74`（壳侧 home 层增量同步，调试期每次都要手动 `adb push`）→ `t78`（选择器默认根解析 `/data`）→ `t75`（出包树 D-8 脏改名残留，不阻塞）。
-2. **设备矩阵**（只卡 M2b，不再卡 M2a）：Android 14+ 机型（FR-CAP-4）、16KB page 机型（RD-12）、DoD `:676` 要求的 5 厂 ≥8 台；以及 `t31` 的 RSS ≤300MB 超标是 D-9 ①「先接受超线 + M2a 治理」下的用户拍板项。
+User said (m01297): "「A 窄 / B 降 / C 是」，然后用AgentTeams创建团队开工"
+
+| 编号 | 口径 | 内容 |
+|---|---|---|
+| **A 窄** | FR-CAP-5 在 **alpha-2 取窄口径** | 工作目录选择器默认落在**可读**目录、列表非空、能进能退 + 手输路径打开（t66 已证链路）；PRD `:407` 的「树 URI → 真实路径 + 每次 prompt 前校验」**不进 alpha-2**，保留为后续工作项，不搬其他里程碑 |
+| **B 降** | 体检页在 **alpha-2 降为本机 1 ROM 通过 + 其余登记** | DoD `:668`「4 个主流 ROM」与 M2b 一样属机型矩阵依赖；alpha-2 只锁本机（OnePlus PHK110 / Android 12 / ColorOS），其余 ROM 在体检页与文档登记为未验 |
+| **C 是** | 内存在 alpha-2 只收「**口径修订 + 基线复测**」，不收达标 | 真治理（载荷闭包 / WebView / native heap）另开独立卡；红线改用 PRD `:582` **峰值 ≤ 1.2GB**，350MB 冷启与 300MB 稳态**降为观测基线**（不作为阻断门禁）；新增「稳态 RSS 观测基线 ≈350–550MB（真机）」；判据 = 相对 `t31` 实测 481/539MB 不回退超 15% |
+
+### § 订正（本文件原 `:60` 的错误绑定）
+
+- 原句「`t76`（组合层补 execHosts，一次解 17 条 PENDING，**是 14 工具真实化的前置**）」**不成立**，现予订正。
+- 依据：14 条 capability 工具由 `repo/js/packages/plugin-device/index.js:269` 的 `ctx.tools.register(definitionFor(d))` 注册，调用走 `DSH_BRIDGE_FD` 上的 `capability/invoke`（`:212`）/ `capability/cancel`（`:222`）；`repo/js/packages/plugin-device/` 全目录 grep `execHosts` **零命中**。
+- 结论：**execHosts 只关乎 dsh 自带的引擎内置工具**（`tool-fs` / `tool-fs-search` / `skill-filesystem` / `agent-instructions` / `LocalFileReferenceService`，共 17 条纤维）。`t76` 与 `m2a-tools` 是**两块互不依赖的工具面，可并行**。同口径已同步到计划树 `t76` note。
+- `docs/t65-connection-diag.md:119` 把这些缺口**并列**为「真问题另立卡」，无前置关系表述，不需订正。
+
+### § alpha-2 出口判据（正式口径，取代 PRD `:651` 出口列的三个短句）
+
+| # | 判据 | 证据口径 | 当前差距 |
+|---|---|---|---|
+| ① | **14 条 capability 工具逐条有真实副作用**（T104 清单 #1..#14，`capability/invoke` ok=true 且结果回到 WebUI 工具卡片） | 交叉验证：`file_write` 能被 `file_read` 回读一致；`screen_tap` 要有 uiautomator 节点变化；`clipboard_get` 与主机写入值一致。**不接受「RPC 没报错」作为证据** | `CapabilityHub.kt:91-100` 无条件返回 `ok:true` + `[dev stub] tool=…` ⇒ **现在的 14/14「通」是桩自己写死的** |
+| ② | **引擎内置工具面补 execHosts**：探针 `MISSING=[execHosts]` 由 17 → 0 | 抽 `tool-fs`、`tool-fs-search`、`skill-filesystem` 三条**真调一次**（不得凭工具存在判通过） | 设备侧 345 ACTIVE / 19 PENDING；`scope#270 MISSING=[pluginMarket]` 需单独决定补齐或登记为可接受缺口 |
+| ③ | **息屏后可自恢复**：灭屏+锁屏冷启能在有限秒数内拿到 entryUrl，或改为 foreground service / 显式触发并留 logcat | `adb shell input keyevent 26` + `wm dismiss-keyguard` 既有脚本口径，**连跑 10 轮全绿** | 现在直接 `Background start not allowed` + `OplusHansManager : freeze … scene: LcdOff`（t72 两轮 FAIL） |
+| ④ | **工作目录端到端可用（窄口径 = A）** | t66 的像素面 + RPC 双证据模板 | t78：默认解析 `/data` → EACCES 空列表；`workspace/initializeDefault` 报 `system Documents directory is unavailable on android` |
+| ⑤ | **保活与体检可用（体检口径 = B）**：`kill -9` 引擎后自恢复或 UI 一键重启 + 原因可见 | 存活/重启计时 + 体检页本机截屏 | 仅有前台服务（`EngineService.kt:41`、`:115`），无 RestartPolicy / watchdog、无体检页 |
+| ⑥ | **内存口径修订 + 基线复测（= C）** | PRD 红线数字改定并重测三档，相对 481/539MB 不回退 >15% | `M1-readiness.md:249` 已拍「功能优先」但 PRD 数字至今未同步；300MB 按现状**数学上不可达**，不得写入出口 |
+
+**不进 alpha-2 出口**：`t74`（home 层增量同步）与 `t75`（出包树脏改名清理）属调试效率与工程卫生，用户不可见，不作为阻断门禁。
+
+### § 开工顺序（订正版）与团队分工
+
+依赖关系（订正后）：`t76 ∥ m2a-tools ∥ t78 ∥ t74/t75` **互不依赖**；唯一硬依赖是 **`m2a-keepalive` 的自恢复部分吃 `t73`**（息屏冷启与重启策略是同一片 Oplus Hans / 前台服务问题，不能两人同时改 `EngineService.kt`）。
+
+推荐串行顺序：`t76`（1–2d，改动面最小、一次解 17 条、把「改组合层 → 出包 → 装机 → 探针复验」链路跑顺，后续所有卡复用）→ `t73`（2–3d）→ `t78`（1d）→ `m2a-tools`（4–5d，**唯一可能失控的块**：先普通权限 6 条，再特殊权限 8 条）→ `m2a-keepalive`（2–3d）。合计 ≈**11–15 人日**，与 PRD 给 M2a 的「2–3 周」自洽。
+
+团队：AgentTeams `dsha-m2a`（用户 20:17 指示开工）。分工：`payload-eng` → t76/t78/t75（组合层与出包树）；`shell-kotlin` → t73/t74/m2a-keepalive（壳侧 Kotlin）；`capability-eng` → tools-p1/tools-p2（14 工具转真）；`verifier` → 真机回归与 alpha-2 六条判取证；队长统一收口与提交。**写操作约束（沿用 m01167 的教训）**：各成员不得自行执行 `build.ps1`、`adb install`、设备侧写入或 git 提交；产生这些副作用的需求汇总给队长串行执行。
