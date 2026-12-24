@@ -1,7 +1,8 @@
 # DSHA 任务看板（KANBAN）
 
-> 更新时间：2026-12-24 17:31 · 维护人：lead · 多 agent 并行开发唯一事实源
-> 设备：d25353bb（arm64 模拟器）· 引擎端口 37835 · payload sha `8c1b8e8177811687`
+> 更新时间：2026-12-24 18:28 · 维护人：lead · 多 agent 并行开发唯一事实源
+> 设备：d25353bb（arm64 模拟器）· 引擎端口 `--port 0` 每次轮换 · 当前 APK `repo/android/build/shell-t71.apk`（213,177,401 B）· engine.zip sha `68057dc908a43468`
+> v27：t71 探针定位 + t72 冒烟 → **t69 判 PASS**（口径修正：`/api` 是 POST-only RPC 通道，GET 404 为设计行为）
 > v26：D-8 项目名统一为 DSHA（commit 56898ee）；引擎 profile 名 `dsh-mobile` 为技术标识符保留
 
 ## 一、当前进展
@@ -12,11 +13,11 @@
 - shell-t63.apk（213,169,209 B）装真机验证：权限错误消失，SPA 完整挂载（标题/侧栏/hero/composer 全在）
 
 ### 真机验证发现的新缺口（t63，2026-12-24）
-| # | 缺口 | 根因（t65 已定位） | 状态 |
+| # | 缺口 | 根因（t65 定位 → t71 修正归因） | 状态 |
 |---|------|------|--------|
-| G1 | 设备引擎 `/api/*` REST 全 404（带 token 后 401 → 会话 cookie 后 404） | **载荷级**：R4-RUNNER 载荷组合面只挂 SPA 静态层，api-gateway 无路由；认证层正常、路由层缺失，非 patch 问题 | 🔴 待换载荷验收 |
-| G2 | WS mux `/api/remote.mux` 不可达 | 同 G1（数据层未挂载） | 🔴 待换载荷验收 |
-| G3 | 工作区选择器点击无反应 | 同 G1/G2 的下游表现（picker 自身无缺陷；backend browse 已通告、DOM 在位） | 🟠 随 G1 一并验收 |
+| G1 | ~~设备引擎 `/api/*` REST 全 404（带 token 后 401 → 会话 cookie 后 404）~~ | **误判**（t71 证伪）：`/api` 是 POST-only RPC 通道（`rpc-host.js:169-176`：非 POST 直接 404），t65/t69 用 GET 探测故全 404；网关与路由在位且已激活 | ✅ t72 修正口径 PASS（POST `ok:true` ×4） |
+| G2 | ~~WS mux `/api/remote.mux` 不可达~~ | 同 G1 的探测口径问题；换口径后握手 101 | ✅ t72 PASS（ws101=True） |
+| G3 | 工作区选择器点击无反应 | 连接层本身通（G1/G2 ✅），picker 后端 browse 已通告；剩余为端到端交互复验 | 🟠 归 t66 继续 |
 | G4 | ~~MainActivity.kt:163 CSP 引号 bug~~ ✅ t64 修复（directive/meta 分离 + 响应头只放 directive 值） | 真机 console error=0 | ✅ 已验证 |
 | G5 | ~~WebView localStorage=null（opaque origin）~~ ✅ t67 修复（domStorageEnabled=true） | localStorageType=object、rehydration 错误清零 | ✅ 已验证 |
 
@@ -28,14 +29,15 @@
 ## 二、接下来的开发计划
 
 ```
-M1 收尾（当前）        M2 并行面（就绪后展开）
-├─ t64 ✅ CSP 引号修复  ├─ t69 连接层验收换 T101/T102 完整载荷
-├─ t65 ✅ 连接层诊断    ├─ t66 选择器 E2E（在新载荷上）
-├─ t67 ✅ opaque-origin ├─ localStorage/snapshot（G5 ✅）
-└─ shell-t64.apk 待集成 └─ M2 特性（preset/composer 深链…）
+M1 收尾（已闭）        M2 并行面
+├─ t64 ✅ CSP 引号修复  ├─ t69 ✅ 连接层验收（t72 修正口径 PASS）
+├─ t65 ✅ 连接层诊断    ├─ t66 选择器 E2E（未闭，下一优先）
+├─ t67 ✅ opaque-origin ├─ t73 壳侧 background start 启动（新）
+├─ t71 ✅ 引擎内探针定位 ├─ t74 壳侧 home 层增量同步（新）
+└─ t72 ✅ 冒烟脚本落盘  └─ M2 特性（preset/composer 深链…）
 ```
 
-关键判断（t65 已证伪旧假设）：G1/G2 **不是** patch 行未激活（profile 行格式正确、android-device/android-shell 激活实证 14 工具注册）。根因是**载荷级**——R4-RUNNER 载荷自述 proof-of-capability only，组合面不含 api-gateway/remote-access 数据层。修复动作 = **连接层验收换到 T101/T102 完整组合载荷**，无需改 patch。
+关键判断更新（t71 推翻 t65 的载荷级归因）：换 T101/T102 完整组合载荷后，引擎内探针实证 api 纤维**全部 ACTIVE**（`typert-loader` #60、`TypertGatewayService` #61/#211/#212、`WebServer` #85、`registerWebCarrier` #111、`RemoteAccessService` #121/#144，零 FAILED），主机与设备同构；t65/t69 看到的 404 出自探测方法本身——用 GET 打 POST-only 通道。⇒ 载荷层无需修补，M2 连接面已打开。t65 的格式结论（扁平 id-addressed 条目）仍有效。
 
 ## 三、任务看板（可并行）
 
@@ -44,16 +46,23 @@ M1 收尾（当前）        M2 并行面（就绪后展开）
 | t64 ✅ CSP 引号修复 | `repo/android/src/com/dsh/shell/MainActivity.kt` | 无 | console 无 CSP meta 错误 ✅ |
 | t65 ✅ 连接层诊断 | 只读；产出 `repo/docs/t65-connection-diag.md` | 无 | 根因定位：载荷级非 patch 级 ✅ |
 | t67 ✅ opaque-origin storage | `repo/android/src/com/dsh/shell/` | 无 | localStorage 非 null ✅ |
-| t69 连接层验收换载荷 | 设备验证（T101/T102 完整组合载荷出包 + REST/WS/picker 冒烟） | t65 结论 | `/api/session/list` 等 200；WS mux 握手；picker 端到端 |
-| t66 选择器 E2E | 设备验证脚本 | t69 | 点击添加工作区 → browse picker → 选目录 → composer 激活 |
-| docs v6 快照 | `repo/docs/`（M1-readiness 增量） | t69 | 看板与仓一致 |
+| t69 ✅ 连接层验收换载荷 | 设备验证（T101/T102 完整组合载荷出包 + REST/WS 冒烟） | t65 结论 | **PASS**（t72）：`POST /api/models/catalog`、`/api/settings/describe`、`/api/session/list`、`/api/account/getState` 均 200 `ok:true`；WS mux 101；picker 端到端移交 t66 |
+| t71 ✅ 载荷侧引擎内探针 | `repo/spike/tools/t71-probe/`、`repo/android/build.ps1`（`-ProbeT71`） | t69 首跑 FAIL | 定位「静默失败」不存在；根因 = 探测口径（POST-only）；证据 `repo/spike/evidence/T69-CONNECT/README.md` §9 |
+| t72 ✅ 冒烟脚本修正口径 | `repo/spike/tools/t69-smoke/smoke-t72.ps1` | t71 | 连跑两次 PASS，落盘证据 + 可复现命令（§10） |
+| t66 选择器 E2E | 设备验证脚本 | t69 ✅ | 点击添加工作区 → browse picker → 选目录 → composer 激活（连接层已通，剩交互） |
+| t73 壳侧 background start | `repo/android/src/com/dsh/shell/`（启动路径） | t72 首跑 FAIL 记录 | 屏灭/锁屏（无前台）也能起引擎并出 entryUrl —— 现需先点亮屏幕，M2 无人值守前置 |
+| t74 壳侧 home 层增量同步 | `repo/android/src/com/dsh/shell/EngineInstaller.kt:163-230` | 无 | 载荷 `files/dsh-home/` 非 profiles 内容随 APK 更新（现仅首启一次性迁移，`.home-migrated` 标记后不再同步） |
+| docs v6 快照 | `repo/docs/`（M1-readiness 增量） | t69 ✅ | 看板与仓一致 |
 
 并行规则：写域互斥；设备验证串行（同一模拟器单写者）；诊断与修复分离（t65 只读不写）。
 
 ## 四、风险与口径
 
 - **16KB 页边界**：PAGESIZE=4096 是 x86_64 宿主页口径，arm64 真机 16KB 加载未测（RD-12），不得读作已了结
-- **t19 证据口径**：S-1 的 API 200 全部来自 host 引擎（开发桥），设备引擎 API 面是未验证区（本看板 G1/G2 即此区结果）
+- **t19 证据口径**：S-1 的 API 200 全部来自 host 引擎（开发桥）；设备引擎 API 面自 t72 起为**已验证区**（G1/G2 转 ✅，同端口同 token 口径下 POST `ok:true`）
+- **`/api` 探测口径（t71）**：`/api` 是 POST-only RPC 通道（`node_modules/@deepseek-ai/dsh-client-connection/lib/types/rpc-host.js:169-176`），GET 一律 404 且属设计行为。任何连接层验收必须 `GET /?token=` 取 `set-cookie` → `POST /api/<method>`；**GET 404 可留作回归标记，但不得作为挂载缺失的证据**
+- **设备工具面缺口（t71 探针读数）**：设备稳态 345 ACTIVE / 19 PENDING，全部 PENDING 是 `MISSING=[execHosts]`（`tool-fs` #331/333/335/337、`tool-fs-search` #290-295、`skill-filesystem` #339-341、`agent-instructions` #287-289、`LocalFileReferenceService` #234）+ `scope` #270 `MISSING=[pluginMarket]`。与连接层无关，但会影响 t66 之后的文件/搜索类验收，属 M2 载荷面待办
+- **载荷 patch 双层**：bundle 层实际生效的是 `node_modules/@deepseek-ai/dsh-mobile/cordis.patch.yml`（staging 内层比 `repo/files/bundles/dsh-mobile/` 权威副本旧 590 B：sha 前 16 位 `2154D0252450CD3E` vs `43216AE6D24210E1`）；改 patch 要认准内层，且 build.ps1 出包时先删后拷 `repo/files/dsh-home/profiles/dsh-mobile/` 覆盖 staging 同名文件（故设备看到真名 `dsh-profile-dsh-mobile`，staging 里的 `DSHA` 脏值是 D-8 改名脚本改构建产物留下的）
+- **引擎可见性（t65 §5.2 已闭）**：引擎 stdout/stderr 经 t70 的 ControlChannel tee 落 `files/dsh-home/engine-stdout.log`；引擎内部激活态由 t71 探针件（cordis 插件 `@dsh-android/probe-t71`）写 `files/dsh-home/engine-probe.log`，`--dump-config` 在主机同树可复现
 - **复跑口径**：t19 的 run-capture.ps1 出包后 HostUrl 换设备内 `:engine` 端口即闭合 APK 形态判定（已记入 t10 集成验收）
 - **端口/token 轮换**：设备引擎每次启动 `--port 0` 随机端口、token 随之轮换——复测必须从**当次 logcat 的 entryUrl** 取端口与 token（t65 实测：沿用旧端口得到 connection refused）
-- **引擎 stdout 可见性**：引擎 stdout 走 ControlChannel 管道不进 logcat；查 api-gateway 挂载错误需壳侧日志转发（t65 §5.2）

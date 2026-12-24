@@ -1,0 +1,29 @@
+=== t72 smoke 20261224-182521 device=d25353bb fwd=18429 ===
+--- stage 0: SkipLaunch, reading current entryUrl ---
+parsed port=42827 token=K0AqtDczTMubtzb-BxVPPzI7JlZLNvCie51S18p3Lw0
+forward: 18429
+--- stage 1: entry redirect + auth cookie (curl.exe, multi-value safe) ---
+GET /?token= -> HTTP/1.1 303 See Other
+cookie: dsh-auth-nWppWEE9vNIN-Da3LLtB1FwACcTN51nwzqxoIVyp8xo=v1.eyJ2ZXJzaW9uIj...
+--- stage 2: SPA shell ---
+GET / -> 200/44025
+--- stage 3: GET on /api (old¿Ú¾¶ regression marker: 404 here is BY DESIGN) ---
+GET /api/models/catalog -> 404
+GET /api/session/list -> 404
+--- stage 4: POST /api/<service>/<method> with client-request envelope ---
+POST /api/models/catalog -> 200 ok:true  {"type":"server-response","rpcId":"r0","result":{"ok":true,"value":{"default":{"provider":"deepseek-official","model":"deepseek-flash"},"routableProviders":[],"groups":[],"failures":[]}}}
+POST /api/settings/describe -> 200 ok:true  {"type":"server-response","rpcId":"r0","result":{"ok":true,"value":{"writable":true,"hasDocument":true,"namespaces":[{"ns":"agent-default-model","autoGenerate":false,"schema":{"uid":6180,"refs":{"6177":{"type":"string","meta":{"required":true}},"6178":{"type":...
+POST /api/session/list -> 200 ok:true  {"type":"server-response","rpcId":"r1","result":{"ok":true,"value":{"items":[]}}}
+POST /api/account/getState -> 200 ok:true  {"type":"server-response","rpcId":"r0","result":{"ok":true,"value":{"status":"signed-out","attempt":null,"links":{"usageUrl":"https://platform.deepseek.com/usage","topUpUrl":"https://platform.deepseek.com/top_up"}}}}
+POST /api/skills/list -> 200  {"type":"server-response","rpcId":"r1","result":{"ok":false,"error":{"code":"gateway/input-invalid","message":"typert gateway: skills/list: wire field \"request\" failed boundary validation","details":{"endpoint":"skills/list","field":"request"}}}}
+POST /api/job/list -> 200  {"type":"server-response","rpcId":"r1","result":{"ok":false,"error":{"code":"gateway/input-invalid","message":"typert gateway: job/list: wire field \"request\" failed boundary validation","details":{"endpoint":"job/list","field":"request"}}}}
+--- stage 5: WS mux upgrade with auth cookie ---
+WS /api/remote.mux -> HTTP/1.1 101 Switching Protocols
+--- stage 6: in-engine probe log on device (only in shell-t71 payload) ---
+engine-probe.log tail:
+  k-ai/dsh-http-proxy","@deepseek-ai/dsh-host-apiproxy","@deepseek-ai/dsh-sdk-jsonrpc-server","@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-api-terminal-controller","@deepseek-ai/dsh-api-settings-controller","@deepseek-ai/dsh-api-job-controller","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-workspace-files","@dsh-android/plugin-device","@dsh-android/android-shell"]
+  [probe-t71 2026-12-24T10:24:54.057Z +45.1s] root provides=[]
+  [probe-t71 2026-12-24T10:24:54.057Z +45.1s] logs dir absent: /data/user/0/com.dsh.shell/files/dsh-home/logs
+summary: claimed=9 ok-true=4 ws101=True
+RESULT: PASS (REST RPC ok:true + WS mux 101) - api layer live
+=== smoke-t72 done ===

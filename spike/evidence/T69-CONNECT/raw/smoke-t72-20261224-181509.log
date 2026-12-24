@@ -1,0 +1,5 @@
+=== t72 smoke 20261224-181509 device=d25353bb fwd=18428 ===
+--- stage 0: wake screen + cold start + entryUrl from logcat ---
+am start: Starting: Intent { cmp=com.dsh.shell/.MainActivity }
+FAIL: no entryUrl within 90s
+RESULT: FAIL (no entryUrl)

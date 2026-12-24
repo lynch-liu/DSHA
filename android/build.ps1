@@ -6,6 +6,7 @@ param(
     [switch]$Arm64Only,
     [switch]$DualAbi,
     [switch]$CompletePayload,
+    [switch]$ProbeT71,
     [string]$Out = 'shell.apk'
 )
 $ErrorActionPreference = 'Stop'
@@ -108,7 +109,7 @@ foreach ($n in @('engine-manifest.json', 'engine.sha256', 'engine-size-report.js
 # T102 engine.zip 只收 node_modules/（ENGINE-CONTRACT payload 口径，3260 条已验证）；
 # 壳首启还需（S-2-EMU 07 / T101-PREP 装配口径）：
 #   bin/dsh.mjs          CLI 入口（委托 node_modules/@deepseek-ai/dsh/lib/bin.js）
-#   files/bundles/DSHA/   profile bundle 层（普通目录复制，无 symlink）
+#   files/bundles/dsh-mobile/   profile bundle 层（普通目录复制，无 symlink）
 #   files/dsh-home/            profile 模板（壳迁到 filesDir/dsh-home 即 DSH_HOME）
 $RepoRoot = 'C:\LOCAL\DSHA\repo'
 # -CompletePayload：T102 engine-base.zip 的 node_modules 载荷树实测残缺（3260/16570 条，
@@ -129,7 +130,10 @@ if ($CompletePayload) {
 # t35 修复：Copy-Item -Recurse -Force 对已存在的同名文件实测不覆盖（staging 里
 # files/dsh-home 停留在 t33 旧版，profile 补丁层改动静默不出包）。改为先删后拷，
 # 与 plugin-device/android-shell 的 staging 口径一致。
-foreach ($pair in @(@('files\bundles\DSHA'), @('files\dsh-home'))) {
+# D-8 回归修复（t71）：56898ee 把这里的目录名一并改成 files\bundles\DSHA，但磁盘上的 bundle
+# 层目录始终是 files\bundles\dsh-mobile（D-8 口径：profile/bundle 技术标识符保留 dsh-mobile，
+# 只有项目名改 DSHA）；不存在的路径在 ErrorActionPreference='Stop' 下会让构建抛错。
+foreach ($pair in @(@('files\bundles\dsh-mobile'), @('files\dsh-home'))) {
     $dst = Join-Path $PayloadSrc $pair[0]
     if (Test-Path $dst) { Remove-Item $dst -Recurse -Force }
     Copy-Item (Join-Path $RepoRoot $pair[0]) $dst -Recurse -Force
@@ -152,6 +156,13 @@ $ShellPluginDst = Join-Path $PayloadSrc 'node_modules\@dsh-android\android-shell
 if (-not (Test-Path $ShellPluginSrc)) { throw "missing android-shell source: $ShellPluginSrc" }
 if (Test-Path $ShellPluginDst) { Remove-Item $ShellPluginDst -Recurse -Force }
 Copy-Item $ShellPluginSrc $ShellPluginDst -Recurse -Force
+# t71：诊断探针注入（spike-only，默认关闭）。开关打开时把 @dsh-android/probe-t71 插件、
+# $DSH_HOME/cordis.patch.yml 观察层、bin/dsh.mjs 入口替身打进载荷，其余与正式包同树；
+# 注入器自带 -Revert，出正式包前还原。见 spike/tools/t71-probe/README.md。
+if ($ProbeT71) {
+    & (Join-Path $RepoRoot 'spike\tools\t71-probe\inject-probe.ps1') -PayloadDir $PayloadSrc
+    if ($LASTEXITCODE -ne 0) { throw 't71 probe injection failed' }
+}
 # Compress-Archive 在 Windows 上写反斜杠条目名（bin\dsh.mjs），设备端 ZipInputStream
 # 会按字面文件名落盘 → 全部平铺成反斜杠文件名，node require 全挂。改用 .NET
 # ZipFile，条目名强制正斜杠（与 T102 engine.zip 口径一致，deflate）。

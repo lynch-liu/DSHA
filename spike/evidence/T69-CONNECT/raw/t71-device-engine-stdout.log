@@ -1,0 +1,36 @@
+﻿ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-70ed07beb9e3e384/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:37937/?token=Q8BaxolbRQNKLrmqyLoXxIFOGnIYB4MlSwfWkiwHFDQ
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-70ed07beb9e3e384/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:42425/?token=JLfa2PYXM86DyVHWsCJTLpfdlOhhqyOp_fsm5zVIBAo
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-70ed07beb9e3e384/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:42893/?token=xjIMYZCiMVQkKJiQSrfek5V-qYydXrgMLIzYDPr2CX4
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-68057dc908a43468/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[probe-entry 2026-12-24T10:22:06.928Z +0.0s] boot cwd=/data/data/com.dsh.shell/files/engine-68057dc908a43468 home=/data/user/0/com.dsh.shell/files/dsh-home platform=android arch=arm64 node=v24.22.3 execPath=/system/bin/app_process64 pid=1887
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:39155/?token=drW8G1JkT5XdhMn1mqfX93fXhcfxFcB__l0KwtDmcV0
+[probe-entry 2026-12-24T10:22:09.613Z +2.7s] runCli resolved (main CLI promise settled) exitCode=undefined undefined
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-68057dc908a43468/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[probe-entry 2026-12-24T10:24:07.435Z +0.0s] boot cwd=/data/data/com.dsh.shell/files/engine-68057dc908a43468 home=/data/user/0/com.dsh.shell/files/dsh-home platform=android arch=arm64 node=v24.22.3 execPath=/system/bin/app_process64 pid=3333
+[probe-t71 2026-12-24T10:24:08.986Z +0.0s] === t71 probe boot (plugin) ===
+[probe-t71 2026-12-24T10:24:08.987Z +0.0s] probe installed; dumps at 2000,8000,20000,45000ms
+[probe-t71 2026-12-24T10:24:08.988Z +0.0s] ---- DUMP(inline) runtimes=114 eventLines=0 rootState=ACTIVE ----
+[probe-t71 2026-12-24T10:24:08.989Z +0.0s] states={"ACTIVE":53,"LOADING":28,"PENDING":37}
+[probe-t71 2026-12-24T10:24:08.993Z +0.0s] absent-from-registry=["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-api-remote-access","@deepseek-ai/dsh-typert-registry","@deepseek-ai/dsh-typert-loader","@deepseek-ai/dsh-host-webserver","@deepseek-ai/dsh-http-proxy","@deepseek-ai/dsh-host-apiproxy","@deepseek-ai/dsh-sdk-jsonrpc-server","@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-api-terminal-controller","@deepseek-ai/dsh-api-settings-controller","@deepseek-ai/dsh-api-job-controller","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-workspace-files","@dsh-android/plugin-device","@dsh-android/android-shell"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:42827/?token=K0AqtDczTMubtzb-BxVPPzI7JlZLNvCie51S18p3Lw0
+[probe-entry 2026-12-24T10:24:10.269Z +2.8s] runCli resolved (main CLI promise settled) exitCode=undefined undefined
+[probe-t71 2026-12-24T10:24:10.988Z +2.0s] ---- DUMP(t+2s) runtimes=290 eventLines=805 rootState=ACTIVE ----
+[probe-t71 2026-12-24T10:24:10.990Z +2.0s] states={"ACTIVE":344,"PENDING":19}
+[probe-t71 2026-12-24T10:24:10.998Z +2.0s] absent-from-registry=["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-api-remote-access","@deepseek-ai/dsh-typert-registry","@deepseek-ai/dsh-typert-loader","@deepseek-ai/dsh-host-webserver","@deepseek-ai/dsh-http-proxy","@deepseek-ai/dsh-host-apiproxy","@deepseek-ai/dsh-sdk-jsonrpc-server","@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-api-terminal-controller","@deepseek-ai/dsh-api-settings-controller","@deepseek-ai/dsh-api-job-controller","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-workspace-files","@dsh-android/plugin-device","@dsh-android/android-shell"]
+[probe-t71 2026-12-24T10:24:16.990Z +8.0s] ---- DUMP(t+8s) runtimes=290 eventLines=808 rootState=ACTIVE ----
+[probe-t71 2026-12-24T10:24:17.005Z +8.0s] states={"ACTIVE":345,"PENDING":19}
+[probe-t71 2026-12-24T10:24:17.017Z +8.0s] absent-from-registry=["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-api-remote-access","@deepseek-ai/dsh-typert-registry","@deepseek-ai/dsh-typert-loader","@deepseek-ai/dsh-host-webserver","@deepseek-ai/dsh-http-proxy","@deepseek-ai/dsh-host-apiproxy","@deepseek-ai/dsh-sdk-jsonrpc-server","@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-api-terminal-controller","@deepseek-ai/dsh-api-settings-controller","@deepseek-ai/dsh-api-job-controller","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-workspace-files","@dsh-android/plugin-device","@dsh-android/android-shell"]
+[probe-t71 2026-12-24T10:24:28.994Z +20.0s] ---- DUMP(t+20s) runtimes=290 eventLines=808 rootState=ACTIVE ----
+[probe-t71 2026-12-24T10:24:29.018Z +20.0s] states={"ACTIVE":345,"PENDING":19}
+[probe-t71 2026-12-24T10:24:29.046Z +20.1s] absent-from-registry=["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-api-remote-access","@deepseek-ai/dsh-typert-registry","@deepseek-ai/dsh-typert-loader","@deepseek-ai/dsh-host-webserver","@deepseek-ai/dsh-http-proxy","@deepseek-ai/dsh-host-apiproxy","@deepseek-ai/dsh-sdk-jsonrpc-server","@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-api-terminal-controller","@deepseek-ai/dsh-api-settings-controller","@deepseek-ai/dsh-api-job-controller","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-workspace-files","@dsh-android/plugin-device","@dsh-android/android-shell"]
+[probe-t71 2026-12-24T10:24:53.991Z +45.0s] ---- DUMP(t+45s) runtimes=290 eventLines=808 rootState=ACTIVE ----
+[probe-t71 2026-12-24T10:24:54.027Z +45.0s] states={"ACTIVE":345,"PENDING":19}
+[probe-t71 2026-12-24T10:24:54.057Z +45.1s] absent-from-registry=["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-api-remote-access","@deepseek-ai/dsh-typert-registry","@deepseek-ai/dsh-typert-loader","@deepseek-ai/dsh-host-webserver","@deepseek-ai/dsh-http-proxy","@deepseek-ai/dsh-host-apiproxy","@deepseek-ai/dsh-sdk-jsonrpc-server","@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-api-terminal-controller","@deepseek-ai/dsh-api-settings-controller","@deepseek-ai/dsh-api-job-controller","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-workspace-files","@dsh-android/plugin-device","@dsh-android/android-shell"]

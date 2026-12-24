@@ -91,3 +91,97 @@ dsh web: http://127.0.0.1:42425/?token=JLfa2PYXM86DyVHWsCJTLpfdlOhhqyOp_fsm5zVIB
 **给修复侧的最小探针建议**：`dsh.mjs` 在 `runCli()` 前/后打印 `process.argv` + 组合结果；或临时在 dsh-base patch 加一行 `console.log('[probe] composed:', ...)`。当前可见面（logcat DSH-ENGINE + engine-stdout.log）已具备接收条件。
 
 **证据**：`raw/t70-capture-20261224-150458.log`（装机/冷启动/REST/WS/激活 grep 全序列）、`raw/t70-boot-logcat-20261224-150458.txt`（1,894 行）、`raw/t70-restart-logcat.txt`、`raw/t70-restart-stdout.txt`（引擎 stdout 全文 6 行）、`raw/t70-engine-stdout.log`。
+
+## 9. t71 载荷侧引擎内探针（2026-12-24 17:40–18:25，lead）—— 结论：**不存在「api 激活静默失败」**，§8 归因作废
+
+### 9.1 探针落点与交付件
+
+探针优先在载荷/引擎侧做（不破 §纪律 6：不动 `js/patches/`、不动 bundle/profile 载荷层）：
+
+- **探针 A（组合态）+ 探针 B（导入/激活可见）**：`repo/spike/tools/t71-probe/probe-t71/`（cordis 插件 `@dsh-android/probe-t71`）——订阅 `internal/plugin|status|commit`，按 `DUMP_AT=[2s,8s,20s,45s]` 把 `ctx[Context.root].registry` 全纤维态（`runtime.name` / `uid` / `state` / `inject` 缺失服务 / `fiber._error`）落 **`$DSH_HOME/engine-probe.log`**，短行同时镜像 stderr（→ t70 的 `engine-stdout.log` 与 `DSH-ENGINE` logcat），全程 try/catch 包裹、探针自身绝不抛错。
+- **入口替身**：`repo/spike/tools/t71-probe/dsh-entry.t71.mjs`（保留 `ARGV` 基线行；`runCli()` 包 try/catch，reject 记栈；`uncaughtException`/`unhandledRejection` 只记录不退出——诊断构建口径）。
+- **注入/还原器**：`repo/spike/tools/t71-probe/inject-probe.ps1`（先删后拷复刻 build.ps1 载荷口径 → 装探针包 → 用哨兵把 `home-cordis.patch.yml` 追加进 **`files/dsh-home/cordis.patch.yml`（home 层，勘察证实出包树顶层该文件原本空缺）** → 换入口并备份 `bin/dsh.mjs.orig-t71`；`-Revert` 可整体还原）。
+- **构建开关**：`repo/android/build.ps1` 新增 `-ProbeT71`（在 plugin-device/android-shell 拷贝之后、zip 之前注入），并修 D-8 回归：`:133` 的 `files\bundles\DSHA` 改回真名 `files\bundles\dsh-mobile`（磁盘一直是 dsh-mobile，误改会让 `-CompletePayload` 在 `ErrorActionPreference='Stop'` 下抛错）。
+- **产物**：`repo/android/build/shell-t71.apk` **213,177,401 B**，sha256 `3617EA69A36B65803A3EA5BC0DDAA08BA33A8DF6EF8D7C51F8011C878BB271C1`；内嵌 payload **16,606 文件**（t70 为 16,601，+5=探针包 2 文件 + home 补丁 + 入口备份 + marker），engine.zip sha256 前缀 `68057dc908a43468`（设备解包目录 `files/engine-68057dc908a43468` 对应）。
+
+### 9.2 主机先行复现（同 argv、同载荷树）→ 缺陷与 Android 无关
+
+`node bin/dsh.mjs --profile dsh-mobile --host 127.0.0.1 --port 0 --no-open`（cwd=`repo/android/build/payload-staging`，`DSH_HOME=…files/dsh-home`，载体 `out-t71/t71-boot.cmd`）：
+
+- `GET /?token=` → 303 + cookie；带 cookie 用 **GET** 打 `/api/health`、`/api/hello`、`/api/session/list`、`/api/capability`、`/api/workspace/list` → **全部 404 `not found`**；不带 cookie 401。**与真机 t69/t70 完全同签名**（`raw/t71-host-boot-out.txt`、`raw/t71-host-boot-err.txt`）。
+- 引擎内探针读数（`raw/t71-host-engine-probe.log`，221,152 B）：`states={"ACTIVE":352,"PENDING":19,"FAILED":1}`，`rootState=ACTIVE`；**api 相关纤维无一非 ACTIVE**——`TypertGatewayService`、`RemoteAccessService`、`WebServer`、`TypertRegistry`、`typert-loader`、`registerWebCarrier`、`host-authentication-token`、`web-startup`、`web-app`、各 `*Controller` 全在。唯一 FAILED 是 host-only 的 `LocalSandboxProvider#156`（ENOENT `node_modules/@deepseek-ai/dsh-sandbox-windows-acl/assets/diagnose-windows-sandbox-acl/SKILL.md`，载荷剥了 skill 资产）；19 个 PENDING 全是 host-only 依赖缺口（`MISSING=[execHosts]`、`cuaEnabled`、`pluginMarket`）。
+- ⇒ **§89 的两种假设（①导入错误在 console 之前被吞 ②激活成功但路由注册静默失败）双双证伪**：插件确实激活，路由也确实注册。
+- 附带勘察结论：`--dump-config` 组合结果里 api 行本就在（`raw/t71-dump-config-host.yml` 行 35/38/44/46 = typert-gateway / remote-access 等）；bundle 解析失败会**出声**（`dsh: skipping profile bundle …` 走 stderr，见 §9.5-3）。
+
+### 9.3 根因（代码级）：`/api` 是 **POST-only** RPC 通道，GET 一律 404 —— 设计行为，不是故障
+
+```js
+// payload-staging/node_modules/@deepseek-ai/dsh-client-connection/lib/types/rpc-host.js:169-176
+const endpoint = endpointFromPath(channel, new URL(request.url).pathname);
+if (request.method !== 'POST' || endpoint === undefined) {
+  return new Response('not found', { status: 404 });
+}
+```
+
+- `/api` 前缀由插件 `client-connection` 注册（`dsh-client-connection/lib/types/index.js:57-73`：`inject connection.authentication` → `inject webServer` → `webCtx.effect(() => webCtx.webServer.register(route), 'client-connection: /api route')`，`auth:'required'`）⇒ 无 cookie 先 401（与 §2 观测吻合），有 cookie 但方法≠POST 则 404 `not found`。前缀常量 `API_PATH='/api'`（`lib/types/api-path.js:6`）。
+- 端点命名是两段 `<service>/<method>`（`endpointFromPath` `:219-228`；`dsh-api-gateway/lib/types/index.js:86,176-186` 的 `claimsEndpoint` 要求 `endpoint.split('/').length===2` 且 typert local 有该端点）；未认领的落回同一 handler → **同样是 404 `not found`**，与「GET 打错」在响应体上不可区分。
+- 请求体信封（`dsh-client-connection/lib/index.js:290-295` + `dsh-api-gateway/lib/index.js:1500-1505`）：`{"type":"client-request","rpcId":"r1","method":"<service>/<method>","payload":{"args":{…}}}`——字段是 **`payload`**（非 `params`），且 `payload` 必须恰为单个 `args` 平面对象，否则 `Remote payload must contain exactly one plain-object args field`。
+- WS 同理：`/api/remote.mux`（`REMOTE_STREAM_MUX_PATH`，`dsh-api-gateway/lib/types/stream-protocol.js:5`）需要**认证 cookie**；t69/t70 脚本用 `?token=` 查询串发起握手 ⇒ 拿不到 cookie ⇒ 连不上。
+- ⇒ **t69/t70 的 REST 全 404 与 WS 失败都是冒烟口径错误**（GET + 臆造端点名 hello/health/capability/workspace/list + 查询串 token），载荷与引擎无缺陷。
+
+### 9.4 修正口径后的真机实测（**在 t70 原载荷上即通，未依赖探针件**）
+
+设备端口 42893（t70 payload，`adb forward tcp:18428 tcp:42893`）：
+
+| 探测 | 结果 |
+|---|---|
+| `GET /?token=` | 303 + `set-cookie: dsh-auth-…` |
+| `GET /`（带 cookie） | **200 / 44,025 B** |
+| `GET /api/models/catalog`（带 cookie） | 404（**by design**，回归标记） |
+| `POST /api/models/catalog` | **200 ok:true** `{"default":{"provider":"deepseek-official","model":"deepseek-flash"},…}` |
+| `POST /api/settings/describe` | **200 ok:true**（`namespaces` 起首 `ns:"agent-default-model"`） |
+| `POST /api/session/list` | **200 ok:true** `{"items":[]}` |
+| `POST /api/account/getState` | **200 ok:true** `{"status":"signed-out",…}` |
+| `POST /api/skills/list`、`/api/job/list` | 200 `gateway/input-invalid`「wire field "request" failed boundary validation」⇒ 已派发到真实方法，缺真实入参形状 |
+| `POST /api/workspace/listSessions`、`/api/terminal/list`、`/api/schedule/list` | 404 not claimed（本构建无此端点名） |
+| `WS /api/remote.mux`（带 cookie） | **101 Switching Protocols** |
+
+### 9.5 探针过程挖出的真问题（与本判据无关，逐条落卡）
+
+1. **壳侧不同步 home 层补丁（t74 候选）**：`EngineInstaller.kt:163-168` 每次 boot 只把载荷里的 `files/dsh-home/profiles/dsh-mobile/cordis.patch.yml` 迁进 DSH_HOME；`files/dsh-home/` 其余内容仅在**首启一次性**迁移（`:221-230`，`.home-migrated` 标记，本机时间戳 13:26）。⇒ APK 内新增的 **home 层 `cordis.patch.yml` 不会落到已装机设备**：首次跑 shell-t71.apk 时 `files/dsh-home/` 无该文件、探针插件未加载、`engine-probe.log` 只有 2 行 `probe-entry`。设备取证改用调试通道：`adb push … /data/local/tmp/home-cordis.patch.yml` → `run-as com.dsh.shell cp … files/dsh-home/cordis.patch.yml` → 重启引擎（此后探针正常，见 §10）。
+2. **息屏/锁屏冷启引擎根本不起（t73，壳侧真缺陷）**：logcat 原文 `ActivityManager: Background start not allowed: service Intent { act=com.dsh.shell.START cmp=com.dsh.shell/.EngineService } … app is in background` + `ShellActivity: service start deferred: Not allowed to start service …` + `ShellActivity: no entryUrl in 45000ms; retry 1/5 in 2000ms`，并见 `OplusHansManager : freeze uid: 10302 com.dsh.shell … scene: LcdOff`。可用前置序列（已固化进 `smoke-t72.ps1` stage 0）：`input keyevent 26`（×2 唤醒）→ `svc power stayon true` → `wm dismiss-keyguard` → `input touchscreen swipe 540 1800 540 700 300` → `am start -n com.dsh.shell/.MainActivity`，约 15–45 s 后 `EngineService: engine listening …`。**不解锁就跑冒烟 → 必然是「无 entryUrl」，别误判成引擎崩溃。**
+3. **D-8 改名脏值污染 staging 出包树**：`repo/android/build/payload-staging/files/dsh-home/profiles/dsh-mobile/package.json` 的 name 被改成 `dsh-profile-DSHA`、bundles 含 `@deepseek-ai/DSHA`，且 `node_modules/@deepseek-ai/dsh-mobile/package.json` 的 name 被改成 `@deepseek-ai/DSHA`、其内层 `cordis.patch.yml`（30,057 B，sha 前 16 `2154D0252450CD3E`）落后 repo 权威层（30,647 B，`43216AE6D24210E1`）590 B。主机 `--dump-config` 当时如实出声：`dsh: skipping profile bundle "@deepseek-ai/DSHA": cannot resolve profile bundle …` ⇒ 整层被跳过。出包路径因 build.ps1 先删后拷 repo 权威层而侥幸掩盖，但 staging 目录本身是脏的（改名脚本 56898ee 误改构建产物所致）。
+4. **设备侧工具族缺口 `execHosts`**：设备探针 `states={"ACTIVE":345,"PENDING":19}`，19 个 PENDING 全是 `MISSING=[execHosts]`（`tool-fs#331/333/335/337`、`tool-fs-search#290-295`、`skill-filesystem#339-341`、`agent-instructions#287-289`、`LocalFileReferenceService#234`）+ `scope#270 MISSING=[pluginMarket]`；`@dsh-android/plugin-device` 只注册自己的 14 个工具。⇒ t66 的工作区文件/终端端到端会撞上这个缺口，M2 收口时按「已知限制」或后续卡处理。
+
+### 9.6 探针自身缺陷（诚实记录，不作判据）
+
+- `absent-from-registry=[…]` 是**假阳性**：WATCH 名单按包名（`@deepseek-ai/dsh-api-gateway` 等）匹配，而 `registry` 的 `runtime.name` 是插件短名（`TypertGatewayService` 等）⇒ 恒「缺失」。下版应按短名/registry key 匹配。
+- `root provides=[]` 同样无意义（provides 记录在纤维级，根纤维不承载）。
+- 首装 shell-t71.apk 后 `engine-probe.log` 只有 2 行，是 §9.5-1 的 home 层不同步，而非探针加载失败被吞——按 §9.5-1 注入后即为 208,799 B 全量日志。
+
+### 9.7 本节证据文件
+
+- `raw/t71-host-engine-probe.log`（221,152 B，主机 DUMP 全量）、`raw/t71-host-boot-out.txt` / `raw/t71-host-boot-err.txt`（303/404 同签名 + host 原生件缺失栈）
+- `raw/t71-dump-probe-out.txt`（50,458 B，注入后 `--dump-config`：行 1407-1408 `- id: probe-t71` ⇒ home 层参与组合）、`raw/t71-dump-probe-err.txt`（697 B）
+- `raw/t71-dump-config-host.yml`（1,411 行组合结果，api 行见 35/38/44/46、504/529/536）与 `raw/t71-dump-config-probe.yml`（注入后对照）——两份原为 `*>` 重定向的 UTF-16LE，已转存 UTF-8（52,988 / 52,923 B），行号不变
+- `raw/t71-device-engine-probe.log`（208,799 B / 2,329 行，设备引擎内探针全量）、`raw/t71-device-engine-stdout.log`（6,815 B，含 ARGV 基线 + 探针镜像行）
+- `raw/smoke-t72-20261224-182154.log`、`raw/smoke-t72-20261224-182521.log`（修正口径冒烟两次全文）+ 各自 `-entry.txt`（303 响应头原文）
+- 工具件：`repo/spike/tools/t71-probe/`（探针包 / 入口替身 / home 补丁 / 注入器）、`repo/spike/tools/t69-smoke/smoke-t72.ps1`、`repo/android/build.ps1`（`-ProbeT71`）
+
+## 10. t72 修正口径复验：**T69 判 PASS**（2026-12-24 18:21–18:25）
+
+- 新冒烟件 `repo/spike/tools/t69-smoke/smoke-t72.ps1`：stage 0 唤醒+解锁+冷启并解析 logcat `entryUrl` → stage 1 curl 取 303 的 `set-cookie` → stage 2 SPA 200 → stage 3 `GET /api/*` 回归标记（**此处 404 属设计，不计失败**）→ stage 4 `POST /api/<service>/<method>` 六端点（自动按 `missing "x"` 补 `args` 字段）→ stage 5 带 cookie 的 WS 握手 → stage 6 读设备 `engine-probe.log` → 汇总判定。
+- 两次实跑（shell-t71.apk 载荷）：18:21（首启，端口 39155）与 18:25（按 §9.5-1 推 home 补丁重启后，端口 42827），均为 **`claimed=9 ok-true=4 ws101=True → RESULT: PASS`**。
+- 设备引擎内证据（`raw/t71-device-engine-probe.log`）：`---- DUMP(t+45s) runtimes=290 eventLines=808 rootState=ACTIVE ----`、`states={"ACTIVE":345,"PENDING":19}`（**零 FAILED**），api 纤维逐条 ACTIVE：`typert-loader#60`、`TypertGatewayService#61/#211/#212`、`WebServer#85`、`registerWebCarrier#111`、`RemoteAccessService#121/#144`、`TypertRegistry#167`、`client-connection#190/#199/#200/#214`。
+- **判定：t69 连接层 PASS**——认证层（303+cookie）、SPA 壳（200/44,025 B）、REST RPC（4 个真实端点 ok:true）、WS mux（101）四层齐备，真机 + 主机双证。§3/§7/§8 的「载荷缺件 / 运行期激活失败」归因全部作废，保留作过程记录。
+- 遗留（不属 t69 判据，已开卡）：**t73** 壳侧 `Background start not allowed` 导致息屏冷启不起（需前台服务/通知或 WorkManager 口径）；**t74 候选** 载荷 home 层补丁增量同步；设备 `execHosts` 工具族缺口（影响 t66 文件/终端端到端）；`/api/skills/list`、`/api/job/list` 需按 boundary schema 传真实 `request` 形状（前端接线时补）。
+
+### 10.1 复现命令（修正口径）
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File repo\spike\tools\t69-smoke\smoke-t72.ps1 -Device d25353bb -FwdPort 18429
+# 手工最小版（已有 entryUrl 时）：
+# $r = curl.exe -s -i "http://127.0.0.1:18429/?token=<token>"; $ck = ($r | Select-String '^set-cookie:\s*([^;]+)').Matches[0].Groups[1].Value
+# $b = '{"type":"client-request","rpcId":"r0","method":"models/catalog","payload":{"args":{}}}'
+# curl.exe -s -X POST -H "Cookie: $ck" -H 'content-type: application/json' -d $b http://127.0.0.1:18429/api/models/catalog
+```

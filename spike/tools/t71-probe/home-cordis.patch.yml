@@ -1,0 +1,11 @@
+# t71 diagnostic observation layer (generated copy: inject-probe.ps1 appends this
+# block to $DSH_HOME/cordis.patch.yml, the highest-ranked patch layer of the
+# combination). Insert-only: no upstream row is disabled or rewritten, so the
+# rest of the combination stays identical to the shipped package.
+# ASCII-only on purpose: PowerShell 5.1 decodes BOM-less UTF-8 as ANSI and the
+# trailing byte of a Chinese comment eats the following LF (observed: the
+# "- insert:" marker merged into a comment line, so the loader read the row as
+# an id-addressed patch and reported "entry probe-t71 not found").
+- insert:
+  - id: probe-t71
+    name: '@dsh-android/probe-t71'

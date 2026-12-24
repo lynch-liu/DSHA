@@ -1,0 +1,9 @@
+{
+  "name": "@dsh-android/probe-t71",
+  "version": "0.0.0-t71",
+  "description": "t71 诊断探针（载荷侧引擎内）：打印组合运行时状态、纤维状态迁移与激活异常，落盘 engine-probe.log。spike-only，不入正式载荷层。",
+  "type": "module",
+  "private": true,
+  "main": "./index.js",
+  "exports": { ".": "./index.js", "./package.json": "./package.json" }
+}
