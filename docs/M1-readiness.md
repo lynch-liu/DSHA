@@ -464,3 +464,11 @@ git ls-files | Select-String 'SHA256SUMS'                           # => 0 track
 *§10 t42 增补完（2026-12-23 午后）· 硬缺口三分类：模拟器已关闭 4 项（t15/t17/t19/t25-29）、仍必须真机 5 项、已定案改实施约束 3 项；R4 降级为残余项清单 + U-2 设备来源；U-3 推荐 C 待用户拍板；产物可得性与证据审计线关闭两事实入表。*
 
 *简报完（t4 历史基线 + t7 就地增补 + t12 拍板口径同步 + t21 R7 初查）· 总状态：M1 未就绪——唯一硬缺口 R4 arm64 真机；M1 主体未开工（14 条工具真机跑通与 G1/G2/G3/G6 均未通过）；D-3＝首发内嵌 APK、D-4＝minSdk Android 12/API 31 已由用户拍板并已由 t12 落 PRD 与 D-3 简报（实现仍未做）；U-1＝首发双 ABI（arm64+x86_64）已由用户拍板（m01236），连带 U-3「安装后磁盘占用」口径档待 t14 出数后提请用户（t21 登记，不代拍）；D-5/D-6/D-7 仍待拍板；t14 主机实测双 ABI 内嵌 stored 档 + ≤220 MB 不成立（224,391,424 B 超线 4.39 MB），成品 APK/引擎 JS 包体积仍无实测。R7（t21 初查）：node:sqlite 模拟器可用（利好 M1 SQLite）；node-pty/sharp 未改包不可加载，均懒加载且有降级路径，node-pty 缺失疑为 bionic libc 合并所致（未验证），终端/图像功能是否受影响待 Android 化验证。本文不替用户拍板，不含任何未实测数值。*
+
+## 11. t71/t72 之后的状态刷新（2026-12-24 18:52 · lead）
+
+- **R4「无 arm64 真机」硬缺口已解除**：在线设备 `d25353bb` 实测 `ro.product.brand=OnePlus` / `ro.product.model=HD1913`（OnePlus 7T Pro）/ `ro.build.version.release=12` / `ro.build.version.sdk=31` / `ro.hardware=qcom` / `ro.kernel.qemu` 为空 ⇒ **arm64 真机**，且正好落在 :106 拍板的 minSdk Android 12 / API 31 起点。本文 :103「无 arm64 真机 → 拿不到证据」与 :417 B4「模拟器口径不计入」对 **2026-12-24 起**的取证不再构成折扣（历史 S-2-EMU 证据仍属 `emulator-5556`，那条口径不变）。
+- **连接层已真机 PASS**：t69 判据达成——`spike/evidence/T69-CONNECT/README.md` §9.4/§10；`spike/tools/t69-smoke/smoke-t72.ps1` 两次 PASS：REST RPC `ok:true` + WS mux **101**。t65 旧归因已在 [`t65-connection-diag.md`](t65-connection-diag.md) §7 就地推翻：真因是冒烟口径（GET 打了 POST-only 的 `/api`，`dsh-client-connection/lib/types/rpc-host.js:169-176`），不是载荷缺 api 层。
+- **但「14 条工具真机跑通」仍不成立**：`android/src/com/dsh/shell/CapabilityHub.kt:29-44` 声明 14 条 descriptor，`:91-100` 的 `capability/invoke` 对任何工具一律回 `[dev stub] tool=$tool args=$args`（引擎侧 `js/packages/plugin-device/index.js:212` 确实送达、`:276` 注册计数正常）⇒ **通道真机可用、能力本体是桩**。除 :105 的清单口径待钉，新增前置条件：桩换真实现（建议开 t77）。
+- **设备在手后可排期的真机残余项**：RD-12 arm64 **16KB 页**加载（HD1913 为 4KB 页，需 Android 15+/新机型，或明确 `getconf PAGESIZE` 口径后另议）；t31 内存红线 RSS ≤300MB（:249 记实测超标、负责人拍板未决，治理文 [`t34-memory-governance.md`](t34-memory-governance.md)）；G1 首启 30s 内完成对话；G2/G3/G6 真机验收；**FR-CAP-4 后台屏要求 Android 14+，本机 API 31 不满足**——要么补第二台设备，要么由负责人拍板降级口径，不能默认通过。
+- **M2 判据不在此文**：见 [`M2-exit-review.md`](M2-exit-review.md)（PRD §11 L649 逐条 → **❌ 未满足**）。本节不改变该判定，只更新 R4 与连接层的证据状态。
