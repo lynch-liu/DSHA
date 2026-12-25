@@ -1,0 +1,7 @@
+adb.exe : adb.exe: device 'd25353bb' not found
+At C:\LOCAL\DSHA\repo\spike\tools\t71-perm-deeplink.ps1:20 char:11
++   return (& $Adb -s $Device shell @args 2>&1 | Out-String)
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (adb.exe: device 'd25353bb' not found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

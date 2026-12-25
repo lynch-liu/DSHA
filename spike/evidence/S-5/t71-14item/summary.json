@@ -1,0 +1,12 @@
+{
+    "item":  "location",
+    "action":  "tap-allow",
+    "requestLines":  [
+                         "12-25 19:46:04.082 23701 23701 I PermissionPage: request location -\u003e granted",
+                         "12-25 19:46:04.084 23701 23701 I PermissionPage: request location -\u003e auto-request on load",
+                         "12-25 19:46:04.084 23701 23701 I PermissionPage: request location -\u003e runtime dialog (ACCESS_FINE_LOCATION)"
+                     ],
+    "tickLine":  [
+                     "12-25 19:46:04.084 23701 23701 I PermissionPage: resume tick: notifications=idle, battery=granted, files=idle, accessibility=idle, notif_access=idle, exact_alarm=granted, dnd=granted, write_settings=idle, location=granted, bg_location=idle, bluetooth=granted, comms=granted, termux=idle, overlay=idle"
+                 ]
+}

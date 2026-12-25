@@ -1,0 +1,1 @@
+12-25 19:45:37.668 23701 23701 I PermissionPage: resume tick: notifications=idle, battery=granted, files=idle, accessibility=idle, notif_access=idle, exact_alarm=granted, dnd=granted, write_settings=idle, location=idle, bg_location=idle, bluetooth=granted, comms=granted, termux=idle, overlay=idle
