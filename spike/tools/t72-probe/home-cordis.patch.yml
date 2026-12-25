@@ -1,0 +1,4 @@
+# t72 probe B home patch (generated copy appended to $DSH_HOME/cordis.patch.yml).
+- insert:
+  - id: probe-t72
+    name: "@dsh-android/probe-t72"

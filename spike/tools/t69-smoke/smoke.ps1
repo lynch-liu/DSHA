@@ -44,8 +44,11 @@ for ($i = 0; $i -lt 45; $i++) {
 if (-not $entryUrl) { Say 'FAIL: no entryUrl within 120s'; Say 'RESULT: FAIL (no entryUrl)'; exit 1 }
 Say "token=$token"
 
-# ---- 1) REST: /?token= -> cookie -> /api/* ----
-Say '--- stage 1: REST /api/* ---'
+# ---- 1) REST: /?token= -> cookie -> POST /api/<service>/<method> (client-request envelope) ----
+# t72 口径修正（spike/evidence/T72-LOCALIZE/README.md）：/api 是 POST-only RPC 通道，
+# GET /api/* 一律 404 "not found" 属设计行为；旧版 GET /api/hello|/api/health|/api/capability
+# (编造名) 的 "all 404" 是探针口径产物，不是引擎缺陷。
+Say '--- stage 1: POST /api/* (client-request envelope) ---'
 & $adb -s $Device forward --remove tcp:$FwdPort 2>$null | Out-Null
 & $adb -s $Device forward tcp:$FwdPort tcp:$port 2>&1 | ForEach-Object { Say "forward: $_" }
 $base = "http://127.0.0.1:$FwdPort"
@@ -55,15 +58,16 @@ try {
     $cookie = ($homeResp.Headers['Set-Cookie'] | Select-Object -First 1)
     Say "Set-Cookie: $cookie"
     $h = @{ Cookie = $cookie }
-    foreach ($api in @('/api/hello', '/api/session/list', '/api/models/catalog', '/api/workspace/list', '/api/capability', '/api/health')) {
+    foreach ($ep in @('models/catalog', 'settings/describe', 'account/getState', 'session/list')) {
+        $env = '{"type":"client-request","rpcId":"r0","method":"' + $ep + '","payload":{"args":{}}}'
         try {
-            $r = Invoke-WebRequest -Uri "$base$api" -Headers $h -UseBasicParsing -TimeoutSec 15
+            $r = Invoke-WebRequest -Uri "$base/api/$ep" -Method POST -Headers $h -ContentType 'application/json' -Body $env -UseBasicParsing -TimeoutSec 15
             $body = $r.Content
             if ($body.Length -gt 220) { $body = $body.Substring(0, 220) + '...' }
-            Say "GET $api -> $($r.StatusCode) ($($r.RawContentLength) B) body=$body"
+            Say "POST /api/$ep -> $($r.StatusCode) ($($r.RawContentLength) B) body=$body"
         } catch {
             $code = $_.Exception.Response.StatusCode.value__
-            Say "GET $api -> ERR code=$code $($_.Exception.Message)"
+            Say "POST /api/$ep -> ERR code=$code $($_.Exception.Message)"
         }
     }
 } catch {

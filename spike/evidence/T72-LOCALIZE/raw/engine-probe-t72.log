@@ -1,0 +1,20 @@
+[probe-t72 2026-12-25T11:31:57.085Z +0.0s] === t72 probe B boot (plugin) ===
+[probe-t72 2026-12-25T11:31:57.086Z +0.0s] home=C:\LOCAL\DSHA\repo\android\build\payload-staging\files\dsh-home-probe log=C:\LOCAL\DSHA\repo\android\build\payload-staging\files\dsh-home-probe\engine-probe-t72.log fileReady=true
+[probe-t72 2026-12-25T11:31:57.086Z +0.0s] pid=25996 node=v24.22.3
+[probe-t72 2026-12-25T11:31:57.378Z +0.3s] import OK @deepseek-ai/dsh-api-gateway -> (no url) default=TypertGatewayService
+[probe-t72 2026-12-25T11:31:57.378Z +0.3s] import OK @deepseek-ai/dsh-api-remote-access -> (no url) default=RemoteAccessService
+[probe-t72 2026-12-25T11:31:59.120Z +2.0s] service typertGateway=present(TypertGatewayService)
+[probe-t72 2026-12-25T11:31:59.120Z +2.0s] service remoteAccess=present(RemoteAccessService)
+[probe-t72 2026-12-25T11:31:59.120Z +2.0s] service webServer=present(WebServer)
+[probe-t72 2026-12-25T11:31:59.121Z +2.0s] service connection=present(HostConnectionService)
+[probe-t72 2026-12-25T11:31:59.121Z +2.0s] ---- DUMP(t+2000ms) ----
+[probe-t72 2026-12-25T11:32:05.136Z +8.1s] service typertGateway=present(TypertGatewayService)
+[probe-t72 2026-12-25T11:32:05.136Z +8.1s] service remoteAccess=present(RemoteAccessService)
+[probe-t72 2026-12-25T11:32:05.137Z +8.1s] service webServer=present(WebServer)
+[probe-t72 2026-12-25T11:32:05.137Z +8.1s] service connection=present(HostConnectionService)
+[probe-t72 2026-12-25T11:32:05.137Z +8.1s] ---- DUMP(t+8000ms) ----
+[probe-t72 2026-12-25T11:32:17.131Z +20.0s] service typertGateway=present(TypertGatewayService)
+[probe-t72 2026-12-25T11:32:17.131Z +20.0s] service remoteAccess=present(RemoteAccessService)
+[probe-t72 2026-12-25T11:32:17.132Z +20.0s] service webServer=present(WebServer)
+[probe-t72 2026-12-25T11:32:17.132Z +20.0s] service connection=present(HostConnectionService)
+[probe-t72 2026-12-25T11:32:17.132Z +20.0s] ---- DUMP(t+20000ms) ----
