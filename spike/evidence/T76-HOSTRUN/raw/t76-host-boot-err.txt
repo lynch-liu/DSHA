@@ -1,0 +1,8 @@
+ARGV ["C:\\Users\\ishan\\.dsh\\dsh-runtimes\\dsh-next-primary-runtime\\dependencies\\node\\bin\\node.exe","C:\\LOCAL\\DSHA\\repo\\android\\build\\payload-staging\\bin\\dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[probe-entry 2026-12-25T12:19:54.897Z +0.0s] boot cwd=C:\LOCAL\DSHA\repo\android\build\payload-staging home=C:\LOCAL\DSHA\repo\android\build\payload-staging\files\dsh-home platform=win32 arch=x64 node=v24.22.3 execPath=C:\Users\ishan\.dsh\dsh-runtimes\dsh-next-primary-runtime\dependencies\node\bin\node.exe pid=4536
+[probe-t71 2026-12-25T12:19:56.963Z +0.0s] === t71 probe boot (plugin) ===
+[probe-t71 2026-12-25T12:19:56.965Z +0.0s] probe installed; dumps at 2000,8000,20000,45000ms
+[probe-t71 2026-12-25T12:19:56.966Z +0.0s] ---- DUMP(inline) runtimes=114 eventLines=0 rootState=ACTIVE ----
+[probe-t71 2026-12-25T12:19:56.967Z +0.0s] states={"ACTIVE":53,"LOADING":28,"PENDING":37}
+[probe-t71 2026-12-25T12:19:56.992Z +0.0s] absent-from-registry=["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-api-remote-access","@deepseek-ai/dsh-typert-registry","@deepseek-ai/dsh-typert-loader","@deepseek-ai/dsh-host-webserver","@deepseek-ai/dsh-http-proxy","@deepseek-ai/dsh-host-apiproxy","@deepseek-ai/dsh-sdk-jsonrpc-server","@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-api-terminal-controller","@deepseek-ai/dsh-api-settings-controller","@deepseek-ai/dsh-api-job-controller","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-workspace-files","@dsh-android/plugin-device","@dsh-android/android-shell"]
+[android-device] DSH_BRIDGE_FD is not set; no device tools will be registered

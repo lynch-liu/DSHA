@@ -47,3 +47,20 @@
       android-app-sandbox:
         sandbox: danger-full-access
         approval: ask
+
+# t76（execHosts 提供端补全，判据②）：@deepseek-ai/dsh-exec-host 早已随 tool-fs 系
+# 依赖打进载荷 node_modules（模块存在，但组合树无行）——profile bundle 清单
+# （dsh-base / dsh-web-app / dsh-mobile）内的 cordis.patch.yml 均无 exec-host insert，
+# 唯一带该行的 dsh-client-ui-exec-host 是 experimental 包、不在清单内。execHosts 服务位
+# 空转的结果：tool-fs×4 / tool-fs-search×6 / skill-filesystem×3 / agent-instructions×3 /
+# LocalFileReferenceService×1 共 17 条纤维 PENDING MISSING=[execHosts]（真机探针
+# spike/evidence/T69-CONNECT/raw/t71-device-engine-probe.log +45.0s 终态 {"ACTIVE":345,
+# "PENDING":19}；主机同载荷复现 t71-host-engine-probe.log 同 17 条）。
+# 这里按 t33/t35 先例用无 id 的 insert 只补 provider 一行：ExecHostRegistry 的 Config
+# 全默认（无需 config 段）；未注册任何 host 时无连接、无守护进程，且本地文件路径
+# （exec.host 省略 → localFiles(ctx.fs)）不触碰 registry——17 条工具的本地行为不变，
+# 只是 PENDING→ACTIVE。exec-host-ssh-config / exec-host-policy / client-ui-exec-host
+# 行不引入：属 experimental 组合面（change_host 路由 + UI），移动端不需要且扩大入口面。
+- insert:
+  - id: exec-host
+    name: '@deepseek-ai/dsh-exec-host'

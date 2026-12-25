@@ -1,0 +1,1540 @@
+[probe-entry 2026-12-25T12:20:11.074Z +0.0s] boot cwd=C:\LOCAL\DSHA\repo\android\build\payload-staging home=C:\LOCAL\DSHA\repo\android\build\payload-staging\files\dsh-home platform=win32 arch=x64 node=v24.22.3 execPath=C:\Users\ishan\.dsh\dsh-runtimes\dsh-next-primary-runtime\dependencies\node\bin\node.exe pid=9964
+[probe-t71 2026-12-25T12:20:12.936Z +0.0s] === t71 probe boot (plugin) ===
+[probe-t71 2026-12-25T12:20:12.936Z +0.0s] home=C:\LOCAL\DSHA\repo\android\build\payload-staging\files\dsh-home log=C:\LOCAL\DSHA\repo\android\build\payload-staging\files\dsh-home\engine-probe.log fileReady=true
+[probe-t71 2026-12-25T12:20:12.941Z +0.0s] pid=9964 ppid=18264 platform=win32 arch=x64 node=v24.22.3 execPath=C:\Users\ishan\.dsh\dsh-runtimes\dsh-next-primary-runtime\dependencies\node\bin\node.exe
+[probe-t71 2026-12-25T12:20:12.942Z +0.0s] cwd=C:\LOCAL\DSHA\repo\android\build\payload-staging argv=["C:\\Users\\ishan\\.dsh\\dsh-runtimes\\dsh-next-primary-runtime\\dependencies\\node\\bin\\node.exe","C:\\LOCAL\\DSHA\\repo\\android\\build\\payload-staging\\bin\\dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[probe-t71 2026-12-25T12:20:12.942Z +0.0s] env={"DSH_HOME":"C:\\LOCAL\\DSHA\\repo\\android\\build\\payload-staging\\files\\dsh-home","DSH_BRIDGE_FD":null,"HOME":null,"TMPDIR":null,"TMP":null,"PATH":"C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\dotnet\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\Docker\\Docker\\resources\\bin;C:\\Program Files\\WSL\\;C:\\Program Files\\Bandizip\\;C:\\Users\\ishan\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\;C:\\Users\\ishan\\AppData\\Local\\Programs\\Python\\Python312\\;C:\\Users\\ishan\\AppData\\Local\\Programs\\Python\\Launcher\\;C:\\Users\\ishan\\.local\\bin;C:\\Users\\ishan\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\ishan\\tools\\jdk21\\jdk-21.0.13.1+2\\bin;C:\\Users\\ishan\\AppData\\Local\\Programs\\Python\\Python312;C:\\Users\\ishan\\AppData\\Local\\Programs\\Python\\Python312\\Scripts;C:\\Users\\ishan\\.dsh\\dsh-runtimes\\dsh-next-primary-runtime\\dependencies\\node\\bin;C:\\Users\\ishan\\.dsh\\dsh-runtimes\\dsh-next-primary-runtime\\dependencies\\pnpm\\bin;C:\\Users\\ishan\\AppData\\Local\\Android\\Sdk\\platform-tools;C:\\Users\\ishan\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin;C:\\Users\\ishan\\AppData\\Local\\Android\\Sdk\\build-tools\\37.0.0;C:\\Users\\ishan\\tools\\bin;C:\\Users\\ishan\\AppData\\Local\\Strata\\terminal\\current\\bin","NODE_OPTIONS":null,"ANDROID_ROOT":null,"ANDROID_DATA":null,"DSH_PORT":null,"DSH_MOBILE":null,"LANG":null,"SHELL":null}
+[probe-t71 2026-12-25T12:20:12.942Z +0.0s] probe-t71 module=file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@dsh-android/probe-t71/index.js
+[probe-t71 2026-12-25T12:20:12.942Z +0.0s] profileContext={"name":"dsh-mobile","runtimeVersion":"0.3.0-rc.4","dir":"C:\\LOCAL\\DSHA\\repo\\android\\build\\payload-staging\\files\\dsh-home\\profiles\\dsh-mobile","patchPath":"C:\\LOCAL\\DSHA\\repo\\android\\build\\payload-staging\\files\\dsh-home\\profiles\\dsh-mobile\\cordis.patch.yml","installAnchor":"C:\\LOCAL\\DSHA\\repo\\android\\build\\payload-staging\\node_modules\\@deepseek-ai\\dsh\\package.json","startedBundles":["@deepseek-ai/dsh-base","@deepseek-ai/dsh-web-app","@deepseek-ai/dsh-mobile"],"cwd":"C:\\LOCAL\\DSHA\\repo\\android\\build\\payload-staging","home":"C:\\LOCAL\\DSHA\\repo\\android\\build\\payload-staging\\files\\dsh-home","overlayPaths":[]}
+[probe-t71 2026-12-25T12:20:12.943Z +0.0s] probe installed; dumps at 2000,8000,20000,45000ms
+[probe-t71 2026-12-25T12:20:12.943Z +0.0s] ---- DUMP(inline) runtimes=114 eventLines=0 rootState=ACTIVE ----
+[probe-t71 2026-12-25T12:20:12.944Z +0.0s] states={"ACTIVE":53,"LOADING":28,"PENDING":37}
+[probe-t71 2026-12-25T12:20:12.945Z +0.0s] fiber ACTIVE    Loader#1
+[probe-t71 2026-12-25T12:20:12.945Z +0.0s] fiber ACTIVE    isolate#2
+[probe-t71 2026-12-25T12:20:12.945Z +0.0s] fiber ACTIVE    PluginPackages#3
+[probe-t71 2026-12-25T12:20:12.945Z +0.0s] fiber LOADING   Include#4
+[probe-t71 2026-12-25T12:20:12.945Z +0.0s] fiber ACTIVE    Include#5
+[probe-t71 2026-12-25T12:20:12.945Z +0.0s] fiber ACTIVE    Include#6
+[probe-t71 2026-12-25T12:20:12.946Z +0.0s] fiber ACTIVE    Include#7
+[probe-t71 2026-12-25T12:20:12.946Z +0.0s] fiber ACTIVE    Include#8
+[probe-t71 2026-12-25T12:20:12.946Z +0.0s] fiber ACTIVE    Include#9
+[probe-t71 2026-12-25T12:20:12.946Z +0.0s] fiber ACTIVE    Include#10
+[probe-t71 2026-12-25T12:20:12.946Z +0.0s] fiber ACTIVE    Include#11
+[probe-t71 2026-12-25T12:20:12.946Z +0.0s] fiber ACTIVE    Include#12
+[probe-t71 2026-12-25T12:20:12.946Z +0.0s] fiber ACTIVE    Include#13
+[probe-t71 2026-12-25T12:20:12.947Z +0.0s] fiber ACTIVE    Include#14
+[probe-t71 2026-12-25T12:20:12.947Z +0.0s] fiber ACTIVE    Include#15
+[probe-t71 2026-12-25T12:20:12.947Z +0.0s] fiber ACTIVE    Include#16
+[probe-t71 2026-12-25T12:20:12.947Z +0.0s] fiber ACTIVE    Include#17
+[probe-t71 2026-12-25T12:20:12.947Z +0.0s] fiber ACTIVE    Include#18
+[probe-t71 2026-12-25T12:20:12.947Z +0.0s] fiber ACTIVE    Include#19
+[probe-t71 2026-12-25T12:20:12.947Z +0.0s] fiber ACTIVE    Include#20
+[probe-t71 2026-12-25T12:20:12.948Z +0.0s] fiber ACTIVE    Include#21
+[probe-t71 2026-12-25T12:20:12.948Z +0.0s] fiber ACTIVE    Include#22
+[probe-t71 2026-12-25T12:20:12.948Z +0.0s] fiber ACTIVE    Include#23
+[probe-t71 2026-12-25T12:20:12.948Z +0.0s] fiber ACTIVE    Include#24
+[probe-t71 2026-12-25T12:20:12.948Z +0.0s] fiber ACTIVE    Include#25
+[probe-t71 2026-12-25T12:20:12.948Z +0.0s] fiber ACTIVE    Include#26
+[probe-t71 2026-12-25T12:20:12.948Z +0.0s] fiber ACTIVE    Include#27
+[probe-t71 2026-12-25T12:20:12.949Z +0.0s] fiber ACTIVE    Include#28
+[probe-t71 2026-12-25T12:20:12.949Z +0.0s] fiber PENDING   deliverable-file-references#29 MISSING=[systemPrompt]
+[probe-t71 2026-12-25T12:20:12.949Z +0.0s] fiber ACTIVE    Include#30
+[probe-t71 2026-12-25T12:20:12.949Z +0.0s] fiber ACTIVE    Include#31
+[probe-t71 2026-12-25T12:20:12.949Z +0.0s] fiber ACTIVE    Include#32
+[probe-t71 2026-12-25T12:20:12.949Z +0.0s] fiber ACTIVE    Include#33
+[probe-t71 2026-12-25T12:20:12.949Z +0.0s] fiber ACTIVE    Include#34
+[probe-t71 2026-12-25T12:20:12.950Z +0.0s] fiber ACTIVE    Include#35
+[probe-t71 2026-12-25T12:20:12.950Z +0.0s] fiber ACTIVE    Include#36
+[probe-t71 2026-12-25T12:20:12.950Z +0.0s] fiber ACTIVE    Include#37
+[probe-t71 2026-12-25T12:20:12.950Z +0.0s] fiber ACTIVE    Include#38
+[probe-t71 2026-12-25T12:20:12.950Z +0.0s] fiber ACTIVE    Include#39
+[probe-t71 2026-12-25T12:20:12.950Z +0.0s] fiber ACTIVE    Include#40
+[probe-t71 2026-12-25T12:20:12.950Z +0.0s] fiber ACTIVE    Include#41
+[probe-t71 2026-12-25T12:20:12.951Z +0.0s] fiber ACTIVE    Include#42
+[probe-t71 2026-12-25T12:20:12.951Z +0.0s] fiber ACTIVE    Include#43
+[probe-t71 2026-12-25T12:20:12.951Z +0.0s] fiber ACTIVE    Include#44
+[probe-t71 2026-12-25T12:20:12.951Z +0.0s] fiber ACTIVE    Include#45
+[probe-t71 2026-12-25T12:20:12.951Z +0.0s] fiber ACTIVE    Include#46
+[probe-t71 2026-12-25T12:20:12.951Z +0.0s] fiber ACTIVE    Include#47
+[probe-t71 2026-12-25T12:20:12.951Z +0.0s] fiber ACTIVE    Include#48
+[probe-t71 2026-12-25T12:20:12.952Z +0.0s] fiber ACTIVE    Include#49
+[probe-t71 2026-12-25T12:20:12.952Z +0.0s] fiber ACTIVE    Include#50
+[probe-t71 2026-12-25T12:20:12.952Z +0.0s] fiber ACTIVE    Include#51
+[probe-t71 2026-12-25T12:20:12.952Z +0.0s] fiber ACTIVE    Include#52
+[probe-t71 2026-12-25T12:20:12.952Z +0.0s] fiber ACTIVE    Include#53
+[probe-t71 2026-12-25T12:20:12.952Z +0.0s] fiber ACTIVE    Include#54
+[probe-t71 2026-12-25T12:20:12.952Z +0.0s] fiber ACTIVE    Include#55
+[probe-t71 2026-12-25T12:20:12.953Z +0.0s] fiber PENDING   timeout-policy#56 MISSING=[tools]
+[probe-t71 2026-12-25T12:20:12.953Z +0.0s] fiber LOADING   TimerService#57
+[probe-t71 2026-12-25T12:20:12.953Z +0.0s] fiber LOADING   DeepSeekLlmApiExtensionRegistry#58
+[probe-t71 2026-12-25T12:20:12.953Z +0.0s] fiber LOADING   SessionStore#59
+[probe-t71 2026-12-25T12:20:12.953Z +0.0s] fiber PENDING   typert-loader#60 MISSING=[typert]
+[probe-t71 2026-12-25T12:20:12.953Z +0.0s] fiber PENDING   TypertGatewayService#61 MISSING=[typert,remoteAccess]
+[probe-t71 2026-12-25T12:20:12.953Z +0.0s] fiber LOADING   AgentDefaultModelConfig#62
+[probe-t71 2026-12-25T12:20:12.954Z +0.0s] fiber LOADING   LocalJobRegistry#63
+[probe-t71 2026-12-25T12:20:12.954Z +0.0s] fiber PENDING   SettingsForms#64 MISSING=[configEditor]
+[probe-t71 2026-12-25T12:20:12.954Z +0.0s] fiber PENDING   AuthorizationService#65 MISSING=[credentials]
+[probe-t71 2026-12-25T12:20:12.954Z +0.0s] fiber LOADING   DeepSeekAuth#66
+[probe-t71 2026-12-25T12:20:12.954Z +0.0s] fiber LOADING   LocalAttachmentStore#67
+[probe-t71 2026-12-25T12:20:12.954Z +0.0s] fiber PENDING   SessionProjectionRegistry#68 MISSING=[sessionData]
+[probe-t71 2026-12-25T12:20:12.954Z +0.0s] fiber LOADING   Storage#69
+[probe-t71 2026-12-25T12:20:12.955Z +0.0s] fiber PENDING   storage-json#70 MISSING=[storage]
+[probe-t71 2026-12-25T12:20:12.955Z +0.0s] fiber PENDING   storage-domain#71 MISSING=[storage]
+[probe-t71 2026-12-25T12:20:12.955Z +0.0s] fiber PENDING   CliAccounts#72 MISSING=[subprocess,systemPrompt]
+[probe-t71 2026-12-25T12:20:12.955Z +0.0s] fiber LOADING   SkillRegistry#73
+[probe-t71 2026-12-25T12:20:12.955Z +0.0s] fiber PENDING   UpstreamSkills#74 MISSING=[skills]
+[probe-t71 2026-12-25T12:20:12.955Z +0.0s] fiber PENDING   subagent-spawn-in-process#75 MISSING=[subagents]
+[probe-t71 2026-12-25T12:20:12.955Z +0.0s] fiber PENDING   subagent-fork-in-process#76 MISSING=[subagents]
+[probe-t71 2026-12-25T12:20:12.956Z +0.0s] fiber LOADING   LocalSpillStore#77
+[probe-t71 2026-12-25T12:20:12.956Z +0.0s] fiber LOADING   repeat-tool-reminder#78
+[probe-t71 2026-12-25T12:20:12.956Z +0.0s] fiber PENDING   session-log-download#79 MISSING=[commands,connection]
+[probe-t71 2026-12-25T12:20:12.956Z +0.0s] fiber LOADING   Include#80
+[probe-t71 2026-12-25T12:20:12.956Z +0.0s] fiber PENDING   JobController#81 MISSING=[jobs,typert]
+[probe-t71 2026-12-25T12:20:12.956Z +0.0s] fiber PENDING   WorkspaceFiles#82 MISSING=[fs,sandboxPolicy,sessions,typert]
+[probe-t71 2026-12-25T12:20:12.956Z +0.0s] fiber LOADING   Include#83
+[probe-t71 2026-12-25T12:20:12.957Z +0.0s] fiber LOADING   Include#84
+[probe-t71 2026-12-25T12:20:12.957Z +0.0s] fiber PENDING   WebServer#85 MISSING=[webStartup]
+[probe-t71 2026-12-25T12:20:12.957Z +0.0s] fiber LOADING   ClientModuleRegistry#86
+[probe-t71 2026-12-25T12:20:12.957Z +0.0s] fiber LOADING   Include#87
+[probe-t71 2026-12-25T12:20:12.957Z +0.0s] fiber LOADING   Include#88
+[probe-t71 2026-12-25T12:20:12.957Z +0.0s] fiber LOADING   Include#89
+[probe-t71 2026-12-25T12:20:12.957Z +0.0s] fiber PENDING   SessionStatusService#90 MISSING=[remoteAccess,sessions,sessionPersistence,typert]
+[probe-t71 2026-12-25T12:20:12.958Z +0.0s] fiber LOADING   Include#91
+[probe-t71 2026-12-25T12:20:12.958Z +0.0s] fiber LOADING   Include#92
+[probe-t71 2026-12-25T12:20:12.958Z +0.0s] fiber LOADING   Include#93
+[probe-t71 2026-12-25T12:20:12.958Z +0.0s] fiber LOADING   PluginRegistryProbe#94
+[probe-t71 2026-12-25T12:20:12.958Z +0.0s] fiber LOADING   Include#95
+[probe-t71 2026-12-25T12:20:12.958Z +0.0s] fiber LOADING   Include#96
+[probe-t71 2026-12-25T12:20:12.958Z +0.0s] fiber LOADING   Include#97
+[probe-t71 2026-12-25T12:20:12.959Z +0.0s] fiber PENDING   SessionToolResults#98 MISSING=[sessions,typert]
+[probe-t71 2026-12-25T12:20:12.959Z +0.0s] fiber LOADING   ComputerUseGroup#99
+[probe-t71 2026-12-25T12:20:12.959Z +0.0s] fiber PENDING   AgentPreset#100 MISSING=[agentPresets]
+[probe-t71 2026-12-25T12:20:12.959Z +0.0s] fiber PENDING   AgentPreset#101 MISSING=[agentPresets]
+[probe-t71 2026-12-25T12:20:12.959Z +0.0s] fiber PENDING   AgentPreset#102 MISSING=[agentPresets]
+[probe-t71 2026-12-25T12:20:12.959Z +0.0s] fiber PENDING   AgentPreset#103 MISSING=[agentPresets]
+[probe-t71 2026-12-25T12:20:12.959Z +0.0s] fiber PENDING   AgentPreset#104 MISSING=[agentPresets]
+[probe-t71 2026-12-25T12:20:12.960Z +0.0s] fiber PENDING   android-device#105 MISSING=[tools]
+[probe-t71 2026-12-25T12:20:12.960Z +0.0s] fiber LOADING   probe-t71#106
+[probe-t71 2026-12-25T12:20:12.960Z +0.0s] fiber PENDING   SessionStore#107 MISSING=[typert]
+[probe-t71 2026-12-25T12:20:12.960Z +0.0s] fiber PENDING   SessionStore#108 MISSING=[sessionData]
+[probe-t71 2026-12-25T12:20:12.960Z +0.0s] fiber PENDING   AgentDefaultModelConfig#109 MISSING=[settings]
+[probe-t71 2026-12-25T12:20:12.961Z +0.0s] fiber PENDING   Include#110 MISSING=[settings]
+[probe-t71 2026-12-25T12:20:12.961Z +0.0s] fiber PENDING   registerWebCarrier#111 MISSING=[webServer]
+[probe-t71 2026-12-25T12:20:12.961Z +0.0s] fiber PENDING   Include#112 MISSING=[settings]
+[probe-t71 2026-12-25T12:20:12.961Z +0.0s] fiber PENDING   Include#113 MISSING=[settings]
+[probe-t71 2026-12-25T12:20:12.961Z +0.0s] fiber PENDING   Include#114 MISSING=[settings]
+[probe-t71 2026-12-25T12:20:12.961Z +0.0s] fiber PENDING   Include#115 MISSING=[settings]
+[probe-t71 2026-12-25T12:20:12.961Z +0.0s] fiber PENDING   Include#116 MISSING=[settings]
+[probe-t71 2026-12-25T12:20:12.962Z +0.0s] fiber PENDING   Include#117 MISSING=[settings]
+[probe-t71 2026-12-25T12:20:12.962Z +0.0s] fiber PENDING   ComputerUseGroup#118 MISSING=[cuaEnabled]
+[probe-t71 2026-12-25T12:20:12.962Z +0.0s] -- notable (37) --
+[probe-t71 2026-12-25T12:20:12.962Z +0.0s]   PENDING   deliverable-file-references#29 MISSING=[systemPrompt] inject=[systemPrompt] provides=[]
+[probe-t71 2026-12-25T12:20:12.962Z +0.0s]   PENDING   timeout-policy#56 MISSING=[tools] inject=[tools] provides=[]
+[probe-t71 2026-12-25T12:20:12.962Z +0.0s]   PENDING   typert-loader#60 MISSING=[typert] inject=[typert,loader] provides=[loader]
+[probe-t71 2026-12-25T12:20:12.962Z +0.0s]   PENDING   TypertGatewayService#61 MISSING=[typert,remoteAccess] inject=[typert,remoteAccess] provides=[]
+[probe-t71 2026-12-25T12:20:12.963Z +0.0s]   PENDING   SettingsForms#64 MISSING=[configEditor] inject=[configEditor,profileContext] provides=[profileContext]
+[probe-t71 2026-12-25T12:20:12.963Z +0.0s]   PENDING   AuthorizationService#65 MISSING=[credentials] inject=[credentials] provides=[]
+[probe-t71 2026-12-25T12:20:12.963Z +0.0s]   PENDING   SessionProjectionRegistry#68 MISSING=[sessionData] inject=[sessionData] provides=[]
+[probe-t71 2026-12-25T12:20:12.963Z +0.0s]   PENDING   storage-json#70 MISSING=[storage] inject=[storage] provides=[]
+[probe-t71 2026-12-25T12:20:12.963Z +0.0s]   PENDING   storage-domain#71 MISSING=[storage] inject=[storage] provides=[]
+[probe-t71 2026-12-25T12:20:12.963Z +0.0s]   PENDING   CliAccounts#72 MISSING=[subprocess,systemPrompt] inject=[subprocess,systemPrompt] provides=[]
+[probe-t71 2026-12-25T12:20:12.963Z +0.0s]   PENDING   UpstreamSkills#74 MISSING=[skills] inject=[skills] provides=[]
+[probe-t71 2026-12-25T12:20:12.964Z +0.0s]   PENDING   subagent-spawn-in-process#75 MISSING=[subagents] inject=[subagents] provides=[]
+[probe-t71 2026-12-25T12:20:12.964Z +0.0s]   PENDING   subagent-fork-in-process#76 MISSING=[subagents] inject=[subagents] provides=[]
+[probe-t71 2026-12-25T12:20:12.964Z +0.0s]   PENDING   session-log-download#79 MISSING=[commands,connection] inject=[commands,connection] provides=[]
+[probe-t71 2026-12-25T12:20:12.964Z +0.0s]   PENDING   JobController#81 MISSING=[jobs,typert] inject=[jobs,typert] provides=[]
+[probe-t71 2026-12-25T12:20:12.964Z +0.0s]   PENDING   WorkspaceFiles#82 MISSING=[fs,sandboxPolicy,sessions,typert] inject=[fs,sandboxPolicy,sessions,typert] provides=[]
+[probe-t71 2026-12-25T12:20:12.964Z +0.0s]   PENDING   WebServer#85 MISSING=[webStartup] inject=[webStartup] provides=[]
+[probe-t71 2026-12-25T12:20:12.964Z +0.0s]   PENDING   SessionStatusService#90 MISSING=[remoteAccess,sessions,sessionPersistence,typert] inject=[remoteAccess,sessions,sessionPersistence,typert] provides=[]
+[probe-t71 2026-12-25T12:20:12.965Z +0.0s]   PENDING   SessionToolResults#98 MISSING=[sessions,typert] inject=[sessions,typert] provides=[]
+[probe-t71 2026-12-25T12:20:12.965Z +0.0s]   PENDING   AgentPreset#100 MISSING=[agentPresets] inject=[agentPresets] provides=[]
+[probe-t71 2026-12-25T12:20:12.965Z +0.0s]   PENDING   AgentPreset#101 MISSING=[agentPresets] inject=[agentPresets] provides=[]
+[probe-t71 2026-12-25T12:20:12.965Z +0.0s]   PENDING   AgentPreset#102 MISSING=[agentPresets] inject=[agentPresets] provides=[]
+[probe-t71 2026-12-25T12:20:12.965Z +0.0s]   PENDING   AgentPreset#103 MISSING=[agentPresets] inject=[agentPresets] provides=[]
+[probe-t71 2026-12-25T12:20:12.965Z +0.0s]   PENDING   AgentPreset#104 MISSING=[agentPresets] inject=[agentPresets] provides=[]
+[probe-t71 2026-12-25T12:20:12.965Z +0.0s]   PENDING   android-device#105 MISSING=[tools] inject=[tools] provides=[]
+[probe-t71 2026-12-25T12:20:12.966Z +0.0s]   PENDING   SessionStore#107 MISSING=[typert] inject=[typert] provides=[]
+[probe-t71 2026-12-25T12:20:12.966Z +0.0s]   PENDING   SessionStore#108 MISSING=[sessionData] inject=[sessionData] provides=[]
+[probe-t71 2026-12-25T12:20:12.966Z +0.0s]   PENDING   AgentDefaultModelConfig#109 MISSING=[settings] inject=[settings] provides=[]
+[probe-t71 2026-12-25T12:20:12.966Z +0.0s]   PENDING   Include#110 MISSING=[settings] inject=[settings] provides=[]
+[probe-t71 2026-12-25T12:20:12.966Z +0.0s]   PENDING   registerWebCarrier#111 MISSING=[webServer] inject=[webServer] provides=[]
+[probe-t71 2026-12-25T12:20:12.966Z +0.0s]   PENDING   Include#112 MISSING=[settings] inject=[settings] provides=[]
+[probe-t71 2026-12-25T12:20:12.966Z +0.0s]   PENDING   Include#113 MISSING=[settings] inject=[settings] provides=[]
+[probe-t71 2026-12-25T12:20:12.967Z +0.0s]   PENDING   Include#114 MISSING=[settings] inject=[settings] provides=[]
+[probe-t71 2026-12-25T12:20:12.967Z +0.0s]   PENDING   Include#115 MISSING=[settings] inject=[settings] provides=[]
+[probe-t71 2026-12-25T12:20:12.967Z +0.0s]   PENDING   Include#116 MISSING=[settings] inject=[settings] provides=[]
+[probe-t71 2026-12-25T12:20:12.967Z +0.0s]   PENDING   Include#117 MISSING=[settings] inject=[settings] provides=[]
+[probe-t71 2026-12-25T12:20:12.967Z +0.0s]   PENDING   ComputerUseGroup#118 MISSING=[cuaEnabled] inject=[cuaEnabled] provides=[]
+[probe-t71 2026-12-25T12:20:12.968Z +0.0s] absent-from-registry=["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-api-remote-access","@deepseek-ai/dsh-typert-registry","@deepseek-ai/dsh-typert-loader","@deepseek-ai/dsh-host-webserver","@deepseek-ai/dsh-http-proxy","@deepseek-ai/dsh-host-apiproxy","@deepseek-ai/dsh-sdk-jsonrpc-server","@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-api-terminal-controller","@deepseek-ai/dsh-api-settings-controller","@deepseek-ai/dsh-api-job-controller","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-workspace-files","@dsh-android/plugin-device","@dsh-android/android-shell"]
+[probe-t71 2026-12-25T12:20:12.968Z +0.0s] root provides=[]
+[probe-t71 2026-12-25T12:20:12.968Z +0.0s] logs dir absent: C:\LOCAL\DSHA\repo\android\build\payload-staging\files\dsh-home\logs
+[probe-t71 2026-12-25T12:20:12.968Z +0.0s] event status TimerService#57 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.969Z +0.0s] event plugin +Hmr uid=119 inject=[timer,loader]
+[probe-t71 2026-12-25T12:20:12.969Z +0.0s] event status Hmr#119 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.969Z +0.0s] event plugin +LlmRuntime uid=120 inject=[]
+[probe-t71 2026-12-25T12:20:12.970Z +0.0s] event status LlmRuntime#120 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.970Z +0.0s] event status DeepSeekLlmApiExtensionRegistry#58 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.970Z +0.0s] event status SessionStore#59 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.971Z +0.0s] event plugin +RemoteAccessService uid=121 inject=[]
+[probe-t71 2026-12-25T12:20:12.971Z +0.0s] event status RemoteAccessService#121 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.971Z +0.0s] event status AgentDefaultModelConfig#62 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.972Z +0.0s] event status LocalJobRegistry#63 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.972Z +0.0s] event plugin +ConfigEditor uid=122 inject=[loader,profileContext]
+[probe-t71 2026-12-25T12:20:12.972Z +0.0s] event status ConfigEditor#122 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.973Z +0.0s] event status DeepSeekAuth#66 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.973Z +0.0s] event plugin +LocalCredentialProvider uid=123 inject=[]
+[probe-t71 2026-12-25T12:20:12.973Z +0.0s] event status LocalCredentialProvider#123 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.973Z +0.0s] event plugin +PersistedSessionDataService uid=124 inject=[]
+[probe-t71 2026-12-25T12:20:12.974Z +0.0s] event status PersistedSessionDataService#124 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.974Z +0.0s] event status LocalAttachmentStore#67 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.974Z +0.0s] event status Storage#69 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.975Z +0.0s] event status storage-json#70 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.975Z +0.0s] event status storage-domain#71 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.975Z +0.0s] event plugin +shell-env uid=125 inject=[]
+[probe-t71 2026-12-25T12:20:12.975Z +0.0s] event status shell-env#125 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.976Z +0.0s] event status SkillRegistry#73 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.976Z +0.0s] event status UpstreamSkills#74 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.976Z +0.0s] event plugin +CommandRuntime uid=126 inject=[]
+[probe-t71 2026-12-25T12:20:12.976Z +0.0s] event status CommandRuntime#126 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.977Z +0.0s] event plugin +command-feedback uid=127 inject=[commands]
+[probe-t71 2026-12-25T12:20:12.977Z +0.0s] event plugin +NodePtcRuntime uid=128 inject=[fs,subprocess,sandbox,sandboxPolicy]
+[probe-t71 2026-12-25T12:20:12.977Z +0.0s] event status LocalSpillStore#77 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.978Z +0.0s] event plugin +spill-policy uid=129 inject=[tools]
+[probe-t71 2026-12-25T12:20:12.978Z +0.0s] event status repeat-tool-reminder#78 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.978Z +0.0s] event plugin +WebRuntime uid=130 inject=[]
+[probe-t71 2026-12-25T12:20:12.978Z +0.0s] event status WebRuntime#130 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.979Z +0.0s] event plugin +web-search-deepseek uid=131 inject=[web,deepseekAuth]
+[probe-t71 2026-12-25T12:20:12.979Z +0.0s] event plugin +web-fetch-http uid=132 inject=[web]
+[probe-t71 2026-12-25T12:20:12.980Z +0.0s] event status Include#80 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.980Z +0.0s] event plugin +SessionReferenceResolver uid=133 inject=[sessionQuery,sessions,sessionProjections]
+[probe-t71 2026-12-25T12:20:12.980Z +0.0s] event plugin +directory-picker-auto uid=134 inject=[webServer,connection,loader]
+[probe-t71 2026-12-25T12:20:12.981Z +0.0s] event plugin +PluginInventoryGateway uid=135 inject=[loader]
+[probe-t71 2026-12-25T12:20:12.981Z +0.0s] event status PluginInventoryGateway#135 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.981Z +0.0s] event status Include#83 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.982Z +0.0s] event status Include#84 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.982Z +0.0s] event plugin +DynamicCordisRunnerService uid=136 inject=[tools]
+[probe-t71 2026-12-25T12:20:12.982Z +0.0s] event plugin +web-startup uid=137 inject=[cmdlineArgs]
+[probe-t71 2026-12-25T12:20:12.982Z +0.0s] event status web-startup#137 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.983Z +0.0s] event plugin +web-app uid=138 inject=[webServer,webStartup]
+[probe-t71 2026-12-25T12:20:12.995Z +0.1s] event status ClientModuleRegistry#86 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.995Z +0.1s] event plugin +FileUploads uid=139 inject=[agents,attachments,commands,connection]
+[probe-t71 2026-12-25T12:20:12.995Z +0.1s] event plugin +Include uid=140 inject=[typertGateway]
+[probe-t71 2026-12-25T12:20:12.996Z +0.1s] event status Include#87 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.996Z +0.1s] event status Include#88 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.996Z +0.1s] event status Include#89 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.997Z +0.1s] event status Include#91 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.997Z +0.1s] event status Include#92 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.997Z +0.1s] event status Include#93 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.998Z +0.1s] event status PluginRegistryProbe#94 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.998Z +0.1s] event plugin +ConnectorAccounts uid=141 inject=[]
+[probe-t71 2026-12-25T12:20:12.998Z +0.1s] event status ConnectorAccounts#141 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:12.998Z +0.1s] event status Include#95 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.999Z +0.1s] event status Include#96 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:12.999Z +0.1s] event plugin +Include uid=142 inject=[connection,sessionQuery,desktopFiles,workspaceFiles,fs,sandboxPolicy,workspaceChanges]
+[probe-t71 2026-12-25T12:20:12.999Z +0.1s] event plugin +workspace-changes uid=143 inject=[subprocess,fs]
+[probe-t71 2026-12-25T12:20:13.000Z +0.1s] event status Include#97 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.000Z +0.1s] event status probe-t71#106 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.001Z +0.1s] event plugin +RemoteAccessService uid=144 inject=[webServer]
+[probe-t71 2026-12-25T12:20:13.003Z +0.1s] event plugin +storage-domain uid=145 inject=[storage.backend.json]
+[probe-t71 2026-12-25T12:20:13.023Z +0.1s] event status LlmRuntime#120 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.023Z +0.1s] event status RemoteAccessService#121 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.024Z +0.1s] event status ConfigEditor#122 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.024Z +0.1s] event status SettingsForms#64 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.025Z +0.1s] event status PersistedSessionDataService#124 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.025Z +0.1s] event status SessionProjectionRegistry#68 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.025Z +0.1s] event status SessionStore#108 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.025Z +0.1s] event status storage-json#70 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.026Z +0.1s] event status storage-domain#145 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.026Z +0.1s] event status storage-domain#71 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.026Z +0.1s] event plugin +LocalSubprocessRuntime uid=146 inject=[]
+[probe-t71 2026-12-25T12:20:13.026Z +0.1s] event status LocalSubprocessRuntime#146 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.027Z +0.1s] event plugin +LocalSandboxProvider uid=147 inject=[]
+[probe-t71 2026-12-25T12:20:13.027Z +0.1s] event status LocalSandboxProvider#147 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.027Z +0.1s] event status shell-env#125 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.027Z +0.1s] event status UpstreamSkills#74 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.028Z +0.1s] event status CommandRuntime#126 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.028Z +0.1s] event status command-feedback#127 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.028Z +0.1s] event plugin +goal-round-driver uid=148 inject=[agents,goals,sessions]
+[probe-t71 2026-12-25T12:20:13.028Z +0.1s] event plugin +compaction-image-offload uid=149 inject=[agents,sessions]
+[probe-t71 2026-12-25T12:20:13.029Z +0.1s] event status WebRuntime#130 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.029Z +0.1s] event status web-search-deepseek#131 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.029Z +0.1s] event status web-fetch-http#132 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.030Z +0.1s] event plugin +web-deepseek-api uid=150 inject=[web,deepseekAuth]
+[probe-t71 2026-12-25T12:20:13.030Z +0.1s] event status web-deepseek-api#150 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.030Z +0.1s] event plugin +ToolsService uid=151 inject=[systemPrompt]
+[probe-t71 2026-12-25T12:20:13.030Z +0.1s] event plugin +SandboxedFileSystem uid=152 inject=[sandboxPolicy]
+[probe-t71 2026-12-25T12:20:13.031Z +0.1s] event plugin +llm-deepseek-api-key uid=153 inject=[llm,deepseekAuth]
+[probe-t71 2026-12-25T12:20:13.031Z +0.1s] event status llm-deepseek-api-key#153 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.031Z +0.1s] event plugin +llm-deepseek-account uid=154 inject=[llm,deepseekAuth]
+[probe-t71 2026-12-25T12:20:13.031Z +0.1s] event status llm-deepseek-account#154 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.032Z +0.1s] event status PluginInventoryGateway#135 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.032Z +0.1s] event status web-startup#137 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.032Z +0.1s] event status WebServer#85 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.032Z +0.1s] event status ConnectorAccounts#141 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.033Z +0.1s] event plugin +AndroidShellExecutor uid=155 inject=[subprocess]
+[probe-t71 2026-12-25T12:20:13.039Z +0.1s] event plugin +LocalSandboxProvider uid=156 inject=[skills]
+[probe-t71 2026-12-25T12:20:13.039Z +0.1s] event status LocalSandboxProvider#156 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.039Z +0.1s] event plugin +SessionFeedbackService uid=157 inject=[sessions]
+[probe-t71 2026-12-25T12:20:13.039Z +0.1s] event status SessionFeedbackService#157 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.043Z +0.1s] event plugin +llm-deepseek-api-key uid=158 inject=[settings]
+[probe-t71 2026-12-25T12:20:13.046Z +0.1s] event plugin +llm-deepseek-account uid=159 inject=[settings]
+[probe-t71 2026-12-25T12:20:13.046Z +0.1s] event plugin +llm-deepseek-account uid=160 inject=[agents]
+[probe-t71 2026-12-25T12:20:13.056Z +0.1s] event status SettingsForms#64 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.056Z +0.1s] event status AgentDefaultModelConfig#109 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.057Z +0.1s] event status Include#110 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.057Z +0.1s] event status Include#112 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.057Z +0.1s] event status Include#113 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.057Z +0.1s] event status Include#114 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.057Z +0.1s] event status Include#115 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.057Z +0.1s] event status Include#116 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.058Z +0.1s] event status Include#117 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.058Z +0.1s] event status llm-deepseek-api-key#158 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.058Z +0.1s] event status llm-deepseek-account#159 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.059Z +0.1s] event plugin +llm-pi-ai uid=161 inject=[llm]
+[probe-t71 2026-12-25T12:20:13.059Z +0.1s] event status llm-pi-ai#161 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.059Z +0.1s] event plugin +session-persistence-jsonl uid=162 inject=[]
+[probe-t71 2026-12-25T12:20:13.059Z +0.1s] event status session-persistence-jsonl#162 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.059Z +0.1s] event status SessionProjectionRegistry#68 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.060Z +0.1s] event status storage-domain#145 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.060Z +0.1s] event status LocalSubprocessRuntime#146 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.061Z +0.1s] event status AndroidShellExecutor#155 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.065Z +0.1s] event status LocalSandboxProvider#156 LOADING -> UNLOADING
+[probe-t71 2026-12-25T12:20:13.065Z +0.1s] event status LocalSandboxProvider#147 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.065Z +0.1s] event status command-feedback#127 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.066Z +0.1s] event plugin +session-checkpoint-policy uid=163 inject=[llm,sessionPersistence,sessions,tools]
+[probe-t71 2026-12-25T12:20:13.066Z +0.1s] event status web-search-deepseek#131 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.066Z +0.1s] event status web-fetch-http#132 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.067Z +0.1s] event status web-deepseek-api#150 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.067Z +0.1s] event plugin +native-tool-registry uid=164 inject=[tools]
+[probe-t71 2026-12-25T12:20:13.067Z +0.1s] event status llm-deepseek-api-key#153 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.067Z +0.1s] event status llm-deepseek-account#154 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.070Z +0.1s] event plugin +llm-pi-ai uid=165 inject=[settings]
+[probe-t71 2026-12-25T12:20:13.070Z +0.1s] event status llm-pi-ai#165 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.071Z +0.1s] event plugin +llm-pi-ai uid=166 inject=[authorization]
+[probe-t71 2026-12-25T12:20:13.077Z +0.1s] event plugin +session-persistence-jsonl-service uid=167 inject=[]
+[probe-t71 2026-12-25T12:20:13.077Z +0.1s] event status session-persistence-jsonl-service#167 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.078Z +0.1s] event status SessionFeedbackService#157 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.083Z +0.1s] event plugin +TypertRegistry uid=168 inject=[]
+[probe-t71 2026-12-25T12:20:13.083Z +0.1s] event status TypertRegistry#168 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.083Z +0.1s] event plugin +SessionTitleService uid=169 inject=[sessions,sessionProjections,agents]
+[probe-t71 2026-12-25T12:20:13.084Z +0.1s] event plugin +UserQuestionService uid=170 inject=[]
+[probe-t71 2026-12-25T12:20:13.084Z +0.1s] event status UserQuestionService#170 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.084Z +0.1s] event plugin +AgentRegistry uid=171 inject=[sessionProjections]
+[probe-t71 2026-12-25T12:20:13.084Z +0.1s] event status AgentRegistry#171 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.084Z +0.1s] event plugin +llm-retry uid=172 inject=[agents,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.141Z +0.2s] event status AgentDefaultModelConfig#109 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.141Z +0.2s] event status Include#110 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.141Z +0.2s] event status Include#112 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.142Z +0.2s] event status Include#113 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.142Z +0.2s] event status Include#114 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.142Z +0.2s] event status Include#115 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.142Z +0.2s] event status Include#116 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.143Z +0.2s] event status Include#117 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.143Z +0.2s] event status llm-deepseek-api-key#158 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.143Z +0.2s] event status llm-deepseek-account#159 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.143Z +0.2s] event plugin +DeepSeekAccount uid=173 inject=[credentials,authorization]
+[probe-t71 2026-12-25T12:20:13.144Z +0.2s] event status llm-pi-ai#161 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.145Z +0.2s] event plugin +WorkingDirectoryService uid=174 inject=[fs,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.145Z +0.2s] event plugin +AgentPresetRegistry uid=175 inject=[loader,sessionProjections,agents]
+[probe-t71 2026-12-25T12:20:13.145Z +0.2s] event plugin +SessionProjectionCache uid=176 inject=[storageDomain,sessionData,sessions]
+[probe-t71 2026-12-25T12:20:13.146Z +0.2s] event status SessionProjectionCache#176 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.146Z +0.2s] event status AndroidShellExecutor#155 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.146Z +0.2s] event plugin +SandboxPolicyService uid=177 inject=[sessionProjections]
+[probe-t71 2026-12-25T12:20:13.146Z +0.2s] event status SandboxPolicyService#177 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.147Z +0.2s] event plugin +ApprovalService uid=178 inject=[sessionProjections]
+[probe-t71 2026-12-25T12:20:13.147Z +0.2s] event status ApprovalService#178 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.147Z +0.2s] event plugin +PermissionPresetService uid=179 inject=[shell,approval,sessions,agents,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.147Z +0.2s] event plugin +GoalService uid=180 inject=[agents,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.148Z +0.2s] event plugin +TokenMeter uid=181 inject=[sessionProjections]
+[probe-t71 2026-12-25T12:20:13.148Z +0.2s] event status TokenMeter#181 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.148Z +0.2s] event plugin +SubagentRuntime uid=182 inject=[workingDirectory,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.148Z +0.2s] event plugin +TeamService uid=183 inject=[agents,sessions,sessionPersistence,sessionProjections,subagents]
+[probe-t71 2026-12-25T12:20:13.149Z +0.2s] event plugin +SystemPrompt uid=184 inject=[sessionProjections]
+[probe-t71 2026-12-25T12:20:13.149Z +0.2s] event status SystemPrompt#184 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.149Z +0.2s] event plugin +MessageFeedbackService uid=185 inject=[sessions,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.149Z +0.2s] event status MessageFeedbackService#185 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.150Z +0.2s] event plugin +WorkspaceRegistry uid=186 inject=[storageDomain,sessionPersistence]
+[probe-t71 2026-12-25T12:20:13.150Z +0.2s] event plugin +LocalFileReferenceService uid=187 inject=[agents,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.150Z +0.2s] event plugin +session-stats uid=188 inject=[sessionProjections]
+[probe-t71 2026-12-25T12:20:13.150Z +0.2s] event status session-stats#188 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.151Z +0.2s] event plugin +session-turn-outline uid=189 inject=[sessionProjections]
+[probe-t71 2026-12-25T12:20:13.151Z +0.2s] event status session-turn-outline#189 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.151Z +0.2s] event plugin +SettingsController uid=190 inject=[]
+[probe-t71 2026-12-25T12:20:13.151Z +0.2s] event status SettingsController#190 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.151Z +0.2s] event plugin +client-connection uid=191 inject=[webStartup]
+[probe-t71 2026-12-25T12:20:13.152Z +0.2s] event status client-connection#191 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.152Z +0.2s] event plugin +DeviceHub uid=192 inject=[connection]
+[probe-t71 2026-12-25T12:20:13.152Z +0.2s] event plugin +ActionCards uid=193 inject=[agents,sessionProjections,remoteAccess]
+[probe-t71 2026-12-25T12:20:13.152Z +0.2s] event plugin +creation-recommendations uid=194 inject=[tools,pluginManager,agents,subagents,profileContext,skills,actionCards]
+[probe-t71 2026-12-25T12:20:13.153Z +0.2s] event plugin +plugin-recommendations uid=195 inject=[pluginManager,agents,skills,actionCards]
+[probe-t71 2026-12-25T12:20:13.153Z +0.2s] event plugin +ExecHostRegistry uid=196 inject=[]
+[probe-t71 2026-12-25T12:20:13.153Z +0.2s] event status ExecHostRegistry#196 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.165Z +0.2s] event plugin +UserQuestionService uid=197 inject=[sessionProjections]
+[probe-t71 2026-12-25T12:20:13.166Z +0.2s] event status UserQuestionService#197 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.166Z +0.2s] event plugin +AgentRegistry uid=198 inject=[typert]
+[probe-t71 2026-12-25T12:20:13.217Z +0.3s] event status llm-pi-ai#165 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.218Z +0.3s] event status session-persistence-jsonl-service#167 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.218Z +0.3s] event status WorkspaceRegistry#186 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.223Z +0.3s] event plugin +CredentialsController uid=199 inject=[]
+[probe-t71 2026-12-25T12:20:13.223Z +0.3s] event status CredentialsController#199 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.223Z +0.3s] event plugin +ModelController uid=200 inject=[llm,agentDefaultModel]
+[probe-t71 2026-12-25T12:20:13.223Z +0.3s] event status ModelController#200 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.224Z +0.3s] event plugin +client-connection uid=201 inject=[connection.authentication,webStartup]
+[probe-t71 2026-12-25T12:20:13.224Z +0.3s] event plugin +client-connection uid=202 inject=[attachments,webStartup]
+[probe-t71 2026-12-25T12:20:13.225Z +0.3s] event status client-connection#202 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.225Z +0.3s] event status ComputerUseGroup#99 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.234Z +0.3s] event status TypertRegistry#168 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.234Z +0.3s] event status typert-loader#60 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.234Z +0.3s] event status TypertGatewayService#61 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.234Z +0.3s] event status JobController#81 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.235Z +0.3s] event status SessionStatusService#90 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.235Z +0.3s] event status SessionToolResults#98 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.235Z +0.3s] event status SessionStore#107 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.235Z +0.3s] event status AgentRegistry#198 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.236Z +0.3s] event plugin +session-title-first-prompt-llm uid=203 inject=[sessionTitle,llm,sessions]
+[probe-t71 2026-12-25T12:20:13.238Z +0.3s] event plugin +working-directory-context uid=204 inject=[systemPrompt,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.239Z +0.3s] event plugin +tool-agent-team uid=205 inject=[agentTeams,subagents,tools,systemPrompt,agents]
+[probe-t71 2026-12-25T12:20:13.239Z +0.3s] event plugin +AgentLoop uid=206 inject=[agents,sessions,llm,tools,systemPrompt,sessionProjections,sessionData]
+[probe-t71 2026-12-25T12:20:13.239Z +0.3s] event plugin +SubagentModelSelectionConfig uid=207 inject=[]
+[probe-t71 2026-12-25T12:20:13.240Z +0.3s] event status SubagentModelSelectionConfig#207 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.240Z +0.3s] event plugin +SessionController uid=208 inject=[agentDefaultModel,agents,attachments,fileUploads,llm,remoteAccess,sessions,sessionProjections,sessionQuery,typert,typertGateway,workspaceRegistry]
+[probe-t71 2026-12-25T12:20:13.241Z +0.3s] event status SettingsController#190 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.241Z +0.3s] event plugin +WorkspaceController uid=209 inject=[remoteAccess,typert,workspaceRegistry]
+[probe-t71 2026-12-25T12:20:13.242Z +0.3s] event status client-connection#191 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.242Z +0.3s] event status client-connection#201 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.243Z +0.3s] event plugin +host-authentication-token uid=210 inject=[connection,connection.authentication,credentials]
+[probe-t71 2026-12-25T12:20:13.243Z +0.3s] event plugin +RemoteConnection uid=211 inject=[connection,connection.authentication,credentials,webServer,webApp]
+[probe-t71 2026-12-25T12:20:13.243Z +0.3s] event plugin +DeepseekChatImportService uid=212 inject=[typert,connection,agents,sessionData,sessionPersistence,workspaceRegistry]
+[probe-t71 2026-12-25T12:20:13.244Z +0.3s] event status ExecHostRegistry#196 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.322Z +0.4s] event plugin +TypertGatewayService uid=213 inject=[connection]
+[probe-t71 2026-12-25T12:20:13.322Z +0.4s] event plugin +TypertGatewayService uid=214 inject=[connection,webServer]
+[probe-t71 2026-12-25T12:20:13.331Z +0.4s] event status CredentialsController#199 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.331Z +0.4s] event status ModelController#200 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.332Z +0.4s] event status client-connection#202 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.333Z +0.4s] event plugin +scope uid=215 inject=[webStartup]
+[probe-t71 2026-12-25T12:20:13.333Z +0.4s] event status scope#215 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.333Z +0.4s] event plugin +client-connection uid=216 inject=[webServer,webStartup]
+[probe-t71 2026-12-25T12:20:13.335Z +0.4s] event status TypertGatewayService#61 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.335Z +0.4s] event status Include#140 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.336Z +0.4s] event status JobController#81 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.336Z +0.4s] event status SessionStatusService#90 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.337Z +0.4s] event status SessionToolResults#98 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.337Z +0.4s] event status SessionStore#107 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.337Z +0.4s] event status AgentRegistry#198 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.337Z +0.4s] event status SessionStore#108 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.340Z +0.4s] event plugin +SqliteSessionQueryEngine uid=217 inject=[sessions,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.340Z +0.4s] event status SqliteSessionQueryEngine#217 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.341Z +0.4s] event status SubagentModelSelectionConfig#207 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.342Z +0.4s] event status client-connection#201 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.343Z +0.4s] event status session-log-download#79 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.343Z +0.4s] event status DeviceHub#192 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.343Z +0.4s] event status TypertGatewayService#213 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.347Z +0.4s] event plugin +SqliteSessionQueryEngine uid=218 inject=[sessionPersistence]
+[probe-t71 2026-12-25T12:20:13.347Z +0.4s] event status SqliteSessionQueryEngine#218 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.348Z +0.4s] event plugin +SqliteSessionQueryEngine uid=219 inject=[sessionPersistence]
+[probe-t71 2026-12-25T12:20:13.348Z +0.4s] event status SqliteSessionQueryEngine#219 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.349Z +0.4s] event status scope#215 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.351Z +0.4s] event status Include#140 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.352Z +0.4s] event plugin +SandboxPolicyService uid=220 inject=[systemPrompt]
+[probe-t71 2026-12-25T12:20:13.353Z +0.4s] event plugin +ApprovalService uid=221 inject=[systemPrompt]
+[probe-t71 2026-12-25T12:20:13.353Z +0.4s] event status session-log-download#79 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.353Z +0.4s] event status DeviceHub#192 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.354Z +0.4s] event status TypertGatewayService#213 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.355Z +0.4s] event status SqliteSessionQueryEngine#218 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.355Z +0.4s] event status SqliteSessionQueryEngine#219 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.358Z +0.4s] event status session-persistence-jsonl#162 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.359Z +0.4s] event status AgentRegistry#171 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.360Z +0.4s] event status FileUploads#139 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.360Z +0.4s] event status compaction-image-offload#149 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.360Z +0.4s] event status llm-deepseek-account#160 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.361Z +0.4s] event status SessionTitleService#169 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.361Z +0.4s] event status llm-retry#172 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.361Z +0.4s] event status AgentPresetRegistry#175 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.361Z +0.4s] event status GoalService#180 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.361Z +0.4s] event status ActionCards#193 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.362Z +0.4s] event status SandboxPolicyService#177 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.362Z +0.4s] event status SandboxedFileSystem#152 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.362Z +0.4s] event status SystemPrompt#184 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.363Z +0.4s] event status deliverable-file-references#29 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.363Z +0.4s] event status CliAccounts#72 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.363Z +0.4s] event status ToolsService#151 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.363Z +0.4s] event status SandboxPolicyService#220 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.364Z +0.4s] event status ApprovalService#221 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.364Z +0.4s] event status MessageFeedbackService#185 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.365Z +0.4s] event status session-stats#188 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.365Z +0.4s] event status session-turn-outline#189 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.365Z +0.4s] event status UserQuestionService#197 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.366Z +0.4s] event plugin +llm-deepseek-account uid=222 inject=[deepseekAccount]
+[probe-t71 2026-12-25T12:20:13.370Z +0.4s] event status FileUploads#139 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.371Z +0.4s] event status compaction-image-offload#149 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.372Z +0.4s] event status llm-deepseek-account#160 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.372Z +0.4s] event status SandboxedFileSystem#152 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.372Z +0.4s] event status WorkspaceFiles#82 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.373Z +0.4s] event status NodePtcRuntime#128 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.373Z +0.4s] event status workspace-changes#143 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.373Z +0.4s] event status WorkingDirectoryService#174 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.374Z +0.4s] event status deliverable-file-references#29 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.374Z +0.4s] event status CliAccounts#72 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.374Z +0.4s] event status ToolsService#151 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.375Z +0.4s] event status timeout-policy#56 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.375Z +0.4s] event status android-device#105 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.375Z +0.4s] event status spill-policy#129 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.375Z +0.4s] event status DynamicCordisRunnerService#136 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.376Z +0.4s] event status session-checkpoint-policy#163 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.376Z +0.4s] event status native-tool-registry#164 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.376Z +0.4s] event status AgentLoop#206 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.376Z +0.4s] event status SandboxPolicyService#220 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.376Z +0.4s] event status ApprovalService#221 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.377Z +0.4s] event plugin +PluginManager uid=223 inject=[loader,profileContext]
+[probe-t71 2026-12-25T12:20:13.377Z +0.4s] event status PluginManager#223 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.378Z +0.4s] event plugin +DesktopFiles uid=224 inject=[fs]
+[probe-t71 2026-12-25T12:20:13.378Z +0.4s] event status DesktopFiles#224 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.378Z +0.4s] event plugin +WorkspaceFiles uid=225 inject=[sessions,typert]
+[probe-t71 2026-12-25T12:20:13.378Z +0.4s] event status WorkspaceFiles#225 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.381Z +0.4s] event status ApprovalService#178 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.382Z +0.4s] event status PermissionPresetService#179 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.423Z +0.5s] event plugin +PluginManager uid=226 inject=[connection]
+[probe-t71 2026-12-25T12:20:13.423Z +0.5s] event status PluginManager#226 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.424Z +0.5s] event status WorkspaceFiles#82 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.424Z +0.5s] event status NodePtcRuntime#128 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.425Z +0.5s] event status workspace-changes#143 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.426Z +0.5s] event plugin +PermissionPresetService uid=227 inject=[settings]
+[probe-t71 2026-12-25T12:20:13.426Z +0.5s] event status PermissionPresetService#227 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.427Z +0.5s] event status timeout-policy#56 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.427Z +0.5s] event status android-device#105 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.428Z +0.5s] event status spill-policy#129 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.428Z +0.5s] event status DynamicCordisRunnerService#136 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.429Z +0.5s] event status session-checkpoint-policy#163 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.429Z +0.5s] event status native-tool-registry#164 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.431Z +0.5s] event status PluginManager#223 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.431Z +0.5s] event status SqliteSessionQueryEngine#217 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.432Z +0.5s] event status SessionReferenceResolver#133 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.432Z +0.5s] event status DesktopFiles#224 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.432Z +0.5s] event status Include#142 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.433Z +0.5s] event status WorkspaceFiles#225 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.434Z +0.5s] event status PluginManager#226 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.484Z +0.5s] event status PermissionPresetService#227 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.485Z +0.5s] event status UserQuestionService#170 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.485Z +0.5s] event status SessionReferenceResolver#133 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.485Z +0.5s] event status Include#142 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.486Z +0.6s] event status llm-retry#172 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.487Z +0.6s] event status GoalService#180 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.487Z +0.6s] event status goal-round-driver#148 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.487Z +0.6s] event status ActionCards#193 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.488Z +0.6s] event status plugin-recommendations#195 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.488Z +0.6s] event plugin +PermissionPresetService uid=228 inject=[commands]
+[probe-t71 2026-12-25T12:20:13.488Z +0.6s] event status PermissionPresetService#228 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.489Z +0.6s] event plugin +PluginRecommendations uid=229 inject=[pluginManager,agents,skills,actionCards]
+[probe-t71 2026-12-25T12:20:13.490Z +0.6s] event status PluginRecommendations#229 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.495Z +0.6s] event plugin +AgentPresetRegistry uid=230 inject=[settings]
+[probe-t71 2026-12-25T12:20:13.495Z +0.6s] event status AgentPresetRegistry#230 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.496Z +0.6s] event status goal-round-driver#148 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.497Z +0.6s] event status PermissionPresetService#228 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.498Z +0.6s] event status PluginRecommendations#229 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.499Z +0.6s] event status PermissionPresetService#179 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.543Z +0.6s] event status AgentPresetRegistry#230 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.544Z +0.6s] event status AgentPresetRegistry#175 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.544Z +0.6s] event status AgentPreset#100 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.544Z +0.6s] event status AgentPreset#101 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.544Z +0.6s] event status AgentPreset#102 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.544Z +0.6s] event status AgentPreset#103 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.545Z +0.6s] event status AgentPreset#104 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.545Z +0.6s] event status Include#4 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.546Z +0.6s] event status TokenMeter#181 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.546Z +0.6s] event plugin +scope uid=231 inject=[]
+[probe-t71 2026-12-25T12:20:13.547Z +0.6s] event status scope#231 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.547Z +0.6s] event plugin +scope uid=232 inject=[]
+[probe-t71 2026-12-25T12:20:13.547Z +0.6s] event status scope#232 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.547Z +0.6s] event plugin +scope uid=233 inject=[]
+[probe-t71 2026-12-25T12:20:13.548Z +0.6s] event status scope#233 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.548Z +0.6s] event plugin +scope uid=234 inject=[]
+[probe-t71 2026-12-25T12:20:13.548Z +0.6s] event status scope#234 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.548Z +0.6s] event plugin +scope uid=235 inject=[]
+[probe-t71 2026-12-25T12:20:13.549Z +0.6s] event status scope#235 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.549Z +0.6s] event status WorkingDirectoryService#174 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.549Z +0.6s] event status SubagentRuntime#182 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.549Z +0.6s] event status LocalFileReferenceService#187 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.550Z +0.6s] event status working-directory-context#204 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.550Z +0.6s] event status AgentLoop#206 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.556Z +0.6s] event plugin +LocalFileReferenceService uid=236 inject=[execHosts]
+[probe-t71 2026-12-25T12:20:13.556Z +0.6s] event status LocalFileReferenceService#236 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.562Z +0.6s] event status scope#231 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.562Z +0.6s] event status scope#232 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.562Z +0.6s] event status scope#233 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.563Z +0.6s] event status scope#234 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.563Z +0.6s] event status scope#235 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.563Z +0.6s] event status plugin-recommendations#195 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.564Z +0.6s] event status LocalFileReferenceService#187 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.565Z +0.6s] event status working-directory-context#204 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.565Z +0.6s] event status SessionTitleService#169 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.566Z +0.6s] event status session-title-first-prompt-llm#203 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.566Z +0.6s] event status LocalFileReferenceService#236 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.663Z +0.7s] event status session-title-first-prompt-llm#203 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.665Z +0.7s] event status typert-loader#60 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.665Z +0.7s] event plugin +Group uid=237 inject=[]
+[probe-t71 2026-12-25T12:20:13.666Z +0.7s] event status Group#237 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.666Z +0.7s] event plugin +Group uid=238 inject=[]
+[probe-t71 2026-12-25T12:20:13.666Z +0.7s] event status Group#238 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.666Z +0.7s] event plugin +Group uid=239 inject=[]
+[probe-t71 2026-12-25T12:20:13.666Z +0.7s] event status Group#239 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.667Z +0.7s] event plugin +Group uid=240 inject=[]
+[probe-t71 2026-12-25T12:20:13.667Z +0.7s] event status Group#240 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.667Z +0.7s] event plugin +Group uid=241 inject=[]
+[probe-t71 2026-12-25T12:20:13.667Z +0.7s] event status Group#241 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.667Z +0.7s] event plugin +Group uid=242 inject=[]
+[probe-t71 2026-12-25T12:20:13.668Z +0.7s] event status Group#242 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.668Z +0.7s] event plugin +Group uid=243 inject=[]
+[probe-t71 2026-12-25T12:20:13.668Z +0.7s] event status Group#243 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.668Z +0.7s] event plugin +Group uid=244 inject=[]
+[probe-t71 2026-12-25T12:20:13.668Z +0.7s] event status Group#244 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.669Z +0.7s] event plugin +Group uid=245 inject=[]
+[probe-t71 2026-12-25T12:20:13.669Z +0.7s] event status Group#245 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.691Z +0.8s] event plugin +tool-web uid=246 inject=[tools,web,systemPrompt,agents]
+[probe-t71 2026-12-25T12:20:13.691Z +0.8s] event status tool-web#246 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.691Z +0.8s] event plugin +working-directory-context uid=247 inject=[systemPrompt,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.691Z +0.8s] event status working-directory-context#247 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.692Z +0.8s] event plugin +native-tool-registry uid=248 inject=[tools]
+[probe-t71 2026-12-25T12:20:13.692Z +0.8s] event status native-tool-registry#248 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.692Z +0.8s] event plugin +tool-web uid=249 inject=[tools,web,systemPrompt,agents]
+[probe-t71 2026-12-25T12:20:13.693Z +0.8s] event status tool-web#249 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.693Z +0.8s] event plugin +tool-web uid=250 inject=[tools,web,systemPrompt,agents]
+[probe-t71 2026-12-25T12:20:13.693Z +0.8s] event status tool-web#250 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.693Z +0.8s] event plugin +tool-web uid=251 inject=[tools,web,systemPrompt,agents]
+[probe-t71 2026-12-25T12:20:13.693Z +0.8s] event status tool-web#251 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.694Z +0.8s] event plugin +SubagentRuntime uid=252 inject=[agents]
+[probe-t71 2026-12-25T12:20:13.694Z +0.8s] event status SubagentRuntime#252 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.703Z +0.8s] event plugin +activationOwner uid=253 inject=[]
+[probe-t71 2026-12-25T12:20:13.703Z +0.8s] event status activationOwner#253 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.704Z +0.8s] event status tool-web#246 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.704Z +0.8s] event status working-directory-context#247 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.705Z +0.8s] event status native-tool-registry#248 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.705Z +0.8s] event status tool-web#249 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.705Z +0.8s] event status tool-web#250 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.706Z +0.8s] event status tool-web#251 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.706Z +0.8s] event status SubagentRuntime#252 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.707Z +0.8s] event plugin +progress-updates uid=254 inject=[systemPrompt]
+[probe-t71 2026-12-25T12:20:13.707Z +0.8s] event status progress-updates#254 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.708Z +0.8s] event status activationOwner#253 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.708Z +0.8s] event status SubagentRuntime#182 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.708Z +0.8s] event status subagent-spawn-in-process#75 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.708Z +0.8s] event status subagent-fork-in-process#76 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.709Z +0.8s] event status TeamService#183 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.709Z +0.8s] event status creation-recommendations#194 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.711Z +0.8s] event status progress-updates#254 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.712Z +0.8s] event status subagent-spawn-in-process#75 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.713Z +0.8s] event status subagent-fork-in-process#76 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.715Z +0.8s] event status creation-recommendations#194 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.716Z +0.8s] event plugin +tool-jobs uid=255 inject=[tools,jobs,systemPrompt]
+[probe-t71 2026-12-25T12:20:13.716Z +0.8s] event status tool-jobs#255 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.716Z +0.8s] event plugin +tool-jobs uid=256 inject=[tools,jobs,systemPrompt]
+[probe-t71 2026-12-25T12:20:13.716Z +0.8s] event status tool-jobs#256 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.716Z +0.8s] event plugin +tool-jobs uid=257 inject=[tools,jobs,systemPrompt]
+[probe-t71 2026-12-25T12:20:13.717Z +0.8s] event status tool-jobs#257 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.717Z +0.8s] event plugin +latest-reminder uid=258 inject=[agents]
+[probe-t71 2026-12-25T12:20:13.717Z +0.8s] event status latest-reminder#258 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.723Z +0.8s] event status tool-jobs#255 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.724Z +0.8s] event status tool-jobs#256 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.724Z +0.8s] event status tool-jobs#257 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.725Z +0.8s] event plugin +scope uid=259 inject=[tools,pluginManager,sandboxPolicy]
+[probe-t71 2026-12-25T12:20:13.725Z +0.8s] event status scope#259 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.725Z +0.8s] event plugin +scope uid=260 inject=[tools,pluginManager,sandboxPolicy]
+[probe-t71 2026-12-25T12:20:13.725Z +0.8s] event status scope#260 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.725Z +0.8s] event plugin +scope uid=261 inject=[tools,pluginManager,sandboxPolicy]
+[probe-t71 2026-12-25T12:20:13.726Z +0.8s] event status scope#261 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.726Z +0.8s] event status latest-reminder#258 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.729Z +0.8s] event status TeamService#183 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.729Z +0.8s] event status tool-agent-team#205 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.730Z +0.8s] event plugin +tool-pwsh uid=262 inject=[tools,shell,systemPrompt,shellEnv,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.730Z +0.8s] event status tool-pwsh#262 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.731Z +0.8s] event plugin +tool-pwsh uid=263 inject=[tools,shell,systemPrompt,shellEnv,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.731Z +0.8s] event status tool-pwsh#263 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.731Z +0.8s] event plugin +tool-pwsh uid=264 inject=[tools,shell,systemPrompt,shellEnv,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.731Z +0.8s] event status tool-pwsh#264 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.732Z +0.8s] event plugin +tool-skill uid=265 inject=[agents,tools,skills,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.732Z +0.8s] event status tool-skill#265 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.732Z +0.8s] event plugin +tool-skill uid=266 inject=[agents,tools,skills,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.733Z +0.8s] event status tool-skill#266 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.733Z +0.8s] event plugin +tool-skill uid=267 inject=[agents,tools,skills,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.733Z +0.8s] event status tool-skill#267 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.734Z +0.8s] event plugin +tool-cordis uid=268 inject=[tools,cordisInspect]
+[probe-t71 2026-12-25T12:20:13.735Z +0.8s] event status tool-cordis#268 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.735Z +0.8s] event plugin +tool-cordis uid=269 inject=[tools,cordisInspect]
+[probe-t71 2026-12-25T12:20:13.735Z +0.8s] event status tool-cordis#269 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.735Z +0.8s] event plugin +tool-present uid=270 inject=[tools,fs,agents,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.736Z +0.8s] event status tool-present#270 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.736Z +0.8s] event plugin +tool-present uid=271 inject=[tools,fs,agents,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.736Z +0.8s] event status tool-present#271 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.736Z +0.8s] event plugin +tool-present uid=272 inject=[tools,fs,agents,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.736Z +0.8s] event status tool-present#272 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.737Z +0.8s] event status scope#259 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.737Z +0.8s] event status scope#260 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.737Z +0.8s] event status scope#261 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.738Z +0.8s] event plugin +ptc-tool-registry uid=273 inject=[tools,systemPrompt,ptcRuntime]
+[probe-t71 2026-12-25T12:20:13.738Z +0.8s] event status ptc-tool-registry#273 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.738Z +0.8s] event plugin +scope uid=274 inject=[tools]
+[probe-t71 2026-12-25T12:20:13.738Z +0.8s] event status scope#274 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.742Z +0.8s] event plugin +tool-pwsh uid=275 inject=[jobs]
+[probe-t71 2026-12-25T12:20:13.742Z +0.8s] event status tool-pwsh#275 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.743Z +0.8s] event plugin +tool-pwsh uid=276 inject=[jobs]
+[probe-t71 2026-12-25T12:20:13.743Z +0.8s] event status tool-pwsh#276 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.743Z +0.8s] event plugin +tool-pwsh uid=277 inject=[jobs]
+[probe-t71 2026-12-25T12:20:13.743Z +0.8s] event status tool-pwsh#277 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.748Z +0.8s] event plugin +scope uid=278 inject=[pluginMarket]
+[probe-t71 2026-12-25T12:20:13.749Z +0.8s] event status tool-agent-team#205 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.749Z +0.8s] event plugin +agent-instructions uid=279 inject=[agents,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.749Z +0.8s] event status agent-instructions#279 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.750Z +0.8s] event plugin +agent-instructions uid=280 inject=[agents,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.750Z +0.8s] event status agent-instructions#280 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.750Z +0.8s] event plugin +agent-instructions uid=281 inject=[agents,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.750Z +0.8s] event status agent-instructions#281 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.750Z +0.8s] event plugin +time-context uid=282 inject=[agents,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.751Z +0.8s] event status time-context#282 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.751Z +0.8s] event plugin +time-context uid=283 inject=[agents,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.751Z +0.8s] event status time-context#283 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.751Z +0.8s] event plugin +time-context uid=284 inject=[agents,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.751Z +0.8s] event status time-context#284 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.753Z +0.8s] event status tool-pwsh#262 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.754Z +0.8s] event status tool-pwsh#263 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.755Z +0.8s] event status tool-pwsh#264 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.756Z +0.8s] event plugin +tool-fs-search uid=285 inject=[tools,systemPrompt,subprocess,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.756Z +0.8s] event status tool-fs-search#285 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.756Z +0.8s] event plugin +tool-fs-search uid=286 inject=[tools,systemPrompt,subprocess,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.756Z +0.8s] event status tool-fs-search#286 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.757Z +0.8s] event plugin +tool-fs-search uid=287 inject=[tools,systemPrompt,subprocess,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.757Z +0.8s] event status tool-fs-search#287 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.757Z +0.8s] event status tool-skill#265 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.757Z +0.8s] event status tool-skill#266 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.758Z +0.8s] event status tool-skill#267 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.758Z +0.8s] event plugin +tool-goal uid=288 inject=[agents,goals,tools,systemPrompt,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.758Z +0.8s] event status tool-goal#288 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.759Z +0.8s] event plugin +tool-goal uid=289 inject=[agents,goals,tools,systemPrompt,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.759Z +0.8s] event status tool-goal#289 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.759Z +0.8s] event plugin +tool-goal uid=290 inject=[agents,goals,tools,systemPrompt,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.759Z +0.8s] event status tool-goal#290 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.760Z +0.8s] event plugin +tool-todo uid=291 inject=[tools,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.760Z +0.8s] event status tool-todo#291 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.760Z +0.8s] event plugin +tool-todo uid=292 inject=[tools,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.760Z +0.8s] event status tool-todo#292 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.760Z +0.8s] event plugin +tool-todo uid=293 inject=[tools,sessionProjections]
+[probe-t71 2026-12-25T12:20:13.761Z +0.8s] event status tool-todo#293 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.761Z +0.8s] event status tool-cordis#268 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.761Z +0.8s] event status tool-cordis#269 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.761Z +0.8s] event status tool-present#270 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.762Z +0.8s] event status tool-present#271 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.762Z +0.8s] event status tool-present#272 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.762Z +0.8s] event status ptc-tool-registry#273 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.763Z +0.8s] event plugin +TerminalSessionService uid=294 inject=[]
+[probe-t71 2026-12-25T12:20:13.763Z +0.8s] event status TerminalSessionService#294 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.763Z +0.8s] event status scope#274 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.764Z +0.8s] event plugin +agent-instructions uid=295 inject=[execHosts]
+[probe-t71 2026-12-25T12:20:13.764Z +0.8s] event status agent-instructions#295 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.765Z +0.8s] event plugin +agent-instructions uid=296 inject=[execHosts]
+[probe-t71 2026-12-25T12:20:13.765Z +0.8s] event status agent-instructions#296 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.766Z +0.8s] event plugin +agent-instructions uid=297 inject=[execHosts]
+[probe-t71 2026-12-25T12:20:13.766Z +0.8s] event status agent-instructions#297 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.767Z +0.8s] event status tool-pwsh#275 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.768Z +0.8s] event status tool-pwsh#276 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.768Z +0.8s] event status tool-pwsh#277 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.769Z +0.8s] event plugin +tool-fs-search uid=298 inject=[execHosts]
+[probe-t71 2026-12-25T12:20:13.769Z +0.8s] event status tool-fs-search#298 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.771Z +0.8s] event plugin +tool-fs-search uid=299 inject=[execHosts]
+[probe-t71 2026-12-25T12:20:13.771Z +0.8s] event status tool-fs-search#299 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.772Z +0.8s] event plugin +tool-fs-search uid=300 inject=[execHosts]
+[probe-t71 2026-12-25T12:20:13.772Z +0.8s] event status tool-fs-search#300 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.773Z +0.8s] event plugin +tool-fs-search uid=301 inject=[execHosts]
+[probe-t71 2026-12-25T12:20:13.774Z +0.8s] event status tool-fs-search#301 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.774Z +0.8s] event plugin +tool-fs-search uid=302 inject=[execHosts]
+[probe-t71 2026-12-25T12:20:13.775Z +0.8s] event status tool-fs-search#302 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.775Z +0.8s] event plugin +tool-fs-search uid=303 inject=[execHosts]
+[probe-t71 2026-12-25T12:20:13.776Z +0.8s] event status tool-fs-search#303 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.778Z +0.8s] event plugin +persona uid=304 inject=[systemPrompt]
+[probe-t71 2026-12-25T12:20:13.778Z +0.8s] event status persona#304 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.778Z +0.8s] event plugin +persona uid=305 inject=[systemPrompt]
+[probe-t71 2026-12-25T12:20:13.778Z +0.8s] event status persona#305 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.779Z +0.8s] event plugin +persona uid=306 inject=[systemPrompt]
+[probe-t71 2026-12-25T12:20:13.779Z +0.8s] event status persona#306 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.779Z +0.8s] event plugin +persona uid=307 inject=[systemPrompt]
+[probe-t71 2026-12-25T12:20:13.779Z +0.8s] event status persona#307 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.780Z +0.8s] event plugin +persona uid=308 inject=[systemPrompt]
+[probe-t71 2026-12-25T12:20:13.780Z +0.8s] event status persona#308 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.780Z +0.8s] event status agent-instructions#279 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.781Z +0.8s] event status agent-instructions#280 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.781Z +0.8s] event status agent-instructions#281 LOADING -> ACTIVE
+[probe-t71 2026-12-25T12:20:13.781Z +0.8s] event plugin +tool-fs uid=309 inject=[tools,fs,systemPrompt,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.782Z +0.8s] event status tool-fs#309 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.782Z +0.8s] event plugin +tool-fs uid=310 inject=[tools,fs,systemPrompt,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.782Z +0.8s] event status tool-fs#310 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.782Z +0.8s] event plugin +tool-fs uid=311 inject=[tools,fs,systemPrompt,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.782Z +0.8s] event status tool-fs#311 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.783Z +0.8s] event plugin +tool-fs uid=312 inject=[tools,fs,systemPrompt,workingDirectory]
+[probe-t71 2026-12-25T12:20:13.783Z +0.8s] event status tool-fs#312 PENDING -> LOADING
+[probe-t71 2026-12-25T12:20:13.784Z +0.8s] event plugin +skill-filesystem uid=313 inject=[skills]
+[probe-entry 2026-12-25T12:20:14.046Z +3.0s] runCli resolved (main CLI promise settled) exitCode=undefined undefined
+[probe-t71 2026-12-25T12:20:14.958Z +2.0s] ---- DUMP(t+2s) runtimes=298 eventLines=864 rootState=ACTIVE ----
+[probe-t71 2026-12-25T12:20:14.960Z +2.0s] states={"ACTIVE":370,"PENDING":2,"FAILED":1}
+[probe-t71 2026-12-25T12:20:14.960Z +2.0s] fiber ACTIVE    Loader#1
+[probe-t71 2026-12-25T12:20:14.960Z +2.0s] fiber ACTIVE    isolate#2
+[probe-t71 2026-12-25T12:20:14.960Z +2.0s] fiber ACTIVE    PluginPackages#3
+[probe-t71 2026-12-25T12:20:14.961Z +2.0s] fiber ACTIVE    Include#4
+[probe-t71 2026-12-25T12:20:14.961Z +2.0s] fiber ACTIVE    Include#5
+[probe-t71 2026-12-25T12:20:14.961Z +2.0s] fiber ACTIVE    Include#6
+[probe-t71 2026-12-25T12:20:14.961Z +2.0s] fiber ACTIVE    Include#7
+[probe-t71 2026-12-25T12:20:14.961Z +2.0s] fiber ACTIVE    Include#8
+[probe-t71 2026-12-25T12:20:14.961Z +2.0s] fiber ACTIVE    Include#9
+[probe-t71 2026-12-25T12:20:14.962Z +2.0s] fiber ACTIVE    Include#10
+[probe-t71 2026-12-25T12:20:14.962Z +2.0s] fiber ACTIVE    Include#11
+[probe-t71 2026-12-25T12:20:14.962Z +2.0s] fiber ACTIVE    Include#12
+[probe-t71 2026-12-25T12:20:14.962Z +2.0s] fiber ACTIVE    Include#13
+[probe-t71 2026-12-25T12:20:14.962Z +2.0s] fiber ACTIVE    Include#14
+[probe-t71 2026-12-25T12:20:14.962Z +2.0s] fiber ACTIVE    Include#15
+[probe-t71 2026-12-25T12:20:14.962Z +2.0s] fiber ACTIVE    Include#16
+[probe-t71 2026-12-25T12:20:14.963Z +2.0s] fiber ACTIVE    Include#17
+[probe-t71 2026-12-25T12:20:14.963Z +2.0s] fiber ACTIVE    Include#18
+[probe-t71 2026-12-25T12:20:14.963Z +2.0s] fiber ACTIVE    Include#19
+[probe-t71 2026-12-25T12:20:14.963Z +2.0s] fiber ACTIVE    Include#20
+[probe-t71 2026-12-25T12:20:14.963Z +2.0s] fiber ACTIVE    Include#21
+[probe-t71 2026-12-25T12:20:14.963Z +2.0s] fiber ACTIVE    Include#22
+[probe-t71 2026-12-25T12:20:14.964Z +2.0s] fiber ACTIVE    Include#23
+[probe-t71 2026-12-25T12:20:14.964Z +2.0s] fiber ACTIVE    Include#24
+[probe-t71 2026-12-25T12:20:14.964Z +2.0s] fiber ACTIVE    Include#25
+[probe-t71 2026-12-25T12:20:14.964Z +2.0s] fiber ACTIVE    Include#26
+[probe-t71 2026-12-25T12:20:14.964Z +2.0s] fiber ACTIVE    Include#27
+[probe-t71 2026-12-25T12:20:14.964Z +2.0s] fiber ACTIVE    Include#28
+[probe-t71 2026-12-25T12:20:14.965Z +2.0s] fiber ACTIVE    deliverable-file-references#29
+[probe-t71 2026-12-25T12:20:14.965Z +2.0s] fiber ACTIVE    Include#30
+[probe-t71 2026-12-25T12:20:14.965Z +2.0s] fiber ACTIVE    Include#31
+[probe-t71 2026-12-25T12:20:14.965Z +2.0s] fiber ACTIVE    Include#32
+[probe-t71 2026-12-25T12:20:14.965Z +2.0s] fiber ACTIVE    Include#33
+[probe-t71 2026-12-25T12:20:14.965Z +2.0s] fiber ACTIVE    Include#34
+[probe-t71 2026-12-25T12:20:14.965Z +2.0s] fiber ACTIVE    Include#35
+[probe-t71 2026-12-25T12:20:14.965Z +2.0s] fiber ACTIVE    Include#36
+[probe-t71 2026-12-25T12:20:14.966Z +2.0s] fiber ACTIVE    Include#37
+[probe-t71 2026-12-25T12:20:14.966Z +2.0s] fiber ACTIVE    Include#38
+[probe-t71 2026-12-25T12:20:14.966Z +2.0s] fiber ACTIVE    Include#39
+[probe-t71 2026-12-25T12:20:14.966Z +2.0s] fiber ACTIVE    Include#40
+[probe-t71 2026-12-25T12:20:14.966Z +2.0s] fiber ACTIVE    Include#41
+[probe-t71 2026-12-25T12:20:14.966Z +2.0s] fiber ACTIVE    Include#42
+[probe-t71 2026-12-25T12:20:14.967Z +2.0s] fiber ACTIVE    Include#43
+[probe-t71 2026-12-25T12:20:14.967Z +2.0s] fiber ACTIVE    Include#44
+[probe-t71 2026-12-25T12:20:14.967Z +2.0s] fiber ACTIVE    Include#45
+[probe-t71 2026-12-25T12:20:14.967Z +2.0s] fiber ACTIVE    Include#46
+[probe-t71 2026-12-25T12:20:14.967Z +2.0s] fiber ACTIVE    Include#47
+[probe-t71 2026-12-25T12:20:14.967Z +2.0s] fiber ACTIVE    Include#48
+[probe-t71 2026-12-25T12:20:14.968Z +2.0s] fiber ACTIVE    Include#49
+[probe-t71 2026-12-25T12:20:14.968Z +2.0s] fiber ACTIVE    Include#50
+[probe-t71 2026-12-25T12:20:14.968Z +2.0s] fiber ACTIVE    Include#51
+[probe-t71 2026-12-25T12:20:14.968Z +2.0s] fiber ACTIVE    Include#52
+[probe-t71 2026-12-25T12:20:14.968Z +2.0s] fiber ACTIVE    Include#53
+[probe-t71 2026-12-25T12:20:14.968Z +2.0s] fiber ACTIVE    Include#54
+[probe-t71 2026-12-25T12:20:14.968Z +2.0s] fiber ACTIVE    Include#55
+[probe-t71 2026-12-25T12:20:14.969Z +2.0s] fiber ACTIVE    timeout-policy#56
+[probe-t71 2026-12-25T12:20:14.969Z +2.0s] fiber ACTIVE    TimerService#57
+[probe-t71 2026-12-25T12:20:14.969Z +2.0s] fiber ACTIVE    DeepSeekLlmApiExtensionRegistry#58
+[probe-t71 2026-12-25T12:20:14.969Z +2.0s] fiber ACTIVE    SessionStore#59
+[probe-t71 2026-12-25T12:20:14.969Z +2.0s] fiber ACTIVE    typert-loader#60
+[probe-t71 2026-12-25T12:20:14.969Z +2.0s] fiber ACTIVE    TypertGatewayService#61
+[probe-t71 2026-12-25T12:20:14.969Z +2.0s] fiber ACTIVE    AgentDefaultModelConfig#62
+[probe-t71 2026-12-25T12:20:14.970Z +2.0s] fiber ACTIVE    LocalJobRegistry#63
+[probe-t71 2026-12-25T12:20:14.970Z +2.0s] fiber ACTIVE    SettingsForms#64
+[probe-t71 2026-12-25T12:20:14.970Z +2.0s] fiber ACTIVE    AuthorizationService#65
+[probe-t71 2026-12-25T12:20:14.970Z +2.0s] fiber ACTIVE    DeepSeekAuth#66
+[probe-t71 2026-12-25T12:20:14.970Z +2.0s] fiber ACTIVE    LocalAttachmentStore#67
+[probe-t71 2026-12-25T12:20:14.970Z +2.0s] fiber ACTIVE    SessionProjectionRegistry#68
+[probe-t71 2026-12-25T12:20:14.970Z +2.0s] fiber ACTIVE    Storage#69
+[probe-t71 2026-12-25T12:20:14.971Z +2.0s] fiber ACTIVE    storage-json#70
+[probe-t71 2026-12-25T12:20:14.971Z +2.0s] fiber ACTIVE    storage-domain#71
+[probe-t71 2026-12-25T12:20:14.971Z +2.0s] fiber ACTIVE    CliAccounts#72
+[probe-t71 2026-12-25T12:20:14.971Z +2.0s] fiber ACTIVE    SkillRegistry#73
+[probe-t71 2026-12-25T12:20:14.971Z +2.0s] fiber ACTIVE    UpstreamSkills#74
+[probe-t71 2026-12-25T12:20:14.971Z +2.0s] fiber ACTIVE    subagent-spawn-in-process#75
+[probe-t71 2026-12-25T12:20:14.972Z +2.0s] fiber ACTIVE    subagent-fork-in-process#76
+[probe-t71 2026-12-25T12:20:14.972Z +2.0s] fiber ACTIVE    LocalSpillStore#77
+[probe-t71 2026-12-25T12:20:14.972Z +2.0s] fiber ACTIVE    repeat-tool-reminder#78
+[probe-t71 2026-12-25T12:20:14.972Z +2.0s] fiber ACTIVE    session-log-download#79
+[probe-t71 2026-12-25T12:20:14.972Z +2.0s] fiber ACTIVE    Include#80
+[probe-t71 2026-12-25T12:20:14.972Z +2.0s] fiber ACTIVE    JobController#81
+[probe-t71 2026-12-25T12:20:14.973Z +2.0s] fiber ACTIVE    WorkspaceFiles#82
+[probe-t71 2026-12-25T12:20:14.973Z +2.0s] fiber ACTIVE    Include#83
+[probe-t71 2026-12-25T12:20:14.973Z +2.0s] fiber ACTIVE    Include#84
+[probe-t71 2026-12-25T12:20:14.973Z +2.0s] fiber ACTIVE    WebServer#85
+[probe-t71 2026-12-25T12:20:14.973Z +2.0s] fiber ACTIVE    ClientModuleRegistry#86
+[probe-t71 2026-12-25T12:20:14.973Z +2.0s] fiber ACTIVE    Include#87
+[probe-t71 2026-12-25T12:20:14.973Z +2.0s] fiber ACTIVE    Include#88
+[probe-t71 2026-12-25T12:20:14.974Z +2.0s] fiber ACTIVE    Include#89
+[probe-t71 2026-12-25T12:20:14.974Z +2.0s] fiber ACTIVE    SessionStatusService#90
+[probe-t71 2026-12-25T12:20:14.974Z +2.0s] fiber ACTIVE    Include#91
+[probe-t71 2026-12-25T12:20:14.974Z +2.0s] fiber ACTIVE    Include#92
+[probe-t71 2026-12-25T12:20:14.974Z +2.0s] fiber ACTIVE    Include#93
+[probe-t71 2026-12-25T12:20:14.974Z +2.0s] fiber ACTIVE    PluginRegistryProbe#94
+[probe-t71 2026-12-25T12:20:14.974Z +2.0s] fiber ACTIVE    Include#95
+[probe-t71 2026-12-25T12:20:14.975Z +2.0s] fiber ACTIVE    Include#96
+[probe-t71 2026-12-25T12:20:14.975Z +2.0s] fiber ACTIVE    Include#97
+[probe-t71 2026-12-25T12:20:14.975Z +2.0s] fiber ACTIVE    SessionToolResults#98
+[probe-t71 2026-12-25T12:20:14.975Z +2.0s] fiber ACTIVE    ComputerUseGroup#99
+[probe-t71 2026-12-25T12:20:14.975Z +2.0s] fiber ACTIVE    AgentPreset#100
+[probe-t71 2026-12-25T12:20:14.976Z +2.0s] fiber ACTIVE    AgentPreset#101
+[probe-t71 2026-12-25T12:20:14.976Z +2.0s] fiber ACTIVE    AgentPreset#102
+[probe-t71 2026-12-25T12:20:14.976Z +2.0s] fiber ACTIVE    AgentPreset#103
+[probe-t71 2026-12-25T12:20:14.976Z +2.0s] fiber ACTIVE    AgentPreset#104
+[probe-t71 2026-12-25T12:20:14.976Z +2.0s] fiber ACTIVE    android-device#105
+[probe-t71 2026-12-25T12:20:14.976Z +2.0s] fiber ACTIVE    probe-t71#106
+[probe-t71 2026-12-25T12:20:14.977Z +2.0s] fiber ACTIVE    SessionStore#107
+[probe-t71 2026-12-25T12:20:14.977Z +2.0s] fiber ACTIVE    SessionStore#108
+[probe-t71 2026-12-25T12:20:14.977Z +2.0s] fiber ACTIVE    AgentDefaultModelConfig#109
+[probe-t71 2026-12-25T12:20:14.977Z +2.0s] fiber ACTIVE    Include#110
+[probe-t71 2026-12-25T12:20:14.977Z +2.0s] fiber ACTIVE    registerWebCarrier#111
+[probe-t71 2026-12-25T12:20:14.977Z +2.0s] fiber ACTIVE    Include#112
+[probe-t71 2026-12-25T12:20:14.977Z +2.0s] fiber ACTIVE    Include#113
+[probe-t71 2026-12-25T12:20:14.978Z +2.0s] fiber ACTIVE    Include#114
+[probe-t71 2026-12-25T12:20:14.978Z +2.0s] fiber ACTIVE    Include#115
+[probe-t71 2026-12-25T12:20:14.978Z +2.0s] fiber ACTIVE    Include#116
+[probe-t71 2026-12-25T12:20:14.978Z +2.0s] fiber ACTIVE    Include#117
+[probe-t71 2026-12-25T12:20:14.978Z +2.0s] fiber PENDING   ComputerUseGroup#118 MISSING=[cuaEnabled]
+[probe-t71 2026-12-25T12:20:14.978Z +2.0s] fiber ACTIVE    Hmr#119
+[probe-t71 2026-12-25T12:20:14.978Z +2.0s] fiber ACTIVE    LlmRuntime#120
+[probe-t71 2026-12-25T12:20:14.979Z +2.0s] fiber ACTIVE    RemoteAccessService#121
+[probe-t71 2026-12-25T12:20:14.979Z +2.0s] fiber ACTIVE    ConfigEditor#122
+[probe-t71 2026-12-25T12:20:14.979Z +2.0s] fiber ACTIVE    LocalCredentialProvider#123
+[probe-t71 2026-12-25T12:20:14.979Z +2.0s] fiber ACTIVE    PersistedSessionDataService#124
+[probe-t71 2026-12-25T12:20:14.979Z +2.0s] fiber ACTIVE    shell-env#125
+[probe-t71 2026-12-25T12:20:14.979Z +2.0s] fiber ACTIVE    CommandRuntime#126
+[probe-t71 2026-12-25T12:20:14.980Z +2.0s] fiber ACTIVE    command-feedback#127
+[probe-t71 2026-12-25T12:20:14.980Z +2.0s] fiber ACTIVE    NodePtcRuntime#128
+[probe-t71 2026-12-25T12:20:14.980Z +2.0s] fiber ACTIVE    spill-policy#129
+[probe-t71 2026-12-25T12:20:14.980Z +2.0s] fiber ACTIVE    WebRuntime#130
+[probe-t71 2026-12-25T12:20:14.980Z +2.0s] fiber ACTIVE    web-search-deepseek#131
+[probe-t71 2026-12-25T12:20:14.981Z +2.0s] fiber ACTIVE    web-fetch-http#132
+[probe-t71 2026-12-25T12:20:14.981Z +2.0s] fiber ACTIVE    SessionReferenceResolver#133
+[probe-t71 2026-12-25T12:20:14.981Z +2.0s] fiber ACTIVE    directory-picker-auto#134
+[probe-t71 2026-12-25T12:20:14.981Z +2.0s] fiber ACTIVE    PluginInventoryGateway#135
+[probe-t71 2026-12-25T12:20:14.981Z +2.0s] fiber ACTIVE    DynamicCordisRunnerService#136
+[probe-t71 2026-12-25T12:20:14.981Z +2.0s] fiber ACTIVE    web-startup#137
+[probe-t71 2026-12-25T12:20:14.982Z +2.0s] fiber ACTIVE    web-app#138
+[probe-t71 2026-12-25T12:20:14.982Z +2.0s] fiber ACTIVE    FileUploads#139
+[probe-t71 2026-12-25T12:20:14.982Z +2.0s] fiber ACTIVE    Include#140
+[probe-t71 2026-12-25T12:20:14.982Z +2.0s] fiber ACTIVE    ConnectorAccounts#141
+[probe-t71 2026-12-25T12:20:14.982Z +2.0s] fiber ACTIVE    Include#142
+[probe-t71 2026-12-25T12:20:14.982Z +2.0s] fiber ACTIVE    workspace-changes#143
+[probe-t71 2026-12-25T12:20:14.982Z +2.0s] fiber ACTIVE    RemoteAccessService#144
+[probe-t71 2026-12-25T12:20:14.983Z +2.0s] fiber ACTIVE    storage-domain#145
+[probe-t71 2026-12-25T12:20:14.983Z +2.0s] fiber ACTIVE    LocalSubprocessRuntime#146
+[probe-t71 2026-12-25T12:20:14.983Z +2.0s] fiber ACTIVE    LocalSandboxProvider#147
+[probe-t71 2026-12-25T12:20:14.983Z +2.0s] fiber ACTIVE    goal-round-driver#148
+[probe-t71 2026-12-25T12:20:14.983Z +2.0s] fiber ACTIVE    compaction-image-offload#149
+[probe-t71 2026-12-25T12:20:14.984Z +2.0s] fiber ACTIVE    web-deepseek-api#150
+[probe-t71 2026-12-25T12:20:14.984Z +2.0s] fiber ACTIVE    ToolsService#151
+[probe-t71 2026-12-25T12:20:14.984Z +2.0s] fiber ACTIVE    SandboxedFileSystem#152
+[probe-t71 2026-12-25T12:20:14.984Z +2.0s] fiber ACTIVE    llm-deepseek-api-key#153
+[probe-t71 2026-12-25T12:20:14.984Z +2.0s] fiber ACTIVE    llm-deepseek-account#154
+[probe-t71 2026-12-25T12:20:14.984Z +2.0s] fiber ACTIVE    AndroidShellExecutor#155
+[probe-t71 2026-12-25T12:20:14.984Z +2.0s] fiber FAILED    LocalSandboxProvider#156 ERROR=Error: ENOENT: no such file or directory, open 'C:\LOCAL\DSHA\repo\android\build\payload-staging\node_modules\@deepseek-ai\dsh-sandbox-windows-acl\assets\diagnose-windows-sandbox-acl\SKILL.md'
+[probe-t71 2026-12-25T12:20:14.985Z +2.0s] fiber ACTIVE    SessionFeedbackService#157
+[probe-t71 2026-12-25T12:20:14.985Z +2.0s] fiber ACTIVE    llm-deepseek-api-key#158
+[probe-t71 2026-12-25T12:20:14.985Z +2.0s] fiber ACTIVE    llm-deepseek-account#159
+[probe-t71 2026-12-25T12:20:14.985Z +2.0s] fiber ACTIVE    llm-deepseek-account#160
+[probe-t71 2026-12-25T12:20:14.985Z +2.0s] fiber ACTIVE    llm-pi-ai#161
+[probe-t71 2026-12-25T12:20:14.985Z +2.0s] fiber ACTIVE    session-persistence-jsonl#162
+[probe-t71 2026-12-25T12:20:14.986Z +2.0s] fiber ACTIVE    session-checkpoint-policy#163
+[probe-t71 2026-12-25T12:20:14.986Z +2.0s] fiber ACTIVE    native-tool-registry#164
+[probe-t71 2026-12-25T12:20:14.986Z +2.0s] fiber ACTIVE    native-tool-registry#248
+[probe-t71 2026-12-25T12:20:14.986Z +2.0s] fiber ACTIVE    llm-pi-ai#165
+[probe-t71 2026-12-25T12:20:14.986Z +2.0s] fiber ACTIVE    llm-pi-ai#166
+[probe-t71 2026-12-25T12:20:14.986Z +2.0s] fiber ACTIVE    session-persistence-jsonl-service#167
+[probe-t71 2026-12-25T12:20:14.986Z +2.0s] fiber ACTIVE    TypertRegistry#168
+[probe-t71 2026-12-25T12:20:14.987Z +2.1s] fiber ACTIVE    SessionTitleService#169
+[probe-t71 2026-12-25T12:20:14.987Z +2.1s] fiber ACTIVE    UserQuestionService#170
+[probe-t71 2026-12-25T12:20:14.987Z +2.1s] fiber ACTIVE    AgentRegistry#171
+[probe-t71 2026-12-25T12:20:14.987Z +2.1s] fiber ACTIVE    llm-retry#172
+[probe-t71 2026-12-25T12:20:14.987Z +2.1s] fiber ACTIVE    DeepSeekAccount#173
+[probe-t71 2026-12-25T12:20:14.987Z +2.1s] fiber ACTIVE    WorkingDirectoryService#174
+[probe-t71 2026-12-25T12:20:14.987Z +2.1s] fiber ACTIVE    AgentPresetRegistry#175
+[probe-t71 2026-12-25T12:20:14.988Z +2.1s] fiber ACTIVE    SessionProjectionCache#176
+[probe-t71 2026-12-25T12:20:14.988Z +2.1s] fiber ACTIVE    SandboxPolicyService#177
+[probe-t71 2026-12-25T12:20:14.988Z +2.1s] fiber ACTIVE    ApprovalService#178
+[probe-t71 2026-12-25T12:20:14.988Z +2.1s] fiber ACTIVE    PermissionPresetService#179
+[probe-t71 2026-12-25T12:20:14.988Z +2.1s] fiber ACTIVE    GoalService#180
+[probe-t71 2026-12-25T12:20:14.988Z +2.1s] fiber ACTIVE    TokenMeter#181
+[probe-t71 2026-12-25T12:20:14.988Z +2.1s] fiber ACTIVE    SubagentRuntime#182
+[probe-t71 2026-12-25T12:20:14.989Z +2.1s] fiber ACTIVE    TeamService#183
+[probe-t71 2026-12-25T12:20:14.989Z +2.1s] fiber ACTIVE    SystemPrompt#184
+[probe-t71 2026-12-25T12:20:14.989Z +2.1s] fiber ACTIVE    MessageFeedbackService#185
+[probe-t71 2026-12-25T12:20:14.989Z +2.1s] fiber ACTIVE    WorkspaceRegistry#186
+[probe-t71 2026-12-25T12:20:14.989Z +2.1s] fiber ACTIVE    LocalFileReferenceService#187
+[probe-t71 2026-12-25T12:20:14.990Z +2.1s] fiber ACTIVE    session-stats#188
+[probe-t71 2026-12-25T12:20:14.990Z +2.1s] fiber ACTIVE    session-turn-outline#189
+[probe-t71 2026-12-25T12:20:14.990Z +2.1s] fiber ACTIVE    SettingsController#190
+[probe-t71 2026-12-25T12:20:14.990Z +2.1s] fiber ACTIVE    client-connection#191
+[probe-t71 2026-12-25T12:20:14.990Z +2.1s] fiber ACTIVE    DeviceHub#192
+[probe-t71 2026-12-25T12:20:14.990Z +2.1s] fiber ACTIVE    ActionCards#193
+[probe-t71 2026-12-25T12:20:14.990Z +2.1s] fiber ACTIVE    creation-recommendations#194
+[probe-t71 2026-12-25T12:20:14.991Z +2.1s] fiber ACTIVE    plugin-recommendations#195
+[probe-t71 2026-12-25T12:20:14.991Z +2.1s] fiber ACTIVE    ExecHostRegistry#196
+[probe-t71 2026-12-25T12:20:14.991Z +2.1s] fiber ACTIVE    UserQuestionService#197
+[probe-t71 2026-12-25T12:20:14.991Z +2.1s] fiber ACTIVE    AgentRegistry#198
+[probe-t71 2026-12-25T12:20:14.991Z +2.1s] fiber ACTIVE    CredentialsController#199
+[probe-t71 2026-12-25T12:20:14.991Z +2.1s] fiber ACTIVE    ModelController#200
+[probe-t71 2026-12-25T12:20:14.991Z +2.1s] fiber ACTIVE    client-connection#201
+[probe-t71 2026-12-25T12:20:14.992Z +2.1s] fiber ACTIVE    client-connection#202
+[probe-t71 2026-12-25T12:20:14.992Z +2.1s] fiber ACTIVE    session-title-first-prompt-llm#203
+[probe-t71 2026-12-25T12:20:14.992Z +2.1s] fiber ACTIVE    working-directory-context#204
+[probe-t71 2026-12-25T12:20:14.992Z +2.1s] fiber ACTIVE    working-directory-context#247
+[probe-t71 2026-12-25T12:20:14.992Z +2.1s] fiber ACTIVE    tool-agent-team#205
+[probe-t71 2026-12-25T12:20:14.992Z +2.1s] fiber ACTIVE    AgentLoop#206
+[probe-t71 2026-12-25T12:20:14.992Z +2.1s] fiber ACTIVE    SubagentModelSelectionConfig#207
+[probe-t71 2026-12-25T12:20:14.993Z +2.1s] fiber ACTIVE    SessionController#208
+[probe-t71 2026-12-25T12:20:14.993Z +2.1s] fiber ACTIVE    WorkspaceController#209
+[probe-t71 2026-12-25T12:20:14.993Z +2.1s] fiber ACTIVE    host-authentication-token#210
+[probe-t71 2026-12-25T12:20:14.993Z +2.1s] fiber ACTIVE    RemoteConnection#211
+[probe-t71 2026-12-25T12:20:14.993Z +2.1s] fiber ACTIVE    DeepseekChatImportService#212
+[probe-t71 2026-12-25T12:20:14.993Z +2.1s] fiber ACTIVE    TypertGatewayService#213
+[probe-t71 2026-12-25T12:20:14.993Z +2.1s] fiber ACTIVE    TypertGatewayService#214
+[probe-t71 2026-12-25T12:20:14.994Z +2.1s] fiber ACTIVE    scope#215
+[probe-t71 2026-12-25T12:20:14.994Z +2.1s] fiber ACTIVE    scope#231
+[probe-t71 2026-12-25T12:20:14.994Z +2.1s] fiber ACTIVE    scope#232
+[probe-t71 2026-12-25T12:20:14.994Z +2.1s] fiber ACTIVE    scope#233
+[probe-t71 2026-12-25T12:20:14.994Z +2.1s] fiber ACTIVE    scope#234
+[probe-t71 2026-12-25T12:20:14.994Z +2.1s] fiber ACTIVE    scope#235
+[probe-t71 2026-12-25T12:20:14.994Z +2.1s] fiber ACTIVE    client-connection#216
+[probe-t71 2026-12-25T12:20:14.994Z +2.1s] fiber ACTIVE    SqliteSessionQueryEngine#217
+[probe-t71 2026-12-25T12:20:14.995Z +2.1s] fiber ACTIVE    SqliteSessionQueryEngine#218
+[probe-t71 2026-12-25T12:20:14.995Z +2.1s] fiber ACTIVE    SqliteSessionQueryEngine#219
+[probe-t71 2026-12-25T12:20:14.995Z +2.1s] fiber ACTIVE    SandboxPolicyService#220
+[probe-t71 2026-12-25T12:20:14.995Z +2.1s] fiber ACTIVE    ApprovalService#221
+[probe-t71 2026-12-25T12:20:14.995Z +2.1s] fiber ACTIVE    llm-deepseek-account#222
+[probe-t71 2026-12-25T12:20:14.995Z +2.1s] fiber ACTIVE    PluginManager#223
+[probe-t71 2026-12-25T12:20:14.995Z +2.1s] fiber ACTIVE    DesktopFiles#224
+[probe-t71 2026-12-25T12:20:14.996Z +2.1s] fiber ACTIVE    WorkspaceFiles#225
+[probe-t71 2026-12-25T12:20:14.996Z +2.1s] fiber ACTIVE    PluginManager#226
+[probe-t71 2026-12-25T12:20:14.996Z +2.1s] fiber ACTIVE    PermissionPresetService#227
+[probe-t71 2026-12-25T12:20:14.996Z +2.1s] fiber ACTIVE    PermissionPresetService#228
+[probe-t71 2026-12-25T12:20:14.996Z +2.1s] fiber ACTIVE    PluginRecommendations#229
+[probe-t71 2026-12-25T12:20:14.996Z +2.1s] fiber ACTIVE    AgentPresetRegistry#230
+[probe-t71 2026-12-25T12:20:14.997Z +2.1s] fiber ACTIVE    LocalFileReferenceService#236
+[probe-t71 2026-12-25T12:20:14.997Z +2.1s] fiber ACTIVE    Group#237
+[probe-t71 2026-12-25T12:20:14.997Z +2.1s] fiber ACTIVE    Group#238
+[probe-t71 2026-12-25T12:20:14.997Z +2.1s] fiber ACTIVE    Group#239
+[probe-t71 2026-12-25T12:20:14.997Z +2.1s] fiber ACTIVE    Group#240
+[probe-t71 2026-12-25T12:20:14.997Z +2.1s] fiber ACTIVE    Group#241
+[probe-t71 2026-12-25T12:20:14.997Z +2.1s] fiber ACTIVE    Group#242
+[probe-t71 2026-12-25T12:20:14.998Z +2.1s] fiber ACTIVE    Group#243
+[probe-t71 2026-12-25T12:20:14.998Z +2.1s] fiber ACTIVE    Group#244
+[probe-t71 2026-12-25T12:20:14.998Z +2.1s] fiber ACTIVE    Group#245
+[probe-t71 2026-12-25T12:20:14.998Z +2.1s] fiber ACTIVE    tool-web#246
+[probe-t71 2026-12-25T12:20:14.998Z +2.1s] fiber ACTIVE    tool-web#249
+[probe-t71 2026-12-25T12:20:14.998Z +2.1s] fiber ACTIVE    tool-web#250
+[probe-t71 2026-12-25T12:20:14.999Z +2.1s] fiber ACTIVE    tool-web#251
+[probe-t71 2026-12-25T12:20:14.999Z +2.1s] fiber ACTIVE    SubagentRuntime#252
+[probe-t71 2026-12-25T12:20:14.999Z +2.1s] fiber ACTIVE    activationOwner#253
+[probe-t71 2026-12-25T12:20:14.999Z +2.1s] fiber ACTIVE    progress-updates#254
+[probe-t71 2026-12-25T12:20:14.999Z +2.1s] fiber ACTIVE    tool-jobs#255
+[probe-t71 2026-12-25T12:20:14.999Z +2.1s] fiber ACTIVE    tool-jobs#256
+[probe-t71 2026-12-25T12:20:14.999Z +2.1s] fiber ACTIVE    tool-jobs#257
+[probe-t71 2026-12-25T12:20:15.000Z +2.1s] fiber ACTIVE    latest-reminder#258
+[probe-t71 2026-12-25T12:20:15.000Z +2.1s] fiber ACTIVE    scope#259
+[probe-t71 2026-12-25T12:20:15.000Z +2.1s] fiber ACTIVE    scope#260
+[probe-t71 2026-12-25T12:20:15.000Z +2.1s] fiber ACTIVE    scope#261
+[probe-t71 2026-12-25T12:20:15.000Z +2.1s] fiber ACTIVE    tool-pwsh#262
+[probe-t71 2026-12-25T12:20:15.000Z +2.1s] fiber ACTIVE    tool-pwsh#263
+[probe-t71 2026-12-25T12:20:15.000Z +2.1s] fiber ACTIVE    tool-pwsh#264
+[probe-t71 2026-12-25T12:20:15.001Z +2.1s] fiber ACTIVE    tool-skill#265
+[probe-t71 2026-12-25T12:20:15.001Z +2.1s] fiber ACTIVE    tool-skill#266
+[probe-t71 2026-12-25T12:20:15.001Z +2.1s] fiber ACTIVE    tool-skill#267
+[probe-t71 2026-12-25T12:20:15.001Z +2.1s] fiber ACTIVE    tool-cordis#268
+[probe-t71 2026-12-25T12:20:15.001Z +2.1s] fiber ACTIVE    tool-cordis#269
+[probe-t71 2026-12-25T12:20:15.001Z +2.1s] fiber ACTIVE    tool-present#270
+[probe-t71 2026-12-25T12:20:15.001Z +2.1s] fiber ACTIVE    tool-present#271
+[probe-t71 2026-12-25T12:20:15.002Z +2.1s] fiber ACTIVE    tool-present#272
+[probe-t71 2026-12-25T12:20:15.002Z +2.1s] fiber ACTIVE    ptc-tool-registry#273
+[probe-t71 2026-12-25T12:20:15.002Z +2.1s] fiber ACTIVE    scope#274
+[probe-t71 2026-12-25T12:20:15.002Z +2.1s] fiber ACTIVE    tool-pwsh#275
+[probe-t71 2026-12-25T12:20:15.002Z +2.1s] fiber ACTIVE    tool-pwsh#276
+[probe-t71 2026-12-25T12:20:15.002Z +2.1s] fiber ACTIVE    tool-pwsh#277
+[probe-t71 2026-12-25T12:20:15.002Z +2.1s] fiber PENDING   scope#278 MISSING=[pluginMarket]
+[probe-t71 2026-12-25T12:20:15.003Z +2.1s] fiber ACTIVE    agent-instructions#279
+[probe-t71 2026-12-25T12:20:15.003Z +2.1s] fiber ACTIVE    agent-instructions#280
+[probe-t71 2026-12-25T12:20:15.003Z +2.1s] fiber ACTIVE    agent-instructions#281
+[probe-t71 2026-12-25T12:20:15.003Z +2.1s] fiber ACTIVE    time-context#282
+[probe-t71 2026-12-25T12:20:15.003Z +2.1s] fiber ACTIVE    time-context#283
+[probe-t71 2026-12-25T12:20:15.003Z +2.1s] fiber ACTIVE    time-context#284
+[probe-t71 2026-12-25T12:20:15.003Z +2.1s] fiber ACTIVE    tool-fs-search#285
+[probe-t71 2026-12-25T12:20:15.004Z +2.1s] fiber ACTIVE    tool-fs-search#286
+[probe-t71 2026-12-25T12:20:15.004Z +2.1s] fiber ACTIVE    tool-fs-search#287
+[probe-t71 2026-12-25T12:20:15.004Z +2.1s] fiber ACTIVE    tool-goal#288
+[probe-t71 2026-12-25T12:20:15.004Z +2.1s] fiber ACTIVE    tool-goal#289
+[probe-t71 2026-12-25T12:20:15.004Z +2.1s] fiber ACTIVE    tool-goal#290
+[probe-t71 2026-12-25T12:20:15.005Z +2.1s] fiber ACTIVE    tool-todo#291
+[probe-t71 2026-12-25T12:20:15.005Z +2.1s] fiber ACTIVE    tool-todo#292
+[probe-t71 2026-12-25T12:20:15.005Z +2.1s] fiber ACTIVE    tool-todo#293
+[probe-t71 2026-12-25T12:20:15.005Z +2.1s] fiber ACTIVE    TerminalSessionService#294
+[probe-t71 2026-12-25T12:20:15.005Z +2.1s] fiber ACTIVE    agent-instructions#295
+[probe-t71 2026-12-25T12:20:15.005Z +2.1s] fiber ACTIVE    agent-instructions#296
+[probe-t71 2026-12-25T12:20:15.006Z +2.1s] fiber ACTIVE    agent-instructions#297
+[probe-t71 2026-12-25T12:20:15.006Z +2.1s] fiber ACTIVE    tool-fs-search#298
+[probe-t71 2026-12-25T12:20:15.006Z +2.1s] fiber ACTIVE    tool-fs-search#299
+[probe-t71 2026-12-25T12:20:15.006Z +2.1s] fiber ACTIVE    tool-fs-search#300
+[probe-t71 2026-12-25T12:20:15.006Z +2.1s] fiber ACTIVE    tool-fs-search#301
+[probe-t71 2026-12-25T12:20:15.006Z +2.1s] fiber ACTIVE    tool-fs-search#302
+[probe-t71 2026-12-25T12:20:15.007Z +2.1s] fiber ACTIVE    tool-fs-search#303
+[probe-t71 2026-12-25T12:20:15.007Z +2.1s] fiber ACTIVE    persona#304
+[probe-t71 2026-12-25T12:20:15.007Z +2.1s] fiber ACTIVE    persona#305
+[probe-t71 2026-12-25T12:20:15.007Z +2.1s] fiber ACTIVE    persona#306
+[probe-t71 2026-12-25T12:20:15.007Z +2.1s] fiber ACTIVE    persona#307
+[probe-t71 2026-12-25T12:20:15.007Z +2.1s] fiber ACTIVE    persona#308
+[probe-t71 2026-12-25T12:20:15.007Z +2.1s] fiber ACTIVE    tool-fs#309
+[probe-t71 2026-12-25T12:20:15.007Z +2.1s] fiber ACTIVE    tool-fs#310
+[probe-t71 2026-12-25T12:20:15.008Z +2.1s] fiber ACTIVE    tool-fs#311
+[probe-t71 2026-12-25T12:20:15.008Z +2.1s] fiber ACTIVE    tool-fs#312
+[probe-t71 2026-12-25T12:20:15.008Z +2.1s] fiber ACTIVE    skill-filesystem#313
+[probe-t71 2026-12-25T12:20:15.008Z +2.1s] fiber ACTIVE    skill-filesystem#314
+[probe-t71 2026-12-25T12:20:15.008Z +2.1s] fiber ACTIVE    skill-filesystem#315
+[probe-t71 2026-12-25T12:20:15.009Z +2.1s] fiber ACTIVE    command-goal#316
+[probe-t71 2026-12-25T12:20:15.009Z +2.1s] fiber ACTIVE    command-goal#317
+[probe-t71 2026-12-25T12:20:15.009Z +2.1s] fiber ACTIVE    command-goal#318
+[probe-t71 2026-12-25T12:20:15.009Z +2.1s] fiber ACTIVE    command-compact#319
+[probe-t71 2026-12-25T12:20:15.009Z +2.1s] fiber ACTIVE    command-compact#320
+[probe-t71 2026-12-25T12:20:15.009Z +2.1s] fiber ACTIVE    command-compact#321
+[probe-t71 2026-12-25T12:20:15.010Z +2.1s] fiber ACTIVE    command-compact#322
+[probe-t71 2026-12-25T12:20:15.010Z +2.1s] fiber ACTIVE    command-compact#323
+[probe-t71 2026-12-25T12:20:15.010Z +2.1s] fiber ACTIVE    ToolResultPruner#324
+[probe-t71 2026-12-25T12:20:15.010Z +2.1s] fiber ACTIVE    ToolResultPruner#325
+[probe-t71 2026-12-25T12:20:15.010Z +2.1s] fiber ACTIVE    ToolResultPruner#326
+[probe-t71 2026-12-25T12:20:15.010Z +2.1s] fiber ACTIVE    tool-subagent-control#327
+[probe-t71 2026-12-25T12:20:15.010Z +2.1s] fiber ACTIVE    tool-subagent-control#328
+[probe-t71 2026-12-25T12:20:15.011Z +2.1s] fiber ACTIVE    tool-subagent-control#329
+[probe-t71 2026-12-25T12:20:15.011Z +2.1s] fiber ACTIVE    tool-subagent#330
+[probe-t71 2026-12-25T12:20:15.011Z +2.1s] fiber ACTIVE    tool-subagent#331
+[probe-t71 2026-12-25T12:20:15.011Z +2.1s] fiber ACTIVE    tool-subagent#332
+[probe-t71 2026-12-25T12:20:15.011Z +2.1s] fiber ACTIVE    tool-subagent#333
+[probe-t71 2026-12-25T12:20:15.011Z +2.1s] fiber ACTIVE    tool-subagent#334
+[probe-t71 2026-12-25T12:20:15.011Z +2.1s] fiber ACTIVE    tool-subagent#335
+[probe-t71 2026-12-25T12:20:15.011Z +2.1s] fiber ACTIVE    tool-ask-user#336
+[probe-t71 2026-12-25T12:20:15.012Z +2.1s] fiber ACTIVE    tool-ask-user#337
+[probe-t71 2026-12-25T12:20:15.012Z +2.1s] fiber ACTIVE    tool-ask-user#338
+[probe-t71 2026-12-25T12:20:15.012Z +2.1s] fiber ACTIVE    terminal-bash#339
+[probe-t71 2026-12-25T12:20:15.012Z +2.1s] fiber ACTIVE    tool-fs#340
+[probe-t71 2026-12-25T12:20:15.012Z +2.1s] fiber ACTIVE    tool-fs#341
+[probe-t71 2026-12-25T12:20:15.012Z +2.1s] fiber ACTIVE    tool-fs#342
+[probe-t71 2026-12-25T12:20:15.013Z +2.1s] fiber ACTIVE    tool-fs#343
+[probe-t71 2026-12-25T12:20:15.013Z +2.1s] fiber ACTIVE    tool-fs#344
+[probe-t71 2026-12-25T12:20:15.013Z +2.1s] fiber ACTIVE    tool-fs#345
+[probe-t71 2026-12-25T12:20:15.013Z +2.1s] fiber ACTIVE    tool-fs#346
+[probe-t71 2026-12-25T12:20:15.014Z +2.1s] fiber ACTIVE    tool-fs#347
+[probe-t71 2026-12-25T12:20:15.014Z +2.1s] fiber ACTIVE    skill-filesystem#348
+[probe-t71 2026-12-25T12:20:15.014Z +2.1s] fiber ACTIVE    skill-filesystem#349
+[probe-t71 2026-12-25T12:20:15.014Z +2.1s] fiber ACTIVE    skill-filesystem#350
+[probe-t71 2026-12-25T12:20:15.014Z +2.1s] fiber ACTIVE    tool-pwsh-persistent#351
+[probe-t71 2026-12-25T12:20:15.015Z +2.1s] fiber ACTIVE    PlanModeController#352
+[probe-t71 2026-12-25T12:20:15.015Z +2.1s] fiber ACTIVE    PlanModeController#353
+[probe-t71 2026-12-25T12:20:15.015Z +2.1s] fiber ACTIVE    PlanModeController#354
+[probe-t71 2026-12-25T12:20:15.015Z +2.1s] fiber ACTIVE    BasicCompactionEngine#355
+[probe-t71 2026-12-25T12:20:15.015Z +2.1s] fiber ACTIVE    BasicCompactionEngine#356
+[probe-t71 2026-12-25T12:20:15.016Z +2.1s] fiber ACTIVE    BasicCompactionEngine#357
+[probe-t71 2026-12-25T12:20:15.016Z +2.1s] fiber ACTIVE    BasicCompactionEngine#358
+[probe-t71 2026-12-25T12:20:15.016Z +2.1s] fiber ACTIVE    BasicCompactionEngine#359
+[probe-t71 2026-12-25T12:20:15.016Z +2.1s] fiber ACTIVE    PlanModeController#360
+[probe-t71 2026-12-25T12:20:15.016Z +2.1s] fiber ACTIVE    PlanModeController#361
+[probe-t71 2026-12-25T12:20:15.016Z +2.1s] fiber ACTIVE    PlanModeController#362
+[probe-t71 2026-12-25T12:20:15.017Z +2.1s] fiber ACTIVE    frontend-static#363
+[probe-t71 2026-12-25T12:20:15.017Z +2.1s] fiber ACTIVE    web-app#364
+[probe-t71 2026-12-25T12:20:15.017Z +2.1s] fiber ACTIVE    NativeDirectoryPicker#365
+[probe-t71 2026-12-25T12:20:15.017Z +2.1s] fiber ACTIVE    DirectoryPickerController#366
+[probe-t71 2026-12-25T12:20:15.017Z +2.1s] fiber ACTIVE    SessionController#367
+[probe-t71 2026-12-25T12:20:15.017Z +2.1s] fiber ACTIVE    SessionSkillCatalog#368
+[probe-t71 2026-12-25T12:20:15.017Z +2.1s] fiber ACTIVE    archived-session-gate#369
+[probe-t71 2026-12-25T12:20:15.018Z +2.1s] fiber ACTIVE    host-authentication-token#370
+[probe-t71 2026-12-25T12:20:15.018Z +2.1s] fiber ACTIVE    host-authentication-token#371
+[probe-t71 2026-12-25T12:20:15.018Z +2.1s] fiber ACTIVE    RemoteConnection#372
+[probe-t71 2026-12-25T12:20:15.018Z +2.1s] fiber ACTIVE    RemoteConnection#373
+[probe-t71 2026-12-25T12:20:15.018Z +2.1s] -- notable (3) --
+[probe-t71 2026-12-25T12:20:15.018Z +2.1s]   PENDING   ComputerUseGroup#118 MISSING=[cuaEnabled] inject=[cuaEnabled] provides=[]
+[probe-t71 2026-12-25T12:20:15.019Z +2.1s]   FAILED    LocalSandboxProvider#156 ERROR=Error: ENOENT: no such file or directory, open 'C:\LOCAL\DSHA\repo\android\build\payload-staging\node_modules\@deepseek-ai\dsh-sandbox-windows-acl\assets\diagnose-windows-sandbox-acl\SKILL.md'
+    stack=Error: ENOENT: no such file or directory, open 'C:\LOCAL\DSHA\repo\android\build\payload-staging\node_modules\@deepseek-ai\dsh-sandbox-windows-acl\assets\diagnose-windows-sandbox-acl\SKILL.md' |     at Object.openSync (node:fs:621:18) |     at readFileSync (node:fs:487:35) |     at Fiber.<anonymous> (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-sandbox-windows-acl/lib/types-Df4GvNwJ.js:1070:117) |     at registerAclDiagnosisSkill (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-sandbox-windows-acl/lib/types-Df4GvNwJ.js:1061:6) |     at Object.callback (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-sandbox-local/lib/index.js:265:4) |     at Fiber.execute (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/cordis/lib/index.js:388:28) |     at file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/cordis/lib/index.js:460:34 |     at Proxy.inject (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/cordis/lib/index.js:1873:15) |     at new LocalSandboxProvider (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-sandbox-local/lib/index.js:264:74) |     at Fiber.execute (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/cordis/lib/index.js:385:24) |     at file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/cordis/lib/index.js:460:34
+    inject=[skills] provides=[skills]
+[probe-t71 2026-12-25T12:20:15.019Z +2.1s]   PENDING   scope#278 MISSING=[pluginMarket] inject=[pluginMarket] provides=[]
+[probe-t71 2026-12-25T12:20:15.019Z +2.1s] absent-from-registry=["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-api-remote-access","@deepseek-ai/dsh-typert-registry","@deepseek-ai/dsh-typert-loader","@deepseek-ai/dsh-host-webserver","@deepseek-ai/dsh-http-proxy","@deepseek-ai/dsh-host-apiproxy","@deepseek-ai/dsh-sdk-jsonrpc-server","@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-api-terminal-controller","@deepseek-ai/dsh-api-settings-controller","@deepseek-ai/dsh-api-job-controller","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-workspace-files","@dsh-android/plugin-device","@dsh-android/android-shell"]
+[probe-t71 2026-12-25T12:20:15.019Z +2.1s] root provides=[]
+[probe-t71 2026-12-25T12:20:15.019Z +2.1s] logs dir absent: C:\LOCAL\DSHA\repo\android\build\payload-staging\files\dsh-home\logs
+[probe-t71 2026-12-25T12:20:20.951Z +8.0s] ---- DUMP(t+8s) runtimes=298 eventLines=864 rootState=ACTIVE ----
+[probe-t71 2026-12-25T12:20:20.953Z +8.0s] states={"ACTIVE":370,"PENDING":2,"FAILED":1}
+[probe-t71 2026-12-25T12:20:20.953Z +8.0s] fiber ACTIVE    Loader#1
+[probe-t71 2026-12-25T12:20:20.953Z +8.0s] fiber ACTIVE    isolate#2
+[probe-t71 2026-12-25T12:20:20.953Z +8.0s] fiber ACTIVE    PluginPackages#3
+[probe-t71 2026-12-25T12:20:20.953Z +8.0s] fiber ACTIVE    Include#4
+[probe-t71 2026-12-25T12:20:20.954Z +8.0s] fiber ACTIVE    Include#5
+[probe-t71 2026-12-25T12:20:20.954Z +8.0s] fiber ACTIVE    Include#6
+[probe-t71 2026-12-25T12:20:20.954Z +8.0s] fiber ACTIVE    Include#7
+[probe-t71 2026-12-25T12:20:20.954Z +8.0s] fiber ACTIVE    Include#8
+[probe-t71 2026-12-25T12:20:20.954Z +8.0s] fiber ACTIVE    Include#9
+[probe-t71 2026-12-25T12:20:20.954Z +8.0s] fiber ACTIVE    Include#10
+[probe-t71 2026-12-25T12:20:20.954Z +8.0s] fiber ACTIVE    Include#11
+[probe-t71 2026-12-25T12:20:20.955Z +8.0s] fiber ACTIVE    Include#12
+[probe-t71 2026-12-25T12:20:20.955Z +8.0s] fiber ACTIVE    Include#13
+[probe-t71 2026-12-25T12:20:20.955Z +8.0s] fiber ACTIVE    Include#14
+[probe-t71 2026-12-25T12:20:20.955Z +8.0s] fiber ACTIVE    Include#15
+[probe-t71 2026-12-25T12:20:20.955Z +8.0s] fiber ACTIVE    Include#16
+[probe-t71 2026-12-25T12:20:20.955Z +8.0s] fiber ACTIVE    Include#17
+[probe-t71 2026-12-25T12:20:20.955Z +8.0s] fiber ACTIVE    Include#18
+[probe-t71 2026-12-25T12:20:20.956Z +8.0s] fiber ACTIVE    Include#19
+[probe-t71 2026-12-25T12:20:20.956Z +8.0s] fiber ACTIVE    Include#20
+[probe-t71 2026-12-25T12:20:20.956Z +8.0s] fiber ACTIVE    Include#21
+[probe-t71 2026-12-25T12:20:20.956Z +8.0s] fiber ACTIVE    Include#22
+[probe-t71 2026-12-25T12:20:20.956Z +8.0s] fiber ACTIVE    Include#23
+[probe-t71 2026-12-25T12:20:20.956Z +8.0s] fiber ACTIVE    Include#24
+[probe-t71 2026-12-25T12:20:20.956Z +8.0s] fiber ACTIVE    Include#25
+[probe-t71 2026-12-25T12:20:20.957Z +8.0s] fiber ACTIVE    Include#26
+[probe-t71 2026-12-25T12:20:20.957Z +8.0s] fiber ACTIVE    Include#27
+[probe-t71 2026-12-25T12:20:20.957Z +8.0s] fiber ACTIVE    Include#28
+[probe-t71 2026-12-25T12:20:20.957Z +8.0s] fiber ACTIVE    deliverable-file-references#29
+[probe-t71 2026-12-25T12:20:20.957Z +8.0s] fiber ACTIVE    Include#30
+[probe-t71 2026-12-25T12:20:20.957Z +8.0s] fiber ACTIVE    Include#31
+[probe-t71 2026-12-25T12:20:20.957Z +8.0s] fiber ACTIVE    Include#32
+[probe-t71 2026-12-25T12:20:20.958Z +8.0s] fiber ACTIVE    Include#33
+[probe-t71 2026-12-25T12:20:20.958Z +8.0s] fiber ACTIVE    Include#34
+[probe-t71 2026-12-25T12:20:20.958Z +8.0s] fiber ACTIVE    Include#35
+[probe-t71 2026-12-25T12:20:20.958Z +8.0s] fiber ACTIVE    Include#36
+[probe-t71 2026-12-25T12:20:20.958Z +8.0s] fiber ACTIVE    Include#37
+[probe-t71 2026-12-25T12:20:20.958Z +8.0s] fiber ACTIVE    Include#38
+[probe-t71 2026-12-25T12:20:20.959Z +8.0s] fiber ACTIVE    Include#39
+[probe-t71 2026-12-25T12:20:20.959Z +8.0s] fiber ACTIVE    Include#40
+[probe-t71 2026-12-25T12:20:20.959Z +8.0s] fiber ACTIVE    Include#41
+[probe-t71 2026-12-25T12:20:20.959Z +8.0s] fiber ACTIVE    Include#42
+[probe-t71 2026-12-25T12:20:20.959Z +8.0s] fiber ACTIVE    Include#43
+[probe-t71 2026-12-25T12:20:20.959Z +8.0s] fiber ACTIVE    Include#44
+[probe-t71 2026-12-25T12:20:20.959Z +8.0s] fiber ACTIVE    Include#45
+[probe-t71 2026-12-25T12:20:20.960Z +8.0s] fiber ACTIVE    Include#46
+[probe-t71 2026-12-25T12:20:20.960Z +8.0s] fiber ACTIVE    Include#47
+[probe-t71 2026-12-25T12:20:20.960Z +8.0s] fiber ACTIVE    Include#48
+[probe-t71 2026-12-25T12:20:20.960Z +8.0s] fiber ACTIVE    Include#49
+[probe-t71 2026-12-25T12:20:20.960Z +8.0s] fiber ACTIVE    Include#50
+[probe-t71 2026-12-25T12:20:20.960Z +8.0s] fiber ACTIVE    Include#51
+[probe-t71 2026-12-25T12:20:20.960Z +8.0s] fiber ACTIVE    Include#52
+[probe-t71 2026-12-25T12:20:20.961Z +8.0s] fiber ACTIVE    Include#53
+[probe-t71 2026-12-25T12:20:20.961Z +8.0s] fiber ACTIVE    Include#54
+[probe-t71 2026-12-25T12:20:20.961Z +8.0s] fiber ACTIVE    Include#55
+[probe-t71 2026-12-25T12:20:20.961Z +8.0s] fiber ACTIVE    timeout-policy#56
+[probe-t71 2026-12-25T12:20:20.961Z +8.0s] fiber ACTIVE    TimerService#57
+[probe-t71 2026-12-25T12:20:20.961Z +8.0s] fiber ACTIVE    DeepSeekLlmApiExtensionRegistry#58
+[probe-t71 2026-12-25T12:20:20.961Z +8.0s] fiber ACTIVE    SessionStore#59
+[probe-t71 2026-12-25T12:20:20.962Z +8.0s] fiber ACTIVE    typert-loader#60
+[probe-t71 2026-12-25T12:20:20.962Z +8.0s] fiber ACTIVE    TypertGatewayService#61
+[probe-t71 2026-12-25T12:20:20.962Z +8.0s] fiber ACTIVE    AgentDefaultModelConfig#62
+[probe-t71 2026-12-25T12:20:20.962Z +8.0s] fiber ACTIVE    LocalJobRegistry#63
+[probe-t71 2026-12-25T12:20:20.962Z +8.0s] fiber ACTIVE    SettingsForms#64
+[probe-t71 2026-12-25T12:20:20.962Z +8.0s] fiber ACTIVE    AuthorizationService#65
+[probe-t71 2026-12-25T12:20:20.962Z +8.0s] fiber ACTIVE    DeepSeekAuth#66
+[probe-t71 2026-12-25T12:20:20.963Z +8.0s] fiber ACTIVE    LocalAttachmentStore#67
+[probe-t71 2026-12-25T12:20:20.963Z +8.0s] fiber ACTIVE    SessionProjectionRegistry#68
+[probe-t71 2026-12-25T12:20:20.963Z +8.0s] fiber ACTIVE    Storage#69
+[probe-t71 2026-12-25T12:20:20.963Z +8.0s] fiber ACTIVE    storage-json#70
+[probe-t71 2026-12-25T12:20:20.963Z +8.0s] fiber ACTIVE    storage-domain#71
+[probe-t71 2026-12-25T12:20:20.963Z +8.0s] fiber ACTIVE    CliAccounts#72
+[probe-t71 2026-12-25T12:20:20.963Z +8.0s] fiber ACTIVE    SkillRegistry#73
+[probe-t71 2026-12-25T12:20:20.964Z +8.0s] fiber ACTIVE    UpstreamSkills#74
+[probe-t71 2026-12-25T12:20:20.964Z +8.0s] fiber ACTIVE    subagent-spawn-in-process#75
+[probe-t71 2026-12-25T12:20:20.964Z +8.0s] fiber ACTIVE    subagent-fork-in-process#76
+[probe-t71 2026-12-25T12:20:20.964Z +8.0s] fiber ACTIVE    LocalSpillStore#77
+[probe-t71 2026-12-25T12:20:20.964Z +8.0s] fiber ACTIVE    repeat-tool-reminder#78
+[probe-t71 2026-12-25T12:20:20.964Z +8.0s] fiber ACTIVE    session-log-download#79
+[probe-t71 2026-12-25T12:20:20.964Z +8.0s] fiber ACTIVE    Include#80
+[probe-t71 2026-12-25T12:20:20.965Z +8.0s] fiber ACTIVE    JobController#81
+[probe-t71 2026-12-25T12:20:20.965Z +8.0s] fiber ACTIVE    WorkspaceFiles#82
+[probe-t71 2026-12-25T12:20:20.965Z +8.0s] fiber ACTIVE    Include#83
+[probe-t71 2026-12-25T12:20:20.965Z +8.0s] fiber ACTIVE    Include#84
+[probe-t71 2026-12-25T12:20:20.965Z +8.0s] fiber ACTIVE    WebServer#85
+[probe-t71 2026-12-25T12:20:20.965Z +8.0s] fiber ACTIVE    ClientModuleRegistry#86
+[probe-t71 2026-12-25T12:20:20.965Z +8.0s] fiber ACTIVE    Include#87
+[probe-t71 2026-12-25T12:20:20.966Z +8.0s] fiber ACTIVE    Include#88
+[probe-t71 2026-12-25T12:20:20.966Z +8.0s] fiber ACTIVE    Include#89
+[probe-t71 2026-12-25T12:20:20.966Z +8.0s] fiber ACTIVE    SessionStatusService#90
+[probe-t71 2026-12-25T12:20:20.966Z +8.0s] fiber ACTIVE    Include#91
+[probe-t71 2026-12-25T12:20:20.966Z +8.0s] fiber ACTIVE    Include#92
+[probe-t71 2026-12-25T12:20:20.966Z +8.0s] fiber ACTIVE    Include#93
+[probe-t71 2026-12-25T12:20:20.966Z +8.0s] fiber ACTIVE    PluginRegistryProbe#94
+[probe-t71 2026-12-25T12:20:20.967Z +8.0s] fiber ACTIVE    Include#95
+[probe-t71 2026-12-25T12:20:20.967Z +8.0s] fiber ACTIVE    Include#96
+[probe-t71 2026-12-25T12:20:20.967Z +8.0s] fiber ACTIVE    Include#97
+[probe-t71 2026-12-25T12:20:20.967Z +8.0s] fiber ACTIVE    SessionToolResults#98
+[probe-t71 2026-12-25T12:20:20.967Z +8.0s] fiber ACTIVE    ComputerUseGroup#99
+[probe-t71 2026-12-25T12:20:20.967Z +8.0s] fiber ACTIVE    AgentPreset#100
+[probe-t71 2026-12-25T12:20:20.968Z +8.0s] fiber ACTIVE    AgentPreset#101
+[probe-t71 2026-12-25T12:20:20.968Z +8.0s] fiber ACTIVE    AgentPreset#102
+[probe-t71 2026-12-25T12:20:20.968Z +8.0s] fiber ACTIVE    AgentPreset#103
+[probe-t71 2026-12-25T12:20:20.968Z +8.0s] fiber ACTIVE    AgentPreset#104
+[probe-t71 2026-12-25T12:20:20.968Z +8.0s] fiber ACTIVE    android-device#105
+[probe-t71 2026-12-25T12:20:20.968Z +8.0s] fiber ACTIVE    probe-t71#106
+[probe-t71 2026-12-25T12:20:20.968Z +8.0s] fiber ACTIVE    SessionStore#107
+[probe-t71 2026-12-25T12:20:20.969Z +8.0s] fiber ACTIVE    SessionStore#108
+[probe-t71 2026-12-25T12:20:20.969Z +8.0s] fiber ACTIVE    AgentDefaultModelConfig#109
+[probe-t71 2026-12-25T12:20:20.969Z +8.0s] fiber ACTIVE    Include#110
+[probe-t71 2026-12-25T12:20:20.969Z +8.0s] fiber ACTIVE    registerWebCarrier#111
+[probe-t71 2026-12-25T12:20:20.969Z +8.0s] fiber ACTIVE    Include#112
+[probe-t71 2026-12-25T12:20:20.969Z +8.0s] fiber ACTIVE    Include#113
+[probe-t71 2026-12-25T12:20:20.969Z +8.0s] fiber ACTIVE    Include#114
+[probe-t71 2026-12-25T12:20:20.970Z +8.0s] fiber ACTIVE    Include#115
+[probe-t71 2026-12-25T12:20:20.970Z +8.0s] fiber ACTIVE    Include#116
+[probe-t71 2026-12-25T12:20:20.970Z +8.0s] fiber ACTIVE    Include#117
+[probe-t71 2026-12-25T12:20:20.970Z +8.0s] fiber PENDING   ComputerUseGroup#118 MISSING=[cuaEnabled]
+[probe-t71 2026-12-25T12:20:20.970Z +8.0s] fiber ACTIVE    Hmr#119
+[probe-t71 2026-12-25T12:20:20.970Z +8.0s] fiber ACTIVE    LlmRuntime#120
+[probe-t71 2026-12-25T12:20:20.970Z +8.0s] fiber ACTIVE    RemoteAccessService#121
+[probe-t71 2026-12-25T12:20:20.971Z +8.0s] fiber ACTIVE    ConfigEditor#122
+[probe-t71 2026-12-25T12:20:20.971Z +8.0s] fiber ACTIVE    LocalCredentialProvider#123
+[probe-t71 2026-12-25T12:20:20.971Z +8.0s] fiber ACTIVE    PersistedSessionDataService#124
+[probe-t71 2026-12-25T12:20:20.971Z +8.0s] fiber ACTIVE    shell-env#125
+[probe-t71 2026-12-25T12:20:20.971Z +8.0s] fiber ACTIVE    CommandRuntime#126
+[probe-t71 2026-12-25T12:20:20.971Z +8.0s] fiber ACTIVE    command-feedback#127
+[probe-t71 2026-12-25T12:20:20.971Z +8.0s] fiber ACTIVE    NodePtcRuntime#128
+[probe-t71 2026-12-25T12:20:20.971Z +8.0s] fiber ACTIVE    spill-policy#129
+[probe-t71 2026-12-25T12:20:20.972Z +8.0s] fiber ACTIVE    WebRuntime#130
+[probe-t71 2026-12-25T12:20:20.972Z +8.0s] fiber ACTIVE    web-search-deepseek#131
+[probe-t71 2026-12-25T12:20:20.972Z +8.0s] fiber ACTIVE    web-fetch-http#132
+[probe-t71 2026-12-25T12:20:20.972Z +8.0s] fiber ACTIVE    SessionReferenceResolver#133
+[probe-t71 2026-12-25T12:20:20.972Z +8.0s] fiber ACTIVE    directory-picker-auto#134
+[probe-t71 2026-12-25T12:20:20.972Z +8.0s] fiber ACTIVE    PluginInventoryGateway#135
+[probe-t71 2026-12-25T12:20:20.972Z +8.0s] fiber ACTIVE    DynamicCordisRunnerService#136
+[probe-t71 2026-12-25T12:20:20.973Z +8.0s] fiber ACTIVE    web-startup#137
+[probe-t71 2026-12-25T12:20:20.973Z +8.0s] fiber ACTIVE    web-app#138
+[probe-t71 2026-12-25T12:20:20.973Z +8.0s] fiber ACTIVE    FileUploads#139
+[probe-t71 2026-12-25T12:20:20.973Z +8.0s] fiber ACTIVE    Include#140
+[probe-t71 2026-12-25T12:20:20.973Z +8.0s] fiber ACTIVE    ConnectorAccounts#141
+[probe-t71 2026-12-25T12:20:20.973Z +8.0s] fiber ACTIVE    Include#142
+[probe-t71 2026-12-25T12:20:20.973Z +8.0s] fiber ACTIVE    workspace-changes#143
+[probe-t71 2026-12-25T12:20:20.974Z +8.0s] fiber ACTIVE    RemoteAccessService#144
+[probe-t71 2026-12-25T12:20:20.974Z +8.0s] fiber ACTIVE    storage-domain#145
+[probe-t71 2026-12-25T12:20:20.974Z +8.0s] fiber ACTIVE    LocalSubprocessRuntime#146
+[probe-t71 2026-12-25T12:20:20.974Z +8.0s] fiber ACTIVE    LocalSandboxProvider#147
+[probe-t71 2026-12-25T12:20:20.974Z +8.0s] fiber ACTIVE    goal-round-driver#148
+[probe-t71 2026-12-25T12:20:20.974Z +8.0s] fiber ACTIVE    compaction-image-offload#149
+[probe-t71 2026-12-25T12:20:20.974Z +8.0s] fiber ACTIVE    web-deepseek-api#150
+[probe-t71 2026-12-25T12:20:20.975Z +8.0s] fiber ACTIVE    ToolsService#151
+[probe-t71 2026-12-25T12:20:20.975Z +8.0s] fiber ACTIVE    SandboxedFileSystem#152
+[probe-t71 2026-12-25T12:20:20.975Z +8.0s] fiber ACTIVE    llm-deepseek-api-key#153
+[probe-t71 2026-12-25T12:20:20.975Z +8.0s] fiber ACTIVE    llm-deepseek-account#154
+[probe-t71 2026-12-25T12:20:20.975Z +8.0s] fiber ACTIVE    AndroidShellExecutor#155
+[probe-t71 2026-12-25T12:20:20.975Z +8.0s] fiber FAILED    LocalSandboxProvider#156 ERROR=Error: ENOENT: no such file or directory, open 'C:\LOCAL\DSHA\repo\android\build\payload-staging\node_modules\@deepseek-ai\dsh-sandbox-windows-acl\assets\diagnose-windows-sandbox-acl\SKILL.md'
+[probe-t71 2026-12-25T12:20:20.976Z +8.0s] fiber ACTIVE    SessionFeedbackService#157
+[probe-t71 2026-12-25T12:20:20.976Z +8.0s] fiber ACTIVE    llm-deepseek-api-key#158
+[probe-t71 2026-12-25T12:20:20.976Z +8.0s] fiber ACTIVE    llm-deepseek-account#159
+[probe-t71 2026-12-25T12:20:20.976Z +8.0s] fiber ACTIVE    llm-deepseek-account#160
+[probe-t71 2026-12-25T12:20:20.976Z +8.0s] fiber ACTIVE    llm-pi-ai#161
+[probe-t71 2026-12-25T12:20:20.976Z +8.0s] fiber ACTIVE    session-persistence-jsonl#162
+[probe-t71 2026-12-25T12:20:20.976Z +8.0s] fiber ACTIVE    session-checkpoint-policy#163
+[probe-t71 2026-12-25T12:20:20.977Z +8.0s] fiber ACTIVE    native-tool-registry#164
+[probe-t71 2026-12-25T12:20:20.977Z +8.0s] fiber ACTIVE    native-tool-registry#248
+[probe-t71 2026-12-25T12:20:20.977Z +8.0s] fiber ACTIVE    llm-pi-ai#165
+[probe-t71 2026-12-25T12:20:20.977Z +8.0s] fiber ACTIVE    llm-pi-ai#166
+[probe-t71 2026-12-25T12:20:20.977Z +8.0s] fiber ACTIVE    session-persistence-jsonl-service#167
+[probe-t71 2026-12-25T12:20:20.977Z +8.0s] fiber ACTIVE    TypertRegistry#168
+[probe-t71 2026-12-25T12:20:20.977Z +8.0s] fiber ACTIVE    SessionTitleService#169
+[probe-t71 2026-12-25T12:20:20.978Z +8.0s] fiber ACTIVE    UserQuestionService#170
+[probe-t71 2026-12-25T12:20:20.978Z +8.0s] fiber ACTIVE    AgentRegistry#171
+[probe-t71 2026-12-25T12:20:20.978Z +8.0s] fiber ACTIVE    llm-retry#172
+[probe-t71 2026-12-25T12:20:20.978Z +8.0s] fiber ACTIVE    DeepSeekAccount#173
+[probe-t71 2026-12-25T12:20:20.978Z +8.0s] fiber ACTIVE    WorkingDirectoryService#174
+[probe-t71 2026-12-25T12:20:20.978Z +8.0s] fiber ACTIVE    AgentPresetRegistry#175
+[probe-t71 2026-12-25T12:20:20.978Z +8.0s] fiber ACTIVE    SessionProjectionCache#176
+[probe-t71 2026-12-25T12:20:20.979Z +8.0s] fiber ACTIVE    SandboxPolicyService#177
+[probe-t71 2026-12-25T12:20:20.979Z +8.0s] fiber ACTIVE    ApprovalService#178
+[probe-t71 2026-12-25T12:20:20.979Z +8.0s] fiber ACTIVE    PermissionPresetService#179
+[probe-t71 2026-12-25T12:20:20.979Z +8.0s] fiber ACTIVE    GoalService#180
+[probe-t71 2026-12-25T12:20:20.979Z +8.0s] fiber ACTIVE    TokenMeter#181
+[probe-t71 2026-12-25T12:20:20.979Z +8.0s] fiber ACTIVE    SubagentRuntime#182
+[probe-t71 2026-12-25T12:20:20.979Z +8.0s] fiber ACTIVE    TeamService#183
+[probe-t71 2026-12-25T12:20:20.980Z +8.0s] fiber ACTIVE    SystemPrompt#184
+[probe-t71 2026-12-25T12:20:20.980Z +8.0s] fiber ACTIVE    MessageFeedbackService#185
+[probe-t71 2026-12-25T12:20:20.980Z +8.0s] fiber ACTIVE    WorkspaceRegistry#186
+[probe-t71 2026-12-25T12:20:20.980Z +8.0s] fiber ACTIVE    LocalFileReferenceService#187
+[probe-t71 2026-12-25T12:20:20.980Z +8.0s] fiber ACTIVE    session-stats#188
+[probe-t71 2026-12-25T12:20:20.980Z +8.0s] fiber ACTIVE    session-turn-outline#189
+[probe-t71 2026-12-25T12:20:20.980Z +8.0s] fiber ACTIVE    SettingsController#190
+[probe-t71 2026-12-25T12:20:20.981Z +8.0s] fiber ACTIVE    client-connection#191
+[probe-t71 2026-12-25T12:20:20.981Z +8.0s] fiber ACTIVE    DeviceHub#192
+[probe-t71 2026-12-25T12:20:20.981Z +8.0s] fiber ACTIVE    ActionCards#193
+[probe-t71 2026-12-25T12:20:20.981Z +8.0s] fiber ACTIVE    creation-recommendations#194
+[probe-t71 2026-12-25T12:20:20.981Z +8.0s] fiber ACTIVE    plugin-recommendations#195
+[probe-t71 2026-12-25T12:20:20.981Z +8.0s] fiber ACTIVE    ExecHostRegistry#196
+[probe-t71 2026-12-25T12:20:20.981Z +8.0s] fiber ACTIVE    UserQuestionService#197
+[probe-t71 2026-12-25T12:20:20.982Z +8.0s] fiber ACTIVE    AgentRegistry#198
+[probe-t71 2026-12-25T12:20:20.982Z +8.0s] fiber ACTIVE    CredentialsController#199
+[probe-t71 2026-12-25T12:20:20.982Z +8.0s] fiber ACTIVE    ModelController#200
+[probe-t71 2026-12-25T12:20:20.982Z +8.0s] fiber ACTIVE    client-connection#201
+[probe-t71 2026-12-25T12:20:20.982Z +8.0s] fiber ACTIVE    client-connection#202
+[probe-t71 2026-12-25T12:20:20.982Z +8.0s] fiber ACTIVE    session-title-first-prompt-llm#203
+[probe-t71 2026-12-25T12:20:20.982Z +8.0s] fiber ACTIVE    working-directory-context#204
+[probe-t71 2026-12-25T12:20:20.983Z +8.0s] fiber ACTIVE    working-directory-context#247
+[probe-t71 2026-12-25T12:20:20.983Z +8.0s] fiber ACTIVE    tool-agent-team#205
+[probe-t71 2026-12-25T12:20:20.983Z +8.0s] fiber ACTIVE    AgentLoop#206
+[probe-t71 2026-12-25T12:20:20.983Z +8.0s] fiber ACTIVE    SubagentModelSelectionConfig#207
+[probe-t71 2026-12-25T12:20:20.983Z +8.0s] fiber ACTIVE    SessionController#208
+[probe-t71 2026-12-25T12:20:20.983Z +8.0s] fiber ACTIVE    WorkspaceController#209
+[probe-t71 2026-12-25T12:20:20.983Z +8.0s] fiber ACTIVE    host-authentication-token#210
+[probe-t71 2026-12-25T12:20:20.984Z +8.0s] fiber ACTIVE    RemoteConnection#211
+[probe-t71 2026-12-25T12:20:20.984Z +8.0s] fiber ACTIVE    DeepseekChatImportService#212
+[probe-t71 2026-12-25T12:20:20.984Z +8.0s] fiber ACTIVE    TypertGatewayService#213
+[probe-t71 2026-12-25T12:20:20.984Z +8.0s] fiber ACTIVE    TypertGatewayService#214
+[probe-t71 2026-12-25T12:20:20.984Z +8.0s] fiber ACTIVE    scope#215
+[probe-t71 2026-12-25T12:20:20.984Z +8.0s] fiber ACTIVE    scope#231
+[probe-t71 2026-12-25T12:20:20.984Z +8.0s] fiber ACTIVE    scope#232
+[probe-t71 2026-12-25T12:20:20.985Z +8.0s] fiber ACTIVE    scope#233
+[probe-t71 2026-12-25T12:20:20.985Z +8.0s] fiber ACTIVE    scope#234
+[probe-t71 2026-12-25T12:20:20.985Z +8.0s] fiber ACTIVE    scope#235
+[probe-t71 2026-12-25T12:20:20.985Z +8.0s] fiber ACTIVE    client-connection#216
+[probe-t71 2026-12-25T12:20:20.985Z +8.0s] fiber ACTIVE    SqliteSessionQueryEngine#217
+[probe-t71 2026-12-25T12:20:20.985Z +8.0s] fiber ACTIVE    SqliteSessionQueryEngine#218
+[probe-t71 2026-12-25T12:20:20.985Z +8.0s] fiber ACTIVE    SqliteSessionQueryEngine#219
+[probe-t71 2026-12-25T12:20:20.986Z +8.1s] fiber ACTIVE    SandboxPolicyService#220
+[probe-t71 2026-12-25T12:20:20.986Z +8.1s] fiber ACTIVE    ApprovalService#221
+[probe-t71 2026-12-25T12:20:20.986Z +8.1s] fiber ACTIVE    llm-deepseek-account#222
+[probe-t71 2026-12-25T12:20:20.986Z +8.1s] fiber ACTIVE    PluginManager#223
+[probe-t71 2026-12-25T12:20:20.986Z +8.1s] fiber ACTIVE    DesktopFiles#224
+[probe-t71 2026-12-25T12:20:20.986Z +8.1s] fiber ACTIVE    WorkspaceFiles#225
+[probe-t71 2026-12-25T12:20:20.986Z +8.1s] fiber ACTIVE    PluginManager#226
+[probe-t71 2026-12-25T12:20:20.986Z +8.1s] fiber ACTIVE    PermissionPresetService#227
+[probe-t71 2026-12-25T12:20:20.987Z +8.1s] fiber ACTIVE    PermissionPresetService#228
+[probe-t71 2026-12-25T12:20:20.987Z +8.1s] fiber ACTIVE    PluginRecommendations#229
+[probe-t71 2026-12-25T12:20:20.987Z +8.1s] fiber ACTIVE    AgentPresetRegistry#230
+[probe-t71 2026-12-25T12:20:20.987Z +8.1s] fiber ACTIVE    LocalFileReferenceService#236
+[probe-t71 2026-12-25T12:20:20.987Z +8.1s] fiber ACTIVE    Group#237
+[probe-t71 2026-12-25T12:20:20.987Z +8.1s] fiber ACTIVE    Group#238
+[probe-t71 2026-12-25T12:20:20.987Z +8.1s] fiber ACTIVE    Group#239
+[probe-t71 2026-12-25T12:20:20.988Z +8.1s] fiber ACTIVE    Group#240
+[probe-t71 2026-12-25T12:20:20.988Z +8.1s] fiber ACTIVE    Group#241
+[probe-t71 2026-12-25T12:20:20.988Z +8.1s] fiber ACTIVE    Group#242
+[probe-t71 2026-12-25T12:20:20.988Z +8.1s] fiber ACTIVE    Group#243
+[probe-t71 2026-12-25T12:20:20.988Z +8.1s] fiber ACTIVE    Group#244
+[probe-t71 2026-12-25T12:20:20.988Z +8.1s] fiber ACTIVE    Group#245
+[probe-t71 2026-12-25T12:20:20.988Z +8.1s] fiber ACTIVE    tool-web#246
+[probe-t71 2026-12-25T12:20:20.989Z +8.1s] fiber ACTIVE    tool-web#249
+[probe-t71 2026-12-25T12:20:20.989Z +8.1s] fiber ACTIVE    tool-web#250
+[probe-t71 2026-12-25T12:20:20.989Z +8.1s] fiber ACTIVE    tool-web#251
+[probe-t71 2026-12-25T12:20:20.989Z +8.1s] fiber ACTIVE    SubagentRuntime#252
+[probe-t71 2026-12-25T12:20:20.989Z +8.1s] fiber ACTIVE    activationOwner#253
+[probe-t71 2026-12-25T12:20:20.989Z +8.1s] fiber ACTIVE    progress-updates#254
+[probe-t71 2026-12-25T12:20:20.990Z +8.1s] fiber ACTIVE    tool-jobs#255
+[probe-t71 2026-12-25T12:20:20.990Z +8.1s] fiber ACTIVE    tool-jobs#256
+[probe-t71 2026-12-25T12:20:20.990Z +8.1s] fiber ACTIVE    tool-jobs#257
+[probe-t71 2026-12-25T12:20:20.990Z +8.1s] fiber ACTIVE    latest-reminder#258
+[probe-t71 2026-12-25T12:20:20.990Z +8.1s] fiber ACTIVE    scope#259
+[probe-t71 2026-12-25T12:20:20.990Z +8.1s] fiber ACTIVE    scope#260
+[probe-t71 2026-12-25T12:20:20.991Z +8.1s] fiber ACTIVE    scope#261
+[probe-t71 2026-12-25T12:20:20.991Z +8.1s] fiber ACTIVE    tool-pwsh#262
+[probe-t71 2026-12-25T12:20:20.991Z +8.1s] fiber ACTIVE    tool-pwsh#263
+[probe-t71 2026-12-25T12:20:20.991Z +8.1s] fiber ACTIVE    tool-pwsh#264
+[probe-t71 2026-12-25T12:20:20.991Z +8.1s] fiber ACTIVE    tool-skill#265
+[probe-t71 2026-12-25T12:20:20.991Z +8.1s] fiber ACTIVE    tool-skill#266
+[probe-t71 2026-12-25T12:20:20.991Z +8.1s] fiber ACTIVE    tool-skill#267
+[probe-t71 2026-12-25T12:20:20.992Z +8.1s] fiber ACTIVE    tool-cordis#268
+[probe-t71 2026-12-25T12:20:20.992Z +8.1s] fiber ACTIVE    tool-cordis#269
+[probe-t71 2026-12-25T12:20:20.992Z +8.1s] fiber ACTIVE    tool-present#270
+[probe-t71 2026-12-25T12:20:20.992Z +8.1s] fiber ACTIVE    tool-present#271
+[probe-t71 2026-12-25T12:20:20.992Z +8.1s] fiber ACTIVE    tool-present#272
+[probe-t71 2026-12-25T12:20:20.992Z +8.1s] fiber ACTIVE    ptc-tool-registry#273
+[probe-t71 2026-12-25T12:20:20.992Z +8.1s] fiber ACTIVE    scope#274
+[probe-t71 2026-12-25T12:20:20.993Z +8.1s] fiber ACTIVE    tool-pwsh#275
+[probe-t71 2026-12-25T12:20:20.993Z +8.1s] fiber ACTIVE    tool-pwsh#276
+[probe-t71 2026-12-25T12:20:20.993Z +8.1s] fiber ACTIVE    tool-pwsh#277
+[probe-t71 2026-12-25T12:20:20.993Z +8.1s] fiber PENDING   scope#278 MISSING=[pluginMarket]
+[probe-t71 2026-12-25T12:20:20.993Z +8.1s] fiber ACTIVE    agent-instructions#279
+[probe-t71 2026-12-25T12:20:20.993Z +8.1s] fiber ACTIVE    agent-instructions#280
+[probe-t71 2026-12-25T12:20:20.993Z +8.1s] fiber ACTIVE    agent-instructions#281
+[probe-t71 2026-12-25T12:20:20.994Z +8.1s] fiber ACTIVE    time-context#282
+[probe-t71 2026-12-25T12:20:20.994Z +8.1s] fiber ACTIVE    time-context#283
+[probe-t71 2026-12-25T12:20:20.994Z +8.1s] fiber ACTIVE    time-context#284
+[probe-t71 2026-12-25T12:20:20.994Z +8.1s] fiber ACTIVE    tool-fs-search#285
+[probe-t71 2026-12-25T12:20:20.994Z +8.1s] fiber ACTIVE    tool-fs-search#286
+[probe-t71 2026-12-25T12:20:20.994Z +8.1s] fiber ACTIVE    tool-fs-search#287
+[probe-t71 2026-12-25T12:20:20.994Z +8.1s] fiber ACTIVE    tool-goal#288
+[probe-t71 2026-12-25T12:20:20.995Z +8.1s] fiber ACTIVE    tool-goal#289
+[probe-t71 2026-12-25T12:20:20.995Z +8.1s] fiber ACTIVE    tool-goal#290
+[probe-t71 2026-12-25T12:20:20.995Z +8.1s] fiber ACTIVE    tool-todo#291
+[probe-t71 2026-12-25T12:20:20.995Z +8.1s] fiber ACTIVE    tool-todo#292
+[probe-t71 2026-12-25T12:20:20.995Z +8.1s] fiber ACTIVE    tool-todo#293
+[probe-t71 2026-12-25T12:20:20.995Z +8.1s] fiber ACTIVE    TerminalSessionService#294
+[probe-t71 2026-12-25T12:20:20.995Z +8.1s] fiber ACTIVE    agent-instructions#295
+[probe-t71 2026-12-25T12:20:20.996Z +8.1s] fiber ACTIVE    agent-instructions#296
+[probe-t71 2026-12-25T12:20:20.996Z +8.1s] fiber ACTIVE    agent-instructions#297
+[probe-t71 2026-12-25T12:20:20.996Z +8.1s] fiber ACTIVE    tool-fs-search#298
+[probe-t71 2026-12-25T12:20:20.996Z +8.1s] fiber ACTIVE    tool-fs-search#299
+[probe-t71 2026-12-25T12:20:20.996Z +8.1s] fiber ACTIVE    tool-fs-search#300
+[probe-t71 2026-12-25T12:20:20.996Z +8.1s] fiber ACTIVE    tool-fs-search#301
+[probe-t71 2026-12-25T12:20:20.997Z +8.1s] fiber ACTIVE    tool-fs-search#302
+[probe-t71 2026-12-25T12:20:20.997Z +8.1s] fiber ACTIVE    tool-fs-search#303
+[probe-t71 2026-12-25T12:20:20.997Z +8.1s] fiber ACTIVE    persona#304
+[probe-t71 2026-12-25T12:20:20.997Z +8.1s] fiber ACTIVE    persona#305
+[probe-t71 2026-12-25T12:20:20.997Z +8.1s] fiber ACTIVE    persona#306
+[probe-t71 2026-12-25T12:20:20.997Z +8.1s] fiber ACTIVE    persona#307
+[probe-t71 2026-12-25T12:20:20.998Z +8.1s] fiber ACTIVE    persona#308
+[probe-t71 2026-12-25T12:20:20.998Z +8.1s] fiber ACTIVE    tool-fs#309
+[probe-t71 2026-12-25T12:20:20.998Z +8.1s] fiber ACTIVE    tool-fs#310
+[probe-t71 2026-12-25T12:20:20.998Z +8.1s] fiber ACTIVE    tool-fs#311
+[probe-t71 2026-12-25T12:20:20.998Z +8.1s] fiber ACTIVE    tool-fs#312
+[probe-t71 2026-12-25T12:20:20.998Z +8.1s] fiber ACTIVE    skill-filesystem#313
+[probe-t71 2026-12-25T12:20:20.998Z +8.1s] fiber ACTIVE    skill-filesystem#314
+[probe-t71 2026-12-25T12:20:20.999Z +8.1s] fiber ACTIVE    skill-filesystem#315
+[probe-t71 2026-12-25T12:20:20.999Z +8.1s] fiber ACTIVE    command-goal#316
+[probe-t71 2026-12-25T12:20:20.999Z +8.1s] fiber ACTIVE    command-goal#317
+[probe-t71 2026-12-25T12:20:20.999Z +8.1s] fiber ACTIVE    command-goal#318
+[probe-t71 2026-12-25T12:20:20.999Z +8.1s] fiber ACTIVE    command-compact#319
+[probe-t71 2026-12-25T12:20:20.999Z +8.1s] fiber ACTIVE    command-compact#320
+[probe-t71 2026-12-25T12:20:20.999Z +8.1s] fiber ACTIVE    command-compact#321
+[probe-t71 2026-12-25T12:20:21.000Z +8.1s] fiber ACTIVE    command-compact#322
+[probe-t71 2026-12-25T12:20:21.000Z +8.1s] fiber ACTIVE    command-compact#323
+[probe-t71 2026-12-25T12:20:21.000Z +8.1s] fiber ACTIVE    ToolResultPruner#324
+[probe-t71 2026-12-25T12:20:21.000Z +8.1s] fiber ACTIVE    ToolResultPruner#325
+[probe-t71 2026-12-25T12:20:21.000Z +8.1s] fiber ACTIVE    ToolResultPruner#326
+[probe-t71 2026-12-25T12:20:21.001Z +8.1s] fiber ACTIVE    tool-subagent-control#327
+[probe-t71 2026-12-25T12:20:21.001Z +8.1s] fiber ACTIVE    tool-subagent-control#328
+[probe-t71 2026-12-25T12:20:21.001Z +8.1s] fiber ACTIVE    tool-subagent-control#329
+[probe-t71 2026-12-25T12:20:21.001Z +8.1s] fiber ACTIVE    tool-subagent#330
+[probe-t71 2026-12-25T12:20:21.001Z +8.1s] fiber ACTIVE    tool-subagent#331
+[probe-t71 2026-12-25T12:20:21.001Z +8.1s] fiber ACTIVE    tool-subagent#332
+[probe-t71 2026-12-25T12:20:21.001Z +8.1s] fiber ACTIVE    tool-subagent#333
+[probe-t71 2026-12-25T12:20:21.002Z +8.1s] fiber ACTIVE    tool-subagent#334
+[probe-t71 2026-12-25T12:20:21.002Z +8.1s] fiber ACTIVE    tool-subagent#335
+[probe-t71 2026-12-25T12:20:21.002Z +8.1s] fiber ACTIVE    tool-ask-user#336
+[probe-t71 2026-12-25T12:20:21.002Z +8.1s] fiber ACTIVE    tool-ask-user#337
+[probe-t71 2026-12-25T12:20:21.002Z +8.1s] fiber ACTIVE    tool-ask-user#338
+[probe-t71 2026-12-25T12:20:21.002Z +8.1s] fiber ACTIVE    terminal-bash#339
+[probe-t71 2026-12-25T12:20:21.002Z +8.1s] fiber ACTIVE    tool-fs#340
+[probe-t71 2026-12-25T12:20:21.003Z +8.1s] fiber ACTIVE    tool-fs#341
+[probe-t71 2026-12-25T12:20:21.003Z +8.1s] fiber ACTIVE    tool-fs#342
+[probe-t71 2026-12-25T12:20:21.003Z +8.1s] fiber ACTIVE    tool-fs#343
+[probe-t71 2026-12-25T12:20:21.003Z +8.1s] fiber ACTIVE    tool-fs#344
+[probe-t71 2026-12-25T12:20:21.003Z +8.1s] fiber ACTIVE    tool-fs#345
+[probe-t71 2026-12-25T12:20:21.003Z +8.1s] fiber ACTIVE    tool-fs#346
+[probe-t71 2026-12-25T12:20:21.004Z +8.1s] fiber ACTIVE    tool-fs#347
+[probe-t71 2026-12-25T12:20:21.004Z +8.1s] fiber ACTIVE    skill-filesystem#348
+[probe-t71 2026-12-25T12:20:21.004Z +8.1s] fiber ACTIVE    skill-filesystem#349
+[probe-t71 2026-12-25T12:20:21.004Z +8.1s] fiber ACTIVE    skill-filesystem#350
+[probe-t71 2026-12-25T12:20:21.004Z +8.1s] fiber ACTIVE    tool-pwsh-persistent#351
+[probe-t71 2026-12-25T12:20:21.004Z +8.1s] fiber ACTIVE    PlanModeController#352
+[probe-t71 2026-12-25T12:20:21.004Z +8.1s] fiber ACTIVE    PlanModeController#353
+[probe-t71 2026-12-25T12:20:21.005Z +8.1s] fiber ACTIVE    PlanModeController#354
+[probe-t71 2026-12-25T12:20:21.005Z +8.1s] fiber ACTIVE    BasicCompactionEngine#355
+[probe-t71 2026-12-25T12:20:21.005Z +8.1s] fiber ACTIVE    BasicCompactionEngine#356
+[probe-t71 2026-12-25T12:20:21.005Z +8.1s] fiber ACTIVE    BasicCompactionEngine#357
+[probe-t71 2026-12-25T12:20:21.005Z +8.1s] fiber ACTIVE    BasicCompactionEngine#358
+[probe-t71 2026-12-25T12:20:21.005Z +8.1s] fiber ACTIVE    BasicCompactionEngine#359
+[probe-t71 2026-12-25T12:20:21.006Z +8.1s] fiber ACTIVE    PlanModeController#360
+[probe-t71 2026-12-25T12:20:21.006Z +8.1s] fiber ACTIVE    PlanModeController#361
+[probe-t71 2026-12-25T12:20:21.006Z +8.1s] fiber ACTIVE    PlanModeController#362
+[probe-t71 2026-12-25T12:20:21.006Z +8.1s] fiber ACTIVE    frontend-static#363
+[probe-t71 2026-12-25T12:20:21.006Z +8.1s] fiber ACTIVE    web-app#364
+[probe-t71 2026-12-25T12:20:21.006Z +8.1s] fiber ACTIVE    NativeDirectoryPicker#365
+[probe-t71 2026-12-25T12:20:21.006Z +8.1s] fiber ACTIVE    DirectoryPickerController#366
+[probe-t71 2026-12-25T12:20:21.007Z +8.1s] fiber ACTIVE    SessionController#367
+[probe-t71 2026-12-25T12:20:21.007Z +8.1s] fiber ACTIVE    SessionSkillCatalog#368
+[probe-t71 2026-12-25T12:20:21.007Z +8.1s] fiber ACTIVE    archived-session-gate#369
+[probe-t71 2026-12-25T12:20:21.007Z +8.1s] fiber ACTIVE    host-authentication-token#370
+[probe-t71 2026-12-25T12:20:21.007Z +8.1s] fiber ACTIVE    host-authentication-token#371
+[probe-t71 2026-12-25T12:20:21.007Z +8.1s] fiber ACTIVE    RemoteConnection#372
+[probe-t71 2026-12-25T12:20:21.008Z +8.1s] fiber ACTIVE    RemoteConnection#373
+[probe-t71 2026-12-25T12:20:21.008Z +8.1s] -- notable (3) --
+[probe-t71 2026-12-25T12:20:21.008Z +8.1s]   PENDING   ComputerUseGroup#118 MISSING=[cuaEnabled] inject=[cuaEnabled] provides=[]
+[probe-t71 2026-12-25T12:20:21.008Z +8.1s]   FAILED    LocalSandboxProvider#156 ERROR=Error: ENOENT: no such file or directory, open 'C:\LOCAL\DSHA\repo\android\build\payload-staging\node_modules\@deepseek-ai\dsh-sandbox-windows-acl\assets\diagnose-windows-sandbox-acl\SKILL.md'
+    stack=Error: ENOENT: no such file or directory, open 'C:\LOCAL\DSHA\repo\android\build\payload-staging\node_modules\@deepseek-ai\dsh-sandbox-windows-acl\assets\diagnose-windows-sandbox-acl\SKILL.md' |     at Object.openSync (node:fs:621:18) |     at readFileSync (node:fs:487:35) |     at Fiber.<anonymous> (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-sandbox-windows-acl/lib/types-Df4GvNwJ.js:1070:117) |     at registerAclDiagnosisSkill (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-sandbox-windows-acl/lib/types-Df4GvNwJ.js:1061:6) |     at Object.callback (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-sandbox-local/lib/index.js:265:4) |     at Fiber.execute (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/cordis/lib/index.js:388:28) |     at file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/cordis/lib/index.js:460:34 |     at Proxy.inject (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/cordis/lib/index.js:1873:15) |     at new LocalSandboxProvider (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-sandbox-local/lib/index.js:264:74) |     at Fiber.execute (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/cordis/lib/index.js:385:24) |     at file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/cordis/lib/index.js:460:34
+    inject=[skills] provides=[skills]
+[probe-t71 2026-12-25T12:20:21.008Z +8.1s]   PENDING   scope#278 MISSING=[pluginMarket] inject=[pluginMarket] provides=[]
+[probe-t71 2026-12-25T12:20:21.009Z +8.1s] absent-from-registry=["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-api-remote-access","@deepseek-ai/dsh-typert-registry","@deepseek-ai/dsh-typert-loader","@deepseek-ai/dsh-host-webserver","@deepseek-ai/dsh-http-proxy","@deepseek-ai/dsh-host-apiproxy","@deepseek-ai/dsh-sdk-jsonrpc-server","@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-api-terminal-controller","@deepseek-ai/dsh-api-settings-controller","@deepseek-ai/dsh-api-job-controller","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-workspace-files","@dsh-android/plugin-device","@dsh-android/android-shell"]
+[probe-t71 2026-12-25T12:20:21.009Z +8.1s] root provides=[]
+[probe-t71 2026-12-25T12:20:21.009Z +8.1s] logs dir absent: C:\LOCAL\DSHA\repo\android\build\payload-staging\files\dsh-home\logs
