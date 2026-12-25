@@ -1,0 +1,30 @@
+﻿12-25 22:07:38.717 21704 21789 I CapabilityTools: invoke file_list -> ok=true
+12-25 22:07:38.718 21704 21789 I CapabilityHub: invoke file_list callId=toolu_fake_1 ok=true
+12-25 22:10:15.826 22302 22395 I CapabilityTools: invoke file_read -> ok=false code=not_found
+12-25 22:10:15.826 22302 22395 I CapabilityHub: invoke file_read callId=toolu_fake_0 ok=false code=not_found
+12-25 22:10:15.917 22302 22395 I CapabilityTools: invoke file_list -> ok=true
+12-25 22:10:15.917 22302 22395 I CapabilityHub: invoke file_list callId=toolu_fake_1 ok=true
+12-25 22:10:15.992 22302 22395 I CapabilityTools: invoke file_write -> ok=true
+12-25 22:10:15.992 22302 22395 I CapabilityHub: invoke file_write callId=toolu_fake_2 ok=true
+12-25 22:10:16.060 22302 22395 I CapabilityTools: invoke screen_read -> ok=false code=unavailable
+12-25 22:10:16.060 22302 22395 I CapabilityHub: invoke screen_read callId=toolu_fake_3 ok=false code=unavailable
+12-25 22:10:16.158 22302 22395 I CapabilityTools: invoke screen_tap -> ok=false code=unavailable
+12-25 22:10:16.158 22302 22395 I CapabilityHub: invoke screen_tap callId=toolu_fake_4 ok=false code=unavailable
+12-25 22:10:16.271 22302 22395 I CapabilityTools: invoke device_status -> ok=true
+12-25 22:10:16.271 22302 22395 I CapabilityHub: invoke device_status callId=toolu_fake_5 ok=true
+12-25 22:10:16.398 22302 22395 I CapabilityTools: invoke setting_get -> ok=true
+12-25 22:10:16.398 22302 22395 I CapabilityHub: invoke setting_get callId=toolu_fake_6 ok=true
+12-25 22:10:16.499 22302 22395 I CapabilityTools: invoke notification_list -> ok=true
+12-25 22:10:16.499 22302 22395 I CapabilityHub: invoke notification_list callId=toolu_fake_7 ok=true
+12-25 22:10:16.609 22302 22395 I CapabilityTools: invoke notification_dismiss -> ok=false code=not_found
+12-25 22:10:16.609 22302 22395 I CapabilityHub: invoke notification_dismiss callId=toolu_fake_8 ok=false code=not_found
+12-25 22:10:16.714 22302 22395 I CapabilityTools: invoke notification_reply -> ok=false code=not_found
+12-25 22:10:16.714 22302 22395 I CapabilityHub: invoke notification_reply callId=toolu_fake_9 ok=false code=not_found
+12-25 22:10:16.849 22302 22395 I CapabilityTools: invoke app_list -> ok=true
+12-25 22:10:16.850 22302 22395 I CapabilityHub: invoke app_list callId=toolu_fake_10 ok=true
+12-25 22:10:17.008 22302 22395 I CapabilityTools: invoke app_launch -> ok=true
+12-25 22:10:17.008 22302 22395 I CapabilityHub: invoke app_launch callId=toolu_fake_11 ok=true
+12-25 22:10:17.145 22302 22395 I CapabilityTools: invoke contacts_search -> ok=true
+12-25 22:10:17.145 22302 22395 I CapabilityHub: invoke contacts_search callId=toolu_fake_12 ok=true
+12-25 22:10:17.225 22302 22395 I CapabilityTools: invoke clipboard_get -> ok=false code=clipboard_empty
+12-25 22:10:17.225 22302 22395 I CapabilityHub: invoke clipboard_get callId=toolu_fake_13 ok=false code=clipboard_empty

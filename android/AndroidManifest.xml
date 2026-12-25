@@ -9,11 +9,17 @@
 
     <!-- WebView 加载引擎 webserver 的回环 HTTP 入口（SECURITY.md：仅回环最小范围） -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- t7 tools-p1：device_status 读 ConnectivityManager.getNetworkCapabilities 需要它
+         （normal 权限，安装即授予，无运行时弹窗）。缺失时工具面自己降级为
+         network.available=false + error，不会抛。 -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- T112：:engine 前台服务（special use = 引擎宿主） -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <!-- T110/T112：安装/就绪通知通道（API 33+ 运行时申请，dev 冒烟走 notification manager 直发） -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- m2a-keepalive：体检页「电池优化」可执行入口（REQUEST_IGNORE_BATTERY_OPTIMIZATIONS） -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <!-- T109 权限页运行时申请项（PRD §6.5；逐项请求/结果冒烟口径） -->
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
@@ -22,6 +28,9 @@
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- t77：notification_list / dismiss / reply 的真路径前提（NotificationListenerService，
+         system-only 绑定权限；运行时经「通知使用权」授予，dev 冒烟 adb settings put 直开）。 -->
+    <uses-permission android:name="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" />
 
     <application
         android:label="DSH Shell"
@@ -57,6 +66,29 @@
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="DSHA engine host: in-process libnode webserver + capability bridge (T103)" />
+        </service>
+
+        <!-- t77：notification_list / dismiss / reply 真路径（NotificationListenerService；
+             exported=false：仅由系统按 BIND_NOTIFICATION_LISTENER_SERVICE 绑定）。 -->
+        <service
+            android:name=".DshNotificationListener"
+            android:exported="false"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- t77：screen_read / screen_tap 真路径（AccessibilityService；
+             exported=false：仅由系统按 BIND_ACCESSIBILITY_SERVICE 绑定，
+             运行时经「无障碍」开启，dev 冒烟 adb settings put 直开）。 -->
+        <service
+            android:name=".DshAccessibilityService"
+            android:exported="false"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
         </service>
     </application>
 </manifest>
