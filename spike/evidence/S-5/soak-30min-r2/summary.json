@@ -1,0 +1,415 @@
+{
+    "schema":  "dsh.device-bench.summary/v1",
+    "status":  {
+                   "schema":  "dsh.device-bench.status/v1",
+                   "mode":  "Soak",
+                   "exit_code":  0,
+                   "started_at":  "2026-12-25T19:47:42.4064218+08:00",
+                   "finished_at":  "2026-12-25T20:17:53.0921570+08:00",
+                   "duration_seconds":  1810.686,
+                   "serial":  "d25353bb",
+                   "adb":  "C:\\Users\\ishan\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+                   "output_dir":  "C:\\LOCAL\\DSHA\\repo\\spike\\evidence\\S-5\\soak-30min-r2",
+                   "error":  "",
+                   "integrity_failed":  false,
+                   "warnings":  [
+
+                                ]
+               },
+    "parameters":  {
+                       "mode":  "Soak",
+                       "serial":  "d25353bb",
+                       "package":  "com.dsh.shell",
+                       "activity":  ".MainActivity",
+                       "engine_process":  "com.dsh.shell",
+                       "install_apk":  false,
+                       "cold_runs":  3,
+                       "warm_runs":  1,
+                       "settle_seconds":  5,
+                       "idle_minutes":  10,
+                       "cpu_sample_seconds":  2,
+                       "check_minutes":  [
+                                             5,
+                                             15,
+                                             30
+                                         ],
+                       "background_scenario":  "home"
+                   },
+    "environment":  {
+                        "adb_version_line":  "Android Debug Bridge version 1.0.41",
+                        "serial":  "d25353bb",
+                        "adb_state":  "device",
+                        "eligible_for_collection":  true,
+                        "rejection_reasons":  [
+
+                                              ],
+                        "manufacturer":  "OnePlus",
+                        "brand":  "OnePlus",
+                        "model":  "HD1913",
+                        "android_release":  "12",
+                        "sdk":  31,
+                        "sdk_text":  "31",
+                        "sdk_numeric":  true,
+                        "target_max":  36,
+                        "security_patch":  "2022-12-05",
+                        "build_fingerprint":  "OnePlus/OnePlus7TPro/OnePlus7TPro:12/SKQ1.211113.001/Q.202303230244:user/release-keys",
+                        "build_id":  "SKQ1.211113.001",
+                        "build_display":  "HD1913_11_F.22",
+                        "ro_product_cpu_abi":  "arm64-v8a",
+                        "ro_product_cpu_abilist":  "arm64-v8a,armeabi-v7a,armeabi",
+                        "abilist_array":  [
+                                              "arm64-v8a",
+                                              "armeabi-v7a",
+                                              "armeabi"
+                                          ],
+                        "abilist64":  "arm64-v8a",
+                        "uname_m":  "aarch64",
+                        "qemu_and_board_props":  {
+                                                     "ro.kernel.qemu":  "",
+                                                     "ro.boot.qemu":  "",
+                                                     "ro.boot.qemu.avd_name":  "",
+                                                     "ro.kernel.qemu.avd_name":  "",
+                                                     "ro.hardware":  "qcom",
+                                                     "ro.product.board":  "msmnile",
+                                                     "ro.hardware.egl":  "adreno",
+                                                     "ro.hardware.vulkan":  "adreno"
+                                                 },
+                        "emulator_signals":  [
+
+                                             ],
+                        "selinux":  "Enforcing",
+                        "webview":  {
+                                        "name":  "com.google.android.webview",
+                                        "version":  "159.0.8154.107",
+                                        "major":  159,
+                                        "raw_file":  "06-dumpsys-webviewupdate.txt"
+                                    },
+                        "gpu":  {
+                                    "state":  "hardware_candidate_requires_human_review",
+                                    "gles_line":  "Qualcomm, Adreno (TM) 640, OpenGL ES 3.2 V@0502.0 (GIT@2f950bf, I802c3b73eb, 1623716683) (Date:06/14/21)",
+                                    "software_tokens_found":  [
+
+                                                              ],
+                                    "props":  {
+                                                  "hardware_egl":  "adreno",
+                                                  "hardware_vulkan":  "adreno",
+                                                  "board_platform":  "msmnile",
+                                                  "soc_manufacturer":  "Qualcomm",
+                                                  "soc_model":  "SM8150"
+                                              },
+                                    "note":  "Collector never auto-certifies hardware GPU. Human confirms the GLES/renderer line is a real SoC driver; emulator/software evidence is not performance evidence."
+                                },
+                        "wm_size":  "Physical size: 1440x3120",
+                        "wm_density":  "Physical density: 600 | Override density: 560",
+                        "clock_ticks_per_sec":  100,
+                        "clock_ticks_assumed":  false,
+                        "page_size_bytes":  "4096",
+                        "page_size_max_prop":  "",
+                        "page_size_recorded":  true,
+                        "raw_files":  {
+                                          "getprop":  "02-getprop.txt",
+                                          "surfaceflinger":  "07-dumpsys-SurfaceFlinger.txt",
+                                          "meminfo":  "08-proc-meminfo.txt",
+                                          "storage":  "08-df-data.txt",
+                                          "battery":  "09-dumpsys-battery.txt",
+                                          "device_date":  "10-device-date.txt",
+                                          "pagesize":  "12-getconf-pagesize.txt"
+                                      },
+                        "note":  "eligible_for_collection only means the minimum physical-arm64/adb/API gate parsed. It is not an acceptance verdict, hardware GPU certification or performance result."
+                    },
+    "artifact":  {
+                     "package":  "com.dsh.shell",
+                     "installed_at_check":  true,
+                     "pm_paths":  [
+                                      "/data/app/~~Tvk0RuHuwxnejlcDRljj9Q==/com.dsh.shell-7KU-AATLLiRaJh_Bqoaspw==/base.apk"
+                                  ],
+                     "version_name":  "0.1.0-dev",
+                     "version_code":  "1",
+                     "primary_cpu_abi":  "arm64-v8a",
+                     "last_update_time":  "2026-12-24 20:57:34",
+                     "installed_base_sha256":  "012509b13a40fb328f8992acfdd4d53f2679727067719fd2a60b14bc0536aa4e",
+                     "sha256_command_exit":  0,
+                     "artifact":  null
+                 },
+    "memory_start":  null,
+    "launch":  [
+
+               ],
+    "memory_samples":  [
+                           {
+                               "index":  1,
+                               "phase":  "background-baseline",
+                               "taken_at":  "2026-12-25T19:47:44.495+08:00",
+                               "engine_process":  "com.dsh.shell",
+                               "engine_alive":  true,
+                               "root_pids":  [
+                                                 23701
+                                             ],
+                               "process_count":  1,
+                               "rss_kb":  437516,
+                               "rss_mb":  427.26,
+                               "vmhwm_sum_kb":  499344,
+                               "vmhwm_sum_mb":  487.64,
+                               "vmpeak_sum_kb":  41214076,
+                               "pss_sum_dumpsys_kb":  376317,
+                               "dumpsys_rss_sum_kb":  null,
+                               "idle_wait_actual_seconds":  null,
+                               "processes":  [
+                                                 {
+                                                     "pid":  23701,
+                                                     "ppid":  1255,
+                                                     "name":  "com.dsh.shell",
+                                                     "status_exit":  0,
+                                                     "meminfo_exit":  0,
+                                                     "vm_rss_kb":  437516,
+                                                     "vm_hwm_kb":  499344,
+                                                     "vm_peak_kb":  41214076,
+                                                     "threads":  68,
+                                                     "dumpsys_total_pss_kb":  376317
+                                                 }
+                                             ],
+                               "cpu":  {
+                                           "matched_pid_count":  1,
+                                           "exited_or_new_pids_excluded":  [
+
+                                                                           ],
+                                           "delta_ticks_surviving_pids":  10,
+                                           "clock_ticks_per_sec":  100,
+                                           "clock_ticks_assumed":  false,
+                                           "interval_seconds":  2.009,
+                                           "one_core_percent_surviving_pids":  4.978,
+                                           "scope":  "Engine roots and descendants only; exited children CPU is not included. Not a whole-device CPU figure."
+                                       },
+                               "notes":  [
+                                             "VmRSS and VmHWM are read from /proc/PID/status for the engine roots and descendants. Summed VmHWM is an additive per-process upper bound, not a simultaneous-RSS measurement."
+                                         ]
+                           },
+                           {
+                               "index":  2,
+                               "phase":  "background-5min",
+                               "taken_at":  "2026-12-25T19:52:49.702+08:00",
+                               "engine_process":  "com.dsh.shell",
+                               "engine_alive":  true,
+                               "root_pids":  [
+                                                 23701
+                                             ],
+                               "process_count":  1,
+                               "rss_kb":  385052,
+                               "rss_mb":  376.03,
+                               "vmhwm_sum_kb":  499344,
+                               "vmhwm_sum_mb":  487.64,
+                               "vmpeak_sum_kb":  41214076,
+                               "pss_sum_dumpsys_kb":  248057,
+                               "dumpsys_rss_sum_kb":  null,
+                               "idle_wait_actual_seconds":  null,
+                               "processes":  [
+                                                 {
+                                                     "pid":  23701,
+                                                     "ppid":  1255,
+                                                     "name":  "com.dsh.shell",
+                                                     "status_exit":  0,
+                                                     "meminfo_exit":  0,
+                                                     "vm_rss_kb":  385052,
+                                                     "vm_hwm_kb":  499344,
+                                                     "vm_peak_kb":  41214076,
+                                                     "threads":  67,
+                                                     "dumpsys_total_pss_kb":  248057
+                                                 }
+                                             ],
+                               "cpu":  {
+                                           "matched_pid_count":  1,
+                                           "exited_or_new_pids_excluded":  [
+
+                                                                           ],
+                                           "delta_ticks_surviving_pids":  9,
+                                           "clock_ticks_per_sec":  100,
+                                           "clock_ticks_assumed":  false,
+                                           "interval_seconds":  2.008,
+                                           "one_core_percent_surviving_pids":  4.481,
+                                           "scope":  "Engine roots and descendants only; exited children CPU is not included. Not a whole-device CPU figure."
+                                       },
+                               "notes":  [
+                                             "VmRSS and VmHWM are read from /proc/PID/status for the engine roots and descendants. Summed VmHWM is an additive per-process upper bound, not a simultaneous-RSS measurement."
+                                         ]
+                           },
+                           {
+                               "index":  3,
+                               "phase":  "background-15min",
+                               "taken_at":  "2026-12-25T20:02:49.730+08:00",
+                               "engine_process":  "com.dsh.shell",
+                               "engine_alive":  true,
+                               "root_pids":  [
+                                                 23701
+                                             ],
+                               "process_count":  1,
+                               "rss_kb":  373020,
+                               "rss_mb":  364.28,
+                               "vmhwm_sum_kb":  499344,
+                               "vmhwm_sum_mb":  487.64,
+                               "vmpeak_sum_kb":  41214076,
+                               "pss_sum_dumpsys_kb":  238276,
+                               "dumpsys_rss_sum_kb":  null,
+                               "idle_wait_actual_seconds":  null,
+                               "processes":  [
+                                                 {
+                                                     "pid":  23701,
+                                                     "ppid":  1255,
+                                                     "name":  "com.dsh.shell",
+                                                     "status_exit":  0,
+                                                     "meminfo_exit":  0,
+                                                     "vm_rss_kb":  373020,
+                                                     "vm_hwm_kb":  499344,
+                                                     "vm_peak_kb":  41214076,
+                                                     "threads":  68,
+                                                     "dumpsys_total_pss_kb":  238276
+                                                 }
+                                             ],
+                               "cpu":  {
+                                           "matched_pid_count":  1,
+                                           "exited_or_new_pids_excluded":  [
+
+                                                                           ],
+                                           "delta_ticks_surviving_pids":  10,
+                                           "clock_ticks_per_sec":  100,
+                                           "clock_ticks_assumed":  false,
+                                           "interval_seconds":  2.014,
+                                           "one_core_percent_surviving_pids":  4.964,
+                                           "scope":  "Engine roots and descendants only; exited children CPU is not included. Not a whole-device CPU figure."
+                                       },
+                               "notes":  [
+                                             "VmRSS and VmHWM are read from /proc/PID/status for the engine roots and descendants. Summed VmHWM is an additive per-process upper bound, not a simultaneous-RSS measurement."
+                                         ]
+                           },
+                           {
+                               "index":  4,
+                               "phase":  "background-30min",
+                               "taken_at":  "2026-12-25T20:17:49.563+08:00",
+                               "engine_process":  "com.dsh.shell",
+                               "engine_alive":  true,
+                               "root_pids":  [
+                                                 23701
+                                             ],
+                               "process_count":  1,
+                               "rss_kb":  375276,
+                               "rss_mb":  366.48,
+                               "vmhwm_sum_kb":  375276,
+                               "vmhwm_sum_mb":  366.48,
+                               "vmpeak_sum_kb":  41214076,
+                               "pss_sum_dumpsys_kb":  241124,
+                               "dumpsys_rss_sum_kb":  null,
+                               "idle_wait_actual_seconds":  null,
+                               "processes":  [
+                                                 {
+                                                     "pid":  23701,
+                                                     "ppid":  1255,
+                                                     "name":  "com.dsh.shell",
+                                                     "status_exit":  0,
+                                                     "meminfo_exit":  0,
+                                                     "vm_rss_kb":  375276,
+                                                     "vm_hwm_kb":  375276,
+                                                     "vm_peak_kb":  41214076,
+                                                     "threads":  67,
+                                                     "dumpsys_total_pss_kb":  241124
+                                                 }
+                                             ],
+                               "cpu":  {
+                                           "matched_pid_count":  1,
+                                           "exited_or_new_pids_excluded":  [
+
+                                                                           ],
+                                           "delta_ticks_surviving_pids":  8,
+                                           "clock_ticks_per_sec":  100,
+                                           "clock_ticks_assumed":  false,
+                                           "interval_seconds":  2.002,
+                                           "one_core_percent_surviving_pids":  3.996,
+                                           "scope":  "Engine roots and descendants only; exited children CPU is not included. Not a whole-device CPU figure."
+                                       },
+                               "notes":  [
+                                             "VmRSS and VmHWM are read from /proc/PID/status for the engine roots and descendants. Summed VmHWM is an additive per-process upper bound, not a simultaneous-RSS measurement."
+                                         ]
+                           }
+                       ],
+    "background":  {
+                       "scenario":  "home",
+                       "sent_home_at":  "2026-12-25T20:17:53.087+08:00",
+                       "baseline_taken_before_home":  true,
+                       "baseline_root_pids":  [
+                                                  23701
+                                              ],
+                       "checkpoints":  [
+                                           {
+                                               "checkpoint_minutes":  5,
+                                               "target_seconds":  300,
+                                               "actual_elapsed_seconds_at_start_of_sample":  300.003,
+                                               "sampled_at":  "2026-12-25T19:52:49.702+08:00",
+                                               "memory_sample_index":  2,
+                                               "scenario":  "home",
+                                               "baseline_root_pids":  [
+                                                                          23701
+                                                                      ],
+                                               "current_root_pids":  [
+                                                                         23701
+                                                                     ],
+                                               "engine_alive":  true,
+                                               "same_root_pid_set":  true,
+                                               "survived_without_root_pid_change":  true,
+                                               "rss_mb":  376.03,
+                                               "vmhwm_sum_mb":  487.64,
+                                               "pss_sum_dumpsys_kb":  248057,
+                                               "note":  "Raw survival signal only. same_root_pid_set compares the :engine pidof set; a restarted engine with a new pid is not counted as uninterrupted survival."
+                                           },
+                                           {
+                                               "checkpoint_minutes":  15,
+                                               "target_seconds":  900,
+                                               "actual_elapsed_seconds_at_start_of_sample":  900.009,
+                                               "sampled_at":  "2026-12-25T20:02:49.730+08:00",
+                                               "memory_sample_index":  3,
+                                               "scenario":  "home",
+                                               "baseline_root_pids":  [
+                                                                          23701
+                                                                      ],
+                                               "current_root_pids":  [
+                                                                         23701
+                                                                     ],
+                                               "engine_alive":  true,
+                                               "same_root_pid_set":  true,
+                                               "survived_without_root_pid_change":  true,
+                                               "rss_mb":  364.28,
+                                               "vmhwm_sum_mb":  487.64,
+                                               "pss_sum_dumpsys_kb":  238276,
+                                               "note":  "Raw survival signal only. same_root_pid_set compares the :engine pidof set; a restarted engine with a new pid is not counted as uninterrupted survival."
+                                           },
+                                           {
+                                               "checkpoint_minutes":  30,
+                                               "target_seconds":  1800,
+                                               "actual_elapsed_seconds_at_start_of_sample":  1800.006,
+                                               "sampled_at":  "2026-12-25T20:17:49.563+08:00",
+                                               "memory_sample_index":  4,
+                                               "scenario":  "home",
+                                               "baseline_root_pids":  [
+                                                                          23701
+                                                                      ],
+                                               "current_root_pids":  [
+                                                                         23701
+                                                                     ],
+                                               "engine_alive":  true,
+                                               "same_root_pid_set":  true,
+                                               "survived_without_root_pid_change":  true,
+                                               "rss_mb":  366.48,
+                                               "vmhwm_sum_mb":  366.48,
+                                               "pss_sum_dumpsys_kb":  241124,
+                                               "note":  "Raw survival signal only. same_root_pid_set compares the :engine pidof set; a restarted engine with a new pid is not counted as uninterrupted survival."
+                                           }
+                                       ],
+                       "wakeup_exit":  null,
+                       "wakeup_note":  "",
+                       "qualification_note":  "Screen-on HOME is a weaker scenario than screen-off. This collector does not apply OEM power whitelist, does not adjudicate formal keepalive acceptance, and does not substitute for documented OEM whitelist steps."
+                   },
+    "metric_boundaries":  [
+                              "am start -W TotalTime/WaitTime describe activity launch only and are not WebUI interactive or first-message latency.",
+                              "Memory figures cover only the configured engine process and its descendants in ps. UI/WebView renderer processes are not included unless they are descendants of that root.",
+                              "Summed VmHWM is an additive per-process peak bound. PSS is parsed from raw dumpsys meminfo and is only reported when every tree process supplied a value.",
+                              "CPU is a short /proc/PID/stat delta for surviving tree PIDs; exited children are excluded. It is not a full-device or startup-ramp profile.",
+                              "No network shaping, install-from-store, OEM whitelist change, thermal chamber or user-interaction automation is performed by this collector."
+                          ]
+}
