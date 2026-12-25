@@ -1,6 +1,6 @@
 #Requires -Version 5.1
 <#
-  03-verify-environment.ps1 — post-restore smoke checks for the whole dev environment.
+  03-verify-environment.ps1 - post-restore smoke checks for the whole dev environment.
 
   Checks (report-only; exit code 1 if anything fails):
     * adb / platform-tools present and responding

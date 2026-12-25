@@ -1,6 +1,6 @@
 #Requires -Version 5.1
 <#
-  01-restore-android-sdk.ps1 — restore the Android SDK working set from the local backup.
+  01-restore-android-sdk.ps1 - restore the Android SDK working set from the local backup.
 
   Context: this machine lost C:\Users\ishan (dev environment wiped). The SDK working set was
   recovered earlier from C:\LOCAL\DSHA\tools\asdk (a full offline backup). This script
@@ -8,7 +8,7 @@
 
     1. Copy platforms / system-images / emulator / platform-tools / licenses / cmdline-tools
        from the backup into <SdkRoot>.
-    2. Install build-tools;37.0.0 online (NOT in the backup — must be fetched).
+    2. Install build-tools;37.0.0 online (NOT in the backup - must be fetched).
     3. Accept SDK licenses.
     4. Ensure a WORKING classic cmdline-tools 12.0 sits at <SdkRoot>\cmdline-tools\12.0.
        Pitfall: the current cmdline-tools 24.0 ships an android.exe that fails with

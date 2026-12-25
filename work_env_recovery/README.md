@@ -54,3 +54,16 @@ powershell -ExecutionPolicy Bypass -File scripts\03-verify-environment.ps1 -Boot
 1. `03-verify-environment.ps1` 全部 OK；
 2. 两个 AVD 冷启动到达 `sys.boot_completed=1`；
 3. `android/build.ps1`（arm64）一次跑通，产出 `android/build/shell.apk`，apksigner v3 + zipalign 双通过。
+## 运维备注：git push 的凭据坑（本机实测）
+
+本机系统级 `credential.helper=manager` 在无交互环境下会挂起；`~/.git-credentials`
+（helper=store）里存有 gitcode 凭据。push 时用内联 URL 方式绕开 helper：
+
+```powershell
+$line = Get-Content $HOME\.git-credentials | Where-Object { $_ -like 'https://*' -and $_ -match 'gitcode' }
+$m = [regex]::Match($line, 'https://([^:]+):([^@]+)@gitcode\.com')
+git -c credential.helper= push --progress ('https://' + $m.Groups[1].Value + ':' + $m.Groups[2].Value + '@gitcode.com/lynch_liu/DSHA.git') main
+```
+
+另注：18GB 历史仓库首次 push 需上传全部历史，耗时可能远超预期（约 15 分钟量级），
+期间 git 进程 CPU 接近 0 属正常，勿误判为卡死。

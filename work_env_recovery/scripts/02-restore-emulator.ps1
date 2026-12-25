@@ -1,6 +1,6 @@
 #Requires -Version 5.1
 <#
-  02-restore-emulator.ps1 — (re)create the two project AVDs and fix known corruption.
+  02-restore-emulator.ps1 - (re)create the two project AVDs and fix known corruption.
 
   AVDs used by this project:
     dsh_x86_64  : android-35  google_apis x86_64  (Pixel 6 profile, 1080x2400@420)
