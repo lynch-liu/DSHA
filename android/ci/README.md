@@ -56,6 +56,12 @@ NDK r30（`C:\Android\ndk`）、Python 3.12、Git Bash PATH（`C:\Program Files\
 脚本。**ubiquitous ubuntu runner 不可用**——工具链（kotlinc/javac、NDK r30、build-tools 37、
 Python 3.12）都是本机路径，须 self-hosted Windows runner；骨架如实标注，未在 GH 上实跑。
 
+**t3 更新（2026-12-25）**：① workflow 增补 `repo_root` dispatch 输入（默认 `github.workspace`
+干净 checkout；同机演练传 `C:\LOCAL\DSHA\repo` 读活树）；② `shell: pwsh` 改为 `shell: powershell`
+（Windows PowerShell 5.1，与脚本 ASCII-only 口径一致，免 runner 装 pwsh 7）；③ 新增工具链 +
+构建输入预检步（fail-fast）。装机需求清单与首次运行计划（待用户确认远程权限后执行）：
+[docs/ci-runner-windows.md](../docs/ci-runner-windows.md)。
+
 ## 6. 已知边界（诚实标注）
 
 - **装机验证不在本卡门禁内**：t63 实测 `build.ps1` 直出 x64 包 install 失败

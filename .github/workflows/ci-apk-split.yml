@@ -8,6 +8,15 @@
 # 触发：workflow_dispatch（人工触发重建；U-3=C 双 ABI 全量）。
 # 门禁：G1 apksigner 签名 / G2 zip 结构 + payload sha / G3 体积账（180/220MB）。
 # 产物：android/ci/out/split-<abi>.apk + split-<abi>-accounting.json + ci-report-<abi>.json。
+#
+# t3（CI runner 准备，2026-12-25，接口一致性修复）：
+#   - repo_root 输入：默认 github.workspace（干净 checkout 口径）；同机演练可传
+#     C:\LOCAL\DSHA\repo（读活树，绕过 out/ 与 engine/prebuilts 未入库问题，
+#     供给方案见 docs/ci-runner-windows.md §2）。此前 workflow 未传 -RepoRoot，
+#     脚本默认 C:\LOCAL\DSHA\repo 在 runner 上必然落空。
+#   - shell 用 powershell（Windows PowerShell 5.1）：脚本为 5.1 ANSI 兼容刻意
+#     ASCII-only（build-split.ps1:16-17），不再额外要求 runner 装 pwsh 7。
+#   - 新增预检步：工具链硬编码根 + 构建输入缺失时 fail-fast，错误直接点名。
 
 name: ci-apk-split
 
@@ -19,6 +28,11 @@ on:
         required: false
         type: string
         default: 'arm64-v8a,x86_64'
+     repo_root:
+        description: 'RepoRoot 覆盖（默认 github.workspace 干净 checkout；同机演练传本机活树路径）'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -38,19 +52,74 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: 预检（工具链 + 构建输入，fail-fast）
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $abis = '${{ inputs.abis }}' -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }
+          $repoRoot = '${{ inputs.repo_root || github.workspace }}'
+          $missing = @()
+          # 工具链根（与三个脚本的硬编码路径同口径；runner 不同机/不同用户时在此点名）
+          foreach ($p in @(
+              'C:\Users\ishan\tools\jdk21\jdk-21.0.13.1+2\bin\java.exe',
+              (Join-Path $env:LOCALAPPDATA 'Android\Sdk\build-tools\37.0.0\zipalign.exe'),
+              (Join-Path $env:LOCALAPPDATA 'Android\Sdk\build-tools\37.0.0\apksigner.bat'),
+              (Join-Path $env:LOCALAPPDATA 'Android\Sdk\build-tools\37.0.0\aapt2.exe'),
+              (Join-Path $env:LOCALAPPDATA 'Android\Sdk\platforms\android-37.2\android.jar'),
+              'C:\Android\ndk\android-ndk-r30\toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe',
+              'C:\Users\ishan\AppData\Local\Programs\Python\Python312\python.exe')) {
+            if (-not (Test-Path $p)) { $missing += "toolchain: $p" }
+          }
+          # 构建输入（build-split.ps1 / t103-split/build.ps1 的硬性要求）
+          foreach ($abi in $abis) {
+            if (-not (Test-Path (Join-Path $repoRoot "engine\prebuilts\$abi\libnode.so.stripped"))) {
+              $missing += "input: engine\prebuilts\$abi\libnode.so.stripped"
+            }
+            if (-not (Test-Path (Join-Path $repoRoot "out\t10\apk-embed-dual\lib\$abi\libc++_shared.so"))) {
+              $missing += "input: out\t10\apk-embed-dual\lib\$abi\libc++_shared.so"
+            }
+          }
+          foreach ($p in @(
+              (Join-Path $repoRoot 'spike\tools\t103-split\build.ps1'),
+              (Join-Path $repoRoot 'out\t10\apk-embed-dual\assets\engine\engine.zip'),
+              (Join-Path $repoRoot 'out\t10\apk-embed-dual\apk-embed-manifest.json'),
+              (Join-Path $repoRoot 'out\t10\inputs\engine-tree\bin\dsh.mjs'),
+              (Join-Path $repoRoot 'out\t10\inputs\closure-extra\node_modules'),
+              (Join-Path $repoRoot 'out\r4-runner\dist\engine'))) {
+            if (-not (Test-Path $p)) { $missing += "input: $($p.Substring($repoRoot.Length).TrimStart('\\'))" }
+          }
+          if ($missing.Count -gt 0) {
+            Write-Host "::error title=预检失败（self-hosted runner 环境/输入供给缺口）::$($missing -join '; ')"
+            exit 1
+          }
+          Write-Host "preflight OK (repo_root=$repoRoot, abis=$($abis -join ','))"
+
       - name: 构建双包（build-split.ps1）
-        shell: pwsh
+        shell: powershell
         run: |
           $abis = '${{ inputs.abis }}' -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }
-          & powershell -NoProfile -ExecutionPolicy Bypass -File android\ci\build-split.ps1 -Abi @abis
+          $repoRoot = '${{ inputs.repo_root || github.workspace }}'
+          & powershell -NoProfile -ExecutionPolicy Bypass -File android\ci\build-split.ps1 -Abi @abis -RepoRoot "$repoRoot"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: 校验（verify-split-apk.ps1）
-        shell: pwsh
+        shell: powershell
         run: |
           $abis = '${{ inputs.abis }}' -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }
-          & powershell -NoProfile -ExecutionPolicy Bypass -File android\ci\verify-split-apk.ps1 -Abi @abis
+          $repoRoot = '${{ inputs.repo_root || github.workspace }}'
+          & powershell -NoProfile -ExecutionPolicy Bypass -File android\ci\verify-split-apk.ps1 -Abi @abis -RepoRoot "$repoRoot"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: 归集产物到 workspace（仅 repo_root 覆盖模式）
+        if: ${{ inputs.repo_root != '' }}
+        shell: powershell
+        run: |
+          $root = '${{ inputs.repo_root }}'
+          $dest = 'android\ci\out'
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          Get-ChildItem -Path (Join-Path $root 'android\ci\out') -File |
+            Where-Object { $_.Name -like 'split-*' -or $_.Name -like 'ci-*' } |
+            Copy-Item -Destination $dest -Force
 
       - name: 上传产物（双包 + 报告）
         if: always()
