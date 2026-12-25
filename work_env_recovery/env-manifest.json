@@ -1,0 +1,38 @@
+{
+  "manifest": "DSHA work-environment recovery manifest",
+  "generated": "2026-12-25",
+  "machine": "ishan (Windows)",
+  "android": {
+    "sdk_root": "C:\\Users\\ishan\\AppData\\Local\\Android\\Sdk",
+    "sdk_backup": "C:\\LOCAL\\DSHA\\tools\\asdk",
+    "build_tools": "37.0.0",
+    "platforms": ["android-35", "android-37.2"],
+    "system_images": [
+      "system-images;android-35;google_apis;x86_64",
+      "system-images;android-37.2;google_apis;x86_64"
+    ],
+    "emulator": "37.3.10",
+    "cmdline_tools": { "known_good": "12.0", "broken_on_this_machine": "24.0 (android.exe LoadLibraryExW os error 193)" },
+    "avds": [
+      { "name": "dsh_x86_64", "target": "android-35", "profile": "pixel_6 1080x2400@420", "ram": "2G", "data": "10G", "sdcard": "512M", "qcow2": "no" },
+      { "name": "dsh_api37", "target": "android-37.2", "profile": "1080x2400@420", "ram": "2G", "data": "10G", "sdcard": "512M" }
+    ]
+  },
+  "native": {
+    "jdk": "C:\\Users\\ishan\\tools\\jdk21\\jdk-21.0.13.1+2 (Temurin 21.0.13.1)",
+    "ndk": "C:\\Android\\ndk\\android-ndk-r30 (clang 21.0.0)",
+    "kotlinc": "2.1.20"
+  },
+  "repo_smoke": {
+    "script": "android/build.ps1",
+    "abi": "arm64-v8a",
+    "output": "android/build/shell.apk",
+    "sign": "apksigner verify (v3) + zipalign"
+  },
+  "notes": [
+    "build-tools;37.0.0 is NOT in the SDK backup and must be installed online.",
+    "cmdline-tools 24.0's android.exe is broken on this machine; classic 12.0 is used instead.",
+    "AVD dirs may live outside .android (dsh_api37 lives under C:\\LOCAL\\DSHA\\tools\\avd17).",
+    "0-byte *.qcow2 images must be deleted before first boot (qemu-img raw-probe crash)."
+  ]
+}
