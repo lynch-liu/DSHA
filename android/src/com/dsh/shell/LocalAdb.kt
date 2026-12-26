@@ -375,7 +375,12 @@ object LocalAdb {
         runCatching { Settings.System.canWrite(it) }.getOrDefault(false)
     } ?: false
 
-    fun onResume() { if (isPaired() && stateValue !is LocalAdbState.Ready) ensureConnected() }
+    fun onResume() {
+        // install() 由 EngineService 调用；首启 onResume 先于服务创建，context 尚未注入
+        // （真机 NPE 实证 2026-12-26）——未装时直接跳过。
+        if (context == null) return
+        if (isPaired() && stateValue !is LocalAdbState.Ready) ensureConnected()
+    }
 
     const val VIA_ADB = "ADB"
     private const val LOCALHOST = "127.0.0.1"
