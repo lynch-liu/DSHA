@@ -1,0 +1,2 @@
+RELEASED=False
+02:55:20 displays=1 virtual=0 -> IDLE REAPER RELEASED (launch was 02:39, IDLE_MS=10min)
