@@ -89,6 +89,11 @@ class EngineService : Service() {
         // 派发 adb_shell / shizuku_* 时 ShellAccess/LocalAdb 已就绪。
         AppContext.set(applicationContext)
         ShellAccess.install(applicationContext)
+        // FR-SHK-2：server 在跑但 DSH 未授权 → 自动弹 Shizuku 授权窗（Shizuku 客户端
+        // API 弹窗无需宿主 provider 声明；每 boot 一次，用户授权后不再弹）。
+        if (ShellAccess.state() is ShellAccess.ShellState.RunningNoPermission) {
+            ShellAccess.requestPermission()
+        }
         LocalAdb.install(applicationContext)
         // t29：后台态经 startService 回退启动时，startForeground 也可能被拒——
         // 吞掉，服务照跑；Activity 恢复前台后可再触发前台化（冒烟口径保命优先）。
