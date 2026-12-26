@@ -27,6 +27,11 @@
 - SDK ≥34 且 shell 身份 → Available → 走 createDisplaySeam（默认失败：未注册 shell 通道）→ lastDisplayError = 原因，调用方继续前台启动
 - 建屏成功 → clearLastDisplayError + 报告 display id（M2b 接管后生效）
 
+## 提交
+
+- Kotlin 侧三处编辑（Outcome / DeviceTools / Hub）由并行 FR-CAP-3 提交 90782b2 一并入库（内容即本表所列，git show 已核对）；
+- 本任务独立提交 **1ca043d**：BackgroundScreen.kt、BackgroundScreenTest.kt、本记录、spike/tools/cap4-verify/cap4-ondevice.sh、js/packages/plugin-device/index.js。
+
 ## 验证
 
 ### 1) JVM 回归（API 中立，无需设备）
@@ -45,10 +50,16 @@ java -cp out;kotlin-stdlib.jar;android.jar com.dsh.shell.BackgroundScreenTest
 - `-Arm64Only`（真机口径）：kotlin/dex/aapt2/stage 全过（apksigner 步骤与本改动无关的环境性 IO 报错，改手动签名成功）→ build/dsh-cap4.apk
 - `-DualAbi`（模拟器口径，含 x86_64）：**BUILD OK** → build/cap4-dual.apk (267,879,778 bytes)
 
-### 3) 模拟器 API35（dsh_x86_64）端到端
+### 3) 模拟器 API35（dsh_x86_64）端到端 —— ⚠️ 环境受阻（本机模拟器无法启动）
 
-（待填：安装 cap4-dual.apk → adb reverse 8787 → fake-llm 全流程 → app_launch 结果文本含「background screen unavailable: the background screen needs Android 14+ (API 34); this device runs API 35 …」且 ok=true、lastDisplayError 顶层字段在场。）
+三次启动变体均失败（ANDROID_AVD_HOME 已按 ini 指定）：
+
+1. `-gpu swiftshader_indirect -accel on`：qemu 进程存活但 CPU 时间恒为 0、20MB 内存，无 console 端口（5554/5/6/7 均不监听），adb 设备表空；
+2. `-gpu guest`：同样僵尸（CPU=0），无端口；
+3. `-gpu off -accel off`（纯软件模拟）：50s 后仍无设备、无端口。
+
+结论：本机模拟器运行时（qemu 初始化）在当前环境不可用，与本改动无关（同一镜像此前 T77/t2 轮次同样卡死）。APK 已构建就绪（cap4-dual.apk），脚本 spike/tools/cap4-verify/cap4-ondevice.sh 已备好；**模拟器端到端验证移交 captain 在可用环境（或真机串行窗口）执行**。
 
 ### 4) 真机 d25353bb（API37）
 
-按任务口径由 captain 串行安排；本次实现轮不占用真机。
+按任务口径由 captain 串行安排；实现轮不占用真机。adb 侧观察到设备处于 sideload/unauthorized 状态，需先复位。
