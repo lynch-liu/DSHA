@@ -61,7 +61,7 @@ if ($SkipLaunch) {
         $lines = @(& $adb -s $Device logcat -d 2>$null | Select-String 'entryUrl')
         if ($lines) {
             $entryLine = ($lines | Select-Object -Last 1).Line
-            if ($entryLine -match '127\\.0\\.0\\.1:(\\d+)/\\?token=([A-Za-z0-9_-]+)') {
+            if ($entryLine -match '127\.0\.0\.1:(\d+)/\?token=([A-Za-z0-9_-]+)') {
                 $port = $matches[1]
                 $token = $matches[2]
                 Say ('logcat: ' + $entryLine.Trim())
@@ -73,7 +73,7 @@ if ($SkipLaunch) {
 }
 if (-not $port -and $lines) {
     $entryLine = ($lines | Select-Object -Last 1).Line
-    if ($entryLine -match '127\\.0\\.0\\.1:(\\d+)/\\?token=([A-Za-z0-9_-]+)') {
+    if ($entryLine -match '127\.0\.0\.1:(\d+)/\?token=([A-Za-z0-9_-]+)') {
         $port = $matches[1]
         $token = $matches[2]
         Say ('parsed port=' + $port + ' token=' + $token)
@@ -93,7 +93,7 @@ Say '--- stage 1: entry redirect + auth cookie (curl.exe, multi-value Set-Cookie
 $resp = @(curl.exe -s -i ($base + '/?token=' + $token))
 $resp | Set-Content -Path (Join-Path $EvidenceDir ('t69-retest-' + $stamp + '-entry.txt')) -Encoding ascii
 Say ('GET /?token= -> ' + ($resp | Select-Object -First 1))
-$ck = ($resp | Select-String -Pattern '^set-cookie:\\s*([^;]+)' | ForEach-Object { $_.Matches[0].Groups[1].Value }) -join '; '
+$ck = ($resp | Select-String -Pattern '^set-cookie:\s*([^;]+)' | ForEach-Object { $_.Matches[0].Groups[1].Value }) -join '; '
 if (-not $ck) { Say 'FAIL: no set-cookie captured'; Say 'RESULT: FAIL (auth)'; exit 1 }
 Say ('cookie: ' + $ck.Substring(0, [Math]::Min(70, $ck.Length)) + '...')
 
