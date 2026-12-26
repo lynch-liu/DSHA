@@ -47,6 +47,10 @@ internal object CapabilityDeviceTools {
         // FR-CAP-4: decide the screen up front. Degradation never blocks the launch —
         // API 31–33 and shell-identity-less API 34+ keep working on the user's screen
         // (PRD 6.2, D-10 runtime gate; minSdk stays 31).
+        // FR-SHK seam: announce the shell channel state (Shizuku or DSH's own ADB) so the
+        // gate sees a fresh identity on every launch; pure state reads, no connection
+        // side effects. Without this the Available path was unreachable on device.
+        BackgroundScreen.markShellChannelReady(DeviceShell.readyFlow)
         val screenNote = BackgroundScreen.attemptBackgroundScreen(context, Build.VERSION.SDK_INT)
         val displayError = BackgroundScreen.lastDisplayError()
         return runCatching { context.startActivity(intent) }
