@@ -26,6 +26,17 @@ object EngineInstaller {
     const val ASSETS_ZIP = "engine/engine.zip"
     const val ENGINE_CURRENT = "engine-current"
 
+    /** t74：home 模板增量同步清单（DSH_HOME 根；壳层所有，dotfile 引擎不读）。 */
+    private const val HOME_SYNC_MANIFEST = ".home-sync"
+
+    /**
+     * t74：不同步回灌的引擎运行期拥有文件/用户数据目录。
+     * cordis.yml 由 loadProfileDirectory/migrateCuaBundle 运行期改写（T101-prep 实测），
+     * engine-stdout.log 是 t70 tee 日志；sessions/logs/cache/history 是用户数据。
+     */
+    private val HOME_SYNC_SKIP_BASENAMES = setOf("cordis.yml", "engine-stdout.log")
+    private val HOME_SYNC_SKIP_DIRS = setOf("sessions", "logs", "cache", "history")
+
     /** @return 已装载引擎目录 files/engine/<sha16>/（symlink 目标）；失败返回 null。 */
     fun ensure(context: Context): File? {
         val filesDir = context.filesDir
@@ -217,6 +228,86 @@ object EngineInstaller {
     private fun readCurrent(filesDir: File): String? =
         File(filesDir, ENGINE_CURRENT).takeIf { it.isFile }?.readText()?.trim()?.takeIf { it.isNotEmpty() }
 
+    private fun sha256Of(file: File): String =
+        MessageDigest.getInstance("SHA-256").digest(file.readBytes())
+            .joinToString("") { "%02x".format(it) }
+
+    /** 收集 payload 模板文件：relPath（'/' 分隔）-> "sha256:size"。哈希失败的文件跳过并记日志。 */
+    private fun collectPayloadFiles(src: File): Map<String, String> {
+        val out = linkedMapOf<String, String>()
+        src.walkTopDown().forEach { f ->
+            if (f.isFile) {
+                val rel = src.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+                val digest = runCatching { sha256Of(f) + ":" + f.length() }.getOrNull()
+                if (digest != null) out[rel] = digest
+                else Log.e(TAG, "hash payload file FAILED: $rel")
+            }
+        }
+        return out
+    }
+
+    /** 清单原子写（tmp+fsync+rename）：审计记录 payload 当前内容，失败不写。 */
+    private fun writeSyncManifest(home: File, payload: Map<String, String>) {
+        runCatching {
+            val tmp = File(home, "$HOME_SYNC_MANIFEST.tmp")
+            tmp.printWriter().use { w ->
+                for ((rel, digest) in payload) w.println("$rel\t$digest")
+            }
+            java.nio.channels.FileChannel.open(
+                tmp.toPath(), java.nio.file.StandardOpenOption.WRITE,
+            ).use { it.force(true) }
+            if (!tmp.renameTo(File(home, HOME_SYNC_MANIFEST))) tmp.delete()
+        }.onFailure { Log.e(TAG, "write sync manifest FAILED: ${it.message}") }
+    }
+
+    /**
+     * t74：files/dsh-home 增量同步。homeDir 首启迁移后 home 层不再回灌——实测
+     * （T69-CONNECT §10 遗留1）载荷更新后 home 层 cordis.patch.yml 需 adb push +
+     * run-as cp 手推。逐文件比对目标 sha256/size 与 payload，不一致或缺失才覆盖；
+     * 首启全量路径（homeDir 迁移 + 清单直接落）原样保留。失败回退：任何单文件拷贝
+     * 异常记 Log.e 且不写清单，下次 boot 全量重试。payload 删减的文件不回删
+     * （DSH_HOME 可能混用户数据，删除风险大于收益）。
+     */
+    fun syncHomeTemplate(filesDir: File, engineDir: File) {
+        val home = File(filesDir, "dsh-home")
+        val src = File(engineDir, "files/dsh-home")
+        if (!src.isDirectory) {
+            Log.i(TAG, "no home template in payload; nothing to sync")
+            return
+        }
+        home.mkdirs()
+        val payload = collectPayloadFiles(src)
+        if (payload.isEmpty()) return
+        var changed = 0
+        var failed = false
+        for ((rel, digest) in payload) {
+            val base = rel.substringAfterLast('/')
+            if (HOME_SYNC_SKIP_DIRS.any { rel == it || rel.startsWith("$it/") } ||
+                base.startsWith('.') || base in HOME_SYNC_SKIP_BASENAMES
+            ) continue
+            val dst = File(home, rel)
+            // 比对以目标哈希为准（清单仅作审计记录）：内容一致即零拷贝，
+            // 外部漂移（adb push/手改）也能自愈。模板目录文件少，逐 boot 哈希开销可忽略。
+            val same = dst.isFile && runCatching {
+                sha256Of(dst) + ":" + dst.length()
+            }.getOrNull() == digest
+            if (same) continue
+            runCatching {
+                dst.parentFile?.mkdirs()
+                File(src, rel).copyTo(dst, overwrite = true)
+            }.onFailure {
+                failed = true
+                Log.e(TAG, "sync copy FAILED: $rel -> ${it.message}")
+            }
+            if (!failed) changed++
+        }
+        if (failed) {
+            Log.e(TAG, "home sync incomplete; manifest not written, retry next boot")
+            return
+        }
+        writeSyncManifest(home, payload)
+        Log.i(TAG, "home sync: ${payload.size} files, changed=$changed")
+    }
     /**
      * DSH_HOME = files/dsh-home（PRD FR-ENG-3）。profile 模板随引擎载荷分发
      * （files/dsh-home/，壳层附加件），首启一次性迁移到 app 私有目录并落标记，
@@ -225,8 +316,16 @@ object EngineInstaller {
      */
     fun homeDir(filesDir: File): File {
         val home = File(filesDir, "dsh-home")
-        if (File(home, ".home-migrated").isFile) return home
-        val engineDir = File(filesDir, "engine").canonicalFile
+        // symlink 悬空时 canonicalFile 会抛——回落字面路径，sync 侧自行记日志
+        val engineDir = runCatching { File(filesDir, "engine").canonicalFile }
+            .getOrElse { File(filesDir, "engine") }
+        if (File(home, ".home-migrated").isFile) {
+            // t74：已迁移后 home 层不再回灌的缺口——每次 boot 按清单增量同步
+            // （载荷未变时清单全命中，零拷贝）。APK 载荷更新走 install() 全量重装，
+            // 随后 homeDir() 用新 engineDir 再同步一次。
+            syncHomeTemplate(filesDir, engineDir)
+            return home
+        }
         val src = File(engineDir, "files/dsh-home")
         if (src.isDirectory) {
             home.mkdirs()
@@ -235,6 +334,8 @@ object EngineInstaller {
             java.nio.channels.FileChannel.open(
                 File(home, ".home-migrated").toPath(), java.nio.file.StandardOpenOption.WRITE,
             ).use { it.force(true) }
+            // 首启全量路径：迁移即清单（免二次拷贝）
+            writeSyncManifest(home, collectPayloadFiles(src))
             Log.i(TAG, "DSH_HOME migrated -> ${home.absolutePath}")
         } else {
             home.mkdirs()
