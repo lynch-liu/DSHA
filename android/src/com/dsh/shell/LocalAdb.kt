@@ -334,6 +334,48 @@ object LocalAdb {
         }
     }
 
+    // ---- FR-CAP-4 display 操作（ADB 通道命令面） ----
+
+    /** am start --display <id>（经 [exec]，自动确保连接）。 */
+    fun launchOnDisplay(displayId: Int, component: String? = null, extraArgs: String? = null, timeoutMs: Long = EXEC_TIMEOUT_MS): ShellResult =
+        exec(DisplayOps.launchCommand(displayId, component, extraArgs), timeoutMs)
+
+    /** dumpsys display → display id（解析不到 null）。 */
+    fun resolveDisplayId(uniqueIdContains: String? = null): Int? {
+        val raw = exec(DisplayOps.displayDumpCommand())
+        return DisplayOps.parseDisplayId(raw.output, uniqueIdContains)
+    }
+
+    /** muting：静音 [pkg]（原模式记入进程内台账；ADB 通道无文件台账，重启即失）。 */
+    private val adbMuted = linkedMapOf<String, Pair<String, Int>>()
+
+    fun muteAudio(pkg: String, user: Int = 0): ShellResult {
+        val r = exec(DisplayOps.muteCommand(pkg, user))
+        if (r.code == 0) adbMuted[pkg] = MuteLedger.parseMode(currentMode(pkg)) to user
+        return r
+    }
+
+    fun unmuteAudio(pkg: String, user: Int = 0): ShellResult {
+        val mode = (adbMuted[pkg]?.first ?: "allow")
+        val r = exec(DisplayOps.unmuteCommand(pkg, user, mode))
+        if (r.code == 0) adbMuted.remove(pkg)
+        return r
+    }
+
+    fun releaseDisplay(pkg: String): ShellResult = exec(DisplayOps.stopCommand(pkg))
+
+    fun mutedPackages(): List<String> = adbMuted.keys.toList()
+
+    fun restoreAudio(): ShellResult {
+        val pkgs = mutedPackages()
+        if (pkgs.isEmpty()) return ShellResult(0, "", VIA_ADB)
+        val results = pkgs.map { unmuteAudio(it) }
+        return ShellResult(results.maxOf { it.code }, results.joinToString("NL") { it.output }, VIA_ADB)
+    }
+
+    private fun currentMode(pkg: String): String =
+        exec("appops get --user 0 $pkg PLAY_AUDIO").output
+
     /** 刷新空闲计时；空闲且没有在途命令时 3 分钟自动断开。 */
     private fun touch() {
         lastTouchMs.set(System.currentTimeMillis())
