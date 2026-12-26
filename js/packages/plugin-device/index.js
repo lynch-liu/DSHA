@@ -229,7 +229,9 @@ export function apply(ctx, config = {}) {
         const message = result.error?.message ?? 'the device capability failed'
         const detail = (Array.isArray(result.content) ? result.content : [])
           .filter(b => b?.type === 'text' && typeof b.text === 'string').map(b => b.text).join('\n')
-        throw Object.assign(new Error(`[${code}] ${message}${detail ? `\n${detail}` : ''}`), { code })
+        // FR-CAP-4: lastDisplayError carries the background-screen failure reason (PRD 6.2).
+        const displayError = typeof result.lastDisplayError === 'string' && result.lastDisplayError ? result.lastDisplayError : ''
+        throw Object.assign(new Error(`[${code}] ${message}${detail ? `\n${detail}` : ''}${displayError ? `\n[lastDisplayError] ${displayError}` : ''}`), { code })
       }
       return { content: await toDshContent(ctx, exec, result.content) }
     },
