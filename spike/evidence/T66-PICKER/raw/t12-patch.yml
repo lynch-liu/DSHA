@@ -1,0 +1,75 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config # overrides, disables, and insert lists; `!!js` expressions allowed).
+#
+# t33（设备实测）：无 id 的 insert 补丁把条目追加到顶层树（cordis-plugin-include # applyPatches: patch 无 id 且带 insert → data.push(...clone)），由此把能力桥
+# 插件 android-device 挂进 profile——设备端 capability/list 14 工具注册冒烟的
+# 前提（t32 仅主机侧 Duplex 冒烟；载荷树此前无此插件，注册从未在真机发生）。
+# DSH_BRIDGE_FD 由壳层 JNI 注入（dshshell.c），插件 apply() 直读进程环境。
+- insert:
+  - id: android-device
+    name: '@dsh-android/plugin-device' # t35/t63（permission-presets 组合层根治）：无 id 的 insert 追加 android-shell # 行（AndroidShellExecutor：/system/bin/sh + sandboxMode='danger-full-access'），
+# permission-presets 激活校验（要求带沙箱 executor）由此通过，preset 派生不再
+# pending。android-shell/bash-sandbox/approval/permission 均为 id-addressed # **patch**（扁平条目，与 dsh-base cordis.patch.yml 同格式）：applyPatches 非
+# insert 补丁按 key 覆盖目标条目（target[key]=value），必须自带 name（否则
+# "name is required"，行被禁用——t63 真机实测）。disable bash-sandbox 确保
+# ctx.shell 唯一指向 android-shell（dsh-base 在非 win32 平台默认启用
+# bash-sandbox，双 shell 服务竞争会派生不匹配组合 → "match no preset"）。
+- insert:
+  - id: android-shell
+    name: '@dsh-android/android-shell'
+- id: bash-sandbox
+  name: '@deepseek-ai/dsh-bash-sandbox'
+  config:
+    enabled: false
+- id: approval
+  name: '@deepseek-ai/dsh-user-approval'
+  config:
+    policy: ask
+- id: permission
+  name: '@deepseek-ai/dsh-permission-presets'
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+      android-app-sandbox:
+        sandbox: danger-full-access
+        approval: ask # t76（execHosts 提供端补全，判据②）：@deepseek-ai/dsh-exec-host 早已随 tool-fs 系
+# 依赖打进载荷 node_modules（模块存在，但组合树无行）——profile bundle 清单
+# （dsh-base / dsh-web-app / dsh-mobile）内的 cordis.patch.yml 均无 exec-host insert，
+# 唯一带该行的 dsh-client-ui-exec-host 是 experimental 包、不在清单内。execHosts 服务位
+# 空转的结果：tool-fs×4 / tool-fs-search×6 / skill-filesystem×3 / agent-instructions×3 /
+# LocalFileReferenceService×1 共 17 条纤维 PENDING MISSING=[execHosts]（真机探针
+# spike/evidence/T69-CONNECT/raw/t71-device-engine-probe.log +45.0s 终态 {"ACTIVE":345,
+# "PENDING":19}；主机同载荷复现 t71-host-engine-probe.log 同 17 条）。
+# 这里按 t33/t35 先例用无 id 的 insert 只补 provider 一行：ExecHostRegistry 的 Config # 全默认（无需 config 段）；未注册任何 host 时无连接、无守护进程，且本地文件路径
+# （exec.host 省略 → localFiles(ctx.fs)）不触碰 registry——17 条工具的本地行为不变，
+# 只是 PENDING→ACTIVE。exec-host-ssh-config / exec-host-policy / client-ui-exec-host # 行不引入：属 experimental 组合面（change_host 路由 + UI），移动端不需要且扩大入口面。
+- insert:
+  - id: exec-host
+    name: '@deepseek-ai/dsh-exec-host' # t73 fake-llm route: point llm-deepseek at the adb-reversed fake server
+- id: llm-deepseek
+  name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+  config:
+    baseURL: http://127.0.0.1:8787
+    models:
+    - id: fake-deepseek
+      name: fake-deepseek
+      description: t73 local fake model
+      contextWindow: 131072
+      maxTokens: 8192
+- insert:
+    - id: auto-approval
+      name: '@dsh-android/plugin-auto-approval'
+- insert:
+    - id: agent-default-model
+      name: '@deepseek-ai/dsh-agent-default-model'
+      config:
+        provider: deepseek-official
+        model: fake-deepseek
