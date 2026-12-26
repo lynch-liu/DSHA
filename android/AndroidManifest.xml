@@ -85,14 +85,10 @@
             </intent-filter>
         </service>
 
-        <!-- FR-SHK-4：Shizuku user-service 宿主（binder-only 能力：后台截屏、ShellFiles）。
-             移植 DSH-Android 的 provider 声明：只有 Shizuku server 能绑定。 -->
-        <provider
-            android:name="rikka.shizuku.ShizukuProvider"
-            android:authorities="com.dsh.shell.shizuku"
-            android:exported="false"
-            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
+        <!-- FR-SHK-4：Shizuku 走客户端 API（Shizuku.getBinder 等），不需要宿主 provider。
+             原移植的 rikka.shizuku.ShizukuProvider 声明已移除：shizuku-api jar 不含该类，
+             启动期 installProvider 直接 ClassNotFoundException 打死进程（真机实证 2026-12-26）。 -->
         <!-- t77：screen_read / screen_tap 真路径（AccessibilityService；
              exported=false：仅由系统按 BIND_ACCESSIBILITY_SERVICE 绑定，
              运行时经「无障碍」开启，dev 冒烟 adb settings put 直开）。 -->
