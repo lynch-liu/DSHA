@@ -53,11 +53,33 @@ internal object CapabilityDeviceTools {
         BackgroundScreen.markShellChannelReady(DeviceShell.readyFlow)
         val screenNote = BackgroundScreen.attemptBackgroundScreen(context, Build.VERSION.SDK_INT)
         val displayError = BackgroundScreen.lastDisplayError()
-        return runCatching { context.startActivity(intent) }
-            .fold(
-                { Outcome.ok("launched $pkg" + screenNote, displayError) },
-                { error -> Outcome.err("launch_failed", error.message ?: error.javaClass.simpleName, displayError) },
-            )
+        val liveDisplay = BackgroundScreen.liveDisplayId()
+        val component = intent.component?.flattenToShortString() ?: pkg
+        return if (liveDisplay != null) {
+            // M2b: the background screen is live — launch the app on it through the shell
+            // channel (am start --display, uid 2000). Any failure keeps the M2a discipline:
+            // lastDisplayError carries the reason and the launch continues on the user's screen.
+            when (val launch = BackgroundScreen.launchOnBackground(liveDisplay, component)) {
+                is BackgroundScreen.ShellLauncher.ShellLaunch.Started -> {
+                    val muteNote = BackgroundScreen.muteLaunched(pkg)
+                    Outcome.ok("launched $pkg on background display $liveDisplay" + muteNote, displayError)
+                }
+                is BackgroundScreen.ShellLauncher.ShellLaunch.Failed -> {
+                    val fallbackError = BackgroundScreen.noteLaunchFallback(launch.reason)
+                    runCatching { context.startActivity(intent) }
+                        .fold(
+                            { Outcome.ok("launched $pkg (background screen unavailable: $fallbackError)", fallbackError) },
+                            { error -> Outcome.err("launch_failed", error.message ?: error.javaClass.simpleName, fallbackError) },
+                        )
+                }
+            }
+        } else {
+            runCatching { context.startActivity(intent) }
+                .fold(
+                    { Outcome.ok("launched $pkg" + screenNote, displayError) },
+                    { error -> Outcome.err("launch_failed", error.message ?: error.javaClass.simpleName, displayError) },
+                )
+        }
     }
 
     /** [contacts_search]: contacts whose display name matches a substring. */
