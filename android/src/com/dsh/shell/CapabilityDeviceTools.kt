@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import android.os.Build
 import android.provider.ContactsContract
 import com.dsh.shell.CapabilityFileTools.Outcome
 
@@ -36,15 +37,22 @@ internal object CapabilityDeviceTools {
     }
 
     /** [app_launch]: start the launchable activity of a package. */
-    fun appLaunch(context: Context, args: Map<String, Any?>): Outcome {
+    fun appLaunch(context: Context, args: Map<String, Any?>, call: CallContext? = null): Outcome {
         val pkg = strArg(args, "package") ?: return Outcome.err("bad_args", "package is required")
         val intent = runCatching { context.packageManager.getLaunchIntentForPackage(pkg) }.getOrNull()
             ?: return Outcome.err("not_installed", "no launchable activity for package $pkg")
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        // A launch is a real side effect: re-check the call is still live right before acting.
+        call?.ensureActive()
+        // FR-CAP-4: decide the screen up front. Degradation never blocks the launch —
+        // API 31–33 and shell-identity-less API 34+ keep working on the user's screen
+        // (PRD 6.2, D-10 runtime gate; minSdk stays 31).
+        val screenNote = BackgroundScreen.attemptBackgroundScreen(context, Build.VERSION.SDK_INT)
+        val displayError = BackgroundScreen.lastDisplayError()
         return runCatching { context.startActivity(intent) }
             .fold(
-                { Outcome.ok("launched $pkg") },
-                { error -> Outcome.err("launch_failed", error.message ?: error.javaClass.simpleName) },
+                { Outcome.ok("launched $pkg" + screenNote, displayError) },
+                { error -> Outcome.err("launch_failed", error.message ?: error.javaClass.simpleName, displayError) },
             )
     }
 

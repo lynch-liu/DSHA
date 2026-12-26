@@ -72,7 +72,7 @@ internal object CapabilityScreenTools {
     }
 
     /** [screen_tap]: tap a coordinate through the accessibility gesture dispatcher. */
-    fun screenTap(args: Map<String, Any?>): Outcome {
+    fun screenTap(args: Map<String, Any?>, call: CallContext? = null): Outcome {
         val svc = service
         if (svc == null) {
             return Outcome.err(
@@ -88,6 +88,8 @@ internal object CapabilityScreenTools {
         if (x > MAX_COORD || y > MAX_COORD) {
             return Outcome.err("bad_args", "x/y out of display range (0..$MAX_COORD)")
         }
+        // A tap is a real side effect: re-check the call is still live right before the gesture.
+        call?.ensureActive()
         val path = Path().apply { moveTo(x.toFloat(), y.toFloat()) }
         val stroke = GestureDescription.StrokeDescription(path, 0L, TAP_DURATION_MS)
         val gesture = GestureDescription.Builder().addStroke(stroke).build()

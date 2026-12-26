@@ -75,7 +75,7 @@ internal object CapabilityNotificationTools {
     }
 
     /** [notification_reply]: deliver text to the first direct-reply action of one notification. */
-    fun reply(args: Map<String, Any?>): Outcome {
+    fun reply(args: Map<String, Any?>, call: CallContext? = null): Outcome {
         val key = strArg(args, "key") ?: return Outcome.err("bad_args", "key is required (as reported by notification_list)")
         val text = strArg(args, "text")?.takeIf { it.isNotBlank() }
             ?: return Outcome.err("bad_args", "text is required")
@@ -88,6 +88,8 @@ internal object CapabilityNotificationTools {
         if (sbn == null) {
             return Outcome.err("not_found", "no active notification with key $key; run notification_list first")
         }
+        // A reply is a real side effect: re-check the call is still live right before sending.
+        call?.ensureActive()
         val action = sbn.getNotification().actions?.firstOrNull { it.remoteInputs?.isNotEmpty() == true }
             ?: return Outcome.err("no_reply_action", "notification $key has no direct-reply action")
         val remoteInput = action.remoteInputs!!.first()

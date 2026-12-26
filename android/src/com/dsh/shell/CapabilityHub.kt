@@ -29,6 +29,22 @@ import org.json.JSONObject
 object CapabilityHub {
     private const val TAG = "CapabilityHub"
 
+    // FR-CAP-3 (ENGINE-CONTRACT §3.1 timeout/cancel semantics):
+    //  rule 1: ToolDescriptor.timeoutMs is the single source; the engine sends it in
+    //          capability/invoke and the hub derives every budget from it.
+    //  rule 2: the app answers first — each call runs with a deadline of timeoutMs - 5s;
+    //          on expiry the hub cancels the job and answers itself, so the engine never
+    //          waits for its own bridge timeout for an app-side call.
+    //  rule 3: acting re-check — every side-effecting tool re-checks the call right before
+    //          it acts (CallContext.ensureActive), so a call cancelled while it waited
+    //          never starts acting (stale taps / replies / launches / writes are impossible).
+    //  rule 4: capability/cancel {sessionId, callId, reason} cancels that call's job
+    //          (keyed sessionId+callId); cancelling an unknown/finished call is a no-op;
+    //          sent as a request it is answered {ok:true}.
+    //  rule 5: engine loss — detach() cancels every in-flight bridge call, cancelSession(id)
+    //          cancels one session (EngineService calls detach when the bridge EOFs).
+    private val registry = CallRegistry()
+
     /**
      * T104 14 条工具（proposed 口径，待 M1 验收责任人签认）。条数、组、risk、needsUnlock、
      * timeoutMs 与 capability-manifest.json 逐条对齐（清单权威 docs/T104-tools-14.md）：t77 起
@@ -218,6 +234,9 @@ object CapabilityHub {
                 }
             } catch (e: Exception) {
                 Log.i(TAG, "bridge closed: ${e.message}")
+            } finally {
+                // FR-CAP-3 rule 5: the engine is gone — cancel everything in flight.
+                detach()
             }
         }, "capability-hub").apply { isDaemon = true; start() }
     }
@@ -237,17 +256,36 @@ object CapabilityHub {
                 val tool = params.optString("tool", "?")
                 val args = params.optJSONObject("args")
                 val callId = params.optString("callId", "-")
+                val sessionId = params.optString("sessionId", "")
+                // FR-CAP-3 rule 1: timeoutMs is the single source — the engine sends the
+                // descriptor value; fall back to the descriptor when it omits it.
+                val timeoutMs = params.optLong("timeoutMs", descriptorTimeoutMs(tool))
                 // 真实现：派发到 CapabilityTools；失败回 ok:false + error.code，插件侧转成工具报错。
-                val outcome = CapabilityTools.dispatch(context, tool, args)
-                Log.i(TAG, "invoke " + tool + " callId=" + callId + " ok=" + outcome.ok +
-                    (outcome.code?.let { " code=" + it } ?: ""))
-                respond(id, toolResult(outcome))
+                val job = registry.begin(sessionId, callId, tool, timeoutMs) { call ->
+                    CapabilityTools.dispatch(context, tool, args, call)
+                }
+                // Rule 2: the app answers first — deadline = timeoutMs - 5s.
+                val budgetMs = registry.budgetOf(timeoutMs)
+                if (!job.await(budgetMs)) {
+                    job.cancel("deadline " + budgetMs + "ms expired before the call finished")
+                    Log.w(TAG, "invoke " + tool + " callId=" + callId + " deadline " + budgetMs + "ms expired")
+                    respond(id, toolResult(CapabilityFileTools.Outcome.err("timeout", "call exceeded its budget of " + budgetMs + "ms before answering")))
+                } else {
+                    val outcome = job.outcome() ?: CapabilityFileTools.Outcome.err("internal_error", "call produced no outcome")
+                    Log.i(TAG, "invoke " + tool + " callId=" + callId + " ok=" + outcome.ok +
+                        (outcome.code?.let { " code=" + it } ?: ""))
+                    respond(id, toolResult(outcome))
+                }
             }
             "capability/cancel" -> {
-                // tools-p1 的 6 条都在 bridge 线程内同步跑完（毫秒级），没有可取消的挂起动作；
-                // 长任务与真取消归 tools-p2（screen_tap / notification_reply 等）。
-                Log.i(TAG, "bridge cancel (nothing cancellable in tools-p1): " + msg.optJSONObject("params"))
-                null
+                // FR-CAP-3 rule 4: cancel that call's job (keyed sessionId+callId);
+                // unknown/finished = no-op; as a request it is answered {ok:true}.
+                val params = msg.optJSONObject("params") ?: JSONObject()
+                val callId = params.optString("callId", "")
+                val sessionId = params.optString("sessionId", "")
+                val cancelled = registry.cancel(callId, sessionId.ifEmpty { null })
+                Log.i(TAG, "bridge cancel callId=" + callId + " session=" + sessionId + " reason=" + params.optString("reason") + " cancelled=" + cancelled.size)
+                respond(id, JSONObject().put("ok", true))
             }
             else -> {
                 Log.i(TAG, "bridge notification: $method")
@@ -261,6 +299,9 @@ object CapabilityHub {
     private fun toolResult(outcome: CapabilityFileTools.Outcome): JSONObject = JSONObject().apply {
         put("ok", outcome.ok)
         put("content", JSONArray().put(JSONObject().put("type", "text").put("text", outcome.text)))
+        // FR-CAP-4：后台屏失败原因平铺到 ToolResult 顶层（lastDisplayError，PRD 6.2），
+        // 模型可见性由 content 文本承载（plugin-device 只透传 content）。
+        outcome.lastDisplayError?.takeIf { it.isNotBlank() }?.let { put("lastDisplayError", it) }
         if (!outcome.ok) {
             val firstLine = outcome.text.lineSequence().firstOrNull()?.take(300) ?: "the device capability failed"
             put("error", JSONObject().put("code", outcome.code ?: "failed").put("message", firstLine))
@@ -274,6 +315,24 @@ object CapabilityHub {
     private fun errorReply(id: Int, code: Int, message: String): String =
         JSONObject().put("jsonrpc", "2.0").put("id", id)
             .put("error", JSONObject().put("code", code).put("message", message)).toString()
+
+    /** Fallback budget when the engine omits timeoutMs (rule 1: the descriptor is the single source). */
+    private fun descriptorTimeoutMs(tool: String): Long =
+        descriptors.firstOrNull { it.optString("name") == tool }?.optLong("timeoutMs", DEFAULT_TIMEOUT_MS) ?: DEFAULT_TIMEOUT_MS
+
+    /** FR-CAP-3 rule 5: engine loss — cancel every in-flight bridge call. Called when the bridge EOFs. */
+    fun detach() {
+        val n = registry.cancelAll("engine stopped").size
+        if (n > 0) Log.i(TAG, "detach: cancelled " + n + " in-flight bridge call(s)")
+    }
+
+    /** FR-CAP-3 rule 5: cancel every call of one session. */
+    fun cancelSession(sessionId: String) {
+        val n = registry.cancelSession(sessionId).size
+        if (n > 0) Log.i(TAG, "cancelSession " + sessionId + ": cancelled " + n + " bridge call(s)")
+    }
+
+    private const val DEFAULT_TIMEOUT_MS = 30_000L
 
     /** 建 socketpair：返回 [appFd, engineFd]。 */
     fun makeSocketPair(): Array<FileDescriptor> {

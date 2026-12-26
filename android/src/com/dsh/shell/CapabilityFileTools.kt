@@ -45,11 +45,20 @@ object CapabilityFileTools {
         class Bad(val code: String, val message: String) : PathOutcome
     }
 
-    /** 统一工具结果；ok = false 时 code 进 ToolResult.error.code。 */
-    data class Outcome(val ok: Boolean, val text: String, val code: String? = null) {
+    /** 统一工具结果；ok = false 时 code 进 ToolResult.error.code。
+     *  lastDisplayError（FR-CAP-4）：后台屏（虚拟屏）不可用/创建失败的原因，PRD 6.2 要求
+     *  把原因带回；非空时由 CapabilityHub.toolResult 平铺到 ToolResult 顶层字段。
+     */
+    data class Outcome(
+        val ok: Boolean,
+        val text: String,
+        val code: String? = null,
+        val lastDisplayError: String? = null,
+    ) {
         companion object {
             fun ok(text: String) = Outcome(true, text, null)
-            fun err(code: String, message: String) = Outcome(false, message, code)
+            fun err(code: String, message: String, lastDisplayError: String? = null) = Outcome(false, message, code, lastDisplayError)
+            fun ok(text: String, lastDisplayError: String?) = Outcome(true, text, null, lastDisplayError)
         }
     }
 
@@ -94,9 +103,9 @@ object CapabilityFileTools {
         is PathOutcome.Ok -> listDir(r, int(args, "limit", DEFAULT_LIST_LIMIT))
     }
 
-    fun write(root: File, args: Map<String, Any?>): Outcome = when (val r = resolve(root, str(args, "path"))) {
+    fun write(root: File, args: Map<String, Any?>, call: CallContext? = null): Outcome = when (val r = resolve(root, str(args, "path"))) {
         is PathOutcome.Bad -> Outcome.err(r.code, r.message)
-        is PathOutcome.Ok -> writeFile(r, args)
+        is PathOutcome.Ok -> writeFile(r, args, call)
     }
 
     // ---- 参数取值（CapabilityTools 已把 JSON-RPC 的 args 转成 Map） ----
@@ -223,7 +232,7 @@ object CapabilityFileTools {
     }
 
     /** 写 UTF-8 文本；默认建父目录；写完回读校验并给 sha256（交叉验证的机器可核对锚点）。 */
-    private fun writeFile(target: PathOutcome.Ok, args: Map<String, Any?>): Outcome {
+    private fun writeFile(target: PathOutcome.Ok, args: Map<String, Any?>, call: CallContext?): Outcome {
         val path = str(args, "path")
         if (path.isNullOrBlank()) return Outcome.err("bad_args", "file_write needs a non-empty string argument path")
         val content = str(args, "content") ?: return Outcome.err("bad_args", "file_write needs a string argument content")
@@ -240,6 +249,8 @@ object CapabilityFileTools {
             if (!mkdir) return Outcome.err("no_parent", "parent directory missing: " + parent.name + " (pass mkdir=true)")
             if (!parent.mkdirs() && !parent.isDirectory) return Outcome.err("mkdir_failed", "cannot create " + parent.absolutePath)
         }
+        // A write is a real side effect: re-check the call is still live before touching disk.
+        call?.ensureActive()
         try {
             FileOutputStream(file, append).use { stream -> stream.write(bytes); stream.flush() }
         } catch (e: Exception) {

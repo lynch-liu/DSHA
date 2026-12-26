@@ -84,24 +84,24 @@ object CapabilityTools {
     fun implemented(tool: String): Boolean = IMPLEMENTED.contains(tool)
 
     /** 统一派发。任何异常都转成 ok:false，绝不上抛打断 bridge 线程。 */
-    fun dispatch(context: Context, tool: String, args: JSONObject?): CapabilityFileTools.Outcome {
+    fun dispatch(context: Context, tool: String, args: JSONObject?, call: CallContext? = null): CapabilityFileTools.Outcome {
         val root = toolRoot(context)
         val map = toArgMap(args)
         val outcome = try {
             when (tool) {
                 "file_read" -> CapabilityFileTools.read(root, map)
                 "file_list" -> CapabilityFileTools.list(root, map)
-                "file_write" -> CapabilityFileTools.write(root, map)
+                "file_write" -> CapabilityFileTools.write(root, map, call)
                 "device_status" -> deviceStatus(context, root)
                 "setting_get" -> settingGet(context, map)
                 "clipboard_get" -> clipboardGet(context, map)
                 "screen_read" -> CapabilityScreenTools.screenRead(map)
-                "screen_tap" -> CapabilityScreenTools.screenTap(map)
+                "screen_tap" -> CapabilityScreenTools.screenTap(map, call)
                 "notification_list" -> CapabilityNotificationTools.list(map)
                 "notification_dismiss" -> CapabilityNotificationTools.dismiss(map)
-                "notification_reply" -> CapabilityNotificationTools.reply(map)
+                "notification_reply" -> CapabilityNotificationTools.reply(map, call)
                 "app_list" -> CapabilityDeviceTools.appList(context, map)
-                "app_launch" -> CapabilityDeviceTools.appLaunch(context, map)
+                "app_launch" -> CapabilityDeviceTools.appLaunch(context, map, call)
                 "contacts_search" -> CapabilityDeviceTools.contactsSearch(context, map)
                 else -> CapabilityFileTools.Outcome.err(
                     "not_implemented",
