@@ -87,9 +87,9 @@
 
         <!-- FR-SHK-4：Shizuku user-service 宿主（binder-only 能力：后台截屏、ShellFiles）。
              移植 DSH-Android 的 provider 声明：只有 Shizuku server 能绑定。 -->
-        <service
+        <provider
             android:name="rikka.shizuku.ShizukuProvider"
-            android:authority="com.dsh.shell.shizuku"
+            android:authorities="com.dsh.shell.shizuku"
             android:exported="false"
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
