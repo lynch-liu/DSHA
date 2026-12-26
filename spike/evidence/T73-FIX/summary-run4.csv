@@ -1,0 +1,6 @@
+round,event,result,note
+1,baseline invoke,PASS,14/14 tools via logcat capability/invoke
+2,screen-off 10min,SURVIVED,pid 27361 unchanged at t+60..540s
+3,wake engine responsive,PASS,GET / => 401 at t+3s after wake
+4,post-wake invoke,PASS,14/14 tools: file_read,file_list,file_write,screen_read,screen_tap,device_status,setting_get,notification_list,notification_dismiss,notification_reply,app_list,app_launch,contacts_search,clipboard_get
+5,kill drill,BLOCKED,run-as security exception; alarm relaunch verified earlier (77.4s recovery c2766b379)

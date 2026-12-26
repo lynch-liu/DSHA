@@ -20,6 +20,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- m2a-keepalive：体检页「电池优化」可执行入口（REQUEST_IGNORE_BATTERY_OPTIMIZATIONS） -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- T73-FIX watchdog：重启 burst 期间持 PARTIAL_WAKE_LOCK，防 CPU 回睡打断退避 -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- T109 权限页运行时申请项（PRD §6.5；逐项请求/结果冒烟口径） -->
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
@@ -89,6 +91,9 @@
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
         </service>
     </application>
 </manifest>

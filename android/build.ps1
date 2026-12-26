@@ -82,7 +82,7 @@ Write-Host 'kotlin ok -> dex (with kotlin-stdlib)'
 $aapt2 = Join-Path $BuildTools 'aapt2.exe'
 $baseApk = Join-Path $Build 'base.apk'
 $resZip = Join-Path $Build 'res.zip'
-& $aapt2 compile -o $resZip (Join-Path $root 'res\xml\network_security_config.xml')
+& $aapt2 compile -o $resZip (Join-Path $root 'res\xml\network_security_config.xml') (Join-Path $root 'res\xml\accessibility_service_config.xml')
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 compile failed' }
 & $aapt2 link -o $baseApk -I $Platform --manifest (Join-Path $root 'AndroidManifest.xml') -R $resZip --min-sdk-version 31 --target-sdk-version 36
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 link failed' }
