@@ -85,6 +85,11 @@ class EngineService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        // FR-SHK（PRD 6.6）：Shizuku/ADB 通道注册（幂等，app 级 context）。CapabilityHub
+        // 派发 adb_shell / shizuku_* 时 ShellAccess/LocalAdb 已就绪。
+        AppContext.set(applicationContext)
+        ShellAccess.install(applicationContext)
+        LocalAdb.install(applicationContext)
         // t29：后台态经 startService 回退启动时，startForeground 也可能被拒——
         // 吞掉，服务照跑；Activity 恢复前台后可再触发前台化（冒烟口径保命优先）。
         try {

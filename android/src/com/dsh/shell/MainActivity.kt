@@ -366,6 +366,19 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        // FR-SHK（PRD 6.6）：回前台重估通道 + 续装 + ADB 重连。
+        ShellAccess.refresh()
+        ShizukuInstaller.resumeAfterSettings()
+        LocalAdb.onResume()
+        // FR-SHK-2：Shizuku 13.6+/Android 11+ 可无线调试开机自启——未跑时提示一次。
+        val st = ShellAccess.state()
+        if (st is ShellAccess.ShellState.InstalledNotRunning && ShellAccess.bootTipApplicable && !ShellAccess.bootTipDismissed) {
+            ShellAccess.dismissBootTip()
+            android.widget.Toast.makeText(this,
+                "Shizuku stops after reboot. With Shizuku 13.6+ you can enable wireless-debug auto-start " +
+                "(Developer options -> Wireless debugging -> Pair device with wireless debugging, then start Shizuku).",
+                android.widget.Toast.LENGTH_LONG).show()
+        }
         if (engineUrl == null) {
             // m2a-keepalive：进程被杀重启后 Activity 重开，原因从落盘文件可见
             val failure = lastFailureText()

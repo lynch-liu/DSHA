@@ -181,6 +181,37 @@ object CapabilityHub {
             false, 15_000,
             schema(integer("maxChars", "Maximum characters of clipboard text to return (default 4000, cap 20000)")),
         ),
+        descriptor(
+            "adb_shell", "shell", "write",
+            "Run a shell command through the unified DeviceShell entry (Shizuku first, self-connected ADB " +
+                "otherwise); the result carries a via= label. When neither channel is ready the call " +
+                "returns shizuku_not_ready so the Shizuku card can be shown.",
+            true, 30_000,
+            schema(
+                string("command", "Shell command to execute"),
+                integer("timeoutMs", "Timeout in ms (default 30000, cap 120000)"),
+            ),
+        ),
+        descriptor(
+            "shizuku_status", "shell", "read",
+            "Current state of the Shizuku and self-connected ADB channels plus the installer state.",
+            false, 10_000,
+            schema(),
+        ),
+        descriptor(
+            "shizuku_install", "shell", "write",
+            "One-tap install of the bundled official Shizuku APK (PackageInstaller with build-time hash + " +
+                "signature verification).",
+            false, 15_000,
+            schema(),
+        ),
+        descriptor(
+            "adb_pair", "shell", "write",
+            "Start wireless-debugging pairing: mDNS discovers the pairing port, the 6-digit code is entered " +
+                "via the notification (RemoteInput). Requires Android 11+.",
+            false, 15_000,
+            schema(),
+        ),
     )
 
     private fun descriptor(

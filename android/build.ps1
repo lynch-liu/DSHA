@@ -1,4 +1,4 @@
-﻿# DSHA shell · no-Gradle 构建管线（dev 冒烟口径）。
+# DSHA shell · no-Gradle 构建管线（dev 冒烟口径）。
 # 链：clang -> kotlinc -> d8 -> aapt2 link -> 手写 zip（lib/<abi>/ + assets/engine/）-> zipalign -> apksigner。
 # D-4：minSdk 31 / targetSdk 36；D-3 A：libnode 内嵌 lib/<abi>/，engine.zip 内嵌 assets/engine/。
 # 用法：powershell -File build.ps1 [-Arm64Only] [-DualAbi] [-Out name.apk]
@@ -65,16 +65,40 @@ foreach ($abi in $abis) {
 
 # ---- 2) Kotlin -> classes -> dex ----
 $env:JAVA_TOOL_OPTIONS = '-Dfile.encoding=UTF-8'
+
+# ---- 1b) FR-SHK（PRD 6.6）：AIDL stub + Shizuku client jar 并入 classpath ----
+# kotlinc.bat 只接受单个 -cp（多 jar 会被当成源文件），所以把 android.jar + aidl
+# classes + Shizuku api classes 合成一个 jar 再编译。
+$AidlOut = Join-Path $Build 'aidl-gen'
+New-Item -ItemType Directory -Force -Path $AidlOut | Out-Null
+& (Join-Path $BuildTools 'aidl.exe') -p (Join-Path (Split-Path $Platform -Parent) 'framework.aidl') -o $AidlOut -I (Join-Path $root 'src') (Join-Path $root 'src\com\dsh\aidl\IShellService.aidl')
+if ($LASTEXITCODE -ne 0) { throw 'aidl failed' }
+$AidlClasses = Join-Path $Build 'aidl-classes'
+New-Item -ItemType Directory -Force -Path $AidlClasses | Out-Null
+& (Join-Path $JdkHome 'bin\javac.exe') -cp $Platform -d $AidlClasses (Get-ChildItem $AidlOut -Recurse -Filter '*.java' | ForEach-Object { $_.FullName })
+if ($LASTEXITCODE -ne 0) { throw 'javac failed for aidl' }
+$ShizukuJar = Join-Path $root 'libs\shizuku\shizuku-api-13.1.5.jar'
+if (-not (Test-Path $ShizukuJar)) { throw "missing input: $ShizukuJar" }
+$ShizukuClasses = Join-Path $Build 'shizuku-classes'
+if (Test-Path $ShizukuClasses) { Remove-Item $ShizukuClasses -Recurse -Force }
+New-Item -ItemType Directory -Force -Path $ShizukuClasses | Out-Null
+& (Join-Path $JdkHome 'bin\jar.exe') xf $ShizukuJar -C $ShizukuClasses
+if ($LASTEXITCODE -ne 0) { throw 'jar extract failed for shizuku' }
+$Combined = Join-Path $Build 'classpath-combined.jar'
+Copy-Item $Platform $Combined -Force
+& (Join-Path $JdkHome 'bin\jar.exe') uf $Combined -C $AidlClasses .
+& (Join-Path $JdkHome 'bin\jar.exe') uf $Combined -C $ShizukuClasses .
+if ($LASTEXITCODE -ne 0) { throw 'classpath combine failed' }
 $classes = Join-Path $Build 'classes'
 New-Item -ItemType Directory -Force -Path $classes | Out-Null
-& $Kotlinc -jvm-target 17 -cp $Platform -d $classes (Get-ChildItem (Join-Path $root 'src') -Recurse -Filter '*.kt' | ForEach-Object { $_.FullName })
+& $Kotlinc -jvm-target 17 -cp $Combined -d $classes (Get-ChildItem (Join-Path $root 'src') -Recurse -Filter '*.kt' | ForEach-Object { $_.FullName })
 if ($LASTEXITCODE -ne 0) { throw 'kotlinc failed' }
 $dexDir = Join-Path $Build 'dex'
 New-Item -ItemType Directory -Force -Path $dexDir | Out-Null
 # kotlin-stdlib 必须进 dex：d8 不自动打包，缺失会在 EngineInstaller 抛 NoClassDefFoundError: Intrinsics
 $KotlinStdlib = 'C:\Users\ishan\tools\kotlinc\kotlinc\lib\kotlin-stdlib.jar'
 if (-not (Test-Path $KotlinStdlib)) { throw "missing input: $KotlinStdlib" }
-& (Join-Path $BuildTools 'd8.bat') --release --min-api 31 --output $dexDir (Get-ChildItem $classes -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) $KotlinStdlib
+& (Join-Path $BuildTools 'd8.bat') --release --min-api 31 --output $dexDir (Get-ChildItem $classes -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) $KotlinStdlib $ShizukuJar
 if ($LASTEXITCODE -ne 0) { throw 'd8 failed' }
 Write-Host 'kotlin ok -> dex (with kotlin-stdlib)'
 
@@ -190,13 +214,18 @@ $ShellSha = (Get-FileHash $ShellZip -Algorithm SHA256).Hash.ToLower()
 $ShellEntries = @(Get-ChildItem $PayloadSrc -Recurse -File).Count
 Write-Host "shell payload: $ShellEntries files, sha256=$ShellSha"
 
+# ---- 4c) FR-SHK-1：内置官方 Shizuku APK 入 assets/shizuku/（构建期 hash 校验见 ShizukuInstaller） ----
+$ShizukuAssetDir = Join-Path $Build 'assets\shizuku'
+New-Item -ItemType Directory -Force -Path $ShizukuAssetDir | Out-Null
+Copy-Item (Join-Path $root 'assets\shizuku\shizuku.apk') (Join-Path $ShizukuAssetDir 'shizuku.apk') -Force
+
 # ---- 5) zip：基包(manifest+res) + dex + lib/<abi>/ + assets/engine/ ----
 # .so 与 engine.zip STORED（小文件 deflate）
 $stageApk = Join-Path $Build 'aligned.apk'
 Copy-Item $baseApk $stageApk -Force
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip = [System.IO.Compression.ZipFile]::Open($stageApk, 'Update')
-$stageFiles = @(Get-Item (Join-Path $dexDir 'classes.dex')) + (Get-ChildItem (Join-Path $Build 'lib') -Recurse -File) + (Get-ChildItem $assetDir -File | Where-Object { $_.Name -ne 'engine-base.zip' })
+$stageFiles = @(Get-Item (Join-Path $dexDir 'classes.dex')) + (Get-ChildItem (Join-Path $Build 'lib') -Recurse -File) + (Get-ChildItem $assetDir -File | Where-Object { $_.Name -ne 'engine-base.zip' }) + @(Get-Item (Join-Path $ShizukuAssetDir 'shizuku.apk'))
 foreach ($f in $stageFiles) {
     if ($f.Name -eq 'classes.dex') { $entry = 'classes.dex' } else {
         $entry = $f.FullName.Substring($Build.Length + 1).Replace('\', '/')

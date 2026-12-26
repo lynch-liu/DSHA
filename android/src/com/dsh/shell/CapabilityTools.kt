@@ -44,11 +44,12 @@ import org.json.JSONObject
 object CapabilityTools {
     private const val TAG = "CapabilityTools"
 
-    /** 已转真的 14 条工具（t77 全覆盖）。 */
+    /** 已转真的工具（t77 14 条 + FR-SHK 的 4 条）。 */
     private val IMPLEMENTED = setOf(
         "file_read", "file_list", "file_write", "device_status", "setting_get", "clipboard_get",
         "screen_read", "screen_tap", "notification_list", "notification_dismiss", "notification_reply",
         "app_list", "app_launch", "contacts_search",
+        "adb_shell", "shizuku_status", "shizuku_install", "adb_pair",
     )
 
     /** 解析后的沙箱根；同一进程内只解析一次。 */
@@ -103,6 +104,10 @@ object CapabilityTools {
                 "app_list" -> CapabilityDeviceTools.appList(context, map)
                 "app_launch" -> CapabilityDeviceTools.appLaunch(context, map, call)
                 "contacts_search" -> CapabilityDeviceTools.contactsSearch(context, map)
+                "adb_shell" -> adbShell(map, call)
+                "shizuku_status" -> shizukuStatus()
+                "shizuku_install" -> shizukuInstall()
+                "adb_pair" -> adbPair()
                 else -> CapabilityFileTools.Outcome.err(
                     "not_implemented",
                     "tool " + tool + " is not registered; implemented covers " + IMPLEMENTED.joinToString(),
@@ -404,4 +409,78 @@ object CapabilityTools {
         }
         return full.substring(0, 16)
     }
+    // ---- FR-SHK（PRD 6.6）：adb_shell / shizuku_status / shizuku_install / adb_pair ----
+
+    /**
+     * FR-SHK-4/5 · 统一 shell 入口：Shizuku 优先，否则自连 ADB；结果带 via= 标签。
+     * 双通道不可用时回 ok:false + code=shizuku_not_ready —— FR-SHK-5 卡片 seam（与
+     * FR-CAP-2 permission_missing 同一机制，plugin-device 侧按 code 渲染 Shizuku 卡，
+     * 就绪后自动重试原调用）。
+     */
+    private fun adbShell(map: Map<String, Any?>, call: CallContext?): CapabilityFileTools.Outcome {
+        val command = map["command"]?.toString().orEmpty()
+        if (command.isBlank()) {
+            return CapabilityFileTools.Outcome.err("invalid_args", "command is required")
+        }
+        val timeoutMs = (map["timeoutMs"] as? Number)?.toLong()?.coerceIn(1_000L, 120_000L) ?: 30_000L
+        return try {
+            val result = DeviceShell.exec(command, timeoutMs)
+            val text = if (result.output.isEmpty()) "exit=" + result.code
+                else "exit=" + result.code + "\n" + result.output
+            CapabilityFileTools.Outcome.ok("via=" + result.via + "\n" + text)
+        } catch (e: ShellUnavailableException) {
+            val state = e.state
+            val display = state.reason + "\n" + state.hint +
+                "\nactions: shizuku_install (one-tap install), adb_pair (wireless pairing)"
+            CapabilityFileTools.Outcome.err("shizuku_not_ready", DeviceShell.reason(), display)
+        } catch (e: Exception) {
+            Log.w(TAG, "adb_shell failed: " + e.javaClass.simpleName + ": " + e.message)
+            CapabilityFileTools.Outcome.err("shell_failed", e.javaClass.simpleName + ": " + e.message)
+        }
+    }
+
+    /** FR-SHK-1/5 · 双通道状态（Shizuku + 自连 ADB + 安装器）。 */
+    private fun shizukuStatus(): CapabilityFileTools.Outcome {
+        val sb = StringBuilder()
+        sb.append("Shizuku: ").append(ShellAccess.describe()).append('\n')
+        sb.append("channel: ").append(DeviceShell.channel() ?: "none").append('\n')
+        val adb = LocalAdb.state()
+        sb.append("adb: ").append(adb.label)
+        if (adb is LocalAdb.LocalAdbState.Unreachable) {
+            sb.append(" (").append((adb as LocalAdb.LocalAdbState.Unreachable).detail ?: "").append(")")
+        }
+        sb.append('\n')
+        sb.append("installer: ").append(ShizukuInstaller.state().label).append('\n')
+        return CapabilityFileTools.Outcome.ok(sb.toString())
+    }
+
+    /** FR-SHK-1 · 一键安装 Shizuku（内置 APK，PackageInstaller，hash+签名校验）。 */
+    private fun shizukuInstall(): CapabilityFileTools.Outcome {
+        return try {
+            ShizukuInstaller.install(null)
+            CapabilityFileTools.Outcome.ok(
+                "install state: " + ShizukuInstaller.state().label + "\n" +
+                    "note: the PackageInstaller confirm dialog needs an Activity window; " +
+                    "trigger install from the WebUI panel (MainActivity) to get the confirm flow."
+            )
+        } catch (e: SecurityException) {
+            CapabilityFileTools.Outcome.err("install_not_allowed", e.message ?: "cannot install packages")
+        } catch (e: Exception) {
+            CapabilityFileTools.Outcome.err("install_failed", e.javaClass.simpleName + ": " + e.message)
+        }
+    }
+
+    /** FR-SHK-2/3 · 开始无线调试配对（mDNS 发现配对端口 + 通知栏 RemoteInput 输码）。 */
+    private fun adbPair(): CapabilityFileTools.Outcome {
+        return try {
+            LocalAdb.startPairing()
+            CapabilityFileTools.Outcome.ok(
+                "pairing started: enter the 6-digit code in the notification " +
+                    "(or next to the wireless-debugging port in Developer options)."
+            )
+        } catch (e: Exception) {
+            CapabilityFileTools.Outcome.err("pairing_failed", e.javaClass.simpleName + ": " + e.message)
+        }
+    }
+
 }
