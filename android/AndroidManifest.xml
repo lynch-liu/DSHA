@@ -33,6 +33,10 @@
     <!-- t77：notification_list / dismiss / reply 的真路径前提（NotificationListenerService，
          system-only 绑定权限；运行时经「通知使用权」授予，dev 冒烟 adb settings put 直开）。 -->
     <uses-permission android:name="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" />
+    <!-- FR-SHK-1：一键安装 Shizuku（ShizukuInstaller 经 PackageInstaller 安装内置 APK） -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- FR-SHK-3：自连 ADB 需要 Settings.Global 读写（adb_wifi_enabled 自开/自关） -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
 
     <application
         android:label="DSH Shell"
@@ -81,6 +85,14 @@
             </intent-filter>
         </service>
 
+        <!-- FR-SHK-4：Shizuku user-service 宿主（binder-only 能力：后台截屏、ShellFiles）。
+             移植 DSH-Android 的 provider 声明：只有 Shizuku server 能绑定。 -->
+        <service
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authority="com.dsh.shell.shizuku"
+            android:exported="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
         <!-- t77：screen_read / screen_tap 真路径（AccessibilityService；
              exported=false：仅由系统按 BIND_ACCESSIBILITY_SERVICE 绑定，
              运行时经「无障碍」开启，dev 冒烟 adb settings put 直开）。 -->
@@ -96,4 +108,10 @@
                 android:resource="@xml/accessibility_service_config" />
         </service>
     </application>
+
+    <!-- FR-SHK-1/2：安装目标包可见性（API 30+ 包可见性声明） -->
+    <queries>
+        <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="com.android.vending" />
+    </queries>
 </manifest>
