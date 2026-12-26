@@ -17,6 +17,7 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
 import java.io.File
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * T103 :engine 前台服务（FR-ENG-3：node 每进程一次，引擎独占本服务，退出即杀）。
@@ -66,6 +67,28 @@ class EngineService : Service() {
     private var engineStarted = false
     @Volatile private var enginePort = 0
     private val handler = Handler(Looper.getMainLooper())
+    // FR-SHK-2：binder 的送达与 EngineService.onCreate 存在竞态。onCreate 只查一次
+    // state() 时 binder 可能还没到（ShizukuProvider 随后才 attachApplication），于是
+    // 状态从「未运行」直接跳到「运行但未授权」，自动授权窗永远不弹。改为订阅
+    // ShellAccess：无论 binder 先到还是后到，首个 RunningNoPermission 都请求一次；
+    // 每个服务实例只请求一次，拒绝后不循环弹窗，后续仍由权限页的手动入口兜底。
+    private val grantRequested = AtomicBoolean(false)
+    private val requestShizukuGrant = Runnable {
+        if (ShellAccess.state() is ShellAccess.ShellState.RunningNoPermission) {
+            Log.i(TAG, "Shizuku server is running without grant; requesting permission")
+            ShellAccess.requestPermission()
+        } else {
+            // 状态在 post 前已变化（例如 binder 断了）：允许下次到达时再请求。
+            grantRequested.set(false)
+        }
+    }
+    private val shizukuAuthObserver: (ShellAccess.ShellState) -> Unit = { state ->
+        if (state is ShellAccess.ShellState.RunningNoPermission &&
+            grantRequested.compareAndSet(false, true)
+        ) {
+            handler.post(requestShizukuGrant)
+        }
+    }
     private var watchdogRunnable: Runnable? = null
     // T77 复跑修复：watchdog 探活禁止主线程（NetworkOnMainThreadException
     // 恒失败 → 假死 → stopSelf+闹钟在同进程内二次 startEngine → node !init_called
@@ -90,10 +113,10 @@ class EngineService : Service() {
         AppContext.set(applicationContext)
         ShellAccess.install(applicationContext)
         // FR-SHK-2：server 在跑但 DSH 未授权 → 自动弹 Shizuku 授权窗（Shizuku 客户端
-        // API 弹窗无需宿主 provider 声明；每 boot 一次，用户授权后不再弹）。
-        if (ShellAccess.state() is ShellAccess.ShellState.RunningNoPermission) {
-            ShellAccess.requestPermission()
-        }
+        // API 弹窗无需宿主 provider 声明；每进程一次，用户授权后不再弹）。
+        // 用 observe 而不是只读 state()：observe 会立刻回调当前状态，后续 binder
+        // 到达时也会回调，覆盖 onCreate 时 binder 尚未送达的冷启动路径。
+        ShellAccess.observe(shizukuAuthObserver)
         LocalAdb.install(applicationContext)
         // t29：后台态经 startService 回退启动时，startForeground 也可能被拒——
         // 吞掉，服务照跑；Activity 恢复前台后可再触发前台化（冒烟口径保命优先）。
@@ -351,6 +374,8 @@ class EngineService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
+        ShellAccess.removeObserver(shizukuAuthObserver)
+        handler.removeCallbacks(requestShizukuGrant)
         watchdogRunnable?.let { handler.removeCallbacks(it) }
         watchdogRunnable = null
         runCatching { watchdogExecutor.shutdownNow() }

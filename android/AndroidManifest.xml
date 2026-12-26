@@ -37,6 +37,9 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- FR-SHK-3：自连 ADB 需要 Settings.Global 读写（adb_wifi_enabled 自开/自关） -->
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <!-- FR-SHK-2：Shizuku 客户端身份。server 的 BinderSender / getApplications 只投递和列出
+         显式 request 了 API_V23 的包；仅在 provider 上写 android:permission 不会进 requestedPermissions。 -->
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
 
     <application
         android:label="DSH Shell"
@@ -44,6 +47,16 @@
         android:usesCleartextTraffic="false"
         android:networkSecurityConfig="@xml/network_security_config"
         android:allowBackup="false">
+
+        <!-- FR-SHK-2：Shizuku binder 送达通道。server 以 shell uid 调 getContentProviderExternal
+             再 call("sendBinder")；保护权限必须是 shell 已被授予的 INTERACT_ACROSS_USERS_FULL，
+             不能写成危险权限 API_V23，否则系统在进 provider 前就抛 SecurityException。 -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="com.dsh.shell.shizuku"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
         <!-- T110 引导 + T107 WebView 壳：一次性 Activity，引擎起来后加载真实产品首屏 -->
         <activity
@@ -86,9 +99,9 @@
         </service>
 
 
-        <!-- FR-SHK-4：Shizuku 走客户端 API（Shizuku.getBinder 等），不需要宿主 provider。
-             原移植的 rikka.shizuku.ShizukuProvider 声明已移除：shizuku-api jar 不含该类，
-             启动期 installProvider 直接 ClassNotFoundException 打死进程（真机实证 2026-12-26）。 -->
+        <!-- FR-SHK-4：Shizuku 客户端。此前 jar 缺 ShizukuProvider 类，声明会让启动期
+             installProvider 抛 ClassNotFoundException；现在 provider 源码与所需 AIDL 存根
+             已随 build.ps1 并入 dex，上面的声明才有类可加载。 -->
         <!-- t77：screen_read / screen_tap 真路径（AccessibilityService；
              exported=false：仅由系统按 BIND_ACCESSIBILITY_SERVICE 绑定，
              运行时经「无障碍」开启，dev 冒烟 adb settings put 直开）。 -->

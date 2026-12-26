@@ -77,6 +77,22 @@ $AidlClasses = Join-Path $Build 'aidl-classes'
 New-Item -ItemType Directory -Force -Path $AidlClasses | Out-Null
 & (Join-Path $JdkHome 'bin\javac.exe') -cp $Platform -d $AidlClasses (Get-ChildItem $AidlOut -Recurse -Filter '*.java' | ForEach-Object { $_.FullName })
 if ($LASTEXITCODE -ne 0) { throw 'javac failed for aidl' }
+# ---- 1c) Shizuku 服务端 AIDL 存根（moe.shizuku.server.*）：官方 shizuku-api jar 只含 rikka
+# 客户端类，rikka 客户端运行时必须解析服务端存根（IShizukuApplication$Stub 等），
+# 缺失则 ShellAccess.install 抛 NoClassDefFoundError 打死进程（真机实证）。存根来自
+# RikkaApps/Shizuku-API 仓 aidl 模块，与 shizuku-api 版本对齐。
+$ShizukuAidlOut = Join-Path $Build 'sz-aidl-gen'
+New-Item -ItemType Directory -Force -Path $ShizukuAidlOut | Out-Null
+# aidl.exe takes ONE input per call when -o is given -> loop
+foreach ($szAidl in (Get-ChildItem (Join-Path $root 'libs\shizuku\aidl') -Recurse -Filter '*.aidl' | ForEach-Object { $_.FullName })) {
+    & (Join-Path $BuildTools 'aidl.exe') -p (Join-Path (Split-Path $Platform -Parent) 'framework.aidl') -o $ShizukuAidlOut -I (Join-Path $root 'libs\shizuku\aidl') $szAidl
+    if ($LASTEXITCODE -ne 0) { throw "aidl failed for shizuku stub $szAidl" }
+}
+if (-not (Test-Path (Join-Path $ShizukuAidlOut 'moe\shizuku\server\IShizukuService.java'))) { throw 'shizuku stub generation produced no output' }
+$ShizukuAidlClasses = Join-Path $Build 'sz-aidl-classes'
+New-Item -ItemType Directory -Force -Path $ShizukuAidlClasses | Out-Null
+& (Join-Path $JdkHome 'bin\javac.exe') -cp $Platform -d $ShizukuAidlClasses (Get-ChildItem $ShizukuAidlOut -Recurse -Filter '*.java' | ForEach-Object { $_.FullName })
+if ($LASTEXITCODE -ne 0) { throw 'javac failed for shizuku stubs' }
 $ShizukuJar = Join-Path $root 'libs\shizuku\shizuku-api-13.1.5.jar'
 if (-not (Test-Path $ShizukuJar)) { throw "missing input: $ShizukuJar" }
 $ShizukuClasses = Join-Path $Build 'shizuku-classes'
@@ -90,6 +106,15 @@ Copy-Item $Platform $Combined -Force
 & (Join-Path $JdkHome 'bin\jar.exe') uf $Combined -C $AidlClasses .
 & (Join-Path $JdkHome 'bin\jar.exe') uf $Combined -C $ShizukuClasses .
 if ($LASTEXITCODE -ne 0) { throw 'classpath combine failed' }
+
+# ---- 1d) ShizukuProvider（binder 送达通道）：RikkaApps/Shizuku-API provider 模块，de-androidx ----
+# Shizuku server 以 sendBinder 调用 content://<pkg>.shizuku 交付 IShizukuService binder；
+# 无此 provider 则 binder 永不送达（alive 永远 false）。依赖 shizuku jar + AIDL 存根。
+$ShizukuProviderClasses = Join-Path $Build 'sz-provider-classes'
+if (Test-Path $ShizukuProviderClasses) { Remove-Item $ShizukuProviderClasses -Recurse -Force }
+New-Item -ItemType Directory -Force -Path $ShizukuProviderClasses | Out-Null
+& (Join-Path $JdkHome 'bin\javac.exe') -cp $Combined -d $ShizukuProviderClasses (Get-ChildItem (Join-Path $root 'libs\shizuku\java') -Recurse -Filter '*.java' | ForEach-Object { $_.FullName })
+if ($LASTEXITCODE -ne 0) { throw 'javac failed for shizuku provider' }
 $classes = Join-Path $Build 'classes'
 New-Item -ItemType Directory -Force -Path $classes | Out-Null
 & $Kotlinc -jvm-target 17 -cp $Combined -d $classes (Get-ChildItem (Join-Path $root 'src') -Recurse -Filter '*.kt' | ForEach-Object { $_.FullName })
@@ -99,9 +124,10 @@ New-Item -ItemType Directory -Force -Path $dexDir | Out-Null
 # kotlin-stdlib 必须进 dex：d8 不自动打包，缺失会在 EngineInstaller 抛 NoClassDefFoundError: Intrinsics
 $KotlinStdlib = 'C:\Users\ishan\tools\kotlinc\kotlinc\lib\kotlin-stdlib.jar'
 if (-not (Test-Path $KotlinStdlib)) { throw "missing input: $KotlinStdlib" }
+# AIDL 生成的 IShellService.Stub 必须进 dex：app 与 shell-uid 用户服务都靠它跨进程传递。
 # d8 command line is too long with 31 classes -> @argfile
 $D8Args = Join-Path $Build 'd8-args.txt'
-Set-Content -Path $D8Args -Value ((Get-ChildItem $classes -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) + @($KotlinStdlib, $ShizukuJar)) -Encoding ascii
+Set-Content -Path $D8Args -Value ((Get-ChildItem $classes -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) + (Get-ChildItem $AidlClasses -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) + (Get-ChildItem $ShizukuAidlClasses -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) + (Get-ChildItem $ShizukuProviderClasses -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) + @($KotlinStdlib, $ShizukuJar)) -Encoding ascii
 & (Join-Path $BuildTools 'd8.bat') --release --min-api 31 --output $dexDir "@$D8Args"
 if ($LASTEXITCODE -ne 0) { throw 'd8 failed' }
 Write-Host 'kotlin ok -> dex (with kotlin-stdlib)'

@@ -1,0 +1,11 @@
+12-27 01:04:18.687 31734 31750 D ShizukuProvider: binder received
+12-27 01:04:18.690 31734 31750 I ShizukuApplication: attachApplication
+12-27 01:04:18.727 31734 31748 D ShizukuProvider: sendBinder is called when already a living binder
+12-27 01:04:28.642 31734 31932 I EngineService: engine listening http://127.0.0.1:39657 entryUrl=http://127.0.0.1:39657/?token=<redacted>
+12-27 01:05:01.779 31734 32313 I CapabilityTools: invoke shizuku_status -> ok=true
+12-27 01:05:01.861 14765 14775 I UserServiceManager: New service record com.dsh.shell:com.dsh.shell.ShellUserService (a7577724-16d5-40af-92f2-cb8663fb36aa-1798304701861): version=1, daemon=false, apk=/data/app/~~ceCS0-1Rjbo9P2LeQIFm4Q==/com.dsh.shell-t0DPQrNvdrV4qZeAVYdePQ==/base.apk
+12-27 01:05:01.862 14765 29531 V UserServiceManager: Starting process for service record com.dsh.shell:com.dsh.shell.ShellUserService (a7577724-16d5-40af-92f2-cb8663fb36aa-1798304701861)...
+12-27 01:05:02.098 32317 32317 I ShizukuServiceStarter: starting service com.dsh.shell/com.dsh.shell.ShellUserService...
+12-27 01:05:02.177 14765 14777 V UserServiceManager: Received binder for service record a7577724-16d5-40af-92f2-cb8663fb36aa-1798304701861
+12-27 01:05:02.180 32317 32317 I ShizukuServiceStarter: send binder to moe.shizuku.privileged.api in user 0
+12-27 01:05:02.340 31734 32314 I CapabilityTools: invoke adb_shell -> ok=true

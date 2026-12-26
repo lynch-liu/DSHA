@@ -24,9 +24,9 @@
 
 - KEYCODE_SLEEP → Dozing → force-stop → am start → 引擎 boot（port 43193）——backgroundStartDeferred WIP 路径在 API37 有效，无 FGS 后台启动拒绝
 
-## 待办（需用户操作）
+## Shizuku 待办（2026-12-27 已解除）
 
-- Shizuku app 内授权 com.dsh.shell → via=shizuku 冒烟 + FR-CAP-4 Available 路径真机验证
+- 用户已在 Shizuku 内授权 com.dsh.shell；补齐送达、user-service、AIDL 打包后，`adb_shell id` 真机返回 `via=Shizuku` / `uid=2000(shell)`。见 [M2A-SHIZUKU-BINDER/RESULTS.md](../M2A-SHIZUKU-BINDER/RESULTS.md)。
 
 ## 坑备忘
 
