@@ -1,0 +1,191 @@
+﻿Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        9056c7f moe.shizuku.privileged.api/moe.shizuku.manager.MainActivity filter 798144c
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+      rikka.shizuku.intent.action.REQUEST_BINDER:
+        a68cd11 moe.shizuku.privileged.api/moe.shizuku.manager.legacy.ShellRequestHandlerActivity filter 940ae76
+          Action: "rikka.shizuku.intent.action.REQUEST_BINDER"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.APPLICATION_PREFERENCES:
+        b7fc95 moe.shizuku.privileged.api/moe.shizuku.manager.settings.SettingsActivity filter d8a21aa
+          Action: "android.intent.action.APPLICATION_PREFERENCES"
+      moe.shizuku.privileged.api.intent.action.REQUEST_PERMISSION:
+        d8e519b moe.shizuku.privileged.api/moe.shizuku.manager.authorization.RequestPermissionActivity filter b582938
+          Action: "moe.shizuku.privileged.api.intent.action.REQUEST_PERMISSION"
+          Category: "android.intent.category.DEFAULT"
+      moe.shizuku.privileged.api.intent.action.REQUEST_AUTHORIZATION:
+        af66c77 moe.shizuku.privileged.api/moe.shizuku.manager.legacy.LegacyIsNotSupportedActivity filter b02a0e4
+          Action: "moe.shizuku.privileged.api.intent.action.REQUEST_AUTHORIZATION"
+          Category: "android.intent.category.DEFAULT"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      android.intent.action.LOCKED_BOOT_COMPLETED:
+        17c294d moe.shizuku.privileged.api/moe.shizuku.manager.receiver.BootCompleteReceiver filter 5013c02
+          Action: "android.intent.action.LOCKED_BOOT_COMPLETED"
+      rikka.shizuku.intent.action.REQUEST_BINDER:
+        cbae750 moe.shizuku.privileged.api/moe.shizuku.manager.receiver.ShizukuReceiver filter 5ef0d49
+          Action: "rikka.shizuku.intent.action.REQUEST_BINDER"
+      android.intent.action.BOOT_COMPLETED:
+        17c294d moe.shizuku.privileged.api/moe.shizuku.manager.receiver.BootCompleteReceiver filter d5b5913
+          Action: "android.intent.action.BOOT_COMPLETED"
+
+Domain verification status:
+
+Permissions:
+  Permission [moe.shizuku.manager.permission.MANAGER] (c32bbb8):
+    sourcePackage=moe.shizuku.privileged.api
+    uid=10200 gids=[] type=0 prot=signature
+    perm=PermissionInfo{a93c2 moe.shizuku.manager.permission.MANAGER}
+    flags=0x0
+
+Permissions:
+  Permission [moe.shizuku.manager.permission.API_V23] (f1c2d91):
+    sourcePackage=moe.shizuku.privileged.api
+    uid=10200 gids=[] type=0 prot=dangerous
+    perm=PermissionInfo{9d96510 moe.shizuku.manager.permission.API_V23}
+    flags=0x0
+
+Registered ContentProviders:
+  moe.shizuku.privileged.api/moe.shizuku.manager.ShizukuManagerProvider:
+    Provider{8bb1809 moe.shizuku.privileged.api/moe.shizuku.manager.ShizukuManagerProvider}
+  moe.shizuku.privileged.api/androidx.startup.InitializationProvider:
+    Provider{8f22a0e moe.shizuku.privileged.api/androidx.startup.InitializationProvider}
+
+ContentProvider Authorities:
+  [moe.shizuku.privileged.api.androidx-startup]:
+    Provider{8f22a0e moe.shizuku.privileged.api/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{407c4f6 moe.shizuku.privileged.api}
+  [moe.shizuku.privileged.api.shizuku]:
+    Provider{8bb1809 moe.shizuku.privileged.api/moe.shizuku.manager.ShizukuManagerProvider}
+      applicationInfo=ApplicationInfo{19600f7 moe.shizuku.privileged.api}
+
+Key Set Manager:
+  [moe.shizuku.privileged.api]
+      Signing KeySets: 37
+
+Packages:
+  Package [moe.shizuku.privileged.api] (9f42bc5):
+    appId=10200
+    pccId=-1
+    pkg=Package{1aad91a moe.shizuku.privileged.api}
+    codePath=/data/app/~~PsKlPJqql6tFknjbJdkC4Q==/moe.shizuku.privileged.api-UxzJ-Gube5HVB2jGjxmEBQ==
+    resourcePath=/data/app/~~PsKlPJqql6tFknjbJdkC4Q==/moe.shizuku.privileged.api-UxzJ-Gube5HVB2jGjxmEBQ==
+    legacyNativeLibraryDir=/data/app/~~PsKlPJqql6tFknjbJdkC4Q==/moe.shizuku.privileged.api-UxzJ-Gube5HVB2jGjxmEBQ==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1086 minSdk=24 targetSdk=36
+    minExtensionVersions=[]
+    versionName=13.6.0.r1086.2650830c
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesLibraryFiles:
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+    timeStamp=2026-12-26 22:22:35
+    lastUpdateTime=2026-12-26 22:22:38
+    installerPackageName=com.android.vending
+    installerPackageUid=10185
+    initiatingPackageName=com.android.vending
+    originatingPackageName=null
+    updateOwnerPackageName=com.android.vending
+    packageSource=0
+    appMetadataFilePath=/data/app/~~PsKlPJqql6tFknjbJdkC4Q==/moe.shizuku.privileged.api-UxzJ-Gube5HVB2jGjxmEBQ==/app.metadata
+    appMetadataSource=2
+    signatures=PackageSignatures{8008c4b version:2, signatures:[4704561], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      moe.shizuku.manager.permission.MANAGER: prot=signature
+      moe.shizuku.manager.permission.API_V23: prot=dangerous
+    requested permissions:
+      android.permission.POST_NOTIFICATIONS
+      moe.shizuku.manager.permission.MANAGER
+      android.permission.ACCESS_LOCAL_NETWORK
+      android.permission.FOREGROUND_SERVICE
+      android.permission.RECEIVE_BOOT_COMPLETED
+      android.permission.INTERNET
+      android.permission.WRITE_SECURE_SETTINGS
+    install permissions:
+      moe.shizuku.manager.permission.MANAGER: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+    User 0: ceDataInode=4776054 deDataInode=819204 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=4
+      dataDir=/data/user/0/moe.shizuku.privileged.api
+      firstInstallTime=2026-12-26 22:22:38
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+        /data/resource-cache/com.android.systemui-neutral-wGHX.frro
+        /data/resource-cache/com.android.systemui-accent-frKB.frro
+        /data/resource-cache/com.android.systemui-dynamic-ArYV.frro
+        /product/overlay/LineageBlackTheme/LineageBlackTheme.apk
+      legacy overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+        /product/overlay/LineageBlackTheme/LineageBlackTheme.apk
+      lastDisabledCaller: com.android.vending
+      gids=[3003]
+      runtime permissions:
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_LOCAL_NETWORK: granted=true, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+      disabledComponents:
+        moe.shizuku.manager.receiver.BootCompleteReceiver
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+    com.dsh.shell:
+      moe.shizuku.privileged.api
+  queries via component:
+    com.android.settings.intelligence:
+      moe.shizuku.privileged.api
+    com.xingin.xhs:
+      moe.shizuku.privileged.api
+    com.tencent.mm:
+      moe.shizuku.privileged.api
+    com.taobao.taobao:
+      moe.shizuku.privileged.api
+  queryable via interaction:
+    User 0:
+      [lineageos.platform,com.android.keychain,com.android.dynsystem,org.lineageos.setupwizard,com.android.location.fused,org.lineageos.lineagesettings,com.android.server.telecom,com.android.DeviceAsWebcam,org.lineageos.settings.doze,com.android.localtransport,org.lineageos.lineageparts,com.android.settings,com.android.inputdevices,org.lineageos.camerahelper,com.android.providers.settings,org.lineageos.settings.device,android]:
+        moe.shizuku.privileged.api
+      com.android.inputmethod.latin:
+        moe.shizuku.privileged.api
+      com.android.systemui:
+        moe.shizuku.privileged.api
+      android.ext.services:
+        moe.shizuku.privileged.api
+      com.google.android.gms:
+        moe.shizuku.privileged.api
+      moe.shizuku.privileged.api:
+        com.android.shell
+      com.google.android.inputmethod.latin:
+        moe.shizuku.privileged.api
+  queryable via uses-library:
+
+Dexopt state:
+  [moe.shizuku.privileged.api]
+    path: /data/app/~~PsKlPJqql6tFknjbJdkC4Q==/moe.shizuku.privileged.api-UxzJ-Gube5HVB2jGjxmEBQ==/base.apk
+      arm64: [status=speed-profile] [reason=bg-dexopt] [primary-abi]
+        [location is /data/app/~~PsKlPJqql6tFknjbJdkC4Q==/moe.shizuku.privileged.api-UxzJ-Gube5HVB2jGjxmEBQ==/oat/arm64/base.odex]
