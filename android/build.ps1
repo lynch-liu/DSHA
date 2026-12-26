@@ -82,7 +82,8 @@ if (-not (Test-Path $ShizukuJar)) { throw "missing input: $ShizukuJar" }
 $ShizukuClasses = Join-Path $Build 'shizuku-classes'
 if (Test-Path $ShizukuClasses) { Remove-Item $ShizukuClasses -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $ShizukuClasses | Out-Null
-& (Join-Path $JdkHome 'bin\jar.exe') xf $ShizukuJar -C $ShizukuClasses
+Push-Location $ShizukuClasses
+try { & (Join-Path $JdkHome 'bin\jar.exe') xf $ShizukuJar } finally { Pop-Location }
 if ($LASTEXITCODE -ne 0) { throw 'jar extract failed for shizuku' }
 $Combined = Join-Path $Build 'classpath-combined.jar'
 Copy-Item $Platform $Combined -Force
@@ -98,7 +99,10 @@ New-Item -ItemType Directory -Force -Path $dexDir | Out-Null
 # kotlin-stdlib 必须进 dex：d8 不自动打包，缺失会在 EngineInstaller 抛 NoClassDefFoundError: Intrinsics
 $KotlinStdlib = 'C:\Users\ishan\tools\kotlinc\kotlinc\lib\kotlin-stdlib.jar'
 if (-not (Test-Path $KotlinStdlib)) { throw "missing input: $KotlinStdlib" }
-& (Join-Path $BuildTools 'd8.bat') --release --min-api 31 --output $dexDir (Get-ChildItem $classes -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) $KotlinStdlib $ShizukuJar
+# d8 command line is too long with 31 classes -> @argfile
+$D8Args = Join-Path $Build 'd8-args.txt'
+Set-Content -Path $D8Args -Value ((Get-ChildItem $classes -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) + @($KotlinStdlib, $ShizukuJar)) -Encoding ascii
+& (Join-Path $BuildTools 'd8.bat') --release --min-api 31 --output $dexDir "@$D8Args"
 if ($LASTEXITCODE -ne 0) { throw 'd8 failed' }
 Write-Host 'kotlin ok -> dex (with kotlin-stdlib)'
 
