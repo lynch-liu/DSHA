@@ -15,6 +15,11 @@
 # the evidence dir, arg auto-fill loop (engine answers 'missing "x"' -> add field, retry).
 # smoke-t72.ps1 is the historical run that PASSed twice; this file is the maintained retest.
 #
+# t10 wiring: skills/list and job/list take a NESTED request {sessionId} (boundary-strict codec,
+# api-catalog: parameters[0].name='request', jsonSchema {sessionId} required). The auto-fill loop
+# cannot discover it: empty args -> gateway/input-invalid, not 'missing "request"'. Seed sessionId
+# from session/list's first item (the real SPA sends exactly this shape; S-1 evidence:
+# payload.args.request.sessionId -> 200 OK).
 # Usage:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File t69-retest.ps1 [-Device d25353bb]
 #       [-FwdPort 18429] [-EvidenceDir <abs>] [-Payload current] [-SkipLaunch] [-Strict]
@@ -112,11 +117,19 @@ $endpoints = @('models/catalog','settings/describe','session/list','account/getS
 $okCount = 0
 $claimCount = 0
 $perEp = @{}
+$probeSessionId = $null
+$sessionListBody = ''
 foreach ($ep in $endpoints) {
     $fields = @{}
     $verdict = 'unknown'
     for ($try = 0; $try -lt 5; $try++) {
-        $argJson = (@($fields.Keys | ForEach-Object { '"' + $_ + '":{}' }) -join ',')
+        # t10: skills/list + job/list need args.request.sessionId per boundary schema;
+        # seed it from session/list's first item instead of letting auto-fill guess.
+        if (($ep -eq 'skills/list' -or $ep -eq 'job/list') -and $probeSessionId) {
+            $argJson = '{"request":{"sessionId":"' + $probeSessionId + '"}}'
+        } else {
+            $argJson = (@($fields.Keys | ForEach-Object { '"' + $_ + '":{}' }) -join ',')
+        }
         $bd = '{"type":"client-request","rpcId":"r' + $try + '","method":"' + $ep + '","payload":{"args":{' + $argJson + '}}}'
         $tmp = New-TemporaryFile
         [IO.File]::WriteAllText($tmp.FullName, $bd, (New-Object Text.UTF8Encoding($false)))
@@ -124,6 +137,11 @@ foreach ($ep in $endpoints) {
         Remove-Item $tmp.FullName -ErrorAction SilentlyContinue
         $st = [regex]::Match($out, 'HTTPSTATUS:(\\d+)').Groups[1].Value
         $body = $out -replace 'HTTPSTATUS:\\d+', ''
+        if ($ep -eq 'session/list' -and $body) { $sessionListBody = $body }
+        if (-not $probeSessionId -and $sessionListBody) {
+            $sid = [regex]::Match($sessionListBody, '"sessionId":"([^"]+)"')
+            if ($sid.Success) { $probeSessionId = $sid.Groups[1].Value; Say ('seeded request.sessionId from session/list: ' + $probeSessionId) }
+        }
         if ($body.Length -gt 260) { $short = $body.Substring(0, 260) + '...' } else { $short = $body }
         if ($st -eq '404') { $verdict = 'NOT-CLAIMED'; Say ('POST /api/' + $ep + ' -> 404 (endpoint not claimed)'); break }
         $claimCount++

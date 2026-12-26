@@ -1,0 +1,13 @@
+=== t10 job/list WS stream-carrier verification (host engine 127.0.0.1:18999) ===
+Date: 2026-12-27 02:16
+Open frame: {"type":"open","streamId":"t10-joblist-1798308991974","endpoint":"job/list","payload":{"args":{"request":{"sessionId":"session-ac996394-7ded-48d8-ae70-183b3ecc3a94"}}}}
+Server frame: {"type":"item","streamId":"t10-joblist-1798308991974","value":{"type":"rows","jobs":[]}}
+Verdict: PASS - stream carrier accepted the schema-correct request; job rows frame returned for the session (empty: fresh session, no jobs).
+
+=== t10 skills/list REST verification (same session) ===
+POST /api/skills/list args {"request":{"sessionId":"session-ac996394-7ded-48d8-ae70-183b3ecc3a94"}} -> 200 ok:true value.skills=[hindsight-coding-agent, hindsight-coding-agent-setup]
+Verdict: PASS - request.sessionId wiring verified end-to-end on host engine.
+
+=== t10 REST boundary proof (job/list cannot ride REST) ===
+POST /api/job/list with request wired -> 200 ok:false gateway/signature-invalid "stream Remote methods must be opened through the stream carrier"
+Verdict: expected - job/list is mode:stream; the REST carrier is rejected by design. WS mux is the only valid carrier.
