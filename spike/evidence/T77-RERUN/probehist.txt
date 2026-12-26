@@ -1,0 +1,4 @@
+== probe results (last 15) ==
+== alive verdicts (last 10) ==
+== constants ==
+EXIT=2

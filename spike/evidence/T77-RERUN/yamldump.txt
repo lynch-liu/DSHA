@@ -1,0 +1,39 @@
+== total lines ==
+88 /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/cordis.patch.yml
+== lines 55-80 ==
+# 空转的结果：tool-fs×4 / tool-fs-search×6 / skill-filesystem×3 / agent-instructions×3 /
+# LocalFileReferenceService×1 共 17 条纤维 PENDING MISSING=[execHosts]（真机探针
+# spike/evidence/T69-CONNECT/raw/t71-device-engine-probe.log +45.0s 终态 {"ACTIVE":345,
+# "PENDING":19}；主机同载荷复现 t71-host-engine-probe.log 同 17 条）。
+# 这里按 t33/t35 先例用无 id 的 insert 只补 provider 一行：ExecHostRegistry 的 Config
+# 全默认（无需 config 段）；未注册任何 host 时无连接、无守护进程，且本地文件路径
+# （exec.host 省略 → localFiles(ctx.fs)）不触碰 registry——17 条工具的本地行为不变，
+# 只是 PENDING→ACTIVE。exec-host-ssh-config / exec-host-policy / client-ui-exec-host
+# 行不引入：属 experimental 组合面（change_host 路由 + UI），移动端不需要且扩大入口面。
+- insert:
+  - id: exec-host
+    name: '@deepseek-ai/dsh-exec-host'
+
+# t73 fake-llm route: point llm-deepseek at the adb-reversed fake server
+- id: llm-deepseek
+  name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+  config:
+    baseURL: http://127.0.0.1:8787
+    models:
+    - id: fake-deepseek
+      name: fake-deepseek
+      description: t73 local fake model
+      contextWindow: 131072
+      maxTokens: 8192
+
+# t77 rerun: headless auto-approval answerer (approval/request -> allowed-once)
+== tail 8 raw ==
+- insert:
+    - id: auto-approval
+      name: '@dsh-android/plugin-auto-approval'
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: deepseek-official
+    model: fake-deepseek
+EXIT=0

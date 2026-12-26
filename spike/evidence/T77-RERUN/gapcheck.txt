@@ -1,0 +1,9 @@
+== engine-level cordis auto-approval ==
+0
+== engine-level cred ==
+ls: /data/user/0/com.dsh.shell/files/engine-238bb8949f003a49/files/dsh-home/profiles/dsh-mobile/.credentials.yaml: No such file or directory
+== app-level cred ==
+ls: /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/.credentials.yaml: No such file or directory
+== plugin in engine node_modules ==
+ls: /data/user/0/com.dsh.shell/files/engine-238bb8949f003a49/node_modules/@dsh-android/plugin-auto-approval/: No such file or directory
+EXIT=1

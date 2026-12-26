@@ -1,0 +1,3 @@
+echo === ENGINE FILES ===; run-as com.dsh.shell sh -c 'ls -la /data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/files/ | head -20'
+echo === DSHHOME ===; run-as com.dsh.shell sh -c 'ls -la /data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/files/dsh-home/ | head -20'
+echo === STDERR SEARCH ===; run-as com.dsh.shell sh -c 'find /data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1 -maxdepth 3 -name "*.log" -o -maxdepth 3 -name "*err*" | head'

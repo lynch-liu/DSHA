@@ -1,0 +1,44 @@
+== total lines ==
+2634 engine-stdout.log
+== last 40 lines ==
+at async Promise.all (index 27)
+session-data-persisted
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-a528a840ba2df523/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:43407/?token=Yl-96OSxNS5gOOpiiFEtzA3VfPwG5ADYNplKgxWv_OU
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-a528a840ba2df523/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh: warning: 1 entry did not activate
+auto-approval (@dsh-android/plugin-auto-approval): failed to import: ModuleNotFoundError: Cannot find package '/data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/node_modules/@dsh-android/plugin-auto-approval/index.js'
+at file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:599:19
+at async importFailure (file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5664:3)
+at async inactiveEntries (file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5739:30)
+at async auditStartupEntries (file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5853:19)
+at async boot (file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5922:3)
+at async runProfile (file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/dsh/lib/profile-boot-Dpu3FVYA.js:317:15)
+at async Module.runCli (file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/dsh/lib/bin-BZbjGkn1.js:212:5)
+at async runCli (file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/dsh/lib/bin.js:21:2)
+at async file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/bin/dsh.mjs:10:1
+dsh web: http://127.0.0.1:42165/?token=SAzhjf76QVNhcLXI3A9j3L4j1-VipA7ieohqHL0FtbI
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-a528a840ba2df523/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:43055/?token=mPoMPIh8w5qR40kGy8WaRiXkgyXXja0aB5r9gX2pj7I
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-01c1a6277074d687/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:37933/?token=CO6-kyOJVMxpu9fVOPkHHuo-8xvlgavaWJOoXHAGatU
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-ca423c6eb96850fc/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:43129/?token=ucajoAARjtI9llDYjMKfNhHmxeGmgLm6LyFc9Ms3QWs
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-c2766b379b0c9279/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:38269/?token=xMel_Xvj5bcvgm02dH-RmOIPtIIPQwYmoc0aHzb7Bys
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:38713/?token=C5oIrpHlr3rlY1vUX1qacstTMvsIDsthV6tbmHFM-10
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+EXIT=0

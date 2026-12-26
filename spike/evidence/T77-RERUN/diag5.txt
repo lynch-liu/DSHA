@@ -1,0 +1,47 @@
+=== TAIL 30 ===
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:38713/?token=C5oIrpHlr3rlY1vUX1qacstTMvsIDsthV6tbmHFM-10
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:42963/?token=wz9HwPavdvyYTXN_hmSfTg-rYVlPsdDmwHi7U5nWfaI
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-03b0b3012e9bc7ff/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:41267/?token=SVy5ccsvewLyT0AfI_DFVXiNlUWHUlpecGjcv_SsA9s
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-03b0b3012e9bc7ff/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-03b0b3012e9bc7ff/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-03b0b3012e9bc7ff/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-03b0b3012e9bc7ff/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-03b0b3012e9bc7ff/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+=== ERR LINES ===
+2547:Failed plugins (3):
+2550:failed to import: file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+2551:import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+2553:SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+2563:dsh: startup failed: 2 required plugins did not activate
+2564:Failed plugins (3):
+2567:failed to import: file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+2568:import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+2570:SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+2578:dsh: startup failed: 2 required plugins did not activate
+2579:Failed plugins (3):
+2582:failed to import: file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+2583:import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+2585:SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+2603:auto-approval (@dsh-android/plugin-auto-approval): failed to import: ModuleNotFoundError: Cannot find package '/data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/node_modules/@dsh-android/plugin-auto-approval/index.js'

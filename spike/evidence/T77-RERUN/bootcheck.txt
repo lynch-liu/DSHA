@@ -1,0 +1,11 @@
+engine dir=engine-stdout.log
+persistence export count: 
+cordis llm lines: 3
+plugin dir: 
+cred: 
+== last 4 log lines ==
+dsh web: http://127.0.0.1:38269/?token=xMel_Xvj5bcvgm02dH-RmOIPtIIPQwYmoc0aHzb7Bys
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:38713/?token=C5oIrpHlr3rlY1vUX1qacstTMvsIDsthV6tbmHFM-10
+EXIT=0

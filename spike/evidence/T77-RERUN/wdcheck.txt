@@ -1,0 +1,8 @@
+== engine dir now ==
+238bb8949f003a49== stdout tail (run-as) ==
+tail: /data/user/0/com.dsh.shell/files/engine-stdout.log: No such file or directory
+== watchdog/restart lines ==
+== EngineService last 5 ==
+== process alive ==
+u0_a302       7459  1254 33266620 320880 0                  0 S com.dsh.shell
+EXIT=0

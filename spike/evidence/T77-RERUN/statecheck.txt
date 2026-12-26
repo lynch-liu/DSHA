@@ -1,0 +1,49 @@
+== profile dir ==
+total 80
+drwx------ 2 u0_a302 u0_a302 4096 2026-12-26 09:25 .
+drwx------ 3 u0_a302 u0_a302 4096 2026-12-24 13:26 ..
+-rw------- 1 u0_a302 u0_a302 3931 2026-12-26 09:25 cordis.patch.yml
+-rw------- 1 u0_a302 u0_a302 3767 2026-12-25 21:39 cordis.patch.yml.bak
+-rw------- 1 u0_a302 u0_a302 3767 2026-12-26 08:34 cordis.patch.yml.t73bak
+-rw------- 1 u0_a302 u0_a302 3581 2026-12-26 08:44 cordis.patch.yml.t73bak2
+-rw------- 1 u0_a302 u0_a302  223 2026-12-26 09:25 cordis.yml
+lrwxrwxrwx 1 u0_a302 u0_a302   74 2026-12-26 09:25 node_modules -> /data/user/0/com.dsh.shell/files/engine-238bb8949f003a49/node_modules
+-rw------- 1 u0_a302 u0_a302  263 2026-12-24 20:40 package.json
+-rw------- 1 u0_a302 u0_a302   61 2026-12-24 20:55 pnpm-workspace.yaml
+== engine dir persistence ==
+3
+== engine-level cordis ==
+3
+== files tree top ==
+a528a840ba2df523
+ck.txt
+dsh-home
+engine
+engine-01c1a6277074d687
+engine-1cae666db2211afb
+engine-1ccd011bacca8f1e
+engine-238bb8949f003a49
+engine-3030474175ca8caf
+engine-322804f268fd773a
+engine-4e4991f792f16bf6
+engine-51b747de106ad463
+engine-53e8573a82035acc
+engine-588d33b72d83d83f
+engine-5a31f29e257466c4
+engine-650edc6614140fe7
+engine-68057dc908a43468
+engine-70ed07beb9e3e384
+engine-747d58354fb7fada
+engine-851f4d5b3581afb0
+engine-89068c44492c4857
+engine-8c1b8e8177811687
+engine-8f4c636174878331
+engine-a528a840ba2df523
+engine-b9780f7b2f7c8bf3
+engine-c2766b379b0c9279
+engine-ca423c6eb96850fc
+engine-current
+engine-f278621271898ea8
+engine-fc4784935cf951fb
+tmp
+EXIT=0

@@ -1,0 +1,25 @@
+12-26 09:17:42.175  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:run-as com.dsh.shell sh -c '
+12-26 09:17:42.175  5177  5177 I adbd    : ls -d engine-01c1a627* 2>/dev/null
+12-26 09:17:42.175  5177  5177 I adbd    : cat engine-current 2>/dev/null; echo
+12-26 09:17:42.175  5177  5177 I adbd    : grep -c T73-FIX engine-01c1a6277074d687/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js 2>/dev/null
+12-26 09:17:42.175  5177  5177 I adbd    : grep -o '\''http://127.0.0.1:[0-9]*/?token=[^ ]*'\'' dsh-home/engine-stdout.log | tail -1
+12-26 09:17:42.202  2687 13375 W System.err: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
+12-26 09:17:42.202  2687 13375 W System.err: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
+12-26 09:17:42.202  2687 13375 W System.err: 	at com.android.server.net.comm.DataNwCheck.lambda$getTcpHandshakeDelay$0(DataNwCheck.java:92)
+12-26 09:17:47.235  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:run-as com.dsh.shell sh -c 'cd files/dsh-home
+12-26 09:17:47.235  5177  5177 I adbd    : URL=$(grep -o '\''http://127.0.0.1:[0-9]*/?token=[^ ]*'\'' engine-stdout.log | tail -1)
+12-26 09:17:47.235  5177  5177 I adbd    : grep -c EACCES engine-stdout.log''
+12-26 09:17:47.557  3083  3083 W libuv-worker: type=1400 audit(0.0:17582): avc: denied { link } for name="session.v4.jsonl.zstd.290790b27f70.tmp" dev="dm-45" ino=14032991 scontext=u:r:untrusted_app:s0:c46,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c46,c257,c512,c768 tclass=file permissive=0 app=com.dsh.shell
+12-26 09:17:48.077  3083  3083 W libuv-worker: type=1400 audit(0.0:17583): avc: denied { link } for name="session.v4.jsonl.zstd.337857a34215.tmp" dev="dm-45" ino=14032311 scontext=u:r:untrusted_app:s0:c46,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c46,c257,c512,c768 tclass=file permissive=0 app=com.dsh.shell
+12-26 09:17:48.117  3083  3083 W libuv-worker: type=1400 audit(0.0:17584): avc: denied { link } for name="session.v4.jsonl.zstd.182e520737a0.tmp" dev="dm-45" ino=14032311 scontext=u:r:untrusted_app:s0:c46,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c46,c257,c512,c768 tclass=file permissive=0 app=com.dsh.shell
+12-26 09:17:52.084  2687 13414 W System.err: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
+12-26 09:17:52.084  2687 13414 W System.err: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
+12-26 09:17:52.084  2687 13414 W System.err: 	at com.android.server.net.comm.DataNwCheck.lambda$getTcpHandshakeDelay$0(DataNwCheck.java:92)
+12-26 09:18:11.579  3083  3341 W EngineService: watchdog probe :37933 FAILED: java.net.SocketException: Socket is closed
+12-26 09:18:11.580  3083  3341 W EngineService: watchdog: probe failed :37933 — confirming in 5000ms
+12-26 09:18:16.600  3083  3341 W EngineService: watchdog probe :37933 FAILED: java.net.SocketException: Socket is closed
+12-26 09:18:16.601  3083  3341 E EngineService: watchdog: engine dead on :37933 — process-level restart
+12-26 09:18:16.638  3641  3775 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.dsh.shell
+12-26 09:18:20.633  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:run-as com.dsh.shell sh /data/local/tmp/debug-connect.sh ; echo EXIT=$?'
+12-26 09:18:30.365  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:run-as com.dsh.shell sh /data/local/tmp/restart-check.sh ; echo EXIT=$?'
+12-26 09:18:44.961  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:run-as com.dsh.shell sh /data/local/tmp/sec.sh ; echo EXIT=$?'

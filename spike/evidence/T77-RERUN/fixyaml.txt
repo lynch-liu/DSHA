@@ -1,0 +1,13 @@
+APP-OK
+ENG-OK
+== app tail ==
+  config:
+    provider: deepseek-official
+    model: fake-deepseek
+== app grep ==
+3
+3
+== eng grep ==
+3
+3
+EXIT=0

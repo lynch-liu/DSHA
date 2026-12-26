@@ -1,0 +1,15 @@
+engine-current=03b0b3012e9bc7ff
+CORDIS-SYNC-OK
+PLUGIN-OK
+== verify app ==
+0
+2
+== verify eng ==
+0
+2
+== stdout tail ==
+dsh web: http://127.0.0.1:42963/?token=wz9HwPavdvyYTXN_hmSfTg-rYVlPsdDmwHi7U5nWfaI
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-03b0b3012e9bc7ff/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:41267/?token=SVy5ccsvewLyT0AfI_DFVXiNlUWHUlpecGjcv_SsA9s
+EXIT=0

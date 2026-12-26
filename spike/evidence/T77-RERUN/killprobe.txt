@@ -1,0 +1,26 @@
+== lmk/ActivityManager kills ==
+12-26 09:21:09.260  1254  1254 I Zygote  : Process 3835 exited due to signal 9 (Killed)
+12-26 09:21:09.262  2687  2849 I libprocessgroup: Successfully killed process cgroup uid 10168 pid 3835 in 0ms
+12-26 09:21:17.408  2687  2847 I ActivityManager: Force stopping com.dsh.shell appid=10302 user=-1: installPackageLI
+12-26 09:21:17.499  2687  2847 I ActivityManager: Killing 3931:com.dsh.shell/u0a302 (adj 0): stop com.dsh.shell due to installPackageLI
+12-26 09:21:17.507  2687  2847 I ActivityManager: Killing 4087:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a302i52 (adj 0): isolated not needed
+12-26 09:21:17.525  2687  2849 I libprocessgroup: Successfully killed process cgroup uid 10302 pid 3931 in 21ms
+12-26 09:21:17.649  2687  2884 I ActivityManager: Force stopping com.dsh.shell appid=10302 user=0: pkg removed
+12-26 09:21:17.807  1254  1254 I Zygote  : Process 3931 exited due to signal 9 (Killed)
+12-26 09:21:17.811  2687  2849 I libprocessgroup: Successfully killed process cgroup uid 99052 pid 4087 in 0ms
+12-26 09:21:18.032  2687  4220 V ActivityManager: Got obituary of 3931:com.dsh.shell
+12-26 09:21:18.033  2687  6298 I ActivityManager: Force stopping com.dsh.shell appid=10302 user=0: from pid 4726
+12-26 09:21:18.041  2687  2884 I ActivityManager: Force stopping com.dsh.shell appid=10302 user=0: pkg removed
+12-26 09:21:18.100  2687  2848 I ActivityManager: Start proc 4752:com.dsh.shell/u0a302 for service {com.dsh.shell/com.dsh.shell.DshNotificationListener}
+12-26 09:21:18.607  2687  2848 I ActivityManager: Start proc 4928:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i53 for  {com.dsh.shell/org.chromium.content.app.SandboxedProcessService0:0}
+== EngineService all (last 20) ==
+12-26 09:19:15.940  3931  4219 I EngineService: engine dir=/data/data/com.dsh.shell/files/engine-ca423c6eb96850fc
+12-26 09:19:18.873  3931  4231 I EngineService: engine listening http://127.0.0.1:43129 entryUrl=http://127.0.0.1:43129/?token=ucajoAARjtI9llDYjMKfNhHmxeGmgLm6LyFc9Ms3QWs
+12-26 09:20:18.895  3931  4263 W EngineService: watchdog probe :43129 FAILED: java.net.SocketException: Socket is closed
+12-26 09:20:18.896  3931  4263 W EngineService: watchdog: probe failed :43129 — confirming in 5000ms
+12-26 09:20:23.910  3931  4263 W EngineService: watchdog probe :43129 FAILED: java.net.SocketException: Socket is closed
+12-26 09:20:23.911  3931  4263 E EngineService: watchdog: engine dead on :43129 — process-level restart
+12-26 09:21:25.384  4752  5021 I EngineService: engine dir=/data/data/com.dsh.shell/files/engine-c2766b379b0c9279
+12-26 09:21:28.347  4752  5044 I EngineService: engine listening http://127.0.0.1:38269 entryUrl=http://127.0.0.1:38269/?token=xMel_Xvj5bcvgm02dH-RmOIPtIIPQwYmoc0aHzb7Bys
+== current engine dir ==
+EXIT=1

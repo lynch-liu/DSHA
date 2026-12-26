@@ -1,0 +1,2 @@
+
+--- raw error above shows provider accessible; query syntax fix ---

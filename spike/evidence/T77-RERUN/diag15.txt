@@ -1,0 +1,9 @@
+Starting: Intent { cmp=com.dsh.shell/.MainActivity }
+=== KILLS ===
+12-26 09:55:15.365  2687  3796 D DisplayManagerService: Display listener for pid 14102 died.
+12-26 09:55:15.371  2687 17001 I ActivityManager: Process com.dsh.shell (pid 14102) has died: fg  TOP 
+12-26 09:55:15.371  2687 17001 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1175 com.android.server.am.OplusExtraActivityManagerService.setKeyLockModeNormal:51 com.android.server.am.ActivityManagerServiceExtImpl.setKeyLockModeNormal:851 com.android.server.am.ActivityManagerService.appDiedLocked:3389 com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied:1531 
+12-26 09:55:15.373  2687 17001 I ActivityManager: Killing 14137:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a302i71 (adj 0): isolated not needed
+12-26 09:55:15.375  2687 17001 W ActivityTaskManager: Force removing ActivityRecord{8982bac u0 com.dsh.shell/.MainActivity t487}: app died, no saved state
+12-26 09:55:15.376  6173  6206 V DeepThinker: ProcessManager: onProcessDied pid:14102, uid:10302
+12-26 09:55:15.402  6173  6206 V DeepThinker: ProcessManager: onProcessDied pid:14137, uid:10302

@@ -1,0 +1,15 @@
+== enabled_accessibility_services ==
+null
+== accessibility_enabled ==
+0
+== dsh in dumpsys ==
+[com.google.android.googlequicksearchbox][moe.shizuku.privileged.api][com.tencent.android.qqdownloader][com.tencent.android.qqdownloader][com.tencent.mm][com.google.android.inputmethod.latin][com.android.traceur][com.google.android.googlequicksearchbox][com.dsh.shell][com.tencent.mm]}]
+== accessibility services list ==
+     attributes:{id=0, touchExplorationEnabled=false, serviceHandlesDoubleTap=false, requestMultiFingerGestures=false, requestTwoFingerPassthrough=false, sendMotionEventsEnabledfalse, displayMagnificationEnabled=false, autoclickEnabled=false, nonInteractiveUiTimeout=0, interactiveUiTimeout=0, installedServiceCount=7, magnificationMode=1, magnificationCapabilities=3}
+     shortcut key:{com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService}
+     Bound services:{}
+     Enabled services:{}
+     Binding services:{}
+     Crashed services:{}
+[com.qti.snapdragon.qdcm_ff, com.oplus.wifibackuprestore, com.oplus.engineermode, com.oplus.wirelesssettings, com.oplus.exsystemservice, com.oplus.logkit, com.oplus.postmanservice, com.oplus.appplatform, com.wapi.wapicertmanage, com.android.settings, com.oplus.subsys, android, com.oplus.powermonitor, com.oplus.crashbox, vendor.qti.qesdk.sysservice, com.oplus.battery, com.oplus.atlas, com.heytap.mcs, com.oplus.lfeh, com.oplus.notificationmanager, com.android.dynsystem, com.oplus.qualityprotect, com.oplus.engineernetwork, com.oplus.engineercamera, com.oplus.audio.effectcenter, com.oplus.healthservice, com.android.location.fused, com.oplus.athena, oplus, com.oplus.trafficmonitor, com.android.keychain, com.oplus.safecenter, com.android.wallpaperbackup, com.oplus.sau, com.android.localtransport, com.qualcomm.qti.qdma, com.android.providers.settings, com.oplus.securitypermission, com.android.inputdevices, com.oneplus.camera.service, com.android.server.telecom, com.oplus.stdid][com.android.systemui][com.oplus.exserviceui][com.android.launcher][com.google.android.gms, com.google.android.gsf][com.google.android.ext.services][com.qti.snapdragon.qdcm_ff, com.oplus.wifibackuprestore, com.oplus.engineermode, com.oplus.wirelesssettings, com.oplus.exsystemservice, com.oplus.logkit, com.oplus.postmanservice, com.oplus.appplatform, com.wapi.wapicertmanage, com.android.settings, com.oplus.subsys, android, com.oplus.powermonitor, com.oplus.crashbox, vendor.qti.qesdk.sysservice, com.oplus.battery, com.oplus.atlas, com.heytap.mcs, com.oplus.lfeh, com.oplus.notificationmanager, com.android.dynsystem, com.oplus.qualityprotect, com.oplus.engineernetwork, com.oplus.engineercamera, com.oplus.audio.effectcenter, com.oplus.healthservice, com.android.location.fused, com.oplus.athena, oplus, com.oplus.trafficmonitor, com.android.keychain, com.oplus.safecenter, com.android.wallpaperbackup, com.oplus.sau, com.android.localtransport, com.qualcomm.qti.qdma, com.android.providers.settings, com.oplus.securitypermission, com.android.inputdevices, com.oneplus.camera.service, com.android.server.telecom, com.oplus.stdid]
+EXIT=0

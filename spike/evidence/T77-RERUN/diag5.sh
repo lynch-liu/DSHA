@@ -1,0 +1,2 @@
+echo === TAIL 30 ===; run-as com.dsh.shell sh -c 'tail -30 /data/user/0/com.dsh.shell/files/dsh-home/engine-stdout.log'
+echo === ERR LINES ===; run-as com.dsh.shell sh -c 'grep -nE "Error|error|failed|Failed|throw|Exception" /data/user/0/com.dsh.shell/files/dsh-home/engine-stdout.log | tail -15'

@@ -1,0 +1,27 @@
+== engine-stdout tail (current engine c2766b37) ==
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:37933/?token=CO6-kyOJVMxpu9fVOPkHHuo-8xvlgavaWJOoXHAGatU
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-ca423c6eb96850fc/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:43129/?token=ucajoAARjtI9llDYjMKfNhHmxeGmgLm6LyFc9Ms3QWs
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-c2766b379b0c9279/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:38269/?token=xMel_Xvj5bcvgm02dH-RmOIPtIIPQwYmoc0aHzb7Bys
+== any node/exception lines (last 10) ==
+SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+== process 3931 death ==
+12-26 09:21:17.499  2687  2847 I ActivityManager: Killing 3931:com.dsh.shell/u0a302 (adj 0): stop com.dsh.shell due to installPackageLI
+12-26 09:21:17.509  6173  6206 V DeepThinker: ProcessManager: onProcessDied pid:3931, uid:10302
+12-26 09:21:17.525  2687  2849 I libprocessgroup: Successfully killed process cgroup uid 10302 pid 3931 in 21ms
+12-26 09:21:17.775  2687  6298 D DisplayManagerService: Display listener for pid 3931 died.
+12-26 09:21:17.807  1254  1254 I Zygote  : Process 3931 exited due to signal 9 (Killed)
+EXIT=0

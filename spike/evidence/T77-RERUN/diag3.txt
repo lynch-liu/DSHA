@@ -1,0 +1,19 @@
+=== ENGINE FILES ===
+total 40
+drwx------ 5 u0_a302 u0_a302 4096 2026-12-26 09:49 .
+drwx------ 9 u0_a302 u0_a302 4096 2026-12-26 09:49 ..
+drwx------ 3 u0_a302 u0_a302 4096 2026-12-26 09:49 bundles
+drwx------ 3 u0_a302 u0_a302 4096 2026-12-26 09:49 dsh-home
+drwx------ 4 u0_a302 u0_a302 4096 2026-12-26 09:49 dsh-home-probe
+=== DSHHOME ===
+total 24
+drwx------ 3 u0_a302 u0_a302 4096 2026-12-26 09:49 .
+drwx------ 5 u0_a302 u0_a302 4096 2026-12-26 09:49 ..
+drwx------ 3 u0_a302 u0_a302 4096 2026-12-26 09:49 profiles
+=== STDERR SEARCH ===
+/data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/http-errors
+/data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/@deepseek-ai/dsh-error
+/data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/openai/error.js
+/data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/openai/error.mjs
+/data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/files/dsh-home-probe/engine-probe-t72.log
+/data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/files/dsh-home-probe/engine-probe.log

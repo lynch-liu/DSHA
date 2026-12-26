@@ -1,0 +1,19 @@
+== last-failure ==
+cat: engine-last-failure.txt: No such file or directory
+== dsh web lines (last 6) ==
+2518:dsh web: http://127.0.0.1:37791/?token=p1yL-4kSXHX4o5sVXFS1TydWQkdJ6VofY6zgzEXu7p8
+2521:dsh web: http://127.0.0.1:42729/?token=vV9eLpOpG7gyMXngE80ysJbmGuLMXCDsGhXyhGrcA_c
+2599:dsh web: http://127.0.0.1:43407/?token=Yl-96OSxNS5gOOpiiFEtzA3VfPwG5ADYNplKgxWv_OU
+2613:dsh web: http://127.0.0.1:42165/?token=SAzhjf76QVNhcLXI3A9j3L4j1-VipA7ieohqHL0FtbI
+2616:dsh web: http://127.0.0.1:43055/?token=mPoMPIh8w5qR40kGy8WaRiXkgyXXja0aB5r9gX2pj7I
+2619:dsh web: http://127.0.0.1:37933/?token=CO6-kyOJVMxpu9fVOPkHHuo-8xvlgavaWJOoXHAGatU
+== restart/watchdog lines (last 6) ==
+240:[probe-entry 2026-12-24T12:57:43.705Z +0.0s] boot cwd=/data/data/com.dsh.shell/files/engine-89068c44492c4857 home=/data/user/0/com.dsh.shell/files/dsh-home platform=android arch=arm64 node=v24.22.3 execPath=/system/bin/app_process64 pid=3085
+243:[probe-entry 2026-12-24T12:57:46.477Z +2.8s] runCli resolved (main CLI promise settled) exitCode=undefined undefined
+247:[probe-entry 2026-12-24T12:58:48.096Z +0.0s] boot cwd=/data/data/com.dsh.shell/files/engine-89068c44492c4857 home=/data/user/0/com.dsh.shell/files/dsh-home platform=android arch=arm64 node=v24.22.3 execPath=/system/bin/app_process64 pid=3575
+250:[probe-entry 2026-12-24T12:58:50.905Z +2.8s] runCli resolved (main CLI promise settled) exitCode=undefined undefined
+252:[probe-entry 2026-12-25T11:42:29.971Z +0.0s] boot cwd=/data/data/com.dsh.shell/files/engine-89068c44492c4857 home=/data/user/0/com.dsh.shell/files/dsh-home platform=android arch=arm64 node=v24.22.3 execPath=/system/bin/app_process64 pid=23701
+255:[probe-entry 2026-12-25T11:42:35.047Z +5.1s] runCli resolved (main CLI promise settled) exitCode=undefined undefined
+== ARGV count ==
+157
+EXIT=0

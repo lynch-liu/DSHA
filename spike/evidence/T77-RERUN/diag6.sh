@@ -1,0 +1,3 @@
+echo === NEW ENGINE PKG ===; run-as com.dsh.shell sh -c 'ls /data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/@dsh-android/'
+echo === PROFILE NM ===; run-as com.dsh.shell sh -c 'ls -la /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/node_modules/ 2>&1; ls -la /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/node_modules/@dsh-android/ 2>&1'
+echo === ERR AFTER 2600 ===; run-as com.dsh.shell sh -c 'sed -n "2595,2640p" /data/user/0/com.dsh.shell/files/dsh-home/engine-stdout.log'

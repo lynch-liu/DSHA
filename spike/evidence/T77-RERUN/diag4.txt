@@ -1,0 +1,10 @@
+=== FIND STDOUT ===
+/data/user/0/com.dsh.shell/files/dsh-home/engine-stdout.log
+=== TOP FILES ===
+total 276
+drwxrwx--x 32 u0_a302 u0_a302 4096 2026-12-26 09:51 .
+drwx------  9 u0_a302 u0_a302 4096 2026-12-24 13:26 ..
+drwxrwxrwx  3 u0_a302 u0_a302 4096 2026-12-26 09:13 a528a840ba2df523
+-rw-rw-rw-  1 u0_a302 u0_a302  285 2026-12-25 21:42 ck.txt
+drwx------  8 u0_a302 u0_a302 4096 2026-12-26 09:51 dsh-home
+drwxrwxrwx  2 u0_a302 u0_a302 4096 2026-12-26 09:01 tmp

@@ -1,0 +1,45 @@
+Starting: Intent { cmp=com.dsh.shell/.MainActivity }
+--- t=5s pid=
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+--- t=10s pid=
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+--- t=15s pid=
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+--- t=20s pid=
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+--- t=25s pid=
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+--- t=30s pid=
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+=== LOGCAT ===
+12-26 09:52:44.472  2687 17001 D Theia.NoFocusWindow: FocusWindowErrorScene cancelCheckFreezeScreen
+12-26 09:52:44.484  2687  4469 D OplusAppListInterceptManager: shouldFilterTask::packageName = com.dsh.shell
+12-26 09:52:44.490  2687 15825 D OplusAppListInterceptManager: shouldFilterTask::packageName = com.dsh.shell
+12-26 09:52:44.512  2687 17001 D InputMethodManagerService: isSecurity= false (  enable=false needShow=false inBlackList=false isExist=true )
+12-26 09:52:49.461  4221  5603 D AppSwitchObserverHelper: packageName: com.android.launcher,com.dsh.shell
+12-26 09:52:49.500  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; CpuFgTime = 0 ms; CpuBgTime = 0 ms.
+12-26 09:52:49.500  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; CpuKernelFgTime = 0 ms; CpuKernelBgTime = 0 ms.
+12-26 09:52:49.500  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; CpuUserFgTime = 0 ms ; CpuUserBgTime = 0 ms.
+12-26 09:52:49.500  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; CpuFgPower = 0.0 mAh.; CpuBgPower = 0.0 mAh.
+12-26 09:52:49.500  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; AlarmFgWakeupCount = 0; AlarmBgWakeupCount = 0
+12-26 09:52:49.500  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; JobFgCount = 0; JobBgCount = 0; JobFgTime = 0; JobBgTime = 0
+12-26 09:52:49.500  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; SyncFgCount = 0; SyncBgCount = 0; SyncFgTime = 0; SyncBgTime = 0
+12-26 09:52:49.500  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; WakeLockFgTime = 0 ms; WakeLockFgPower = 0.0 mAh.; WakeLockBgTime = 0 ms; WakeLockBgPower = 0.0 mAh.
+12-26 09:52:49.500  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; ScreenFgTime = 2619048 ms; ScreenFgPower = 50.19842 mAh.
+12-26 09:52:49.500  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; FgWifiRxBytes = 18382 Bytes; BgWifiRxBytes = 26462 Bytes; FgWifiTxBytes = 7469 Bytes; BgWifiTxBytes = 10567 Bytes; FgWifiRxPackets = 50 ; BgWifiRxPackets = 64 ; FgWifiTxPackets = 39 ; BgWifiTxPackets = 60 ; FgWiFiScanTimeMs = 0 ; BgWiFiScanTimeMs = 0 ; FgWiFiBatchScanTimeMs = 0 ; BgWiFiBatchScanTimeMs = 0 
+12-26 09:52:49.500  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; FgWifiRxPacketsPower = 0.0032986111473292112 mAh; BgWifiRxPacketsPower = 0.00422222213819623 mAh; FgWifiTxPacketsPower = 0.002572916680946946 mAh; BgWifiTxPacketsPower = 0.003958333283662796 mAh; FgWifiScanPower = 0.0 mAh; BgWifiScanPower = 0.0 mAh; FgWifiBatchScanPower = 0.0 mAh; BgWifiBatchScanPower = 0.0 mAh; FgWiFiTotalPower = 0.005871527828276157 mAh; BgWiFiTotalPower = 0.008180555421859026 mAh.
+12-26 09:52:49.500  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; FgGpsTime = 0 ms; BgGpsTime = 0 ms.
+12-26 09:52:49.500  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; FgGpsPower = 0.0 mAh; BgGpsPower = 0.0 mAh.
+12-26 09:52:49.500  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; FgSensorTime = 0 ms; BgSensorTime = 0 ms.
+12-26 09:52:49.501  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; FgSensorPower = 0.0 mAh; BgSensorPower = 0.0 mAh.
+12-26 09:52:49.501  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; FgCameraTime = 0 ms; BgCameraTime = 0 ms
+12-26 09:52:49.501  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; FgCameraPower = 0.0 mAh; BgCameraPower = 0.0 mAh
+12-26 09:52:49.501  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; FgFlashLightTime = 0 ms; BgFlashLightTime = 0 ms
+12-26 09:52:49.501  4221  5603 E Battery : AppStats: Uid = 10302; pkgName = com.dsh.shell; FgFlashLightPower = 0.0 mAh; BgFlashLightPower = 0.0 mAh
+12-26 09:53:09.889  1541  1541 I OplusPerfParmCount: The num of frame in last 63933 ms is: 140, jank frame is 20, DisplayHAL is 2, SurfaceFlingerCpuDeadlineMissed is 4, SurfaceFlingerGpuDeadlineMissed is 0, AppDeadlineMissed is 0, PredictionError is 8, SurfaceFlingerScheduling is 6, BufferStuffing is 0, Unknown is 0, SurfaceFlingerStuffing is 0

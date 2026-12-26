@@ -1,0 +1,19 @@
+=== MANUAL ENGINE RUN ===
+node-runner: entering node::Start argc=9
+ARGV ["/data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/runtime/arm64-v8a/node-runner","/data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[logshim prio=6 tag=nodejs] file:///data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:3083
+		if (template === void 0) throw new Error(`${binName}: profile ${JSON.stringify(name)} does not exist; create it with 'dsh plugin --profile ${name} add <package>'`);
+		                               ^
+
+Error: dsh: profile "dsh-mobile" does not exist; create it with 'dsh plugin --profile dsh-mobile add <package>'
+    at loadProfile (file:///data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:3083:34)
+    at prepareProfile (file:///data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/@deepseek-ai/dsh/lib/profile-boot-Dpu3FVYA.js:219:18)
+    at composeProfile (file:///data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/@deepseek-ai/dsh/lib/profile-boot-Dpu3FVYA.js:238:46)
+    at runProfile (file:///data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/@deepseek-ai/dsh/lib/profile-boot-Dpu3FVYA.js:285:26)
+    at async Module.runCli (file:///data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/@deepseek-ai/dsh/lib/bin-BZbjGkn1.js:212:5)
+    at async runCli (file:///data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/@deepseek-ai/dsh/lib/bin.js:21:2)
+    at async file:///data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs:10:1
+
+[logshim prio=6 tag=nodejs] 
+Node.js v24.22.3
+

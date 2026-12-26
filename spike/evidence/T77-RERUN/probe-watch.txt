@@ -1,0 +1,9 @@
+12-26 09:22:21.632  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:am start-service -n com.dsh.shell/.EngineService --ez debug_kill_engine true'
+12-26 09:22:21.712  2687  2714 W ActivityManager: Permission Denial: Accessing service com.dsh.shell/.EngineService from pid=5286, uid=2000 that is not exported from uid 10302
+12-26 09:22:28.368  4752  5133 W EngineService: watchdog probe :38269 FAILED: java.net.SocketException: Socket is closed
+12-26 09:22:28.368  4752  5133 W EngineService: watchdog: probe failed :38269 — confirming in 5000ms
+12-26 09:22:33.390  4752  5133 W EngineService: watchdog probe :38269 FAILED: java.net.SocketException: Socket is closed
+12-26 09:22:33.391  4752  5133 E EngineService: watchdog: engine dead on :38269 — process-level restart
+current PORT=38269
+HTTP/1.1 401 Unauthorized
+EXIT=0

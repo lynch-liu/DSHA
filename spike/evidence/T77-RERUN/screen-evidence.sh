@@ -1,0 +1,1 @@
+run-as com.dsh.shell sh -c 'grep -E "screen_read|screen_tap|capability/invoke" files/dsh-home/engine-stdout.log | tail -8'

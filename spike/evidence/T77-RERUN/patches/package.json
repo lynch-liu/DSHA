@@ -1,0 +1,5 @@
+{
+  "name": "@dsh-android/plugin-auto-approval",
+  "main": "index.js",
+  "type": "module"
+}

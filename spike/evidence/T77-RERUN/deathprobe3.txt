@@ -1,0 +1,10 @@
+== lmk/lowmemory ==
+== pid 6899 death lines ==
+12-26 09:27:17.741  2687  2849 I libprocessgroup: Successfully killed process cgroup uid 10302 pid 6899 in 0ms
+12-26 09:27:17.745  2687 18031 I ActivityManager: Process com.dsh.shell (pid 6899) has died: vis FGS 
+12-26 09:27:17.748  2687  5389 D DisplayManagerService: Display listener for pid 6899 died.
+12-26 09:27:17.750  1254  1254 I Zygote  : Process 6899 exited cleanly (1)
+12-26 09:27:17.766  6173 13434 V DeepThinker: ProcessManager: onProcessDied pid:6899, uid:10302
+== am_anr / FATAL ==
+12-26 09:27:08.175  6752  6752 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+EXIT=0

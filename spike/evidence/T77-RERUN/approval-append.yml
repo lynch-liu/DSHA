@@ -1,0 +1,10 @@
+
+# t77 rerun: headless auto-approval answerer (approval/request -> allowed-once)
+- insert:
+    - id: auto-approval
+      name: '@dsh-android/plugin-auto-approval'
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: deepseek-official
+    model: fake-deepseek

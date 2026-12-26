@@ -1,0 +1,6 @@
+4250 files/dsh-home/profiles/dsh-mobile/cordis.patch.yml
+0
+Starting: Intent { cmp=com.dsh.shell/.MainActivity }
+28
+tail: files/engine-stdout.log: No such file or directory
+tail: files/engine-stdout.log: No such file or directory

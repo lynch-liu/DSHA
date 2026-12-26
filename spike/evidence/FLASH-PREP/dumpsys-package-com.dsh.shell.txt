@@ -1,0 +1,196 @@
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        7bfe4e0 com.dsh.shell/.MainActivity filter 9b0e399
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Service Resolver Table:
+  Non-Data Actions:
+      android.service.notification.NotificationListenerService:
+        6ffb65e com.dsh.shell/.DshNotificationListener filter f257a3f permission android.permission.BIND_NOTIFICATION_LISTENER_SERVICE
+          Action: "android.service.notification.NotificationListenerService"
+      android.accessibilityservice.AccessibilityService:
+        9ee6f0c com.dsh.shell/.DshAccessibilityService filter fa32055 permission android.permission.BIND_ACCESSIBILITY_SERVICE
+          Action: "android.accessibilityservice.AccessibilityService"
+
+Domain verification status:
+
+Key Set Manager:
+  [com.dsh.shell]
+      Signing KeySets: 102
+
+Packages:
+  Package [com.dsh.shell] (2949c14):
+    userId=10302
+    pkg=Package{30cda6a com.dsh.shell}
+    codePath=/data/app/~~V0pB94zw3XhWotiqBl-Rgw==/com.dsh.shell-SvUAeILtR0yCtc8pm2paNw==
+    resourcePath=/data/app/~~V0pB94zw3XhWotiqBl-Rgw==/com.dsh.shell-SvUAeILtR0yCtc8pm2paNw==
+    legacyNativeLibraryDir=/data/app/~~V0pB94zw3XhWotiqBl-Rgw==/com.dsh.shell-SvUAeILtR0yCtc8pm2paNw==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1 minSdk=31 targetSdk=36
+    minExtensionVersions=[]
+    versionName=0.1.0-dev
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=3
+    applicationInfo=PackageImpl{30cda6a com.dsh.shell}
+    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    queriesPackages=[]
+    dataDir=/data/user/0/com.dsh.shell
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    timeStamp=2026-12-25 20:50:39
+    firstInstallTime=2026-12-24 13:26:30
+    lastUpdateTime=2026-12-25 20:50:41
+    installerPackageName=pc
+    signatures=PackageSignatures{c4cbcbd version:3, signatures:[78b7189f], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    requested permissions:
+      android.permission.INTERNET
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.FOREGROUND_SERVICE
+      android.permission.FOREGROUND_SERVICE_SPECIAL_USE
+      android.permission.POST_NOTIFICATIONS
+      android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+      android.permission.ACCESS_NOTIFICATION_POLICY
+      android.permission.WRITE_SETTINGS
+      android.permission.ACCESS_FINE_LOCATION
+      android.permission.ACCESS_BACKGROUND_LOCATION
+      android.permission.BLUETOOTH_SCAN
+      android.permission.BLUETOOTH_CONNECT
+      android.permission.READ_CONTACTS
+      android.permission.BIND_NOTIFICATION_LISTENER_SERVICE
+      android.permission.ACCESS_COARSE_LOCATION
+    install permissions:
+      android.permission.ACCESS_NOTIFICATION_POLICY: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true
+      android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+    User 0: ceDataInode=14027816 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 ofs=0 pdm=false instant=false virtual=false
+      overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+        /data/resource-cache/com.android.systemui-neutral-MJ4v.frro
+        /data/resource-cache/com.android.systemui-accent-OuEA.frro
+      legacy overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      gids=[3003]
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.BLUETOOTH_CONNECT: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_CONTACTS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_BACKGROUND_LOCATION: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.BLUETOOTH_SCAN: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Queries:
+  system apps queryable: false
+  queries via package name:
+  queries via intent:
+    com.oneplus.opshelf:
+      com.dsh.shell
+    com.oneplus.account:
+      com.dsh.shell
+    com.netease.uuremote:
+      com.dsh.shell
+    com.xingin.xhs:
+      com.dsh.shell
+    com.tencent.mm:
+      com.dsh.shell
+    com.taobao.taobao:
+      com.dsh.shell
+    com.instagram.android:
+      com.dsh.shell
+  queryable via interaction:
+    User 0:
+      [com.qti.snapdragon.qdcm_ff,com.oplus.wifibackuprestore,com.oplus.engineermode,com.oplus.wirelesssettings,com.oplus.exsystemservice,com.oplus.logkit,com.oplus.postmanservice,com.oplus.appplatform,com.wapi.wapicertmanage,com.android.settings,com.oplus.subsys,android,com.oplus.powermonitor,com.oplus.crashbox,vendor.qti.qesdk.sysservice,com.oplus.battery,com.oplus.atlas,com.heytap.mcs,com.oplus.lfeh,com.oplus.notificationmanager,com.android.dynsystem,com.oplus.qualityprotect,com.oplus.engineernetwork,com.oplus.engineercamera,com.oplus.audio.effectcenter,com.oplus.healthservice,com.android.location.fused,com.oplus.athena,oplus,com.oplus.trafficmonitor,com.android.keychain,com.oplus.safecenter,com.android.wallpaperbackup,com.oplus.sau,com.android.localtransport,com.qualcomm.qti.qdma,com.android.providers.settings,com.oplus.securitypermission,com.android.inputdevices,com.oneplus.camera.service,com.android.server.telecom,com.oplus.stdid]:
+        com.dsh.shell
+      [com.android.providers.userdictionary,com.android.calllogbackup,com.android.providers.contacts,com.android.providers.blockednumber]:
+        com.dsh.shell
+      [com.google.android.gms,com.google.android.gsf]:
+        com.dsh.shell
+      com.google.android.inputmethod.latin:
+        com.dsh.shell
+      com.google.android.permissioncontroller:
+        com.dsh.shell
+      com.dsh.shell:
+        [com.qti.snapdragon.qdcm_ff,com.oplus.wifibackuprestore,com.oplus.engineermode,com.oplus.wirelesssettings,com.oplus.exsystemservice,com.oplus.logkit,com.oplus.postmanservice,com.oplus.appplatform,com.wapi.wapicertmanage,com.android.settings,com.oplus.subsys,android,com.oplus.powermonitor,com.oplus.crashbox,vendor.qti.qesdk.sysservice,com.oplus.battery,com.oplus.atlas,com.heytap.mcs,com.oplus.lfeh,com.oplus.notificationmanager,com.android.dynsystem,com.oplus.qualityprotect,com.oplus.engineernetwork,com.oplus.engineercamera,com.oplus.audio.effectcenter,com.oplus.healthservice,com.android.location.fused,com.oplus.athena,oplus,com.oplus.trafficmonitor,com.android.keychain,com.oplus.safecenter,com.android.wallpaperbackup,com.oplus.sau,com.android.localtransport,com.qualcomm.qti.qdma,com.android.providers.settings,com.oplus.securitypermission,com.android.inputdevices,com.oneplus.camera.service,com.android.server.telecom,com.oplus.stdid]
+        com.google.android.webview
+  queryable via uses-library:
+
+Package Changes:
+  Sequence number=9
+  User 0:
+    seq=3, package=com.google.android.gms
+    seq=4, package=moe.shizuku.privileged.api
+    seq=6, package=com.google.android.ext.services
+    seq=8, package=com.android.vending
+
+
+Dexopt state:
+  [com.dsh.shell]
+    path: /data/app/~~V0pB94zw3XhWotiqBl-Rgw==/com.dsh.shell-SvUAeILtR0yCtc8pm2paNw==/base.apk
+      arm64: [status=verify] [reason=post-boot]
+
+
+Compiler stats:
+  [com.dsh.shell]
+     base.apk - 1380
+
+APEX session state:
+
+Active APEX packages:
+
+
+Inactive APEX packages:
+
+
+Factory APEX packages:
+
+
+Snapshot statistics
+   Unrecorded-hits: 196182  Cork-level: 0
+   Summary stats               TotBlds     TotUsed     TotCork     BigBlds    ShortLvd     TotTime     MaxTime
+          0:52         now           0           0           0           0           0           0           0
+          1:52        0:52           0           0           0           0           0           0           0
+          2:52        1:52           0           0           0           0           0           0           0
+          3:52        2:52           0           0           0           0           0           0           0
+          4:52        3:52           0           0           0           0           0           0           0
+          5:52        4:52           0           0           0           0           0           0           0
+          6:52        5:52           0           0           0           0           0           0           0
+          7:52        6:52           0           0           0           0           0           0           0
+          8:52        7:52           0           0           0           0           0           0           0
+          9:52        8:52           0           0           0           0           0           0           0
+      11:30:53         now         381      791341         405           3          52         487          28
+
+   Build times                  <= 1ms      <= 2ms      <= 5ms     <= 10ms     <= 20ms     <= 50ms    <= 100ms     > 100ms
+          0:52         now           0           0           0           0           0           0           0           0
+          1:52        0:52           0           0           0           0           0           0           0           0
+          2:52        1:52           0           0           0           0           0           0           0           0
+          3:52        2:52           0           0           0           0           0           0           0           0
+          4:52        3:52           0           0           0           0           0           0           0           0
+          5:52        4:52           0           0           0           0           0           0           0           0
+          6:52        5:52           0           0           0           0           0           0           0           0
+          7:52        6:52           0           0           0           0           0           0           0           0
+          8:52        7:52           0           0           0           0           0           0           0           0
+          9:52        8:52           0           0           0           0           0           0           0           0
+      11:30:53         now         313          36          25           4           1           2           0           0
+
+   Use counters                   <= 1        <= 2        <= 5       <= 10       <= 20       <= 50      <= 100       > 100
+          0:52         now           0           0           0           0           0           0           0           0
+          1:52        0:52           0           0           0           0           0           0           0           0
+          2:52        1:52           0           0           0           0           0           0           0           0
+          3:52        2:52           0           0           0           0           0           0           0           0
+          4:52        3:52           0           0           0           0           0           0           0           0
+          5:52        4:52           0           0           0           0           0           0           0           0
+          6:52        5:52           0           0           0           0           0           0           0           0
+          7:52        6:52           0           0           0           0           0           0           0           0
+          8:52        7:52           0           0           0           0           0           0           0           0
+          9:52        8:52           0           0           0           0           0           0           0           0
+      11:30:53         now          36           7           8          13           8          27          43         238

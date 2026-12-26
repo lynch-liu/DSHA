@@ -1,0 +1,3488 @@
+=== LOGS MTIME ===
+total 4896
+-rw------- 1 u0_a302 u0_a302 149002 2026-12-26 09:11 startup-2026-12-26T01-11-22.592Z-8717a61e-af2d-4fa7-861b-8bf60cbc40c4.log
+-rw------- 1 u0_a302 u0_a302 149002 2026-12-26 09:11 startup-2026-12-26T01-11-03.313Z-acc1d99f-4872-40b2-8461-1d7d0f801aca.log
+-rw------- 1 u0_a302 u0_a302 149002 2026-12-26 09:10 startup-2026-12-26T01-10-56.131Z-d4fc3321-7724-40af-9a7c-dbbbc0648b2d.log
+-rw------- 1 u0_a302 u0_a302 149002 2026-12-26 09:10 startup-2026-12-26T01-10-52.098Z-14130f0f-146b-4a5e-a440-cc6568a9e600.log
+-rw------- 1 u0_a302 u0_a302 149002 2026-12-26 09:02 startup-2026-12-26T01-02-30.123Z-adb21256-3fe7-412e-8f1d-33ab10c290f1.log
+=== NEWEST CONTENT ===
+WARNING: Raw diagnostics may contain configuration or credential values from plugin errors. Review before sharing.
+
+{
+  timestamp: '2026-12-26T01:11:22.592Z',
+  dshVersion: '0.3.0-rc.4',
+  nodeVersion: 'v24.22.3',
+  platform: 'android',
+  arch: 'arm64',
+  profile: 'dsh-mobile',
+  error: StartupError: dsh: startup failed: 2 required plugins did not activate
+  
+  Failed plugins (3):
+    session-persistence-jsonl
+      Package: @deepseek-ai/dsh-session-persistence-jsonl
+      failed to import: file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+      import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+          at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+          at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+          at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+          at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12
+          at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+          at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+          at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)
+          at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)
+          at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20
+          at async Promise.all (index 27)
+    session-data-persisted
+      Package: @deepseek-ai/dsh-session-data-persisted
+      failed to import: file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+      import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+          at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+          at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+          at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+          at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12
+          at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+          at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+          at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)
+          at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)
+          at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20
+          at async Promise.all (index 28)
+    session-log-download
+      Package: @deepseek-ai/dsh-session-log-export
+      failed to import: file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+      import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+          at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+          at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+          at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+          at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12
+          at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+          at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+          at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)
+          at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)
+          at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20
+          at async Promise.all (index 106)
+  
+  Plugins waiting for services (57):
+    Plugin                           Missing services
+    tool-registry-native (required)  tools
+    agent-loop (required)            agents, tools, systemPrompt, sessionProjections, sessionData
+    session-title                    sessionProjections, agents
+    session-title-llm                sessionTitle
+    agent                            sessionProjections
+    llm-retry                        agents, sessionProjections
+    session-query-sqlite             sessionProjections
+    working-directory                fs, sessionProjections
+    working-directory-context        systemPrompt, workingDirectory
+    session-projection               sessionData
+    agent-preset-registry            sessionProjections, agents
+    session-projection-cache         sessionData
+    cli-account                      systemPrompt
+    sandbox-policy                   sessionProjections
+    approval                         sessionProjections
+    permission                       approval, agents, sessionProjections
+    goal                             agents, sessionProjections
+    goal-round-driver                agents, goals
+    token-meter                      sessionProjections
+    subagent                         workingDirectory, sessionProjections
+    agent-team                       agents, sessionPersistence, sessionProjections, subagents
+    tool-agent-team                  agentTeams, subagents, tools, systemPrompt, agents
+    subagent-spawn-in-process        subagents
+    subagent-fork-in-process         subagents
+    ptc-runtime                      fs, sandboxPolicy
+    timeout-policy                   tools
+    spill-policy                     tools
+    session-checkpoint-policy        sessionPersistence, tools
+    image-offload                    agents
+    tools                            systemPrompt
+    system-prompt                    sessionProjections
+    fs-sandbox                       sandboxPolicy
+    message-feedback                 sessionProjections
+    workspace                        sessionPersistence
+    session-reference                sessionQuery, sessionProjections
+    file-reference-local             agents, workingDirectory
+    session-stats                    sessionProjections
+    session-turn-outline             sessionProjections
+    session-controller               agents, fileUploads, sessionProjections, sessionQuery, workspaceRegistry
+    workspace-files                  fs, sandboxPolicy
+    workspace-controller             workspaceRegistry
+    cordis-host-runner               tools
+    file-upload                      agents
+    ui-session-status                sessionPersistence
+    deliverable-file-references      systemPrompt
+    ui-deliverables                  sessionQuery, desktopFiles, workspaceFiles, fs, sandboxPolicy, workspaceChanges
+    workspace-changes                fs
+    action-cards                     agents, sessionProjections
+    creation-recommendations         tools, agents, subagents, actionCards
+    plugin-recommendations           agents, actionCards
+    deepseek-chat-import             agents, sessionData, sessionPersistence, workspaceRegistry
+    preset-standard                  agentPresets
+    preset-chat                      agentPresets
+    preset-ptc                       agentPresets
+    preset-minimal                   agentPresets
+    preset-cordis                    agentPresets
+    android-device                   tools
+      at auditStartupEntries (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5855:31)
+      ... 4 lines matching cause stack trace ...
+      at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/bin/dsh.mjs:10:1 {
+    [stack]: [Getter/Setter],
+    [message]: 'dsh: startup failed: 2 required plugins did not activate\n' +
+      '\n' +
+      'Failed plugins (3):\n' +
+      '  session-persistence-jsonl\n' +
+      '    Package: @deepseek-ai/dsh-session-persistence-jsonl\n' +
+      '    failed to import: file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10\n' +
+      '    import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";\n' +
+      '             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n' +
+      "    SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'\n" +
+      '        at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)\n' +
+      '        at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)\n' +
+      '        at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)\n' +
+      '        at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12\n' +
+      '        at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)\n' +
+      '        at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)\n' +
+      '        at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)\n' +
+      '        at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)\n' +
+      '        at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20\n' +
+      '        at async Promise.all (index 27)\n' +
+      '  session-data-persisted\n' +
+      '    Package: @deepseek-ai/dsh-session-data-persisted\n' +
+      '    failed to import: file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10\n' +
+      '    import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";\n' +
+      '             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n' +
+      "    SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'\n" +
+      '        at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)\n' +
+      '        at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)\n' +
+      '        at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)\n' +
+      '        at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12\n' +
+      '        at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)\n' +
+      '        at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)\n' +
+      '        at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)\n' +
+      '        at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)\n' +
+      '        at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20\n' +
+      '        at async Promise.all (index 28)\n' +
+      '  session-log-download\n' +
+      '    Package: @deepseek-ai/dsh-session-log-export\n' +
+      '    failed to import: file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10\n' +
+      '    import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";\n' +
+      '             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n' +
+      "    SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'\n" +
+      '        at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)\n' +
+      '        at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)\n' +
+      '        at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)\n' +
+      '        at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12\n' +
+      '        at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)\n' +
+      '        at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)\n' +
+      '        at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)\n' +
+      '        at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)\n' +
+      '        at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20\n' +
+      '        at async Promise.all (index 106)\n' +
+      '\n' +
+      'Plugins waiting for services (57):\n' +
+      '  Plugin                           Missing services\n' +
+      '  tool-registry-native (required)  tools\n' +
+      '  agent-loop (required)            agents, tools, systemPrompt, sessionProjections, sessionData\n' +
+      '  session-title                    sessionProjections, agents\n' +
+      '  session-title-llm                sessionTitle\n' +
+      '  agent                            sessionProjections\n' +
+      '  llm-retry                        agents, sessionProjections\n' +
+      '  session-query-sqlite             sessionProjections\n' +
+      '  working-directory                fs, sessionProjections\n' +
+      '  working-directory-context        systemPrompt, workingDirectory\n' +
+      '  session-projection               sessionData\n' +
+      '  agent-preset-registry            sessionProjections, agents\n' +
+      '  session-projection-cache         sessionData\n' +
+      '  cli-account                      systemPrompt\n' +
+      '  sandbox-policy                   sessionProjections\n' +
+      '  approval                         sessionProjections\n' +
+      '  permission                       approval, agents, sessionProjections\n' +
+      '  goal                             agents, sessionProjections\n' +
+      '  goal-round-driver                agents, goals\n' +
+      '  token-meter                      sessionProjections\n' +
+      '  subagent                         workingDirectory, sessionProjections\n' +
+      '  agent-team                       agents, sessionPersistence, sessionProjections, subagents\n' +
+      '  tool-agent-team                  agentTeams, subagents, tools, systemPrompt, agents\n' +
+      '  subagent-spawn-in-process        subagents\n' +
+      '  subagent-fork-in-process         subagents\n' +
+      '  ptc-runtime                      fs, sandboxPolicy\n' +
+      '  timeout-policy                   tools\n' +
+      '  spill-policy                     tools\n' +
+      '  session-checkpoint-policy        sessionPersistence, tools\n' +
+      '  image-offload                    agents\n' +
+      '  tools                            systemPrompt\n' +
+      '  system-prompt                    sessionProjections\n' +
+      '  fs-sandbox                       sandboxPolicy\n' +
+      '  message-feedback                 sessionProjections\n' +
+      '  workspace                        sessionPersistence\n' +
+      '  session-reference                sessionQuery, sessionProjections\n' +
+      '  file-reference-local             agents, workingDirectory\n' +
+      '  session-stats                    sessionProjections\n' +
+      '  session-turn-outline             sessionProjections\n' +
+      '  session-controller               agents, fileUploads, sessionProjections, sessionQuery, workspaceRegistry\n' +
+      '  workspace-files                  fs, sandboxPolicy\n' +
+      '  workspace-controller             workspaceRegistry\n' +
+      '  cordis-host-runner               tools\n' +
+      '  file-upload                      agents\n' +
+      '  ui-session-status                sessionPersistence\n' +
+      '  deliverable-file-references      systemPrompt\n' +
+      '  ui-deliverables                  sessionQuery, desktopFiles, workspaceFiles, fs, sandboxPolicy, workspaceChanges\n' +
+      '  workspace-changes                fs\n' +
+      '  action-cards                     agents, sessionProjections\n' +
+      '  creation-recommendations         tools, agents, subagents, actionCards\n' +
+      '  plugin-recommendations           agents, actionCards\n' +
+      '  deepseek-chat-import             agents, sessionData, sessionPersistence, workspaceRegistry\n' +
+      '  preset-standard                  agentPresets\n' +
+      '  preset-chat                      agentPresets\n' +
+      '  preset-ptc                       agentPresets\n' +
+      '  preset-minimal                   agentPresets\n' +
+      '  preset-cordis                    agentPresets\n' +
+      '  android-device                   tools',
+    [cause]: AggregateError: Plugin activation failures
+        at new StartupError (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5652:49)
+        at auditStartupEntries (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5855:31)
+        at async boot (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5922:3)
+        at async runProfile (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh/lib/profile-boot-Dpu3FVYA.js:317:15)
+        at async Module.runCli (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh/lib/bin-BZbjGkn1.js:212:5)
+        at async runCli (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh/lib/bin.js:21:2)
+        at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/bin/dsh.mjs:10:1 {
+      [stack]: [Getter/Setter],
+      [message]: 'Plugin activation failures',
+      [errors]: [
+        file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+        import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+            at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+            at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+            at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+            at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12
+            at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+            at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+            at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)
+            at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)
+            at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20
+            at async Promise.all (index 27) {
+          [stack]: [Getter/Setter],
+          [message]: "The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'"
+        },
+        file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+        import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+            at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+            at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+            at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+            at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12
+            at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+            at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+            at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)
+            at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)
+            at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20
+            at async Promise.all (index 28) {
+          [stack]: [Getter/Setter],
+          [message]: "The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'"
+        },
+        file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+        import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+            at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+            at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+            at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+            at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12
+            at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+            at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+            at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)
+            at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)
+            at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20
+            at async Promise.all (index 106) {
+          [stack]: [Getter/Setter],
+          [message]: "The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'"
+        },
+        [length]: 3
+      ]
+    },
+    [entries]: [
+      {
+        id: 'session-title',
+        module: '@deepseek-ai/dsh-session-title',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionProjections', 'agents', [length]: 2 ]
+        }
+      },
+      {
+        id: 'session-title-llm',
+        module: '@deepseek-ai/dsh-session-title-first-prompt-llm',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'sessionTitle', [length]: 1 ] }
+      },
+      {
+        id: 'agent',
+        module: '@deepseek-ai/dsh-agent',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        }
+      },
+      {
+        id: 'llm-retry',
+        module: '@deepseek-ai/dsh-llm-retry',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'agents', 'sessionProjections', [length]: 2 ]
+        }
+      },
+      {
+        id: 'session-persistence-jsonl',
+        module: '@deepseek-ai/dsh-session-persistence-jsonl',
+        required: false,
+        fiberState: undefined,
+        outcome: {
+          kind: 'failed',
+          error: file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+          import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+              at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+              at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+              at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+              at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12
+              at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+              at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+              at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)
+              at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)
+              at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20
+              at async Promise.all (index 27) {
+            [stack]: [Getter/Setter],
+            [message]: "The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'"
+          },
+          phase: 'failed to import'
+        }
+      },
+      {
+        id: 'session-data-persisted',
+        module: '@deepseek-ai/dsh-session-data-persisted',
+        required: false,
+        fiberState: undefined,
+        outcome: {
+          kind: 'failed',
+          error: file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+          import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+              at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+              at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+              at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+              at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12
+              at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+              at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+              at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)
+              at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)
+              at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20
+              at async Promise.all (index 28) {
+            [stack]: [Getter/Setter],
+            [message]: "The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'"
+          },
+          phase: 'failed to import'
+        }
+      },
+      {
+        id: 'session-query-sqlite',
+        module: '@deepseek-ai/dsh-session-query-sqlite',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        }
+      },
+      {
+        id: 'working-directory',
+        module: '@deepseek-ai/dsh-working-directory',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'fs', 'sessionProjections', [length]: 2 ]
+        }
+      },
+      {
+        id: 'working-directory-context',
+        module: '@deepseek-ai/dsh-working-directory-context',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'systemPrompt', 'workingDirectory', [length]: 2 ]
+        }
+      },
+      {
+        id: 'session-projection',
+        module: '@deepseek-ai/dsh-session-projection',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'sessionData', [length]: 1 ] }
+      },
+      {
+        id: 'agent-preset-registry',
+        module: '@deepseek-ai/dsh-agent-preset-registry',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionProjections', 'agents', [length]: 2 ]
+        }
+      },
+      {
+        id: 'session-projection-cache',
+        module: '@deepseek-ai/dsh-session-projection-cache',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'sessionData', [length]: 1 ] }
+      },
+      {
+        id: 'cli-account',
+        module: '@deepseek-ai/dsh-cli-account',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'systemPrompt', [length]: 1 ] }
+      },
+      {
+        id: 'sandbox-policy',
+        module: '@deepseek-ai/dsh-sandbox-policy',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        }
+      },
+      {
+        id: 'approval',
+        module: '@deepseek-ai/dsh-user-approval',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        }
+      },
+      {
+        id: 'permission',
+        module: '@deepseek-ai/dsh-permission-presets',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'approval', 'agents', 'sessionProjections', [length]: 3 ]
+        }
+      },
+      {
+        id: 'goal',
+        module: '@deepseek-ai/dsh-goal',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'agents', 'sessionProjections', [length]: 2 ]
+        }
+      },
+      {
+        id: 'goal-round-driver',
+        module: '@deepseek-ai/dsh-goal-round-driver',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'agents', 'goals', [length]: 2 ]
+        }
+      },
+      {
+        id: 'token-meter',
+        module: '@deepseek-ai/dsh-token-meter',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        }
+      },
+      {
+        id: 'subagent',
+        module: '@deepseek-ai/dsh-subagent',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'workingDirectory', 'sessionProjections', [length]: 2 ]
+        }
+      },
+      {
+        id: 'agent-team',
+        module: '@deepseek-ai/dsh-agent-team',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [
+            'agents',
+            'sessionPersistence',
+            'sessionProjections',
+            'subagents',
+            [length]: 4
+          ]
+        }
+      },
+      {
+        id: 'tool-agent-team',
+        module: '@deepseek-ai/dsh-tool-agent-team',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [
+            'agentTeams',
+            'subagents',
+            'tools',
+            'systemPrompt',
+            'agents',
+            [length]: 5
+          ]
+        }
+      },
+      {
+        id: 'subagent-spawn-in-process',
+        module: '@deepseek-ai/dsh-subagent-spawn-in-process',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'subagents', [length]: 1 ] }
+      },
+      {
+        id: 'subagent-fork-in-process',
+        module: '@deepseek-ai/dsh-subagent-fork-in-process',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'subagents', [length]: 1 ] }
+      },
+      {
+        id: 'ptc-runtime',
+        module: '@deepseek-ai/dsh-ptc-runtime-node',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'fs', 'sandboxPolicy', [length]: 2 ]
+        }
+      },
+      {
+        id: 'timeout-policy',
+        module: '@deepseek-ai/dsh-tool-call-timeout-policy',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'tools', [length]: 1 ] }
+      },
+      {
+        id: 'spill-policy',
+        module: '@deepseek-ai/dsh-spill-policy',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'tools', [length]: 1 ] }
+      },
+      {
+        id: 'session-checkpoint-policy',
+        module: '@deepseek-ai/dsh-session-checkpoint-policy',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionPersistence', 'tools', [length]: 2 ]
+        }
+      },
+      {
+        id: 'image-offload',
+        module: '@deepseek-ai/dsh-compaction-image-offload',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'agents', [length]: 1 ] }
+      },
+      {
+        id: 'tools',
+        module: '@deepseek-ai/dsh-tools',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'systemPrompt', [length]: 1 ] }
+      },
+      {
+        id: 'tool-registry-native',
+        module: '@deepseek-ai/dsh-tool-registry-native',
+        required: true,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'tools', [length]: 1 ] }
+      },
+      {
+        id: 'system-prompt',
+        module: '@deepseek-ai/dsh-system-prompt',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        }
+      },
+      {
+        id: 'agent-loop',
+        module: '@deepseek-ai/dsh-agent-loop',
+        required: true,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [
+            'agents',
+            'tools',
+            'systemPrompt',
+            'sessionProjections',
+            'sessionData',
+            [length]: 5
+          ]
+        }
+      },
+      {
+        id: 'fs-sandbox',
+        module: '@deepseek-ai/dsh-fs-sandbox',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'sandboxPolicy', [length]: 1 ] }
+      },
+      {
+        id: 'message-feedback',
+        module: '@deepseek-ai/dsh-message-feedback',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        }
+      },
+      {
+        id: 'session-log-download',
+        module: '@deepseek-ai/dsh-session-log-export',
+        required: false,
+        fiberState: undefined,
+        outcome: {
+          kind: 'failed',
+          error: file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+          import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+              at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+              at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+              at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+              at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12
+              at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+              at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+              at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)
+              at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)
+              at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20
+              at async Promise.all (index 106) {
+            [stack]: [Getter/Setter],
+            [message]: "The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'"
+          },
+          phase: 'failed to import'
+        }
+      },
+      {
+        id: 'workspace',
+        module: '@deepseek-ai/dsh-workspace',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionPersistence', [length]: 1 ]
+        }
+      },
+      {
+        id: 'session-reference',
+        module: '@deepseek-ai/dsh-session-reference',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionQuery', 'sessionProjections', [length]: 2 ]
+        }
+      },
+      {
+        id: 'file-reference-local',
+        module: '@deepseek-ai/dsh-file-reference-local',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'agents', 'workingDirectory', [length]: 2 ]
+        }
+      },
+      {
+        id: 'session-stats',
+        module: '@deepseek-ai/dsh-session-stats',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        }
+      },
+      {
+        id: 'session-turn-outline',
+        module: '@deepseek-ai/dsh-session-turn-outline',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        }
+      },
+      {
+        id: 'session-controller',
+        module: '@deepseek-ai/dsh-api-session-controller',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [
+            'agents',
+            'fileUploads',
+            'sessionProjections',
+            'sessionQuery',
+            'workspaceRegistry',
+            [length]: 5
+          ]
+        }
+      },
+      {
+        id: 'workspace-files',
+        module: '@deepseek-ai/dsh-api-workspace-files',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'fs', 'sandboxPolicy', [length]: 2 ]
+        }
+      },
+      {
+        id: 'workspace-controller',
+        module: '@deepseek-ai/dsh-api-workspace-controller',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'workspaceRegistry', [length]: 1 ]
+        }
+      },
+      {
+        id: 'cordis-host-runner',
+        module: '@deepseek-ai/dsh-cordis-host-runner',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'tools', [length]: 1 ] }
+      },
+      {
+        id: 'file-upload',
+        module: '@deepseek-ai/dsh-client-file-upload',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'agents', [length]: 1 ] }
+      },
+      {
+        id: 'ui-session-status',
+        module: '@deepseek-ai/dsh-client-ui-session-status',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'sessionPersistence', [length]: 1 ]
+        }
+      },
+      {
+        id: 'deliverable-file-references',
+        module: '@deepseek-ai/dsh-deliverable-file-references',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'systemPrompt', [length]: 1 ] }
+      },
+      {
+        id: 'ui-deliverables',
+        module: '@deepseek-ai/dsh-client-ui-deliverables',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [
+            'sessionQuery',
+            'desktopFiles',
+            'workspaceFiles',
+            'fs',
+            'sandboxPolicy',
+            'workspaceChanges',
+            [length]: 6
+          ]
+        }
+      },
+      {
+        id: 'workspace-changes',
+        module: '@deepseek-ai/dsh-workspace-changes',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'fs', [length]: 1 ] }
+      },
+      {
+        id: 'action-cards',
+        module: '@deepseek-ai/dsh-action-cards',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'agents', 'sessionProjections', [length]: 2 ]
+        }
+      },
+      {
+        id: 'creation-recommendations',
+        module: '@deepseek-ai/dsh-creation-recommendations',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [
+            'tools',
+            'agents',
+            'subagents',
+            'actionCards',
+            [length]: 4
+          ]
+        }
+      },
+      {
+        id: 'plugin-recommendations',
+        module: '@deepseek-ai/dsh-plugin-recommendations',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [ 'agents', 'actionCards', [length]: 2 ]
+        }
+      },
+      {
+        id: 'deepseek-chat-import',
+        module: '@deepseek-ai/dsh-deepseek-chat-import',
+        required: false,
+        fiberState: 0,
+        outcome: {
+          kind: 'pending',
+          missing: [
+            'agents',
+            'sessionData',
+            'sessionPersistence',
+            'workspaceRegistry',
+            [length]: 4
+          ]
+        }
+      },
+      {
+        id: 'preset-standard',
+        module: '@deepseek-ai/dsh-agent-preset',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'agentPresets', [length]: 1 ] }
+      },
+      {
+        id: 'preset-chat',
+        module: '@deepseek-ai/dsh-agent-preset',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'agentPresets', [length]: 1 ] }
+      },
+      {
+        id: 'preset-ptc',
+        module: '@deepseek-ai/dsh-agent-preset',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'agentPresets', [length]: 1 ] }
+      },
+      {
+        id: 'preset-minimal',
+        module: '@deepseek-ai/dsh-agent-preset',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'agentPresets', [length]: 1 ] }
+      },
+      {
+        id: 'preset-cordis',
+        module: '@deepseek-ai/dsh-agent-preset',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'agentPresets', [length]: 1 ] }
+      },
+      {
+        id: 'android-device',
+        module: '@dsh-android/plugin-device',
+        required: false,
+        fiberState: 0,
+        outcome: { kind: 'pending', missing: [ 'tools', [length]: 1 ] }
+      },
+      [length]: 60
+    ],
+    [composition]: {
+      plugins: [
+        {
+          id: 'include:tool-plugin-manager',
+          module: '@deepseek-ai/dsh-plugin-manager/tools',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:session-log-deepseek',
+          module: '@deepseek-ai/dsh-session-log-deepseek',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:session-title',
+          module: '@deepseek-ai/dsh-session-title',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionProjections', 'agents', [length]: 2 ]
+        },
+        {
+          id: 'include:session-title-llm',
+          module: '@deepseek-ai/dsh-session-title-first-prompt-llm',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionTitle', [length]: 1 ]
+        },
+        {
+          id: 'include:agent',
+          module: '@deepseek-ai/dsh-agent',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        },
+        {
+          id: 'include:plugin-package-inventory-deepseek',
+          module: '@deepseek-ai/dsh-plugin-package-inventory-deepseek',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:llm-retry',
+          module: '@deepseek-ai/dsh-llm-retry',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'agents', 'sessionProjections', [length]: 2 ]
+        },
+        {
+          id: 'include:session-persistence-jsonl',
+          module: '@deepseek-ai/dsh-session-persistence-jsonl',
+          version: '0.3.0-rc.4',
+          state: 'failed',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:session-data-persisted',
+          module: '@deepseek-ai/dsh-session-data-persisted',
+          version: '0.3.0-rc.4',
+          state: 'failed',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:session-query-sqlite',
+          module: '@deepseek-ai/dsh-session-query-sqlite',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        },
+        {
+          id: 'include:working-directory',
+          module: '@deepseek-ai/dsh-working-directory',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'fs', 'sessionProjections', [length]: 2 ]
+        },
+        {
+          id: 'include:working-directory-context',
+          module: '@deepseek-ai/dsh-working-directory-context',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'systemPrompt', 'workingDirectory', [length]: 2 ]
+        },
+        {
+          id: 'include:session-projection',
+          module: '@deepseek-ai/dsh-session-projection',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionData', [length]: 1 ]
+        },
+        {
+          id: 'include:agent-preset-registry',
+          module: '@deepseek-ai/dsh-agent-preset-registry',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionProjections', 'agents', [length]: 2 ]
+        },
+        {
+          id: 'include:session-projection-cache',
+          module: '@deepseek-ai/dsh-session-projection-cache',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionData', [length]: 1 ]
+        },
+        {
+          id: 'include:otel',
+          module: '@deepseek-ai/dsh-otel',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:session-telemetry-otel',
+          module: '@deepseek-ai/dsh-session-telemetry-otel',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:cli-account',
+          module: '@deepseek-ai/dsh-cli-account',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'systemPrompt', [length]: 1 ]
+        },
+        {
+          id: 'include:sandbox-policy',
+          module: '@deepseek-ai/dsh-sandbox-policy',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        },
+        {
+          id: 'include:bash-sandbox',
+          module: '@deepseek-ai/dsh-bash-sandbox',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:pwsh-sandbox',
+          module: '@deepseek-ai/dsh-pwsh-sandbox',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:approval',
+          module: '@deepseek-ai/dsh-user-approval',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        },
+        {
+          id: 'include:permission',
+          module: '@deepseek-ai/dsh-permission-presets',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'approval', 'agents', 'sessionProjections', [length]: 3 ]
+        },
+        {
+          id: 'include:tool-bash',
+          module: '@deepseek-ai/dsh-tool-bash',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:tool-pwsh',
+          module: '@deepseek-ai/dsh-tool-pwsh',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:tool-jobs',
+          module: '@deepseek-ai/dsh-tool-jobs',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:fs-observation-policy',
+          module: '@deepseek-ai/dsh-fs-observation-policy',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:tool-fs',
+          module: '@deepseek-ai/dsh-tool-fs',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:tool-fs-search',
+          module: '@deepseek-ai/dsh-tool-fs-search',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:agent-instructions',
+          module: '@deepseek-ai/dsh-agent-instructions',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:skill-filesystem',
+          module: '@deepseek-ai/dsh-skill-filesystem',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:tool-skill',
+          module: '@deepseek-ai/dsh-tool-skill',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:goal',
+          module: '@deepseek-ai/dsh-goal',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'agents', 'sessionProjections', [length]: 2 ]
+        },
+        {
+          id: 'include:goal-round-driver',
+          module: '@deepseek-ai/dsh-goal-round-driver',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'agents', 'goals', [length]: 2 ]
+        },
+        {
+          id: 'include:command-goal',
+          module: '@deepseek-ai/dsh-command-goal',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:plan-mode',
+          module: '@deepseek-ai/dsh-plan-mode',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:token-meter',
+          module: '@deepseek-ai/dsh-token-meter',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        },
+        {
+          id: 'include:compaction-basic',
+          module: '@deepseek-ai/dsh-compaction-basic',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:command-compact',
+          module: '@deepseek-ai/dsh-command-compact',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:subagent',
+          module: '@deepseek-ai/dsh-subagent',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'workingDirectory', 'sessionProjections', [length]: 2 ]
+        },
+        {
+          id: 'include:agent-team',
+          module: '@deepseek-ai/dsh-agent-team',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [
+            'agents',
+            'sessionPersistence',
+            'sessionProjections',
+            'subagents',
+            [length]: 4
+          ]
+        },
+        {
+          id: 'include:tool-agent-team',
+          module: '@deepseek-ai/dsh-tool-agent-team',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [
+            'agentTeams',
+            'subagents',
+            'tools',
+            'systemPrompt',
+            'agents',
+            [length]: 5
+          ]
+        },
+        {
+          id: 'include:subagent-spawn-in-process',
+          module: '@deepseek-ai/dsh-subagent-spawn-in-process',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'subagents', [length]: 1 ]
+        },
+        {
+          id: 'include:subagent-fork-in-process',
+          module: '@deepseek-ai/dsh-subagent-fork-in-process',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'subagents', [length]: 1 ]
+        },
+        {
+          id: 'include:tool-subagent-control',
+          module: '@deepseek-ai/dsh-tool-subagent-control',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:tool-subagent',
+          module: '@deepseek-ai/dsh-tool-subagent',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:tool-subagent-fork',
+          module: '@deepseek-ai/dsh-tool-subagent',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ptc-runtime',
+          module: '@deepseek-ai/dsh-ptc-runtime-node',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'fs', 'sandboxPolicy', [length]: 2 ]
+        },
+        {
+          id: 'include:timeout-policy',
+          module: '@deepseek-ai/dsh-tool-call-timeout-policy',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'tools', [length]: 1 ]
+        },
+        {
+          id: 'include:spill-policy',
+          module: '@deepseek-ai/dsh-spill-policy',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'tools', [length]: 1 ]
+        },
+        {
+          id: 'include:session-checkpoint-policy',
+          module: '@deepseek-ai/dsh-session-checkpoint-policy',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionPersistence', 'tools', [length]: 2 ]
+        },
+        {
+          id: 'include:tool-result-pruner',
+          module: '@deepseek-ai/dsh-compaction-tool-result-pruner',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:image-offload',
+          module: '@deepseek-ai/dsh-compaction-image-offload',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'agents', [length]: 1 ]
+        },
+        {
+          id: 'include:tool-todo',
+          module: '@deepseek-ai/dsh-tool-todo',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:tool-goal',
+          module: '@deepseek-ai/dsh-tool-goal',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:tool-web',
+          module: '@deepseek-ai/dsh-tool-web',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:mcp-resources',
+          module: '@deepseek-ai/dsh-mcp-resources',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:tools',
+          module: '@deepseek-ai/dsh-tools',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'systemPrompt', [length]: 1 ]
+        },
+        {
+          id: 'include:tool-registry-native',
+          module: '@deepseek-ai/dsh-tool-registry-native',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'tools', [length]: 1 ]
+        },
+        {
+          id: 'include:tool-registry-ptc',
+          module: '@deepseek-ai/dsh-tool-registry-ptc',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:system-prompt',
+          module: '@deepseek-ai/dsh-system-prompt',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        },
+        {
+          id: 'include:agent-loop',
+          module: '@deepseek-ai/dsh-agent-loop',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [
+            'agents',
+            'tools',
+            'systemPrompt',
+            'sessionProjections',
+            'sessionData',
+            [length]: 5
+          ]
+        },
+        {
+          id: 'include:fs-sandbox',
+          module: '@deepseek-ai/dsh-fs-sandbox',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sandboxPolicy', [length]: 1 ]
+        },
+        {
+          id: 'include:desktop-product-telemetry',
+          module: '@deepseek-ai/dsh-host-product-telemetry-otel',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:product-analytics',
+          module: '@deepseek-ai/dsh-client-product-analytics',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:message-feedback',
+          module: '@deepseek-ai/dsh-message-feedback',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        },
+        {
+          id: 'include:session-log-download',
+          module: '@deepseek-ai/dsh-session-log-export',
+          version: '0.3.0-rc.4',
+          state: 'failed',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:open-in-app',
+          module: '@deepseek-ai/dsh-host-open-in-app',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-file-actions',
+          module: '@deepseek-ai/dsh-client-ui-file-actions',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-open-in-app',
+          module: '@deepseek-ai/dsh-client-ui-open-in-app',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:shared-texture',
+          module: '@deepseek-ai/dsh-shared-texture',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:workspace',
+          module: '@deepseek-ai/dsh-workspace',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionPersistence', [length]: 1 ]
+        },
+        {
+          id: 'include:session-reference',
+          module: '@deepseek-ai/dsh-session-reference',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionQuery', 'sessionProjections', [length]: 2 ]
+        },
+        {
+          id: 'include:file-reference-local',
+          module: '@deepseek-ai/dsh-file-reference-local',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'agents', 'workingDirectory', [length]: 2 ]
+        },
+        {
+          id: 'include:session-stats',
+          module: '@deepseek-ai/dsh-session-stats',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        },
+        {
+          id: 'include:session-turn-outline',
+          module: '@deepseek-ai/dsh-session-turn-outline',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionProjections', [length]: 1 ]
+        },
+        {
+          id: 'include:session-controller',
+          module: '@deepseek-ai/dsh-api-session-controller',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [
+            'agents',
+            'fileUploads',
+            'sessionProjections',
+            'sessionQuery',
+            'workspaceRegistry',
+            [length]: 5
+          ]
+        },
+        {
+          id: 'include:tool-session-control',
+          module: '@deepseek-ai/dsh-tool-session-control',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:terminal-controller',
+          module: '@deepseek-ai/dsh-api-terminal-controller',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:workspace-files',
+          module: '@deepseek-ai/dsh-api-workspace-files',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'fs', 'sandboxPolicy', [length]: 2 ]
+        },
+        {
+          id: 'include:schedule',
+          module: '@deepseek-ai/dsh-schedule',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:mcp-manager',
+          module: '@deepseek-ai/dsh-mcp-manager',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:mcp-account',
+          module: '@deepseek-ai/dsh-mcp-account',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:workspace-controller',
+          module: '@deepseek-ai/dsh-api-workspace-controller',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'workspaceRegistry', [length]: 1 ]
+        },
+        {
+          id: 'include:cordis-host-runner',
+          module: '@deepseek-ai/dsh-cordis-host-runner',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'tools', [length]: 1 ]
+        },
+        {
+          id: 'include:harness-dev-context',
+          module: '@deepseek-ai/dsh-harness-dev-context',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:client-hmr',
+          module: '@deepseek-ai/dsh-client-hmr',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:file-upload',
+          module: '@deepseek-ai/dsh-client-file-upload',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'agents', [length]: 1 ]
+        },
+        {
+          id: 'include:ui-session-status',
+          module: '@deepseek-ai/dsh-client-ui-session-status',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'sessionPersistence', [length]: 1 ]
+        },
+        {
+          id: 'include:office-kit',
+          module: '@deepseek-ai/dsh-office-kit',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:workspace-dependencies',
+          module: '@deepseek-ai/dsh-tool-workspace-dependencies',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:skill-office',
+          module: '@deepseek-ai/dsh-skill-office',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-sidebar-documentpreview',
+          module: '@deepseek-ai/dsh-client-ui-sidebar-documentpreview',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-sidebar-browser',
+          module: '@deepseek-ai/dsh-client-ui-sidebar-browser',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-sidebar-terminal',
+          module: '@deepseek-ai/dsh-client-ui-sidebar-terminal',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:deliverable-file-references',
+          module: '@deepseek-ai/dsh-deliverable-file-references',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'systemPrompt', [length]: 1 ]
+        },
+        {
+          id: 'include:ui-deliverables',
+          module: '@deepseek-ai/dsh-client-ui-deliverables',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [
+            'sessionQuery',
+            'desktopFiles',
+            'workspaceFiles',
+            'fs',
+            'sandboxPolicy',
+            'workspaceChanges',
+            [length]: 6
+          ]
+        },
+        {
+          id: 'include:workspace-changes',
+          module: '@deepseek-ai/dsh-workspace-changes',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'fs', [length]: 1 ]
+        },
+        {
+          id: 'include:action-cards',
+          module: '@deepseek-ai/dsh-action-cards',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'agents', 'sessionProjections', [length]: 2 ]
+        },
+        {
+          id: 'include:creation-recommendations',
+          module: '@deepseek-ai/dsh-creation-recommendations',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [
+            'tools',
+            'agents',
+            'subagents',
+            'actionCards',
+            [length]: 4
+          ]
+        },
+        {
+          id: 'include:plugin-recommendations',
+          module: '@deepseek-ai/dsh-plugin-recommendations',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'agents', 'actionCards', [length]: 2 ]
+        },
+        {
+          id: 'include:ui-directory-picker-native',
+          module: '@deepseek-ai/dsh-client-ui-directory-picker-native',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-schedule',
+          module: '@deepseek-ai/dsh-client-ui-schedule',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:deepseek-chat-import',
+          module: '@deepseek-ai/dsh-deepseek-chat-import',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [
+            'agents',
+            'sessionData',
+            'sessionPersistence',
+            'workspaceRegistry',
+            [length]: 4
+          ]
+        },
+        {
+          id: 'include:ui-cua',
+          module: '@deepseek-ai/dsh-cua',
+          version: '0.3.0-rc.4',
+          state: 'disabled',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:preset-standard',
+          module: '@deepseek-ai/dsh-agent-preset',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'agentPresets', [length]: 1 ]
+        },
+        {
+          id: 'include:preset-chat',
+          module: '@deepseek-ai/dsh-agent-preset',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'agentPresets', [length]: 1 ]
+        },
+        {
+          id: 'include:preset-ptc',
+          module: '@deepseek-ai/dsh-agent-preset',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'agentPresets', [length]: 1 ]
+        },
+        {
+          id: 'include:preset-minimal',
+          module: '@deepseek-ai/dsh-agent-preset',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'agentPresets', [length]: 1 ]
+        },
+        {
+          id: 'include:preset-cordis',
+          module: '@deepseek-ai/dsh-agent-preset',
+          version: '0.3.0-rc.4',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'agentPresets', [length]: 1 ]
+        },
+        {
+          id: 'include:android-device',
+          module: '@dsh-android/plugin-device',
+          version: '0.1.0',
+          state: 'pending',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ 'tools', [length]: 1 ]
+        },
+        {
+          id: 'include',
+          module: 'cordis:include',
+          version: 'unknown',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:plugin-manager',
+          module: '@deepseek-ai/dsh-plugin-manager',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:timer',
+          module: '@deepseek-ai/cordis-plugin-timer',
+          version: '1.3.1',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:hmr',
+          module: '@deepseek-ai/dsh-hmr',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:llm',
+          module: '@deepseek-ai/dsh-llm',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:deepseek-llm-api-extensions',
+          module: '@deepseek-ai/dsh-deepseek-llm-api-extensions',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:session',
+          module: '@deepseek-ai/dsh-session-store',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:typert',
+          module: '@deepseek-ai/dsh-typert-registry',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:typert-loader',
+          module: '@deepseek-ai/dsh-typert-loader',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:typert-gateway',
+          module: '@deepseek-ai/dsh-api-gateway',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:remote-access',
+          module: '@deepseek-ai/dsh-api-remote-access',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:user-questions',
+          module: '@deepseek-ai/dsh-user-questions',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:agent-default-model',
+          module: '@deepseek-ai/dsh-agent-default-model',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:jobs',
+          module: '@deepseek-ai/dsh-jobs-local',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:config-editor',
+          module: '@deepseek-ai/dsh-config-editor',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:settings',
+          module: '@deepseek-ai/dsh-settings',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:authorization',
+          module: '@deepseek-ai/dsh-authorization',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:deepseek-account',
+          module: '@deepseek-ai/dsh-deepseek-account',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:deepseek-auth',
+          module: '@deepseek-ai/dsh-deepseek-auth',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:credentials',
+          module: '@deepseek-ai/dsh-credentials-local',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:llm-pi-ai',
+          module: '@deepseek-ai/dsh-llm-pi-ai',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:attachment-local',
+          module: '@deepseek-ai/dsh-attachment-local',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:storage',
+          module: '@deepseek-ai/dsh-storage',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:storage-json',
+          module: '@deepseek-ai/dsh-storage-json',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:storage-domain',
+          module: '@deepseek-ai/dsh-storage-domain',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:subprocess',
+          module: '@deepseek-ai/dsh-subprocess-local',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:sandbox',
+          module: '@deepseek-ai/dsh-sandbox-local',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:shell-env',
+          module: '@deepseek-ai/dsh-shell-env',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:skill',
+          module: '@deepseek-ai/dsh-skill',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:upstream-skills',
+          module: '@deepseek-ai/dsh-upstream-skills',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:commands',
+          module: '@deepseek-ai/dsh-commands',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:command-feedback',
+          module: '@deepseek-ai/dsh-command-feedback',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:spill-local',
+          module: '@deepseek-ai/dsh-spill-local',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:repeat-tool-reminder',
+          module: '@deepseek-ai/dsh-repeat-tool-reminder',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:web',
+          module: '@deepseek-ai/dsh-web',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:web-search-deepseek',
+          module: '@deepseek-ai/dsh-web-search-deepseek',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:web-deepseek-api',
+          module: '@deepseek-ai/dsh-web-deepseek-api',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:web-fetch-http',
+          module: '@deepseek-ai/dsh-web-fetch-http',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:llm-deepseek',
+          module: '@deepseek-ai/dsh-llm-deepseek-api-key',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:llm-deepseek-account',
+          module: '@deepseek-ai/dsh-llm-deepseek-account',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:subagent-model-selection-settings',
+          module: '@deepseek-ai/dsh-tool-subagent/model-selection-settings',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-context-menu',
+          module: '@deepseek-ai/dsh-client-ui-context-menu',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:directory-picker',
+          module: '@deepseek-ai/dsh-host-directory-picker-auto',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:plugin-inventory',
+          module: '@deepseek-ai/dsh-host-plugin-inventory',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:job-controller',
+          module: '@deepseek-ai/dsh-api-job-controller',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-settings-account',
+          module: '@deepseek-ai/dsh-client-ui-settings-account',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-account-notifications',
+          module: '@deepseek-ai/dsh-client-ui-account-notifications',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:settings-controller',
+          module: '@deepseek-ai/dsh-api-settings-controller',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:web-startup',
+          module: '@deepseek-ai/dsh-web-app/startup',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:webserver',
+          module: '@deepseek-ai/dsh-host-webserver',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:web-runtime',
+          module: '@deepseek-ai/dsh-web-app',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:modules',
+          module: '@deepseek-ai/dsh-client-modules',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:script-realm',
+          module: '@deepseek-ai/dsh-client-script-realm',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:script-realm-iframe',
+          module: '@deepseek-ai/dsh-client-script-realm-iframe',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:connection',
+          module: '@deepseek-ai/dsh-client-connection',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:authentication-token',
+          module: '@deepseek-ai/dsh-host-authentication-token',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:api-remotes',
+          module: '@deepseek-ai/dsh-api-remotes',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:cordis-client-runner',
+          module: '@deepseek-ai/dsh-cordis-client-runner',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-theme',
+          module: '@deepseek-ai/dsh-client-ui-theme',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:locale',
+          module: '@deepseek-ai/dsh-client-locale',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:shortcuts',
+          module: '@deepseek-ai/dsh-client-shortcuts',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-shortcuts',
+          module: '@deepseek-ai/dsh-client-ui-shortcuts',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-layout',
+          module: '@deepseek-ai/dsh-client-ui-layout',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-responsive',
+          module: '@deepseek-ai/dsh-client-ui-responsive',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-react',
+          module: '@deepseek-ai/dsh-client-ui-react',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-slots',
+          module: '@deepseek-ai/dsh-client-ui-slots',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-primitives',
+          module: '@deepseek-ai/dsh-client-ui-primitives',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-dockkit',
+          module: '@deepseek-ai/dsh-client-ui-dockkit',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-renderer',
+          module: '@deepseek-ai/dsh-client-ui-renderer',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-session',
+          module: '@deepseek-ai/dsh-client-ui-session',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:resources',
+          module: '@deepseek-ai/dsh-client-resources',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-sidebar',
+          module: '@deepseek-ai/dsh-client-ui-sidebar',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-sidebar-right',
+          module: '@deepseek-ai/dsh-client-ui-sidebar-right',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-sidebar-files',
+          module: '@deepseek-ai/dsh-client-ui-sidebar-files',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-settings',
+          module: '@deepseek-ai/dsh-client-ui-settings',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-settings-general',
+          module: '@deepseek-ai/dsh-client-ui-settings-general',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:device-hub',
+          module: '@deepseek-ai/dsh-device-hub',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-device-info',
+          module: '@deepseek-ai/dsh-client-ui-device-info',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:remote-connection',
+          module: '@deepseek-ai/dsh-client-remote-connection',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-settings-models',
+          module: '@deepseek-ai/dsh-client-ui-settings-models',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-plugin-manager',
+          module: '@deepseek-ai/dsh-client-ui-plugin-manager',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-connector-account',
+          module: '@deepseek-ai/dsh-client-ui-connector-account',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-conversation',
+          module: '@deepseek-ai/dsh-client-ui-conversation',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-approval',
+          module: '@deepseek-ai/dsh-client-ui-approval',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:message-quotes',
+          module: '@deepseek-ai/dsh-message-quotes',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-chat',
+          module: '@deepseek-ai/dsh-client-ui-chat',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-brand-official',
+          module: '@deepseek-ai/dsh-client-ui-brand-official',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-attachment',
+          module: '@deepseek-ai/dsh-client-ui-attachment',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-file-drag',
+          module: '@deepseek-ai/dsh-client-ui-file-drag',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-tool',
+          module: '@deepseek-ai/dsh-client-ui-tool',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-cordis',
+          module: '@deepseek-ai/dsh-client-ui-cordis',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:client-ui-action-cards',
+          module: '@deepseek-ai/dsh-client-ui-action-cards',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:client-ui-creation-recommendations',
+          module: '@deepseek-ai/dsh-client-ui-creation-recommendations',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:client-ui-plugin-recommendations',
+          module: '@deepseek-ai/dsh-client-ui-plugin-recommendations',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-workspace',
+          module: '@deepseek-ai/dsh-client-ui-workspace',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-directory-picker-browse',
+          module: '@deepseek-ai/dsh-client-ui-directory-picker-browse',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-input-trigger',
+          module: '@deepseek-ai/dsh-client-ui-input-trigger',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-commands',
+          module: '@deepseek-ai/dsh-client-ui-commands',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-skill',
+          module: '@deepseek-ai/dsh-client-ui-skill',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-agent-team',
+          module: '@deepseek-ai/dsh-client-ui-agent-team',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-subagent',
+          module: '@deepseek-ai/dsh-client-ui-subagent',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-reference',
+          module: '@deepseek-ai/dsh-client-ui-reference',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-secret-mask',
+          module: '@deepseek-ai/dsh-client-ui-secret-mask',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-jobs',
+          module: '@deepseek-ai/dsh-client-ui-jobs',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-session-panel',
+          module: '@deepseek-ai/dsh-client-ui-session-panel',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-goal',
+          module: '@deepseek-ai/dsh-client-ui-goal',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-message-feedback',
+          module: '@deepseek-ai/dsh-client-ui-message-feedback',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-model-selection',
+          module: '@deepseek-ai/dsh-client-ui-model-selection',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-permission',
+          module: '@deepseek-ai/dsh-client-ui-permission-presets',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-agent-preset',
+          module: '@deepseek-ai/dsh-client-ui-agent-preset',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:entry-customization',
+          module: '@deepseek-ai/dsh-client-ui-entry-customization',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-settings-session-log',
+          module: '@deepseek-ai/dsh-client-ui-settings-session-log',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-settings-shell',
+          module: '@deepseek-ai/dsh-client-ui-settings-shell',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-settings-agent-loop',
+          module: '@deepseek-ai/dsh-client-ui-settings-agent-loop',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-settings-subagent',
+          module: '@deepseek-ai/dsh-client-ui-settings-subagent',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-settings-web-search',
+          module: '@deepseek-ai/dsh-client-ui-settings-web-search',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-plan',
+          module: '@deepseek-ai/dsh-client-ui-plan',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-user-questions',
+          module: '@deepseek-ai/dsh-client-ui-user-questions',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:ui-trajectory',
+          module: '@deepseek-ai/dsh-client-ui-trajectory',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:cua-runtime',
+          module: '@deepseek-ai/dsh-cua/runtime-group',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:android-shell',
+          module: '@dsh-android/android-shell',
+          version: '0.1.0',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'include:exec-host',
+          module: '@deepseek-ai/dsh-exec-host',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        {
+          id: 'e5441126',
+          module: '@deepseek-ai/dsh-host-directory-picker-browse',
+          version: '0.3.0-rc.4',
+          state: 'active',
+          source: 'file:///data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/',
+          missing: [ [length]: 0 ]
+        },
+        [length]: 234
+      ],
+      services: [
+        {
+          consumer: 'include:session-title',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-title',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-title-llm',
+          service: 'sessionTitle',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:agent',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:llm-retry',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:llm-retry',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-query-sqlite',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:working-directory',
+          service: 'fs',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:working-directory',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:working-directory-context',
+          service: 'systemPrompt',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:working-directory-context',
+          service: 'workingDirectory',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-projection',
+          service: 'sessionData',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:agent-preset-registry',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:agent-preset-registry',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-projection-cache',
+          service: 'sessionData',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:cli-account',
+          service: 'systemPrompt',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:sandbox-policy',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:approval',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:permission',
+          service: 'approval',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:permission',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:permission',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:goal',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:goal',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:goal-round-driver',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:goal-round-driver',
+          service: 'goals',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:token-meter',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:subagent',
+          service: 'workingDirectory',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:subagent',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:agent-team',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:agent-team',
+          service: 'sessionPersistence',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:agent-team',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:agent-team',
+          service: 'subagents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:tool-agent-team',
+          service: 'agentTeams',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:tool-agent-team',
+          service: 'subagents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:tool-agent-team',
+          service: 'tools',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:tool-agent-team',
+          service: 'systemPrompt',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:tool-agent-team',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:subagent-spawn-in-process',
+          service: 'subagents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:subagent-fork-in-process',
+          service: 'subagents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:ptc-runtime',
+          service: 'fs',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:ptc-runtime',
+          service: 'sandboxPolicy',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:timeout-policy',
+          service: 'tools',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:spill-policy',
+          service: 'tools',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-checkpoint-policy',
+          service: 'sessionPersistence',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-checkpoint-policy',
+          service: 'tools',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:image-offload',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:tools',
+          service: 'systemPrompt',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:tool-registry-native',
+          service: 'tools',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:system-prompt',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:agent-loop',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:agent-loop',
+          service: 'tools',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:agent-loop',
+          service: 'systemPrompt',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:agent-loop',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:agent-loop',
+          service: 'sessionData',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:fs-sandbox',
+          service: 'sandboxPolicy',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:message-feedback',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:workspace',
+          service: 'sessionPersistence',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-reference',
+          service: 'sessionQuery',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-reference',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:file-reference-local',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:file-reference-local',
+          service: 'workingDirectory',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-stats',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-turn-outline',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-controller',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-controller',
+          service: 'fileUploads',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-controller',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-controller',
+          service: 'sessionQuery',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:session-controller',
+          service: 'workspaceRegistry',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:workspace-files',
+          service: 'fs',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:workspace-files',
+          service: 'sandboxPolicy',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:workspace-controller',
+          service: 'workspaceRegistry',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:cordis-host-runner',
+          service: 'tools',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:file-upload',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:ui-session-status',
+          service: 'sessionPersistence',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:deliverable-file-references',
+          service: 'systemPrompt',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:ui-deliverables',
+          service: 'sessionQuery',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:ui-deliverables',
+          service: 'desktopFiles',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:ui-deliverables',
+          service: 'workspaceFiles',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:ui-deliverables',
+          service: 'fs',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:ui-deliverables',
+          service: 'sandboxPolicy',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:ui-deliverables',
+          service: 'workspaceChanges',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:workspace-changes',
+          service: 'fs',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:action-cards',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:action-cards',
+          service: 'sessionProjections',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:creation-recommendations',
+          service: 'tools',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:creation-recommendations',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:creation-recommendations',
+          service: 'subagents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:creation-recommendations',
+          service: 'actionCards',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:plugin-recommendations',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:plugin-recommendations',
+          service: 'actionCards',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:deepseek-chat-import',
+          service: 'agents',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:deepseek-chat-import',
+          service: 'sessionData',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:deepseek-chat-import',
+          service: 'sessionPersistence',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:deepseek-chat-import',
+          service: 'workspaceRegistry',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:preset-standard',
+          service: 'agentPresets',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:preset-chat',
+          service: 'agentPresets',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:preset-ptc',
+          service: 'agentPresets',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:preset-minimal',
+          service: 'agentPresets',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:preset-cordis',
+          service: 'agentPresets',
+          providers: [ [length]: 0 ]
+        },
+        {
+          consumer: 'include:android-device',
+          service: 'tools',
+          providers: [ [length]: 0 ]
+        },
+        [length]: 100
+      ],
+      omittedPlugins: 0,
+      omittedServices: 0
+    },
+    [startup]: {
+      configurationPath: '/data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/cordis.yml',
+      messages: [
+        {
+          ts: 1798247481760,
+          name: 'include',
+          type: 'error',
+          args: [
+            file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+            import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+                at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+                at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+                at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+                at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12
+                at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+                at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+                at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)
+                at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)
+                at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20
+                at async Promise.all (index 27) {
+              [stack]: [Getter/Setter],
+              [message]: "The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'"
+            },
+            [length]: 1
+          ]
+        },
+        {
+          ts: 1798247481830,
+          name: 'include',
+          type: 'error',
+          args: [
+            file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+            import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+                at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+                at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+                at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+                at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12
+                at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+                at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+                at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)
+                at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)
+                at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20
+                at async Promise.all (index 28) {
+              [stack]: [Getter/Setter],
+              [message]: "The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'"
+            },
+            [length]: 1
+          ]
+        },
+        {
+          ts: 1798247481833,
+          name: 'include',
+          type: 'error',
+          args: [
+            file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+            import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+                at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+                at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+                at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+                at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12
+                at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+                at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+                at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)
+                at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)
+                at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20
+                at async Promise.all (index 106) {
+              [stack]: [Getter/Setter],
+              [message]: "The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'"
+            },
+            [length]: 1
+          ]
+        },
+        {
+          ts: 1798247482318,
+          name: 'local-spill-store',
+          type: 'warn',
+          args: [
+            "spill-local: failed to scan /tmp for default roots: Error: ENOENT: no such file or directory, scandir '/tmp'",
+            [length]: 1
+          ]
+        },
+        {
+          ts: 1798247482587,
+          name: 'hmr',
+          type: 'warn',
+          args: [
+            'config reload at %C failed',
+            '/data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/package.json',
+            [length]: 2
+          ]
+        },
+        {
+          ts: 1798247482587,
+          name: 'hmr',
+          type: 'warn',
+          args: [
+            Error: HMR is disposed
+                at file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-hmr/lib/index.js:751:29
+                at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+              [stack]: [Getter/Setter],
+              [message]: 'HMR is disposed'
+            },
+            [length]: 1
+          ]
+        },
+        [length]: 6
+      ]
+    }
+  }
+}

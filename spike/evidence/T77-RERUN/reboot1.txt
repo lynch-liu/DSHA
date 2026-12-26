@@ -1,0 +1,9 @@
+== engine dir ==
+== stdout tail ==
+tail: /data/user/0/com.dsh.shell/files/engine-stdout.log: Permission denied
+== yaml errors? ==
+== EngineService ==
+12-26 09:29:49.415  2687  3392 I ActivityManager: Background started FGS: Allowed [callingPackage: com.dsh.shell; callingUid: 10302; uidState: BFGS; intent: Intent { act=com.dsh.shell.START cmp=com.dsh.shell/.EngineService }; code:ACTIVITY_STARTER; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null]
+12-26 09:29:49.643  7459  7565 I EngineService: engine dir=/data/data/com.dsh.shell/files/engine-238bb8949f003a49
+12-26 09:29:54.708  7459  7572 I EngineService: engine listening http://127.0.0.1:42963 entryUrl=http://127.0.0.1:42963/?token=wz9HwPavdvyYTXN_hmSfTg-rYVlPsdDmwHi7U5nWfaI
+EXIT=0

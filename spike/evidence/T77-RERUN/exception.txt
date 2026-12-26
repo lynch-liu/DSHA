@@ -1,0 +1,41 @@
+12-26 09:27:15.466  2687  2847 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10302; state: DISABLED
+12-26 09:27:15.468  2687  2847 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10302; state: DISABLED
+12-26 09:27:15.468  2687  2847 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10302; state: DISABLED
+12-26 09:27:15.468  2687  2847 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10302; state: ENABLED
+12-26 09:27:15.470  2687  2848 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10302; state: ENABLED
+12-26 09:27:15.478  1254  1254 I app_process64: PreZygoteFork(): stray_non_movable_objects_.size() = 7
+12-26 09:27:15.516  1254  1254 D Zygote  : Forked child process 6899
+12-26 09:27:15.519  2687  2848 W ActivityManager: Slow operation: 57ms so far, now at startProcess: returned from zygote!
+12-26 09:27:15.519  2687  2848 W ActivityManager: Slow operation: 57ms so far, now at startProcess: done updating battery stats
+12-26 09:27:15.520  2687  2848 W ActivityManager: Slow operation: 57ms so far, now at startProcess: building log message
+12-26 09:27:15.520  2687  2848 I ActivityManager: Start proc 6899:com.dsh.shell/u0a302 for service {com.dsh.shell/com.dsh.shell.DshNotificationListener}
+12-26 09:27:15.520  2687  2848 W ActivityManager: Slow operation: 58ms so far, now at startProcess: starting to update pids map
+12-26 09:27:15.520  2687  2848 W ActivityManager: Slow operation: 58ms so far, now at startProcess: done updating pids map
+12-26 09:27:15.540  6899  6899 I com.dsh.shell: Late-enabling -Xcheck:jni
+12-26 09:27:15.574  6899  6899 E com.dsh.shell: Unknown bits set in runtime_flags: 0x40000000
+12-26 09:27:15.574  6899  6899 I com.dsh.shell: Using generational CollectorTypeCC GC.
+12-26 09:27:15.601  6899  6899 D ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-26 09:27:15.610  6899  6899 I OneTrace: Mark active for pid=6899? true
+12-26 09:27:15.610  6899  6899 D cutils-dev: otrace_set_tracing_enabled? true
+12-26 09:27:15.611  6899  6912 D cutils-dev: properties changed in otrace_seq_number_changed!
+12-26 09:27:15.626  2687  3796 D OplusDexOptimizeManager: Do not in AppLaunchOptList!
+12-26 09:27:15.631  2687  3796 I OplusAppSwitchManagerService: appswitch hasProcess ActivityRecord{94d8e8 u0 com.dsh.shell/.MainActivity t477}
+12-26 09:27:15.631  1478  1478 E PerformanceService: Failed to open /proc/sys/kernel/sched_impt_tgid (2): No such file or directory, Linux version 4.14.180
+12-26 09:27:15.631  2687  3796 I OplusAppSwitchManager: notifyAppSwitch the same packageName!
+12-26 09:27:15.631  2687  3796 I OplusAppSwitchManagerService: appswitch hasProcess ActivityRecord{94d8e8 u0 com.dsh.shell/.MainActivity t477}
+12-26 09:27:15.635  2687  3278 I MotorManagerService: notifyActivityChanged: mBackgroudPkg = com.dsh.shell mFocusPkg = com.dsh.shell mBackActivity = com.dsh.shell.MainActivity mFocusActivity = com.dsh.shell.MainActivity
+12-26 09:27:15.637  2687  3796 V OplusZoomWindowManagerService: onAnimationFinished:  r = ActivityRecord{94d8e8 u0 com.dsh.shell/.MainActivity t477}
+12-26 09:27:15.637  2687  3796 I OplusAppSwitchManagerService:  handleAppVisible , r = ActivityRecord{94d8e8 u0 com.dsh.shell/.MainActivity t477}
+12-26 09:27:15.639  2687  3796 V OplusZoomWindowManagerService: onAnimationFinished:  r = ActivityRecord{94d8e8 u0 com.dsh.shell/.MainActivity t477}
+12-26 09:27:15.641  2687  3796 D ActivityTrigger: ActivityTrigger activityPauseTrigger 
+12-26 09:27:15.646 18816 18825 V BinderSender: Uid 10302 starts
+12-26 09:27:15.647  5050 16903 D OplusAtlas.OplusAtlasEventDispatch: setEvent:atlas_event_on_foreground_activities_changed info:pid:6899,uid:10302,hasForegroundActivities:1
+12-26 09:27:15.648 18816 18825 V BinderSender: Uid 10302 already starts
+12-26 09:27:15.648  5050  5706 D OplusAtlas.OplusAudioScene: callback success event:atlas_event_on_foreground_activities_changed eventInfo:pid:6899,uid:10302,hasForegroundActivities:1
+12-26 09:27:15.648  6173 13434 V DeepThinker: ProcessManager: onForegroundActivitiesChanged pid:6899, uid:10302, foregroundActivities:true
+12-26 09:27:15.649  5050  5799 D OplusAtlas.OplusMessageHandler: handleMessage: Msg { when=0 what=2 obj=com.oplus.atlas.OplusAtlasEvent@90d3fb0 target=com.oplus.atlas.OplusMessageHandler$MyHandler }
+12-26 09:27:15.649  6899  6899 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10302; state: ENABLED
+12-26 09:27:15.649  6899  6899 I oplus.android.OplusFrameworkFactoryImpl: get feature:IOplusAutoResolutionFeature
+12-26 09:27:15.649  6899  6899 I oplus.android.OplusFrameworkFactoryImpl: getOplusAutoResolutionFeature
+12-26 09:27:15.650  6899  6899 D CompactWindowAppManager: initCompactApplicationInfo 
+EXIT=0

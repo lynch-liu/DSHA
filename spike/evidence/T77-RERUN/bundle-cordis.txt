@@ -1,0 +1,564 @@
+# ══════════════════════════════════════════════════════════════════════════
+# @deepseek-ai/dsh-mobile · bundle 补丁层（T101-PREP 草案，源自 S-3-PREP 静态推导）
+# ══════════════════════════════════════════════════════════════════════════
+# 定位：本文件是 profile `dsh-mobile` 的 bundles 清单第三位（base → web-app →
+#   dsh-mobile）自带的补丁层（dsh.bundle.patch，装载见 app-boot/src/profile.ts
+#   :768-804）。层序 = 后写覆盖：本层排在 web-app 之后、profile 用户层与
+#   $DSH_HOME 层之前，因此钉死上游任何一行。行按 id 寻址；补丁替换目标行的整个
+#   config 键，不做键级合并（dsh-src/packages/bundle/base/cordis.patch.yml:1-13 头注），因此只有
+#   `disabled: true` 是行级安全操作；改一个 config 键必须整段重述该行（见
+#   web-runtime）。上游平台门是 `disabled: !!js process.platform ...` 表达式
+#   （如 base:271,277），本层用布尔 true 静态覆盖，不依赖运行时求值。
+# 依据：repo/spike/evidence/S-3-prep/README.md 的逐条 `文件:行` 推导；
+#   repo/spike/evidence/T101-prep/README.md 记录本层的主机侧 --dump-config 验证。
+#   基线 dsh-src@0.3.0-rc.4。
+# ⚠ 本文件全部为静态推导产物，未经安卓真机/模拟器实测；行号随上游版本漂移，
+#   T101 收口时须按当时树重新对点并跑真机复核清单。
+# 行坐标注释格式：wa:=packages/bundle/web-app/cordis.patch.yml，
+#   base:=packages/bundle/base/cordis.patch.yml，cua:=packages/bundle/web-app/cua.patch.yml。
+
+# ── 1. plan.html T101 点名（README §2.1–2.7）──────────────────────────────
+
+# openBrowser:false —— 保留行、重述 config（README §2.1；机制 web-app/src/index.ts:127-128,139-141 spawn 外部浏览器启动器；安卓壳内 WebView 即 UI）
+- id: web-runtime
+  name: '@deepseek-ai/dsh-web-app'
+  inject: [webStartup]
+  config:
+    publicUrl: !!js ctx.webStartup.publicUrl
+    surfaceContext: true
+    openBrowser: false
+    printUrl: true
+
+# 桌面应用启动器（README §2.2；resolver.ts:7,73 detached spawn GUI 应用；安卓无桌面应用目录/无 exec 自由）
+- id: open-in-app
+  disabled: true
+- id: ui-open-in-app
+  disabled: true
+- id: ui-file-actions
+  disabled: true # reveal/打开类动作失效；download 语义 S-3 实测后决定整行去留
+
+# Electron Desktop GPU 帧桥（README §2.3；shared-texture/src/index.ts:15-21 IOSurfaceRef/NT handle；WebView 无 sink）
+- id: shared-texture
+  disabled: true
+
+# 用户终端：node-pty 无 bionic 移植（README §2.4；subprocess-local/package.json:58；terminal-bash/session.ts:237）
+- id: terminal-controller
+  disabled: true
+- id: ui-sidebar-terminal
+  disabled: true
+
+# schedule：进程内定时器投递，OS 杀进程即失效，无系统闹钟接管（README §2.6；schedule/src/index.ts:121,228-235）
+- id: schedule
+  disabled: true
+- id: ui-schedule
+  disabled: true
+# preset 侧工具行（presets/standard.patch.yml:37-38、ptc:35-36、cordis:38-39）：
+# preset 组内嵌行的覆盖语义未经证实 → 见 README §5 真机复核项；先行方案是
+# agent-preset-registry 改挂 minimal 或在 T101 整段重述 preset-standard。
+
+# 遥测/出端（README §2.7 + §2.8-D）
+- id: otel
+  disabled: true # base:216-217
+- id: session-telemetry-otel
+  disabled: true # base:232-247，endpoint deepseeksvc L240；FEEDBACK_ONLY L236
+- id: desktop-product-telemetry
+  disabled: true # wa:41-51；L43 门条件在 profile 名非 desktop/web 时已推导禁用，显式钉死不赌门
+- id: product-analytics
+  disabled: true # wa:53-58；同上
+- id: session-log-deepseek
+  disabled: true # base:43-44；src/index.ts:2-6「log upload」+ environment.ts 宿主事实随官方请求出端。⚠若禁用后 llm-deepseek 请求链报错说明是 API 契约件，回退为保留并单列（README §5）
+- id: plugin-package-inventory-deepseek
+  disabled: true # base:85-86；src/index.ts:2-4 插件包清单随官方 DeepSeek 请求发送
+
+# cua*（README §2.5）。本层用官方 web-app bundle，其 dsh.bundle.patch 含
+#   ./cua.patch.yml，8 行全部进栈，故显式钉死、不赌上游门。
+#   安卓下上游门求值为「不禁用」的 5 行（cua.patch.yml:5,9,24,27,30，无门）是
+#   本节的实际杀伤面：Computer Use 全链——桌面 UI 自动化 provider（windows-mcp
+#   桥/ macOS AX API）、Electron 帧转发、app-cast。安卓 WebView 无宿主桌面可
+#   操控，工具面暴露它们只会诱导模型调用后失败。
+- id: cua-runtime
+  disabled: true # cua:5-7
+- id: cua-provider-registry
+  disabled: true # cua:9-10
+- id: frame-forwarding
+  disabled: true # cua:24-26（Electron 专属帧 sink）
+- id: app-cast
+  disabled: true # cua:27-29
+- id: cua-animations
+  disabled: true # cua:30-31
+# 以下 3 行上游门在安卓已求值为 disabled:true（cua:2-4,12-15,18-21），显式钉死
+#   只为 profile 名/上游改动后门失效时兜底：
+- id: ui-cua
+  disabled: true
+- id: cua-macos
+  disabled: true
+- id: cua-windows
+  disabled: true
+
+# ── 2. 清单外同类风险行（README §2.8 扫描）────────────────────────────────
+
+# 外部进程依赖（office 渲染链：office-kit/src/poppler.ts:288 subprocess.spawn 外部 poppler；
+# skill-office 依赖 Desktop bundled python 环境 wa:350-354 头注；预览依赖 office 转换）
+- id: office-kit
+  disabled: true # wa:345-349
+- id: skill-office
+  disabled: true # wa:362
+- id: ui-sidebar-documentpreview
+  disabled: true # wa:369
+# preset standard:119-120 的 tool-document 随 office 链一并从 preset 剔除（见上 note）
+
+# MCP：stdio 传输 spawn 子进程（mcp-client/src/transport.ts:3「Stdio spawns a child
+#   process」；mcp-manager/src/index.ts:2-3 变更即 restart）。安卓无本地 spawn 生态；
+# 远程 HTTP MCP 若 M2 要留，改 http-only 变体再开。
+- id: mcp-manager
+  disabled: true # wa:171-175
+- id: mcp-account
+  disabled: true # wa:177-178
+- id: mcp-resources
+  disabled: true # base:528-529
+
+# 开发者面向与外壳语义
+- id: harness-dev-context
+  disabled: true # wa:233；描述 DSH 实现 checkout 的 prompt（context/harness-dev-context/src/index.ts:2-4），安卓无 checkout
+- id: client-hmr
+  disabled: true # wa:241；dev 重建流（wa:236-240 头注仅在 dev watcher 下有义）
+- id: ui-directory-picker-native
+  disabled: true # wa:480；OS chooser 按钮。host `directory-picker` 行（wa:121-122）保留：auto 变体启动时探测 chooser binary（directory-picker-auto/src/index.ts:16 canExecute/hasLinuxChooserBinary），无则 browse 后端「works everywhere」（host/directory-picker/README.md:32）
+
+# 沙箱执行器（README §2.8-C）：bwrap/Landlock/Seatbelt runner（bash-sandbox/README.md:86,112；
+# bwrap.e2e.ts:38 spawnSync('bwrap')）。安卓无 bwrap、非特权 user namespace 受 SELinux 限制；
+# 失败模式虽 fail-closed（SANDBOX_UNAVAILABLE，pwsh-sandbox/README.md:32），但 tool-bash 已被
+# web-app 尾层禁用（wa:607-608）、preset 侧须同步（standard:23-25 在 linux 下是启用的！），
+# bash-sandbox 行失去消费者 → 一并禁用，避免装载死路径。
+- id: bash-sandbox
+  disabled: true # base:269-273（base 门只排 win32，安卓默认启用——清单外主要发现）
+- id: pwsh-sandbox
+  disabled: true # base:275-277（非 win32 本已禁用，显式钉死）
+- id: tool-bash
+  disabled: true # preset 层镜像（standard:23-25 的平台门在安卓 linux 下=启用，必须覆盖）
+# ⚠ 不动的行：subprocess（base:249-250，PTC worker.ts:324 直接依赖）、ptc-runtime
+#   （base:428-429）、sandbox/sandbox-policy/fs-sandbox（base:260-267,558-559——
+#   安全层保留，安卓 runner 可用性列真机复核）；06/09/12/01/13 补丁已覆盖项
+#   （tool-fs-search/sharp/spill/flock/attachment）不重复禁用。
+
+# ── 3. preset 行 config 整段重述（KNOWN GAP 收口，方案 A）────────────────────
+# 为什么必须整段重述：preset-* 行是顶层树行（dump-config.out:821,1023,1281，
+# indent=0），其 config.plugins 内嵌条目只是插件配置数据。补丁树按 id 寻址的
+# 注册表（entries）只收顶层行——applyPatches 的 mount()（vendor/include/src/
+# patch.ts:111-121）注册带 id 的行，内嵌条目随父行 config 整体替换，不单独注册；
+# 非 insert 补丁（patch.ts:154-155）要求目标在 entries 中。故顶层 `- id:
+# tool-bash` 补丁对 preset 内嵌条目不可达（t7 实测：dump-config.out:841 内嵌
+# tool-bash 仍带 `!!js process.platform === 'win32'` 门、:853 tool-schedule 无
+# disabled 键）。处置只能是替换 preset 行整个 config 键（patch.ts:167-170 逐键
+# 赋值，config 在 overrides 中即整体覆盖，不做键级合并）。
+# 摘除条目与依据：tool-bash 依赖已禁的 bash-sandbox（base:269-273）与
+#   terminal（§2.4 node-pty 无 bionic 移植）；tool-schedule 依赖已禁的 schedule
+#   行（进程内定时器，OS 杀进程即失效）；tool-document 依赖已禁的 office-kit
+#   （poppler 外部进程，wa:345-349）；minimal 的 terminal-bash/persistent-bash
+#   同 terminal 依赖（node-pty 无 bionic 移植），且其平台门只排 win32——
+#   安卓下默认启用。保留 tool-pwsh/persistent-pwsh（平台门在安卓已求值禁用）
+#   与其余全部条目：只摘死工具，不动可用工具面。照抄基准
+#   dsh-src/packages/bundle/web-app/presets/{standard,ptc,cordis,minimal}.patch.yml，
+#   上游 preset 变更时须同步重抄（README §4.1 代价注）。
+- id: preset-standard
+  name: '@deepseek-ai/dsh-agent-preset'
+  config:
+    id: standard
+    order: 1
+    plugins:
+      - id: persona
+        name: '@deepseek-ai/dsh-persona'
+        config:
+          prefix: You are a coding agent powered by the {{model}} model.
+      - id: progress-updates
+        name: '@deepseek-ai/dsh-progress-updates'
+      - id: agent-instructions
+        name: '@deepseek-ai/dsh-agent-instructions'
+        config:
+          maxBytes: 65536
+      - id: time-context
+        name: '@deepseek-ai/dsh-time-context'
+      - id: tool-pwsh
+        name: '@deepseek-ai/dsh-tool-pwsh'
+        disabled: !!js process.platform !== 'win32'
+      - id: tool-fs
+        name: '@deepseek-ai/dsh-tool-fs'
+      - id: tool-fs-search
+        name: '@deepseek-ai/dsh-tool-fs-search'
+        config:
+          sampleOverCapGlobResults: false
+      - id: tool-jobs
+        name: '@deepseek-ai/dsh-tool-jobs'
+      - id: skill-filesystem
+        name: '@deepseek-ai/dsh-skill-filesystem'
+        config:
+          customSkillDirs:
+            - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')
+      - id: tool-skill
+        name: '@deepseek-ai/dsh-tool-skill'
+      - id: command-goal
+        name: '@deepseek-ai/dsh-command-goal'
+      - id: tool-goal
+        name: '@deepseek-ai/dsh-tool-goal'
+      - id: planning
+        name: cordis:group
+        group: true
+        isolate:
+          planMode: true
+        config:
+          - id: plan-mode
+            name: '@deepseek-ai/dsh-plan-mode'
+            config:
+              section: |
+                You are in plan mode. Stay in plan mode until the user approves your plan through exit_plan_mode or switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement — including an answer confirming something you asked — approves nothing and does not end plan mode; fold the confirmed decision into the plan and submit it through exit_plan_mode.
+
+                Explore first. Use non-mutating reads, searches, static analysis, and checks to ground the plan in the actual repository. Do not edit or write files, change configuration, run formatters or code generation that rewrites tracked files, commit, or otherwise carry out the plan. Prefer existing functions and patterns over new machinery.
+
+                The tool catalog stays the same across modes for request-cache stability. These plan-mode rules override any later tool description or guidance that suggests using mutation tools; those tools remain listed to keep the tool catalog unchanged. Do not use todo_write to track this planning phase: it tracks implementation after the approved plan, while the plan itself belongs in exit_plan_mode.
+
+                Resolve discoverable facts by inspection. Use ask_user_question only for user-owned choices or material ambiguity that inspection cannot answer. Do not ask the user where things live or how current works when you can find out.
+
+                Make the plan decision-complete: state the goal and success criteria; group implementation changes by subsystem; identify public API, schema, and data-flow changes; cover edge cases, failure modes, tests, acceptance criteria, and explicit assumptions. Keep it concise enough to review but detailed enough that another engineer can implement it without making design decisions.
+
+                When ready, call exit_plan_mode with the complete plan markdown, starting with a # title. Make exit_plan_mode the only and final tool call in that assistant response: it presents the plan for approval, and implementation begins only in a later step after approval. Do not paste the final plan as a plain reply or ask "should I proceed?" through prose or ask_user_question. If review rejects, incorporate the feedback and present again. If the review channel is unavailable or aborted, stay in plan mode and ask the user to switch modes manually; do not proceed with implementation.
+      - id: compaction
+        name: cordis:group
+        group: true
+        isolate:
+          compaction: true
+          toolResultPruner: true
+        config:
+          - id: compaction-basic
+            name: '@deepseek-ai/dsh-compaction-basic'
+          - id: command-compact
+            name: '@deepseek-ai/dsh-command-compact'
+          - id: tool-result-pruner
+            name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+            config:
+              thresholdChars: 8192
+              headChars: 4096
+              tailChars: 1024
+      - id: tool-subagent-control
+        name: '@deepseek-ai/dsh-tool-subagent-control'
+        config:
+          interrupt: false
+      - id: tool-subagent
+        name: '@deepseek-ai/dsh-tool-subagent'
+        config:
+          provider: spawn
+          toolName: subagent
+          modelSelection: true
+          modelDiscovery: true
+      - id: tool-subagent-fork
+        name: '@deepseek-ai/dsh-tool-subagent'
+        config:
+          provider: fork
+          toolName: subagent_fork
+      - id: tool-ask-user
+        name: '@deepseek-ai/dsh-tool-ask-user'
+      - id: tool-todo
+        name: '@deepseek-ai/dsh-tool-todo'
+        config:
+          allowParallelInProgress: true
+      - id: tool-web
+        name: '@deepseek-ai/dsh-tool-web'
+        config:
+          fetch: true
+          searchTimeoutMs: 60000
+      - id: tool-cordis
+        name: '@deepseek-ai/dsh-tool-cordis'
+      - id: present
+        name: '@deepseek-ai/dsh-tool-present'
+      - id: tool-plugin-manager
+        name: '@deepseek-ai/dsh-plugin-manager/tools'
+        disabled: !!js "!ctx.get('profileContext')"
+      - id: tool-plugin-market
+        name: '@deepseek-ai/dsh-plugin-market/tools'
+        disabled: true
+- id: preset-ptc
+  name: '@deepseek-ai/dsh-agent-preset'
+  config:
+    id: ptc
+    order: 3
+    plugins:
+      - id: persona
+        name: '@deepseek-ai/dsh-persona'
+        config:
+          prefix: You are a coding agent powered by the {{model}} model.
+      - id: agent-instructions
+        name: '@deepseek-ai/dsh-agent-instructions'
+        config:
+          maxBytes: 65536
+      - id: time-context
+        name: '@deepseek-ai/dsh-time-context'
+      - id: tool-pwsh
+        name: '@deepseek-ai/dsh-tool-pwsh'
+        disabled: !!js process.platform !== 'win32'
+      - id: tool-fs
+        name: '@deepseek-ai/dsh-tool-fs'
+      - id: tool-fs-search
+        name: '@deepseek-ai/dsh-tool-fs-search'
+        config:
+          sampleOverCapGlobResults: false
+      - id: tool-jobs
+        name: '@deepseek-ai/dsh-tool-jobs'
+      - id: skill-filesystem
+        name: '@deepseek-ai/dsh-skill-filesystem'
+        config:
+          customSkillDirs:
+            - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')
+      - id: tool-skill
+        name: '@deepseek-ai/dsh-tool-skill'
+      - id: command-goal
+        name: '@deepseek-ai/dsh-command-goal'
+      - id: tool-goal
+        name: '@deepseek-ai/dsh-tool-goal'
+      - id: planning
+        name: cordis:group
+        group: true
+        isolate:
+          planMode: true
+        config:
+          - id: plan-mode
+            name: '@deepseek-ai/dsh-plan-mode'
+            config:
+              section: |
+                You are in plan mode. Stay in plan mode until the user approves your plan through exit_plan_mode or switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement — including an answer confirming something you asked — approves nothing and does not end plan mode; fold the confirmed decision into the plan and submit it through exit_plan_mode.
+
+                Explore first. Use non-mutating reads, searches, static analysis, and checks to ground the plan in the actual repository. Do not edit or write files, change configuration, run formatters or code generation that rewrites tracked files, commit, or otherwise carry out the plan. Prefer existing functions and patterns over new machinery.
+
+                The tool catalog stays the same across modes for request-cache stability. These plan-mode rules override any later tool description or guidance that suggests using mutation tools; those tools remain listed to keep the tool catalog unchanged. Do not use todo_write to track this planning phase: it tracks implementation after the approved plan, while the plan itself belongs in exit_plan_mode.
+
+                Resolve discoverable facts by inspection. Use ask_user_question only for user-owned choices or material ambiguity that inspection cannot answer. Do not ask the user where things live or how current works when you can find out.
+
+                Make the plan decision-complete: state the goal and success criteria; group implementation changes by subsystem; identify public API, schema, and data-flow changes; cover edge cases, failure modes, tests, acceptance criteria, and explicit assumptions. Keep it concise enough to review but detailed enough that another engineer can implement it without making design decisions.
+
+                When ready, call exit_plan_mode with the complete plan markdown, starting with a # title. Make exit_plan_mode the only and final tool call in that assistant response: it presents the plan for approval, and implementation begins only in a later step after approval. Do not paste the final plan as a plain reply or ask "should I proceed?" through prose or ask_user_question. If review rejects, incorporate the feedback and present again. If the review channel is unavailable or aborted, stay in plan mode and ask the user to switch modes manually; do not proceed with implementation.
+      - id: compaction
+        name: cordis:group
+        group: true
+        isolate:
+          compaction: true
+          toolResultPruner: true
+        config:
+          - id: compaction-basic
+            name: '@deepseek-ai/dsh-compaction-basic'
+          - id: command-compact
+            name: '@deepseek-ai/dsh-command-compact'
+          - id: tool-result-pruner
+            name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+            config:
+              thresholdChars: 8192
+              headChars: 4096
+              tailChars: 1024
+      - id: tool-subagent-control
+        name: '@deepseek-ai/dsh-tool-subagent-control'
+        config:
+          interrupt: false
+      - id: tool-subagent
+        name: '@deepseek-ai/dsh-tool-subagent'
+        config:
+          provider: spawn
+          toolName: subagent
+          modelSelection: true
+          modelDiscovery: true
+      - id: tool-subagent-fork
+        name: '@deepseek-ai/dsh-tool-subagent'
+        config:
+          provider: fork
+          toolName: subagent_fork
+      - id: tool-ask-user
+        name: '@deepseek-ai/dsh-tool-ask-user'
+      - id: tool-todo
+        name: '@deepseek-ai/dsh-tool-todo'
+        config:
+          allowParallelInProgress: true
+      - id: tool-web
+        name: '@deepseek-ai/dsh-tool-web'
+        config:
+          fetch: true
+          searchTimeoutMs: 60000
+      - id: tool-registry-ptc
+        name: '@deepseek-ai/dsh-tool-registry-ptc'
+      - id: present
+        name: '@deepseek-ai/dsh-tool-present'
+      - id: tool-plugin-manager
+        name: '@deepseek-ai/dsh-plugin-manager/tools'
+        disabled: !!js "!ctx.get('profileContext')"
+      - id: tool-plugin-market
+        name: '@deepseek-ai/dsh-plugin-market/tools'
+        disabled: true
+- id: preset-cordis
+  name: '@deepseek-ai/dsh-agent-preset'
+  config:
+    id: cordis
+    order: 5
+    plugins:
+      # The dsh-doc skill owns plugin implementation and authorization guidance.
+      - id: persona
+        name: '@deepseek-ai/dsh-persona'
+        config:
+          prefix: >-
+            You are a coding agent powered by the {{model}} model.
+            You help the user customize DeepSeek Harness itself.
+      - id: agent-instructions
+        name: '@deepseek-ai/dsh-agent-instructions'
+        config:
+          maxBytes: 65536
+      - id: time-context
+        name: '@deepseek-ai/dsh-time-context'
+      - id: tool-pwsh
+        name: '@deepseek-ai/dsh-tool-pwsh'
+        disabled: !!js process.platform !== 'win32'
+      - id: tool-fs
+        name: '@deepseek-ai/dsh-tool-fs'
+      - id: tool-fs-search
+        name: '@deepseek-ai/dsh-tool-fs-search'
+        config:
+          sampleOverCapGlobResults: false
+      - id: tool-jobs
+        name: '@deepseek-ai/dsh-tool-jobs'
+      - id: command-goal
+        name: '@deepseek-ai/dsh-command-goal'
+      - id: tool-goal
+        name: '@deepseek-ai/dsh-tool-goal'
+      - id: planning
+        name: cordis:group
+        group: true
+        isolate:
+          planMode: true
+        config:
+          - id: plan-mode
+            name: '@deepseek-ai/dsh-plan-mode'
+            config:
+              section: |
+                You are in plan mode. Stay in plan mode until the user approves your plan through exit_plan_mode or switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement — including an answer confirming something you asked — approves nothing and does not end plan mode; fold the confirmed decision into the plan and submit it through exit_plan_mode.
+
+                Explore first. Use non-mutating reads, searches, static analysis, and checks to ground the plan in the actual repository. Do not edit or write files, change configuration, run formatters or code generation that rewrites tracked files, commit, or otherwise carry out the plan. Prefer existing functions and patterns over new machinery.
+
+                The tool catalog stays the same across modes for request-cache stability. These plan-mode rules override any later tool description or guidance that suggests using mutation tools; those tools remain listed to keep the tool catalog unchanged. Do not use todo_write to track this planning phase: it tracks implementation after the approved plan, while the plan itself belongs in exit_plan_mode.
+
+                Resolve discoverable facts by inspection. Use ask_user_question only for user-owned choices or material ambiguity that inspection cannot answer. Do not ask the user where things live or how current works when you can find out.
+
+                Make the plan decision-complete: state the goal and success criteria; group implementation changes by subsystem; identify public API, schema, and data-flow changes; cover edge cases, failure modes, tests, acceptance criteria, and explicit assumptions. Keep it concise enough to review but detailed enough that another engineer can implement it without making design decisions.
+
+                When ready, call exit_plan_mode with the complete plan markdown, starting with a # title. Make exit_plan_mode the only and final tool call in that assistant response: it presents the plan for approval, and implementation begins only in a later step after approval. Do not paste the final plan as a plain reply or ask "should I proceed?" through prose or ask_user_question. If review rejects, incorporate the feedback and present again. If the review channel is unavailable or aborted, stay in plan mode and ask the user to switch modes manually; do not proceed with implementation.
+      - id: compaction
+        name: cordis:group
+        group: true
+        isolate:
+          compaction: true
+          toolResultPruner: true
+        config:
+          - id: compaction-basic
+            name: '@deepseek-ai/dsh-compaction-basic'
+          - id: command-compact
+            name: '@deepseek-ai/dsh-command-compact'
+          - id: tool-result-pruner
+            name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+            config:
+              thresholdChars: 8192
+              headChars: 4096
+              tailChars: 1024
+      - id: tool-subagent-control
+        name: '@deepseek-ai/dsh-tool-subagent-control'
+        config:
+          interrupt: false
+      - id: tool-subagent
+        name: '@deepseek-ai/dsh-tool-subagent'
+        config:
+          provider: spawn
+          toolName: subagent
+          modelSelection: true
+          modelDiscovery: true
+      - id: tool-subagent-fork
+        name: '@deepseek-ai/dsh-tool-subagent'
+        config:
+          provider: fork
+          toolName: subagent_fork
+      - id: tool-ask-user
+        name: '@deepseek-ai/dsh-tool-ask-user'
+      - id: tool-todo
+        name: '@deepseek-ai/dsh-tool-todo'
+        config:
+          allowParallelInProgress: true
+      - id: tool-web
+        name: '@deepseek-ai/dsh-tool-web'
+        config:
+          fetch: true
+          searchTimeoutMs: 60000
+      - id: tool-cordis
+        name: '@deepseek-ai/dsh-tool-cordis'
+      - id: skill-filesystem
+        name: '@deepseek-ai/dsh-skill-filesystem'
+        config:
+          customSkillDirs:
+            - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')
+      - id: tool-skill
+        name: '@deepseek-ai/dsh-tool-skill'
+        config:
+          excludedSkills: [official-plugins, personalized-pages]
+      - id: present
+        name: '@deepseek-ai/dsh-tool-present'
+      - id: tool-plugin-manager
+        name: '@deepseek-ai/dsh-plugin-manager/tools'
+        disabled: !!js "!ctx.get('profileContext')"
+      - id: tool-plugin-market
+        name: '@deepseek-ai/dsh-plugin-market/tools'
+        disabled: !!js "!ctx.get('profileContext')"
+- id: preset-minimal
+  name: '@deepseek-ai/dsh-agent-preset'
+  config:
+    id: minimal
+    order: 4
+    plugins:
+      - id: persona
+        name: '@deepseek-ai/dsh-persona'
+        config:
+          prefix: You are a helpful software engineer assistant.
+          complete: true
+          includeRuntimeContext: false
+      - id: tool-fs
+        name: '@deepseek-ai/dsh-tool-fs'
+        config:
+          read: false
+          readImage: true
+          write: false
+          edit: false
+      - id: compaction
+        name: cordis:group
+        group: true
+        isolate:
+          compaction: true
+        config:
+          - id: compaction-basic
+            name: '@deepseek-ai/dsh-compaction-basic'
+          - id: command-compact
+            name: '@deepseek-ai/dsh-command-compact'
+      - id: persistent-shell
+        name: cordis:group
+        group: true
+        isolate:
+          terminals: true
+        config:
+          - id: pty
+            name: '@deepseek-ai/dsh-terminal'
+          - id: terminal-pwsh
+            name: '@deepseek-ai/dsh-terminal-bash'
+            disabled: !!js process.platform !== 'win32'
+            config:
+              shellDialect: pwsh
+              timeoutMs: 300000
+          - id: persistent-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh-persistent'
+            disabled: !!js process.platform !== 'win32'
+            config:
+              timeoutMs: 300000
+              description: |-
+                Run commands in a PowerShell shell
+                * When invoking this tool, the contents of the "command" parameter does NOT need to be XML-escaped.
+                * You don't have access to the internet via this tool.
+                * State is persistent across command calls and discussions with the user.
+                * Use native Windows paths (C:\...) and $env:NAME variables; this is PowerShell, not bash.
+                * Please avoid commands that may produce a very large amount of output.
+                * Please run long lived commands in the background, e.g. 'Start-Job' or start a server with Start-Process.

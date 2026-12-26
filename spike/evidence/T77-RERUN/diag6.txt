@@ -1,0 +1,286 @@
+=== NEW ENGINE PKG ===
+android-shell
+plugin-auto-approval
+plugin-device
+probe-t72
+=== PROFILE NM ===
+total 1824
+drwx------ 225 u0_a302 u0_a302 12288 2026-12-26 09:49 .
+drwx------   9 u0_a302 u0_a302  4096 2026-12-26 09:49 ..
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @agentclientprotocol
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @anthropic-ai
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @aws
+drwx------  20 u0_a302 u0_a302  4096 2026-12-26 09:49 @aws-sdk
+drwx------   5 u0_a302 u0_a302  4096 2026-12-26 09:49 @babel
+drwx------ 391 u0_a302 u0_a302 20480 2026-12-26 09:49 @deepseek-ai
+drwx------   6 u0_a302 u0_a302  4096 2026-12-26 09:49 @dsh-android
+drwx------   5 u0_a302 u0_a302  4096 2026-12-26 09:49 @earendil-works
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @eslint-community
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @google
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 @img
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @isaacs
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @joplin
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @js-temporal
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @keyv
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @koromix
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @mixmark-io
+drwx------   5 u0_a302 u0_a302  4096 2026-12-26 09:49 @modelcontextprotocol
+drwx------   8 u0_a302 u0_a302  4096 2026-12-26 09:49 @opentelemetry
+drwx------  11 u0_a302 u0_a302  4096 2026-12-26 09:49 @protobufjs
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @sec-ant
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 @sindresorhus
+drwx------   8 u0_a302 u0_a302  4096 2026-12-26 09:49 @smithy
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @stablelib
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @standard-schema
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 @swc
+drwx------   5 u0_a302 u0_a302  4096 2026-12-26 09:49 @types
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 @vscode
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 @xterm
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 acorn
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 acorn-walk
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 agent-base
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 ajv
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 api
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 api-logs
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 argparse
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 base64-js
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 bignumber.js
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 birpc
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 bowser
+drwx------   5 u0_a302 u0_a302  4096 2026-12-26 09:49 brotli
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 buffer-equal-constant-time
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 bundle-name
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 byte-counter
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 bytes
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 cacheable-lookup
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 cacheable-request
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 chokidar
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 chownr
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 clone
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 commander
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 compressible
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 compression
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 content-type
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 core
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 cross-spawn
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 data-uri-to-buffer
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 debug
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 decompress-response
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 default-browser
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 default-browser-id
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 define-lazy-prop
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 depd
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 destroy
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 detect-libc
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 dfa
+drwx------   5 u0_a302 u0_a302  4096 2026-12-26 09:49 diff
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 ecdsa-sig-formatter
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 ee-first
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 encodeurl
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 escape-html
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 etag
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 eventsource
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 eventsource-parser
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 execa
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 extend
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 fast-deep-equal
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 fast-sha256
+drwx------   5 u0_a302 u0_a302  4096 2026-12-26 09:49 fast-uri
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 fetch-blob
+drwx------   5 u0_a302 u0_a302  4096 2026-12-26 09:49 fflate
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 figures
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 fontkit
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 form-data-encoder
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 formdata-polyfill
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 fresh
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 fuzzysort
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 gaxios
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 gcp-metadata
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 get-stream
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 google-auth-library
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 google-logging-utils
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 got
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 hosted-git-info
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 http-cache-semantics
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 http-errors
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 http-proxy-agent
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 http2-wrapper
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 https-proxy-agent
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 human-signals
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 inherits
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 ipaddr.js
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 is-docker
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 is-in-ssh
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 is-inside-container
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 is-plain-obj
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 is-stream
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 is-unicode-supported
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 is-wsl
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 isexe
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 jose
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 js-tokens
+drwx------   5 u0_a302 u0_a302  4096 2026-12-26 09:49 js-yaml
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 jsbi
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 json-bigint
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 json-schema-to-ts
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 json-schema-traverse
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 jwa
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 jws
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 keyv
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 koffi
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 long
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 lowercase-keys
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 lru-cache
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 mime-db
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 mime-types
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 mimic-response
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 minipass
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 minisearch
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 minizlib
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 ms
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 negotiator
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 node-addon-api
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 node-addon-native-custom-loader
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 node-addon-require-builtin
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 node-addon-require-builtin-android-arm64
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 node-addon-require-builtin-android-x64
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 node-addon-require-builtin-win32-x64-msvc
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 node-domexception
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 node-fetch
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 node-pty
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 normalize-url
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 npm-run-path
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 on-finished
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 on-headers
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 open
+drwx------  14 u0_a302 u0_a302  4096 2026-12-26 09:49 openai
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 otlp-exporter-base
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 otlp-transformer
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 p-cancelable
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 p-limit
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 p-retry
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 pako
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 parse-ms
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 parseurl
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 partial-json
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 path-key
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 pend
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 picocolors
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 picomatch
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 pkce-challenge
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 powershell-utils
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 pretty-ms
+drwx------   7 u0_a302 u0_a302  4096 2026-12-26 09:49 protobufjs
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 proxy-agent-negotiate
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 quick-lru
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 range-parser
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 readdirp
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 require-from-string
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 resolve-alpn
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 resolve.exports
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 resources
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 responselike
+drwx------   5 u0_a302 u0_a302  4096 2026-12-26 09:49 restructure
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 retry
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 rrule
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 run-applescript
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 safe-buffer
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 saxes
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 sdk-logs
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 sdk-metrics
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 sdk-trace
+drwx------   7 u0_a302 u0_a302  4096 2026-12-26 09:49 semver
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 send
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 serve-static
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 setprototypeof
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 sharp
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 shebang-command
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 shebang-regex
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 shell-quote
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 sherpa-onnx-node
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 sherpa-onnx-win-x64
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 signal-exit
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 smol-toml
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 ssh-config
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 standardwebhooks
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 statuses
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 strip-final-newline
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 tar
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 tiny-inflate
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 toidentifier
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 ts-algebra
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 tslib
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 turndown
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 type-fest
+drwx------   6 u0_a302 u0_a302  4096 2026-12-26 09:49 undici
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 undici-types
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 unicode-properties
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 unicode-trie
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 unicorn-magic
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 vary
+drwx------   6 u0_a302 u0_a302  4096 2026-12-26 09:49 web-streams-polyfill
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 which
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 which-command
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 ws
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 wsl-utils
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 xmlchars
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 yallist
+drwx------   4 u0_a302 u0_a302  4096 2026-12-26 09:49 yaml
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 yauzl
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 yocto-queue
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 yoctocolors
+drwx------   7 u0_a302 u0_a302  4096 2026-12-26 09:49 zod
+total 56
+drwx------   6 u0_a302 u0_a302  4096 2026-12-26 09:49 .
+drwx------ 225 u0_a302 u0_a302 12288 2026-12-26 09:49 ..
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 android-shell
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 plugin-auto-approval
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 plugin-device
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 probe-t72
+=== ERR AFTER 2600 ===
+at async Promise.all (index 27)
+session-data-persisted
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-a528a840ba2df523/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:43407/?token=Yl-96OSxNS5gOOpiiFEtzA3VfPwG5ADYNplKgxWv_OU
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-a528a840ba2df523/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh: warning: 1 entry did not activate
+auto-approval (@dsh-android/plugin-auto-approval): failed to import: ModuleNotFoundError: Cannot find package '/data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/node_modules/@dsh-android/plugin-auto-approval/index.js'
+at file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:599:19
+at async importFailure (file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5664:3)
+at async inactiveEntries (file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5739:30)
+at async auditStartupEntries (file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5853:19)
+at async boot (file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5922:3)
+at async runProfile (file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/dsh/lib/profile-boot-Dpu3FVYA.js:317:15)
+at async Module.runCli (file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/dsh/lib/bin-BZbjGkn1.js:212:5)
+at async runCli (file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/node_modules/@deepseek-ai/dsh/lib/bin.js:21:2)
+at async file:///data/data/com.dsh.shell/files/engine-a528a840ba2df523/bin/dsh.mjs:10:1
+dsh web: http://127.0.0.1:42165/?token=SAzhjf76QVNhcLXI3A9j3L4j1-VipA7ieohqHL0FtbI
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-a528a840ba2df523/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:43055/?token=mPoMPIh8w5qR40kGy8WaRiXkgyXXja0aB5r9gX2pj7I
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-01c1a6277074d687/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:37933/?token=CO6-kyOJVMxpu9fVOPkHHuo-8xvlgavaWJOoXHAGatU
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-ca423c6eb96850fc/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:43129/?token=ucajoAARjtI9llDYjMKfNhHmxeGmgLm6LyFc9Ms3QWs
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-c2766b379b0c9279/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:38269/?token=xMel_Xvj5bcvgm02dH-RmOIPtIIPQwYmoc0aHzb7Bys
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:38713/?token=C5oIrpHlr3rlY1vUX1qacstTMvsIDsthV6tbmHFM-10
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)
+dsh web: http://127.0.0.1:42963/?token=wz9HwPavdvyYTXN_hmSfTg-rYVlPsdDmwHi7U5nWfaI
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-03b0b3012e9bc7ff/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[android-device] device tools: 14 registered (14 new)

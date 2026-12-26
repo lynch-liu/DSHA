@@ -1,0 +1,10 @@
+== tail 6 ==
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-238bb8949f003a49/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+== did-not-activate in this boot? ==
+0
+EXIT=1

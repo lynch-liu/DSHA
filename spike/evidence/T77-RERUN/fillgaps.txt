@@ -1,0 +1,8 @@
+== verify ==
+0
+3
+DEEPSEEK_API_KEY=sk-fake-t77-local
+dist
+index.js
+package.json
+EXIT=0

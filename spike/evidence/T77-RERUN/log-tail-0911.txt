@@ -1,0 +1,40 @@
+at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)
+at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-53e8573a82035acc/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+dsh: startup failed: 2 required plugins did not activate
+Failed plugins (3):
+session-persistence-jsonl
+Package: @deepseek-ai/dsh-session-persistence-jsonl
+failed to import: file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12
+at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-53e8573a82035acc/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+dsh: startup failed: 2 required plugins did not activate
+Failed plugins (3):
+session-persistence-jsonl
+Package: @deepseek-ai/dsh-session-persistence-jsonl
+failed to import: file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js:10
+import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: The requested module '@deepseek-ai/dsh-session-persistence' does not provide an export named 'SESSION_FORK_INHERITED_COUNT_MISMATCH'
+at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:573:12
+at async Entry._init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:856:22)
+at async Entry.init (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:844:4)
+at async Entry.update (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:767:10)
+at async EntryGroup.create (file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:204:3)
+at async file:///data/data/com.dsh.shell/files/engine-53e8573a82035acc/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:255:20
+at async Promise.all (index 27)
+session-data-persisted
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-a528a840ba2df523/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]

@@ -1,0 +1,2 @@
+12-26 10:01:31.756  5177  5177 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '400' '|' 'grep' '-E' 'capability|screen_read|screen_tap|approval''
+12-26 10:01:35.187  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:sh -c "logcat -d -t 600 | grep -iE 'capability|screen_read|screen_tap|approval' | tail -30"'

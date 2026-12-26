@@ -1,0 +1,8 @@
+SYSTEM_ALERT_WINDOW: No operations. Default mode: default
+READ_CLIPBOARD: No operations. Default mode: allow
+WRITE_CLIPBOARD: No operations. Default mode: allow
+MANAGE_EXTERNAL_STORAGE: default; rejectTime=+10h47m17s707ms ago
+CAMERA: No operations. Default mode: allow
+RECORD_AUDIO: No operations. Default mode: allow
+(ACCESS_NOTIFICATION_POLICY / REQUEST_IGNORE_BATTERY_OPTIMIZATIONS are not AppOps strings on this build)
+dumpsys appops full contains no entry for uid 10302 -> no appops overrides recorded; all ops at default

@@ -1,0 +1,17 @@
+Starting: Intent { cmp=com.dsh.shell/.MainActivity }
+12-26 09:54:50.774 13949 14028 I DSHSHELL: engine started: libnode=/data/app/~~2j1IMk32nKLA9cFnsl2_OA==/com.dsh.shell-tYG-YUxecDeeodGk5nhLOA==/lib/arm64/libnode.so engineDir=/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1 dshHome=/data/user/0/com.dsh.shell/files/dsh-home bridgeFd=186
+12-26 09:54:50.779  1541  1541 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-26 09:54:50.790  1541  1541 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-26 09:54:50.801  1541  1541 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-26 09:54:50.812  1541  1541 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-26 09:54:50.824  1541  1541 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-26 09:54:50.835  1541  1541 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-26 09:54:50.846  1541  1541 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-26 09:54:50.857  1541  1541 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-26 09:54:50.868  1541  1541 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+12-26 09:54:50.878 13949 14038 I ControlChannel: control: ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+12-26 09:54:50.878 13949 14038 I DSH-ENGINE: ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+12-26 09:54:50.879  1541  1541 D OplusMovieIdle: updateLayerStacks,mOmiSupport is not supoort
+=== ALL DSHSHELL ===
+12-26 09:54:50.737 13949 14028 D nativeloader: Load /data/app/~~2j1IMk32nKLA9cFnsl2_OA==/com.dsh.shell-tYG-YUxecDeeodGk5nhLOA==/lib/arm64/libdshshell.so using class loader ns clns-4 (caller=/data/app/~~2j1IMk32nKLA9cFnsl2_OA==/com.dsh.shell-tYG-YUxecDeeodGk5nhLOA==/base.apk): ok
+12-26 09:54:50.774 13949 14028 I DSHSHELL: engine started: libnode=/data/app/~~2j1IMk32nKLA9cFnsl2_OA==/com.dsh.shell-tYG-YUxecDeeodGk5nhLOA==/lib/arm64/libnode.so engineDir=/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1 dshHome=/data/user/0/com.dsh.shell/files/dsh-home bridgeFd=186

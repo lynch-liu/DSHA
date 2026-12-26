@@ -1,0 +1,8 @@
+main: ring buffer is 256 KiB (251 KiB consumed, 724 KiB readable), max entry is 5120 B, max payload is 4068 B
+system: ring buffer is 256 KiB (255 KiB consumed, 975 KiB readable), max entry is 5120 B, max payload is 4068 B
+crash: ring buffer is 256 KiB (64 KiB consumed, 3 KiB readable), max entry is 5120 B, max payload is 4068 B
+12-26 09:18:11.579  3083  3341 W EngineService: watchdog probe :37933 FAILED: java.net.SocketException: Socket is closed
+12-26 09:18:11.580  3083  3341 W EngineService: watchdog: probe failed :37933 — confirming in 5000ms
+12-26 09:18:16.600  3083  3341 W EngineService: watchdog probe :37933 FAILED: java.net.SocketException: Socket is closed
+12-26 09:18:16.601  3083  3341 E EngineService: watchdog: engine dead on :37933 — process-level restart
+EXIT=0

@@ -1,0 +1,39 @@
+== crash buffer ==
+12-26 08:58:56.293 28013 28036 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 08:58:56.294 28013 28036 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 28036 (control-channel), pid 28013 (com.dsh.shell)
+12-26 08:59:15.742 28245 28270 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 08:59:15.743 28245 28270 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 28270 (control-channel), pid 28245 (com.dsh.shell)
+12-26 09:00:23.121 28448 28475 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:00:23.121 28448 28475 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 28475 (control-channel), pid 28448 (com.dsh.shell)
+12-26 09:01:27.104 28774 28885 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:01:31.212 28904 28927 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:01:31.212 28904 28927 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 28927 (control-channel), pid 28904 (com.dsh.shell)
+12-26 09:01:35.186 28955 29075 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:01:39.289 29098 29120 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:01:39.290 29098 29120 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 29120 (control-channel), pid 29098 (com.dsh.shell)
+12-26 09:01:49.394 29201 29234 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x72db031328)
+12-26 09:01:49.443 29201 29298 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:01:53.360 29341 29371 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:01:53.360 29341 29371 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 29371 (control-channel), pid 29341 (com.dsh.shell)
+12-26 09:02:03.322 29494 29524 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:02:03.322 29494 29524 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 29524 (control-channel), pid 29494 (com.dsh.shell)
+12-26 09:02:10.752 29590 29621 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:02:10.753 29590 29621 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 29621 (control-channel), pid 29590 (com.dsh.shell)
+12-26 09:02:30.171 29735 29764 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:02:30.171 29735 29764 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 29764 (control-channel), pid 29735 (com.dsh.shell)
+12-26 09:10:52.125 32323 32358 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x72db031328)
+12-26 09:10:52.176 32323 32422 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:10:56.172 32439 32462 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:10:56.172 32439 32462 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 32462 (control-channel), pid 32439 (com.dsh.shell)
+12-26 09:11:03.352 32508 32530 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:11:03.352 32508 32530 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 32530 (control-channel), pid 32508 (com.dsh.shell)
+12-26 09:11:22.633 32603 32630 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:11:22.634 32603 32630 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 32630 (control-channel), pid 32603 (com.dsh.shell)
+== main buffer around 09:18:11 ==
+12-26 09:18:11.579  3083  3341 W EngineService: watchdog probe :37933 FAILED: java.net.SocketException: Socket is closed
+12-26 09:18:11.580  3083  3341 W EngineService: watchdog: probe failed :37933 — confirming in 5000ms
+12-26 09:18:16.600  3083  3341 W EngineService: watchdog probe :37933 FAILED: java.net.SocketException: Socket is closed
+12-26 09:18:16.601  3083  3341 E EngineService: watchdog: engine dead on :37933 — process-level restart
+12-26 09:18:16.638  3641  3775 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.dsh.shell
+12-26 09:18:20.633  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:run-as com.dsh.shell sh /data/local/tmp/debug-connect.sh ; echo EXIT=$?'
+EXIT=0

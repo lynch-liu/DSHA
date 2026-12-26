@@ -1,0 +1,18 @@
+=== ALL STARTUP LOGS RECENT ===
+=== ENGINE-LEVEL LOGS ===
+total 24
+drwx------ 3 u0_a302 u0_a302 4096 2026-12-26 09:49 .
+drwx------ 5 u0_a302 u0_a302 4096 2026-12-26 09:49 ..
+drwx------ 3 u0_a302 u0_a302 4096 2026-12-26 09:49 profiles
+/data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/files/dsh-home-probe/engine-probe-t72.log
+/data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/files/dsh-home-probe/engine-probe.log
+=== STDERR CAPTURE ===
+total 56
+drwx------ 2 u0_a302 u0_a302 4096 2026-12-26 09:49 .
+drwx------ 9 u0_a302 u0_a302 4096 2026-12-26 09:49 ..
+-rwx--x--x 1 u0_a302 u0_a302  864 2026-12-26 09:49 addon.js
+-rwx--x--x 1 u0_a302 u0_a302  831 2026-12-26 09:49 env.js
+-rwx--x--x 1 u0_a302 u0_a302 1990 2026-12-26 09:49 node-pty.js
+-rwx--x--x 1 u0_a302 u0_a302 1677 2026-12-26 09:49 sharp.js
+-rwx--x--x 1 u0_a302 u0_a302 1167 2026-12-26 09:49 sqlite.js
+installed at 1798249775590

@@ -1,0 +1,3 @@
+echo === DROPBOX ===; ls /data/system/dropbox/ 2>/dev/null | grep -i dsh
+echo === FIND LOGS ===; run-as com.dsh.shell sh -c 'find /data/user/0/com.dsh.shell/files -maxdepth 3 \( -name "*.log" -o -name "*stderr*" -o -name "*dump*" \) 2>/dev/null | head -20'
+echo === LOGCAT ALL dsh ===; logcat -d -b all 2>/dev/null | grep -iE 'com.dsh.shell' | grep -ivE 'Battery|AppStats|Oplus|Theia|InputMethod|AppSwitch|PeopleSpace' | tail -40

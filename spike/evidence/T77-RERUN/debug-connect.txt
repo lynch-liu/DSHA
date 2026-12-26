@@ -1,0 +1,26 @@
+PORT=37933 TOKEN=CO6-kyOJVMxpu9fVOPkHHuo-8xvlgavaWJOoXHAGatU
+--- connect headers ---
+HTTP/1.1 302 Found
+cache-control: no-store
+location: ./api/remote.mux
+referrer-policy: no-referrer
+set-cookie: dsh-auth-50_F-8GDTixd4K5DMvcHblmQ_7YRGI0EtUTSZ6l0T2Y=v2.eyJ2ZXJzaW9uIjoyLCJhdXRob3JpdHkiOiIxMjcuMC4wLjE6Mzc5MzMiLCJpZCI6IjJmNzdjNzE1LTFjYTgtNDg1Yy1hNTdhLTMzNWJhNjZmMjcwMSIsImlzc3VlZEF0IjoxNzk4MjQ3OTAwODA3LCJleHBpcmVzQXQiOjE4MDA4Mzk5MDA4MDd9.AJDyVxnU0nAjhwkJasIBKuzj81Sg-nX3-DLv0eeZV1E; Max-Age=2592000; Path=/; Expires=Mon, 25 Jan 2027 01:18:20 GMT; HttpOnly; SameSite=Strict
+Date: Sat, 26 Dec 2026 01:18:20 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+--- connect body (first 300B) ---
+
+--- connect err (last 10 lines) ---
+< location: ./api/remote.mux
+< referrer-policy: no-referrer
+< set-cookie: dsh-auth-50_F-8GDTixd4K5DMvcHblmQ_7YRGI0EtUTSZ6l0T2Y=v2.eyJ2ZXJzaW9uIjoyLCJhdXRob3JpdHkiOiIxMjcuMC4wLjE6Mzc5MzMiLCJpZCI6IjJmNzdjNzE1LTFjYTgtNDg1Yy1hNTdhLTMzNWJhNjZmMjcwMSIsImlzc3VlZEF0IjoxNzk4MjQ3OTAwODA3LCJleHBpcmVzQXQiOjE4MDA4Mzk5MDA4MDd9.AJDyVxnU0nAjhwkJasIBKuzj81Sg-nX3-DLv0eeZV1E; Max-Age=2592000; Path=/; Expires=Mon, 25 Jan 2027 01:18:20 GMT; HttpOnly; SameSite=Strict
+< Date: Sat, 26 Dec 2026 01:18:20 GMT
+< Connection: keep-alive
+< Keep-Alive: timeout=5
+< Transfer-Encoding: chunked
+< 
+{ [5 bytes data]
+* Connection #0 to host 127.0.0.1 left intact
+EXIT=0

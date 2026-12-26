@@ -1,0 +1,23 @@
+=== LOGCAT 200 ===
+=== CRASH ===
+12-26 09:02:30.171 29735 29764 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:02:30.171 29735 29764 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 29764 (control-channel), pid 29735 (com.dsh.shell)
+12-26 09:10:52.125 32323 32358 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x72db031328)
+12-26 09:10:52.176 32323 32422 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:10:56.172 32439 32462 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:10:56.172 32439 32462 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 32462 (control-channel), pid 32439 (com.dsh.shell)
+12-26 09:11:03.352 32508 32530 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:11:03.352 32508 32530 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 32530 (control-channel), pid 32508 (com.dsh.shell)
+12-26 09:11:22.633 32603 32630 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:11:22.634 32603 32630 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 32630 (control-channel), pid 32603 (com.dsh.shell)
+=== ADBJ ===
+total 96
+drwx------   9 u0_a302 u0_a302  4096 2026-12-26 09:49 .
+drwxrwx--x  32 u0_a302 u0_a302  4096 2026-12-26 09:51 ..
+-rw-------   1 u0_a302 u0_a302    27 2026-12-26 09:49 .installed
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 bin
+drwx------   2 u0_a302 u0_a302  4096 2026-12-26 09:49 checks
+drwx------   5 u0_a302 u0_a302  4096 2026-12-26 09:49 files
+drwx------   3 u0_a302 u0_a302  4096 2026-12-26 09:49 native
+-rwx--x--x   1 u0_a302 u0_a302  2381 2026-12-26 09:49 node-runner.sh
+drwx------ 225 u0_a302 u0_a302 12288 2026-12-26 09:49 node_modules

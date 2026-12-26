@@ -1,0 +1,2 @@
+echo === LATEST STARTUP LOGS ===; run-as com.dsh.shell sh -c 'ls -t /data/user/0/com.dsh.shell/files/dsh-home/logs/ | head -5'
+echo === CONTENT ===; run-as com.dsh.shell sh -c 'cat $(ls -t /data/user/0/com.dsh.shell/files/dsh-home/logs/*.log | head -1)'

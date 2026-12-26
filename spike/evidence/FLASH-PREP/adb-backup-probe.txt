@@ -1,0 +1,8 @@
+adb backup feasibility probe:
+command: adb -s d25353bb backup -f adb-backup-probe.ab com.dsh.shell
+elapsed: 20015ms
+result: exit=null stdout=WARNING: adb backup is deprecated and may be removed in a future release
+Now unlock your device and confirm the backup operation...
+ stderr=
+output file: 0 bytes
+note: Android 12 (SDK31) adb backup requires on-device "Back up my data" confirmation dialog; headless run may hang (killed at timeout) or produce a tiny/empty archive. com.dsh.shell is a debug-signed app (android:allowBackup default true unless manifest says otherwise).

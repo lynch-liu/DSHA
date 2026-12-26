@@ -1,0 +1,28 @@
+== EngineService last 15 ==
+12-26 09:27:16.763  6899  6995 I EngineService: engine dir=/data/data/com.dsh.shell/files/engine-238bb8949f003a49
+12-26 09:27:17.757  2687 18031 W ActivityManager: Scheduling restart of crashed service com.dsh.shell/.EngineService in 2816000ms for start-requested
+12-26 09:27:35.186  7037  7136 I EngineService: engine dir=/data/data/com.dsh.shell/files/engine-238bb8949f003a49
+12-26 09:27:36.193  2687 18045 W ActivityManager: Scheduling restart of crashed service com.dsh.shell/.EngineService in 11264000ms for start-requested
+== crash last 10 ==
+12-26 09:02:30.171 29735 29764 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:02:30.171 29735 29764 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 29764 (control-channel), pid 29735 (com.dsh.shell)
+12-26 09:10:52.125 32323 32358 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x72db031328)
+12-26 09:10:52.176 32323 32422 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:10:56.172 32439 32462 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:10:56.172 32439 32462 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 32462 (control-channel), pid 32439 (com.dsh.shell)
+12-26 09:11:03.352 32508 32530 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:11:03.352 32508 32530 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 32530 (control-channel), pid 32508 (com.dsh.shell)
+12-26 09:11:22.633 32603 32630 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:11:22.634 32603 32630 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 32630 (control-channel), pid 32603 (com.dsh.shell)
+== node/uncaught last 10 ==
+12-26 09:27:36.186  2687 18045 D TheiaManager: KEY:packageNameVALUE:com.dsh.shell
+12-26 09:27:36.187  2687 18045 D TheiaCrashMonitor: com.dsh.shellcrash
+12-26 09:27:36.187  2687 18045 I ActivityManager: Process com.dsh.shell (pid 7037) has died: vis FGS 
+12-26 09:27:36.193  2687 18045 W ActivityManager: Scheduling restart of crashed service com.dsh.shell/.DshNotificationListener in 64000ms for connection
+12-26 09:27:36.193  2687 18045 W ActivityManager: Scheduling restart of crashed service com.dsh.shell/.EngineService in 11264000ms for start-requested
+12-26 09:27:36.205  3641  3641 D AodApk--aod: NotificationView-->onRemoveNotification: notification is com.dsh.shell
+12-26 09:27:36.211  2687  3011 W UsageStatsService: Unexpected activity event reported! (com.dsh.shell/com.dsh.shell.MainActivity event : 23 instanceId : 243039706)
+12-26 09:27:36.221  3641  3775 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.dsh.shell
+12-26 09:27:47.684  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:run-as com.dsh.shell sh /data/local/tmp/boot2.sh ; echo EXIT=$?'
+12-26 09:27:52.361  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:run-as com.dsh.shell sh /data/local/tmp/boot3.sh ; echo EXIT=$?'
+EXIT=0

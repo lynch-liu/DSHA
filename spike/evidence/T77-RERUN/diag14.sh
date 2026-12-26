@@ -1,0 +1,2 @@
+echo === LOGS MTIME ===; run-as com.dsh.shell sh -c 'ls -lt /data/user/0/com.dsh.shell/files/dsh-home/logs/ | head -6'
+echo === NEWEST CONTENT ===; run-as com.dsh.shell sh -c 'cat /data/user/0/com.dsh.shell/files/dsh-home/logs/$(ls -t /data/user/0/com.dsh.shell/files/dsh-home/logs/ | head -1)'

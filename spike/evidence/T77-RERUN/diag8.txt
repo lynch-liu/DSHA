@@ -1,0 +1,63 @@
+=== DROPBOX ===
+=== FIND LOGS ===
+/data/user/0/com.dsh.shell/files/dsh-home/engine-probe.log
+/data/user/0/com.dsh.shell/files/dsh-home/engine-stdout.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T01-10-52.098Z-14130f0f-146b-4a5e-a440-cc6568a9e600.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T00-35-01.075Z-dc5744e8-2deb-4b28-ab89-80ee10bf1002.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T00-36-43.983Z-c3192b31-3442-4090-867f-b923e68a4d2a.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T01-01-39.254Z-dd6361a2-01ae-4574-9f6f-df453efdc6b7.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T01-11-03.313Z-acc1d99f-4872-40b2-8461-1d7d0f801aca.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T00-33-52.980Z-1d368de6-c1ff-4664-98e1-5728decd0727.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T00-33-57.004Z-a7bb40b9-3a2e-45e6-aeca-bf274a19d201.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T01-01-49.366Z-572ebc25-c524-4f9a-b9fd-6561d9e71c1a.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T00-34-57.110Z-c18e0b44-eaec-421a-9e3e-af30c8419dc6.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T00-59-15.707Z-fcb80c9b-1961-48c3-b1b3-6c8f47577007.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T00-58-49.010Z-9cb43259-a2f7-4c90-9427-60aff33a1059.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T01-02-03.278Z-6796c4bd-1527-4a9a-97d2-d438afef8119.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T01-01-35.148Z-eb206646-308a-41e3-be29-acc14a8f52e1.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T00-37-32.103Z-b381d3e6-bc1d-4667-bb3d-2b2a56cc6eb0.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T01-00-23.082Z-93e65535-772b-41eb-a4cb-4a7327f3f3dc.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T00-58-44.926Z-5f821f71-ebb5-4854-85a4-f01632d8aa18.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T00-37-20.903Z-a76504bc-b3b0-4ea1-9c1a-6e27f7123895.log
+/data/user/0/com.dsh.shell/files/dsh-home/logs/startup-2026-12-26T00-35-09.568Z-9cd5c35d-2e6b-4c73-9c24-fe1dae6d4d91.log
+=== LOGCAT ALL dsh ===
+12-26 09:52:43.933  2687  4432 I FocusResolver: updateFocusedWindow, 4a2fb21 com.dsh.shell/com.dsh.shell.MainActivity on display 0, reason: Window became focusable. Previous reason: NOT_VISIBLE, result:   FocusedWindows:
+12-26 09:52:43.933  2687  4432 I FocusResolver:     displayId=0, name='4a2fb21 com.dsh.shell/com.dsh.shell.MainActivity'
+12-26 09:52:43.935  2687  3154 I input_focus: [Focus entering 4a2fb21 com.dsh.shell/com.dsh.shell.MainActivity (server),reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-26 09:52:43.942  4221  4468 E AuthDialogHelper: CheckNotificationCanBeSetSecond: check com.dsh.shell , Notification master switch on, unable to pop dialog
+12-26 09:52:44.016 13593 13672 I EngineInstaller: profile patch seeded -> /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/cordis.patch.yml
+12-26 09:52:44.016 13593 13672 I EngineInstaller: node_modules link seeded -> /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/node_modules
+12-26 09:52:44.016 13593 13672 I EngineService: engine dir=/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1
+12-26 09:52:44.017 13593 13672 D nativeloader: Load /data/app/~~2j1IMk32nKLA9cFnsl2_OA==/com.dsh.shell-tYG-YUxecDeeodGk5nhLOA==/lib/arm64/libdshshell.so using class loader ns clns-4 (caller=/data/app/~~2j1IMk32nKLA9cFnsl2_OA==/com.dsh.shell-tYG-YUxecDeeodGk5nhLOA==/base.apk): ok
+12-26 09:52:44.054 13593 13672 I DSHSHELL: engine started: libnode=/data/app/~~2j1IMk32nKLA9cFnsl2_OA==/com.dsh.shell-tYG-YUxecDeeodGk5nhLOA==/lib/arm64/libnode.so engineDir=/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1 dshHome=/data/user/0/com.dsh.shell/files/dsh-home bridgeFd=173
+12-26 09:52:44.157 13593 13688 I ControlChannel: control: ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+12-26 09:52:44.157 13593 13688 I DSH-ENGINE: ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+12-26 09:52:44.205  2687  3796 W InputManager-JNI: Input channel object '173e767 Splash Screen com.dsh.shell (client)' was disposed without first being removed with the input manager!
+12-26 09:52:44.365  2687  2837 I WindowStateExtImpl: onSurfaceShowChange show = false mPackageName = com.dsh.shell parentPkgName = com.dsh.shell
+12-26 09:52:44.386 13593 13686 E nodejs  : file:///data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5259
+12-26 09:52:44.386 13593 13686 E nodejs  : Error: dsh: failed to parse overlay /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/cordis.patch.yml: YAMLParseError: Comments must be separated from other tokens by white space characters at line 78, column 25:
+12-26 09:52:44.386 13593 13686 E nodejs  :     at parsePatchList (file:///data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5259:9)
+12-26 09:52:44.386 13593 13686 E nodejs  :     at loadOverlayPatches (file:///data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5229:9)
+12-26 09:52:44.386 13593 13686 E nodejs  :     at loadProfileDirectory (file:///data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/node_modules/@deepseek-ai/dsh-a
+12-26 09:52:44.421  2687  6423 I WindowManager: WIN DEATH: Window{4a2fb21 u0 com.dsh.shell/com.dsh.shell.MainActivity}
+12-26 09:52:44.421  2687  6423 W InputManager-JNI: Input channel object '4a2fb21 com.dsh.shell/com.dsh.shell.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 09:52:44.422  2687  3392 D NotificationListeners: Removing active service ComponentInfo{com.dsh.shell/com.dsh.shell.DshNotificationListener}
+12-26 09:52:44.423  2687  3212 D ConnectivityService: releasing NetworkRequest [ REQUEST id=1137, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10302 RequestorUid: 10302 RequestorPkg: com.dsh.shell UnderlyingNetworks: Null] ] (release request)
+12-26 09:52:44.426  2687  6423 V WindowManager: Changing focus from Window{4a2fb21 u0 com.dsh.shell/com.dsh.shell.MainActivity} to null,diplayid=0
+12-26 09:52:44.426  2687  6423 D CompactWindowManagerService: notifyCompactWindowState task: Task{e20bdc5 #484 type=standard A=10302:com.dsh.shell U=0 visible=true mode=fullscreen translucent=false sz=1}; hasFocus: false
+12-26 09:52:44.428  2687  4236 I ActivityManager: Process com.dsh.shell (pid 13593) has died: fg  TOP 
+12-26 09:52:44.429  2687  2687 V NotificationListeners: 0 notification listener connection lost: ComponentInfo{com.dsh.shell/com.dsh.shell.DshNotificationListener}
+12-26 09:52:44.429  2687  4236 I am_proc_died: [0,13593,com.dsh.shell,0,2]
+12-26 09:52:44.430  2687  4236 W ActivityManager: Scheduling restart of crashed service com.dsh.shell/.EngineService in 262144000ms for start-requested
+12-26 09:52:44.430  2687  4236 I am_schedule_service_restart: [0,com.dsh.shell/.EngineService,262144000]
+12-26 09:52:44.430  2687  4236 W ActivityManager: Scheduling restart of crashed service com.dsh.shell/.DshAccessibilityService in 1024000ms for connection
+12-26 09:52:44.431  2687  4236 I am_schedule_service_restart: [0,com.dsh.shell/.DshAccessibilityService,1024000]
+12-26 09:52:44.431  2687  4236 W ActivityManager: Scheduling restart of crashed service com.dsh.shell/.DshNotificationListener in 2883584000ms for connection
+12-26 09:52:44.431  2687  4236 I am_schedule_service_restart: [0,com.dsh.shell/.DshNotificationListener,2883584000]
+12-26 09:52:44.436  2687  4236 W ActivityTaskManager: Force removing ActivityRecord{921031a u0 com.dsh.shell/.MainActivity t484}: app died, no saved state
+12-26 09:52:44.437  2687  4236 I wm_finish_activity: [0,153158426,484,com.dsh.shell/.MainActivity,proc died without state saved]
+12-26 09:52:44.439  2687  4236 I wm_task_removed: [484,removeChild:removeChild last r=ActivityRecord{921031a u0 com.dsh.shell/.MainActivity t-1 f}} in t=Task{e20bdc5 #484 type=standard A=10302:com.dsh.shell U=0 visible=false mode=fullscreen translucent=true sz=0}]
+12-26 09:52:44.442  2687  4236 D CompactWindowManagerService: notifyCompactWindowState task: Task{e20bdc5 #484 type=standard A=10302:com.dsh.shell U=0 visible=false mode=fullscreen translucent=true sz=0}; hasFocus: true
+12-26 09:52:44.442  2687  4236 D TaskExtImpl: remove ActivityRecord{921031a u0 com.dsh.shell/.MainActivity t-1 f}} to mActivityRecordSum = Counter{ }
+12-26 09:52:44.446  2687  8524 D DCSEX-AppLaunchEventRecorder: recordExitApp = com.dsh.shell
+12-26 09:52:44.449  2687  3278 I MotorManagerService: notifyActivityChanged: mBackgroudPkg = com.dsh.shell mFocusPkg = com.android.launcher mBackActivity = com.dsh.shell.MainActivity mFocusActivity = com.android.launcher.Launcher

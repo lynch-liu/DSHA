@@ -1,0 +1,10 @@
+Starting: Intent { cmp=com.dsh.shell/.MainActivity }
+t=5s pid=
+t=10s pid=
+t=15s pid=
+t=20s pid=
+t=25s pid=
+t=30s pid=
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+ARGV ["/system/bin/app_process64","/data/data/com.dsh.shell/files/engine-fb43d3313b68f8d1/bin/dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]

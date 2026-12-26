@@ -1,0 +1,1 @@
+echo === NODE-RUNNER ===; run-as com.dsh.shell sh -c 'cat /data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/node-runner.sh'

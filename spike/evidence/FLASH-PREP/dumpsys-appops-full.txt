@@ -1,0 +1,4935 @@
+Current AppOps Service state:
+  Settings:
+    top_state_settle_time=+5s0ms
+    fg_service_state_settle_time=+5s0ms
+    bg_state_settle_time=+1s0ms
+
+  Op mode watchers:
+    Op COARSE_LOCATION:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+      #1: ModeCallback{5932806 watchinguid=-1 flags=0x1 op=FINE_LOCATION from uid=u0a102 pid=4718}
+      #2: ModeCallback{b247908 watchinguid=-1 flags=0x1 op=COARSE_LOCATION from uid=1000 pid=2687}
+    Op FINE_LOCATION:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+      #1: ModeCallback{5932806 watchinguid=-1 flags=0x1 op=FINE_LOCATION from uid=u0a102 pid=4718}
+    Op READ_CONTACTS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op WRITE_CONTACTS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op READ_CALL_LOG:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op WRITE_CALL_LOG:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op READ_CALENDAR:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op WRITE_CALENDAR:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op CALL_PHONE:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op READ_SMS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op RECEIVE_SMS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op RECEIVE_MMS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op RECEIVE_WAP_PUSH:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op SEND_SMS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op WRITE_SETTINGS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op SYSTEM_ALERT_WINDOW:
+      #0: ModeCallback{13c4ed4 watchinguid=-1 flags=0x0 op=SYSTEM_ALERT_WINDOW from uid=1000 pid=2687}
+      #1: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op CAMERA:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op RECORD_AUDIO:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+      #1: ModeCallback{7978cd0 watchinguid=-1 flags=0x1 op=RECORD_AUDIO from uid=u0a114 pid=5319}
+    Op PLAY_AUDIO:
+      #0: ModeCallback{a72b5fa watchinguid=-1 flags=0x0 op=PLAY_AUDIO from uid=1041 pid=1509}
+    Op TOAST_WINDOW:
+      #0: ModeCallback{13c4ed4 watchinguid=-1 flags=0x0 op=SYSTEM_ALERT_WINDOW from uid=1000 pid=2687}
+    Op READ_PHONE_STATE:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op ADD_VOICEMAIL:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op USE_SIP:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op PROCESS_OUTGOING_CALLS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op BODY_SENSORS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op READ_CELL_BROADCASTS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op READ_EXTERNAL_STORAGE:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+      #1: ModeCallback{4f70383 watchinguid=-1 flags=0x0 op=READ_EXTERNAL_STORAGE from uid=u0a231 pid=5254}
+    Op WRITE_EXTERNAL_STORAGE:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+      #1: ModeCallback{4f70383 watchinguid=-1 flags=0x0 op=READ_EXTERNAL_STORAGE from uid=u0a231 pid=5254}
+    Op GET_ACCOUNTS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+      #1: ModeCallback{8ca8d03 watchinguid=-1 flags=0x0 op=GET_ACCOUNTS from uid=1000 pid=2687}
+    Op RUN_IN_BACKGROUND:
+      #0: ModeCallback{8946814 watchinguid=-1 flags=0x0 op=RUN_IN_BACKGROUND from uid=1000 pid=2687}
+    Op READ_PHONE_NUMBERS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op INSTANT_APP_START_FOREGROUND:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op ANSWER_PHONE_CALLS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op RUN_ANY_IN_BACKGROUND:
+      #0: ModeCallback{d24eb24 watchinguid=-1 flags=0x0 op=RUN_ANY_IN_BACKGROUND from uid=1000 pid=2687}
+    Op ACCEPT_HANDOVER:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op BLUETOOTH_SCAN:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op ACTIVITY_RECOGNITION:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+      #1: ModeCallback{8393098 watchinguid=-1 flags=0x0 op=ACTIVITY_RECOGNITION from uid=u0a102 pid=4718}
+    Op SMS_FINANCIAL_TRANSACTIONS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op READ_MEDIA_AUDIO:
+      #0: ModeCallback{4f70383 watchinguid=-1 flags=0x0 op=READ_EXTERNAL_STORAGE from uid=u0a231 pid=5254}
+    Op READ_MEDIA_VIDEO:
+      #0: ModeCallback{4f70383 watchinguid=-1 flags=0x0 op=READ_EXTERNAL_STORAGE from uid=u0a231 pid=5254}
+    Op WRITE_MEDIA_VIDEO:
+      #0: ModeCallback{4f70383 watchinguid=-1 flags=0x0 op=READ_EXTERNAL_STORAGE from uid=u0a231 pid=5254}
+    Op READ_MEDIA_IMAGES:
+      #0: ModeCallback{4f70383 watchinguid=-1 flags=0x0 op=READ_EXTERNAL_STORAGE from uid=u0a231 pid=5254}
+    Op WRITE_MEDIA_IMAGES:
+      #0: ModeCallback{4f70383 watchinguid=-1 flags=0x0 op=READ_EXTERNAL_STORAGE from uid=u0a231 pid=5254}
+    Op LEGACY_STORAGE:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+      #1: ModeCallback{4f70383 watchinguid=-1 flags=0x0 op=READ_EXTERNAL_STORAGE from uid=u0a231 pid=5254}
+    Op ACCESS_MEDIA_LOCATION:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+      #1: ModeCallback{4f70383 watchinguid=-1 flags=0x0 op=READ_EXTERNAL_STORAGE from uid=u0a231 pid=5254}
+    Op MANAGE_EXTERNAL_STORAGE:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+      #1: ModeCallback{4f70383 watchinguid=-1 flags=0x0 op=READ_EXTERNAL_STORAGE from uid=u0a231 pid=5254}
+    Op INTERACT_ACROSS_PROFILES:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op LOADER_USAGE_STATS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op NO_ISOLATED_STORAGE:
+      #0: ModeCallback{4f70383 watchinguid=-1 flags=0x0 op=READ_EXTERNAL_STORAGE from uid=u0a231 pid=5254}
+    Op MANAGE_ONGOING_CALLS:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op SCHEDULE_EXACT_ALARM:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+      #1: ModeCallback{d3675df watchinguid=-1 flags=0x0 op=SCHEDULE_EXACT_ALARM from uid=1000 pid=2687}
+    Op MANAGE_MEDIA:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op BLUETOOTH_CONNECT:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op UWB_RANGING:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    Op BLUETOOTH_ADVERTISE:
+      #0: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+  Package mode watchers:
+    Pkg com.google.android.googlequicksearchbox:
+      #0: ModeCallback{7978cd0 watchinguid=-1 flags=0x1 op=RECORD_AUDIO from uid=u0a114 pid=5319}
+    Pkg com.android.phone:
+      #0: ModeCallback{a72b5fa watchinguid=-1 flags=0x0 op=PLAY_AUDIO from uid=1041 pid=1509}
+  All op mode watchers:
+    14edc7e: ModeCallback{d3675df watchinguid=-1 flags=0x0 op=SCHEDULE_EXACT_ALARM from uid=1000 pid=2687}
+    3bdbeab: ModeCallback{b247908 watchinguid=-1 flags=0x1 op=COARSE_LOCATION from uid=1000 pid=2687}
+    4d35c27: ModeCallback{13c4ed4 watchinguid=-1 flags=0x0 op=SYSTEM_ALERT_WINDOW from uid=1000 pid=2687}
+    4e677b7: ModeCallback{d24eb24 watchinguid=-1 flags=0x0 op=RUN_ANY_IN_BACKGROUND from uid=1000 pid=2687}
+    4fe09b2: ModeCallback{8ca8d03 watchinguid=-1 flags=0x0 op=GET_ACCOUNTS from uid=1000 pid=2687}
+    599f2e1: ModeCallback{5932806 watchinguid=-1 flags=0x1 op=FINE_LOCATION from uid=u0a102 pid=4718}
+    5d04a32: ModeCallback{4f70383 watchinguid=-1 flags=0x0 op=READ_EXTERNAL_STORAGE from uid=u0a231 pid=5254}
+    66ff025: ModeCallback{a72b5fa watchinguid=-1 flags=0x0 op=PLAY_AUDIO from uid=1041 pid=1509}
+    87b5a7b: ModeCallback{8393098 watchinguid=-1 flags=0x0 op=ACTIVITY_RECOGNITION from uid=u0a102 pid=4718}
+    9031267: ModeCallback{8946814 watchinguid=-1 flags=0x0 op=RUN_IN_BACKGROUND from uid=1000 pid=2687}
+    91ec064: ModeCallback{20e92cd watchinguid=-1 flags=0x0 op=READ_SMS from uid=1000 pid=2687}
+    bd52493: ModeCallback{7978cd0 watchinguid=-1 flags=0x1 op=RECORD_AUDIO from uid=u0a114 pid=5319}
+  All op active watchers:
+    25e98bd ->
+        [CAMERA]
+        ActiveCallback{a8cf051 watchinguid=-1 from uid=1000 pid=2687}
+    5e2d23d ->
+        [CAMERA]
+        ActiveCallback{ee130b6 watchinguid=-1 from uid=u0a231 pid=5254}
+    f05b73a ->
+        [COARSE_LOCATION, FINE_LOCATION, SYSTEM_ALERT_WINDOW, CAMERA, RECORD_AUDIO, MONITOR_HIGH_POWER_LOCATION, PHONE_CALL_MICROPHONE, PHONE_CALL_CAMERA]
+        ActiveCallback{ba79278 watchinguid=-1 from uid=u0a185 pid=3641}
+  All op started watchers:
+    8a5759 ->
+        [COARSE_LOCATION, FINE_LOCATION, CAMERA, RECORD_AUDIO]
+        StartedCallback{57d61b7 watchinguid=-1 from uid=1000 pid=2687}
+    3939722 ->
+        [COARSE_LOCATION, FINE_LOCATION, CAMERA, RECORD_AUDIO]
+        StartedCallback{4b28d24 watchinguid=-1 from uid=1000 pid=2687}
+    9f6ff86 ->
+        [CAMERA, RECORD_AUDIO, PHONE_CALL_MICROPHONE, PHONE_CALL_CAMERA]
+        StartedCallback{4df408d watchinguid=-1 from uid=1000 pid=2687}
+  All op noted watchers:
+    3507861 ->
+        [CAMERA, RECORD_AUDIO, PHONE_CALL_MICROPHONE, PHONE_CALL_CAMERA]
+        NotedCallback{2c7a242 watchinguid=-1 from uid=1000 pid=2687}
+    41edfeb ->
+        [COARSE_LOCATION, FINE_LOCATION, SYSTEM_ALERT_WINDOW, CAMERA, RECORD_AUDIO, MONITOR_HIGH_POWER_LOCATION, PHONE_CALL_MICROPHONE, PHONE_CALL_CAMERA]
+        NotedCallback{8970ca5 watchinguid=-1 from uid=u0a185 pid=3641}
+    59b7f04 ->
+        [COARSE_LOCATION, FINE_LOCATION, CAMERA, RECORD_AUDIO]
+        NotedCallback{f63b903 watchinguid=-1 from uid=1000 pid=2687}
+    bd870a3 ->
+        [COARSE_LOCATION, FINE_LOCATION, CAMERA, RECORD_AUDIO]
+        NotedCallback{1fb95ae watchinguid=-1 from uid=1000 pid=2687}
+
+  Uid 0:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package vendor.qti.iwlan:
+      FINE_LOCATION (deny): 
+      MANAGE_IPSEC_TUNNELS (deny): 
+    Package com.android.phone:
+      FINE_LOCATION (allow): 
+      MANAGE_IPSEC_TUNNELS (allow): 
+  Uid 1000:
+    state=pers
+    capability=LCMN
+    appWidgetVisible=false
+      WRITE_SMS: mode=allow
+    Package com.oplus.healthservice:
+      ACTIVITY_RECOGNITION (allow): 
+        null=[
+          Access: [pers-s] 2024-12-26 06:57:05.486 (-730d1h29m45s103ms)
+        ]
+    Package com.oplus.powermonitor:
+      SYSTEM_ALERT_WINDOW (allow): 
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-06-07 12:32:26.871 (-201d19h54m23s718ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2026-06-07 12:32:26.807 (-201d19h54m23s782ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2025-03-03 17:50:02.177 (-662d14h36m48s412ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [pers-s] 2025-03-04 18:49:54.736 (-661d13h36m55s853ms)
+        ]
+    Package com.oplus.qualityprotect:
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 03:37:07.896 (-1d4h49m42s693ms) duration=+2s228ms
+        ]
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2025-02-18 16:56:41.275 (-675d15h30m9s314ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2025-02-18 16:56:41.195 (-675d15h30m9s394ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2025-02-18 16:56:41.195 (-675d15h30m9s394ms)
+        ]
+    Package com.oplus.sau:
+      SYSTEM_ALERT_WINDOW (allow): 
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-26 04:56:32.517 (-3h30m18s72ms) duration=+2s932ms
+        ]
+    Package com.wapi.wapicertmanage:
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-tpd] 2023-01-01 13:05:05.331 (-1454d19h21m45s258ms) proxy[uid=10231, pkg=com.google.android.providers.media.module, attributionTag=null]
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2023-01-01 13:02:30.492 (-1454d19h24m20s97ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2023-01-01 13:02:30.492 (-1454d19h24m20s97ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [pers-s] 2024-11-22 18:19:54.085 (-763d14h6m56s504ms)
+        ]
+    Package android:
+      COARSE_LOCATION (allow): 
+      FINE_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-10-28 00:10:21.013 (-59d8h16m29s576ms)
+        ]
+        SensorNotificationService=[
+          Access: [pers-s] 2026-12-23 17:03:24.820 (-2d15h23m25s769ms)
+        ]
+        CountryDetector=[
+          Access: [pers-s] 2026-12-23 17:03:24.832 (-2d15h23m25s757ms)
+        ]
+      VIBRATE (allow): 
+        null=[
+          Access: [pers-s] 2026-12-24 17:19:06.221 (-1d15h7m44s368ms) duration=+409ms
+        ]
+      READ_CONTACTS (allow): 
+        null=[
+          Access: [pers-s] 2026-12-23 17:28:07.089 (-2d14h58m43s500ms)
+        ]
+      READ_CALL_LOG (allow): 
+        null=[
+          Access: [pers-s] 2023-01-01 14:46:22.905 (-1454d17h40m27s684ms)
+        ]
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:55:49.578 (-11h31m1s11ms) duration=+11h31m1s37ms
+          Running start at: +11h31m1s10ms
+          startNesting=2
+        ]
+      WRITE_CLIPBOARD (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 21:36:25.068 (-10h50m25s521ms)
+        ]
+      TAKE_AUDIO_FOCUS (allow): 
+        null=[
+          Access: [pers-s] 2026-11-13 18:03:33.521 (-42d14h23m17s68ms)
+        ]
+      AUDIO_VOICE_VOLUME (allow): 
+        null=[
+          Access: [pers-s] 2026-11-13 18:03:33.522 (-42d14h23m17s67ms)
+        ]
+      AUDIO_RING_VOLUME (allow): 
+        null=[
+          Access: [pers-s] 2026-11-13 18:03:33.528 (-42d14h23m17s61ms)
+        ]
+      AUDIO_MEDIA_VOLUME (allow): 
+        null=[
+          Access: [pers-s] 2026-11-13 18:03:33.531 (-42d14h23m17s58ms)
+        ]
+      AUDIO_NOTIFICATION_VOLUME (allow): 
+        null=[
+          Access: [pers-s] 2026-11-13 18:03:33.548 (-42d14h23m17s41ms)
+        ]
+      AUDIO_BLUETOOTH_VOLUME (allow): 
+        null=[
+          Access: [pers-s] 2026-11-13 18:03:33.549 (-42d14h23m17s40ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-26 08:26:29.098 (-21s491ms) duration=+2ms
+        ]
+      MONITOR_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        LocationService=[
+          Access: [pers-s] 2026-12-23 17:03:57.953 (-2d15h22m52s636ms) duration=+758ms
+        ]
+        SensorNotificationService=[
+          Access: [pers-s] 2026-12-25 20:55:55.368 (-11h30m55s221ms) duration=+11h30m55s253ms
+          Running start at: +11h30m55s220ms
+        ]
+        CountryDetector=[
+          Access: [pers-s] 2026-12-23 17:04:17.538 (-2d15h22m33s51ms) duration=+3m7s487ms
+        ]
+        GnssService=[
+          Access: [pers-s] 2026-12-25 21:09:07.224 (-11h17m43s365ms) duration=+40s35ms
+        ]
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [pers-s]2026-12-26 08:26:28.964 (-21s625ms)
+        ]
+      TURN_ON_SCREEN (allow): 
+        null=[
+          Access: [pers-s] 2026-12-26 08:19:05.623 (-7m44s966ms)
+        ]
+      BLUETOOTH_SCAN (allow): 
+        null=[
+          Access: [pers-s] 2026-10-27 10:21:24.872 (-59d22h5m25s717ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2026-12-25 20:56:01.174 (-11h30m49s415ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2024-11-21 01:10:54.933 (-765d7h15m55s656ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2026-12-25 21:35:42.248 (-10h51m8s341ms)
+        ]
+        GnssService=[
+          Reject: [pers-s]2026-12-25 20:55:52.950 (-11h30m57s639ms)
+        ]
+      FINE_LOCATION_SOURCE (allow / switch FINE_LOCATION=allow): 
+        LocationService=[
+          Access: [pers-s] 2026-12-23 18:50:43.267 (-2d13h36m7s322ms)
+        ]
+        GnssService=[
+          Access: [pers-s] 2026-12-23 19:17:53.931 (-2d13h8m56s658ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [pers-s] 2026-12-26 08:25:05.036 (-1m45s553ms)
+        ]
+        LocationService=[
+          Access: [pers-s] 2026-12-25 19:31:14.136 (-12h55m36s453ms)
+        ]
+    Package com.oplus.notificationmanager:
+      ACTIVITY_RECOGNITION (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:36:11.884 (-11h50m38s705ms)
+        ]
+        =[
+          Access: [pers-s] 2026-12-26 08:25:56.970 (-53s619ms)
+        ]
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-10-27 09:30:06.034 (-59d22h56m44s555ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2026-06-07 00:31:29.244 (-202d7h55m21s345ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2023-01-01 13:02:17.051 (-1454d19h24m33s538ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [pers-s] 2026-11-13 00:07:12.670 (-43d8h19m37s919ms)
+        ]
+    Package vendor.qti.qesdk.sysservice:
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2025-04-27 03:30:07.698 (-608d4h56m42s891ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2025-04-27 03:30:07.625 (-608d4h56m42s964ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2025-04-27 03:30:07.624 (-608d4h56m42s965ms)
+        ]
+    Package com.oneplus.camera.service:
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-03-24 03:13:08.752 (-277d5h13m41s837ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2026-03-24 03:13:08.679 (-277d5h13m41s910ms)
+        ]
+    Package com.oplus.audio.effectcenter:
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [pers-s] 2026-10-29 15:00:45.099 (-57d17h26m5s490ms)
+        ]
+    Package com.android.providers.settings:
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2025-04-25 18:17:39.546 (-609d14h9m11s43ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2025-04-25 18:17:39.479 (-609d14h9m11s110ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2025-04-25 18:17:39.479 (-609d14h9m11s110ms)
+        ]
+    Package com.android.inputdevices:
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-03-16 20:14:58.970 (-284d12h11m51s619ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2026-03-16 20:14:58.914 (-284d12h11m51s675ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2026-03-16 20:14:58.914 (-284d12h11m51s675ms)
+        ]
+    Package com.android.server.telecom:
+      READ_CALL_LOG (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:56:11.250 (-11h30m39s339ms)
+        ]
+      WRITE_CALL_LOG (allow): 
+        null=[
+          Access: [pers-s] 2026-12-23 17:49:56.386 (-2d14h36m54s203ms)
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2026-12-25 20:55:52.951 (-11h30m57s638ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [pers-s] 2026-10-29 14:40:37.293 (-57d17h46m13s296ms)
+        ]
+    Package com.qti.snapdragon.qdcm_ff:
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 21:13:01.586 (-11h13m49s3ms)
+        ]
+    Package com.oplus.wirelesssettings:
+      BLUETOOTH_SCAN (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:55:51.786 (-11h30m58s803ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [pers-s] 2026-11-10 18:40:47.693 (-45d13h46m2s896ms)
+        ]
+    Package com.oplus.appplatform:
+      SYSTEM_ALERT_WINDOW (allow): 
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2026-02-24 23:32:30.712 (-304d8h54m19s877ms)
+        ]
+    Package com.oplus.exsystemservice:
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-26 08:19:06.831 (-7m43s758ms) duration=+2ms
+        ]
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-11-11 02:17:51.406 (-45d6h8m59s183ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2025-05-27 18:16:44.824 (-577d14h10m5s765ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2025-05-27 18:16:44.824 (-577d14h10m5s765ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2026-12-25 22:12:24.958 (-10h14m25s631ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [pers-s] 2026-11-10 17:50:19.429 (-45d14h36m31s160ms)
+        ]
+    Package com.oplus.trafficmonitor:
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-06-24 21:50:14.940 (-184d10h36m35s649ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2026-11-10 17:58:30.161 (-45d14h28m20s428ms)
+        ]
+    Package com.android.settings:
+      READ_CONTACTS (allow): 
+        null=[
+          Access: [pers-s] 2026-03-01 21:09:39.787 (-299d11h17m10s802ms)
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [pers-s]2026-12-25 21:30:57.339 (-10h55m53s250ms)
+        ]
+      BLUETOOTH_SCAN (allow): 
+        null=[
+          Access: [pers-s] 2026-11-10 17:50:21.019 (-45d14h36m29s570ms)
+        ]
+      USE_BIOMETRIC (allow): 
+        null=[
+          Access: [pers-s] 2024-11-20 14:55:28.924 (-765d17h31m21s665ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2026-12-24 21:44:13.162 (-1d10h42m37s427ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2023-01-03 02:10:33.133 (-1453d6h16m17s456ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2026-12-26 08:19:05.865 (-7m44s724ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 21:39:07.958 (-10h47m42s631ms)
+        ]
+    Package com.heytap.mcs:
+      SYSTEM_ALERT_WINDOW (allow): 
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-23 17:17:11.837 (-2d15h9m38s752ms) duration=+3s146ms
+        ]
+      READ_EXTERNAL_STORAGE (allow): 
+        null=[
+          Access: [pers-tp] 2025-03-26 03:25:06.704 (-640d5h1m43s885ms)
+          Access: [pers-tpd] 2025-03-26 03:25:06.704 (-640d5h1m43s885ms) proxy[uid=1000, pkg=com.heytap.mcs, attributionTag=null]
+        ]
+      WRITE_EXTERNAL_STORAGE (allow): 
+        null=[
+          Access: [pers-tp] 2023-01-01 13:13:34.521 (-1454d19h13m16s68ms)
+          Access: [pers-tpd] 2023-01-01 13:13:34.521 (-1454d19h13m16s68ms) proxy[uid=1000, pkg=com.heytap.mcs, attributionTag=null]
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2026-06-24 21:19:29.811 (-184d11h7m20s778ms)
+        ]
+    Package com.oplus.battery:
+      READ_CALENDAR (allow): 
+        null=[
+          Access: [pers-s] 2026-12-26 00:00:00.312 (-8h26m50s277ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-26 08:00:00.056 (-26m50s533ms) duration=+208ms
+        ]
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2024-12-26 16:56:10.331 (-729d15h30m40s258ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2024-12-26 16:56:10.308 (-729d15h30m40s281ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2024-12-26 16:56:10.308 (-729d15h30m40s281ms)
+        ]
+    Package com.oplus.engineercamera:
+      SYSTEM_ALERT_WINDOW (allow): 
+    Package com.oplus.postmanservice:
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-05-07 22:02:56.357 (-232d10h23m54s232ms)
+        ]
+    Package com.oplus.lfeh:
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2024-01-28 23:05:00.532 (-1062d9h21m50s57ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2024-01-28 23:05:00.274 (-1062d9h21m50s315ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2024-01-28 23:05:00.274 (-1062d9h21m50s315ms)
+        ]
+    Package com.oplus.athena:
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:56:00.472 (-11h30m50s117ms) duration=+1s385ms
+        ]
+    Package com.android.wallpaperbackup:
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-04-18 09:14:36.137 (-251d23h12m14s452ms)
+        ]
+    Package com.oplus.safecenter:
+      SYSTEM_ALERT_WINDOW (allow): 
+    Package com.oplus.logkit:
+      SYSTEM_ALERT_WINDOW (allow): 
+    Package com.oplus.subsys:
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-04-28 16:50:48.477 (-241d15h36m2s112ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2025-10-09 11:51:47.271 (-442d20h35m3s318ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2025-10-09 11:51:47.271 (-442d20h35m3s318ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2026-12-25 20:55:57.005 (-11h30m53s584ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [pers-s] 2025-11-03 14:34:33.982 (-417d17h52m16s607ms)
+        ]
+  Uid 1001:
+    state=pers
+    capability=LCMN
+    appWidgetVisible=false
+    foregroundOps:
+      COARSE_LOCATION: WATCHER
+      FINE_LOCATION: WATCHER
+      CAMERA: SILENT
+      RECORD_AUDIO: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=foreground
+      FINE_LOCATION: mode=foreground
+      WRITE_SMS: mode=allow
+      CAMERA: mode=foreground
+      RECORD_AUDIO: mode=foreground
+      LEGACY_STORAGE: mode=allow
+    Package com.android.providers.telephony:
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2025-04-02 15:54:18.115 (-632d16h32m32s474ms)
+        ]
+    Package com.oplus.nhs:
+      FINE_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-12-26 00:03:01.232 (-8h23m49s357ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-26 08:00:31.296 (-26m19s293ms) duration=+1s3ms
+        ]
+      MONITOR_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:55:48.106 (-11h31m2s483ms) duration=+11h31m2s534ms
+          Running start at: +11h31m2s483ms
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2026-12-26 08:19:05.837 (-7m44s752ms)
+        ]
+    Package com.android.ons:
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2026-12-25 20:55:59.267 (-11h30m51s322ms)
+        ]
+    Package com.android.incallui:
+      READ_CONTACTS (allow): 
+        null=[
+          Access: [pers-s] 2026-02-26 03:28:34.258 (-303d4h58m16s331ms)
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+    Package com.android.phone:
+      FINE_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 21:41:05.970 (-10h45m44s619ms)
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-26 08:26:28.957 (-21s632ms) duration=+1ms
+        ]
+      READ_PHONE_STATE (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 21:41:05.975 (-10h45m44s614ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2026-12-26 08:26:41.002 (-9s587ms)
+        ]
+  Uid 1002:
+    state=pers
+    capability=LCMN
+    appWidgetVisible=false
+    foregroundOps:
+      COARSE_LOCATION: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=foreground
+      WRITE_SMS: mode=allow
+      LEGACY_STORAGE: mode=allow
+    Package com.android.bluetooth:
+      READ_CONTACTS (allow): 
+        null=[
+          Access: [pers-s] 2026-10-28 17:16:38.603 (-58d15h10m11s986ms)
+        ]
+      READ_CALL_LOG (allow): 
+        null=[
+          Access: [pers-s] 2026-10-28 17:16:35.808 (-58d15h10m14s781ms)
+        ]
+      AUDIO_MEDIA_VOLUME (allow): 
+        null=[
+          Access: [pers-s] 2026-10-28 19:31:01.745 (-58d12h55m48s844ms)
+        ]
+      AUDIO_BLUETOOTH_VOLUME (allow): 
+        null=[
+          Access: [pers-s] 2025-10-11 16:37:35.064 (-440d15h49m15s525ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-10-28 17:16:34.350 (-58d15h10m16s239ms) duration=+14s448ms
+          Access: [top-s] 2026-10-27 10:44:05.282 (-59d21h42m45s307ms) duration=+1s887ms
+        ]
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [pers-s]2026-12-25 20:55:51.662 (-11h30m58s927ms)
+        ]
+      WRITE_EXTERNAL_STORAGE (allow): 
+        null=[
+          Access: [pers-s] 2026-10-27 10:44:05.051 (-59d21h42m45s538ms)
+        ]
+      TURN_ON_SCREEN (allow): 
+        null=[
+          Access: [pers-s] 2024-12-05 17:13:19.379 (-750d15h13m31s210ms)
+        ]
+      BLUETOOTH_SCAN (allow): 
+        null=[
+          Access: [pers-s] 2026-12-23 17:19:18.807 (-2d15h7m31s782ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2026-10-27 10:44:05.075 (-59d21h42m45s514ms)
+        ]
+      MANAGE_ONGOING_CALLS (default): 
+        null=[
+          Reject: [pers-s]2026-12-23 17:49:53.754 (-2d14h36m56s835ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:55:51.795 (-11h30m58s794ms)
+        ]
+  Uid 1027:
+    state=pers
+    capability=LCMN
+    appWidgetVisible=false
+      LEGACY_STORAGE: mode=ignore
+    Package com.android.nfc:
+      VIBRATE (allow): 
+        null=[
+          Access: [pers-s] 2026-03-06 22:13:56.522 (-294d10h12m54s67ms) duration=+205ms
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-10-29 14:43:36.095 (-57d17h43m14s494ms) duration=+45ms
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [pers-s] 2024-11-20 14:45:55.627 (-765d17h40m54s962ms)
+        ]
+  Uid 1037:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid 1041:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package audioserver:
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [cch-s] 2026-12-26 08:19:08.822 (-7m41s767ms) duration=+3s162ms
+        ]
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [cch-s]2026-12-26 08:26:29.012 (-21s577ms)
+        ]
+  Uid 1068:
+    state=pers
+    capability=LCMN
+    appWidgetVisible=false
+  Uid 1073:
+    state=pers
+    capability=LCMN
+    appWidgetVisible=false
+    foregroundOps:
+      COARSE_LOCATION: WATCHER
+      FINE_LOCATION: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=foreground
+      FINE_LOCATION: mode=foreground
+    Package com.google.android.networkstack.tethering:
+      FINE_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-10-28 00:10:21.006 (-59d8h16m29s583ms)
+        ]
+    Package com.google.android.cellbroadcastservice:
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:55:49.968 (-11h31m0s621ms) duration=+3s21ms
+        ]
+    Package com.google.android.networkstack:
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-23 19:39:25.180 (-2d12h47m25s409ms) duration=+6s515ms
+        ]
+  Uid 2000:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      LEGACY_STORAGE: mode=ignore
+    Package com.android.shell:
+      WRITE_SETTINGS (default): 
+        null=[
+          Reject: [cch-s]2026-12-25 20:32:40.436 (-11h54m10s153ms)
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [cch-s]2026-12-25 21:39:13.137 (-10h47m37s452ms)
+        ]
+      TURN_ON_SCREEN (allow): 
+        null=[
+          Access: [cch-s] 2026-12-24 18:17:13.971 (-1d14h9m36s618ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [cch-s]2026-12-23 21:43:54.609 (-2d10h42m55s980ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [cch-s]2026-12-23 21:43:54.609 (-2d10h42m55s980ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [cch-s]2026-12-23 21:43:54.611 (-2d10h42m55s978ms)
+        ]
+  Uid u0a62:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_PHONE_NUMBERS: mode=ignore
+    Package com.android.providers.blockednumber:
+      READ_CONTACTS (allow): 
+        null=[
+          Access: [fg-upd] 2026-04-18 19:26:45.037 (-251d13h0m5s552ms) proxy[uid=10153, pkg=com.google.android.gm, attributionTag=null]
+          Access: [cch-upd] 2026-12-23 17:28:06.951 (-2d14h58m43s638ms) proxy[uid=10153, pkg=com.google.android.gm, attributionTag=null]
+        ]
+      READ_CALL_LOG (allow): 
+        null=[
+          Access: [fg-s] 2026-12-25 20:56:11.230 (-11h30m39s359ms)
+          Access: [cch-s] 2026-10-27 09:29:11.046 (-59d22h57m39s543ms)
+        ]
+      WRITE_CALL_LOG (allow): 
+        null=[
+          Access: [fg-s] 2026-12-25 20:56:11.263 (-11h30m39s326ms)
+          Access: [cch-s] 2026-10-27 09:29:11.157 (-59d22h57m39s432ms)
+        ]
+      WRITE_SMS (ignore): 
+        null=[
+          Reject: [fg-s]2025-03-26 14:50:45.414 (-639d17h36m5s175ms)
+          Reject: [bg-s]2026-02-26 18:01:24.766 (-302d14h25m25s823ms)
+        ]
+      WRITE_MEDIA_AUDIO (deny): 
+        null=[
+          Reject: [fg-s]2026-03-01 21:12:10.682 (-299d11h14m39s907ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [fg-s]2026-03-01 21:12:10.682 (-299d11h14m39s907ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [fg-s]2023-01-01 14:46:22.856 (-1454d17h40m27s733ms)
+        ]
+    Package com.android.providers.userdictionary:
+      READ_CONTACTS (allow): 
+        null=[
+          Access: [fg-upd] 2023-01-01 13:02:18.250 (-1454d19h24m32s339ms) proxy[uid=10153, pkg=com.google.android.gm, attributionTag=null]
+          Access: [bg-upd] 2023-01-01 13:02:02.799 (-1454d19h24m47s790ms) proxy[uid=10153, pkg=com.google.android.gm, attributionTag=null]
+          Access: [cch-upd] 2026-11-03 17:41:52.225 (-52d14h44m58s364ms) proxy[uid=10153, pkg=com.google.android.gm, attributionTag=null]
+        ]
+      READ_CALL_LOG (allow): 
+        null=[
+          Access: [fg-s] 2026-06-07 00:31:27.568 (-202d7h55m23s21ms)
+          Access: [bg-s] 2026-10-27 09:29:16.896 (-59d22h57m33s693ms)
+        ]
+      WRITE_CALL_LOG (allow): 
+        null=[
+          Access: [fg-s] 2026-06-07 00:31:27.687 (-202d7h55m22s902ms)
+          Access: [bg-s] 2026-10-27 09:29:17.092 (-59d22h57m33s497ms)
+        ]
+    Package com.android.providers.contacts:
+      READ_CONTACTS (allow): 
+        null=[
+          Access: [fg-upd] 2023-01-01 14:46:23.616 (-1454d17h40m26s973ms) proxy[uid=10153, pkg=com.google.android.gm, attributionTag=null]
+          Access: [cch-upd] 2024-11-20 14:22:40.582 (-765d18h4m10s7ms) proxy[uid=10153, pkg=com.google.android.gm, attributionTag=null]
+        ]
+      READ_CALL_LOG (allow): 
+        null=[
+          Access: [fg-s] 2024-12-26 13:21:26.027 (-729d19h5m24s562ms)
+        ]
+      WRITE_CALL_LOG (allow): 
+        null=[
+          Access: [fg-s] 2024-12-26 13:21:26.068 (-729d19h5m24s521ms)
+        ]
+  Uid u0a64:
+    state=bg
+    capability=----
+    appWidgetVisible=false
+      LEGACY_STORAGE: mode=ignore
+    Package com.android.providers.media:
+      POST_NOTIFICATION (ignore): 
+    Package com.android.providers.downloads:
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [fg-s]2026-10-27 15:31:43.082 (-59d16h55m7s507ms)
+          Reject: [bg-s]2026-12-23 19:48:59.726 (-2d12h37m50s863ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [fg-s]2024-11-26 14:11:38.715 (-759d18h15m11s874ms)
+        ]
+    Package com.android.mtp:
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [fg-s]2025-01-06 13:01:23.645 (-718d19h25m26s944ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [fg-s]2025-01-06 13:01:23.645 (-718d19h25m26s944ms)
+        ]
+  Uid u0a65:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.android.cellbroadcastreceiver:
+      READ_CELL_BROADCASTS (allow): 
+        null=[
+          Access: [cch-up] 2023-01-01 13:02:03.419 (-1454d19h24m47s170ms)
+        ]
+  Uid u0a66:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a67:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a70:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a71:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a72:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a73:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a80:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a83:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+  Uid u0a84:
+    state=pers
+    capability=LCMN
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+  Uid u0a85:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.qualcomm.timeservice:
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [bg-s] 2026-12-23 17:01:02.150 (-2d15h25m48s439ms) duration=+51ms
+        ]
+  Uid u0a86:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.qualcomm.qti.smq:
+      POST_NOTIFICATION (ignore): 
+  Uid u0a89:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a90:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a91:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a92:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a93:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    foregroundOps:
+      COARSE_LOCATION: WATCHER
+      FINE_LOCATION: WATCHER
+      RECORD_AUDIO: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=foreground
+      FINE_LOCATION: mode=foreground
+      RECORD_AUDIO: mode=foreground
+    Package com.google.android.projection.gearhead:
+      FINE_LOCATION (allow): 
+        null=[
+          Reject: [fg-s]2026-11-10 17:47:21.123 (-45d14h39m29s466ms)
+          Reject: [bg-s]2026-12-25 20:56:01.955 (-11h30m48s634ms)
+          Reject: [cch-s]2026-12-25 19:33:11.076 (-12h53m39s513ms)
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+      MANAGE_ONGOING_CALLS (default): 
+        null=[
+          Reject: [cch-s]2026-12-23 17:49:53.755 (-2d14h36m56s834ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [fg-s] 2026-12-25 20:56:11.170 (-11h30m39s419ms)
+          Access: [bg-s] 2026-12-25 19:31:14.160 (-12h55m36s429ms)
+          Access: [cch-s] 2026-12-25 19:32:11.091 (-12h54m39s498ms)
+        ]
+  Uid u0a94:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.google.android.partnersetup:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [cch-s]2026-12-23 17:19:38.658 (-2d15h7m11s931ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [bg-s]2023-01-02 15:03:46.018 (-1453d17h23m4s571ms)
+        ]
+  Uid u0a95:
+    state=bg
+    capability=----
+    appWidgetVisible=false
+    Package com.heytap.accessory:
+      COARSE_LOCATION (allow): 
+      FINE_LOCATION (allow): 
+        null=[
+          Access: [fg-s] 2026-11-02 14:06:11.049 (-53d18h20m39s540ms)
+          Access: [bg-s] 2026-12-25 21:35:42.324 (-10h51m8s265ms)
+        ]
+      WIFI_SCAN (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [fg-s] 2026-11-02 14:06:11.049 (-53d18h20m39s540ms)
+          Access: [bg-s] 2026-12-25 21:35:42.324 (-10h51m8s265ms)
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+      BLUETOOTH_SCAN (allow): 
+        null=[
+          Access: [bg-s] 2026-12-26 08:24:06.109 (-2m44s480ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [bg-s]2026-10-27 11:13:54.841 (-59d21h12m55s748ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [bg-s]2023-01-01 13:01:59.676 (-1454d19h24m50s913ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [fg-s] 2026-11-10 17:57:20.378 (-45d14h29m30s211ms)
+          Access: [bg-s] 2026-12-26 08:19:05.962 (-7m44s627ms)
+        ]
+  Uid u0a96:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      ACTIVITY_RECOGNITION: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.google.android.apps.wellbeing:
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [fgsvc-s] 2026-12-24 02:56:40.965 (-2d5h30m9s624ms) duration=+14ms
+          Access: [fg-s] 2026-02-24 23:32:29.602 (-304d8h54m20s987ms) duration=+401ms
+          Access: [bg-s] 2026-12-25 20:56:19.078 (-11h30m31s511ms) duration=+698ms
+          Access: [cch-s] 2026-12-25 20:56:08.787 (-11h30m41s802ms) duration=+6ms
+        ]
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [fgsvc-s]2026-11-10 17:47:45.155 (-45d14h39m5s434ms)
+          Reject: [fg-s]2025-11-10 23:38:34.969 (-410d8h48m15s620ms)
+          Reject: [bg-s]2026-12-23 17:00:38.745 (-2d15h26m11s844ms)
+          Reject: [cch-s]2026-12-25 17:13:51.761 (-15h12m58s828ms)
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [fgsvc-s] 2026-12-24 02:56:40.965 (-2d5h30m9s624ms) duration=+24ms
+          Access: [fg-s] 2026-02-25 02:39:47.654 (-304d5h47m2s935ms)
+          Access: [bg-s] 2026-12-24 02:56:40.963 (-2d5h30m9s626ms) duration=+1ms
+          Access: [cch-s] 2026-12-24 00:59:00.374 (-2d7h27m50s215ms) duration=+2ms
+        ]
+  Uid u0a97:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      ACTIVITY_RECOGNITION: mode=ignore
+  Uid u0a98:
+    state=bg
+    capability=----
+    appWidgetVisible=false
+    Package com.oplus.statistics.rom:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [fg-s]2026-12-26 06:00:01.720 (-2h26m48s869ms)
+          Reject: [bg-s]2026-12-26 06:41:24.244 (-1h45m26s345ms)
+          Reject: [cch-s]2026-12-25 21:01:19.617 (-11h25m30s972ms)
+        ]
+  Uid u0a99:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.oplus.synergy:
+      SYSTEM_ALERT_WINDOW (allow): 
+        null=[
+          Access: [bg-s] 2026-10-27 15:30:25.328 (-59d16h56m25s261ms)
+          Access: [cch-s] 2026-10-27 15:31:50.605 (-59d16h54m59s984ms)
+        ]
+  Uid u0a100:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    foregroundOps:
+      RECORD_AUDIO: WATCHER
+    hasForegroundWatchers=true
+      RECORD_AUDIO: mode=foreground
+      ACCESS_MEDIA_LOCATION: mode=ignore
+    Package com.oplus.cast:
+      SYSTEM_ALERT_WINDOW (allow): 
+  Uid u0a101:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    foregroundOps:
+      COARSE_LOCATION: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=foreground
+      READ_CONTACTS: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      BLUETOOTH_SCAN: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+      BLUETOOTH_ADVERTISE: mode=ignore
+    Package com.android.vending:
+      COARSE_LOCATION (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:03:24.814 (-2d15h23m25s775ms)
+          Reject: [fg-s]2026-05-10 15:39:35.919 (-229d16h47m14s670ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-03-01 21:16:31.615 (-299d11h10m18s974ms) duration=+2s382ms
+          Access: [fgsvc-s] 2026-12-25 21:35:16.590 (-10h51m33s999ms) duration=+7s732ms
+          Access: [fg-s] 2026-10-27 11:18:50.399 (-59d21h8m0s190ms) duration=+6ms
+          Access: [bg-s] 2026-11-10 18:00:12.691 (-45d14h26m37s898ms) duration=+3m0s79ms
+          Access: [cch-s] 2024-11-20 12:46:47.303 (-765d19h40m3s286ms) duration=+503ms
+        ]
+      MONITOR_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-12-25 21:33:29.179 (-10h53m21s410ms) duration=+19s525ms
+          Access: [fgsvc-s] 2026-12-25 21:33:48.704 (-10h53m1s885ms) duration=+5s9ms
+          Access: [fg-s] 2026-12-25 21:32:53.833 (-10h53m56s756ms) duration=+4s837ms
+          Access: [bg-s] 2026-12-25 21:32:53.694 (-10h53m56s895ms) duration=+138ms
+          Access: [cch-s] 2026-11-10 17:59:00.650 (-45d14h27m49s939ms) duration=+5s7ms
+        ]
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [top-s]2026-12-25 21:33:45.092 (-10h53m5s497ms)
+          Reject: [fgsvc-s]2026-12-23 18:41:37.615 (-2d13h45m12s974ms)
+          Reject: [fg-s]2026-11-10 17:59:40.712 (-45d14h27m9s877ms)
+          Reject: [bg-s]2026-12-26 07:34:18.913 (-52m31s676ms)
+          Reject: [cch-s]2026-11-04 07:25:56.311 (-52d1h0m54s278ms)
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2026-12-25 21:33:47.503 (-10h53m3s86ms) duration=+1s201ms
+          Access: [fgsvc-s] 2026-12-25 21:33:57.007 (-10h52m53s582ms) duration=+10s427ms
+          Access: [fg-s] 2026-12-23 17:02:50.668 (-2d15h23m59s921ms) duration=+4s781ms
+          Access: [bg-s] 2026-12-23 17:04:30.254 (-2d15h22m20s335ms) duration=+3ms
+          Access: [cch-s] 2024-12-26 06:18:41.766 (-730d2h8m8s823ms) duration=+1h8m21s961ms
+        ]
+      USE_BIOMETRIC (allow): 
+        null=[
+          Access: [top-s] 2026-10-27 10:50:06.858 (-59d21h36m43s731ms)
+          Access: [fgsvc-s] 2024-11-20 14:49:14.046 (-765d17h37m36s543ms)
+        ]
+      READ_MEDIA_AUDIO (allow): 
+        null=[
+          Access: [top-s] 2026-04-18 19:24:39.931 (-251d13h2m10s658ms)
+          Access: [fgsvc-s] 2026-12-23 17:16:50.450 (-2d15h10m0s139ms)
+          Access: [fg-s] 2026-10-27 09:34:13.836 (-59d22h52m36s753ms)
+          Access: [bg-s] 2026-10-29 18:43:25.603 (-57d13h43m24s986ms)
+        ]
+      WRITE_MEDIA_AUDIO (deny): 
+        null=[
+          Reject: [top-s]2026-04-18 19:24:39.934 (-251d13h2m10s655ms)
+          Reject: [fgsvc-s]2026-12-23 17:16:50.455 (-2d15h10m0s134ms)
+          Reject: [fg-s]2026-10-27 09:34:13.838 (-59d22h52m36s751ms)
+          Reject: [bg-s]2026-10-29 18:43:25.605 (-57d13h43m24s984ms)
+        ]
+      READ_MEDIA_VIDEO (allow): 
+        null=[
+          Access: [top-s] 2026-04-18 19:24:39.933 (-251d13h2m10s656ms)
+          Access: [fgsvc-s] 2026-12-23 17:16:50.452 (-2d15h10m0s137ms)
+          Access: [fg-s] 2026-10-27 09:34:13.837 (-59d22h52m36s752ms)
+          Access: [bg-s] 2026-10-29 18:43:25.604 (-57d13h43m24s985ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-04-18 19:24:39.919 (-251d13h2m10s670ms)
+          Reject: [fgsvc-s]2026-12-23 17:16:50.425 (-2d15h10m0s164ms)
+          Reject: [fg-s]2026-10-27 09:34:13.831 (-59d22h52m36s758ms)
+          Reject: [bg-s]2026-10-29 18:43:25.599 (-57d13h43m24s990ms)
+        ]
+      READ_MEDIA_IMAGES (allow): 
+        null=[
+          Access: [top-s] 2026-04-18 19:24:39.933 (-251d13h2m10s656ms)
+          Access: [fgsvc-s] 2026-12-23 17:16:50.452 (-2d15h10m0s137ms)
+          Access: [fg-s] 2026-10-27 09:34:13.837 (-59d22h52m36s752ms)
+          Access: [bg-s] 2026-10-29 18:43:25.604 (-57d13h43m24s985ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-04-18 19:24:39.918 (-251d13h2m10s671ms)
+          Reject: [fgsvc-s]2026-12-23 17:16:50.424 (-2d15h10m0s165ms)
+          Reject: [fg-s]2026-10-27 09:34:13.831 (-59d22h52m36s758ms)
+          Reject: [bg-s]2026-10-29 18:43:25.598 (-57d13h43m24s991ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-04-18 19:24:39.912 (-251d13h2m10s677ms)
+          Reject: [fgsvc-s]2026-12-23 17:16:50.422 (-2d15h10m0s167ms)
+          Reject: [fg-s]2026-10-27 09:34:13.825 (-59d22h52m36s764ms)
+          Reject: [bg-s]2026-10-29 18:43:25.596 (-57d13h43m24s993ms)
+        ]
+      LOADER_USAGE_STATS (default): 
+        null=[
+          Reject: [fgsvc-s]2026-04-18 19:25:54.182 (-251d13h0m56s407ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2025-04-02 13:16:03.451 (-632d19h10m47s138ms)
+          Reject: [fgsvc-s]2026-02-25 07:03:43.665 (-304d1h23m6s924ms)
+          Reject: [fg-s]2026-03-13 23:17:05.342 (-287d9h9m45s247ms)
+          Reject: [bg-s]2026-03-14 04:06:03.297 (-287d4h20m47s292ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [top-s]2026-12-25 21:33:20.685 (-10h53m29s904ms)
+          Reject: [fgsvc-s]2026-12-23 22:23:04.825 (-2d10h3m45s764ms)
+          Reject: [fg-s]2026-12-23 17:02:11.701 (-2d15h24m38s888ms)
+          Reject: [bg-s]2026-12-26 05:28:24.832 (-2h58m25s757ms)
+          Reject: [cch-s]2026-11-13 13:32:57.114 (-42d18h53m53s475ms)
+        ]
+  Uid u0a102:
+    state=fg
+    capability=LCMN
+    appWidgetVisible=false
+    foregroundOps:
+      CAMERA: SILENT
+      RECORD_AUDIO: WATCHER
+    hasForegroundWatchers=true
+      CAMERA: mode=foreground
+      RECORD_AUDIO: mode=foreground
+      LEGACY_STORAGE: mode=ignore
+    Package com.google.android.gms:
+      COARSE_LOCATION (allow): 
+      FINE_LOCATION (allow): 
+        com.google.android.gms.semanticlocation=[
+          Access: [fg-s] 2026-12-23 18:50:43.347 (-2d13h36m7s242ms)
+        ]
+        com.google.android.gms.crisisalerts=[
+          Access: [fg-s] 2026-12-23 18:50:43.280 (-2d13h36m7s309ms)
+        ]
+        network_location_provider=[
+          Access: [fgsvc-s] 2026-11-10 17:47:14.861 (-45d14h39m35s728ms)
+          Access: [fg-s] 2026-11-08 12:42:52.580 (-47d19h43m58s9ms)
+        ]
+        com.google.android.gms.semanticlocationhistory=[
+          Access: [fgsvc-s] 2026-03-21 05:17:10.904 (-280d3h9m39s685ms)
+          Access: [fg-s] 2026-12-24 00:23:07.436 (-2d8h3m43s153ms)
+        ]
+        com.google.android.gms.personalsafety=[
+          Access: [pers-s] 2026-12-23 17:16:51.542 (-2d15h9m59s47ms)
+          Access: [fgsvc-s] 2026-02-24 22:26:24.822 (-304d10h0m25s767ms)
+          Access: [fg-s] 2026-12-23 19:07:09.690 (-2d13h19m40s899ms)
+        ]
+        location_nlp_network=[
+          Access: [pers-s] 2026-12-23 17:16:50.551 (-2d15h10m0s38ms)
+          Access: [fgsvc-s] 2026-12-25 21:51:47.858 (-10h35m2s731ms)
+          Access: [fg-s] 2026-12-26 08:24:28.884 (-2m21s705ms)
+        ]
+        com.google.android.gms.wallet=[
+          Access: [top-s] 2024-11-20 13:00:14.151 (-765d19h26m36s438ms)
+          Access: [fg-s] 2026-03-11 06:45:12.994 (-290d1h41m37s595ms)
+        ]
+        com.google.android.gms.gcm=[
+          Access: [top-s] 2024-11-20 12:52:28.666 (-765d19h34m21s923ms)
+          Access: [fgsvc-s] 2026-12-25 21:35:42.285 (-10h51m8s304ms)
+          Access: [fg-s] 2026-12-25 20:56:05.618 (-11h30m44s971ms)
+          Access: [bg-s] 2026-05-07 17:27:25.756 (-232d14h59m24s833ms)
+        ]
+        fused_location_provider=[
+          Access: [fgsvc-s] 2026-11-10 17:47:13.336 (-45d14h39m37s253ms)
+          Access: [fg-s] 2026-11-08 12:42:52.699 (-47d19h43m57s890ms)
+        ]
+        nearby_connections=[
+          Access: [top-s] 2026-10-27 11:19:19.032 (-59d21h7m31s557ms)
+          Access: [fgsvc-s] 2026-12-23 17:19:57.863 (-2d15h6m52s726ms)
+          Access: [fg-s] 2026-12-23 17:19:54.849 (-2d15h6m55s740ms)
+        ]
+        com.google.android.gms.findmydevice=[
+          Access: [pers-s] 2026-12-23 17:16:51.535 (-2d15h9m59s54ms)
+          Access: [fgsvc-s] 2026-12-23 17:19:09.647 (-2d15h7m40s942ms)
+          Access: [fg-s] 2026-12-23 18:50:43.271 (-2d13h36m7s318ms)
+        ]
+        com.google.android.gms.threadnetwork=[
+          Access: [fgsvc-s] 2026-12-23 17:17:57.972 (-2d15h8m52s617ms)
+          Access: [fg-s] 2026-12-25 19:03:50.294 (-13h23m0s295ms)
+        ]
+        geofencer_provider=[
+          Access: [fg-s] 2023-01-01 13:01:59.927 (-1454d19h24m50s662ms)
+        ]
+        location_accuracy=[
+          Access: [fgsvc-s] 2026-10-31 10:59:39.941 (-55d21h27m10s648ms)
+          Access: [fg-s] 2026-12-25 10:45:01.712 (-21h41m48s877ms)
+        ]
+        earthquake_detection=[
+          Access: [fgsvc-s] 2026-10-30 17:57:59.978 (-56d14h28m50s611ms)
+          Access: [fg-s] 2026-12-23 18:50:43.277 (-2d13h36m7s312ms)
+        ]
+      GPS (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [fgsvc-s] 2026-10-31 10:59:30.150 (-55d21h27m20s439ms) duration=+9s995ms
+          Access: [fg-s] 2026-12-25 21:09:07.216 (-11h17m43s373ms) duration=+30s62ms
+        ]
+      READ_CONTACTS (allow): 
+        com.google.android.gms.romanesco=[
+          Access: [top-s] 2026-03-01 21:12:16.377 (-299d11h14m34s212ms)
+          Access: [fgsvc-s] 2026-12-23 17:17:58.150 (-2d15h8m52s439ms)
+          Access: [fg-s] 2026-12-25 19:25:36.631 (-13h1m13s958ms)
+        ]
+        gms_broadcast_receiver=[
+          Access: [fg-s] 2023-01-01 13:02:00.492 (-1454d19h24m50s97ms)
+        ]
+        com.google.android.gms.people=[
+          Access: [pers-s] 2026-12-23 17:16:59.259 (-2d15h9m51s330ms)
+          Access: [top-s] 2026-03-01 21:12:14.523 (-299d11h14m36s66ms)
+          Access: [fgsvc-s] 2026-12-23 17:22:36.154 (-2d15h4m14s435ms)
+          Access: [fg-s] 2026-12-26 07:36:51.533 (-49m59s56ms)
+        ]
+        nearby_sharing=[
+          Access: [fgsvc-s] 2024-11-23 09:01:04.383 (-762d23h25m46s206ms)
+          Access: [fg-s] 2024-12-06 20:41:40.330 (-749d11h45m10s259ms)
+        ]
+        com.google.android.gms.icing=[
+          Access: [pers-s] 2026-02-26 03:28:25.951 (-303d4h58m24s638ms)
+          Access: [top-s] 2026-03-01 21:12:10.403 (-299d11h14m40s186ms)
+          Access: [fgsvc-s] 2026-12-23 18:24:23.416 (-2d14h2m27s173ms)
+          Access: [fg-s] 2026-12-25 20:56:18.644 (-11h30m31s945ms)
+        ]
+      WRITE_CONTACTS (allow): 
+        com.google.android.gms.people=[
+          Access: [pers-s] 2026-12-23 17:16:59.263 (-2d15h9m51s326ms)
+          Access: [top-s] 2026-03-01 21:12:14.526 (-299d11h14m36s63ms)
+          Access: [fgsvc-s] 2026-12-23 17:22:35.948 (-2d15h4m14s641ms)
+          Access: [fg-s] 2026-12-25 18:33:57.001 (-13h52m53s588ms)
+        ]
+      WIFI_SCAN (allow / switch COARSE_LOCATION=allow): 
+        network_location_provider=[
+          Access: [pers-s] 2026-02-26 03:28:25.576 (-303d4h58m25s13ms)
+          Access: [top-s] 2026-12-23 17:22:47.056 (-2d15h4m3s533ms)
+          Access: [fgsvc-s] 2026-12-25 21:35:25.379 (-10h51m25s210ms)
+          Access: [fg-s] 2026-12-26 08:26:28.945 (-21s644ms)
+        ]
+        network_location_calibration=[
+          Access: [fgsvc-s] 2025-04-19 06:08:03.318 (-616d2h18m47s271ms)
+          Access: [fg-s] 2025-11-03 10:36:02.225 (-417d21h50m48s364ms)
+        ]
+        com.google.android.gms.gcm=[
+          Access: [top-s] 2024-11-20 12:52:28.666 (-765d19h34m21s923ms)
+          Access: [fgsvc-s] 2026-12-25 21:35:42.285 (-10h51m8s304ms)
+          Access: [fg-s] 2026-12-25 20:56:05.619 (-11h30m44s970ms)
+          Access: [bg-s] 2026-05-07 17:27:25.757 (-232d14h59m24s832ms)
+        ]
+        current_semantic_location=[
+          Access: [fgsvc-s] 2026-04-18 19:24:38.462 (-251d13h2m12s127ms)
+          Access: [fg-s] 2026-12-25 21:10:53.426 (-11h15m57s163ms)
+        ]
+        fused_location_provider=[
+          Access: [fgsvc-s] 2026-12-23 17:01:42.662 (-2d15h25m7s927ms)
+          Access: [fg-s] 2026-12-26 02:55:59.306 (-5h30m51s283ms)
+        ]
+        com.google.android.gms.findmydevice=[
+          Access: [fgsvc-s] 2026-12-23 17:19:09.647 (-2d15h7m40s942ms)
+          Access: [fg-s] 2026-12-23 17:18:03.298 (-2d15h8m47s291ms)
+        ]
+        geofencer_provider=[
+          Access: [top-s] 2024-01-28 23:05:18.802 (-1062d9h21m31s787ms)
+          Access: [fgsvc-s] 2025-11-05 16:39:58.202 (-415d15h46m52s387ms)
+          Access: [fg-s] 2025-09-19 22:10:50.685 (-462d10h15m59s904ms)
+        ]
+        location_accuracy=[
+          Access: [fg-s] 2026-12-23 19:18:14.386 (-2d13h8m36s203ms)
+        ]
+      READ_SMS (allow): 
+        com.google.android.gms.backup_transport=[
+          Access: [fgsvc-s] 2025-03-25 14:19:19.478 (-640d18h7m31s111ms)
+          Access: [fg-s] 2025-03-27 14:24:12.824 (-638d18h2m37s765ms)
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-23 17:16:55.672 (-2d15h9m54s917ms) duration=+2s493ms
+          Access: [top-s] 2026-12-23 17:23:57.348 (-2d15h2m53s241ms) duration=+79ms
+          Access: [fgsvc-s] 2026-12-24 08:09:19.812 (-2d0h17m30s777ms) duration=+180ms
+          Access: [fg-s] 2026-12-26 08:11:02.795 (-15m47s794ms) duration=+17ms
+          Access: [bg-s] 2024-12-26 19:29:32.525 (-729d12h57m18s64ms) duration=+77ms
+          Access: [cch-s] 2024-11-20 12:54:53.114 (-765d19h31m57s475ms) duration=+240ms
+        ]
+      MONITOR_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        com.google.android.gms.crisisalerts=[
+          Access: [pers-s] 2026-12-23 17:49:53.760 (-2d14h36m56s829ms) duration=+3s991ms
+          Access: [top-s] 2026-12-23 17:26:41.745 (-2d15h0m8s844ms) duration=+6s35ms
+          Access: [fgsvc-s] 2026-12-25 21:57:23.471 (-10h29m27s118ms) duration=+1s884ms
+          Access: [fg-s] 2026-12-25 21:57:25.354 (-10h29m25s235ms) duration=+10h29m25s319ms
+          Access: [bg-s] 2026-12-25 08:24:58.905 (-1d0h1m51s684ms) duration=+10ms
+          Access: [cch-s] 2026-11-04 12:10:19.664 (-51d20h16m30s925ms)
+          Running start at: +10h29m25s234ms
+        ]
+        com.google.android.gms.personalsafety=[
+          Access: [pers-s] 2026-12-23 17:49:53.760 (-2d14h36m56s829ms) duration=+3s992ms
+          Access: [top-s] 2026-12-23 17:26:41.745 (-2d15h0m8s844ms) duration=+6s35ms
+          Access: [fgsvc-s] 2026-12-25 21:57:23.471 (-10h29m27s118ms) duration=+1s884ms
+          Access: [fg-s] 2026-12-25 21:57:25.354 (-10h29m25s235ms) duration=+10h29m25s320ms
+          Access: [bg-s] 2026-12-25 08:24:58.905 (-1d0h1m51s684ms) duration=+10ms
+          Access: [cch-s] 2026-11-04 12:10:19.664 (-51d20h16m30s925ms)
+          Running start at: +10h29m25s234ms
+        ]
+        current_semantic_location=[
+          Access: [pers-s] 2026-12-23 17:49:53.760 (-2d14h36m56s829ms) duration=+3s992ms
+          Access: [top-s] 2026-12-23 17:26:41.745 (-2d15h0m8s844ms) duration=+6s35ms
+          Access: [fgsvc-s] 2026-12-25 21:57:23.471 (-10h29m27s118ms) duration=+1s883ms
+          Access: [fg-s] 2026-12-25 21:57:25.354 (-10h29m25s235ms) duration=+10h29m25s320ms
+          Access: [bg-s] 2026-12-25 08:24:58.905 (-1d0h1m51s684ms) duration=+10ms
+          Access: [cch-s] 2026-11-04 12:10:19.664 (-51d20h16m30s925ms)
+          Running start at: +10h29m25s234ms
+        ]
+        fused_location_provider=[
+          Access: [fg-s] 2026-03-19 10:00:58.933 (-281d22h25m51s656ms) duration=+2m38s366ms
+        ]
+        com.google.android.gms.findmydevice=[
+          Access: [pers-s] 2026-12-23 17:49:53.760 (-2d14h36m56s829ms) duration=+3s992ms
+          Access: [top-s] 2026-12-23 17:26:41.745 (-2d15h0m8s844ms) duration=+6s35ms
+          Access: [fgsvc-s] 2026-12-25 21:57:23.471 (-10h29m27s118ms) duration=+1s883ms
+          Access: [fg-s] 2026-12-25 21:57:25.354 (-10h29m25s235ms) duration=+10h29m25s321ms
+          Access: [bg-s] 2026-12-25 08:24:58.905 (-1d0h1m51s684ms) duration=+10ms
+          Access: [cch-s] 2026-11-04 12:10:19.664 (-51d20h16m30s925ms)
+          Running start at: +10h29m25s234ms
+        ]
+        location_accuracy=[
+          Access: [fgsvc-s] 2026-10-31 10:59:30.148 (-55d21h27m20s441ms) duration=+9s994ms
+          Access: [fg-s] 2026-12-25 10:44:52.010 (-21h41m58s579ms) duration=+9s996ms
+        ]
+        earthquake_detection=[
+          Access: [fgsvc-s] 2026-10-30 19:10:46.539 (-56d13h16m4s50ms) duration=+30s31ms
+          Access: [fg-s] 2026-12-25 21:10:27.664 (-11h16m22s925ms) duration=+30s102ms
+        ]
+      MONITOR_HIGH_POWER_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        com.google.android.gms.crisisalerts=[
+          Access: [fg-s] 2026-12-25 21:09:07.157 (-11h17m43s432ms) duration=+30s104ms
+        ]
+        location_accuracy=[
+          Access: [fgsvc-s] 2026-10-31 10:59:30.148 (-55d21h27m20s441ms) duration=+9s993ms
+          Access: [fg-s] 2026-12-25 10:44:52.010 (-21h41m58s579ms) duration=+9s995ms
+        ]
+      GET_USAGE_STATS (default): 
+        com.google.android.gms.checkinbase=[
+          Reject: [top-s]2024-11-20 12:48:18.953 (-765d19h38m31s636ms)
+          Reject: [fgsvc-s]2023-01-01 14:44:48.746 (-1454d17h42m1s843ms)
+          Reject: [fg-s]2023-01-03 14:16:02.368 (-1452d18h10m48s221ms)
+        ]
+        null=[
+          Reject: [pers-s]2026-02-26 03:28:26.035 (-303d4h58m24s554ms)
+          Reject: [top-s]2026-12-23 17:23:59.597 (-2d15h2m50s992ms)
+          Reject: [fgsvc-s]2026-12-25 03:37:57.500 (-1d4h48m53s89ms)
+          Reject: [fg-s]2026-12-26 08:05:39.177 (-21m11s412ms)
+        ]
+        com.google.android.gms.security__nonwearable=[
+          Reject: [top-s]2024-11-20 12:53:18.845 (-765d19h33m31s744ms)
+          Reject: [fgsvc-s]2024-11-20 12:54:03.478 (-765d19h32m47s111ms)
+          Reject: [fg-s]2026-11-10 17:56:50.932 (-45d14h29m59s657ms)
+        ]
+        com.google.android.gms.stats=[
+          Reject: [fgsvc-s]2026-12-23 22:54:34.993 (-2d9h32m15s596ms)
+          Reject: [fg-s]2026-12-26 08:01:03.007 (-25m47s582ms)
+        ]
+      TURN_ON_SCREEN (allow): 
+        null=[
+          Access: [fg-s] 2026-11-12 18:23:52.640 (-43d14h2m57s949ms)
+        ]
+      GET_ACCOUNTS (allow): 
+        com.google.android.gms.usagereporting=[
+          Access: [top-tp] 2026-03-01 21:30:57.191 (-299d10h55m53s398ms)
+          Access: [fgsvc-tp] 2026-12-23 17:18:06.531 (-2d15h8m44s58ms)
+          Access: [fg-tp] 2026-12-24 08:02:53.917 (-2d0h23m56s672ms)
+        ]
+      CHANGE_WIFI_STATE (allow): 
+        null=[
+          Access: [fg-s] 2025-03-25 06:02:01.574 (-641d2h24m49s15ms)
+        ]
+      BLUETOOTH_SCAN (allow): 
+        com.google.android.gms.personalsafety=[
+          Access: [fg-s] 2026-12-23 19:07:19.720 (-2d13h19m30s869ms)
+        ]
+        nearby_sharing=[
+          Access: [fgsvc-tpd] 2024-11-22 18:58:51.586 (-763d13h27m59s3ms) proxy[uid=10102, pkg=com.google.android.gms, attributionTag=nearby_connections]
+          Access: [fgsvc-s] 2024-11-22 18:58:53.851 (-763d13h27m56s738ms)
+          Access: [fg-tpd] 2024-12-06 12:05:59.210 (-749d20h20m51s379ms) proxy[uid=10102, pkg=com.google.android.gms, attributionTag=nearby_connections]
+          Access: [fg-s] 2024-11-22 18:59:10.417 (-763d13h27m40s172ms)
+        ]
+        nearby_fast_pair=[
+          Access: [pers-s] 2026-02-26 03:28:24.914 (-303d4h58m25s675ms)
+          Access: [top-s] 2026-10-27 10:21:18.763 (-59d22h5m31s826ms)
+          Access: [fgsvc-s] 2026-12-25 21:57:25.498 (-10h29m25s91ms)
+          Access: [fg-s] 2026-12-26 08:19:05.881 (-7m44s708ms)
+        ]
+        nearby_connections=[
+          Access: [fgsvc-s] 2024-11-22 18:58:53.855 (-763d13h27m56s734ms)
+          Access: [fgsvc-tp] 2024-11-22 18:58:51.586 (-763d13h27m59s3ms)
+          Access: [fg-tp] 2024-12-06 12:05:59.210 (-749d20h20m51s379ms)
+          Access: [fg-s] 2024-12-06 12:06:49.557 (-749d20h20m1s32ms)
+        ]
+      USE_BIOMETRIC (allow): 
+        null=[
+          Access: [top-s] 2024-11-20 12:58:14.605 (-765d19h28m35s984ms)
+          Access: [fgsvc-s] 2026-02-24 22:14:34.820 (-304d10h12m15s769ms)
+          Access: [fg-s] 2026-02-24 22:14:53.330 (-304d10h11m57s259ms)
+        ]
+      ACTIVITY_RECOGNITION (allow): 
+        com.google.android.gms.personalsafety=[
+          Access: [pers-s] 2026-12-23 17:49:53.760 (-2d14h36m56s829ms) duration=+3s992ms
+          Access: [top-s] 2026-12-23 17:26:41.745 (-2d15h0m8s844ms) duration=+6s35ms
+          Access: [fgsvc-s] 2026-12-25 21:57:23.471 (-10h29m27s118ms) duration=+1s883ms
+          Access: [fg-s] 2026-12-25 21:57:25.354 (-10h29m25s235ms) duration=+10h29m25s326ms
+          Access: [bg-s] 2026-12-25 08:24:58.905 (-1d0h1m51s684ms) duration=+10ms
+          Access: [cch-s] 2026-11-04 12:10:19.664 (-51d20h16m30s925ms)
+          Running start at: +10h29m25s234ms
+        ]
+        com.google.android.gms.location_base=[
+          Access: [fgsvc-s] 2023-01-01 15:00:50.804 (-1454d17h25m59s785ms)
+          Access: [fg-tp] 2026-03-02 12:12:23.934 (-298d20h14m26s655ms)
+          Access: [fg-s] 2023-01-03 14:05:20.875 (-1452d18h21m29s714ms)
+        ]
+      READ_MEDIA_AUDIO (allow): 
+        com.google.android.gms.ipa=[
+          Access: [fgsvc-s] 2026-03-04 17:30:45.660 (-296d14h56m4s929ms)
+          Access: [fg-s] 2026-12-25 17:01:27.760 (-15h25m22s829ms)
+        ]
+        null=[
+          Access: [top-s] 2026-03-01 21:10:36.800 (-299d11h16m13s789ms)
+          Access: [fgsvc-s] 2026-02-25 11:03:56.800 (-303d21h22m53s789ms)
+          Access: [fg-s] 2026-06-24 21:00:04.617 (-184d11h26m45s972ms)
+        ]
+      WRITE_MEDIA_AUDIO (deny): 
+        null=[
+          Reject: [top-s]2026-03-01 21:10:36.802 (-299d11h16m13s787ms)
+          Reject: [fgsvc-s]2026-02-25 11:03:56.801 (-303d21h22m53s788ms)
+          Reject: [fg-s]2026-06-24 21:00:04.619 (-184d11h26m45s970ms)
+        ]
+      READ_MEDIA_VIDEO (allow): 
+        com.google.android.gms.ipa=[
+          Access: [fgsvc-s] 2026-03-04 17:18:09.890 (-296d15h8m40s699ms)
+          Access: [fg-s] 2026-12-25 19:03:50.093 (-13h23m0s496ms)
+        ]
+        null=[
+          Access: [top-s] 2026-03-01 21:10:36.801 (-299d11h16m13s788ms)
+          Access: [fgsvc-s] 2026-02-25 11:03:56.800 (-303d21h22m53s789ms)
+          Access: [fg-s] 2026-06-24 21:00:04.618 (-184d11h26m45s971ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-03-01 21:10:36.802 (-299d11h16m13s787ms)
+          Reject: [fgsvc-s]2026-02-25 11:03:56.802 (-303d21h22m53s787ms)
+          Reject: [fg-s]2026-06-24 21:00:04.614 (-184d11h26m45s975ms)
+        ]
+      READ_MEDIA_IMAGES (allow): 
+        com.google.android.gms.ipa=[
+          Access: [fgsvc-s] 2026-03-04 17:18:09.891 (-296d15h8m40s698ms)
+          Access: [fg-s] 2026-12-25 19:03:50.093 (-13h23m0s496ms)
+        ]
+        null=[
+          Access: [top-s] 2026-03-01 21:10:36.801 (-299d11h16m13s788ms)
+          Access: [fgsvc-s] 2026-02-25 11:03:56.801 (-303d21h22m53s788ms)
+          Access: [fg-s] 2026-06-24 21:00:04.618 (-184d11h26m45s971ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-03-01 21:10:36.803 (-299d11h16m13s786ms)
+          Reject: [fgsvc-s]2026-02-25 11:03:56.803 (-303d21h22m53s786ms)
+          Reject: [fg-s]2026-06-24 21:00:04.614 (-184d11h26m45s975ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        com.google.android.gms.ipa=[
+          Reject: [fgsvc-s]2026-03-04 17:30:45.659 (-296d14h56m4s930ms)
+          Reject: [fg-s]2026-12-25 17:01:27.755 (-15h25m22s834ms)
+        ]
+        null=[
+          Reject: [top-s]2026-03-01 21:10:36.797 (-299d11h16m13s792ms)
+          Reject: [fgsvc-s]2026-02-25 11:03:56.791 (-303d21h22m53s798ms)
+          Reject: [fg-s]2026-06-24 21:00:04.613 (-184d11h26m45s976ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        com.google.android.gms.ipa=[
+          Reject: [fgsvc-s]2026-03-04 17:18:09.889 (-296d15h8m40s700ms)
+          Reject: [fg-s]2026-03-17 05:20:59.306 (-284d3h5m51s283ms)
+        ]
+        null=[
+          Reject: [top-s]2026-03-01 21:10:36.796 (-299d11h16m13s793ms)
+          Reject: [fgsvc-s]2026-02-25 11:03:56.790 (-303d21h22m53s799ms)
+          Reject: [fg-s]2026-03-15 05:37:29.899 (-286d2h49m20s690ms)
+        ]
+      MANAGE_ONGOING_CALLS (default): 
+        null=[
+          Reject: [fg-s]2026-12-23 17:49:53.754 (-2d14h36m56s835ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        com.google.android.gms.auth_account_base=[
+          Reject: [top-s]2026-03-01 21:10:43.938 (-299d11h16m6s651ms)
+        ]
+        com.google.android.gms.tapandpay=[
+          Reject: [fgsvc-s]2025-11-05 22:40:29.227 (-415d9h46m21s362ms)
+          Reject: [fg-s]2026-02-27 06:45:00.435 (-302d1h41m50s154ms)
+        ]
+        com.google.android.gms.wallet=[
+          Reject: [top-s]2024-11-20 12:58:14.542 (-765d19h28m36s47ms)
+          Reject: [fg-s]2026-03-11 06:45:13.033 (-290d1h41m37s556ms)
+        ]
+        com.google.android.gms.setupservices=[
+          Reject: [top-s]2026-03-01 21:12:15.158 (-299d11h14m35s431ms)
+        ]
+        com.google.android.gms.checkinbase=[
+          Reject: [pers-s]2026-12-23 17:16:55.883 (-2d15h9m54s706ms)
+          Reject: [top-s]2026-03-01 21:12:08.049 (-299d11h14m42s540ms)
+          Reject: [fgsvc-s]2026-12-23 17:19:57.935 (-2d15h6m52s654ms)
+          Reject: [fg-s]2026-12-26 03:04:40.196 (-5h22m10s393ms)
+        ]
+        com.google.android.gms.constellation=[
+          Reject: [top-s]2026-11-10 17:57:35.736 (-45d14h29m14s853ms)
+          Reject: [fgsvc-s]2026-12-23 17:19:55.914 (-2d15h6m54s675ms)
+          Reject: [fg-s]2026-12-23 17:25:27.736 (-2d15h1m22s853ms)
+        ]
+        com.google.android.gms.mobiledataplan=[
+          Reject: [fgsvc-s]2026-12-23 17:19:58.121 (-2d15h6m52s468ms)
+          Reject: [fg-s]2026-12-25 21:04:36.659 (-11h22m13s930ms)
+        ]
+        null=[
+          Reject: [pers-s]2026-12-23 17:16:57.511 (-2d15h9m53s78ms)
+          Reject: [top-s]2026-11-10 17:56:37.804 (-45d14h30m12s785ms)
+          Reject: [fgsvc-s]2026-12-24 08:19:10.245 (-2d0h7m40s344ms)
+          Reject: [fg-s]2026-12-26 05:48:32.898 (-2h38m17s691ms)
+        ]
+        com.google.android.gms.service_entitlement=[
+          Reject: [top-s]2026-03-01 21:10:52.311 (-299d11h15m58s278ms)
+          Reject: [fgsvc-s]2026-12-23 17:20:01.214 (-2d15h6m49s375ms)
+          Reject: [fg-s]2026-12-25 20:56:31.736 (-11h30m18s853ms)
+        ]
+        com.google.android.gms.autofill=[
+          Reject: [fgsvc-s]2026-12-23 18:01:25.896 (-2d14h25m24s693ms)
+          Reject: [fg-s]2026-11-10 18:14:30.339 (-45d14h12m20s250ms)
+        ]
+        com.google.android.gms.esim=[
+          Reject: [fg-s]2026-12-25 20:56:20.124 (-11h30m30s465ms)
+        ]
+        com.google.android.gms.droidguard=[
+          Reject: [pers-s]2026-12-23 17:16:57.488 (-2d15h9m53s101ms)
+          Reject: [top-s]2026-11-10 17:56:37.808 (-45d14h30m12s781ms)
+          Reject: [fgsvc-s]2026-12-24 08:19:10.277 (-2d0h7m40s312ms)
+          Reject: [fg-s]2026-12-26 05:48:32.929 (-2h38m17s660ms)
+        ]
+      FINE_LOCATION_SOURCE (allow / switch FINE_LOCATION=allow): 
+        network_location_provider=[
+          Access: [pers-s] 2026-12-23 17:16:51.550 (-2d15h9m59s39ms)
+          Access: [top-s] 2026-12-23 17:22:47.055 (-2d15h4m3s534ms)
+          Access: [fgsvc-s] 2026-12-25 21:35:25.382 (-10h51m25s207ms)
+          Access: [fg-s] 2026-12-26 08:26:28.945 (-21s644ms)
+        ]
+        network_location_calibration=[
+          Access: [fgsvc-s] 2025-04-19 06:08:03.318 (-616d2h18m47s271ms)
+          Access: [fg-s] 2025-11-03 10:36:02.225 (-417d21h50m48s364ms)
+        ]
+        current_semantic_location=[
+          Access: [fgsvc-s] 2026-04-18 19:24:38.462 (-251d13h2m12s127ms)
+          Access: [fg-s] 2026-12-25 21:10:53.426 (-11h15m57s163ms)
+        ]
+        fused_location_provider=[
+          Access: [pers-s] 2026-12-23 17:16:51.549 (-2d15h9m59s40ms)
+          Access: [fgsvc-s] 2026-12-23 17:01:42.662 (-2d15h25m7s927ms)
+          Access: [fg-s] 2026-12-26 02:55:59.306 (-5h30m51s283ms)
+        ]
+        geofencer_provider=[
+          Access: [top-s] 2024-01-28 23:05:18.802 (-1062d9h21m31s787ms)
+          Access: [fgsvc-s] 2025-11-05 16:39:58.202 (-415d15h46m52s387ms)
+          Access: [fg-s] 2025-09-19 22:10:50.685 (-462d10h15m59s904ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        com.google.android.gms.activeunlock_primary=[
+          Access: [fgsvc-s] 2026-10-27 11:45:07.365 (-59d20h41m43s224ms)
+          Access: [fg-s] 2026-11-10 17:50:10.185 (-45d14h36m40s404ms)
+        ]
+        activity_recognition_provider=[
+          Access: [fgsvc-s] 2026-10-27 11:45:06.836 (-59d20h41m43s753ms)
+          Access: [fg-s] 2026-12-25 19:31:14.169 (-12h55m36s420ms)
+        ]
+        gms_broadcast_receiver=[
+          Access: [top-s] 2026-10-27 10:21:24.723 (-59d22h5m25s866ms)
+          Access: [fgsvc-s] 2026-10-27 11:45:07.327 (-59d20h41m43s262ms)
+          Access: [fg-s] 2026-12-25 19:31:14.139 (-12h55m36s450ms)
+          Access: [bg-s] 2026-11-10 17:47:06.279 (-45d14h39m44s310ms)
+        ]
+        com.google.android.gms.location__nonwearable=[
+          Access: [fgsvc-s] 2026-10-27 11:45:07.027 (-59d20h41m43s562ms)
+          Access: [fg-s] 2026-12-25 19:31:14.185 (-12h55m36s404ms)
+        ]
+        nearby_sharing=[
+          Access: [fgsvc-s] 2024-11-21 04:06:08.622 (-765d4h20m41s967ms)
+          Access: [fg-s] 2024-12-04 18:17:24.532 (-751d14h9m26s57ms)
+        ]
+        null=[
+          Access: [fgsvc-s] 2024-11-23 08:33:08.950 (-762d23h53m41s639ms)
+          Access: [fg-s] 2024-11-23 02:20:35.098 (-763d6h6m15s491ms)
+        ]
+        nearby_fast_pair=[
+          Access: [pers-s] 2026-12-23 17:35:57.691 (-2d14h50m52s898ms)
+          Access: [top-s] 2026-10-27 10:21:24.596 (-59d22h5m25s993ms)
+          Access: [fgsvc-s] 2026-10-30 18:59:10.448 (-56d13h27m40s141ms)
+          Access: [fg-s] 2026-12-25 20:56:00.717 (-11h30m49s872ms)
+        ]
+        nearby_connections=[
+          Access: [top-s] 2024-01-28 23:05:27.544 (-1062d9h21m23s45ms)
+          Access: [fgsvc-s] 2026-02-24 22:14:32.678 (-304d10h12m17s911ms)
+          Access: [fg-s] 2025-09-19 22:09:50.732 (-462d10h16m59s857ms)
+        ]
+        com.google.android.gms.fido=[
+          Access: [top-s] 2026-10-27 10:21:24.300 (-59d22h5m26s289ms)
+        ]
+        com.google.android.gms.trustagent=[
+          Access: [fgsvc-s] 2026-10-27 11:45:07.374 (-59d20h41m43s215ms)
+          Access: [fg-s] 2026-11-10 17:50:10.182 (-45d14h36m40s407ms)
+        ]
+        com.google.android.gms.findmydevice=[
+          Access: [fgsvc-s] 2026-12-23 17:19:57.915 (-2d15h6m52s674ms)
+          Access: [fg-s] 2026-12-25 21:02:35.919 (-11h24m14s670ms)
+        ]
+        com.google.android.gms.droidguard=[
+          Access: [pers-s] 2026-12-23 17:16:51.953 (-2d15h9m58s636ms)
+          Access: [top-s] 2026-03-01 21:10:36.831 (-299d11h16m13s758ms)
+          Access: [fgsvc-s] 2026-04-20 04:02:22.462 (-250d4h24m28s127ms)
+          Access: [fg-s] 2026-12-23 17:17:39.065 (-2d15h9m11s524ms)
+        ]
+        com.google.android.gms.auth_proximity=[
+          Access: [pers-s] 2026-12-23 17:16:53.153 (-2d15h9m57s436ms)
+          Access: [top-s] 2026-03-01 21:12:17.079 (-299d11h14m33s510ms)
+          Access: [fgsvc-s] 2026-12-23 17:17:58.359 (-2d15h8m52s230ms)
+          Access: [fg-s] 2026-10-27 10:05:59.100 (-59d22h20m51s489ms)
+        ]
+      ACTIVITY_RECOGNITION_SOURCE (allow / switch ACTIVITY_RECOGNITION=allow): 
+        current_semantic_location=[
+          Access: [pers-s] 2026-12-23 17:49:53.760 (-2d14h36m56s829ms) duration=+3s992ms
+          Access: [top-s] 2026-12-23 17:26:41.745 (-2d15h0m8s844ms) duration=+6s35ms
+          Access: [fgsvc-s] 2026-12-25 21:57:23.471 (-10h29m27s118ms) duration=+1s883ms
+          Access: [fg-s] 2026-12-25 21:57:25.354 (-10h29m25s235ms) duration=+10h29m25s333ms
+          Access: [bg-s] 2026-12-25 08:24:58.905 (-1d0h1m51s684ms) duration=+10ms
+          Access: [cch-s] 2026-11-04 12:10:19.665 (-51d20h16m30s924ms)
+          Running start at: +10h29m25s234ms
+        ]
+        fused_location_provider=[
+          Access: [pers-s] 2026-12-23 17:49:53.760 (-2d14h36m56s829ms) duration=+3s992ms
+          Access: [top-s] 2026-12-23 17:26:41.745 (-2d15h0m8s844ms) duration=+6s35ms
+          Access: [fgsvc-s] 2026-12-25 21:57:23.471 (-10h29m27s118ms) duration=+1s883ms
+          Access: [fg-s] 2026-12-25 21:57:25.354 (-10h29m25s235ms) duration=+10h29m25s333ms
+          Access: [bg-s] 2026-12-25 08:24:58.905 (-1d0h1m51s684ms) duration=+10ms
+          Access: [cch-s] 2026-11-04 12:10:19.665 (-51d20h16m30s924ms)
+          Running start at: +10h29m25s234ms
+          startNesting=4
+        ]
+      BLUETOOTH_ADVERTISE (allow): 
+        nearby_sharing=[
+          Access: [fgsvc-tpd] 2024-11-23 08:33:08.948 (-762d23h53m41s641ms) proxy[uid=10102, pkg=com.google.android.gms, attributionTag=nearby_connections]
+          Access: [fg-tpd] 2024-11-23 02:20:35.090 (-763d6h6m15s499ms) proxy[uid=10102, pkg=com.google.android.gms, attributionTag=nearby_connections]
+        ]
+        nearby_connections=[
+          Access: [fgsvc-s] 2024-11-23 08:33:10.880 (-762d23h53m39s709ms)
+          Access: [fgsvc-tp] 2024-11-23 08:33:08.948 (-762d23h53m41s641ms)
+          Access: [fg-tp] 2024-11-23 02:20:35.090 (-763d6h6m15s499ms)
+          Access: [fg-s] 2024-11-23 17:04:11.332 (-762d15h22m39s257ms)
+        ]
+        com.google.android.gms.findmydevice=[
+          Access: [fgsvc-s] 2026-11-10 19:21:05.576 (-45d13h5m45s13ms)
+          Access: [fg-s] 2026-12-23 19:20:48.549 (-2d13h6m2s40ms)
+        ]
+    Package com.google.android.gsf:
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [pers-s]2026-12-23 17:16:55.844 (-2d15h9m54s745ms)
+          Reject: [fgsvc-s]2026-12-23 18:41:03.509 (-2d13h45m47s80ms)
+          Reject: [fg-s]2026-12-24 17:46:14.858 (-1d14h40m35s731ms)
+        ]
+      READ_MEDIA_AUDIO (allow): 
+        null=[
+          Access: [pers-s] 2026-12-23 17:16:52.182 (-2d15h9m58s407ms)
+          Access: [fgsvc-s] 2026-12-23 18:40:46.999 (-2d13h46m3s590ms)
+          Access: [fg-s] 2026-10-29 18:30:44.030 (-57d13h56m6s559ms)
+        ]
+      WRITE_MEDIA_AUDIO (deny): 
+        null=[
+          Reject: [pers-s]2026-12-23 17:16:52.185 (-2d15h9m58s404ms)
+          Reject: [fgsvc-s]2026-12-23 18:40:47.001 (-2d13h46m3s588ms)
+          Reject: [fg-s]2026-10-29 18:30:44.032 (-57d13h56m6s557ms)
+        ]
+      READ_MEDIA_VIDEO (allow): 
+        null=[
+          Access: [pers-s] 2026-12-23 17:16:52.183 (-2d15h9m58s406ms)
+          Access: [fgsvc-s] 2026-12-23 18:40:47.000 (-2d13h46m3s589ms)
+          Access: [fg-s] 2026-10-29 18:30:44.031 (-57d13h56m6s558ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [pers-s]2026-12-23 17:16:52.174 (-2d15h9m58s415ms)
+          Reject: [fgsvc-s]2026-12-23 18:40:46.993 (-2d13h46m3s596ms)
+          Reject: [fg-s]2026-10-29 18:30:44.024 (-57d13h56m6s565ms)
+        ]
+      READ_MEDIA_IMAGES (allow): 
+        null=[
+          Access: [pers-s] 2026-12-23 17:16:52.183 (-2d15h9m58s406ms)
+          Access: [fgsvc-s] 2026-12-23 18:40:47.000 (-2d13h46m3s589ms)
+          Access: [fg-s] 2026-10-29 18:30:44.032 (-57d13h56m6s557ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [pers-s]2026-12-23 17:16:52.174 (-2d15h9m58s415ms)
+          Reject: [fgsvc-s]2026-12-23 18:40:46.992 (-2d13h46m3s597ms)
+          Reject: [fg-s]2026-10-29 18:30:44.023 (-57d13h56m6s566ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2026-12-23 17:16:52.172 (-2d15h9m58s417ms)
+          Reject: [fgsvc-s]2026-12-23 18:40:46.991 (-2d13h46m3s598ms)
+          Reject: [fg-s]2026-10-29 18:30:44.022 (-57d13h56m6s567ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [fgsvc-s]2025-03-04 18:45:51.367 (-661d13h40m59s222ms)
+        ]
+  Uid u0a103:
+    state=bg
+    capability=----
+    appWidgetVisible=false
+  Uid u0a104:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.oneplus.deskclock:
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [bg-s] 2026-12-25 20:56:10.506 (-11h30m40s83ms) duration=+80ms
+          Access: [cch-s] 2026-10-26 21:16:03.229 (-60d11h10m47s360ms) duration=+6ms
+        ]
+      WRITE_MEDIA_AUDIO (deny): 
+        null=[
+          Reject: [top-s]2026-10-27 12:44:54.848 (-59d19h41m55s741ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-10-27 12:44:54.853 (-59d19h41m55s736ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-10-27 12:44:54.853 (-59d19h41m55s736ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-10-27 12:44:54.847 (-59d19h41m55s742ms)
+        ]
+  Uid u0a105:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      CALL_PHONE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a106:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.mediatek.omacp:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [bg-s]2026-12-25 20:56:25.596 (-11h30m24s993ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [bg-s] 2026-12-25 20:56:25.574 (-11h30m25s15ms) duration=+167ms
+          Access: [cch-s] 2026-12-25 20:56:25.741 (-11h30m24s848ms) duration=+2ms
+        ]
+  Uid u0a107:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.oneplus.opshelf:
+      SYSTEM_ALERT_WINDOW (allow): 
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2024-11-20 12:54:28.989 (-765d19h32m21s600ms) duration=+8s366ms
+          Access: [fgsvc-s] 2024-11-20 12:54:37.355 (-765d19h32m13s234ms) duration=+405ms
+          Access: [bg-s] 2024-11-20 12:54:37.760 (-765d19h32m12s829ms) duration=+18ms
+          Access: [cch-s] 2024-11-20 12:54:37.779 (-765d19h32m12s810ms) duration=+35d18h32m23s649ms
+        ]
+  Uid u0a108:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      READ_CALL_LOG: mode=ignore
+      CAMERA: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      BLUETOOTH_SCAN: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      ACCESS_MEDIA_LOCATION: mode=ignore
+    Package com.oplus.linker:
+      SYSTEM_ALERT_WINDOW (allow): 
+  Uid u0a110:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.oneplus.setupwizard:
+      WRITE_SETTINGS (default): 
+        null=[
+          Reject: [top-s]2023-01-01 13:04:58.714 (-1454d19h21m51s875ms)
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+  Uid u0a111:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    foregroundOps:
+      RECORD_AUDIO: WATCHER
+    hasForegroundWatchers=true
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=foreground
+    Package com.oplus.screenrecorder:
+      WRITE_SETTINGS (default): 
+        null=[
+          Reject: [top-s]2024-11-26 14:16:46.398 (-759d18h10m4s191ms)
+          Reject: [fgsvc-s]2024-11-26 14:17:48.113 (-759d18h9m2s476ms)
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+        null=[
+          Access: [cch-s] 2024-11-26 14:16:46.272 (-759d18h10m4s317ms)
+        ]
+      READ_PHONE_STATE (allow): 
+        null=[
+          Access: [top-s] 2024-11-26 14:16:46.413 (-759d18h10m4s176ms)
+          Access: [fgsvc-s] 2024-11-26 14:16:53.079 (-759d18h9m57s510ms)
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2024-11-26 14:16:46.382 (-759d18h10m4s207ms) duration=+556ms
+          Access: [fgsvc-s] 2024-11-26 14:16:46.938 (-759d18h10m3s651ms) duration=+1m1s185ms
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2024-11-26 14:15:36.748 (-759d18h11m13s841ms)
+          Reject: [fgsvc-s]2024-11-26 14:17:48.108 (-759d18h9m2s481ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2024-11-26 14:15:36.747 (-759d18h11m13s842ms)
+          Reject: [fgsvc-s]2024-11-26 14:17:48.107 (-759d18h9m2s482ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2024-11-26 14:15:36.748 (-759d18h11m13s841ms)
+          Reject: [fgsvc-s]2024-11-26 14:17:48.107 (-759d18h9m2s482ms)
+        ]
+      RECORD_AUDIO_OUTPUT (allow): 
+        null=[
+          Access: [top-s] 2024-11-26 14:15:36.894 (-759d18h11m13s695ms) duration=+6s809ms
+          Access: [fgsvc-s] 2024-11-26 14:16:52.811 (-759d18h9m57s778ms) duration=+55s157ms
+        ]
+  Uid u0a112:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.oplus.screenshot:
+      SYSTEM_ALERT_WINDOW (allow): 
+        null=[
+          Access: [fg-s] 2026-11-02 17:55:09.304 (-53d14h31m41s285ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [fg-s]2026-11-02 17:55:04.088 (-53d14h31m46s501ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [fg-s]2026-11-02 17:55:04.086 (-53d14h31m46s503ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [fg-s]2024-12-10 14:58:18.321 (-745d17h28m32s268ms)
+        ]
+  Uid u0a113:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      CAMERA: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+    Package com.oplus.sos:
+      SYSTEM_ALERT_WINDOW (allow): 
+  Uid u0a114:
+    state=fg
+    capability=LCMN
+    appWidgetVisible=false
+    foregroundOps:
+      CAMERA: SILENT
+      RECORD_AUDIO: WATCHER
+    hasForegroundWatchers=true
+      CAMERA: mode=foreground
+      RECORD_AUDIO: mode=foreground
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      ANSWER_PHONE_CALLS: mode=ignore
+      ACTIVITY_RECOGNITION: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.google.android.googlequicksearchbox:
+      COARSE_LOCATION (allow): 
+        google_app.notifications=[
+          Access: [fg-s] 2026-11-13 13:21:44.625 (-42d19h5m5s964ms)
+        ]
+      FINE_LOCATION (allow): 
+        google_app.search_listener=[
+          Access: [fg-s] 2026-12-23 17:04:37.342 (-2d15h22m13s247ms)
+        ]
+        robin_android.location=[
+          Access: [top-s] 2026-06-07 13:59:38.091 (-201d18h27m12s498ms)
+        ]
+      READ_CONTACTS (allow): 
+        services.contactaffinity=[
+          Access: [fg-s] 2023-01-01 13:03:14.156 (-1454d19h23m36s433ms)
+        ]
+        null=[
+          Access: [fg-s] 2026-12-25 05:18:56.703 (-1d3h7m53s886ms)
+        ]
+      READ_CALL_LOG (allow): 
+        null=[
+          Access: [fg-s] 2026-12-25 05:18:56.807 (-1d3h7m53s782ms)
+        ]
+      READ_CALENDAR (allow): 
+        assistant.ambient_classic=[
+          Access: [fg-s] 2023-01-01 13:02:14.121 (-1454d19h24m36s468ms)
+        ]
+        assistant.pcp=[
+          Access: [fg-s] 2024-11-20 14:24:11.448 (-765d18h2m39s141ms)
+        ]
+      READ_SMS (allow): 
+        null=[
+          Access: [fg-s] 2026-12-25 05:18:56.812 (-1d3h7m53s777ms)
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+      CAMERA (allow): 
+        lens.lvf=[
+          Access: [top-s] 2026-03-01 21:31:05.238 (-299d10h55m45s351ms) duration=+3s788ms
+          Access: [fg-s] 2026-03-01 21:31:09.025 (-299d10h55m41s564ms) duration=+82ms
+        ]
+      RECORD_AUDIO (allow): 
+        robin_android.audio=[
+          Access: [top-s] 2026-06-24 21:18:13.402 (-184d11h8m37s187ms) duration=+2s843ms
+          Access: [fg-s] 2026-06-24 21:18:16.245 (-184d11h8m34s344ms) duration=+282ms
+        ]
+      TAKE_AUDIO_FOCUS (allow): 
+        null=[
+          Access: [top-s] 2026-06-24 21:18:14.365 (-184d11h8m36s224ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-10-27 18:54:28.978 (-59d13h32m21s611ms) duration=+6s177ms
+          Access: [fg-s] 2026-12-26 07:07:15.302 (-1h19m35s287ms) duration=+80ms
+          Access: [bg-s] 2026-12-23 17:22:31.233 (-2d15h4m19s356ms) duration=+749ms
+          Access: [cch-s] 2026-03-19 02:27:06.891 (-282d5h59m43s698ms)
+        ]
+      MONITOR_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        lens.lo=[
+          Access: [top-s] 2026-03-01 21:31:00.567 (-299d10h55m50s22ms) duration=+8s458ms
+          Access: [fg-s] 2026-03-01 21:31:09.025 (-299d10h55m41s564ms) duration=+30ms
+        ]
+        google_app.search_listener=[
+          Access: [top-s] 2026-12-24 08:13:35.976 (-2d0h13m14s613ms) duration=+1s395ms
+          Access: [fg-s] 2026-12-25 20:06:46.227 (-12h20m4s362ms) duration=+931ms
+        ]
+        google_app.notifications=[
+          Access: [fg-s] 2026-12-26 05:24:18.704 (-3h2m31s885ms) duration=+30s102ms
+          Access: [bg-s] 2026-03-02 03:52:47.336 (-299d4h34m3s253ms) duration=+3s342ms
+        ]
+      READ_PHONE_STATE (allow): 
+        null=[
+          Access: [top-s] 2026-06-24 21:18:14.360 (-184d11h8m36s229ms)
+        ]
+        lens.network_metadata=[
+          Access: [top-s] 2026-03-01 21:31:00.481 (-299d10h55m50s108ms)
+        ]
+        assistant.tng_bisto=[
+          Access: [fg-s] 2026-11-02 13:07:54.899 (-53d19h18m55s690ms)
+        ]
+      GET_ACCOUNTS (allow): 
+        null=[
+          Access: [fg-tpd] 2026-03-01 21:30:59.448 (-299d10h55m51s141ms) proxy[uid=10102, pkg=com.google.android.gms, attributionTag=com.google.android.gms.usagereporting]
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2024-11-20 14:49:52.813 (-765d17h36m57s776ms) duration=+1s982ms
+          Access: [fgsvc-s] 2024-11-20 12:46:56.693 (-765d19h39m53s896ms) duration=+2s352ms
+          Access: [fg-s] 2024-11-20 14:49:54.795 (-765d17h36m55s794ms) duration=+1m7s148ms
+          Access: [bg-s] 2024-11-20 14:24:08.107 (-765d18h2m42s482ms) duration=+55ms
+          Access: [cch-s] 2024-11-20 14:51:01.943 (-765d17h35m48s646ms) duration=+35d16h35m59s484ms
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-03-01 21:31:00.484 (-299d10h55m50s105ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-03-01 21:31:00.416 (-299d10h55m50s173ms)
+          Reject: [fg-s]2024-11-20 12:53:11.597 (-765d19h33m38s992ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [fg-s]2024-11-20 12:53:11.599 (-765d19h33m38s990ms)
+        ]
+      MANAGE_ONGOING_CALLS (default): 
+        null=[
+          Reject: [fg-s]2026-12-23 17:49:53.754 (-2d14h36m56s835ms)
+          Reject: [cch-s]2026-02-26 03:28:23.514 (-303d4h58m27s75ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [fg-s] 2026-12-25 20:56:02.337 (-11h30m48s252ms)
+          Access: [cch-s] 2026-10-27 11:45:13.678 (-59d20h41m36s911ms)
+        ]
+        assistant.tng_bisto=[
+          Access: [fg-s] 2026-12-25 20:56:00.705 (-11h30m49s884ms)
+        ]
+  Uid u0a115:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    foregroundOps:
+      COARSE_LOCATION: WATCHER
+      FINE_LOCATION: WATCHER
+      CAMERA: SILENT
+      RECORD_AUDIO: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=foreground
+      FINE_LOCATION: mode=foreground
+      CAMERA: mode=foreground
+      RECORD_AUDIO: mode=foreground
+      LEGACY_STORAGE: mode=ignore
+    Package com.oneplus.camera:
+      FINE_LOCATION (allow): 
+        null=[
+          Access: [top-s] 2026-11-03 18:40:38.241 (-52d13h46m12s348ms)
+          Access: [fgsvc-s] 2024-11-28 15:22:08.354 (-757d17h4m42s235ms)
+          Reject: [fgsvc-s]2024-12-03 13:20:39.851 (-752d19h6m10s738ms)
+        ]
+      GPS (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-11-03 18:40:38.218 (-52d13h46m12s371ms) duration=+2s636ms
+          Access: [fgsvc-s] 2025-04-25 18:41:47.344 (-609d13h45m3s245ms) duration=+49ms
+        ]
+      POST_NOTIFICATION (ignore): 
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [fgsvc-s]2025-04-25 18:41:37.295 (-609d13h45m13s294ms)
+        ]
+      CAMERA (allow): 
+        null=[
+          Access: [top-s] 2026-11-03 18:40:38.965 (-52d13h46m11s624ms) duration=+1s913ms
+          Access: [fgsvc-s] 2026-11-03 18:40:40.878 (-52d13h46m9s711ms) duration=+56ms
+        ]
+      RECORD_AUDIO (allow): 
+        null=[
+          Access: [top-s] 2026-06-07 14:24:35.290 (-201d18h2m15s299ms) duration=+3m39s537ms
+        ]
+      TAKE_AUDIO_FOCUS (allow): 
+        null=[
+          Access: [top-s] 2026-06-07 14:24:34.980 (-201d18h2m15s609ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-11-03 18:40:40.847 (-52d13h46m9s742ms) duration=+30ms
+          Access: [fgsvc-s] 2026-11-03 18:40:40.878 (-52d13h46m9s711ms) duration=+9s976ms
+        ]
+      MONITOR_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-11-03 18:40:38.217 (-52d13h46m12s372ms) duration=+2s637ms
+          Access: [fgsvc-s] 2025-04-25 18:41:47.344 (-609d13h45m3s245ms) duration=+47ms
+        ]
+      MONITOR_HIGH_POWER_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-11-03 18:40:38.217 (-52d13h46m12s372ms) duration=+2s634ms
+          Access: [fgsvc-s] 2025-04-25 18:41:47.344 (-609d13h45m3s245ms) duration=+46ms
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2026-11-03 18:40:38.020 (-52d13h46m12s569ms) duration=+2s858ms
+          Access: [fgsvc-s] 2026-11-03 18:40:40.878 (-52d13h46m9s711ms) duration=+5d23h15m58s614ms
+          Access: [cch-s] 2025-04-25 18:41:37.249 (-609d13h45m13s340ms) duration=+1ms
+        ]
+      READ_MEDIA_VIDEO (allow): 
+        null=[
+          Access: [top-s] 2026-10-29 14:40:03.236 (-57d17h46m47s353ms)
+          Access: [fgsvc-s] 2026-10-29 18:30:41.058 (-57d13h56m9s531ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-06-07 14:24:34.969 (-201d18h2m15s620ms)
+        ]
+      READ_MEDIA_IMAGES (allow): 
+        null=[
+          Access: [top-s] 2026-10-29 14:40:03.198 (-57d17h46m47s391ms)
+          Access: [fgsvc-s] 2026-10-29 18:30:41.015 (-57d13h56m9s574ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-10-29 14:43:17.249 (-57d17h43m33s340ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-10-29 14:40:03.193 (-57d17h46m47s396ms)
+          Reject: [fgsvc-s]2026-10-29 18:30:41.014 (-57d13h56m9s575ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2024-12-06 12:06:41.810 (-749d20h20m8s779ms)
+          Reject: [fgsvc-s]2024-12-19 11:23:52.890 (-736d21h2m57s699ms)
+        ]
+  Uid u0a117:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a118:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a119:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_CONTACTS: mode=ignore
+      CALL_PHONE: mode=ignore
+  Uid u0a120:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_CONTACTS: mode=ignore
+      READ_CALL_LOG: mode=ignore
+      CALL_PHONE: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      PROCESS_OUTGOING_CALLS: mode=ignore
+  Uid u0a121:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a126:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      CALL_PHONE: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+  Uid u0a127:
+    state=pers
+    capability=LCMN
+    appWidgetVisible=false
+  Uid u0a128:
+    state=pers
+    capability=LCMN
+    appWidgetVisible=false
+      READ_PHONE_STATE: mode=ignore
+    Package com.qualcomm.qcrilmsgtunnel:
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:56:28.335 (-11h30m22s254ms) duration=+2ms
+        ]
+  Uid u0a131:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.google.ar.core:
+      SYSTEM_ALERT_WINDOW (allow): 
+        null=[
+          Access: [fg-s] 2026-03-03 04:28:12.140 (-298d3h58m38s449ms)
+          Access: [bg-s] 2026-12-23 17:05:45.709 (-2d15h21m4s880ms)
+          Access: [cch-s] 2026-03-21 05:35:11.930 (-280d2h51m38s659ms)
+        ]
+  Uid u0a133:
+    state=fg
+    capability=LCMN
+    appWidgetVisible=false
+  Uid u0a134:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      READ_CALENDAR: mode=ignore
+      WRITE_CALENDAR: mode=ignore
+      CALL_PHONE: mode=ignore
+      CAMERA: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      ACTIVITY_RECOGNITION: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a137:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.google.android.gms.location.history:
+      COARSE_LOCATION (allow): 
+      FINE_LOCATION (allow): 
+        null=[
+          Access: [cch-s] 2026-12-23 18:28:45.120 (-2d13h58m5s469ms)
+        ]
+      MONITOR_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [cch-s] 2026-03-02 12:12:23.689 (-298d20h14m26s900ms) duration=+382ms
+        ]
+      ACTIVITY_RECOGNITION (allow): 
+        null=[
+          Access: [cch-tpd] 2026-03-02 12:12:23.934 (-298d20h14m26s655ms) proxy[uid=10102, pkg=com.google.android.gms, attributionTag=com.google.android.gms.location_base]
+          Access: [cch-s] 2026-12-23 18:28:45.118 (-2d13h58m5s471ms)
+        ]
+  Uid u0a139:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a141:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    foregroundOps:
+      RECORD_AUDIO: WATCHER
+    hasForegroundWatchers=true
+      RECORD_AUDIO: mode=foreground
+    Package com.google.android.tts:
+      SYSTEM_ALERT_WINDOW (allow): 
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [bg-s] 2026-12-26 06:22:41.217 (-2h4m9s372ms) duration=+75ms
+          Access: [cch-s] 2026-12-25 05:50:23.512 (-1d2h36m27s77ms) duration=+2ms
+        ]
+  Uid u0a142:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.google.android.webview:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [fgsvc-s]2026-11-04 12:00:14.933 (-51d20h26m35s656ms)
+          Reject: [fg-s]2026-12-24 06:05:35.342 (-2d2h21m15s247ms)
+          Reject: [bg-s]2026-12-25 17:36:21.379 (-14h50m29s210ms)
+        ]
+  Uid u0a143:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      GET_ACCOUNTS: mode=ignore
+    Package com.oneplus.account:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [fg-s]2026-12-26 08:19:24.520 (-7m26s69ms)
+          Reject: [bg-s]2026-12-26 08:24:45.116 (-2m5s473ms)
+          Reject: [cch-s]2026-12-26 08:22:04.822 (-4m45s767ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [fg-s] 2026-12-26 08:20:06.759 (-6m43s830ms) duration=+627ms
+          Access: [bg-s] 2026-12-26 06:41:24.018 (-1h45m26s571ms) duration=+3m10s300ms
+          Access: [cch-s] 2026-12-26 08:20:07.386 (-6m43s203ms) duration=+1m0s1ms
+        ]
+  Uid u0a144:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    foregroundOps:
+      COARSE_LOCATION: WATCHER
+      FINE_LOCATION: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=foreground
+      FINE_LOCATION: mode=foreground
+      READ_CONTACTS: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      GET_ACCOUNTS: mode=ignore
+      BLUETOOTH_SCAN: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+      BLUETOOTH_ADVERTISE: mode=ignore
+    Package com.android.chrome:
+      COARSE_LOCATION (allow): 
+        null=[
+          Access: [top-s] 2026-10-27 10:47:18.378 (-59d21h39m32s211ms)
+        ]
+      FINE_LOCATION (allow): 
+        null=[
+          Access: [top-s] 2026-10-27 11:24:51.932 (-59d21h1m58s657ms)
+        ]
+      GPS (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-10-27 11:24:49.400 (-59d21h2m1s189ms) duration=+13ms
+          Access: [cch-s] 2026-04-18 19:25:25.899 (-251d13h1m24s690ms) duration=+12ms
+        ]
+      WIFI_SCAN (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2024-11-20 13:03:36.242 (-765d19h23m14s347ms)
+        ]
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [top-s]2026-10-27 12:21:11.875 (-59d20h5m38s714ms)
+          Reject: [fg-s]2025-11-10 23:38:45.510 (-410d8h48m5s79ms)
+          Reject: [bg-s]2026-12-26 05:06:31.260 (-3h20m19s329ms)
+          Reject: [cch-s]2026-12-26 05:07:01.143 (-3h19m49s446ms)
+        ]
+      READ_CLIPBOARD (allow): 
+        null=[
+          Access: [top-s] 2026-10-27 12:40:37.828 (-59d19h46m12s761ms)
+        ]
+      WRITE_CLIPBOARD (allow): 
+        null=[
+          Access: [top-s] 2026-10-27 12:40:37.804 (-59d19h46m12s785ms)
+        ]
+      TAKE_AUDIO_FOCUS (allow): 
+        null=[
+          Access: [top-s] 2026-03-08 23:03:05.485 (-292d9h23m45s104ms)
+        ]
+      MONITOR_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-10-27 11:23:50.491 (-59d21h3m0s98ms) duration=+2m51s922ms
+          Access: [cch-s] 2026-05-10 16:05:59.081 (-229d16h20m51s508ms) duration=+14ms
+        ]
+      MONITOR_HIGH_POWER_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-10-27 11:24:49.383 (-59d21h2m1s206ms) duration=+1ms
+          Access: [cch-s] 2026-04-18 19:25:25.899 (-251d13h1m24s690ms) duration=+8ms
+        ]
+      TOAST_WINDOW (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:32:18.758 (-2d14h54m31s831ms) duration=+2s211ms
+        ]
+      REQUEST_INSTALL_PACKAGES (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:16:31.433 (-2d15h10m19s156ms)
+          Reject: [top-s]2025-05-27 18:18:19.501 (-577d14h8m31s88ms)
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:12:27.598 (-2d15h14m22s991ms) duration=+1m45s92ms
+          Access: [fgsvc-s] 2026-11-02 14:06:18.053 (-53d18h20m32s536ms) duration=+35ms
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-23 19:18:28.018 (-2d13h8m22s571ms)
+          Reject: [fgsvc-s]2024-11-20 13:04:47.642 (-765d19h22m2s947ms)
+          Reject: [fg-s]2025-11-10 23:38:45.613 (-410d8h48m4s976ms)
+          Reject: [bg-s]2026-12-23 17:04:19.664 (-2d15h22m30s925ms)
+          Reject: [cch-s]2026-05-16 07:04:33.298 (-224d1h22m17s291ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2026-03-17 19:47:39.851 (-283d12h39m10s738ms)
+          Reject: [fgsvc-s]2024-11-20 13:04:47.643 (-765d19h22m2s946ms)
+          Reject: [fg-s]2025-11-10 23:38:45.614 (-410d8h48m4s975ms)
+          Reject: [bg-s]2026-03-01 19:14:08.037 (-299d13h12m42s552ms)
+          Reject: [cch-s]2026-03-19 03:45:24.269 (-282d4h41m26s320ms)
+        ]
+  Uid u0a145:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      ACCESS_MEDIA_LOCATION: mode=ignore
+  Uid u0a146:
+    state=bg
+    capability=----
+    appWidgetVisible=false
+    Package com.oplus.cosa:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [bg-s]2026-12-25 20:56:00.198 (-11h30m50s391ms)
+        ]
+  Uid u0a147:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      GET_ACCOUNTS: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.google.android.youtube:
+      SYSTEM_ALERT_WINDOW (allow): 
+        null=[
+          Access: [bg-s] 2026-12-26 08:05:33.111 (-21m17s478ms)
+          Reject: [bg-s]2023-01-01 13:02:03.880 (-1454d19h24m46s709ms)
+          Access: [cch-s] 2026-12-26 08:13:33.904 (-13m16s685ms)
+          Reject: [cch-s]2023-01-01 13:02:14.481 (-1454d19h24m36s108ms)
+        ]
+      TAKE_AUDIO_FOCUS (allow): 
+        null=[
+          Access: [top-s] 2026-11-04 11:20:53.278 (-51d21h5m57s311ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-11-04 11:20:46.562 (-51d21h6m4s27ms) duration=+3s427ms
+          Access: [fgsvc-s] 2026-03-04 22:23:50.701 (-296d10h2m59s888ms) duration=+121ms
+          Access: [fg-s] 2025-03-25 17:42:27.127 (-640d14h44m23s462ms) duration=+105ms
+          Access: [bg-s] 2026-12-23 17:24:00.225 (-2d15h2m50s364ms) duration=+944ms
+          Access: [cch-s] 2026-12-23 17:24:00.224 (-2d15h2m50s365ms) duration=+2ms
+        ]
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [bg-s]2026-03-29 16:18:01.985 (-271d16h8m48s604ms)
+          Reject: [cch-s]2026-03-29 17:36:49.384 (-271d14h50m1s205ms)
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2026-11-04 11:20:53.726 (-51d21h5m56s863ms) duration=+32m39s729ms
+          Access: [fgsvc-s] 2026-11-04 11:53:33.454 (-51d20h33m17s135ms) duration=+204ms
+          Access: [fg-s] 2024-11-22 18:59:08.904 (-763d13h27m41s685ms) duration=+1s819ms
+          Access: [bg-s] 2026-03-19 09:59:16.612 (-281d22h27m33s977ms) duration=+127ms
+          Access: [cch-s] 2026-03-19 09:59:16.739 (-281d22h27m33s850ms) duration=+36m6s399ms
+        ]
+  Uid u0a148:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      BLUETOOTH_SCAN: mode=ignore
+      ACTIVITY_RECOGNITION: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      ACCESS_MEDIA_LOCATION: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+    Package com.google.android.apps.maps:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [bg-s]2024-11-20 14:50:50.774 (-765d17h35m59s815ms)
+        ]
+  Uid u0a149:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.oplus.encryption:
+      LEGACY_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-03-23 16:07:11.794 (-277d16h19m38s795ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-23 17:07:01.619 (-2d15h19m48s970ms)
+          Reject: [fg-s]2026-03-23 16:06:58.710 (-277d16h19m51s879ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2026-03-23 16:07:11.794 (-277d16h19m38s795ms)
+          Reject: [fg-s]2026-03-09 19:37:37.637 (-291d12h49m12s952ms)
+        ]
+  Uid u0a150:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+    Package com.google.android.marvin.talkback:
+      BIND_ACCESSIBILITY_SERVICE (allow): 
+        null=[
+          Access: [cch-s] 2026-12-26 08:19:05.649 (-7m44s940ms)
+        ]
+  Uid u0a151:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.oneplus.filemanager:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [cch-s]2025-05-27 18:24:54.920 (-577d14h1m55s669ms)
+        ]
+      REQUEST_INSTALL_PACKAGES (allow): 
+        null=[
+          Access: [top-s] 2024-11-20 13:53:31.207 (-765d18h33m19s382ms)
+          Reject: [top-s]2024-11-20 13:53:28.166 (-765d18h33m22s423ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-24 08:16:16.371 (-2d0h10m34s218ms)
+          Reject: [cch-s]2026-12-24 17:00:55.748 (-1d15h25m54s841ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2024-11-20 15:52:43.808 (-765d16h34m6s781ms)
+        ]
+  Uid u0a152:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+  Uid u0a153:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      CALL_PHONE: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      ANSWER_PHONE_CALLS: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+    Package com.google.android.gm:
+      READ_CONTACTS (allow): 
+        null=[
+          Access: [top-up] 2026-03-06 22:18:46.958 (-294d10h8m3s631ms)
+          Access: [fg-up] 2026-04-18 19:26:45.037 (-251d13h0m5s552ms)
+          Access: [bg-up] 2026-12-23 17:28:06.950 (-2d14h58m43s639ms)
+          Access: [cch-up] 2026-05-12 04:07:58.735 (-228d4h18m51s854ms)
+        ]
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [fg-s]2026-10-27 15:33:34.666 (-59d16h53m15s923ms)
+          Reject: [bg-s]2026-12-25 20:06:27.714 (-12h20m22s875ms)
+          Reject: [cch-s]2026-12-25 19:39:30.622 (-12h47m19s967ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-12-24 08:02:52.836 (-2d0h23m57s753ms) duration=+22ms
+          Access: [fg-s] 2026-12-23 17:28:07.007 (-2d14h58m43s582ms) duration=+18ms
+          Access: [bg-s] 2026-12-26 05:50:51.515 (-2h35m59s74ms) duration=+23ms
+          Access: [cch-s] 2026-12-23 17:28:06.928 (-2d14h58m43s661ms) duration=+80ms
+        ]
+      GET_ACCOUNTS (allow): 
+        null=[
+          Access: [top-tpd] 2026-12-24 08:02:53.917 (-2d0h23m56s672ms) proxy[uid=10102, pkg=com.google.android.gms, attributionTag=com.google.android.gms.usagereporting]
+          Access: [bg-tpd] 2026-12-23 17:18:06.531 (-2d15h8m44s58ms) proxy[uid=10102, pkg=com.google.android.gms, attributionTag=com.google.android.gms.usagereporting]
+          Access: [cch-tpd] 2026-10-27 09:30:03.295 (-59d22h56m47s294ms) proxy[uid=10102, pkg=com.google.android.gms, attributionTag=com.google.android.gms.usagereporting]
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2024-11-20 14:52:07.769 (-765d17h34m42s820ms) duration=+332ms
+        ]
+  Uid u0a154:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package net.oneplus.push:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [bg-s]2026-03-21 03:05:42.117 (-280d5h21m8s472ms)
+          Reject: [cch-s]2026-10-27 09:34:46.281 (-59d22h52m4s308ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [bg-s] 2026-12-25 20:56:28.814 (-11h30m21s775ms) duration=+3s272ms
+          Access: [cch-s] 2026-12-25 20:57:28.785 (-11h29m21s804ms) duration=+19s805ms
+        ]
+  Uid u0a157:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      GET_ACCOUNTS: mode=ignore
+    Package com.oneplus.opwlb:
+      WRITE_SETTINGS (default): 
+        null=[
+          Reject: [fg-s]2026-12-23 17:01:01.840 (-2d15h25m48s749ms)
+          Reject: [bg-s]2026-11-12 17:48:17.268 (-43d14h38m33s321ms)
+          Reject: [cch-s]2026-12-25 20:56:27.605 (-11h30m22s984ms)
+        ]
+  Uid u0a158:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a159:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.oplus.romupdate:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [fg-s]2026-12-25 21:28:43.488 (-10h58m7s101ms)
+          Reject: [bg-s]2026-12-25 18:12:03.729 (-14h14m46s860ms)
+          Reject: [cch-s]2026-12-25 21:43:58.025 (-10h42m52s564ms)
+        ]
+  Uid u0a161:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      ACCESS_MEDIA_LOCATION: mode=ignore
+  Uid u0a162:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.oplus.uiengine:
+      SYSTEM_ALERT_WINDOW (allow): 
+  Uid u0a164:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      GET_ACCOUNTS: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.oplus.games:
+      SYSTEM_ALERT_WINDOW (allow): 
+        null=[
+          Access: [fg-s] 2024-11-26 14:09:28.227 (-759d18h17m22s362ms)
+        ]
+  Uid u0a165:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      LEGACY_STORAGE: mode=ignore
+    Package com.oplus.wallpapers:
+      WRITE_SETTINGS (default): 
+        null=[
+          Reject: [top-s]2026-03-23 16:43:54.809 (-277d15h42m55s780ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-03-22 11:32:54.834 (-278d20h53m55s755ms)
+        ]
+      READ_MEDIA_IMAGES (allow): 
+        null=[
+          Access: [cch-s] 2026-03-22 11:32:54.507 (-278d20h53m56s82ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-03-22 11:32:54.834 (-278d20h53m55s755ms)
+          Reject: [cch-s]2026-03-16 03:41:13.810 (-285d4h45m36s779ms)
+        ]
+      LEGACY_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-03-23 16:43:52.545 (-277d15h42m58s44ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-03-16 16:19:45.800 (-284d16h7m4s789ms)
+          Reject: [cch-s]2026-03-22 11:32:54.505 (-278d20h53m56s84ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2026-03-23 16:43:52.545 (-277d15h42m58s44ms)
+        ]
+  Uid u0a166:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      LEGACY_STORAGE: mode=ignore
+    Package com.android.providers.calendar:
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [fg-s] 2026-12-23 17:00:35.339 (-2d15h26m15s250ms) duration=+10ms
+          Access: [bg-s] 2026-12-25 20:56:13.258 (-11h30m37s331ms) duration=+52ms
+          Access: [cch-s] 2025-10-09 11:51:22.245 (-442d20h35m28s344ms) duration=+6ms
+        ]
+  Uid u0a167:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a168:
+    state=fg
+    capability=---N
+    appWidgetVisible=false
+    Package com.oplus.deepthinker:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [fg-s]2026-10-27 09:29:13.649 (-59d22h57m36s940ms)
+        ]
+  Uid u0a169:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+  Uid u0a170:
+    state=fg
+    capability=LCMN
+    appWidgetVisible=false
+    foregroundOps:
+      RECORD_AUDIO: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      READ_CALL_LOG: mode=ignore
+      READ_SMS: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=foreground
+      READ_PHONE_STATE: mode=ignore
+      BLUETOOTH_SCAN: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+    Package com.google.android.as:
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [fg-s]2026-12-25 20:55:57.163 (-11h30m53s426ms)
+          Reject: [bg-s]2023-01-01 13:53:37.625 (-1454d18h33m12s964ms)
+          Reject: [cch-s]2023-01-01 13:01:58.377 (-1454d19h24m52s212ms)
+        ]
+      MANAGE_ONGOING_CALLS (default): 
+        null=[
+          Reject: [fg-s]2026-12-23 17:49:53.754 (-2d14h36m56s835ms)
+        ]
+  Uid u0a173:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.qti.ltebc:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [bg-s]2026-12-25 20:56:33.143 (-11h30m17s446ms)
+        ]
+  Uid u0a175:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_PHONE_STATE: mode=ignore
+  Uid u0a176:
+    state=fg
+    capability=---N
+    appWidgetVisible=false
+      CALL_PHONE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.android.launcher:
+      SYSTEM_ALERT_WINDOW (allow): 
+        null=[
+          Access: [fg-s] 2026-11-10 17:46:59.146 (-45d14h39m51s443ms)
+        ]
+  Uid u0a177:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a178:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a181:
+    state=pers
+    capability=LCMN
+    appWidgetVisible=false
+    foregroundOps:
+      COARSE_LOCATION: WATCHER
+      FINE_LOCATION: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=foreground
+      FINE_LOCATION: mode=foreground
+    Package com.qualcomm.location:
+      COARSE_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2023-01-01 13:02:01.005 (-1454d19h24m49s584ms)
+        ]
+      FINE_LOCATION (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:56:02.393 (-11h30m48s196ms)
+          Reject: [bg-s]2026-11-10 17:47:12.710 (-45d14h39m37s879ms)
+        ]
+      WIFI_SCAN (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:56:02.393 (-11h30m48s196ms)
+        ]
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [bg-s]2026-11-10 17:47:12.310 (-45d14h39m38s279ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:56:02.166 (-11h30m48s423ms) duration=+239ms
+          Access: [bg-s] 2026-11-10 17:47:12.616 (-45d14h39m37s973ms) duration=+133ms
+        ]
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [pers-s]2023-01-01 13:01:58.729 (-1454d19h24m51s860ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2026-12-25 20:56:02.310 (-11h30m48s279ms)
+          Reject: [bg-s]2026-11-10 17:47:12.611 (-45d14h39m37s978ms)
+        ]
+  Uid u0a182:
+    state=pers
+    capability=LCMN
+    appWidgetVisible=false
+    foregroundOps:
+      CAMERA: SILENT
+    hasForegroundWatchers=false
+      CAMERA: mode=foreground
+      LEGACY_STORAGE: mode=ignore
+    Package org.codeaurora.ims:
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:55:55.930 (-11h30m54s659ms) duration=+15ms
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2026-12-25 20:55:52.949 (-11h30m57s640ms)
+        ]
+  Uid u0a185:
+    state=pers
+    capability=LCMN
+    appWidgetVisible=false
+    foregroundOps:
+      CAMERA: SILENT
+      RECORD_AUDIO: WATCHER
+    hasForegroundWatchers=true
+      CAMERA: mode=foreground
+      RECORD_AUDIO: mode=foreground
+      LEGACY_STORAGE: mode=ignore
+    Package com.android.systemui:
+      VIBRATE (allow): 
+        null=[
+          Access: [pers-s] 2024-12-03 13:20:38.830 (-752d19h6m11s759ms) duration=+403ms
+        ]
+      READ_CONTACTS (allow): 
+        null=[
+          Access: [pers-s] 2026-10-27 12:24:13.063 (-59d20h2m37s526ms)
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 21:57:25.292 (-10h29m25s297ms) duration=+10h29m25s413ms
+          Reject: [pers-s]2023-01-01 13:01:53.301 (-1454d19h24m57s288ms)
+          Access: [fg-s] 2026-12-25 21:57:25.189 (-10h29m25s400ms) duration=+102ms
+          Running start at: +10h29m25s297ms
+        ]
+      TAKE_AUDIO_FOCUS (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 21:52:12.283 (-10h34m38s306ms)
+          Access: [fg-s] 2026-12-24 17:19:05.829 (-1d15h7m44s760ms)
+        ]
+      AUDIO_MEDIA_VOLUME (allow): 
+        null=[
+          Access: [pers-s] 2026-10-29 15:00:15.265 (-57d17h26m35s324ms)
+          Access: [fg-s] 2025-04-15 16:09:07.674 (-619d16h17m42s915ms)
+        ]
+      AUDIO_ALARM_VOLUME (allow): 
+        null=[
+          Access: [pers-s] 2026-10-27 11:45:43.903 (-59d20h41m6s686ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [pers-s] 2026-12-26 08:19:07.300 (-7m43s289ms) duration=+1ms
+          Access: [fg-s] 2026-12-25 21:57:25.189 (-10h29m25s400ms) duration=+102ms
+        ]
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [pers-s]2026-10-27 11:39:08.867 (-59d20h47m41s722ms)
+        ]
+      TOAST_WINDOW (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 21:36:25.180 (-10h50m25s409ms) duration=+2s516ms
+          Access: [fg-s] 2025-05-27 18:24:50.329 (-577d14h2m0s260ms) duration=+544ms
+        ]
+      READ_PHONE_STATE (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 21:41:05.973 (-10h45m44s616ms)
+          Access: [fg-s] 2026-12-24 20:36:44.529 (-1d11h50m6s60ms)
+        ]
+      BLUETOOTH_SCAN (allow): 
+        null=[
+          Access: [pers-s] 2026-11-10 17:50:21.020 (-45d14h36m29s569ms)
+        ]
+      READ_MEDIA_IMAGES (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:55:57.632 (-11h30m52s957ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2026-12-25 20:55:57.632 (-11h30m52s957ms)
+          Reject: [fg-s]2026-11-12 19:33:57.596 (-43d12h52m52s993ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2024-12-18 16:28:29.620 (-737d15h58m20s969ms)
+          Reject: [fg-s]2024-12-25 21:16:54.133 (-730d11h9m56s456ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [pers-s]2026-12-25 20:56:11.921 (-11h30m38s668ms)
+          Reject: [fg-s]2026-12-23 18:13:26.377 (-2d14h13m24s212ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [pers-s] 2026-12-25 20:55:54.409 (-11h30m56s180ms)
+          Access: [fg-s] 2026-12-25 17:13:58.806 (-15h12m51s783ms)
+        ]
+  Uid u0a186:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a189:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.oplus.ota:
+      SYSTEM_ALERT_WINDOW (allow): 
+  Uid u0a190:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a191:
+    state=bg
+    capability=----
+    appWidgetVisible=false
+    Package com.oplus.exserviceui:
+      SYSTEM_ALERT_WINDOW (allow): 
+        null=[
+          Access: [bg-s] 2026-12-25 20:56:02.116 (-11h30m48s473ms)
+          Reject: [bg-s]2023-01-01 13:01:59.506 (-1454d19h24m51s83ms)
+        ]
+  Uid u0a193:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a194:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a196:
+    state=bg
+    capability=----
+    appWidgetVisible=false
+    Package com.oplus.gesture:
+      SYSTEM_ALERT_WINDOW (allow): 
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [bg-s] 2026-12-26 08:19:05.680 (-7m44s909ms) duration=+606ms
+        ]
+      READ_PHONE_STATE (allow): 
+        null=[
+          Access: [bg-s] 2026-12-24 22:20:03.262 (-1d10h6m47s327ms)
+        ]
+      TURN_ON_SCREEN (allow): 
+        null=[
+          Access: [bg-s] 2026-12-25 20:17:27.747 (-12h9m22s842ms)
+        ]
+  Uid u0a197:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0a198:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    foregroundOps:
+      COARSE_LOCATION: WATCHER
+      FINE_LOCATION: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=foreground
+      FINE_LOCATION: mode=foreground
+    Package com.android.printspooler:
+      SYSTEM_ALERT_WINDOW (allow): 
+  Uid u0a199:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_CONTACTS: mode=ignore
+      WRITE_CONTACTS: mode=ignore
+      CALL_PHONE: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+  Uid u0a201:
+    state=bg
+    capability=----
+    appWidgetVisible=false
+  Uid u0a202:
+    state=bg
+    capability=----
+    appWidgetVisible=false
+      READ_PHONE_STATE: mode=ignore
+  Uid u0a203:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      LEGACY_STORAGE: mode=ignore
+    Package com.oplus.uxdesign:
+      SYSTEM_ALERT_WINDOW (allow): 
+        null=[
+          Access: [bg-s] 2026-12-25 18:27:48.710 (-13h59m1s879ms)
+        ]
+      READ_EXTERNAL_STORAGE (allow): 
+        null=[
+          Access: [top-s] 2026-10-27 12:24:05.138 (-59d20h2m45s451ms)
+        ]
+      READ_MEDIA_IMAGES (allow): 
+        null=[
+          Access: [top-s] 2026-10-27 12:24:05.138 (-59d20h2m45s451ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-10-27 12:24:05.138 (-59d20h2m45s451ms)
+        ]
+  Uid u0a205:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a207:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a209:
+    state=pers
+    capability=LCMN
+    appWidgetVisible=false
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a210:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      CAMERA: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a212:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.google.android.packageinstaller:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [top-s]2026-11-10 17:56:24.434 (-45d14h30m26s155ms)
+          Reject: [cch-s]2025-02-18 17:16:52.051 (-675d15h9m58s538ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-12-23 17:16:27.966 (-2d15h10m22s623ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-12-23 17:16:27.966 (-2d15h10m22s623ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-23 17:16:27.856 (-2d15h10m22s733ms)
+          Reject: [cch-s]2026-11-10 17:55:40.340 (-45d14h31m10s249ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2026-02-25 02:31:00.610 (-304d5h55m49s979ms)
+          Reject: [cch-s]2026-03-01 21:33:45.576 (-299d10h53m5s13ms)
+        ]
+  Uid u0a213:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    foregroundOps:
+      CAMERA: SILENT
+    hasForegroundWatchers=false
+      CAMERA: mode=foreground
+    Package com.google.android.setupwizard:
+      CHANGE_WIFI_STATE (allow): 
+        null=[
+          Access: [top-s] 2024-11-20 12:56:38.559 (-765d19h30m12s30ms)
+          Access: [fgsvc-s] 2023-01-01 14:46:43.416 (-1454d17h40m7s173ms)
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2024-11-20 13:00:51.556 (-765d19h25m59s33ms) duration=+304ms
+          Access: [fgsvc-s] 2024-11-20 14:10:05.798 (-765d18h16m44s791ms) duration=+41s734ms
+          Access: [fg-s] 2024-11-20 13:00:13.956 (-765d19h26m36s633ms) duration=+3s74ms
+          Access: [bg-s] 2024-11-20 14:10:05.796 (-765d18h16m44s793ms) duration=+1ms
+        ]
+      USE_BIOMETRIC (allow): 
+        null=[
+          Access: [top-s] 2024-11-20 13:00:51.633 (-765d19h25m58s956ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [top-s]2024-11-20 13:00:51.611 (-765d19h25m58s978ms)
+        ]
+  Uid u0a216:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      GET_ACCOUNTS: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.oneplus.membership:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [bg-s]2026-12-24 08:09:21.092 (-2d0h17m29s497ms)
+          Reject: [cch-s]2026-12-23 17:23:59.733 (-2d15h2m50s856ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-10-27 11:19:44.355 (-59d21h7m6s234ms) duration=+6s735ms
+          Access: [bg-s] 2026-12-23 17:23:57.837 (-2d15h2m52s752ms) duration=+649ms
+          Access: [cch-s] 2026-03-01 21:10:12.731 (-299d11h16m37s858ms) duration=+1ms
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [top-s]2026-10-27 11:27:30.931 (-59d20h59m19s658ms)
+          Reject: [bg-s]2026-12-24 08:09:20.534 (-2d0h17m30s55ms)
+        ]
+  Uid u0a217:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    foregroundOps:
+      COARSE_LOCATION: WATCHER
+      FINE_LOCATION: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=foreground
+      FINE_LOCATION: mode=foreground
+      READ_CALENDAR: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.google.android.apps.restore:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [fgsvc-s]2026-03-04 04:06:43.644 (-297d4h20m6s945ms)
+          Reject: [fg-s]2026-12-25 18:33:55.562 (-13h52m55s27ms)
+          Reject: [bg-s]2026-11-04 12:09:03.637 (-51d20h17m46s952ms)
+          Reject: [cch-s]2026-12-23 17:19:23.549 (-2d15h7m27s40ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2024-11-20 12:59:59.491 (-765d19h26m51s98ms) duration=+2s973ms
+          Access: [fgsvc-s] 2024-11-20 13:00:02.464 (-765d19h26m48s125ms) duration=+800ms
+          Access: [fg-s] 2026-03-01 21:12:06.867 (-299d11h14m43s722ms) duration=+6s311ms
+          Access: [bg-s] 2026-12-24 08:09:19.722 (-2d0h17m30s867ms) duration=+1s55ms
+          Access: [cch-s] 2026-12-23 17:01:02.912 (-2d15h25m47s677ms) duration=+555ms
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2024-11-20 12:59:59.489 (-765d19h26m51s100ms) duration=+2s975ms
+          Access: [fgsvc-s] 2024-11-20 13:00:02.464 (-765d19h26m48s125ms) duration=+795ms
+        ]
+  Uid u0a218:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      READ_CALL_LOG: mode=ignore
+      WRITE_CALL_LOG: mode=ignore
+      CALL_PHONE: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.oplus.blacklistapp:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [fg-s]2026-02-26 03:28:34.454 (-303d4h58m16s135ms)
+          Reject: [bg-s]2023-01-03 14:23:44.599 (-1452d18h3m5s990ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [fg-s]2026-02-26 03:28:34.600 (-303d4h58m15s989ms)
+        ]
+  Uid u0a219:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_PHONE_STATE: mode=ignore
+      WRITE_MEDIA_VIDEO: mode=allow
+      WRITE_MEDIA_IMAGES: mode=allow
+      LEGACY_STORAGE: mode=ignore
+    Package com.oneplus.gallery:
+      SYSTEM_ALERT_WINDOW (allow): 
+        null=[
+          Access: [fg-s] 2026-06-07 14:22:14.093 (-201d18h4m36s496ms)
+          Access: [bg-s] 2026-12-24 03:33:24.595 (-2d4h53m25s994ms)
+          Access: [cch-s] 2026-10-30 19:21:56.579 (-56d13h4m54s10ms)
+        ]
+      TAKE_AUDIO_FOCUS (allow): 
+        null=[
+          Access: [top-s] 2026-06-07 14:22:16.772 (-201d18h4m33s817ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:04:47.184 (-2d15h22m3s405ms) duration=+145ms
+          Access: [fgsvc-s] 2026-03-24 02:22:53.637 (-277d6h3m56s952ms) duration=+131ms
+          Access: [bg-s] 2026-12-25 02:41:43.235 (-1d5h45m7s354ms) duration=+2s588ms
+          Access: [cch-s] 2026-03-24 02:22:53.771 (-277d6h3m56s818ms) duration=+42s502ms
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [fgsvc-s] 2026-03-24 02:22:53.637 (-277d6h3m56s952ms) duration=+121ms
+          Access: [bg-s] 2026-03-22 11:42:00.064 (-278d20h44m50s525ms) duration=+2ms
+          Access: [cch-s] 2026-03-24 02:22:53.635 (-277d6h3m56s954ms) duration=+2ms
+        ]
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [top-s] 2026-10-29 14:43:17.770 (-57d17h43m32s819ms)
+          Access: [top-tpd] 2024-12-06 12:06:25.308 (-749d20h20m25s281ms) proxy[uid=10231, pkg=com.google.android.providers.media.module, attributionTag=null]
+          Access: [fg-tpd] 2024-12-10 14:58:30.489 (-745d17h28m20s100ms) proxy[uid=10231, pkg=com.google.android.providers.media.module, attributionTag=null]
+          Access: [fg-s] 2026-03-01 22:29:11.440 (-299d9h57m39s149ms)
+          Access: [bg-tpd] 2024-12-19 04:30:08.234 (-737d3h56m42s355ms) proxy[uid=10231, pkg=com.google.android.providers.media.module, attributionTag=null]
+          Access: [bg-s] 2026-12-24 02:32:30.153 (-2d5h54m20s436ms)
+          Access: [cch-tpd] 2024-12-11 03:18:43.569 (-745d5h8m7s20ms) proxy[uid=10231, pkg=com.google.android.providers.media.module, attributionTag=null]
+          Access: [cch-s] 2026-04-09 09:57:06.579 (-260d22h29m44s10ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-23 17:04:39.771 (-2d15h22m10s818ms)
+          Reject: [fg-s]2026-06-07 14:22:13.836 (-201d18h4m36s753ms)
+          Reject: [bg-s]2026-12-24 02:32:29.727 (-2d5h54m20s862ms)
+          Reject: [cch-s]2026-12-24 18:46:57.039 (-1d13h39m53s550ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2024-12-06 12:06:33.802 (-749d20h20m16s787ms)
+          Reject: [fg-s]2026-03-01 22:29:11.440 (-299d9h57m39s149ms)
+          Reject: [bg-s]2024-12-26 03:26:54.039 (-730d4h59m56s550ms)
+          Reject: [cch-s]2024-12-26 03:26:55.087 (-730d4h59m55s502ms)
+        ]
+  Uid u0a220:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    foregroundOps:
+      CAMERA: SILENT
+      RECORD_AUDIO: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      CAMERA: mode=foreground
+      RECORD_AUDIO: mode=foreground
+      READ_EXTERNAL_STORAGE: mode=ignore
+      BLUETOOTH_SCAN: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      ACCESS_MEDIA_LOCATION: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+      BLUETOOTH_ADVERTISE: mode=ignore
+    Package com.android.contacts:
+      READ_CONTACTS (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:49:55.070 (-2d14h36m55s519ms)
+          Access: [bg-s] 2026-12-25 20:56:33.693 (-11h30m16s896ms)
+          Access: [cch-s] 2026-12-25 20:56:36.797 (-11h30m13s792ms)
+        ]
+      READ_CALL_LOG (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:49:55.171 (-2d14h36m55s418ms)
+          Access: [bg-s] 2026-12-25 20:56:32.840 (-11h30m17s749ms)
+        ]
+      WRITE_CALL_LOG (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:49:56.390 (-2d14h36m54s199ms)
+        ]
+      CALL_PHONE (allow): 
+        null=[
+          Access: [top-s] 2026-02-26 03:28:34.145 (-303d4h58m16s444ms)
+        ]
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [bg-s]2026-12-25 20:56:32.772 (-11h30m17s817ms)
+        ]
+      READ_CLIPBOARD (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:49:53.802 (-2d14h36m56s787ms)
+        ]
+      ADD_VOICEMAIL (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:49:53.782 (-2d14h36m56s807ms)
+        ]
+      WRITE_MEDIA_AUDIO (deny): 
+        null=[
+          Reject: [top-s]2026-12-23 17:16:50.613 (-2d15h9m59s976ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [cch-s]2026-03-23 16:41:46.928 (-277d15h45m3s661ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-23 17:16:50.609 (-2d15h9m59s980ms)
+          Reject: [cch-s]2026-03-23 16:41:46.926 (-277d15h45m3s663ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [top-s]2026-12-23 17:16:51.683 (-2d15h9m58s906ms)
+        ]
+  Uid u0a221:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    foregroundOps:
+      CAMERA: SILENT
+      RECORD_AUDIO: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      WRITE_SMS: mode=allow
+      CAMERA: mode=foreground
+      RECORD_AUDIO: mode=foreground
+      READ_PHONE_NUMBERS: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      READ_DEVICE_IDENTIFIERS: mode=allow
+    Package com.android.mms:
+      READ_CONTACTS (allow): 
+        null=[
+          Access: [fg-s] 2026-02-26 03:28:35.744 (-303d4h58m14s845ms)
+          Access: [bg-s] 2026-12-25 20:56:33.110 (-11h30m17s479ms)
+          Access: [cch-s] 2026-12-23 17:01:03.224 (-2d15h25m47s365ms)
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [fg-s] 2026-02-26 03:28:34.785 (-303d4h58m15s804ms) duration=+11ms
+          Access: [bg-s] 2026-12-25 20:56:32.550 (-11h30m18s39ms) duration=+39ms
+          Access: [cch-s] 2026-12-23 17:01:03.316 (-2d15h25m47s273ms) duration=+1ms
+        ]
+      READ_MEDIA_AUDIO (allow): 
+        null=[
+          Access: [fg-s] 2026-02-26 03:28:34.771 (-303d4h58m15s818ms)
+          Access: [bg-s] 2026-12-25 20:56:06.359 (-11h30m44s230ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [fg-s]2026-02-26 03:28:34.770 (-303d4h58m15s819ms)
+          Reject: [bg-s]2026-12-25 20:56:06.358 (-11h30m44s231ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [fg-s]2023-01-03 14:16:47.873 (-1452d18h10m2s716ms)
+          Reject: [bg-s]2023-01-01 13:02:00.272 (-1454d19h24m50s317ms)
+        ]
+  Uid u0a223:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      CALL_PHONE: mode=ignore
+    Package com.google.android.calendar:
+      READ_CALENDAR (allow): 
+        null=[
+          Access: [fg-s] 2023-01-01 13:02:03.768 (-1454d19h24m46s821ms)
+          Access: [bg-s] 2024-11-20 14:23:24.363 (-765d18h3m26s226ms)
+        ]
+      WRITE_CALENDAR (allow): 
+        null=[
+          Access: [bg-s] 2024-11-20 14:23:09.300 (-765d18h3m41s289ms)
+        ]
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [fg-s]2023-01-01 13:02:03.703 (-1454d19h24m46s886ms)
+          Reject: [bg-s]2024-11-20 14:23:04.798 (-765d18h3m45s791ms)
+          Reject: [cch-s]2024-11-20 13:55:13.085 (-765d18h31m37s504ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [bg-s] 2024-11-20 14:23:05.046 (-765d18h3m45s543ms) duration=+1s148ms
+        ]
+  Uid u0a224:
+    state=bg
+    capability=----
+    appWidgetVisible=false
+      READ_CONTACTS: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      GET_ACCOUNTS: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.google.android.inputmethod.latin:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [bg-s]2026-12-25 19:19:59.425 (-13h6m51s164ms)
+          Reject: [cch-s]2026-05-10 17:07:47.812 (-229d15h19m2s777ms)
+        ]
+      READ_CLIPBOARD (allow): 
+        null=[
+          Access: [fg-s] 2026-10-27 15:41:12.244 (-59d16h45m38s345ms)
+          Access: [bg-s] 2026-12-25 21:36:25.454 (-10h50m25s135ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [fgsvc-s] 2026-10-27 11:42:25.577 (-59d20h44m25s12ms) duration=+126ms
+          Access: [fg-s] 2024-11-20 12:47:14.966 (-765d19h39m35s623ms)
+          Access: [bg-s] 2026-10-27 11:42:25.703 (-59d20h44m24s886ms) duration=+3ms
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [fgsvc-s] 2026-10-27 11:42:25.562 (-59d20h44m25s27ms) duration=+137ms
+          Access: [bg-s] 2026-10-27 11:42:25.561 (-59d20h44m25s28ms)
+        ]
+  Uid u0a225:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      WRITE_SMS: mode=allow
+    Package com.google.android.cellbroadcastreceiver:
+      READ_CELL_BROADCASTS (allow): 
+        null=[
+          Access: [bg-upd] 2023-01-01 13:02:03.419 (-1454d19h24m47s170ms) proxy[uid=10065, pkg=com.android.cellbroadcastreceiver, attributionTag=null]
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [bg-s]2026-12-25 20:56:31.862 (-11h30m18s727ms)
+        ]
+  Uid u0a231:
+    state=pers
+    capability=LCMN
+    appWidgetVisible=false
+      LEGACY_STORAGE: mode=ignore
+    Package com.google.android.providers.media.module:
+      WRITE_SETTINGS (default): 
+        null=[
+          Reject: [pers-s]2026-12-25 20:56:01.144 (-11h30m49s445ms)
+        ]
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [pers-tp] 2024-12-19 04:30:08.234 (-737d3h56m42s355ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [pers-s]2026-12-23 17:04:20.292 (-2d15h22m30s297ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [pers-s]2025-08-21 16:35:03.265 (-491d15h51m47s324ms)
+        ]
+  Uid u0a232:
+    state=fg
+    capability=LCMN
+    appWidgetVisible=false
+    foregroundOps:
+      COARSE_LOCATION: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=foreground
+  Uid u0a233:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.google.android.permissioncontroller:
+      SYSTEM_ALERT_WINDOW (allow): 
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [bg-s]2026-12-23 17:00:37.471 (-2d15h26m13s118ms)
+          Reject: [cch-s]2026-06-07 00:31:39.348 (-202d7h55m11s241ms)
+        ]
+  Uid u0a234:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      RECORD_AUDIO: mode=ignore
+    Package com.oneplus.note:
+      SYSTEM_ALERT_WINDOW (ignore): 
+        null=[
+          Reject: [bg-s]2026-12-25 20:56:52.335 (-11h29m58s254ms)
+        ]
+  Uid u0a235:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      RECORD_AUDIO: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      BLUETOOTH_SCAN: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+    Package com.oplus.melody:
+      SYSTEM_ALERT_WINDOW (allow): 
+        null=[
+          Access: [fg-s] 2026-11-10 17:49:57.202 (-45d14h36m53s387ms)
+          Access: [bg-s] 2026-11-02 13:07:54.582 (-53d19h18m56s7ms)
+          Access: [cch-s] 2026-06-07 00:33:42.542 (-202d7h53m8s47ms)
+        ]
+  Uid u0a236:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      BLUETOOTH_SCAN: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+      BLUETOOTH_ADVERTISE: mode=ignore
+    Package com.google.android.apps.youtube.music:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [fgsvc-s]2026-04-18 19:26:41.143 (-251d13h0m9s446ms)
+          Reject: [bg-s]2026-12-25 12:25:20.792 (-20h1m29s797ms)
+          Reject: [cch-s]2026-12-25 02:56:06.147 (-1d5h30m44s442ms)
+        ]
+      TAKE_AUDIO_FOCUS (allow): 
+        null=[
+          Access: [top-s] 2026-10-27 11:43:56.351 (-59d20h42m54s238ms)
+          Access: [bg-s] 2024-11-20 15:53:21.163 (-765d16h33m29s426ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-10-27 12:00:04.826 (-59d20h26m45s763ms) duration=+54ms
+          Access: [fgsvc-s] 2026-04-18 19:24:36.501 (-251d13h2m14s88ms) duration=+24s946ms
+          Access: [bg-s] 2026-12-23 18:24:13.072 (-2d14h2m37s517ms) duration=+2s846ms
+          Access: [cch-s] 2026-04-11 18:28:08.611 (-258d13h58m41s978ms) duration=+1ms
+        ]
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [fgsvc-s]2026-12-24 08:32:12.057 (-1d23h54m38s532ms)
+          Reject: [bg-s]2026-12-25 12:15:12.533 (-20h11m38s56ms)
+          Reject: [cch-s]2026-12-24 21:54:14.310 (-1d10h32m36s279ms)
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2026-12-24 08:19:42.060 (-2d0h7m8s529ms) duration=+2s277ms
+          Access: [fgsvc-s] 2026-12-24 08:19:44.340 (-2d0h7m6s249ms) duration=+17m43s620ms
+          Access: [bg-s] 2026-12-23 21:14:27.315 (-2d11h12m23s274ms) duration=+1ms
+          Access: [cch-s] 2026-11-09 12:11:42.449 (-46d20h15m8s140ms) duration=+5h44m57s44ms
+        ]
+      WRITE_MEDIA_AUDIO (deny): 
+        null=[
+          Reject: [top-s]2026-12-24 07:59:34.276 (-2d0h27m16s313ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-24 07:59:34.275 (-2d0h27m16s314ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2024-11-22 18:19:09.954 (-763d14h7m40s635ms)
+        ]
+  Uid u0a237:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      BLUETOOTH_SCAN: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+    Package com.google.android.videos:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [bg-s]2024-11-20 12:53:10.297 (-765d19h33m40s292ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [bg-s] 2024-11-20 12:53:10.760 (-765d19h33m39s829ms) duration=+4s123ms
+          Access: [cch-s] 2024-11-20 12:53:14.884 (-765d19h33m35s705ms) duration=+152ms
+        ]
+  Uid u0a239:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      RECORD_AUDIO: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a240:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+  Uid u0a246:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.security.palantir:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [top-s]2026-12-23 17:16:36.862 (-2d15h10m13s727ms)
+          Reject: [fgsvc-s]2026-12-23 17:08:21.124 (-2d15h18m29s465ms)
+          Reject: [bg-s]2026-12-25 20:56:31.446 (-11h30m19s143ms)
+        ]
+      ACTIVATE_VPN (allow): 
+        null=[
+          Access: [top-s] 2026-12-25 21:32:56.268 (-10h53m54s321ms)
+          Reject: [top-s]2026-05-03 10:20:20.821 (-236d22h6m29s768ms)
+        ]
+      REQUEST_INSTALL_PACKAGES (deny): 
+        null=[
+          Reject: [top-s]2026-12-23 17:13:17.726 (-2d15h13m32s863ms)
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2026-12-25 21:32:56.222 (-10h53m54s367ms) duration=+2s533ms
+          Access: [fgsvc-s] 2026-12-25 21:32:58.755 (-10h53m51s834ms) duration=+2m43s536ms
+          Access: [bg-s] 2026-12-23 18:41:32.615 (-2d13h45m17s974ms) duration=+154ms
+          Access: [cch-s] 2026-12-23 18:41:32.769 (-2d13h45m17s820ms) duration=+2d1h55m3s595ms
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [fgsvc-s]2026-10-27 11:13:54.644 (-59d21h12m55s945ms)
+        ]
+  Uid u0a247:
+    state=fgsvc
+    capability=---N
+    appWidgetVisible=false
+    Package moe.shizuku.privileged.api:
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2026-12-25 22:09:43.642 (-10h17m6s947ms) duration=+710ms
+          Access: [fgsvc-s] 2026-12-25 22:09:44.352 (-10h17m6s237ms) duration=+10h17m6s362ms
+          Access: [bg-s] 2026-12-25 21:35:16.158 (-10h51m34s431ms) duration=+26ms
+          Access: [cch-s] 2026-12-25 21:37:45.246 (-10h49m5s343ms) duration=+48s606ms
+          Running start at: +10h17m6s236ms
+          startNesting=3
+        ]
+  Uid u0a248:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.netease.uuremote:
+      SYSTEM_ALERT_WINDOW (ignore): 
+        null=[
+          Reject: [bg-s]2026-12-25 17:56:19.426 (-14h30m31s163ms)
+          Reject: [cch-s]2026-12-25 08:12:32.219 (-1d0h14m18s370ms)
+        ]
+      READ_CLIPBOARD (allow): 
+        null=[
+          Access: [top-s] 2025-09-25 15:31:04.413 (-456d16h55m46s176ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2025-05-27 18:23:21.638 (-577d14h3m28s951ms) duration=+12s903ms
+          Access: [fg-s] 2025-05-27 18:23:17.858 (-577d14h3m32s731ms) duration=+3s780ms
+          Access: [bg-s] 2025-05-27 18:23:16.236 (-577d14h3m34s353ms) duration=+1s623ms
+        ]
+      TOAST_WINDOW (allow): 
+        null=[
+          Access: [top-s] 2024-03-03 20:04:03.875 (-1027d12h22m46s714ms) duration=+2s522ms
+        ]
+      REQUEST_INSTALL_PACKAGES (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:02:58.290 (-2d15h23m52s299ms)
+          Reject: [top-s]2025-09-25 15:27:27.775 (-456d16h59m22s814ms)
+        ]
+      BIND_ACCESSIBILITY_SERVICE (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:03:05.251 (-2d15h23m45s338ms)
+          Access: [fg-s] 2026-03-01 21:36:43.089 (-299d10h50m7s500ms)
+          Access: [bg-s] 2026-12-24 20:37:16.642 (-1d11h49m33s947ms)
+          Access: [cch-s] 2026-12-26 08:19:05.649 (-7m44s940ms)
+        ]
+      LEGACY_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-23 17:02:57.894 (-2d15h23m52s695ms)
+        ]
+      ACCESS_ACCESSIBILITY (allow): 
+        null=[
+          Access: [top-s] 2025-05-27 18:23:00.126 (-577d14h3m50s463ms)
+          Access: [fg-s] 2026-02-25 02:44:35.423 (-304d5h42m15s166ms)
+          Access: [bg-s] 2026-02-25 12:31:09.505 (-303d19h55m41s84ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2026-12-23 17:02:57.894 (-2d15h23m52s695ms)
+        ]
+  Uid u0a250:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      CAMERA: mode=ignore
+    Package com.azure.authenticator:
+      SYSTEM_ALERT_WINDOW (ignore): 
+        null=[
+          Reject: [bg-s]2025-01-18 00:11:32.210 (-707d8h15m18s379ms)
+          Reject: [cch-s]2025-01-09 23:35:13.875 (-715d8h51m36s714ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-02-24 22:34:33.582 (-304d9h52m17s7ms) duration=+2s43ms
+        ]
+      BIND_ACCESSIBILITY_SERVICE (allow): 
+        null=[
+          Access: [cch-s] 2026-03-02 21:32:27.626 (-298d10h54m22s963ms)
+        ]
+  Uid u0a251:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      READ_CALENDAR: mode=ignore
+      WRITE_CALENDAR: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      GET_ACCOUNTS: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      ACCESS_MEDIA_LOCATION: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+    Package com.xingin.xhs:
+      SYSTEM_ALERT_WINDOW (ignore): 
+        null=[
+          Reject: [fg-s]2026-11-08 15:39:22.509 (-47d16h47m28s80ms)
+          Reject: [bg-s]2026-11-04 21:15:37.201 (-51d11h11m13s388ms)
+          Reject: [cch-s]2026-11-06 12:12:03.098 (-49d20h14m47s491ms)
+        ]
+      READ_CLIPBOARD (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:02:10.892 (-2d15h24m39s697ms)
+        ]
+      TAKE_AUDIO_FOCUS (allow): 
+        null=[
+          Access: [top-s] 2026-10-27 10:57:48.800 (-59d21h29m1s789ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:02:05.164 (-2d15h24m45s425ms) duration=+33s765ms
+          Access: [fg-s] 2026-11-10 18:44:41.708 (-45d13h42m8s881ms) duration=+621ms
+          Access: [bg-s] 2026-12-23 17:02:38.929 (-2d15h24m11s660ms) duration=+527ms
+          Access: [cch-s] 2026-12-23 17:02:39.456 (-2d15h24m11s133ms) duration=+162ms
+        ]
+      WRITE_MEDIA_AUDIO (deny): 
+        null=[
+          Reject: [top-s]2026-10-27 10:50:40.430 (-59d21h36m10s159ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-10-27 10:50:40.427 (-59d21h36m10s162ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-10-27 10:50:40.426 (-59d21h36m10s163ms)
+        ]
+      READ_DEVICE_IDENTIFIERS (deny): 
+        null=[
+          Reject: [top-s]2026-10-27 10:50:40.491 (-59d21h36m10s98ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-10-27 10:50:40.425 (-59d21h36m10s164ms)
+        ]
+      USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER (default): 
+        null=[
+          Reject: [top-s]2026-10-27 10:50:40.491 (-59d21h36m10s98ms)
+        ]
+  Uid u0a266:
+    state=bg
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      BODY_SENSORS: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      BLUETOOTH_SCAN: mode=ignore
+      ACTIVITY_RECOGNITION: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      ACCESS_MEDIA_LOCATION: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+      BLUETOOTH_ADVERTISE: mode=ignore
+    Package com.tencent.mm:
+      FINE_LOCATION (allow): 
+        null=[
+          Access: [top-s] 2026-06-07 00:33:10.318 (-202d7h53m40s271ms)
+          Reject: [bg-s]2026-06-07 08:02:38.899 (-202d0h24m11s690ms)
+        ]
+      GPS (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-06-07 00:33:09.242 (-202d7h53m41s347ms) duration=+1s346ms
+        ]
+      VIBRATE (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:49:16.268 (-2d14h37m34s321ms) duration=+1s4ms
+        ]
+      READ_CONTACTS (allow): 
+        null=[
+          Access: [top-s] 2026-06-07 00:32:24.627 (-202d7h54m25s962ms)
+        ]
+      WIFI_SCAN (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-06-07 00:33:09.905 (-202d7h53m40s684ms)
+        ]
+      SYSTEM_ALERT_WINDOW (allow): 
+        null=[
+          Access: [top-s] 2026-11-02 17:16:13.472 (-53d15h10m37s117ms)
+          Access: [fg-s] 2026-10-27 09:36:26.845 (-59d22h50m23s744ms)
+          Access: [bg-s] 2026-12-26 01:16:18.311 (-7h10m32s278ms)
+        ]
+      CAMERA (allow): 
+        null=[
+          Access: [top-s] 2026-05-15 21:13:35.951 (-224d11h13m14s638ms) duration=+1s879ms
+        ]
+      TAKE_AUDIO_FOCUS (allow): 
+        null=[
+          Access: [top-s] 2026-06-07 00:33:09.288 (-202d7h53m41s301ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 18:01:20.993 (-2d14h25m29s596ms) duration=+2s73ms
+          Access: [fg-s] 2026-12-23 18:11:32.876 (-2d14h15m17s713ms) duration=+6s17ms
+          Access: [bg-s] 2026-12-26 08:26:06.833 (-43s756ms) duration=+535ms
+          Access: [cch-s] 2026-04-20 04:32:15.404 (-250d3h54m35s185ms) duration=+335ms
+        ]
+      MONITOR_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-06-07 00:33:09.233 (-202d7h53m41s356ms) duration=+1s403ms
+        ]
+      MONITOR_HIGH_POWER_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-06-07 00:33:09.241 (-202d7h53m41s348ms) duration=+1s346ms
+        ]
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [top-s]2026-12-23 18:01:22.967 (-2d14h25m27s622ms)
+          Reject: [fg-s]2026-12-24 08:02:10.313 (-2d0h24m40s276ms)
+          Reject: [bg-s]2026-12-26 08:26:28.930 (-21s659ms)
+        ]
+      TOAST_WINDOW (allow): 
+        null=[
+          Access: [top-s] 2025-03-05 18:59:57.826 (-660d13h26m52s763ms) duration=+2s520ms
+          Access: [bg-s] 2025-03-03 19:16:09.499 (-662d13h10m41s90ms) duration=+735ms
+        ]
+      REQUEST_INSTALL_PACKAGES (allow): 
+        null=[
+          Access: [top-s] 2025-02-18 17:18:39.047 (-675d15h8m11s542ms)
+          Reject: [top-s]2024-12-22 19:38:33.017 (-733d12h48m17s572ms)
+          Access: [bg-s] 2025-02-18 17:16:52.292 (-675d15h9m58s297ms)
+        ]
+      CHANGE_WIFI_STATE (allow): 
+        null=[
+          Access: [top-s] 2026-06-07 00:33:09.230 (-202d7h53m41s359ms)
+        ]
+      READ_MEDIA_AUDIO (allow): 
+        null=[
+          Access: [top-s] 2024-12-26 16:58:42.335 (-729d15h28m8s254ms)
+        ]
+      WRITE_MEDIA_AUDIO (deny): 
+        null=[
+          Reject: [top-s]2024-12-26 16:58:42.609 (-729d15h28m7s980ms)
+        ]
+      READ_MEDIA_VIDEO (allow): 
+        null=[
+          Access: [top-s] 2024-12-26 16:58:42.336 (-729d15h28m8s253ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-12-23 17:04:11.192 (-2d15h22m39s397ms)
+          Reject: [bg-s]2026-05-07 21:51:02.629 (-232d10h35m47s960ms)
+        ]
+      READ_MEDIA_IMAGES (allow): 
+        null=[
+          Access: [top-s] 2026-03-29 17:41:25.796 (-271d14h45m24s793ms)
+          Access: [bg-s] 2026-05-03 10:20:00.204 (-236d22h6m50s385ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-12-23 17:04:11.192 (-2d15h22m39s397ms)
+          Reject: [bg-s]2026-05-07 21:51:02.628 (-232d10h35m47s961ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-23 17:04:11.191 (-2d15h22m39s398ms)
+          Reject: [bg-s]2026-05-07 21:51:02.626 (-232d10h35m47s963ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2026-02-24 22:42:14.775 (-304d9h44m35s814ms)
+          Reject: [bg-s]2026-03-06 23:03:12.713 (-294d9h23m37s876ms)
+        ]
+  Uid u0a276:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      READ_CALENDAR: mode=ignore
+      WRITE_CALENDAR: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      GET_ACCOUNTS: mode=ignore
+      BLUETOOTH_SCAN: mode=ignore
+      ACTIVITY_RECOGNITION: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      ACCESS_MEDIA_LOCATION: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+      BLUETOOTH_ADVERTISE: mode=ignore
+    Package com.eg.android.AlipayGphone:
+      WRITE_SETTINGS (default): 
+        null=[
+          Reject: [top-s]2026-12-24 08:00:44.236 (-2d0h26m6s353ms)
+          Reject: [bg-s]2026-12-25 02:53:45.169 (-1d5h33m5s420ms)
+          Reject: [cch-s]2026-12-24 20:06:15.907 (-1d12h20m34s682ms)
+        ]
+      SYSTEM_ALERT_WINDOW (ignore): 
+        null=[
+          Reject: [top-s]2026-12-24 08:00:46.669 (-2d0h26m3s920ms)
+          Reject: [bg-s]2026-12-25 03:09:20.391 (-1d5h17m30s198ms)
+          Reject: [cch-s]2026-12-25 02:53:59.813 (-1d5h32m50s776ms)
+        ]
+      CAMERA (allow): 
+        null=[
+          Access: [top-s] 2026-05-15 19:37:29.567 (-224d12h49m21s22ms) duration=+5s829ms
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-12-24 08:00:55.406 (-2d0h25m55s183ms) duration=+505ms
+          Access: [fg-s] 2026-03-01 21:23:08.156 (-299d11h3m42s433ms) duration=+585ms
+          Access: [bg-s] 2026-12-25 02:52:16.652 (-1d5h34m33s937ms) duration=+207ms
+          Access: [cch-s] 2026-12-25 02:41:43.194 (-1d5h45m7s395ms) duration=+198ms
+        ]
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [fg-s]2026-03-01 21:22:11.658 (-299d11h4m38s931ms)
+          Reject: [bg-s]2026-12-24 15:18:56.852 (-1d17h7m53s737ms)
+          Reject: [cch-s]2026-12-25 03:11:24.035 (-1d5h15m26s554ms)
+        ]
+      USE_BIOMETRIC (allow): 
+        null=[
+          Access: [top-s] 2026-12-24 08:00:54.447 (-2d0h25m56s142ms)
+          Access: [bg-s] 2026-03-01 21:18:32.284 (-299d11h8m18s305ms)
+        ]
+      WRITE_MEDIA_AUDIO (deny): 
+        null=[
+          Reject: [top-s]2026-12-24 08:00:48.599 (-2d0h26m1s990ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-12-24 08:00:42.700 (-2d0h26m7s889ms)
+          Reject: [fg-s]2026-03-01 21:24:04.860 (-299d11h2m45s729ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-12-24 08:00:42.698 (-2d0h26m7s891ms)
+          Reject: [fg-s]2026-03-01 21:24:04.859 (-299d11h2m45s730ms)
+          Reject: [cch-s]2026-12-24 18:46:55.880 (-1d13h39m54s709ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-24 08:00:42.696 (-2d0h26m7s893ms)
+          Reject: [fg-s]2026-03-01 21:24:04.858 (-299d11h2m45s731ms)
+          Reject: [cch-s]2026-12-24 18:46:55.877 (-1d13h39m54s712ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2026-03-01 21:17:52.108 (-299d11h8m58s481ms)
+          Reject: [fg-s]2026-03-01 21:24:04.857 (-299d11h2m45s732ms)
+        ]
+  Uid u0a277:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      READ_CALENDAR: mode=ignore
+      WRITE_CALENDAR: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      BLUETOOTH_SCAN: mode=ignore
+      ACTIVITY_RECOGNITION: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+      BLUETOOTH_ADVERTISE: mode=ignore
+    Package com.taobao.taobao:
+      WRITE_SETTINGS (default): 
+        null=[
+          Reject: [top-s]2026-12-24 08:16:48.270 (-2d0h10m2s319ms)
+          Reject: [fgsvc-s]2026-10-27 11:37:52.812 (-59d20h48m57s777ms)
+          Reject: [bg-s]2026-11-02 14:07:06.544 (-53d18h19m44s45ms)
+        ]
+      SYSTEM_ALERT_WINDOW (ignore): 
+        null=[
+          Reject: [top-s]2026-10-27 09:32:57.593 (-59d22h53m52s996ms)
+          Reject: [fgsvc-s]2026-10-27 11:37:52.656 (-59d20h48m57s933ms)
+          Reject: [bg-s]2026-12-24 17:19:05.310 (-1d15h7m45s279ms)
+          Reject: [cch-s]2026-12-24 16:50:17.731 (-1d15h36m32s858ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-12-24 08:16:48.433 (-2d0h10m2s156ms) duration=+566ms
+          Access: [fgsvc-s] 2026-10-27 11:37:48.457 (-59d20h49m2s132ms) duration=+1s880ms
+          Access: [bg-s] 2026-12-24 17:19:05.285 (-1d15h7m45s304ms) duration=+153ms
+          Access: [cch-s] 2026-12-24 08:17:33.583 (-2d0h9m17s6ms) duration=+1s125ms
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2026-03-01 21:19:13.577 (-299d11h7m37s12ms) duration=+925ms
+          Access: [fgsvc-s] 2026-10-27 11:37:48.457 (-59d20h49m2s132ms) duration=+3s173ms
+          Access: [bg-s] 2026-10-27 11:37:48.452 (-59d20h49m2s137ms) duration=+5ms
+        ]
+      USE_BIOMETRIC (allow): 
+        null=[
+          Access: [top-s] 2026-12-24 08:16:48.178 (-2d0h10m2s411ms)
+          Access: [fgsvc-s] 2026-06-07 09:20:08.987 (-201d23h6m41s602ms)
+          Access: [cch-s] 2026-12-24 08:17:11.962 (-2d0h9m38s627ms)
+        ]
+      WRITE_MEDIA_AUDIO (deny): 
+        null=[
+          Reject: [top-s]2026-03-01 21:17:24.811 (-299d11h9m25s778ms)
+          Reject: [fgsvc-s]2026-06-07 09:20:11.034 (-201d23h6m39s555ms)
+          Reject: [cch-s]2026-12-24 08:17:12.533 (-2d0h9m38s56ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-03-01 21:17:24.811 (-299d11h9m25s778ms)
+          Reject: [fgsvc-s]2026-06-07 09:20:11.000 (-201d23h6m39s589ms)
+          Reject: [bg-s]2026-03-25 04:06:14.945 (-276d4h20m35s644ms)
+          Reject: [cch-s]2026-12-24 08:17:12.508 (-2d0h9m38s81ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-03-01 21:17:24.812 (-299d11h9m25s777ms)
+          Reject: [fgsvc-s]2026-06-07 09:20:10.999 (-201d23h6m39s590ms)
+          Reject: [bg-s]2026-03-25 04:06:14.945 (-276d4h20m35s644ms)
+          Reject: [cch-s]2026-12-24 17:01:04.535 (-1d15h25m46s54ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-24 08:16:53.317 (-2d0h9m57s272ms)
+          Reject: [fgsvc-s]2026-06-07 09:20:10.998 (-201d23h6m39s591ms)
+          Reject: [bg-s]2026-03-25 04:06:14.944 (-276d4h20m35s645ms)
+          Reject: [cch-s]2026-12-24 17:01:04.534 (-1d15h25m46s55ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2026-03-01 21:17:24.790 (-299d11h9m25s799ms)
+          Reject: [fgsvc-s]2026-03-07 04:07:26.805 (-294d4h19m23s784ms)
+          Reject: [cch-s]2026-03-07 04:07:31.186 (-294d4h19m19s403ms)
+        ]
+  Uid u0a278:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      GET_ACCOUNTS: mode=ignore
+      BLUETOOTH_SCAN: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+      BLUETOOTH_ADVERTISE: mode=ignore
+    Package org.adblockplus.browser:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [top-s]2026-11-10 17:56:49.585 (-45d14h30m1s4ms)
+          Reject: [bg-s]2026-12-23 18:52:41.424 (-2d13h34m9s165ms)
+          Reject: [cch-s]2026-12-23 17:23:17.043 (-2d15h3m33s546ms)
+        ]
+      READ_CLIPBOARD (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:47:27.581 (-2d14h39m23s8ms)
+        ]
+      WRITE_CLIPBOARD (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:47:27.548 (-2d14h39m23s41ms)
+        ]
+      TAKE_AUDIO_FOCUS (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 18:02:58.265 (-2d14h23m52s324ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-12-24 08:01:35.274 (-2d0h25m15s315ms) duration=+1s825ms
+          Access: [bg-s] 2026-12-23 18:52:41.208 (-2d13h34m9s381ms) duration=+9s771ms
+          Access: [cch-s] 2026-12-24 08:01:37.100 (-2d0h25m13s489ms) duration=+28s424ms
+        ]
+      TOAST_WINDOW (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:46:16.898 (-2d14h40m33s691ms) duration=+2s498ms
+        ]
+      REQUEST_INSTALL_PACKAGES (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 18:00:53.171 (-2d14h25m57s418ms)
+          Reject: [top-s]2026-10-27 10:35:30.454 (-59d21h51m20s135ms)
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 18:02:58.811 (-2d14h23m51s778ms) duration=+5s578ms
+          Access: [fgsvc-s] 2026-11-03 09:38:23.865 (-52d22h48m26s724ms) duration=+548ms
+          Access: [fg-s] 2026-11-03 09:38:23.864 (-52d22h48m26s725ms) duration=+2ms
+        ]
+      READ_MEDIA_AUDIO (allow): 
+        null=[
+          Access: [top-s] 2026-11-10 17:49:10.992 (-45d14h37m39s597ms)
+        ]
+      READ_MEDIA_VIDEO (allow): 
+        null=[
+          Access: [top-s] 2026-11-10 17:49:10.993 (-45d14h37m39s596ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-11-10 17:49:11.175 (-45d14h37m39s414ms)
+        ]
+      READ_MEDIA_IMAGES (allow): 
+        null=[
+          Access: [top-s] 2026-11-10 17:49:10.993 (-45d14h37m39s596ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-11-10 17:49:11.174 (-45d14h37m39s415ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-24 08:01:36.157 (-2d0h25m14s432ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2026-03-17 19:47:43.408 (-283d12h39m7s181ms)
+        ]
+  Uid u0a279:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      READ_CALENDAR: mode=ignore
+      WRITE_CALENDAR: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      GET_ACCOUNTS: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.google.android.apps.photos:
+      SYSTEM_ALERT_WINDOW (ignore): 
+        null=[
+          Reject: [fgsvc-s]2026-12-23 17:17:34.130 (-2d15h9m16s459ms)
+          Reject: [fg-s]2026-11-10 17:59:09.732 (-45d14h27m40s857ms)
+          Reject: [bg-s]2026-12-25 01:22:00.712 (-1d7h4m49s877ms)
+          Reject: [cch-s]2026-12-25 12:53:52.317 (-19h32m58s272ms)
+        ]
+      TAKE_AUDIO_FOCUS (allow): 
+        null=[
+          Access: [top-s] 2026-03-23 16:07:31.042 (-277d16h19m19s547ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-12-24 08:02:31.101 (-2d0h24m19s488ms) duration=+2ms
+          Access: [fgsvc-s] 2026-03-10 04:07:44.084 (-291d4h19m6s505ms) duration=+141ms
+          Access: [fg-s] 2026-12-23 17:17:03.250 (-2d15h9m47s339ms) duration=+213ms
+          Access: [bg-s] 2026-12-25 01:21:59.400 (-1d7h4m51s189ms) duration=+24ms
+          Access: [cch-s] 2026-12-24 08:06:02.815 (-2d0h20m47s774ms) duration=+1ms
+        ]
+      READ_MEDIA_AUDIO (allow): 
+        null=[
+          Access: [top-s] 2026-03-23 16:07:19.390 (-277d16h19m31s199ms)
+          Access: [fg-s] 2026-05-03 10:20:58.604 (-236d22h5m51s985ms)
+          Access: [bg-s] 2026-12-25 17:01:43.636 (-15h25m6s953ms)
+        ]
+      READ_MEDIA_VIDEO (allow): 
+        null=[
+          Access: [top-s] 2026-03-23 16:07:19.392 (-277d16h19m31s197ms)
+          Access: [fg-s] 2026-05-03 10:20:58.604 (-236d22h5m51s985ms)
+          Access: [bg-s] 2026-12-25 17:01:43.636 (-15h25m6s953ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-03-23 16:07:21.547 (-277d16h19m29s42ms)
+          Reject: [fg-s]2026-04-09 09:57:06.282 (-260d22h29m44s307ms)
+          Reject: [bg-s]2026-12-23 23:47:59.856 (-2d8h38m50s733ms)
+        ]
+      READ_MEDIA_IMAGES (allow): 
+        null=[
+          Access: [top-s] 2026-03-23 16:07:19.394 (-277d16h19m31s195ms)
+          Access: [fg-s] 2026-05-03 10:20:58.605 (-236d22h5m51s984ms)
+          Access: [bg-s] 2026-12-25 17:01:43.636 (-15h25m6s953ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-03-23 16:07:21.543 (-277d16h19m29s46ms)
+          Reject: [fg-s]2026-04-09 09:57:06.282 (-260d22h29m44s307ms)
+          Reject: [bg-s]2026-12-23 23:47:59.856 (-2d8h38m50s733ms)
+        ]
+      ACCESS_MEDIA_LOCATION (allow): 
+        null=[
+          Access: [top-s] 2026-03-23 16:07:21.624 (-277d16h19m28s965ms)
+          Access: [fg-s] 2026-04-09 09:57:06.289 (-260d22h29m44s300ms)
+          Access: [bg-s] 2026-12-23 23:47:59.861 (-2d8h38m50s728ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-03-23 16:07:19.388 (-277d16h19m31s201ms)
+          Reject: [fg-s]2026-05-03 10:20:58.599 (-236d22h5m51s990ms)
+          Reject: [bg-s]2026-12-25 17:01:43.635 (-15h25m6s954ms)
+        ]
+  Uid u0a280:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      RECORD_AUDIO: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.google.android.apps.translate:
+      SYSTEM_ALERT_WINDOW (ignore): 
+        null=[
+          Reject: [bg-s]2026-12-25 17:19:58.045 (-15h6m52s544ms)
+          Reject: [cch-s]2026-12-24 20:29:07.111 (-1d11h57m43s478ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-12-24 08:09:19.798 (-2d0h17m30s791ms) duration=+100ms
+        ]
+  Uid u0a281:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      READ_CALL_LOG: mode=ignore
+      WRITE_CALENDAR: mode=ignore
+      CALL_PHONE: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      GET_ACCOUNTS: mode=ignore
+      READ_PHONE_NUMBERS: mode=ignore
+      ANSWER_PHONE_CALLS: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      ACCESS_MEDIA_LOCATION: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+    Package com.instagram.android:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [bg-s]2026-12-23 21:20:56.711 (-2d11h5m53s878ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [bg-s] 2026-11-04 12:08:14.748 (-51d20h18m35s841ms) duration=+1s978ms
+        ]
+  Uid u0a284:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      READ_CALENDAR: mode=ignore
+      WRITE_CALENDAR: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      ACCESS_MEDIA_LOCATION: mode=ignore
+    Package com.dianping.v1:
+      FINE_LOCATION (allow): 
+        null=[
+          Access: [top-s] 2026-04-18 19:39:19.319 (-251d12h47m31s270ms)
+        ]
+      GPS (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-04-18 19:39:01.884 (-251d12h47m48s705ms) duration=+68ms
+        ]
+      WIFI_SCAN (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-04-18 19:39:01.932 (-251d12h47m48s657ms)
+        ]
+      SYSTEM_ALERT_WINDOW (ignore): 
+        null=[
+          Reject: [bg-s]2026-04-19 02:26:39.473 (-251d6h0m11s116ms)
+        ]
+      READ_CLIPBOARD (allow): 
+        null=[
+          Access: [top-s] 2026-04-18 19:33:13.993 (-251d12h53m36s596ms)
+        ]
+      WRITE_CLIPBOARD (allow): 
+        null=[
+          Access: [top-s] 2026-04-18 19:33:13.996 (-251d12h53m36s593ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-10-27 09:40:16.653 (-59d22h46m33s936ms) duration=+2ms
+        ]
+      MONITOR_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-04-18 19:39:01.882 (-251d12h47m48s707ms) duration=+63ms
+        ]
+      MONITOR_HIGH_POWER_LOCATION (allow / switch COARSE_LOCATION=allow): 
+        null=[
+          Access: [top-s] 2026-04-18 19:39:01.882 (-251d12h47m48s707ms) duration=+57ms
+        ]
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [top-s]2026-10-27 09:40:14.745 (-59d22h46m35s844ms)
+          Reject: [bg-s]2026-10-27 11:07:50.139 (-59d21h19m0s450ms)
+          Reject: [cch-s]2026-10-27 11:08:55.349 (-59d21h17m55s240ms)
+        ]
+      CHANGE_WIFI_STATE (allow): 
+        null=[
+          Access: [top-s] 2026-04-18 19:39:01.887 (-251d12h47m48s702ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-10-27 09:36:30.004 (-59d22h50m20s585ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-10-27 09:36:30.002 (-59d22h50m20s587ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-10-27 09:36:30.000 (-59d22h50m20s589ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [top-s] 2026-04-18 19:33:40.977 (-251d12h53m9s612ms)
+        ]
+  Uid u0a287:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    Package com.google.android.verifier:
+      SYSTEM_ALERT_WINDOW (default): 
+        null=[
+          Reject: [fgsvc-s]2026-12-23 18:40:49.419 (-2d13h46m1s170ms)
+          Reject: [fg-s]2026-12-23 17:19:50.089 (-2d15h7m0s500ms)
+          Reject: [bg-s]2026-12-25 20:29:57.239 (-11h56m53s350ms)
+        ]
+  Uid u0a288:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      WRITE_CALENDAR: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=allow
+    Package com.tencent.android.qqdownloader:
+      WRITE_SETTINGS (default): 
+        null=[
+          Reject: [top-s]2026-12-24 08:02:05.837 (-2d0h24m44s752ms)
+          Reject: [fgsvc-s]2026-12-25 03:37:11.248 (-1d4h49m39s341ms)
+          Reject: [fg-s]2026-11-10 17:50:56.925 (-45d14h35m53s664ms)
+          Reject: [bg-s]2026-11-10 17:47:44.469 (-45d14h39m6s120ms)
+          Reject: [cch-s]2026-12-25 20:56:59.905 (-11h29m50s684ms)
+        ]
+      SYSTEM_ALERT_WINDOW (ignore): 
+        null=[
+          Reject: [fgsvc-s]2026-12-25 03:37:15.043 (-1d4h49m35s546ms)
+          Reject: [fg-s]2026-10-27 20:28:25.954 (-59d11h58m24s635ms)
+          Reject: [bg-s]2026-12-25 21:28:58.896 (-10h57m51s693ms)
+          Reject: [cch-s]2026-12-25 21:34:59.136 (-10h51m51s453ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-12-24 08:23:01.851 (-2d0h3m48s738ms) duration=+44ms
+          Access: [fgsvc-s] 2026-12-25 20:29:58.616 (-11h56m51s973ms) duration=+78ms
+          Access: [fg-s] 2026-12-24 08:47:08.668 (-1d23h39m41s921ms) duration=+4ms
+          Access: [bg-s] 2026-12-26 07:56:49.438 (-30m1s151ms) duration=+6ms
+          Access: [cch-s] 2026-12-26 01:56:40.456 (-6h30m10s133ms) duration=+1ms
+        ]
+      GET_USAGE_STATS (default): 
+        null=[
+          Reject: [top-s]2026-12-24 08:02:10.185 (-2d0h24m40s404ms)
+          Reject: [fgsvc-s]2026-12-25 03:37:14.389 (-1d4h49m36s200ms)
+          Reject: [cch-s]2026-12-25 20:56:16.491 (-11h30m34s98ms)
+        ]
+      TOAST_WINDOW (allow): 
+        null=[
+          Access: [top-s] 2026-10-29 19:09:56.379 (-57d13h16m54s210ms) duration=+3s266ms
+          Access: [fgsvc-s] 2026-10-29 19:10:01.800 (-57d13h16m48s789ms) duration=+619ms
+          Access: [fg-s] 2026-10-29 19:09:59.646 (-57d13h16m50s943ms) duration=+2s154ms
+        ]
+      REQUEST_INSTALL_PACKAGES (allow): 
+        null=[
+          Access: [top-s] 2026-10-29 19:09:50.078 (-57d13h17m0s511ms)
+          Reject: [top-s]2026-10-27 15:41:21.531 (-59d16h45m29s58ms)
+        ]
+      BIND_ACCESSIBILITY_SERVICE (allow): 
+        null=[
+          Access: [top-s] 2026-10-29 19:09:55.925 (-57d13h16m54s664ms)
+          Access: [fgsvc-s] 2026-12-25 20:29:58.468 (-11h56m52s121ms)
+          Access: [fg-s] 2026-12-24 08:23:29.076 (-2d0h3m21s513ms)
+          Access: [bg-s] 2026-12-26 08:19:05.649 (-7m44s940ms)
+          Access: [cch-s] 2026-12-25 21:57:25.354 (-10h29m25s235ms)
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2026-10-29 19:09:46.478 (-57d13h17m4s111ms) duration=+2s642ms
+          Access: [fgsvc-s] 2026-10-27 15:34:12.984 (-59d16h52m37s605ms) duration=+2m14s492ms
+          Access: [fg-s] 2026-10-27 15:34:08.616 (-59d16h52m41s973ms) duration=+4s369ms
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-10-27 15:33:32.779 (-59d16h53m17s810ms)
+          Reject: [bg-s]2026-12-25 20:56:04.034 (-11h30m46s555ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-10-27 15:33:32.778 (-59d16h53m17s811ms)
+          Reject: [bg-s]2026-12-25 20:56:04.034 (-11h30m46s555ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-10-27 15:33:32.777 (-59d16h53m17s812ms)
+          Reject: [bg-s]2026-12-25 20:56:04.032 (-11h30m46s557ms)
+        ]
+      BLUETOOTH_CONNECT (allow): 
+        null=[
+          Access: [fgsvc-s] 2026-10-29 14:40:37.299 (-57d17h46m13s290ms)
+          Access: [fg-s] 2026-10-28 19:31:27.887 (-58d12h55m22s702ms)
+        ]
+  Uid u0a289:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+    foregroundOps:
+      RECORD_AUDIO: WATCHER
+    hasForegroundWatchers=true
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=foreground
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      BLUETOOTH_SCAN: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+    Package com.hpplay.happycast:
+      SYSTEM_ALERT_WINDOW (ignore): 
+        null=[
+          Reject: [top-s]2026-10-30 16:18:56.752 (-56d16h7m53s837ms)
+        ]
+      TAKE_AUDIO_FOCUS (allow): 
+        null=[
+          Access: [top-s] 2026-11-10 18:14:58.688 (-45d14h11m51s901ms)
+          Access: [fgsvc-s] 2026-11-10 19:10:10.559 (-45d13h16m40s30ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-11-10 18:16:11.334 (-45d14h10m39s255ms) duration=+46s591ms
+          Access: [fgsvc-s] 2026-11-10 18:16:57.926 (-45d14h9m52s663ms) duration=+53m11s481ms
+          Access: [bg-s] 2026-11-10 19:10:56.457 (-45d13h15m54s132ms) duration=+10s29ms
+        ]
+      TOAST_WINDOW (allow): 
+        null=[
+          Access: [top-s] 2026-11-10 18:14:25.988 (-45d14h12m24s601ms) duration=+2s530ms
+        ]
+      PROJECT_MEDIA (ignore): 
+        null=[
+          Reject: [top-s]2026-11-10 18:15:13.770 (-45d14h11m36s819ms)
+        ]
+      CHANGE_WIFI_STATE (allow): 
+        null=[
+          Access: [top-s] 2026-11-10 18:13:14.085 (-45d14h13m36s504ms)
+          Access: [fgsvc-s] 2026-11-10 19:10:04.490 (-45d13h16m46s99ms)
+          Access: [cch-s] 2026-11-10 19:18:12.943 (-45d13h8m37s646ms)
+        ]
+      BIND_ACCESSIBILITY_SERVICE (allow): 
+        null=[
+          Access: [top-s] 2026-10-30 16:18:58.183 (-56d16h7m52s406ms)
+          Access: [bg-s] 2026-12-24 20:42:15.076 (-1d11h44m35s513ms)
+          Access: [cch-s] 2026-12-26 08:19:05.649 (-7m44s940ms)
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2026-11-10 18:16:11.334 (-45d14h10m39s255ms) duration=+46s591ms
+          Access: [fgsvc-s] 2026-11-10 18:16:57.926 (-45d14h9m52s663ms) duration=+53m11s475ms
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-12-24 08:01:44.603 (-2d0h25m5s986ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-12-24 08:01:44.603 (-2d0h25m5s986ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-24 08:01:44.602 (-2d0h25m5s987ms)
+        ]
+      RECORD_AUDIO_OUTPUT (allow): 
+        null=[
+          Access: [top-s] 2026-11-10 18:16:11.334 (-45d14h10m39s255ms) duration=+46s591ms
+          Access: [fgsvc-s] 2026-11-10 18:16:57.926 (-45d14h9m52s663ms) duration=+53m11s481ms
+          Access: [bg-s] 2026-11-10 19:10:09.406 (-45d13h16m41s183ms) duration=+91ms
+        ]
+  Uid u0a291:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      READ_CONTACTS: mode=ignore
+      WRITE_CONTACTS: mode=ignore
+      READ_CALL_LOG: mode=ignore
+      CALL_PHONE: mode=ignore
+      SEND_SMS: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_PHONE_STATE: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      WRITE_EXTERNAL_STORAGE: mode=ignore
+      GET_ACCOUNTS: mode=ignore
+      READ_PHONE_NUMBERS: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+      ACCESS_MEDIA_LOCATION: mode=ignore
+      BLUETOOTH_CONNECT: mode=ignore
+    Package org.telegram.messenger.web:
+      SYSTEM_ALERT_WINDOW (ignore): 
+        null=[
+          Reject: [bg-s]2026-12-24 22:47:40.993 (-1d9h39m9s596ms)
+        ]
+      AUDIO_MEDIA_VOLUME (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:57:48.953 (-2d14h29m1s636ms)
+        ]
+      WAKE_LOCK (allow): 
+        null=[
+          Access: [top-s] 2026-12-23 17:58:25.598 (-2d14h28m24s991ms) duration=+3s256ms
+          Access: [bg-s] 2026-12-24 22:47:40.962 (-1d9h39m9s627ms) duration=+34ms
+        ]
+      WRITE_MEDIA_AUDIO (deny): 
+        null=[
+          Reject: [top-s]2026-12-23 17:22:39.666 (-2d15h4m10s923ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-12-23 17:22:39.663 (-2d15h4m10s926ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-12-23 17:22:39.661 (-2d15h4m10s928ms)
+        ]
+      LEGACY_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-24 08:03:03.600 (-2d0h23m46s989ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-23 17:22:39.552 (-2d15h4m11s37ms)
+        ]
+      NO_ISOLATED_STORAGE (deny): 
+        null=[
+          Reject: [top-s]2026-12-24 08:03:03.600 (-2d0h23m46s989ms)
+        ]
+  Uid u0a292:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+      COARSE_LOCATION: mode=ignore
+      FINE_LOCATION: mode=ignore
+      CAMERA: mode=ignore
+      RECORD_AUDIO: mode=ignore
+      READ_EXTERNAL_STORAGE: mode=ignore
+      LEGACY_STORAGE: mode=ignore
+    Package com.uneed.yuni:
+      SYSTEM_ALERT_WINDOW (ignore): 
+        null=[
+          Reject: [bg-s]2026-12-25 21:21:33.552 (-11h5m17s37ms)
+          Reject: [cch-s]2026-12-25 21:36:17.973 (-10h50m32s616ms)
+        ]
+      CHANGE_WIFI_STATE (allow): 
+        null=[
+          Access: [cch-s] 2026-12-25 20:56:38.984 (-11h30m11s605ms)
+        ]
+  Uid u0a302:
+    state=top
+    capability=LCMN
+    appWidgetVisible=false
+    Package com.dsh.shell:
+      READ_CONTACTS (allow): 
+        null=[
+          Access: [top-s] 2026-12-25 22:10:17.130 (-10h16m33s459ms)
+        ]
+      RUN_ANY_IN_BACKGROUND (allow): 
+      BIND_ACCESSIBILITY_SERVICE (allow): 
+        null=[
+          Access: [top-s] 2026-12-25 21:57:25.354 (-10h29m25s235ms)
+          Access: [fgsvc-s] 2026-12-26 08:19:05.649 (-7m44s940ms)
+          Access: [cch-s] 2026-12-25 20:55:54.293 (-11h30m56s296ms)
+        ]
+      START_FOREGROUND (allow): 
+        null=[
+          Access: [top-s] 2026-12-26 08:20:07.376 (-6m43s213ms) duration=+6m43s350ms
+          Access: [fgsvc-s] 2026-12-25 22:10:17.427 (-10h16m33s162ms) duration=+10h9m49s950ms
+          Access: [fg-s] 2026-12-25 20:31:07.331 (-11h55m43s258ms) duration=+4ms
+          Access: [cch-s] 2026-12-25 22:09:43.556 (-10h17m7s33ms) duration=+9ms
+          Running start at: +6m43s212ms
+        ]
+      WRITE_MEDIA_AUDIO (deny): 
+        null=[
+          Reject: [top-s]2026-12-25 21:39:35.903 (-10h47m14s686ms)
+        ]
+      WRITE_MEDIA_VIDEO (deny): 
+        null=[
+          Reject: [top-s]2026-12-25 21:39:35.895 (-10h47m14s694ms)
+        ]
+      WRITE_MEDIA_IMAGES (deny): 
+        null=[
+          Reject: [top-s]2026-12-25 21:39:35.894 (-10h47m14s695ms)
+        ]
+      MANAGE_EXTERNAL_STORAGE (default): 
+        null=[
+          Reject: [top-s]2026-12-25 21:39:35.892 (-10h47m14s697ms)
+        ]
+  Uid u0ai9000:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i1:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i2:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i3:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i4:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i5:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i6:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i7:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i8:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i9:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i10:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i11:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i12:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i13:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i14:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i15:
+    state=cch
+    capability=----
+    appWidgetVisible=false
+  Uid u0i16:
+    state=fg
+    capability=---N
+    appWidgetVisible=false
+
+  User restrictions for token android.os.Binder@5356d3:
+      Restricted ops:
+        user: 0 restricted ops: [PHONE_CALL_MICROPHONE, PHONE_CALL_CAMERA]
+    Excluded packages:
+      user: 0 packages: 
+        com.android.server.telecom[*]

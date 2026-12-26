@@ -1,0 +1,3 @@
+echo === ALL STARTUP LOGS RECENT ===; run-as com.dsh.shell sh -c 'find /data/user/0/com.dsh.shell/files -name "startup-*.log" -newermt "2026-12-26 09:45" 2>/dev/null'
+echo === ENGINE-LEVEL LOGS ===; run-as com.dsh.shell sh -c 'ls -la /data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/files/dsh-home/ 2>/dev/null; find /data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1 -name "*.log" 2>/dev/null | head'
+echo === STDERR CAPTURE ===; run-as com.dsh.shell sh -c 'ls -la /data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/checks/ 2>/dev/null; cat /data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/.installed'

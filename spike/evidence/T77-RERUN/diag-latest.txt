@@ -1,0 +1,78 @@
+=== PIDOF ===
+=== CRASH BUFFER ===
+--------- beginning of crash
+12-26 08:58:49.051 27962 27984 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 08:58:49.051 27962 27984 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 27984 (control-channel), pid 27962 (com.dsh.shell)
+12-26 08:58:56.293 28013 28036 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 08:58:56.294 28013 28036 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 28036 (control-channel), pid 28013 (com.dsh.shell)
+12-26 08:59:15.742 28245 28270 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 08:59:15.743 28245 28270 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 28270 (control-channel), pid 28245 (com.dsh.shell)
+12-26 09:00:23.121 28448 28475 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:00:23.121 28448 28475 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 28475 (control-channel), pid 28448 (com.dsh.shell)
+12-26 09:01:27.104 28774 28885 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:01:31.212 28904 28927 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:01:31.212 28904 28927 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 28927 (control-channel), pid 28904 (com.dsh.shell)
+12-26 09:01:35.186 28955 29075 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:01:39.289 29098 29120 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:01:39.290 29098 29120 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 29120 (control-channel), pid 29098 (com.dsh.shell)
+12-26 09:01:49.394 29201 29234 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x72db031328)
+12-26 09:01:49.443 29201 29298 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:01:53.360 29341 29371 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:01:53.360 29341 29371 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 29371 (control-channel), pid 29341 (com.dsh.shell)
+12-26 09:02:03.322 29494 29524 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:02:03.322 29494 29524 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 29524 (control-channel), pid 29494 (com.dsh.shell)
+12-26 09:02:10.752 29590 29621 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:02:10.753 29590 29621 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 29621 (control-channel), pid 29590 (com.dsh.shell)
+12-26 09:02:30.171 29735 29764 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:02:30.171 29735 29764 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 29764 (control-channel), pid 29735 (com.dsh.shell)
+12-26 09:10:52.125 32323 32358 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x72db031328)
+12-26 09:10:52.176 32323 32422 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:10:56.172 32439 32462 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:10:56.172 32439 32462 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 32462 (control-channel), pid 32439 (com.dsh.shell)
+12-26 09:11:03.352 32508 32530 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:11:03.352 32508 32530 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 32530 (control-channel), pid 32508 (com.dsh.shell)
+12-26 09:11:22.633 32603 32630 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x723e93f5a8)
+12-26 09:11:22.634 32603 32630 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 32630 (control-channel), pid 32603 (com.dsh.shell)
+=== MAIN TAIL ===
+12-26 09:50:50.735  2687  3797 D TheiaManager: KEY:packageNameVALUE:com.dsh.shell
+12-26 09:50:50.736  2687  3797 D TheiaCrashMonitor: com.dsh.shellcrash
+12-26 09:50:50.736  2687  3797 I ActivityManager: Process com.dsh.shell (pid 13271) has died: vis FGS 
+12-26 09:50:50.740  2687  3797 W ActivityManager: Scheduling restart of crashed service com.dsh.shell/.EngineService in 16384000ms for start-requested
+12-26 09:50:50.740  2687  3797 W ActivityManager: Scheduling restart of crashed service com.dsh.shell/.DshAccessibilityService in 64000ms for connection
+12-26 09:50:50.740  2687  3797 W ActivityManager: Scheduling restart of crashed service com.dsh.shell/.DshNotificationListener in 180224000ms for connection
+12-26 09:50:50.763  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:run-as com.dsh.shell sh -c tail -12 /data/user/0/com.dsh.shell/files/dsh-home/engine-stdout.log'
+12-26 09:50:50.792  3641  3775 D PeopleSpaceWidgetMgr: Sbn doesn't contain valid PeopleTileKey: null/0/com.dsh.shell
+12-26 09:50:54.612  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:pidof com.dsh.shell'
+12-26 09:50:54.723  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:run-as com.dsh.shell sh -c ls -la /data/user/0/com.dsh.shell/files/dsh-home/ | head -20'
+12-26 09:50:54.862  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:run-as com.dsh.shell sh -c ls -la /data/user/0/com.dsh.shell/files/engine-fb43d3313b68f8d1/ | head -20'
+12-26 09:50:55.001  5177  5177 I adbd    : adbd service requested 'shell,v2,raw:run-as com.dsh.shell sh -c wc -l /data/user/0/com.dsh.shell/files/dsh-home/engine-stdout.log; tail -3 /data/user/0/com.dsh.shell/files/dsh-home/engine-stdout.log'
+=== FILES DIR ===
+engine
+engine-01c1a6277074d687
+engine-03b0b3012e9bc7ff
+engine-1cae666db2211afb
+engine-1ccd011bacca8f1e
+engine-238bb8949f003a49
+engine-3030474175ca8caf
+engine-322804f268fd773a
+engine-4e4991f792f16bf6
+engine-51b747de106ad463
+engine-53e8573a82035acc
+engine-588d33b72d83d83f
+engine-5a31f29e257466c4
+engine-650edc6614140fe7
+engine-68057dc908a43468
+engine-70ed07beb9e3e384
+engine-747d58354fb7fada
+engine-851f4d5b3581afb0
+engine-89068c44492c4857
+engine-8c1b8e8177811687
+engine-8f4c636174878331
+engine-a528a840ba2df523
+engine-b9780f7b2f7c8bf3
+engine-c2766b379b0c9279
+engine-ca423c6eb96850fc
+engine-current
+engine-f278621271898ea8
+engine-fb43d3313b68f8d1
+engine-fc4784935cf951fb

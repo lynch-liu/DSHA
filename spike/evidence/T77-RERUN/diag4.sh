@@ -1,0 +1,2 @@
+echo === FIND STDOUT ===; run-as com.dsh.shell sh -c 'find /data/user/0/com.dsh.shell/files -maxdepth 4 -name "engine-stdout*" -o -maxdepth 4 -name "engine-stderr*"'
+echo === TOP FILES ===; run-as com.dsh.shell sh -c 'ls -la /data/user/0/com.dsh.shell/files/ | grep -v engine'
