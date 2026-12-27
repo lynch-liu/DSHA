@@ -1,6 +1,6 @@
 # S-5 · 权限深链
 
-> **状态（2026-12-23 t12 同步）**：🧾 **待执行（仅建有 evidence 模板，尚无实测证据，不预填结论）** · 前置：S-2 判 Go（壳已能拉 WebView） + 真机/模拟器（跨 Android 版本验证需对应设备或模拟器） · 执行时按本手册，并在 [`evidence/S-5/README.md`](evidence/S-5/README.md) 逐项回填。**D-4 已拍板：APK minSdk 31（Android 12）/targetSdk 36**；权限页/深链取证范围为 Android 12–16（API 31–36），Android 10/11 不在产品支持矩阵内，不再作为 S-5 验收版本。引擎 native NDK API 26 是编译参数，不改变 APK 的安装下限。
+> **状态（2026-12-23 t12 同步）**：🧾 **待执行（仅建有 evidence 模板，尚无实测证据，不预填结论）** · 前置：S-2 判 Go（壳已能拉 WebView） + 真机/模拟器（跨 Android 版本验证需对应设备或模拟器） · 执行时按本手册，并在 [`evidence/S-5/README.md`](evidence/S-5/README.md) 逐项回填。**D-4 已拍板：APK minSdk 31（Android 12）→ 已被 D-11（2026-12-27）取代：APK minSdk 34（Android 14）/targetSdk 36**；权限页/深链取证范围为 Android 14–16（API 34–36），Android 10/11 不在产品支持矩阵内，不再作为 S-5 验收版本。引擎 native NDK API 26 是编译参数，不改变 APK 的安装下限。
 
 **问题**：`dshdroid://` 深链 + 14 项权限页的授权卡回跳流程能否走通？
 **Go/No-Go**：授权卡发起 → 系统设置 → 回跳深链 → 权限状态刷新全链路通 → Go。

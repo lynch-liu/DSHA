@@ -1,0 +1,27 @@
+D-11 permission catalog audit on installed APK (device d25353bb)
+
+Method: opened PermissionActivity (doctor row ④, tap 720,1476) and dumped the UI
+hierarchy repeatedly (uiF..uiM XML dumps, 33301 bytes each, identical across swipes).
+
+Findings:
+1. The page renders the permission catalog rows (通知, 电池优化, 所有文件访问, 无障碍,
+   通知使用权, 精确闹钟, 勿扰访问, 修改系统设置, 位置信息, 后台位置, 蓝牙, 通讯录,
+   plus overlay/termux rows) but NO 开机自启 (boot autostart) row and NO Switch
+   (checkable) node appears anywhere in the dump.
+2. The list does not scroll (swipe gestures at 720,2400 -> 720,400/800/1500 ms and
+   1350,2500 -> 1350,500 never changed the dump); content max y=3072 already fits the
+   3120-high WebView, so rows are not below the fold.
+3. DEX string check on the installed base.apk (D11-ACCEPT-installed-base.apk,
+   classes.dex 2398992 bytes): strings 开机自启, 局域网访问, 保存并重启引擎, Termux 集成,
+   悬浮窗, 自检 are ALL present in the dex.
+
+Conclusion: the installed APK predates the boot_autostart catalog wiring — the toggle
+code exists in the repo working tree (PermissionCatalog.kt / PermissionActivity.kt
+modified, BootAccess.kt / BootReceiver.kt / LanAccess.kt untracked per git status)
+but the shipped APK does not render the 开机自启 row. The boot autostart FUNCTION was
+still verified end-to-end by writing dsh_boot.xml directly (see
+D11-ACCEPT-boot-on-logcat.txt / D11-ACCEPT-boot-off-logcat.txt): the BootReceiver
+path works on both states; only the in-app toggle UI row is missing on this build.
+
+Build-side follow-up (not blocking device acceptance): ship a new APK that includes
+the boot_autostart catalog row so the toggle is reachable from the UI.

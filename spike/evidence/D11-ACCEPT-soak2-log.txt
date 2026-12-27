@@ -1,0 +1,32 @@
+02:07:30 iter=2 pssKB=512785            TOTAL RSS:   691968      TOTAL SWAP ():        0 rssKB=691968      TOTAL SWAP ():        0 prompt=Explain recursion with a daily-life example
+02:08:33 iter=3 pssKB=506765            TOTAL RSS:   686216      TOTAL SWAP ():        0 rssKB=686216      TOTAL SWAP ():        0 prompt=Summarize Romeo and Juliet in one sentence
+02:09:37 iter=4 pssKB=506672            TOTAL RSS:   686124      TOTAL SWAP ():        0 rssKB=686124      TOTAL SWAP ():        0 prompt=What is light refraction?
+02:10:40 iter=5 pssKB=426472            TOTAL RSS:   605924      TOTAL SWAP ():        0 rssKB=605924      TOTAL SWAP ():        0 prompt=Describe autumn in a few sentences
+02:11:57 iter=5 pssKB=424280            TOTAL RSS:   603732      TOTAL SWAP ():        0 rssKB=603732      TOTAL SWAP ():        0 prompt=Describe autumn in a few sentences
+02:13:00 iter=6 pssKB=427051            TOTAL RSS:   606504      TOTAL SWAP ():        0 rssKB=606504      TOTAL SWAP ():        0 prompt=Explain TCP three-way handshake
+02:14:03 iter=7 pssKB=428955            TOTAL RSS:   608412      TOTAL SWAP ():        0 rssKB=608412      TOTAL SWAP ():        0 prompt=What is a closure? Give an example
+02:15:07 iter=8 pssKB=432059            TOTAL RSS:   611516      TOTAL SWAP ():        0 rssKB=611516      TOTAL SWAP ():        0 prompt=Describe a heavy rain
+02:16:20 iter=9 pssKB=433591            TOTAL RSS:   613056      TOTAL SWAP ():        0 rssKB=613056      TOTAL SWAP ():        0 prompt=Why do databases use indexes?
+02:17:23 iter=10 pssKB=435783            TOTAL RSS:   615240      TOTAL SWAP ():        0 rssKB=615240      TOTAL SWAP ():        0 prompt=Write a micro-fiction about a cat
+02:18:26 iter=11 pssKB=436923            TOTAL RSS:   616380      TOTAL SWAP ():        0 rssKB=616380      TOTAL SWAP ():        0 prompt=What is the difference between process and thread?
+02:19:30 iter=12 pssKB=436779            TOTAL RSS:   616236      TOTAL SWAP ():        0 rssKB=616236      TOTAL SWAP ():        0 prompt=Describe a city at dusk
+02:20:43 iter=13 pssKB=437327            TOTAL RSS:   616784      TOTAL SWAP ():        0 rssKB=616784      TOTAL SWAP ():        0 prompt=Explain HTTP vs HTTPS
+02:21:46 iter=14 pssKB=437591            TOTAL RSS:   617048      TOTAL SWAP ():        0 rssKB=617048      TOTAL SWAP ():        0 prompt=What is object-oriented programming?
+02:22:50 iter=15 pssKB=437999            TOTAL RSS:   617456      TOTAL SWAP ():        0 rssKB=617456      TOTAL SWAP ():        0 prompt=Describe a quiet library
+02:23:53 iter=16 pssKB=437397            TOTAL RSS:   616808      TOTAL SWAP ():        0 rssKB=616808      TOTAL SWAP ():        0 prompt=Write a short poem about the sea
+02:25:25 iter=17 pssKB=438737            TOTAL RSS:   618148      TOTAL SWAP ():        0 rssKB=618148      TOTAL SWAP ():        0 prompt=Explain recursion with a daily-life example
+02:26:28 iter=18 pssKB=439141            TOTAL RSS:   618552      TOTAL SWAP ():        0 rssKB=618552      TOTAL SWAP ():        0 prompt=Summarize Romeo and Juliet in one sentence
+02:27:32 iter=19 pssKB=438973            TOTAL RSS:   618384      TOTAL SWAP ():        0 rssKB=618384      TOTAL SWAP ():        0 prompt=What is light refraction?
+02:28:35 iter=20 pssKB=439013            TOTAL RSS:   618424      TOTAL SWAP ():        0 rssKB=618424      TOTAL SWAP ():        0 prompt=Describe autumn in a few sentences
+02:29:46 iter=21 pssKB=438989            TOTAL RSS:   618400      TOTAL SWAP ():        0 rssKB=618400      TOTAL SWAP ():        0 prompt=Explain TCP three-way handshake
+02:30:49 iter=22 pssKB=438935            TOTAL RSS:   618360      TOTAL SWAP ():        0 rssKB=618360      TOTAL SWAP ():        0 prompt=What is a closure? Give an example
+02:31:52 iter=23 pssKB=439145            TOTAL RSS:   618556      TOTAL SWAP ():        0 rssKB=618556      TOTAL SWAP ():        0 prompt=Describe a heavy rain
+02:32:55 iter=24 pssKB=439493            TOTAL RSS:   618904      TOTAL SWAP ():        0 rssKB=618904      TOTAL SWAP ():        0 prompt=Why do databases use indexes?
+02:34:08 iter=25 pssKB=439786            TOTAL RSS:   619216      TOTAL SWAP ():        0 rssKB=619216      TOTAL SWAP ():        0 prompt=Write a micro-fiction about a cat
+02:35:11 iter=26 pssKB=439002            TOTAL RSS:   618432      TOTAL SWAP ():        0 rssKB=618432      TOTAL SWAP ():        0 prompt=What is the difference between process and thread?
+02:36:15 iter=27 pssKB=439931            TOTAL RSS:   619360      TOTAL SWAP ():        0 rssKB=619360      TOTAL SWAP ():        0 prompt=Describe a city at dusk
+02:37:18 iter=28 pssKB=440061            TOTAL RSS:   619476      TOTAL SWAP ():        0 rssKB=619476      TOTAL SWAP ():        0 prompt=Explain HTTP vs HTTPS
+02:38:31 iter=29 pssKB=440017            TOTAL RSS:   619432      TOTAL SWAP ():        0 rssKB=619432      TOTAL SWAP ():        0 prompt=What is object-oriented programming?
+02:39:34 iter=30 pssKB=439933            TOTAL RSS:   619348      TOTAL SWAP ():        0 rssKB=619348      TOTAL SWAP ():        0 prompt=Describe a quiet library
+02:40:38 iter=31 pssKB=440433            TOTAL RSS:   619848      TOTAL SWAP ():        0 rssKB=619848      TOTAL SWAP ():        0 prompt=Write a short poem about the sea
+02:41:41 iter=32 pssKB=440429            TOTAL RSS:   619844      TOTAL SWAP ():        0 rssKB=619844      TOTAL SWAP ():        0 prompt=Explain recursion with a daily-life example

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- DSHA shell (M1 T103/T107/T110/T111/T112, dev smoke build).
-     D-4 拍板：minSdk 31 / targetSdk 36。无 Gradle 管线（build.ps1），
-     aapt2 link 直接吃 android-37.2 的 android.jar。 -->
+     D-4 拍板（2026-12-23）：minSdk 31 / targetSdk 36；D-11 拍板（2026-12-27）：minSdk 抬到 34（安卓14），targetSdk 36 不变。
+     无 Gradle 管线（build.ps1），aapt2 link 直接吃 android-37.2 的 android.jar。 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.dsh.shell"
     android:versionCode="1"
@@ -40,6 +40,10 @@
     <!-- FR-SHK-2：Shizuku 客户端身份。server 的 BinderSender / getApplications 只投递和列出
          显式 request 了 API_V23 的包；仅在 provider 上写 android:permission 不会进 requestedPermissions。 -->
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+
+    <!-- FR-AUTO-1（D-11）：开机自启（权限页「开机自启」开关控制，默认关）。
+         normal 权限，安装即授予；API 34 系统广播豁免口径下接收器需 exported=true。 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:label="DSHA"
@@ -87,6 +91,17 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="DSHA engine host: in-process libnode webserver + capability bridge (T103)" />
         </service>
+
+        <!-- FR-AUTO-1（D-11）：开机自启接收器。BOOT_COMPLETED 属系统广播豁免清单，
+             exported=true 是系统投递的必需口径；接收器只启动本应用自己的
+             EngineService（BootAccess 开关关则直接返回，引擎保持 open-to-start）。 -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <!-- t77：notification_list / dismiss / reply 真路径（NotificationListenerService；
              exported=false：仅由系统按 BIND_NOTIFICATION_LISTENER_SERVICE 绑定）。 -->

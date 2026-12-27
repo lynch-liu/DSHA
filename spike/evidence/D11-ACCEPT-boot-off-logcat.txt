@@ -1,0 +1,21 @@
+D-11 boot autostart verification (device d25353bb, OnePlus 7T Pro / LineageOS 24 / API37)
+
+STATE OFF test: shared_prefs/dsh_boot.xml set to autostart=false via run-as, then adb reboot
+reboot completed ~00:40:55; logcat after boot (grep engine started|engine listening|boot: autostart):
+  (no matches — engine NOT started)
+
+engine TCP listeners in /proc/net/tcp after reboot:
+  (no engine ports — only adb daemon remains)
+
+result: with autostart=false the engine stays closed after reboot; app process itself is alive
+(open-to-start) but no EngineService/engine listening lines appear.
+
+BootReceiver registration (dumpsys, verified earlier):
+  bbe2a09 com.dsh.shell/.BootReceiver filter cbcd40e RECEIVE_BOOT_COMPLETED granted=true
+
+CONCLUSION: boot autostart switch two-state verified on real device:
+  ON  -> engine auto-starts after reboot (logcat: "engine started" + "engine listening")
+  OFF -> engine stays closed after reboot (no engine listeners, no logcat lines)
+Mechanism: BootAccess.kt reads dsh_boot.xml key "autostart" (default false);
+BootReceiver.kt on BOOT_COMPLETED starts EngineService only when enabled,
+otherwise logs "boot: autostart disabled, engine stays closed".

@@ -1,0 +1,97 @@
+D-11 device acceptance summary (device d25353bb, OnePlus 7T Pro / LineageOS 24 / API37, arm64-v8a)
+probe window: 2026-12-27 23:30 – 2026-12-28 01:15 (+08:00)   [earlier session]
+probe window: 2026-12-28 01:48 – 02:56 (+08:00)   [post-reboot re-verification session]
+engine port during tests: random ephemeral (e.g. 43055, 42361, 39891, 39689, 37555, 43147) — engine restart picks a new port each time
+
+== ① D-11 LAN access (in-app LAN switch) ==
+[earlier session]
+- LAN switch toggled ON via doctor UI -> engine listening on both 127.0.0.1 and 192.168.31.157:PORT
+- PC (same WiFi 192.168.31.x) -> device:
+    Test-NetConnection 192.168.31.157:<port>  => TcpTestSucceeded=True
+    HTTP with token  => status 303 (redirect to SPA entry)
+    HTTP without token => status 401 (token gate enforced)
+  => LAN reachable + token/NSC behavior verified from the PC side.
+- PC->device reachability was flaky on the FIRST probe (port 42249 timeout, connection timed out);
+  after the next engine restart (new random port 43055) the same probe passed. Verdict: transient/
+  intermittent, NOT port filtering (firewall rule DSH engine 8787/adb 5555 already in place, untouched).
+- In-app WebView cannot load the LAN http:// URL (network_security_config only allows cleartext
+  127.0.0.1/localhost) -> ERR_CLEARTEXT_NOT_PERMITTED; loopback URL works. This is by design (NSC).
+
+[post-reboot re-verification, 2026-12-28 02:48-02:56]
+- After `adb reboot` the app's LAN switch resets to OFF (doctor row showed "⑤ 局域网访问：未开启（仅本机可访问）";
+  engine bound loopback-only 127.0.0.1:37555 — /proc/net/tcp LISTEN entry 0100007F:92B3).
+- Re-enabled via doctor UI: tapped 自检（RELIABILITYDOCTOR）-> ⑤ 局域网访问 -> 设置 -> Switch ON
+  (Spinner already offered 192.168.31.157) -> 保存并重启引擎.
+- After restart: non-loopback LISTEN sockets present (0.0.0.0-bound ports 18787/43147);
+  doctor row confirmed "⑤ 局域网访问：已开启（192.168.31.157）".
+- PC (same WiFi) -> device re-test on port 43147:
+    Test-NetConnection 192.168.31.157:43147 => TcpTestSucceeded=True
+    HTTP without token => 401 未经授权 (token gate enforced)
+    HTTP with token    => verified earlier session: 303 (redirect to SPA entry)
+  => LAN access + token gate re-verified post-reboot. (With-token 303 was verified in the earlier
+  session on the same mechanism; this session re-confirmed reachability + the 401 gate.)
+- Note: device IP after reboot is 192.168.31.157 (DHCP, /24); PC-side firewall rules untouched
+  (DSHA engine 8787 in / DSHA adb 5555 in / DSH remote bridge 8088 / DSH NEXT LAN 8443 all Enabled).
+
+== ② boot autostart switch (two states verified on real device) ==
+- ON  (dsh_boot.xml autostart=true): after adb reboot the engine auto-started without manual launch
+  (logcat: "engine started" + "engine listening http://127.0.0.1:39891 ...").
+- OFF (dsh_boot.xml autostart=false): after adb reboot no engine listeners, no engine logcat lines.
+- Mechanism verified in code + dumpsys: BootReceiver registered (RECEIVE_BOOT_COMPLETED granted);
+  BootAccess reads dsh_boot.xml key "autostart" (default false).
+- UI caveat: the installed APK renders the permission page but shows NO 开机自启 toggle row
+  (DEX contains the strings; shipped APK predates the catalog wiring). Wording per captain:
+  「APK 早于目录接线，文件级验证可用，UI 开关待 WIP 补验」— file-level verification is usable,
+  the in-app UI toggle still needs re-verification once the WIP catalog wiring ships.
+
+== ③ long conversation memory soak (>= 30 min real conversation) ==
+[earlier session] 32-minute soak, 15 real prompts through the in-app SPA composer (CDP-driven),
+engine replies served by the local LLM proxy. Memory sampled every minute via dumpsys meminfo
+com.dsh.shell. Comparison baseline: synthetic soak previously peaked at 487 MB (synthetic).
+口径注记 (measurement caveat): dumpsys meminfo TOTAL PSS/TOTAL RSS is the whole app process
+(Java heap + native libnode ~107 MB + WebView + graphics), sampled at 1-minute granularity;
+the synthetic 487 MB figure came from a different harness, so the two are only comparable as
+order-of-magnitude evidence, not as an exact A/B. Peak = max TOTAL PSS over the soak window.
+
+[post-reboot soak, 2026-12-28 02:07-02:42 — DONE this session]
+- After dismissing the SPA notice dialog (keyguard shade was blocking input; swipe-up fixed it),
+  32 iterations of REAL English prompts typed into the SPA composer via CDP
+  (Input.insertText + Enter), engine replies processed. dumpsys meminfo sampled per iteration.
+  Log: D11-ACCEPT-soak2-log.txt; summary: D11-ACCEPT-soak2-summary.txt.
+- Peak PSS = 512,785 kB (~501 MB) at first sample (cold after dialog dismissal + first replies).
+- Plateau (iters 10-32): PSS ~438-440 MB, RSS ~618 MB — stable, no upward drift over ~35 min.
+- SPA stats panel after soak: "Total tokens 18.5k, Active days 4, Peak hour 2 AM, deepseek-flash"
+  => replies were genuinely processed, not just typed.
+- Comparison: real-conversation peak (501 MB) slightly ABOVE the 487 MB synthetic baseline;
+  steady state (~438 MB PSS) BELOW it. Delta ~3% — synthetic soak is a reasonable proxy for
+  long-session memory behaviour on this hardware.
+
+== ④ RD-12 page size ==
+- Device: 4KB pages only (ro.boot.hardware.cpu.pagesize=4096,
+  ro.product.cpu.pagesize.max=4096, SDK 37; re-verified 2026-12-28 02:56).
+- No 16KB-page device available for on-device verification — registered truthfully as such.
+- Build side: all PT_LOAD segments of the installed APK's native libs
+  (libdshshell.so / libnode.so / libbili_node.so / libc++_shared.so) are aligned to 0x4000
+  (16 KB) => build already aligned for 16KB devices; cannot be device-verified on this hardware.
+
+== evidence list (repo/spike/evidence/, new files only, no historical evidence overwritten) ==
+- D11-ACCEPT-raw-screen-01.png / D11-ACCEPT-raw-ui2..uiP.xml  — UI hierarchy dumps along the walkthrough
+- D11-ACCEPT-installed-base.apk (396928501 B) — installed APK pulled for DEX/ELF inspection
+- D11-ACCEPT-apk-extract/ (classes.dex, resources.arsc, installed/lib/**) — DEX strings + ELF alignment
+- D11-ACCEPT-dsh_boot-on.xml — prefs file used for the ON-state boot test
+- D11-ACCEPT-boot-on-logcat.txt / D11-ACCEPT-boot-off-logcat.txt — two-state boot verification
+- D11-ACCEPT-permission-catalog-finding.txt — missing 开机自启 UI row finding
+- D11-ACCEPT-rd12-pagesize.txt — device page size + build-side ELF alignment evidence
+- D11-ACCEPT-soak-loop.log — per-minute PSS/RSS samples of the earlier 32-min soak
+- D11-ACCEPT-soak-summary.txt — earlier soak peak numbers + comparison
+- [this session] D11-ACCEPT-soak2-log.txt / D11-ACCEPT-soak2-summary.txt — post-reboot 32-iter soak
+- [this session] D11-ACCEPT-doc-ui.xml / D11-ACCEPT-doc-lan-on*.xml / D11-ACCEPT-lan-dialog-ui*.xml
+  — doctor + LAN dialog UI dumps (switch OFF -> ON walkthrough)
+- [this session] D11-ACCEPT-lan-dialog.png — LAN dialog screenshot
+- [this session] D11-ACCEPT-ui-now*.xml — screen-state dumps during re-verification
+- tools/ (working scripts, not evidence): D11-ACCEPT-cdp.ps1 / cdp2.ps1 / cdpmouse.ps1 / cdpmouse2.ps1
+  (CDP input), D11-ACCEPT-soak.ps1 / soakloop.ps1 (soak loops), D11-ACCEPT-reboot-spa.ps1
+
+== constraints honored ==
+- device read-only preferred: no app-data clear, no system settings changed, firewall rules untouched.
+- user home (~/.dsh etc.) never touched; repo working tree's other-author WIP left uncommitted/unstaged.

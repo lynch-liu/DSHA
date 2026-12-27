@@ -204,12 +204,17 @@ class EngineService : Service() {
                 val ctrlPipe = ParcelFileDescriptor.createPipe()
                 val ctrlRead = ctrlPipe[0].fileDescriptor
 
+                // D-11 ② 局域网访问：host/trustedHost 启动时读 LAN 设置——开关变化
+                // 需重启引擎生效（UI 文案明示；默认关 ⇒ 回环 + 无 --trusted-host）。
+                val lanHost = if (LanAccess.isEnabled(this@EngineService)) LanAccess.getHost(this@EngineService) else "127.0.0.1"
                 val rc = EngineNative.startEngine(
                     applicationInfo.nativeLibraryDir,
                     engineDir.absolutePath,
                     EngineInstaller.homeDir(filesDir).absolutePath,
                     engineFd,
                     ctrlPipe[1].fd,
+                    host = lanHost,
+                    trustedHost = if (LanAccess.isEnabled(this@EngineService)) lanHost else null,
                 )
                 bridgeRefs += bridgePair
                 ctrlPipeRefs += ctrlPipe

@@ -3,7 +3,7 @@
 > **实现态前置说明（2026-12-27，t88，lead）**：本文件正文仍是 t7 的 S-2/S-3/S-5 研究模板与空登记表，**不是当前 dev APK 的安装/冒烟手册**。当前可运行工程、t88 真机已验收范围（官方登录、九插件出厂预装、billion-context、市场内安装）和已知限制见 [`android/README.md`](../android/README.md)、[`ARCHITECTURE.md`](ARCHITECTURE.md) §7、[`PRD-DSH-WebUI-Android.md`](PRD-DSH-WebUI-Android.md) §0.1。下方「无壳 APK / 无设备执行」等句子是历史状态，不代表 t88；保活、OTA、Shizuku、全机型矩阵等仍未验收，不能因已有 dev APK 就填成本模板的 Go。复跑操作只针对仓库构建目录与设备应用私有/测试路径，禁止对宿主 `C:\Users\ishan\.dsh` 或用户主目录做脚本写入。
 
 > **文档状态：🧾 未执行模板 · 待 arm64 真机接入**（t7，docs3，2026-12-23，Asia/Shanghai）
-> **用户拍板追记（2026-12-23）**：**minSdk = Android 12（API 31）**；**D-3 = 引擎内嵌 APK**（用户原话：「安卓版本最低我想支持到安卓12，引擎我想包括在apk里。」）。本文件已按拍板更新接入门槛（§1 A4）、WebView 数据用途与 §5：minSdk 不再「待 S-1 数据」，按 **≥31** 执行；D-3 内嵌不改变任何设备侧运行判据，也不等于设备运行证据。全仓其他文档的同步以各自修订为准。
+> **用户拍板追记（2026-12-23，2026-12-27 D-11 更新）**：**minSdk = Android 14（API 34）**（D-11 取代 D-4 的安卓12/31；用户原话：「安卓版本最低我想支持到安卓12，引擎我想包括在apk里。」为 12-23 历史拍板，12-27 用户再拍板「最低支持还是改成安卓14，这样都支持后台屏」）；**D-3 = 引擎内嵌 APK**。本文件已按拍板更新接入门槛（§1 A4）、WebView 数据用途与 §5：minSdk 不再「待 S-1 数据」，按 **≥34** 执行；D-3 内嵌不改变任何设备侧运行判据，也不等于设备运行证据。全仓其他文档的同步以各自修订为准。
 > **适用**：第一台可接 adb 的 **arm64-v8a 安卓真机**。本文件只给接手顺序、可直接复制的命令、判据出处与**空的结果登记表**；**没有在真机上执行过任何一步，不预填任何 Go/No-Go，也不填任何未实测数值**。
 > **不是新手册**：执行口径仍以 `spike/S-2-bionic-engine.md`、`spike/S-3-host-disable-list.md`、`spike/evidence/S-1/README.md`、`spike/evidence/S-5/README.md` 为准，原始证据仍归档到 `spike/evidence/<S>/`。本文件只把设备侧动作按接手顺序串起来；三处口径偏差（`/api/hello`、运行时载体、S-5 保活）见 §2.0、§2.1、§4.0，均已如实标出，不另造用例。
 > **命令校验范围**：构建机 `C:\LOCAL\DSHA\repo` + `adb 1.0.41 (platform-tools 37.0.3)`；只读查询命令（`getprop` / `getenforce` / `dumpsys webviewupdate` / `dumpsys deviceidle` / `dumpsys activity processes` / `ps` / `pidof` / `netstat` / `sha256sum` 等）在现有 **x86_64 模拟器 emulator-5554（Android 15/API35）** 上核过语法与可用性；`nc -l -p 40123` 临时占用端口后已清理。校验回显只证明命令可用，**不是 arm64 真机结果，不得抄进结果登记表**。`adb push` 未在本卡实际推入设备（形式取自 `adb --help` 与 S-1 模板 §3.2），首次执行以真实回显为准。`run-as` 读取 fd 仅对 debuggable 构建可能可用，未在带壳设备上验证，已标「候选」。
@@ -109,7 +109,7 @@ $Out    = "$Repo\spike\evidence\S-2"   # 按阶段可改 S-3 / S-5；原始日�
 
 | 编号 | 检查项 | 合格判据（看到什么算合格） |
 |---|---|---|
-| A4 | API level | `ro.build.version.sdk` 为纯数字且 **≥ 31**（**用户 2026-12-23 拍板：minSdk = Android 12 = API 31**）。另记 `release`、`security_patch` 原值。API 31–36（Android 12–16）为当前目标矩阵区间；低于 31 不合格，不得作为 D-4 兼容样本计入。API >36（如 Android 17/API 37）原值另记、是否纳入矩阵由负责人确认，不预设通过。⚠️ 两个不同参数：T001 产物的 **NDK 目标 API 26** 是编译参数，**APK minSdk 31** 是应用安装门槛；API 26 编出的 `libnode.so` 在 API 31+ 向前兼容，**minSdk 抬高不需要重编 libnode，T001/T001-X64 产物与哈希基线不作废** |
+| A4 | API level | `ro.build.version.sdk` 为纯数字且 **≥ 34**（**用户 2026-12-27 拍板（D-11）：minSdk = Android 14 = API 34**，取代 12-23 的 31）。另记 `release`、`security_patch` 原值。API 34–36（Android 14–16）为当前目标矩阵区间；低于 34 不合格，不得作为 D-11 兼容样本计入。API >36（如 Android 17/API 37）原值另记、是否纳入矩阵由负责人确认，不预设通过。⚠️ 两个不同参数：T001 产物的 **NDK 目标 API 26** 是编译参数，**APK minSdk 34** 是应用安装门槛；API 26 编出的 `libnode.so` 在 API 34+ 向前兼容，**minSdk 抬高不需要重编 libnode，T001/T001-X64 产物与哈希基线不作废** |
 | A5 | 厂商 / ROM / 机型 | 原样记录 `manufacturer`、`brand`、`model`、`device`、`name`、`build.display.id`、`incremental` 与「设置 → 关于手机」上的 ROM 名/版本（截图或文字）。用于 §4 路由到 小米 / 华为 / OPPO / vivo / 三星 五行；五者之外（Pixel、荣耀 MagicOS 等）记「其他」，不硬套别厂开关，S-5 覆盖缺档如实登记 |
 
 ### 1.4 SELinux 与 WebView
@@ -122,7 +122,7 @@ $Out    = "$Repo\spike\evidence\S-2"   # 按阶段可改 S-3 / S-5；原始日�
 | 编号 | 检查项 | 合格判据（看到什么算合格） |
 |---|---|---|
 | A6 | SELinux | `getenforce` 回显合法状态并原样记录。零售默认应为 **`Enforcing`**；若为 `Permissive`/`Disabled`，标注「非零售默认 SELinux 状态」，后续结论只代表该设备状态 |
-| A7 | WebView | `dumpsys webviewupdate` 原样保存。应能看到 `Current WebView package (name, version): (<包名>, <版本>)`，且安装/启用状态为真（本机校验环境回显含 `Any WebView package installed: true` 与该包 `installed/enabled for all users`）。**记录包名 + versionName 原值**（例：版本形如 `124.0.6367.219`；本机模拟器回显仅作格式示例，不填入结果）。版本是否达到 PRD L544 的 WebView 内核 ≥120 目标，按 PRD 原文记「达/未达/待确认」；低版本按 PRD 走降级口径，不能据此改写已拍板的 minSdk 或自定门槛。原始输出喂 WebView/Chromium 兼容矩阵与降级策略（minSdk 已由用户定为 API 31，不再由版本数据决定） |
+| A7 | WebView | `dumpsys webviewupdate` 原样保存。应能看到 `Current WebView package (name, version): (<包名>, <版本>)`，且安装/启用状态为真（本机校验环境回显含 `Any WebView package installed: true` 与该包 `installed/enabled for all users`）。**记录包名 + versionName 原值**（例：版本形如 `124.0.6367.219`；本机模拟器回显仅作格式示例，不填入结果）。版本是否达到 PRD L544 的 WebView 内核 ≥120 目标，按 PRD 原文记「达/未达/待确认」；低版本按 PRD 走降级口径，不能据此改写已拍板的 minSdk 或自定门槛。原始输出喂 WebView/Chromium 兼容矩阵与降级策略（minSdk 已由用户 D-11 定为 API 34，不再由版本数据决定） |
 
 > **兼容核对提示（t16，仅方法不改变 A7 判据）**：要确认某个 CSS 特性时用 `CSS.supports('<一个完整条件>')`，并与注入 `@supports <同一条件>` 的计算样式结果对照、带正负控制；`CSS.supports('selector(:has(*))', '*')` 两参数写法是错误重载（124/149 均返回 false 的假阴性），`at-rule(@property)` 在 124 也假阴性；`@property`/`@layer` 应查规则解析与行为。工具、矩阵与边界见 [`spike/evidence/S-1/webview-matrix/README.md`](../spike/evidence/S-1/webview-matrix/README.md)；当前仅两个模拟器样本，不能由 API level 推 WebView 内核或写兼容达标。
 
@@ -175,7 +175,7 @@ $Out    = "$Repo\spike\evidence\S-2"   # 按阶段可改 S-3 / S-5；原始日�
 | 前置 | 期望/路径 | 截至本文件定稿的事实 | 缺失时如何登记 |
 |---|---|---|---|
 | 真机 | §1 合格 | 无 arm64 真机（R4，用户尚未答复设备来源） | 未执行待补测 |
-| `libnode.so` | `engine/prebuilts/arm64-v8a/libnode.so`，T001 产物 | ✅ 构建机磁盘在位（gitignore 不入仓）：138,701,472 B；T001 evidence sha256 `0cde2414d82e53822e93db7ed3f48f81797a4ae80d2039479294a786dd30519c`（t7 重新计算一致）。**仅构建机静态/链接期证据**。用户拍板 minSdk 31 后本产物仍有效：其 NDK 目标 API 26 与 APK minSdk 31 是两个参数，产物向前兼容、不需重编 | — |
+| `libnode.so` | `engine/prebuilts/arm64-v8a/libnode.so`，T001 产物 | ✅ 构建机磁盘在位（gitignore 不入仓）：138,701,472 B；T001 evidence sha256 `0cde2414d82e53822e93db7ed3f48f81797a4ae80d2039479294a786dd30519c`（t7 重新计算一致）。**仅构建机静态/链接期证据**。用户拍板 minSdk 34（D-11）后本产物仍有效：其 NDK 目标 API 26 与 APK minSdk 34 是两个参数，产物向前兼容、不需重编 | — |
 | `hello-addon.so` | T001 交付路径 `engine/tools/hello-addon/hello-addon.so`（**不在** `engine/prebuilts/` 下） | ✅ 构建机在位：7,056 B；sha256 `486ceda94beaa0b3d5c0ff853f106e2d251afeed134506006fe1f006edc9142a`（T001 evidence + t7 重算一致）。4 个 N-API 导入全部命中 libnode 导出表（`missing=0`）——**链接期对齐，不是运行期解析** | 若 T001 后续交付路径/哈希变化，以实际重算值为准并在登记表注明 |
 | 可执行运行时载体 | arm64 `node` 可执行文件/包装脚本，或内嵌 libnode 的调试壳 harness APK | ❌ 仓内未见：`engine/prebuilts/` 无 node 可执行文件；`android/` 只有占位 README；无 APK。**仅两件 `.so` 无法执行 hello-node/H1–H6** | 记「入口未就绪」；不得用构建机静态证据填运行结果 |
 | 壳 `:engine` | 前台服务起 `dsh --profile dsh-mobile`、上报随机端口、拼签名 URL、重启策略 | ❌ 未实现（`android/` 占位；T103/T107/T110/T111/T112 未开工） | S-2 步骤 2–6 记未执行待补测 |
@@ -495,7 +495,7 @@ $Out = "$Repo\spike\evidence\S-3"
   - `docs/PRD-DSH-WebUI-Android.md` **L340 FR-ENG-5**：「空闲（无会话/无面板/无后台插件活动）5 分钟后 `shutdown`；‘引擎常驻（后台保活）’开关可关闭空闲停止，配常驻通知」；验收目标「**常驻开启后 `dsh` 进程在 6h 后台不被杀（白名单机型实测）；关闭时 5min±30s 内停止**」。
   - 同文件 **L341 FR-ENG-6**：`RestartPolicy` 1/2/4s 退避、10min 内 3 次失败熔断；kill -9 `:engine` 自动重启且会话可继续（时序目标，非本次实测）。
   - 同文件 **L413 FR-PERM-4**：一键体检（精确闹钟/后台弹出界面/自启动/电池/无障碍等，每项带修复 Intent）；验收「**小米/vivo/OPPO/华为 各 1 台跑通**」。L574 R-9：保活引导 + 常驻通知 + 体检页 + 明确机型 FAQ（沿用 DSH-Android 文案与 `RomKeepAlive`）。
-  - 同文件 **L115**：后台自动化 24h 触发漏跑率 ≤2%（开启保活引导后）；**L544**（用户拍板前的 PRD 原文基线）：兼容 Android 10–16、arm64-v8a、主流 ROM（MIUI/HyperOS、ColorOS、OriginOS、MagicOS、One UI、Pixel），WebView ≥120；**L633**（同前原文）：M5 真机矩阵 Android 10/11/13/14/15/16 × Pixel/小米/vivo/OPPO/三星至少 8 台过 P0。⚠️ **用户 2026-12-23 已拍板 minSdk = Android 12（API 31）**，矩阵下限从 Android 12/API 31 起、旧 API 29/30（Android 10/11）不再纳入目标；PRD 原文由文档同步修订，本节引用不用于把下限写回 10。
+  - 同文件 **L115**：后台自动化 24h 触发漏跑率 ≤2%（开启保活引导后）；**L544**（用户拍板前的 PRD 原文基线）：兼容 Android 10–16、arm64-v8a、主流 ROM（MIUI/HyperOS、ColorOS、OriginOS、MagicOS、One UI、Pixel），WebView ≥120；**L633**（同前原文）：M5 真机矩阵 Android 10/11/13/14/15/16 × Pixel/小米/vivo/OPPO/三星至少 8 台过 P0。⚠️ **用户 2026-12-27 已拍板（D-11）minSdk = Android 14（API 34）**（取代 12-23 的安卓12/31），矩阵下限从 Android 14/API 34 起、旧 API ≤33（Android 13 及以下）不再纳入目标；PRD 原文由文档同步修订，本节引用不用于把下限写回旧档。
   - `docs/SECURITY.md` **没有** OEM 保活路径/开关名或 6h 阈值；它只给安全边界（回环、无 `@JavascriptInterface`、WebView 低内核提示、授权分层等），本清单不借它编造路径。
 - **本节的 Go/No-Go 阈值**：官方 S-5 权限模板 §5.3 的 Go/No-Go 只适用于 14 项权限，不套用于保活；保活专项在 S-2/S-3 手册无条款。PRD L340 给出「常驻开启 6h 后台不被杀（白名单机型实测）」与关闭「5min±30s 内停止」产品验收目标，是否直接作为本清单门限、置后台时长 N/样本量/机型数待负责人确认。**本文件不填写任何正式 Go/No-Go**。另外 FR-PERM-4 只点名 小米/vivo/OPPO/华为；三星在 PRD L544/L633 兼容/矩阵口径出现，五行均应登记，三星是否纳入某次 alpha 放行由负责人定。
 
@@ -666,7 +666,7 @@ $EngineProc = "${PKG}:engine"
 | kill -9 的时序/熔断是否量化验收 | PRD FR-ENG-6 L341 有产品目标；S-3 手册未列量化门限 | 负责人/用户确认是否采用 1/2/4s、10min/3 次作为 S-3 验收；本清单只记录实测 |
 | 端口占用、fd 泄漏、SIGPIPE、真实进程树 | S-2/S-3 手册无对应数值阈值/专项条款；本波任务书追加的必补取证 | 负责人/用户确认验收口径；执行人只回填原始观测，不编造阈值 |
 | S-5 保活时长 N、循环次数、样本量、正式 Go/No-Go | PRD FR-ENG-5 L340 / FR-ENG-6 L341 / FR-PERM-4 L413 有产品验收目标；S-5 手册是权限深链；无保活专项正式门限 | 负责人/用户确认；尤其是否以 L340 的 6h（常驻开）/5min±30s（关闭停）为门限、三星是否纳入首批放行。本文件不填数值、不判 Go |
-| **D-4 minSdk** | ✅ **已拍板（用户，2026-12-23）：minSdk = Android 12 / API 31**（原话「安卓版本最低我想支持到安卓12」）；本 runbook §1 A4 按 ≥31 判定 | 不再待定；WebView 版本原值仍采集，用于兼容矩阵/降级策略，不用于重开 minSdk |
+| **D-4 minSdk** | ✅ **已被 D-11 取代（用户，2026-12-27）：minSdk = Android 14 / API 34**（12-23 原拍板安卓12/31 作废；原话「安卓版本最低我想支持到安卓12」为历史记录）；本 runbook §1 A4 按 ≥34 判定 | 不再待定；WebView 版本原值仍采集，用于兼容矩阵/降级策略，不用于重开 minSdk |
 | **D-3 引擎交付** | ✅ **已拍板（用户，2026-12-23）：引擎内嵌 APK**（原话「引擎我想包括在apk里」）；不属于设备侧自检阈值，不改变本文件任何 Go/No-Go | 决策内容见 `docs/decisions/D-3-engine-delivery.md`；本清单只登记设备运行证据 |
 
 ### 5.1 证据纪律（t21 登记，2026-12-23）

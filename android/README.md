@@ -24,7 +24,7 @@
 
 | 路径 | 职责 |
 |---|---|
-| `AndroidManifest.xml` | D-4：minSdk 31 / targetSdk 36；`:engine` 前台服务（specialUse，T112）；回环明文仅 NSC 最小域 |
+| `AndroidManifest.xml` | D-4：minSdk 31 / targetSdk 36 → **D-11（2026-12-27）已取代：minSdk 34 / targetSdk 36**；`:engine` 前台服务（specialUse，T112）；回环明文仅 NSC 最小域 |
 | `res/xml/network_security_config.xml` | SECURITY.md 受控最小范围：仅 127.0.0.1/localhost 明文（引擎 webserver 随机端口） |
 | `jni/dshshell.c` | 进程内引擎宿主：dlopen libnode（先 RTLD_GLOBAL 预加载 libc++_shared）→ 守护线程 `node::Start(--expose-internals, --profile DSHA --host 127.0.0.1 --port 0 --no-open)`；控制 write 端 dup2 到 fd 2；socketpair 以 `DSH_BRIDGE_FD` 交给引擎 |
 | `src/.../EngineInstaller.kt` | T103 首启装载状态机（定稿 D2，t29 修订）：assets `engine/engine.zip` → staging（无逐文件 fsync，见 §设备实测）→ `.installed` 最后写 → 整树 rename → current 指针（tmp+rename）→ symlink（NOFOLLOW 判断）→ GC 留 current+previous |

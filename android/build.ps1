@@ -1,6 +1,6 @@
 # DSHA shell · no-Gradle 构建管线（dev 冒烟口径）。
 # 链：clang -> kotlinc -> d8 -> aapt2 link -> 手写 zip（lib/<abi>/ + assets/engine/）-> zipalign -> apksigner。
-# D-4：minSdk 31 / targetSdk 36；D-3 A：libnode 内嵌 lib/<abi>/，engine.zip 内嵌 assets/engine/。
+# D-11：minSdk 34 / targetSdk 36（取代 D-4 的 31）；D-3 A：libnode 内嵌 lib/<abi>/，engine.zip 内嵌 assets/engine/。
 # 用法：powershell -File build.ps1 [-Arm64Only] [-DualAbi] [-Out name.apk]
 param(
     [switch]$Arm64Only,
@@ -141,7 +141,7 @@ if (-not (Test-Path $KotlinStdlib)) { throw "missing input: $KotlinStdlib" }
 # d8 command line is too long with 31 classes -> @argfile
 $D8Args = Join-Path $Build 'd8-args.txt'
 Set-Content -Path $D8Args -Value ((Get-ChildItem $classes -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) + (Get-ChildItem $AidlClasses -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) + (Get-ChildItem $ShizukuAidlClasses -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) + (Get-ChildItem $ShizukuProviderClasses -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) + @($KotlinStdlib, $ShizukuJar)) -Encoding ascii
-& (Join-Path $BuildTools 'd8.bat') --release --min-api 31 --output $dexDir "@$D8Args"
+& (Join-Path $BuildTools 'd8.bat') --release --min-api 34 --output $dexDir "@$D8Args"
 if ($LASTEXITCODE -ne 0) { throw 'd8 failed' }
 Write-Host 'kotlin ok -> dex (with kotlin-stdlib)'
 
@@ -151,7 +151,7 @@ $baseApk = Join-Path $Build 'base.apk'
 $resZip = Join-Path $Build 'res.zip'
 & $aapt2 compile -o $resZip (Join-Path $root 'res\xml\network_security_config.xml') (Join-Path $root 'res\xml\accessibility_service_config.xml')
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 compile failed' }
-& $aapt2 link -o $baseApk -I $Platform --manifest (Join-Path $root 'AndroidManifest.xml') -R $resZip --min-sdk-version 31 --target-sdk-version 36
+& $aapt2 link -o $baseApk -I $Platform --manifest (Join-Path $root 'AndroidManifest.xml') -R $resZip --min-sdk-version 34 --target-sdk-version 36
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 link failed' }
 Write-Host 'aapt2 ok'
 

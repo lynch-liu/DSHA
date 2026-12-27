@@ -1,0 +1,8 @@
+﻿D-11 boot autostart verification (device d25353bb, OnePlus 7T Pro / LineageOS 24 / API37)
+
+STATE ON test: shared_prefs/dsh_boot.xml set to autostart=true via run-as, then adb reboot
+result: engine AUTO-STARTED after reboot (no manual app launch):
+12-28 00:39:22.628  3695  4290 I DSHSHELL: engine started: libnode=.../lib/arm64/libnode.so engineDir=/data/data/com.dsh.shell/files/engine-b2246456315c7dc3 dshHome=/data/user/0/com.dsh.shell/files/dsh-home bridgeFd=103 host=127.0.0.1 trusted=off
+12-28 00:39:33.133  3695  5547 I EngineService: engine listening http://127.0.0.1:39891 entryUrl=http://127.0.0.1:39891/?token=VGx_rQvbasjovRETWnhg7LNXcK2DG4F_b6F-SvcbYPA
+note: LAN switch currently OFF, so entryUrl is loopback-only; earlier ON-state reboot (LAN on) produced entryUrl=http://192.168.31.157:43055/?token=Wcv6a1IvmmTSmf7bJucwhbfsxHW-rdA1YmDaVLM8hBw
+prefs file saved as D11-ACCEPT-dsh_boot-on.xml

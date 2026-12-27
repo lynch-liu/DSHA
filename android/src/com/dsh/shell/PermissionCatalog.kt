@@ -29,8 +29,11 @@ import android.provider.Settings
  * 注：comms 的 dev 映射为 READ_CONTACTS（DSH-Android 通讯录/通话口径）；
  * termux 项为 Termux:API 集成（M2 承接），dev 构建无壳层强制项，
  * 状态 Idle，去授权跳应用详情页（人工确认受限设置口径）。
+ *
+ * D-11 新增第 15 项 boot_autostart（FR-PERM-7/FR-AUTO-1）：开机自启开关——
+ * 用户设置项（ToggleSwitch），不是系统权限；默认关闭，权限页显式开启。
  */
-enum class PermissionKind { RUNTIME, SETTINGS, ALWAYS_GRANTED }
+enum class PermissionKind { RUNTIME, SETTINGS, ALWAYS_GRANTED, TOGGLE }
 
 data class PermissionItem(
     val id: String,
@@ -164,6 +167,15 @@ object PermissionCatalog {
             kind = PermissionKind.SETTINGS,
             settingsAction = Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
             settingsData = Uri.parse("package:com.dsh.shell"),
+            checkable = true,
+        ),
+        // D-11 / FR-PERM-7 / FR-AUTO-1：开机自启开关（用户设置项，非系统权限）。
+        // 默认关闭；权限页以 Switch 渲染，状态直读 BootAccess。
+        PermissionItem(
+            id = "boot_autostart",
+            title = "开机自启",
+            purpose = "开机后自动启动引擎（前台服务常驻）；默认关闭，开启后重启手机即自动拉起",
+            kind = PermissionKind.TOGGLE,
             checkable = true,
         ),
     )

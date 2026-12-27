@@ -69,3 +69,12 @@
 - insert:
     - id: auto-approval
       name: '@dsh-android/plugin-auto-approval'
+
+# t3: restore the official DeepSeek default model (t73 fake-llm route removed).
+# Real catalog ids from dsh-llm-deepseek DEFAULT_MODELS: deepseek-flash /
+# deepseek-v4-pro; provider route id is "deepseek-official" (dsh-llm-deepseek-api-key).
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: deepseek-official
+    model: deepseek-flash

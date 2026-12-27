@@ -124,7 +124,7 @@ ABI 产物。`build-libnode.sh` 已 ABI 参数化，arm64 默认行为不变（�
 | configure 差异 | — | 额外 `--cross-compiling`（x86_64 Android 与 Windows x64 主机同名
   CPU，不加会被 configure 误判为本地编译） |
 | addon ELF machine | `AArch64` | `Advanced Micro Devices X86-64` |
-| NDK 目标 API | `ENGINE_NDK_API=26`（不变） | 同左；APK 层 `APK_MIN_SDK=31` 是清单约束，
+| NDK 目标 API | `ENGINE_NDK_API=26`（不变） | 同左；APK 层 `APK_MIN_SDK=34` 是清单约束，
   与 native API 分离，绝不因 minSdk 抬高 NDK API |
 
 ### 发布口径（U-1，用户已拍板）
@@ -175,7 +175,7 @@ arm64 基线回归（同镜像 ndk_translation 链路）复跑全绿：`hello()=
   是未定义的 `R_AARCH64_JUMP_SLOT`，设备加载必须外挂 `liblogshim.so`。
   `libnode_exec.py` 的 `do_shlink` 现在默认追加 `-llog`（`LIBNODE_LINK_LOG=0`
   可复现旧链接做 CI 对照），链接后 `DT_NEEDED` 含 `liblog.so`，设备侧无需
-  shim。**NDK 目标 API 保持 26**（`ANDROID_API` 与打包层 `APK_MIN_SDK=31`
+  shim。**NDK 目标 API 保持 26**（`ANDROID_API` 与打包层 `APK_MIN_SDK=34`（D-11）
   依旧分离）。
 - **新哈希走新目录**：重编产物不再等于 T001 原验收哈希 `0cde2414…30519c`。
   基线三件套已移入 `prebuilts/arm64-v8a/baseline/`（`libnode.so.baseline-0cde2414`

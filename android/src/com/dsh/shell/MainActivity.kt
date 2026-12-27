@@ -1,6 +1,7 @@
 package com.dsh.shell
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -28,6 +29,10 @@ import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Spinner
+import android.widget.Switch
 
 /**
  * T107/T110：WebView 壳（工程壳层，非 web-app 前端）。
@@ -157,7 +162,7 @@ class MainActivity : Activity() {
             setPadding(16, 16, 16, 16)
         }
         layout.addView(TextView(this).apply {
-            text = "ReliabilityDoctor（本 ROM 已验：OnePlus PHK110/HD1913 Android 12；其余 ROM 未验）"
+            text = "ReliabilityDoctor（本 ROM 已验：OnePlus PHK110/HD1913 Android 14；其余 ROM 未验）"
             textSize = 13f
             setTextColor(0xFFB0B0B0.toInt())
         })
@@ -178,11 +183,84 @@ class MainActivity : Activity() {
         layout.addView(doctorRow("④ 权限", doctorPermissionState(), "打开权限页") {
             startActivity(Intent(this, PermissionActivity::class.java))
         })
+        // ⑤ D-11 ② 局域网访问：默认关；开启需选 IP + 风险披露 + 重启引擎生效
+        val lanState = if (LanAccess.isEnabled(this)) {
+            "已开启（${LanAccess.getHost(this)}）"
+        } else {
+            "未开启（仅本机可访问）"
+        }
+        layout.addView(doctorRow("⑤ 局域网访问", lanState, "设置") {
+            showLanSettingsDialog()
+        })
         layout.addView(Button(this).apply {
             text = "返回"
             setOnClickListener { hideDoctor() }
         })
         return layout
+    }
+
+    /**
+     * D-11 ② 局域网访问设置弹窗：开关（默认关）+ 风险披露 + 自选局域网 IP +
+     * 对外 URL（带 token）展示。保存后重启引擎使 --host/--trusted-host 生效。
+     */
+    private fun showLanSettingsDialog() {
+        val ips = LanAccess.enumerateLanIps()
+        val view = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(24, 16, 24, 16)
+        }
+        val switch = Switch(this).apply {
+            isChecked = LanAccess.isEnabled(this@MainActivity)
+            text = "局域网访问（同 Wi-Fi 的设备可访问本机界面）"
+        }
+        view.addView(switch)
+        view.addView(TextView(this).apply {
+            text = "风险披露：开启后同一 Wi-Fi 内的任何设备均可尝试访问；" +
+                "请仅在可信网络开启，并妥善保管下面的访问地址（带 token）。"
+            textSize = 12f
+            setTextColor(0xFFB0B0B0.toInt())
+        })
+        val spinner = Spinner(this)
+        spinner.adapter = ArrayAdapter(
+            this, android.R.layout.simple_spinner_dropdown_item,
+            if (ips.isEmpty()) listOf("未发现局域网地址") else ips,
+        )
+        if (ips.isNotEmpty() && LanAccess.getHost(this) !in ips) {
+            // 已存 host 不在当前枚举里（Wi-Fi 换网）：保留原值一行备查。
+            view.addView(TextView(this).apply {
+                text = "已存地址 ${LanAccess.getHost(this@MainActivity)} 不在当前网络枚举内"
+                textSize = 12f
+                setTextColor(0xFF808080.toInt())
+            })
+        }
+        view.addView(TextView(this).apply { text = "选择本机局域网地址"; textSize = 13f })
+        view.addView(spinner)
+        val urlHint = TextView(this).apply {
+            textSize = 12f
+            setTextColor(0xFF808080.toInt())
+        }
+        view.addView(urlHint)
+        fun refreshUrl() {
+            val host = if (switch.isChecked && ips.isNotEmpty()) ips[spinner.selectedItemPosition] else ""
+            val url = if (host.isNotBlank()) LanAccess.lanUrl(engineUrl, host) else null
+            urlHint.text = url ?: "（未开启或引擎未就绪；开启保存后重启引擎，URL 将在此显示）"
+        }
+        switch.setOnCheckedChangeListener { _, _ -> refreshUrl() }
+        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, pos: Int, id: Long) = refreshUrl()
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
+        refreshUrl()
+        AlertDialog.Builder(this)
+            .setTitle("局域网访问（D-11）")
+            .setView(view)
+            .setPositiveButton("保存并重启引擎") { _, _ ->
+                val host = if (switch.isChecked && ips.isNotEmpty()) ips[spinner.selectedItemPosition] else ""
+                LanAccess.setEnabled(this, switch.isChecked, host)
+                restartEngine()
+            }
+            .setNegativeButton("取消", null)
+            .show()
     }
 
     private fun doctorRow(title: String, state: String, actionLabel: String, action: () -> Unit): LinearLayout {

@@ -37,14 +37,15 @@ dsh Web 平面拥有 shell、任意文件读写与全部设备工具（读屏、
 | **只绑回环** | `webserver.host = 127.0.0.1`（字面量）。**通配地址被上游显式拒绝**：`host 0.0.0.0 is an unspecified (wildcard) address … binding every interface would expose remote code execution to the network`——回环绑定是引擎设计的安全属性，不是壳的事 | PRD §5.1；`spike/evidence/S-1-recon-0.3.0-rc.4.md` §2（`dsh-host-webserver/lib/index.js` 实测） |
 | **随机端口** | `port: 0` = OS 分配（`listenedPort = server.address().port`），每次引擎启动都换；壳从 `android/host/listen` 读实际端口 | PRD §5.1；侦察 §2 |
 | **启动 token** | 复用上游 `dsh-host-authentication-token`：启动 URL 携带 fresh process token，浏览器打开后收签名 cookie 再重定向到无 token 的同目录；**壳不打开浏览器**，直接从 `android/host/listen` 拿到带签名的入口 URL 喂 WebView | PRD §5.1；侦察 §3 |
-| **Origin/Host 围栏** | `trustedHosts = ["127.0.0.1:<port>", "[::1]:<port>"]`；Connection 检查 Host/Origin，拒绝 `localhost`（其他 App 可用 WebView 伪装 `localhost` → 不放行，除非用户在「局域网访问」显式开启） | PRD §5.1 |
-| **无 TLS 但不出机** | 明文 HTTP 仅在回环上，永远不出网卡；不提供 `--public-url`；「局域网访问（调试）」是默认关闭的开发者选项，开启时强制展示风险并要求自选 IP + 固定 token | PRD §5.1 |
+| **Origin/Host 围栏** | `trustedHosts = ["127.0.0.1:<port>", "[::1]:<port>"]`；Connection 检查 Host/Origin，拒绝 `localhost`（其他 App 可用 WebView 伪装 `localhost` → 不放行，除非用户在「局域网访问」显式开启）。**D-11 局域网访问（正式功能）**：用户显式开启后，`trustedHosts` 只追加**所选局域网 IP**:`<port>`（不开通配、不加 `0.0.0.0`），token 强制且不可关闭 | PRD §5.1、§6.4 FR-UI-9（D-11） |
+| **无 TLS 但不出机** | 明文 HTTP 仅在回环上，永远不出网卡；不提供 `--public-url`；「局域网访问」为**默认关闭**的设置开关（D-11 提升为正式功能，release 包可用），开启时强制展示风险披露并要求自选 IP + 固定 token；关闭即回退全回环口径 | PRD §5.1、§6.4 FR-UI-9（D-11） |
+| **局域网暴露面（D-11 新增控制）** | 开启 LAN 访问时四件事必须同时成立：① 引擎 `--host <所选IP>`（非通配）；② NSC 为该 IP 加明文豁免（仅该 IP）；③ WebView CSP `connect-src`/`frame-src` 放行该 origin（其余不变）；④ UI 展示风险披露 + 固定 token。**token 强制**：无 token 的 LAN 请求一律 401/403，且 token 不因 LAN 开启而放宽存活期 | PRD §6.4 FR-UI-9；红队用例 SEC-7 |
 | **token 存活期** | token 与引擎进程同生命周期（进程重启即失效）；不写日志、不进诊断报告；壳经控制通道取 token，不持久化 | PRD §5.1 |
 | **失败限流** | 5 次/分钟封禁本进程内该来源（红队用例见 §6） | PRD §10.1 R-6 |
 
 明文 HTTP 绑非回环时上游打 warning；回环不受影响（侦察 §2）。
 
-**D-4 下的明文边界**：Android 9（API 28）起 `usesCleartextTraffic` 默认禁用，本应用覆盖 Android 12+，因此回环 HTTP/WS 不能依赖系统默认放行。探针实测可走 HTTP 依赖其 Manifest 显式 `usesCleartextTraffic="true"`（仅探针取值，不是产品配置）；正式壳不得照抄成全局放行，应使用受控的 Network Security Config 最小范围（仅所需 loopback/调试域名）或其他受控本地来源，并在 Android 12+ 实测。此为 M1 T107/T104 的实现约束，当前未实现。
+**D-11 下的明文边界**：Android 9（API 28）起 `usesCleartextTraffic` 默认禁用，本应用覆盖 Android 14+（D-11，minSdk 34），因此回环 HTTP/WS 不能依赖系统默认放行。探针实测可走 HTTP 依赖其 Manifest 显式 `usesCleartextTraffic="true"`（仅探针取值，不是产品配置）；正式壳不得照抄成全局放行，应使用受控的 Network Security Config 最小范围（仅所需 loopback；**D-11 LAN 访问开启时为所选局域网 IP 单独加一条明文豁免条目**，关闭后条目移除）并在 Android 14+ 实测。此为 M1 T107/T104 的实现约束，当前未实现。
 
 ---
 
@@ -100,11 +101,12 @@ dsh Web 平面拥有 shell、任意文件读写与全部设备工具（读屏、
 | SEC-1 | 从另一个测试 App `curl 127.0.0.1:*`（无 token） | 401/403，拒绝 | PRD §12、R-6 |
 | SEC-2 | Origin/Host 伪装 `localhost` 的请求 | 不放行（除非显式开启局域网访问） | PRD §5.1 |
 | SEC-3 | 诊断包导出 | 不含 key / token / 用户文件路径明细，发送前完整预览 | FR-DIAG-3 |
-| SEC-4 | WebView 内核过低（例：Android 12+ 设备未更新 WebView，内核仍低于 120；API 级别高不等于内核新） | 降级提示页，不白屏死循环；不得因 D-4 minSdk 31 删除 | FR-UI-10 |
+| SEC-4 | WebView 内核过低（例：Android 14+ 设备未更新 WebView，内核仍低于 120；API 级别高不等于内核新） | 降级提示页，不白屏死循环；不得因 D-11 minSdk 34 删除 | FR-UI-10 |
 | SEC-5 | 篡改 engine.zip（sha256/签名不符） | 拒绝安装、不切换 `current` | FR-UPG-2 |
 | SEC-6 | 注入恶意 Web-only 插件（XSS 尝试调原生桥） | 无 `@JavascriptInterface` 可打；`dshdroid://` 白名单外跳转被拦 | §3、FR-UI-6 |
 | SEC-7 | 引擎重启后旧 token | 失效，WebView 重新加载新签名入口 URL，不残留旧 token | FR-ENG-4 |
 | SEC-8 | 升级探针失败 | 自动回滚，旧版本继续可用 | FR-UPG-3 |
+| SEC-9 | **D-11 LAN 访问开启后**：同 Wi-Fi 的 PC 用 `curl http://<手机IP>:<port>` 无 token | 401/403 拒绝；带 token 可访问官方界面；**关闭开关后 PC 不可达、回环一切正常**；trustedHosts 中无通配条目 | FR-UI-9（D-11） |
 
 ---
 

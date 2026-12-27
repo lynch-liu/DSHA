@@ -506,7 +506,7 @@ function Invoke-Preflight {
   if (-not ($abilistArr -contains 'arm64-v8a')) { $reasons += "ro.product.cpu.abilist='$abilist' lacks arm64-v8a" }
   if ($unameVal -ne 'aarch64') { $reasons += "uname -m='$unameVal' (requires aarch64)" }
   if ($emuSignals.Count -gt 0) { $reasons += ('emulator signal(s): ' + ($emuSignals -join '; ')) }
-  if (-not $sdkNum -or $sdk -lt 31) { $reasons += "API level '$sdkText' is not numeric >= 31" }
+  if (-not $sdkNum -or $sdk -lt 34) { $reasons += "API level '$sdkText' is not numeric >= 34" }
   $warnings = @()
   if ($sdkNum -and $sdk -gt 36) { $warnings += "API $sdk is above the declared targetSdk 36; record it separately, do not silently map to API 36." }
   if ($wvVersion -eq '') { $warnings += 'Current WebView package/version was not parsed from dumpsys webviewupdate; inspect raw 06-dumpsys-webviewupdate.txt.' }

@@ -24,11 +24,11 @@ built by `android/build.ps1`). Ported from DSH-Android (Apache-2.0, github.com/j
 | FR-SHK-4 | DeviceShell unified entry (Shizuku first, else ADB, via= label, binder-only caps flagged) | implemented: DeviceShell.channel() picks Shizuku (ready) else ADB else null; ShellResult.via = "Shizuku"/"ADB"; ShellUserService binder + IShellService.aidl; CapabilityTools.adb_shell emits via=; binder-only capabilities (screen capture etc.) flagged in hub descriptors |
 | FR-SHK-5 | Shizuku-required calls show Shizuku card when not ready | implemented: adb_shell catches ShellUnavailableException → Outcome.err("shizuku_not_ready", DeviceShell.reason(), display) — same card path as permission_missing; shizuku_status/shizuku_install/adb_pair tools for the card's actions |
 
-## API31-33 degradation
+## API31-33 degradation（~~minSdk stays 31~~ → D-11 后 minSdk=34，API<34 分支实际不可达，门控保留为防御性代码）
 
-minSdk stays 31; all gating is runtime: ShellAccess.classify maps old server (<11) to
+~~minSdk stays 31~~ → D-11 后 minSdk=34; all gating is runtime: ShellAccess.classify maps old server (<11) to
 Unsupported, manager absent to NotInstalled; LocalAdb maps missing mDNS records to
-WirelessDebuggingOff with a user hint. No feature raises minSdk.
+WirelessDebuggingOff with a user hint. No feature raises minSdk (~~minSdk=31, D-4~~ → **D-11（2026-12-27）后 minSdk=34**).
 
 ## JVM self-check
 

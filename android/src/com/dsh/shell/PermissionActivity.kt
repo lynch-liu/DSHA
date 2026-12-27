@@ -17,8 +17,9 @@ import android.util.Log
 /**
  * T109 权限页（PRD §6.5 FR-PERM-1/2/3，dev 冒烟口径，代码构建视图）。
  *
- * 数据源 = PermissionCatalog.all（14 项）。每项：标题 + 用途说明 + 状态点
- * （已授予=绿 Done / 未授予=Idle）+ 右侧按钮（去授权 / 已授权 / 打开系统设置）。
+ * 数据源 = PermissionCatalog.all（15 项，D-11 起含开机自启开关）。每项：标题 + 用途说明 + 状态点
+ * （已授予=绿 Done / 未授予=Idle）+ 右侧按钮（去授权 / 已授权 / 打开系统设置）；
+ * 开机自启项右侧为 Switch（BootAccess 直读直写，FR-PERM-7）。
  *
  * FR-PERM-2：onResume 重算全部状态（resumeTick），从系统页返回即时刷新；
  * 挂起授权返回后自动继续（auto-continue 口径：返回即重查并记日志）。
@@ -50,7 +51,8 @@ class PermissionActivity : Activity() {
     private data class RowViews(
         val dot: TextView,
         val statusText: TextView,
-        val button: Button,
+        val button: Button?,
+        val toggle: android.widget.Switch?,
         val item: PermissionItem,
     )
 
@@ -106,6 +108,17 @@ class PermissionActivity : Activity() {
             textSize = 12f
             setPadding(0, 0, 12, 0)
         }
+        // FR-PERM-7（D-11）：开机自启项渲染为开关（用户设置项），不是授权按钮。
+        val toggle: android.widget.Switch? = if (item.kind == PermissionKind.TOGGLE) {
+            android.widget.Switch(this).apply {
+                textSize = 13f
+                setOnCheckedChangeListener { _, checked ->
+                    BootAccess.setEnabled(this@PermissionActivity, checked)
+                    Log.i(TAG, "toggle ${item.id} -> ${if (checked) "on" else "off"}")
+                    renderRow(item, statusOf(item))
+                }
+            }
+        } else null
         val button = Button(this).apply {
             textSize = 13f
             setOnClickListener { onAuthorizeClicked(item) }
@@ -113,8 +126,8 @@ class PermissionActivity : Activity() {
         row.addView(textCol)
         row.addView(dot)
         row.addView(statusText)
-        row.addView(button)
-        rows[item.id] = RowViews(dot, statusText, button, item)
+        if (toggle != null) row.addView(toggle) else row.addView(button)
+        rows[item.id] = RowViews(dot, statusText, if (item.kind == PermissionKind.TOGGLE) null else button, toggle, item)
         return row
     }
 
@@ -176,6 +189,9 @@ class PermissionActivity : Activity() {
     private fun statusOf(item: PermissionItem): String {
         return when (item.kind) {
             PermissionKind.ALWAYS_GRANTED -> "granted"
+            // FR-PERM-7（D-11）：开机自启 = 用户设置项，状态直读 BootAccess（默认关）。
+            PermissionKind.TOGGLE ->
+                if (BootAccess.isEnabled(this)) "granted" else "idle"
             PermissionKind.RUNTIME -> {
                 val granted = item.runtimePermissions.all {
                     checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED
@@ -208,12 +224,18 @@ class PermissionActivity : Activity() {
         v.dot.text = if (granted) "Done" else "Idle"
         v.dot.setTextColor(if (granted) 0xFF138A4A.toInt() else 0xFFB0B0B0.toInt())
         v.statusText.text = if (granted) "已授予" else "未授予"
-        v.button.text = when {
+        // FR-PERM-7（D-11）：开关项不渲染按钮文案，直接同步 Switch 状态。
+        v.toggle?.let {
+            it.isEnabled = true
+            it.isChecked = granted
+            return
+        }
+        v.button?.text = when {
             granted -> "已授权"
             permanentlyDenied.contains(item.id) -> "打开系统设置"
             else -> "去授权"
         }
-        v.button.isEnabled = !granted
+        v.button?.isEnabled = !granted
     }
 
     private fun onAuthorizeClicked(item: PermissionItem) {
@@ -221,6 +243,8 @@ class PermissionActivity : Activity() {
             PermissionKind.RUNTIME -> requestRuntime(item)
             PermissionKind.SETTINGS -> openSettingsPage(item)
             PermissionKind.ALWAYS_GRANTED -> Log.i(TAG, "request ${item.id} -> always granted (install-time)")
+            // FR-PERM-7（D-11）：开关项由 Switch 自己的监听器处理，这里不响应。
+            PermissionKind.TOGGLE -> Log.i(TAG, "request ${item.id} -> toggle (handled by switch)")
         }
     }
 

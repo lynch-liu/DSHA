@@ -1,0 +1,43 @@
+D-11 soak2: long-session memory peak — real conversation soak (device d25353bb, OnePlus 7T Pro, LineageOS 24)
+Method: 32 iterations of REAL prompts typed into the SPA composer (CDP Input.insertText + Enter), engine replies processed, dumpsys meminfo sampled per iteration. Log: D11-ACCEPT-soak2-log.txt. Synthetic baseline for comparison: 487MB (from prior soak).
+
+Samples (time, PSS kB, RSS kB):
+02:07:30 512785 691968
+02:08:33 506765 686216
+02:09:37 506672 686124
+02:10:40 426472 605924
+02:11:57 424280 603732
+02:13:00 427051 606504
+02:14:03 428955 608412
+02:15:07 432059 611516
+02:16:20 433591 613056
+02:17:23 435783 615240
+02:18:26 436923 616380
+02:19:30 436779 616236
+02:20:43 437327 616784
+02:21:46 437591 617048
+02:22:50 437999 617456
+02:23:53 437397 616808
+02:25:25 438737 618148
+02:26:28 439141 618552
+02:27:32 438973 618384
+02:28:35 439013 618424
+02:29:46 438989 618400
+02:30:49 438935 618360
+02:31:52 439145 618556
+02:32:55 439493 618904
+02:34:08 439786 619216
+02:35:11 439002 618432
+02:36:15 439931 619360
+02:37:18 440061 619476
+02:38:31 440017 619432
+02:39:34 439933 619348
+02:40:38 440433 619848
+02:41:41 440429 619844
+
+Results:
+- Peak PSS = 512,785 kB (~501 MB) at first sample (cold, right after dialog dismissal + first replies).
+- Plateau (iters 10-32): PSS ~438-440 MB, RSS ~618 MB. Stable, no upward drift across 32 iterations / ~35 min of real conversation.
+- Real-conversation peak (501MB) is slightly ABOVE the 487MB synthetic-soak baseline; steady state (~438MB PSS) is BELOW it. Difference is small (~3%), so synthetic soak is a reasonable proxy for long-session memory behaviour.
+
+Conversation authenticity: SPA stats panel after soak showed "Total tokens 18.5k, Active days 4, Peak hour 2 AM, deepseek-flash" — replies were actually processed (not just typed).

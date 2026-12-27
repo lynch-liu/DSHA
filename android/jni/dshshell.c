@@ -36,6 +36,8 @@ static node_start_fn g_nodeStart = NULL;
 static char g_dshHome[1024];
 static char g_engineDir[1024];
 static char g_nativeLibDir[1024];
+static char g_dshHost[64] = "127.0.0.1";        // D-11 LAN: 回环默认，LAN 开启时改为所选 IP
+static const char *g_dshTrustedHost = NULL;     // D-11 LAN: 非 NULL 时追加 --trusted-host
 
 // Third-party plugins derive their writable home and temporary directories
 // from these variables. Apply them before libnode loads, and again on the
@@ -83,9 +85,14 @@ static void *engine_thread(void *arg) {
     // 指向 app 私有目录并预建。
     configure_plugin_runtime_env(g_nativeLibDir, g_dshHome);
 
-
-    char argvBuf[10][1024];
-    char *argv[10];
+    // argv 布局（10 或 12 项）：dsh --expose-internals <script> --profile dsh-mobile
+    // --host <host> --port 0 --no-open [--trusted-host <host>]
+    // D-11 局域网访问：host 由壳传入（"127.0.0.1" 或所选局域网 IP）；
+    // LAN 开启时追加 --trusted-host <host>（host-only 形式；若 dsh 要求 host:port
+    // 则真机验收时调整——当前先按 host-only 实现）。
+    char argvBuf[12][1024];
+    char *argv[12];
+    int argc = 10;
     snprintf(argvBuf[0], sizeof(argvBuf[0]), "dsh");
     // t29 根因：--expose-internals 必须在脚本路径之前——Node 只解析脚本前的选项为
     // 自身 flag（进 process.execArgv）；放脚本后会被当脚本参数，dsh-app-boot 的
@@ -98,35 +105,47 @@ static void *engine_thread(void *arg) {
     snprintf(argvBuf[3], sizeof(argvBuf[3]), "--profile");
     snprintf(argvBuf[4], sizeof(argvBuf[4]), "dsh-mobile");
     snprintf(argvBuf[5], sizeof(argvBuf[5]), "--host");
-    snprintf(argvBuf[6], sizeof(argvBuf[6]), "127.0.0.1");
+    snprintf(argvBuf[6], sizeof(argvBuf[6]), "%s", g_dshHost);
     snprintf(argvBuf[7], sizeof(argvBuf[7]), "--port");
     snprintf(argvBuf[8], sizeof(argvBuf[8]), "0");
     snprintf(argvBuf[9], sizeof(argvBuf[9]), "--no-open");
-    for (int i = 0; i < 10; i++) argv[i] = argvBuf[i];
+    if (g_dshTrustedHost != NULL) {
+        snprintf(argvBuf[10], sizeof(argvBuf[10]), "--trusted-host");
+        snprintf(argvBuf[11], sizeof(argvBuf[11]), "%s", g_dshTrustedHost);
+        argc = 12;
+    }
+    for (int i = 0; i < argc; i++) argv[i] = argvBuf[i];
 
     // node::Start never returns while the engine lives (SDK stdin owns the loop).
-    int rc = g_nodeStart(10, argv);
+    int rc = g_nodeStart(argc, argv);
     LOGE("node::Start returned rc=%d (engine exited)", rc);
     return NULL;
 }
 
 // Java_com_dsh_shell_EngineNative_startEngine(JNIEnv *env, jclass clazz,
 //     jstring nativeLibDirJ, jstring engineDirJ, jstring dshHomeJ,
-//     jint bridgeFd, jint ctrlWriteFd)
+//     jint bridgeFd, jint ctrlWriteFd, jstring hostJ, jstring trustedHostJ)
 //
 // bridgeFd/ctrlWriteFd are already-created fds owned by the caller (Kotlin side):
 // the socketpair ends and the pipe write end. Both stay open here; the thread
 // inherits them. engineDir/dshHome are copied into process-lifetime statics
 // before the detached thread starts (GetStringUTFChars buffers die with the call).
+// host = webserver bind address ("127.0.0.1" or a chosen LAN IP, D-11);
+// trustedHost = non-null only when LAN access is on (appended as --trusted-host).
 // Returns 0 on success, -1 with a logcat reason on failure.
 JNIEXPORT jint JNICALL
 Java_com_dsh_shell_EngineNative_startEngine(JNIEnv *env, jclass clazz,
                                             jstring nativeLibDirJ, jstring engineDirJ,
                                             jstring dshHomeJ,
-                                            jint bridgeFd, jint ctrlWriteFd) {
+                                            jint bridgeFd, jint ctrlWriteFd,
+                                            jstring hostJ, jstring trustedHostJ) {
     const char *nativeLibDir = (*env)->GetStringUTFChars(env, nativeLibDirJ, NULL);
     const char *engineDir = (*env)->GetStringUTFChars(env, engineDirJ, NULL);
     const char *dshHome = (*env)->GetStringUTFChars(env, dshHomeJ, NULL);
+    const char *host = (hostJ != NULL)
+        ? (*env)->GetStringUTFChars(env, hostJ, NULL) : g_dshHost;
+    const char *trustedHost = (trustedHostJ != NULL)
+        ? (*env)->GetStringUTFChars(env, trustedHostJ, NULL) : NULL;
 
     char libnodePath[1024], libcxxPath[1024];
     snprintf(libnodePath, sizeof(libnodePath), "%s/libnode.so", nativeLibDir);
@@ -147,6 +166,8 @@ Java_com_dsh_shell_EngineNative_startEngine(JNIEnv *env, jclass clazz,
     snprintf(g_engineDir, sizeof(g_engineDir), "%s", engineDir);
     snprintf(g_dshHome, sizeof(g_dshHome), "%s", dshHome);
     snprintf(g_nativeLibDir, sizeof(g_nativeLibDir), "%s", nativeLibDir);
+    if (host != NULL) snprintf(g_dshHost, sizeof(g_dshHost), "%s", host);
+    if (trustedHost != NULL) g_dshTrustedHost = trustedHost;   // 指向 GetStringUTFChars 缓冲（线程启动前有效）
     // 控制 write 端同步 dup2 到 fd 2/1（线程启动前完成，Java 侧无需保留引用）。
     // 注意：fd 由 Kotlin 的 ParcelFileDescriptor 拥有——native 侧绝不 close()
     // （fdsan 会 abort：attempted to close fd owned by ParcelFileDescriptor）。
@@ -164,15 +185,21 @@ Java_com_dsh_shell_EngineNative_startEngine(JNIEnv *env, jclass clazz,
     }
     pthread_attr_destroy(&attr);
 
-    LOGI("engine started: libnode=%s engineDir=%s dshHome=%s bridgeFd=%d", libnodePath, engineDir, dshHome, bridgeFd);
+    LOGI("engine started: libnode=%s engineDir=%s dshHome=%s bridgeFd=%d host=%s trusted=%s",
+         libnodePath, engineDir, dshHome, bridgeFd,
+         (hostJ != NULL ? host : "n/a"), (trustedHostJ != NULL ? trustedHost : "off"));
     (*env)->ReleaseStringUTFChars(env, nativeLibDirJ, nativeLibDir);
     (*env)->ReleaseStringUTFChars(env, engineDirJ, engineDir);
     (*env)->ReleaseStringUTFChars(env, dshHomeJ, dshHome);
+    if (hostJ != NULL) (*env)->ReleaseStringUTFChars(env, hostJ, host);
+    if (trustedHostJ != NULL) (*env)->ReleaseStringUTFChars(env, trustedHostJ, trustedHost);
     return 0;
 
 fail:
     (*env)->ReleaseStringUTFChars(env, nativeLibDirJ, nativeLibDir);
     (*env)->ReleaseStringUTFChars(env, engineDirJ, engineDir);
     (*env)->ReleaseStringUTFChars(env, dshHomeJ, dshHome);
+    if (hostJ != NULL) (*env)->ReleaseStringUTFChars(env, hostJ, host);
+    if (trustedHostJ != NULL) (*env)->ReleaseStringUTFChars(env, trustedHostJ, trustedHost);
     return -1;
 }

@@ -1,4 +1,4 @@
-﻿# DSHA shell · no-Gradle 构建管线（dev 冒烟口径）。
+# DSHA shell · no-Gradle 构建管线（dev 冒烟口径）。
 # 链：clang -> kotlinc -> d8 -> aapt2 link -> 手写 zip（lib/<abi>/ + assets/engine/）-> zipalign -> apksigner。
 # D-4：minSdk 31 / targetSdk 36；D-3 A：libnode 内嵌 lib/<abi>/，engine.zip 内嵌 assets/engine/。
 # 用法：powershell -File build.ps1 [-Arm64Only] [-DualAbi] [-Out name.apk]
@@ -73,7 +73,7 @@ New-Item -ItemType Directory -Force -Path $dexDir | Out-Null
 # kotlin-stdlib 必须进 dex：d8 不自动打包，缺失会在 EngineInstaller 抛 NoClassDefFoundError: Intrinsics
 $KotlinStdlib = 'C:\Users\ishan\tools\kotlinc\kotlinc\lib\kotlin-stdlib.jar'
 if (-not (Test-Path $KotlinStdlib)) { throw "missing input: $KotlinStdlib" }
-& (Join-Path $BuildTools 'd8.bat') --release --min-api 31 --output $dexDir (Get-ChildItem $classes -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) $KotlinStdlib
+& (Join-Path $BuildTools 'd8.bat') --release --min-api 34 --output $dexDir (Get-ChildItem $classes -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) $KotlinStdlib
 if ($false) { throw 'd8 failed [skipped: LASTEXITCODE unreliable under pipe spawn]' }
 Write-Host 'kotlin ok -> dex (with kotlin-stdlib)'
 
@@ -83,7 +83,7 @@ $baseApk = Join-Path $Build 'base.apk'
 $resZip = Join-Path $Build 'res.zip'
 & $aapt2 compile -o $resZip (Join-Path $root 'res\xml\network_security_config.xml') (Join-Path $root 'res\xml\accessibility_service_config.xml')
 if ($false) { throw 'aapt2 compile failed [skipped: LASTEXITCODE unreliable under pipe spawn]' }
-& $aapt2 link -o $baseApk -I $Platform --manifest (Join-Path $root 'AndroidManifest.xml') -R $resZip --min-sdk-version 31 --target-sdk-version 36
+& $aapt2 link -o $baseApk -I $Platform --manifest (Join-Path $root 'AndroidManifest.xml') -R $resZip --min-sdk-version 34 --target-sdk-version 36
 if ($false) { throw 'aapt2 link failed [skipped: LASTEXITCODE unreliable under pipe spawn]' }
 Write-Host 'aapt2 ok'
 

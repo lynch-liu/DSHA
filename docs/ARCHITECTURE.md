@@ -5,7 +5,7 @@
 | 状态 | v1.1 · 保留 M0 设计基线，追加 **t80–t88 已运行架构快照（2026-12-27）**，见 §7 |
 | 适用 | DSHA（WebUI 承载版；项目名统一见 D-8） |
 | 依据 | `docs/PRD-DSH-WebUI-Android.md` §4.1 / §4.2 / §4.3 / §7.1；`spike/evidence/S-1-recon-0.3.0-rc.4.md` §2/§3 |
-| 拍板同步（2026-12-23） | 只同步口径，不改变「M0 已定稿、M1 未开工」的实现状态。**D-3＝首发引擎内嵌 APK**（不是首启下载；后续 OTA 不变，见 PRD §4.6）；**D-4＝APK `minSdk = 31`（Android 12）、`targetSdk = 36`**。APK `minSdk 31` 是壳的安装门槛；引擎 native 的 NDK 目标 **API 26** 是编译参数，T001/T001-X64 产物不作废、不需重编，两者不要混写。**D-8＝项目名与 App 名统一为 DSHA**（「DSHA」「DSHA」弃用作项目名；引擎 profile 名 `DSHA` 是技术标识符不改名）；三条目标复核（Shizuku+无障碍手机操作＝新增能力项、后台定时唤醒＝S-5 实测范围）见 PRD §2.1 G7/G8 与 D-8 简报 |
+| 拍板同步（2026-12-23，2026-12-27 D-11 更新） | 只同步口径，不改变「M0 已定稿、M1 未开工」的实现状态。**D-3＝首发引擎内嵌 APK**（不是首启下载；后续 OTA 不变，见 PRD §4.6）；**D-4＝APK `minSdk = 31`（Android 12）→ 已被 D-11 取代：2026-12-27 用户拍板抬到 `minSdk = 34`（Android 14）、`targetSdk = 36` 不变**。APK `minSdk 34` 是壳的安装门槛；引擎 native 的 NDK 目标 **API 26** 是编译参数，T001/T001-X64 产物不作废、不需重编，两者不要混写。**D-8＝项目名与 App 名统一为 DSHA**（「DSHA」「DSHA」弃用作项目名；引擎 profile 名 `DSHA` 是技术标识符不改名）；三条目标复核（Shizuku+无障碍手机操作＝新增能力项、后台定时唤醒＝S-5 实测范围）见 PRD §2.1 G7/G8 与 D-8 简报。**D-11 另两项**：局域网访问提升为正式功能（默认关 + token 强制 + 自选 IP）；开机自启做成权限页开关（默认关） |
 
 > **实现态附注（2026-12-27）**：§1–§5 是 M0 目标设计，不是交付声明；随后列出的类名、自研 bundle 名、Shizuku/OTA 等仍属规划。t80–t88 已真机运行的最小架构（出厂引擎装载、账号登录入口、插件预装、billion-context 子进程、市场内 pnpm 安装）统一记在 §7；与正文冲突处以 §7 为准，未列出的模块未因此实现。
 
@@ -47,7 +47,7 @@
 | **CapabilityHub** | 设备能力实现与授权（移植 DSH-Android `core/capability/` ≈6.6k 行）：files / apps / screen / system / notifications / comms / media / rules / browser 组 | 能力桥方法 `capability/list` `capability/invoke` `capability/cancel`；返回 `permission_missing` 触发授权卡 |
 | **TriggerHub** | 后台自动化（移植 `core/trigger/`，AD-8 不依赖 WebView 存活）：AlarmManager 定时 + Wi-Fi/充电/通知等事件源 + 规则白名单 + `cooldownSeconds`/`dailyLimit` | `steps` 直接调 CapabilityHub（不启引擎不调模型）；`agent` 起会话 |
 | **EngineManager** | 引擎生命周期：启动 `:engine` 前台服务 + `bindService(BIND_IMPORTANT)`；**首发**校验并解压随 APK `assets` 出厂的 `engine.zip`（D-3 选 A），之后启动时按 `current` 装载 `files/engine/<sha16>/`；崩溃退避 1/2/4s、10 分钟 3 次熔断；空闲 5 分钟 shutdown | AIDL `IEngineService.start(env)` 交 Bridge fd ×1 + 控制 fd ×1 |
-| **EngineUpdater** | 后续引擎升级状态机（PRD §7.2，M3）：Checking → Downloading → Verifying(sha256+ed25519) → Staged → Installing → Probe → Committed/RolledBack。**首启不下载引擎**：首发路径为出厂包校验/解压，不实现「首启下载引擎」分支 | 清单校验顺序：format → abi/minSdk → minShellVersionCode → keyId → 签名 → SHA-256 → 路径越界检查。清单 `minSdk` 以 D-4 的 APK 基线 **31** 为口径；`targetSdk = 36` |
+| **EngineUpdater** | 后续引擎升级状态机（PRD §7.2，M3）：Checking → Downloading → Verifying(sha256+ed25519) → Staged → Installing → Probe → Committed/RolledBack。**首启不下载引擎**：首发路径为出厂包校验/解压，不实现「首启下载引擎」分支 | 清单校验顺序：format → abi/minSdk → minShellVersionCode → keyId → 签名 → SHA-256 → 路径越界检查。清单 `minSdk` 以 D-11 的 APK 基线 **34**（D-4 的 31 已被取代）为口径；`targetSdk = 36` |
 | **Services** | 无障碍服务、通知监听、输入法、悬浮球、磁贴（移植 `service/`） | — |
 | **Platform** | ShellAccess(Shizuku uid 2000) · LocalAdb(自连无线调试：SPAKE2/mDNS/TLS) · SecretStore(Keystore) | `DeviceShell` 统一入口，结果标注 `via Shizuku` / `via ADB`（FR-SHK-4） |
 
@@ -82,7 +82,7 @@ EngineManager.ensure()
 | 组件 | 说明 |
 |---|---|
 | **libdshengine.so** | 随 APK 分发（nativeLibraryDir）；Android 14+ 禁止从应用目录 dlopen 未随 APK 的 `.so`（AD-7） |
-| **APK 平台基线与 native 编译参数** | 壳 APK：`minSdk = 31`（Android 12）、`targetSdk = 36`（D-4，用户 2026-12-23 拍板；落地待建 Gradle 工程）。Node/libnode：NDK 目标 API **26** 是 native 编译参数，不因 APK minSdk 抬高而重编；API 31+ 向前兼容属平台常规预期，真机运行仍待 R4，不写成已验证 |
+| **APK 平台基线与 native 编译参数** | 壳 APK：`minSdk = 34`（Android 14，D-11 2026-12-27；D-4 原拍板 31 已被取代）、`targetSdk = 36`（落地待建 Gradle 工程；dev 冒烟包 `build.ps1` 已按 34 出包）。Node/libnode：NDK 目标 API **26** 是 native 编译参数，不因 APK minSdk 抬高而重编；API 34+ 向前兼容属平台常规预期，真机运行仍待 R4，不写成已验证 |
 | **Node 24 (bionic)** | 基线 **≥24.22.3**（dsh 0.3 硬要求，PRD §4.4-B `node-24-22-3`）；产物线 = T001 自建 libnode |
 | **profile `DSHA`** | `dsh-base` + `dsh-web-app` + `bundle-mobile`：关 `otel`/`plugin-manager` 延迟挂载/`tool-terminal` 等无 native 支撑行，插 `android-device`/`android-host`/`guard`；`openBrowser:false`（Android 上平台 opener 必然失败，PRD §4.4-C.1） |
 | **webserver** | `host=127.0.0.1`（字面量，通配地址被上游显式拒绝——侦察 §2）、`port=0` 系统分配随机端口；`trustedHosts = ["127.0.0.1:<port>", "[::1]:<port>"]` |
