@@ -53,4 +53,10 @@
 - t1 接线本身经真机验证：引擎可启动、RPC 通、app_launch 触发且 honest degrade 行为正确（未静默失败、未误报成功）。
 - 静音主路径（虚拟屏 → appops ignore → 10 分钟释放恢复）本轮 **未能在真机完成**：设备侧 shell identity 不可用（Shizuku 无 root 无法起 server；LocalAdb 未配对），且验证中途设备失联需物理重连。
 - 复跑条件：设备重连 → 启动 Shizuku server 或完成 LocalAdb 配对 → `t2-verify.ps1 -Step all`（含 620s 空闲释放复验）。
+
+## 复跑尝试（attempt 2，2026-12-27 09:40–09:46）
+
+- 09:40 重新领取任务后设备仍离线：`adb devices` 空；PC USB 枚举持续为 'Unknown USB Device (Port Reset Failed)'（Error）；`adb connect 192.168.31.157:5555` 超时；192.168.31.0/24 全段 5555 端口扫描无监听。累计轮询 >20 分钟无恢复。
+- 结论：物理层 USB 失败需人工重新插拔（或重启手机）；本轮无法推进静音主路径验证。attempt 1 的证据与结论全部有效，本文件即为最终证据。
+- 待设备恢复后的最小复跑步骤：① `adb devices` 出现 d25353bb → ② 启动 Shizuku server（设备无 root，不可用）或完成 LocalAdb 配对（Settings → 无线调试 → 配对设备，6 位码）→ ③ `powershell -File spike/tools/t2-verify.ps1 -Step all`（脚本已含冷启、RPC、appops/ledger/dumpsys 校验与 620s 空闲释放复验）→ ④ 追加 RESULTS.md 并 push。
 - 本轮附带修复的真机缺陷（F1）已在本地验证闭环；push 时仅含证据文件，源码改动已还原。
