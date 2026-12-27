@@ -3,12 +3,38 @@
 | 项 | 内容 |
 |---|---|
 | 代号 | **DSHA**（DeepSeek Harness Android 缩写；原代号「DSHA」已弃用作项目名，见 D-8）· 内部模块名 `dshdroid-web` |
-| 版本 / 状态 | v0.10 · 待评审（Draft for review）· 2026-12-23 已同步 D-3/D-4 用户拍板口径与 **D-8 命名统一 + 三条目标复核**（见 §4.6；实现与真机验证仍未完成） |
+| 版本 / 状态 | v0.12 · 产品设计基线 + **真机实施快照（2026-12-27）** · t80–t88 已落地并在真机验收的能力以 §0.1 为准，未列出的设计条目仍是规划口径 |
 | 作者 | Lynch · 千问办公(QwenWork) 协助整理 |
 | 日期 | 2026-12-21 |
 | 参考项目 | [jackwener/DSH-Android](https://github.com/jackwener/DSH-Android)（Apache-2.0，v0.3.11 / versionCode 29，engine=dsh 0.2.2-rc.5 · Node 24.22.1）；**复用方式已定：不 fork，新建仓库 + 按模块移植**（见 §4.2 AD-11） |
 | 上游引擎 | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)（MIT）；**引擎基线已定：`@deepseek-ai/dsh` 0.3.0-rc.4**（见 §4.4，含 0.2.2-rc.5→0.3.0-rc.4 的迁移台账与补丁实测） |
 | 配套文档 | `DSH-WebUI-Android-开发计划.md`（同目录） |
+
+---
+
+## 0.1 实施快照（2026-12-27，t80–t88）
+
+> 设计基线写于 M0；下列行为已在 `origin/main` 落地并有构建/真机证据。与旧设计描述冲突时，本节的已实现口径优先；未列出的能力不因此视为已实现。
+
+| 主题 | 已实现口径 | 验收依据 |
+|---|---|---|
+| 应用身份与窗口 | 桌面/最近任务显示名为 **DSHA**；`MainActivity` 使用 `Theme.Material.Light.NoActionBar`，Web 内容上方不再有原生深色标题栏。页面内 dsh 自身按钮、系统状态栏不在此项范围 | `2c04eed`；真机截图 `t86-fresh-main.png`、`t88-ready.png`（构建产物，未入库） |
+| 引擎入口与官方账号登录 | `EngineService` 把 `android/host/listen` 的入口在进程内直连 UI，广播与 `lastEntryUrl` 轮询保留兜底；OAuth 授权页在 overlay WebView 内完成，对官方授权源放行脚本/连接，不放宽业务页面 CSP；入口脚本的 `DSH_CLIENT_VERSION` 在构建时内联 | `db7a94c`；真机完成官方 DeepSeek 登录并到达主界面，随后重启仍为已登录 |
+| 九个默认插件 | `android/ci/preinstall-plugins.mjs` 在**每次构建**用捆绑 DSH runtime 从 npm 解析九个包的 `latest` 中满足 DSH peer 要求的版本，`--save-exact --ignore-scripts` 装入 staging profile 并随 `engine.zip` 内嵌。t88 的版本见下表。旧安装的 `node_modules` 软链一次性迁为实体目录；升级 seed 默认保留已有 runtime-owned `package.json`、lockfile、`node_modules` 与用户在运行时的安装/更新，不重新覆盖成构建时刻的版本 | `d3cc6b5`；JVM `HomeSyncCheck` 55/55；`t88` 构建报告及真机已安装清单 |
+| billion-context 压缩代理 | 引擎预加载 `android/preload/android-env.cjs` 把 HOME 指向 app 私有 `DSH_HOME`，将 `TMPDIR/TEMP/TMP` 与 `os.tmpdir()` 指到其私有 `tmp`，并设置 `BILLION_CONTEXT_NODE=<nativeLibraryDir>/libbili_node.so`。该 `.so` 由 `android/jni/node_runner.c` 生成，以同一 APK 的嵌入式 Node 启动插件拥有的子进程。官方插件因此从「未绑定代理」降级态转为运行态，ACP 代理监听 `127.0.0.1:18787`，设置页显示正常统计 | `2c04eed`；`acp-proxy` 启动与 `/bili/origin` 就绪日志；真机设置页截图 `t86-settings-tabs.png`、`t86-bili-ui-1.png` |
+| Web 插件市场内安装 | 设备无需系统 pnpm。构建时把宿主同版本 pnpm CLI 分发复制进引擎 `node_modules/pnpm`；preload 通过公开 `runCli(options)` 的 `packageManager` 注入 `{command: libbili_node.so, args: [pnpm.mjs], env: …}`，同时把 `process.execPath/process.argv[1]` 校正为 runner 与无扩展名 `bin/dsh`，使 dsh-market 的回调子进程再次加载预加载。真实市场 UI 能下载、装包、刷新并热加载 | `812b84b`；t88 在 fresh engine 上从 `Installed (8)` 安装临时验收插件 `dsh-plugin-save-token@2.4.1` 到 `(9)`，引擎日志 `save-token v2 loaded`；再从市场卸载回 `(8)`，`package.json`/`node_modules` 无残留 |
+
+t88 构建时解析并装入的九个默认插件：
+
+| npm 包 | 版本 | npm 包 | 版本 |
+|---|---:|---|---:|
+| `dshmarket` | 1.89.1 | `dsh-skin-market` | 0.1.88 |
+| `@nanmicoder/dsh-agent-teams` | 0.1.34 | `dsh-claude-style` | 0.24.0 |
+| `@device1999/dsh-session-archive-delete` | 0.1.4 | `dsh-better-sidebar` | 0.36.0 |
+| `billion-context` | 0.1.219 | `dsh-help-me-to-ask` | 1.0.5 |
+| `dsh-subagent-models` | 0.1.5 | | |
+
+**边界与残余项**：表中的版本是 t88 **构建报告**的解析结果，不是永久锁定；重新构建会请求 npm，上游发布可能改变产物，离线/锁版 CI 尚未实现。九个包与用户在市场安装的第三方插件仍以应用权限运行且可启动 Node 子进程，隔离边界见 `SECURITY.md` §8。真机结论来自本轮连接的 `d25353bb` 设备与截图/日志，不等于全机型矩阵通过；Shizuku、自连 ADB、OTA、保活 6h、正式签名发布链等未在本轮验收范围内。实现与提交对应见 `android/README.md`、`docs/ARCHITECTURE.md` §7。
 
 ---
 
@@ -358,6 +384,8 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 
 ---
 
+> **实现校正（2026-12-27）**：上表保留需求基线。FR-ENG-1/2 的已落地载体是由 `node_runner.c` 链接嵌入式 Node 的 `libbili_node.so` 启动器、引擎入口预加载 `android-env.cjs` 与宿主同版本 pnpm CLI；FR-ENG-4 的入口送达除广播外还有进程内直连与轮询兜底。实际边界与验收见 §0.1。
+
 ## 6. 功能需求
 
 优先级：**P0** = 首发必须；**P1** = 首发尽量、可随后补丁；**P2** = 明确后续版本。
@@ -697,6 +725,7 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 | 权限页 14 项与文案 | `app/src/main/java/io/github/jackwener/dsh/feature/settings/PermissionCatalog.kt`、`SettingsScreen.kt:PhoneSection` |
 | 更新清单格式与容错策略 | `core/update/{UpdateManifest,AppUpdater,UpdateFetch}.kt`、`docs/RELEASE.md` |
 | `dsh --profile web`、默认 `127.0.0.1:3080`、拒绝未指定地址、`--trusted-host`/`--public-url` | `@deepseek-ai/dsh` docs/subsystems/web-server.zh.md、`bundle/web-app/cordis.patch.yml` |
+- **v0.12（2026-12-27，t80–t88 真机交付快照，lead）**：新增 §0.1 已实现口径与九个默认插件的 t88 版本表，更新文档状态；§6.2 加实现校正。交付范围：官方账号登录链路、九个最新兼容插件的构建期预装与运行时保留、去原生标题栏及应用名 DSHA、billion-context 代理启动、dsh-market 真机市场内安装/加载/卸载。提交 `db7a94c`、`d3cc6b5`、`2c04eed`、`812b84b` 均已推送；t88 全量 APK 的实测与残余边界见 §0.1。本版只记录 t80–t88 交付，不改写既有决策状态。
 | 前端 dist 由 `dsh-web-app` 解析 `@deepseek-ai/dsh-web-frontend` 同包目录下的 `dist/index.html` 提供 | 实测 0.3.0-rc.4 的 `bundle/web-app/lib/index.js:78`；`@deepseek-ai/dsh-web-frontend@0.3.0-rc.4` dist 实测 2.53MB / 21 文件（BSD-3-Clause） |
 | dsh Web 默认 `openBrowser: true`，经 npm `open` 起平台 opener 子进程；可用 `--no-open` / `openBrowser: false` 关闭 | 实测 0.3.0-rc.4 的 `bundle/web-app/lib/index.js:31-45, 169-188` |
 | **23 个上游构建期补丁在 0.3.0-rc.4 上的可应用性**（部分取样，11 个目标包）：可直接应用 02/06/09/12/15/20 + llm-lite 系列 / **需重锚 04、05、13、07、11、21** / 待全树确认 01、19、24 | 本次实测：串行 `patch -p1 --dry-run` + 应用后看 `.rej`；失败点全是上下文漂移（`dsh-bash-local` 的 `execute(spec)` 上方增行、`dsh-attachment-local` 的 import 增加 `stat`、`dsh-official-bundles` 行结构变化、`dsh-sdk-jsonrpc-server` 偏移） |

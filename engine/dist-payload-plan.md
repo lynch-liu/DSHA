@@ -9,6 +9,8 @@
 | 下游依据 | T102（engine.zip 组装）、T103/T301（安装/指针/恢复）、T305（探针）、T307（版本卡）、T501（发布） |
 | 拍板同步（2026-12-23，docs3/t12） | 用户已拍板 **D-3＝首发引擎内嵌 APK**、**D-4＝APK `minSdk = 31`（Android 12）/ `targetSdk = 36`**（PRD §4.6）。本方案 v1.0 的 D1/D2/D3 与整树原子、同源同版、不做 dist 单独热更的设计**全部保留**；下文「下载/升级」步骤按 D-3 分时点读：**首发只需从 APK 内嵌的出厂 `engine.zip` 装载（T103 首启装载），联网下载/清单获取属 M3 OTA 升级，不实现首启下载分支**。清单 `minSdk` 以 APK 基线 31 为口径；引擎 native 的 NDK 目标 API 26 是编译参数，不因 D-4 重编，不影响 dist 包。本文件只同步交付口径；T102 正式出包、APK 内嵌装配、T103 首启装载与任何成品实测仍未完成。 |
 
+> **实施态补充（2026-12-27，t80–t88）**：上文是 `dsh 0.3.0-rc.4` 时期的定稿/计划口径，保留不改写。当前 `android/build.ps1 -CompletePayload` 已能把 t27 工程树打成真实出厂 `engine.zip` 并嵌入可运行 dev APK；t88 构建的 `assets/engine/engine.zip` 实测 **151,318,984 B**。相较原计划，现今出厂 payload 还包含：构建时解析的九个默认插件种子、与宿主同版本的 `node_modules/pnpm` CLI、无扩展名 `bin/dsh`、Android 预加载 `bin/android-env.cjs`，以及版本内联与 `runCli(globalThis.__dshaAndroidCliOptions)` 注入后的 `bin/dsh.mjs`。这些是构建期对 JS 树/模块树的增量，`libbili_node.so` 仍是随 APK 原生库分发的 runner，不属于 zip；运行时插件安装与配置落 `DSH_HOME/profiles/dsh-mobile`，升级 seed 默认保留用户变更。当前出包是 dev/手工产线，**不等于**本文 D3 的 CI 发布流水线、Ed25519 清单签名或 M3 OTA 已实现；体积、流程与安全验收以 `docs/PRD-DSH-WebUI-Android.md` §0.1、`docs/ARCHITECTURE.md` §7、`docs/SECURITY.md` §8 为准。
+
 ## 0. 决策摘要
 
 | # | 问题 | 决定 |

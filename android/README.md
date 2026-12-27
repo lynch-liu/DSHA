@@ -1,8 +1,24 @@
-# DSHA Shell（repo/android）
+# DSHA · Android 壳与出厂引擎（repo/android）
 
-M1 壳层工程（T103 引擎服务 / T107 WebView 壳 / T110 引导流 / T111 崩溃恢复口径 / T112 前台服务通知）。
-**dev 冒烟口径**：无 Gradle 管线（`build.ps1`：kotlinc → d8 → aapt2 → 手写 zip → zipalign → apksigner），
-正式构建链与正式签名件待壳层 keystore/CI 就绪（T102 出包线对齐）。
+**当前状态（2026-12-27，t80–t88）**：本目录已不是占位工程。`build.ps1`（kotlinc → d8 → aapt2 → 手写 zip → zipalign → apksigner）产出可安装 arm64 dev APK；t88 全量 APK 已真机验证官方账号登录、九个默认插件、billion-context 压缩代理与市场内插件安装/热加载。正式 Gradle 构建链、CI、发布签名与 OTA 仍未完成。
+
+> 下文「结构 / t29 设备实测 / 构建 / 冒烟」保留为历史工程记录；当前架构以本页 §t88 与 `docs/ARCHITECTURE.md` §7 为准，安全与供应链边界见 `docs/SECURITY.md` §8，验收版本见 `docs/PRD-DSH-WebUI-Android.md` §0.1。
+
+## t88 实现与验收索引（2026-12-27）
+
+| 主题 | 源码/入口 | 已落地行为 |
+|---|---|---|
+| 应用身份与原生标题栏 | `AndroidManifest.xml`；提交 `2c04eed` | 桌面名为 **DSHA**，`MainActivity` 用 `Theme.Material.Light.NoActionBar`；不再叠加原生深色标题栏 |
+| 官方账号登录 | `MainActivity.kt` / WebView overlay、入口版本注入；提交 `db7a94c` | 官方授权页在受控 overlay 中完成，登录成功后主界面可达；`DSH_CLIENT_VERSION` 由捆绑 DSH 版本内联 |
+| 出厂引擎与九个默认插件 | `build.ps1`、`ci/preinstall-plugins.mjs`、`EngineInstaller.kt`；提交 `d3cc6b5` | 每次构建解析九个包的兼容 `latest` 并装进出厂 `engine.zip`；首次/旧布局迁移落种子，后续运行时不覆盖用户已安装/更新；版本见 PRD §0.1 |
+| billion-context | `preload/android-env.cjs`、`jni/node_runner.c`、`build.ps1`；提交 `2c04eed` | 私有 TMP/HOME；`libbili_node.so` 作为 `BILLION_CONTEXT_NODE` 与通用 Node 子进程入口；代理监听 `127.0.0.1:18787`，设置页不再降级 |
+| 市场内安装 | `build.ps1` 分发 `node_modules/pnpm`、`preload/android-env.cjs`、无扩展名 `bin/dsh`；提交 `812b84b` | 用 launcher 公开 `packageManager` 选项启动捆绑 pnpm；校正 `execPath/argv[1]` 供市场回调用；真机 fresh t88 装/载/卸临时插件成功且无残留 |
+
+本轮真机验收使用 `C:\LOCAL\DSHA\repo\android\build\shell-t88.apk`（本地产物不提交）与 `build/t83-diag/t88-*.png` 截图、`t88-build-final.log`、`preinstalled-plugins.json`。设备当前可能离线；复跑需要重新 `adb devices -l`、解锁并启动 `com.dsh.shell/.MainActivity`，不要照抄历史临时入口 URL/token。操作时脚本只写 `repo\android\build`、仓库文件或设备应用自己的私有/测试目录，不写 `C:\Users\ishan\.dsh` 或用户主目录。
+
+**已知限制**：每个 `build.ps1 -CompletePayload` 构建依赖本机 `dsh-src` 的 pnpm CLI、`out\t27\inputs\engine-tree` 与 npm registry，非离线可复现构建；默认九包不锁版；第三方插件与引擎同 uid，无逐插件沙箱；只交付 arm64 dev 冒烟口径，GitHub/git 规格、原生 `node-gyp` 插件未验证。完整细节不在此重复。
+
+---
 
 ## 结构
 
