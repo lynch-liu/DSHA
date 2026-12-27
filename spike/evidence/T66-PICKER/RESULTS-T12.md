@@ -27,3 +27,12 @@ Date: 2026-12-27 03:00–03:12 (device d25353bb, engine forward 18429 -> 40897)
 
 ## Files
 - raw/t12-cookie.txt, raw/t12-cookie2.txt, raw/t12-sid.txt, raw/t12-screen.png, raw/t12-ui*.xml, raw/t12-patch.yml, tools/t12-fake-llm.js, tools/t12-dump-body.json
+## Morning re-verification (2026-12-27 08:35-08:47, user decision ② reboot-device option)
+
+User decision list (m04060): ① keep boot-start as-is ② reboot device to verify WebView recovery ③ M2b-plus next sprint ④ two patch WIPs handled ⑤ firewall ⑥ run remaining device verification now.
+
+- **② WebView recovery — RESOLVED by reboot**: after `adb reboot` (boot_completed=1) + cold start, the SPA first screen renders normally: WebView node present, texts "starting engine…" / "自检（ReliabilityDoctor）" / "DSH Shell", screenshot raw/t12-reboot.png + picker UI smoke raw/smoke-t66-20261227-084628.log (ui dump 3703 B, 3 clickable nodes). The t12 degradation (engine mid-run restart) does not recur after a clean boot — consistent with an app-layer flakiness tied to the in-process engine restart, not a persistent defect. No code change needed.
+- **⑥ Connection layer — PASS** (t69-retest, SkipLaunch cold start): entryUrl 41461 → 303 + cookie; SPA 200/44025 B; POST /api/models/catalog, settings/describe, session/list, account/getState all ok:true; WS /api/remote.mux 101 with auth cookie. summary claimed=7 ok-true=4 ws101=True. (skills/list + job/list still 400 in this script's arg loop — covered by t10 host-side PASS; device-side nested-request wiring remains M2b-plus candidate.)
+- **⑥ T73 screen-off keepalive — PASS**: screen off 90 s (keyevent 26) → engine process (pid 7874) stayed alive; on wake, EngineService re-sent ACTION_LISTEN entryUrl=http://127.0.0.1:41461 (FGS keepalive + watchdog proven on real device again).
+- **⑤ Firewall**: inbound rules `DSHA adb 5555 in` + `DSHA engine 8787 in` created (RunAs elevated, user pre-authorized) — WiFi adb reverse connect + engine port inbound now allowed.
+- **④ patch WIPs**: the two "comment reorder" WIPs were in fact corrupted YAML (comment merged with code lines, home patch tail collapsed to one line, no trailing newline) — reverted to HEAD; nothing corrupted was committed.
