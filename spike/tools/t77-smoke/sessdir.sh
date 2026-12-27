@@ -1,0 +1,2 @@
+ls -la files/dsh-home/sessions/--data-local-tmp--/session-f857041e-45f4-44f6-8119-5419f5339b89/
+find files/dsh-home/sessions/--data-local-tmp--/session-f857041e-45f4-44f6-8119-5419f5339b89/ -type f | head

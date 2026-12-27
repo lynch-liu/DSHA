@@ -1,0 +1,26 @@
+﻿--------- beginning of main
+12-24 20:58:44.065 D/AndroidRuntime( 3149): Shutting down VM
+--------- beginning of crash
+12-24 20:58:44.066 E/AndroidRuntime( 3149): FATAL EXCEPTION: main
+12-24 20:58:44.066 E/AndroidRuntime( 3149): Process: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0, PID: 3149
+12-24 20:58:44.066 E/AndroidRuntime( 3149): android.app.RemoteServiceException: shell-induced crash
+12-24 20:58:44.066 E/AndroidRuntime( 3149): 	at android.app.ActivityThread.throwRemoteServiceException(ActivityThread.java:2057)
+12-24 20:58:44.066 E/AndroidRuntime( 3149): 	at android.app.ActivityThread.access$2800(ActivityThread.java:254)
+12-24 20:58:44.066 E/AndroidRuntime( 3149): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2279)
+12-24 20:58:44.066 E/AndroidRuntime( 3149): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 20:58:44.066 E/AndroidRuntime( 3149): 	at android.os.Looper.loopOnce(Looper.java:233)
+12-24 20:58:44.066 E/AndroidRuntime( 3149): 	at android.os.Looper.loop(Looper.java:344)
+12-24 20:58:44.066 E/AndroidRuntime( 3149): 	at android.app.ActivityThread.main(ActivityThread.java:8212)
+12-24 20:58:44.066 E/AndroidRuntime( 3149): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 20:58:44.066 E/AndroidRuntime( 3149): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:584)
+12-24 20:58:44.066 E/AndroidRuntime( 3149): 	at com.android.internal.os.ChildZygoteInit.runZygoteServer(ChildZygoteInit.java:136)
+12-24 20:58:44.066 E/AndroidRuntime( 3149): 	at com.android.internal.os.WebViewZygoteInit.main(WebViewZygoteInit.java:147)
+12-24 20:58:44.066 E/AndroidRuntime( 3149): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 20:58:44.066 E/AndroidRuntime( 3149): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:584)
+12-24 20:58:44.066 E/AndroidRuntime( 3149): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1034)
+12-24 20:58:47.946 I/EngineService( 3575): engine dir=/data/data/com.dsh.shell/files/engine-89068c44492c4857
+12-24 20:58:47.984 I/DSHSHELL( 3575): engine started: libnode=/data/app/~~Tvk0RuHuwxnejlcDRljj9Q==/com.dsh.shell-7KU-AATLLiRaJh_Bqoaspw==/lib/arm64/libnode.so engineDir=/data/data/com.dsh.shell/files/engine-89068c44492c4857 dshHome=/data/user/0/com.dsh.shell/files/dsh-home bridgeFd=182
+12-24 20:58:50.817 I/EngineService( 3575): engine listening http://127.0.0.1:39583 entryUrl=http://127.0.0.1:39583/?token=pns5GEMTPPtPRWiGTBkF4IGeSoW7Lqx35Bwe-ThVGrw
+12-24 20:58:50.820 I/ShellActivity( 3575): engine listening: http://127.0.0.1:39583/?token=pns5GEMTPPtPRWiGTBkF4IGeSoW7Lqx35Bwe-ThVGrw
+12-24 20:58:50.829 I/ShellActivity( 3575): CSP intercept: main-frame http://127.0.0.1:39583/?token=pns5GEMTPPtPRWiGTBkF4IGeSoW7Lqx35Bwe-ThVGrw
+12-24 20:58:51.246 I/ShellActivity( 3575): CSP meta injected into main document (44380 B)

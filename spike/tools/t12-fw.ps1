@@ -1,0 +1,3 @@
+netsh advfirewall firewall add rule name='DSHA adb 5555 in' dir=in action=allow protocol=TCP localport=5555
+netsh advfirewall firewall add rule name='DSHA engine 8787 in' dir=in action=allow protocol=TCP localport=8787
+Get-NetFirewallRule -DisplayName 'DSHA*' | Select-Object DisplayName,Enabled,Direction | Format-Table -AutoSize | Out-String | Out-File -Encoding utf8 'C:/LOCAL/DSHA/repo/spike/tools/t12-fw-result.txt'

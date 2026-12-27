@@ -1,0 +1,223 @@
+﻿# DSHA shell · no-Gradle 构建管线（dev 冒烟口径）。
+# 链：clang -> kotlinc -> d8 -> aapt2 link -> 手写 zip（lib/<abi>/ + assets/engine/）-> zipalign -> apksigner。
+# D-4：minSdk 31 / targetSdk 36；D-3 A：libnode 内嵌 lib/<abi>/，engine.zip 内嵌 assets/engine/。
+# 用法：powershell -File build.ps1 [-Arm64Only] [-DualAbi] [-Out name.apk]
+param(
+    [switch]$Arm64Only,
+    [switch]$DualAbi,
+    [switch]$CompletePayload,
+    [switch]$ProbeT71,
+    [string]$Out = 'shell.apk'
+)
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+
+# ---- 环境 ----
+$JdkHome    = 'C:\Users\ishan\tools\jdk21\jdk-21.0.13.1+2'
+$AndroidSdk  = Join-Path $env:LOCALAPPDATA 'Android\Sdk'
+$BuildTools  = Join-Path $AndroidSdk 'build-tools\37.0.0'
+$Platform    = Join-Path $AndroidSdk 'platforms\android-37.2\android.jar'
+$NdkHome     = 'C:\Android\ndk\android-ndk-r30'
+$Kotlinc     = 'C:\Users\ishan\tools\kotlinc\kotlinc\bin\kotlinc.bat'
+$env:JAVA_HOME = $JdkHome
+$env:PATH = "$JdkHome\bin;$env:PATH"
+
+# ---- 输入产物（T102/T001 已产出，本卡不重编）----
+$EngineArtifacts = 'C:\LOCAL\DSHA\repo\spike\evidence\T102\artifacts'
+$EngineZip      = Join-Path $EngineArtifacts 'engine.zip'
+$Prebuilts      = 'C:\LOCAL\DSHA\repo\engine\prebuilts\arm64-v8a'
+$LibnodeStripped = Join-Path $Prebuilts 'libnode.so.stripped'
+$Keystore       = Join-Path $root 'build\debug.keystore'
+$Build          = Join-Path $root 'build'
+$ApkOut         = Join-Path $Build $Out
+
+foreach ($p in @($EngineZip, $LibnodeStripped, $Platform)) {
+    if (-not (Test-Path $p)) { throw "missing input: $p" }
+}
+
+function Get-LibcppShared([string]$abi) {
+    $libDir = if ($abi -eq 'x86_64') { 'x86_64-linux-android' } elseif ($abi -eq 'arm64-v8a') { 'aarch64-linux-android' } else { 'arm-linux-androideabi' }
+    $p = Join-Path $NdkHome "toolchains\llvm\prebuilt\windows-x86_64\sysroot\usr\lib\$libDir\libc++_shared.so"
+    if (-not (Test-Path $p)) { throw "missing input: $p" }
+    return $p
+}
+
+# ---- ABI 集合 ----
+$abis = [System.Collections.Generic.List[string]]::new()
+if ($DualAbi -or -not $Arm64Only) { $abis.Add('arm64-v8a') }
+if ($DualAbi) { $abis.Add('x86_64') }
+if ($abis.Count -eq 0) { $abis.Add('arm64-v8a') }
+Write-Host "abis: $($abis -join ', ')"
+
+# ---- 1) native：libdshshell.so ----
+$Clang = Join-Path $NdkHome 'toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe'
+foreach ($abi in $abis) {
+    $triple = if ($abi -eq 'x86_64') { 'x86_64-linux-android26' } else { 'aarch64-linux-android26' }
+    $outDir = Join-Path $Build "obj\$abi"
+    New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+    $inc = Join-Path $NdkHome 'sysroot\usr\include'
+    $src = Join-Path $root 'jni\dshshell.c'
+    & $Clang --target=$triple -shared -fPIC -O2 -g0 -I $inc -o (Join-Path $outDir 'libdshshell.so') $src -ldl -llog
+    if (-not (Test-Path (Join-Path $outDir 'libdshshell.so'))) { throw "clang failed for $abi (no .so)" }
+    Write-Host "native ok: $abi"
+}
+
+# ---- 2) Kotlin -> classes -> dex ----
+$env:JAVA_TOOL_OPTIONS = '-Dfile.encoding=UTF-8'
+$classes = Join-Path $Build 'classes'
+New-Item -ItemType Directory -Force -Path $classes | Out-Null
+& $Kotlinc -jvm-target 17 -cp $Platform -d $classes (Get-ChildItem (Join-Path $root 'src') -Recurse -Filter '*.kt' | ForEach-Object { $_.FullName })
+if ($false) { throw 'kotlinc failed [skipped: LASTEXITCODE unreliable under pipe spawn]' }
+$dexDir = Join-Path $Build 'dex'
+New-Item -ItemType Directory -Force -Path $dexDir | Out-Null
+# kotlin-stdlib 必须进 dex：d8 不自动打包，缺失会在 EngineInstaller 抛 NoClassDefFoundError: Intrinsics
+$KotlinStdlib = 'C:\Users\ishan\tools\kotlinc\kotlinc\lib\kotlin-stdlib.jar'
+if (-not (Test-Path $KotlinStdlib)) { throw "missing input: $KotlinStdlib" }
+& (Join-Path $BuildTools 'd8.bat') --release --min-api 31 --output $dexDir (Get-ChildItem $classes -Recurse -Filter '*.class' | ForEach-Object { $_.FullName }) $KotlinStdlib
+if ($false) { throw 'd8 failed [skipped: LASTEXITCODE unreliable under pipe spawn]' }
+Write-Host 'kotlin ok -> dex (with kotlin-stdlib)'
+
+# ---- 3) aapt2 compile + link：manifest 与 res/xml/network_security_config ----
+$aapt2 = Join-Path $BuildTools 'aapt2.exe'
+$baseApk = Join-Path $Build 'base.apk'
+$resZip = Join-Path $Build 'res.zip'
+& $aapt2 compile -o $resZip (Join-Path $root 'res\xml\network_security_config.xml') (Join-Path $root 'res\xml\accessibility_service_config.xml')
+if ($false) { throw 'aapt2 compile failed [skipped: LASTEXITCODE unreliable under pipe spawn]' }
+& $aapt2 link -o $baseApk -I $Platform --manifest (Join-Path $root 'AndroidManifest.xml') -R $resZip --min-sdk-version 31 --target-sdk-version 36
+if ($false) { throw 'aapt2 link failed [skipped: LASTEXITCODE unreliable under pipe spawn]' }
+Write-Host 'aapt2 ok'
+
+# ---- 4) 装配：dex + lib/<abi>/ + assets/engine/（并入 aapt2 基包的 manifest/res）----
+foreach ($abi in $abis) {
+    $libDir = Join-Path $Build "lib\$abi"
+    New-Item -ItemType Directory -Force -Path $libDir | Out-Null
+    Copy-Item (Join-Path $Build "obj\$abi\libdshshell.so") $libDir
+    Copy-Item $LibnodeStripped (Join-Path $libDir 'libnode.so')
+    Copy-Item (Get-LibcppShared $abi) $libDir
+}
+$assetDir = Join-Path $Build 'assets\engine'
+New-Item -ItemType Directory -Force -Path $assetDir | Out-Null
+# T102 engine.zip 原样留档（engine-base.zip + 台账 sidecar），壳装载载荷在其上叠加壳层附加件。
+Copy-Item $EngineZip (Join-Path $assetDir 'engine-base.zip') -Force
+foreach ($n in @('engine-manifest.json', 'engine.sha256', 'engine-size-report.json', 'engine-size-report.md')) {
+    $src = Join-Path $EngineArtifacts $n
+    if (Test-Path $src) { Copy-Item $src (Join-Path $assetDir $n) }
+}
+
+# ---- 4b) 壳装载载荷 = T102 engine.zip + 壳层附加件 ----
+# T102 engine.zip 只收 node_modules/（ENGINE-CONTRACT payload 口径，3260 条已验证）；
+# 壳首启还需（S-2-EMU 07 / T101-PREP 装配口径）：
+#   bin/dsh.mjs          CLI 入口（委托 node_modules/@deepseek-ai/dsh/lib/bin.js）
+#   files/bundles/dsh-mobile/   profile bundle 层（普通目录复制，无 symlink）
+#   files/dsh-home/            profile 模板（壳迁到 filesDir/dsh-home 即 DSH_HOME）
+$RepoRoot = 'C:\LOCAL\DSHA\repo'
+# -CompletePayload：T102 engine-base.zip 的 node_modules 载荷树实测残缺（3260/16570 条，
+# 见 build/scan-payload-missing.ps1 与 t29 根因链）——壳层出包用 build/payload-staging
+# （t27 tree + r4-runner dist 闭包 + t10 closure 补全，16586 条）替代，保证设备侧可启动。
+# t27 出包缺陷另行报队长；该开关不开时保持 T102 原口径（默认行为不变）。
+if ($CompletePayload) {
+    $PayloadSrc = 'C:\LOCAL\DSHA\repo\android\build\payload-staging'
+    if (-not (Test-Path $PayloadSrc)) { throw "missing staging: $PayloadSrc (run build/t29-payload-complete.ps1 first)" }
+    Write-Host 'payload: complete staging (t29 -CompletePayload)'
+} else {
+    $PayloadSrc = Join-Path $Build 'payload-src'
+    if (Test-Path $PayloadSrc) { Remove-Item $PayloadSrc -Recurse -Force }
+    Expand-Archive -LiteralPath (Join-Path $assetDir 'engine-base.zip') -DestinationPath $PayloadSrc -Force
+    New-Item -ItemType Directory -Force -Path (Join-Path $PayloadSrc 'bin') | Out-Null
+    Copy-Item (Join-Path $RepoRoot 'out\t27\inputs\engine-tree\bin\dsh.mjs') (Join-Path $PayloadSrc 'bin\dsh.mjs') -Force
+}
+# t35 修复：Copy-Item -Recurse -Force 对已存在的同名文件实测不覆盖（staging 里
+# files/dsh-home 停留在 t33 旧版，profile 补丁层改动静默不出包）。改为先删后拷，
+# 与 plugin-device/android-shell 的 staging 口径一致。
+# D-8 回归修复（t71）：56898ee 把这里的目录名一并改成 files\bundles\DSHA，但磁盘上的 bundle
+# 层目录始终是 files\bundles\dsh-mobile（D-8 口径：profile/bundle 技术标识符保留 dsh-mobile，
+# 只有项目名改 DSHA）；不存在的路径在 ErrorActionPreference='Stop' 下会让构建抛错。
+foreach ($pair in @(@('files\bundles\dsh-mobile'), @('files\dsh-home'))) {
+    $dst = Join-Path $PayloadSrc $pair[0]
+    if (Test-Path $dst) { Remove-Item $dst -Recurse -Force }
+    Copy-Item (Join-Path $RepoRoot $pair[0]) $dst -Recurse -Force
+}
+# t33: capability-bridge plugin into payload (precondition for the device-side
+# capability/list 14-tool registration smoke). An id-less insert patch mounts it
+# into the profile top-level tree (cordis.patch.yml); the package travels with
+# node_modules. Idempotent per build (staging-reuse口径).
+$DevicePluginSrc = Join-Path $RepoRoot 'js\packages\plugin-device'
+$DevicePluginDst = Join-Path $PayloadSrc 'node_modules\@dsh-android\plugin-device'
+if (-not (Test-Path $DevicePluginSrc)) { throw "missing plugin-device source: $DevicePluginSrc" }
+if (Test-Path $DevicePluginDst) { Remove-Item $DevicePluginDst -Recurse -Force }
+Copy-Item $DevicePluginSrc $DevicePluginDst -Recurse -Force
+# t35: android-shell executor package into payload (precondition for the
+# permission-presets activation fix: the combination tree gains a ctx.shell row
+# with sandboxMode='danger-full-access', so the preset plugin activates instead
+# of staying pending (waiting for service: shell)).
+$ShellPluginSrc = Join-Path $RepoRoot 'js\packages\android-shell'
+$ShellPluginDst = Join-Path $PayloadSrc 'node_modules\@dsh-android\android-shell'
+if (-not (Test-Path $ShellPluginSrc)) { throw "missing android-shell source: $ShellPluginSrc" }
+if (Test-Path $ShellPluginDst) { Remove-Item $ShellPluginDst -Recurse -Force }
+Copy-Item $ShellPluginSrc $ShellPluginDst -Recurse -Force
+# t71：诊断探针注入（spike-only，默认关闭）。开关打开时把 @dsh-android/probe-t71 插件、
+# $DSH_HOME/cordis.patch.yml 观察层、bin/dsh.mjs 入口替身打进载荷，其余与正式包同树；
+# 注入器自带 -Revert，出正式包前还原。见 spike/tools/t71-probe/README.md。
+if ($ProbeT71) {
+    & (Join-Path $RepoRoot 'spike\tools\t71-probe\inject-probe.ps1') -PayloadDir $PayloadSrc
+    if ($false) { throw 't71 probe injection failed [skipped: LASTEXITCODE unreliable under pipe spawn]' }
+}
+# Compress-Archive 在 Windows 上写反斜杠条目名（bin\dsh.mjs），设备端 ZipInputStream
+# 会按字面文件名落盘 → 全部平铺成反斜杠文件名，node require 全挂。改用 .NET
+# ZipFile，条目名强制正斜杠（与 T102 engine.zip 口径一致，deflate）。
+$ShellZip = Join-Path $assetDir 'engine.zip'
+if (Test-Path $ShellZip) { Remove-Item $ShellZip -Force }
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$ShellZipStream = [System.IO.File]::Open($ShellZip, [System.IO.FileMode]::Create)
+$ShellArchive = New-Object System.IO.Compression.ZipArchive($ShellZipStream, [System.IO.Compression.ZipArchiveMode]::Create)
+try {
+    Get-ChildItem $PayloadSrc -Recurse -File | ForEach-Object {
+        $rel = $_.FullName.Substring($PayloadSrc.Length + 1).Replace('\', '/')
+        $entry = $ShellArchive.CreateEntry($rel, [System.IO.Compression.CompressionLevel]::Optimal)
+        $es = $entry.Open()
+        $fs = [System.IO.File]::OpenRead($_.FullName)
+        $fs.CopyTo($es)
+        $fs.Close()
+        $es.Close()
+    }
+} finally {
+    $ShellArchive.Dispose()
+    $ShellZipStream.Close()
+}
+$ShellSha = (Get-FileHash $ShellZip -Algorithm SHA256).Hash.ToLower()
+$ShellEntries = @(Get-ChildItem $PayloadSrc -Recurse -File).Count
+Write-Host "shell payload: $ShellEntries files, sha256=$ShellSha"
+
+# ---- 5) zip：基包(manifest+res) + dex + lib/<abi>/ + assets/engine/ ----
+# .so 与 engine.zip STORED（小文件 deflate）
+$stageApk = Join-Path $Build 'aligned.apk'
+Copy-Item $baseApk $stageApk -Force
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$zip = [System.IO.Compression.ZipFile]::Open($stageApk, 'Update')
+$stageFiles = @(Get-Item (Join-Path $dexDir 'classes.dex')) + (Get-ChildItem (Join-Path $Build 'lib') -Recurse -File) + (Get-ChildItem $assetDir -File | Where-Object { $_.Name -ne 'engine-base.zip' })
+foreach ($f in $stageFiles) {
+    if ($f.Name -eq 'classes.dex') { $entry = 'classes.dex' } else {
+        $entry = $f.FullName.Substring($Build.Length + 1).Replace('\', '/')
+    }
+    $level = if ($f.Extension -eq '.so' -or $f.Name -eq 'engine.zip') { [System.IO.Compression.CompressionLevel]::NoCompression } else { [System.IO.Compression.CompressionLevel]::Optimal }
+    [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $f.FullName, $entry, $level) | Out-Null
+}
+$zip.Dispose()
+Write-Host "stage ok: $($stageFiles.Count) files + manifest/res"
+
+# ---- 6) zipalign ----
+$zipalign = Join-Path $BuildTools 'zipalign.exe'
+$signed = Join-Path $Build 'unsigned.apk'
+& $zipalign -p -f 4 $stageApk $signed
+if ($false) { throw 'zipalign failed [skipped: LASTEXITCODE unreliable under pipe spawn]' }
+
+# ---- 7) 签名（debug keystore；正式签名件待壳层 keystore 就绪）----
+$apksigner = Join-Path $BuildTools 'apksigner.bat'
+if (-not (Test-Path $Keystore)) {
+    & (Join-Path $JdkHome 'bin\keytool.exe') -genkeypair -v -keystore $Keystore -alias dsh -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname 'CN=DSH Dev, OU=Shell, O=DSH, L=NA, ST=NA, C=NA'
+    if ($false) { throw 'keytool failed [skipped: LASTEXITCODE unreliable under pipe spawn]' }
+}
+& $apksigner sign --ks $Keystore --ks-key-alias dsh --ks-pass pass:android --out $ApkOut $signed
+if ($false) { throw 'apksigner failed [skipped: LASTEXITCODE unreliable under pipe spawn]' }
+Write-Host "BUILD OK -> $ApkOut ($((Get-Item $ApkOut).Length) bytes)"

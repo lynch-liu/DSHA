@@ -1,0 +1,1 @@
+{"type":"client-request","rpcId":"e1","method":"session/events","payload":{"args":{"request":{"address":{"kind":"session","sessionId":"session-e77dd96b-a87a-4b68-8714-4720c57b35c5"}}}}}

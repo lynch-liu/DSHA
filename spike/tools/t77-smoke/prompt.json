@@ -1,0 +1,1 @@
+{"type":"client-request","rpcId":"t77-6","method":"session/prompt","payload":{"args":{"request":{"requestId":"t77-prompt-2","sessionId":"session-f1d5cae9-947b-4136-8782-438e7da1d45a","mode":"queue","content":[{"type":"text","text":"Please invoke each of your device tools once, in descriptor order, and report the results."}]}}}}

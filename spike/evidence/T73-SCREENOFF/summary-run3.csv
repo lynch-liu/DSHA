@@ -1,0 +1,11 @@
+﻿round,asleep_wakefulness,denied_while_asleep,deferred_log,listening_while_asleep,listen_ms_after_wake,engine_listening_seen,terminal_never_listened,freeze_lines,pass,note
+1,Dozing,1,1,0,4623,1,0,13,1,pid_asleep=27822;pid_after=27822;wk_after=Awake
+2,Dozing,1,1,0,4545,1,0,15,1,pid_asleep=28200;pid_after=28200;wk_after=Awake
+3,Dozing,1,1,0,4504,1,0,13,1,pid_asleep=28590;pid_after=28590;wk_after=Awake
+4,Dozing,1,1,0,4588,1,0,14,1,pid_asleep=29040;pid_after=29040;wk_after=Awake
+5,Dozing,1,1,0,4554,1,0,15,1,pid_asleep=29349;pid_after=29349;wk_after=Awake
+6,Dozing,1,1,0,4609,1,0,27,1,pid_asleep=29652;pid_after=29652;wk_after=Awake
+7,Dozing,1,1,0,4607,1,0,26,1,pid_asleep=29955;pid_after=29955;wk_after=Awake
+8,Dozing,1,1,0,4649,1,0,34,1,pid_asleep=30264;pid_after=30264;wk_after=Awake
+9,Dozing,1,1,0,4602,1,0,18,1,pid_asleep=30577;pid_after=30577;wk_after=Awake
+10,Dozing,1,1,0,4680,1,0,14,1,pid_asleep=30907;pid_after=30907;wk_after=Awake

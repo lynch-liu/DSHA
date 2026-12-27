@@ -1,0 +1,1 @@
+{"type":"client-request","rpcId":"p1","method":"session/prompt","payload":{"args":{"request":{"requestId":"t77-req-9","sessionId":"session-e77dd96b-a87a-4b68-8714-4720c57b35c5","mode":"queue","content":[{"type":"text","text":"call device_status"}]}}}}

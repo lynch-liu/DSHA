@@ -1,0 +1,2 @@
+grep -n 'session-persistence\|sessionPersistence\|session-persist' files/engine-3030474175ca8caf/files/dsh-home/profiles/dsh-mobile/cordis.yml files/engine-3030474175ca8caf/files/dsh-home/profiles/dsh-mobile/cordis.patch.yml 2>/dev/null | head -10
+grep -c '' files/engine-3030474175ca8caf/files/dsh-home/profiles/dsh-mobile/cordis.yml

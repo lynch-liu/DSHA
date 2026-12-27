@@ -1,0 +1,6 @@
+
+# t77 fake-llm route: point llm-deepseek at the adb-reversed fake server
+- id: llm-deepseek
+  name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+  config:
+    baseURL: http://10.0.2.2:8787

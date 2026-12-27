@@ -1,0 +1,7 @@
+﻿--------- beginning of main
+12-24 20:55:12.914 I/EngineInstaller( 1643): profile patch seeded -> /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/cordis.patch.yml
+12-24 20:55:12.914 I/EngineInstaller( 1643): node_modules link seeded -> /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/node_modules
+12-24 20:55:12.915 I/EngineService( 1643): engine dir=/data/data/com.dsh.shell/files/engine-f278621271898ea8
+12-24 20:55:12.936 I/EngineInstaller( 1643): home sync: 4 files, changed=1
+12-24 20:55:12.947 I/DSHSHELL( 1643): engine started: libnode=/data/app/~~zUiJIm-LE0X-zag3fXrL_Q==/com.dsh.shell-ryf7x8BZZsFwtmnAE35vRg==/lib/arm64/libnode.so engineDir=/data/data/com.dsh.shell/files/engine-f278621271898ea8 dshHome=/data/user/0/com.dsh.shell/files/dsh-home bridgeFd=178
+12-24 20:55:15.755 I/EngineService( 1643): engine listening http://127.0.0.1:41973 entryUrl=http://127.0.0.1:41973/?token=QRQgeWdFS-bVjIj0vR_czFWufuiQ-UCVm5NKKf0mTaE

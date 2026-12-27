@@ -1,0 +1,1 @@
+grep -n -i 'error\|fail\|exception\|cannot\|not configured' files/dsh-home/engine-stdout.log | tail -30

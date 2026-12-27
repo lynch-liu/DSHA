@@ -1,0 +1,11 @@
+﻿round 1 : wk=Dozing denied=1 deferred=1 asleep_listen=0 seen=1 listen_ms_after_wake=4623 terminal=0 freeze=13 wk_after=Awake PASS=1
+round 2 : wk=Dozing denied=1 deferred=1 asleep_listen=0 seen=1 listen_ms_after_wake=4545 terminal=0 freeze=15 wk_after=Awake PASS=1
+round 3 : wk=Dozing denied=1 deferred=1 asleep_listen=0 seen=1 listen_ms_after_wake=4504 terminal=0 freeze=13 wk_after=Awake PASS=1
+round 4 : wk=Dozing denied=1 deferred=1 asleep_listen=0 seen=1 listen_ms_after_wake=4588 terminal=0 freeze=14 wk_after=Awake PASS=1
+round 5 : wk=Dozing denied=1 deferred=1 asleep_listen=0 seen=1 listen_ms_after_wake=4554 terminal=0 freeze=15 wk_after=Awake PASS=1
+round 6 : wk=Dozing denied=1 deferred=1 asleep_listen=0 seen=1 listen_ms_after_wake=4609 terminal=0 freeze=27 wk_after=Awake PASS=1
+round 7 : wk=Dozing denied=1 deferred=1 asleep_listen=0 seen=1 listen_ms_after_wake=4607 terminal=0 freeze=26 wk_after=Awake PASS=1
+round 8 : wk=Dozing denied=1 deferred=1 asleep_listen=0 seen=1 listen_ms_after_wake=4649 terminal=0 freeze=34 wk_after=Awake PASS=1
+round 9 : wk=Dozing denied=1 deferred=1 asleep_listen=0 seen=1 listen_ms_after_wake=4602 terminal=0 freeze=18 wk_after=Awake PASS=1
+round 10 : wk=Dozing denied=1 deferred=1 asleep_listen=0 seen=1 listen_ms_after_wake=4680 terminal=0 freeze=14 wk_after=Awake PASS=1
+SUMMARY pass=10/10 -> C:\LOCAL\DSHA\repo\spike\evidence\T73-SCREENOFF\summary-run3.csv

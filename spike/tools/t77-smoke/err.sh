@@ -1,0 +1,1 @@
+grep -n -B2 -A8 'Fiber.resolveConfig\|Error\|error' files/dsh-home/engine-stdout.log | tail -40

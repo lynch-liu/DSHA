@@ -1,0 +1,1 @@
+tail -20 files/dsh-home/engine-stdout.log

@@ -1,0 +1,3 @@
+ARGV ["C:\\Users\\ishan\\AppData\\Local\\Programs\\DSH NEXT\\resources\\runtime\\x64\\primary-runtime\\dependencies\\node\\bin\\node.exe","C:\\LOCAL\\DSHA\\repo\\android\\build\\payload-staging\\bin\\dsh.mjs","--profile","dsh-mobile","--dump-config"]
+[probe-entry 2026-12-24T12:47:16.169Z +0.0s] boot cwd=C:\LOCAL\DSHA\repo\android\build\payload-staging home=C:\LOCAL\DSHA\repo\spike\tools\t76\verify\scratch-B\home platform=win32 arch=x64 node=v24.22.3 execPath=C:\Users\ishan\AppData\Local\Programs\DSH NEXT\resources\runtime\x64\primary-runtime\dependencies\node\bin\node.exe pid=37868
+[probe-entry 2026-12-24T12:47:16.379Z +0.2s] runCli resolved (main CLI promise settled) exitCode=undefined undefined

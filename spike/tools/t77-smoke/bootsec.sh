@@ -1,0 +1,1 @@
+awk '/ARGV/{n++} n>=1' files/dsh-home/engine-stdout.log | tail -40

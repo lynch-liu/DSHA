@@ -1,0 +1,49 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+#
+# t33（设备实测）：无 id 的 insert 补丁把条目追加到顶层树（cordis-plugin-include
+# applyPatches: patch 无 id 且带 insert → data.push(...clone)），由此把能力桥
+# 插件 android-device 挂进 profile——设备端 capability/list 14 工具注册冒烟的
+# 前提（t32 仅主机侧 Duplex 冒烟；载荷树此前无此插件，注册从未在真机发生）。
+# DSH_BRIDGE_FD 由壳层 JNI 注入（dshshell.c），插件 apply() 直读进程环境。
+- insert:
+  - id: android-device
+    name: '@dsh-android/plugin-device'
+
+# t35/t63（permission-presets 组合层根治）：无 id 的 insert 追加 android-shell
+# 行（AndroidShellExecutor：/system/bin/sh + sandboxMode='danger-full-access'），
+# permission-presets 激活校验（要求带沙箱 executor）由此通过，preset 派生不再
+# pending。android-shell/bash-sandbox/approval/permission 均为 id-addressed
+# **patch**（扁平条目，与 dsh-base cordis.patch.yml 同格式）：applyPatches 非
+# insert 补丁按 key 覆盖目标条目（target[key]=value），必须自带 name（否则
+# "name is required"，行被禁用——t63 真机实测）。disable bash-sandbox 确保
+# ctx.shell 唯一指向 android-shell（dsh-base 在非 win32 平台默认启用
+# bash-sandbox，双 shell 服务竞争会派生不匹配组合 → "match no preset"）。
+- insert:
+  - id: android-shell
+    name: '@dsh-android/android-shell'
+- id: bash-sandbox
+  name: '@deepseek-ai/dsh-bash-sandbox'
+  config:
+    enabled: false
+- id: approval
+  name: '@deepseek-ai/dsh-user-approval'
+  config:
+    policy: ask
+- id: permission
+  name: '@deepseek-ai/dsh-permission-presets'
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+      android-app-sandbox:
+        sandbox: danger-full-access
+        approval: ask

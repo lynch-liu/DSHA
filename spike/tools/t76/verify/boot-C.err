@@ -1,0 +1,25 @@
+ARGV ["C:\\Users\\ishan\\.dsh\\dsh-runtimes\\dsh-next-primary-runtime\\dependencies\\node\\bin\\node.exe","C:\\LOCAL\\DSHA\\repo\\android\\build\\payload-staging\\bin\\dsh.mjs","--profile","dsh-mobile","--host","127.0.0.1","--port","0","--no-open"]
+[probe-entry 2026-12-25T12:16:36.293Z +0.0s] boot cwd=C:\LOCAL\DSHA\repo\android\build\payload-staging home=C:\LOCAL\DSHA\repo\spike\tools\t76\verify\scratch-C\home platform=win32 arch=x64 node=v24.22.3 execPath=C:\Users\ishan\.dsh\dsh-runtimes\dsh-next-primary-runtime\dependencies\node\bin\node.exe pid=19780
+dsh: warning: 3 entries did not activate
+permission (@deepseek-ai/dsh-permission-presets): pending (waiting for service: shell)
+android-device (@dsh-android/plugin-device): failed to import: ModuleNotFoundError: Cannot find package '@dsh-android/plugin-device'
+    at file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:599:19
+    at async importFailure (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5664:3)
+    at async inactiveEntries (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5739:30)
+    at async auditStartupEntries (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5853:19)
+    at async boot (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5922:3)
+    at async runProfile (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh/lib/profile-boot-Dpu3FVYA.js:317:15)
+    at async Module.runCli (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh/lib/bin-BZbjGkn1.js:212:5)
+    at async runCli (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh/lib/bin.js:21:2)
+    at async file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/bin/dsh.mjs:52:13
+android-shell (@dsh-android/android-shell): failed to import: ModuleNotFoundError: Cannot find package '@dsh-android/android-shell'
+    at file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/cordis-plugin-loader/lib/index.js:599:19
+    at async importFailure (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5664:3)
+    at async inactiveEntries (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5739:30)
+    at async auditStartupEntries (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5853:19)
+    at async boot (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:5922:3)
+    at async runProfile (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh/lib/profile-boot-Dpu3FVYA.js:317:15)
+    at async Module.runCli (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh/lib/bin-BZbjGkn1.js:212:5)
+    at async runCli (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh/lib/bin.js:21:2)
+    at async file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/bin/dsh.mjs:52:13
+[probe-entry 2026-12-25T12:16:39.171Z +2.9s] runCli resolved (main CLI promise settled) exitCode=undefined undefined

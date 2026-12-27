@@ -1,0 +1,1 @@
+{"type":"client-request","rpcId":"t77-1","method":"session/create","payload":{"args":{"request":{"cwd":"/data/local/tmp"}}}}

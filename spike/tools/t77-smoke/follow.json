@@ -1,0 +1,1 @@
+{"type":"client-request","rpcId":"t77-8","method":"session/follow","payload":{"args":{"request":{"address":{"kind":"session","sessionId":"session-f1d5cae9-947b-4136-8782-438e7da1d45a"},"activate":true}}}}

@@ -1,0 +1,1 @@
+grep -nE 'agent|turn|llm|tool|error' files/dsh-home/engine-stdout.log | tail -15

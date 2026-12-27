@@ -1,0 +1,108 @@
+﻿--------- beginning of main
+12-24 20:52:53.699 31284 31284 D AndroidRuntime: Shutting down VM
+--------- beginning of crash
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: FATAL EXCEPTION: main
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: Process: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0, PID: 31284
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: android.app.RemoteServiceException: shell-induced crash
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: 	at android.app.ActivityThread.throwRemoteServiceException(ActivityThread.java:2057)
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: 	at android.app.ActivityThread.access$2800(ActivityThread.java:254)
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2279)
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:233)
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:344)
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8212)
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:584)
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: 	at com.android.internal.os.ChildZygoteInit.runZygoteServer(ChildZygoteInit.java:136)
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: 	at com.android.internal.os.WebViewZygoteInit.main(WebViewZygoteInit.java:147)
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:584)
+12-24 20:52:53.700 31284 31284 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1034)
+12-24 20:52:55.707 31284 31284 F DEBUG   : *** engrave_tombstone_ucontext ***
+12-24 20:52:55.717 31284 31284 E DEBUG   : failed to read /proc/uptime: Permission denied
+12-24 20:52:55.950 31284 31284 F DEBUG   : Process name is com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0, not key_process
+12-24 20:52:55.950 31284 31284 F DEBUG   : keyProcess: 0
+12-24 20:52:55.950 31284 31284 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-24 20:52:55.950 31284 31284 F DEBUG   : Build fingerprint: 'OnePlus/OnePlus7TPro/OnePlus7TPro:12/SKQ1.211113.001/Q.202303230244:user/release-keys'
+12-24 20:52:55.950 31284 31284 F DEBUG   : Revision: '0'
+12-24 20:52:55.950 31284 31284 F DEBUG   : ABI: 'arm64'
+12-24 20:52:55.950 31284 31284 F DEBUG   : Timestamp: 2026-12-24 20:52:55.717657335+0800
+12-24 20:52:55.950 31284 31284 F DEBUG   : Process uptime: 0s
+12-24 20:52:55.950 31284 31284 F DEBUG   : Cmdline: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 20:52:55.950 31284 31284 F DEBUG   : pid: 31284, tid: 31284, name: ocessService0:0  >>> com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 <<<
+12-24 20:52:55.950 31284 31284 F DEBUG   : uid: 99253
+12-24 20:52:55.950 31284 31284 F DEBUG   : signal 0 (SIGTRAP), code 1 (TRAP_BRKPT), fault addr --------
+12-24 20:52:55.950 31284 31284 F DEBUG   : Abort message: '[FATAL:base/android/java_exception_reporter.cc:93] Uncaught exception
+12-24 20:52:55.950 31284 31284 F DEBUG   : '
+12-24 20:52:55.950 31284 31284 F DEBUG   :     x0  0000000000000002  x1  0000007b1e5e9ff1  x2  000000ffffffffff  x3  0000000000000000
+12-24 20:52:55.950 31284 31284 F DEBUG   :     x4  0000000000000000  x5  68736f646277645e  x6  68736f646277645e  x7  7f7f7f7f7f7f7f7f
+12-24 20:52:55.950 31284 31284 F DEBUG   :     x8  0000000000000000  x9  0000000000000000  x10 0000000000000046  x11 0000000000000047
+12-24 20:52:55.950 31284 31284 F DEBUG   :     x12 0000000000000045  x13 000000000000000a  x14 0000007604a50a84  x15 000000006f697470
+12-24 20:52:55.950 31284 31284 F DEBUG   :     x16 0000000000000001  x17 0000007c218f7f10  x18 0000007c2e8c4000  x19 0000007fe7f72ad8
+12-24 20:52:55.950 31284 31284 F DEBUG   :     x20 0000000000000045  x21 0000007fe7f72a10  x22 0000007b1e5ea008  x23 0000007c2d8d0f80
+12-24 20:52:55.950 31284 31284 F DEBUG   :     x24 0000000000000046  x25 000000000000005f  x26 0000000000000046  x27 0000007b1e5e9000
+12-24 20:52:55.950 31284 31284 F DEBUG   :     x28 0000000000000045  x29 0000007fe7f729b0
+12-24 20:52:55.950 31284 31284 F DEBUG   :     lr  0000007b1a7b1c10  sp  0000007fe7f72580  pc  0000007b1a7b1d50  pst 0000000060000000
+12-24 20:52:55.950 31284 31284 F DEBUG   : backtrace:
+12-24 20:52:55.950 31284 31284 F DEBUG   :   NOTE: Function names and BuildId information is missing for some frames due
+12-24 20:52:55.950 31284 31284 F DEBUG   :   NOTE: to unreadable libraries. For unwinds of apps, only shared libraries
+12-24 20:52:55.950 31284 31284 F DEBUG   :   NOTE: found under the lib/ directory are readable.
+12-24 20:52:55.950 31284 31284 F DEBUG   :   NOTE: On this device, run setenforce 0 to make the libraries readable.
+12-24 20:52:55.950 31284 31284 F DEBUG   :       #00 pc 0000000005f8ad50  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!libwebviewchromium.so (BuildId: e06b67cbc1edda8c5ec0aee3a5ec810b5ccbc6d8)
+12-24 20:52:55.950 31284 31284 F DEBUG   :       #01 pc 0000000001c821b4  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!libwebviewchromium.so (BuildId: e06b67cbc1edda8c5ec0aee3a5ec810b5ccbc6d8)
+12-24 20:52:55.950 31284 31284 F DEBUG   :       #02 pc 0000000005f8ad7c  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!libwebviewchromium.so (BuildId: e06b67cbc1edda8c5ec0aee3a5ec810b5ccbc6d8)
+12-24 20:52:55.950 31284 31284 F DEBUG   :       #03 pc 0000000003434eb4  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!libwebviewchromium.so (Java_J_N_VOZ+504) (BuildId: e06b67cbc1edda8c5ec0aee3a5ec810b5ccbc6d8)
+12-24 20:52:55.950 31284 31284 F DEBUG   :       #04 pc 00000000000336f4  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/oat/arm64/base.odex.backup (deleted)
+12-24 20:52:56.222 32628 32628 E DEBUG   : failed to read /proc/uptime: Permission denied
+12-24 20:52:56.607 32628 32628 F DEBUG   : Process name is com.dsh.shell, not key_process
+12-24 20:52:56.607 32628 32628 F DEBUG   : keyProcess: 0
+12-24 20:52:56.607 32628 32628 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-24 20:52:56.607 32628 32628 F DEBUG   : Build fingerprint: 'OnePlus/OnePlus7TPro/OnePlus7TPro:12/SKQ1.211113.001/Q.202303230244:user/release-keys'
+12-24 20:52:56.607 32628 32628 F DEBUG   : Revision: '0'
+12-24 20:52:56.607 32628 32628 F DEBUG   : ABI: 'arm64'
+12-24 20:52:56.607 32628 32628 F DEBUG   : Timestamp: 2026-12-24 20:52:56.221564314+0800
+12-24 20:52:56.607 32628 32628 F DEBUG   : Process uptime: 0s
+12-24 20:52:56.607 32628 32628 F DEBUG   : Cmdline: com.dsh.shell
+12-24 20:52:56.607 32628 32628 F DEBUG   : pid: 31241, tid: 31241, name: com.dsh.shell  >>> com.dsh.shell <<<
+12-24 20:52:56.607 32628 32628 F DEBUG   : uid: 10302
+12-24 20:52:56.607 32628 32628 F DEBUG   : signal 5 (SIGTRAP), code 1 (TRAP_BRKPT), fault addr 0x7b1a7b1d50
+12-24 20:52:56.607 32628 32628 F DEBUG   : Abort message: '[FATAL:third_party/crashpad/crashpad/client/crashpad_client_linux.cc:763] Render process (31284)'s crash wasn't handled by all associated  webviews, triggering application crash.
+12-24 20:52:56.607 32628 32628 F DEBUG   : '
+12-24 20:52:56.607 32628 32628 F DEBUG   :     x0  0000000000000002  x1  0000007b1e5e9ff1  x2  000f000000000000  x3  0000000000000000
+12-24 20:52:56.607 32628 32628 F DEBUG   :     x4  0000000000000000  x5  726071622e63606f  x6  726071622e63606f  x7  7f7f7f7f7f7f7f7f
+12-24 20:52:56.607 32628 32628 F DEBUG   :     x8  0000000000000000  x9  0000000000000000  x10 00000000000000b3  x11 00000000000000b4
+12-24 20:52:56.607 32628 32628 F DEBUG   :     x12 00000000000000b2  x13 000000000000000a  x14 0000007fe7f70878  x15 0000000000000000
+12-24 20:52:56.608 32628 32628 F DEBUG   :     x16 0000000000000001  x17 0000007c218f7f10  x18 0000007c2e8c4000  x19 0000007fe7f70cf0
+12-24 20:52:56.608 32628 32628 F DEBUG   :     x20 00000000000000b2  x21 0000007fe7f70c30  x22 0000007b1e5ea008  x23 0000007c2d8d0f80
+12-24 20:52:56.608 32628 32628 F DEBUG   :     x24 00000000000000b3  x25 0000000000000000  x26 00000000000000b3  x27 0000007b1e5e9000
+12-24 20:52:56.608 32628 32628 F DEBUG   :     x28 00000000000000b2  x29 0000007fe7f70bd0
+12-24 20:52:56.608 32628 32628 F DEBUG   :     lr  0000007b1a7b1c10  sp  0000007fe7f707a0  pc  0000007b1a7b1d50  pst 0000000060000000
+12-24 20:52:56.608 32628 32628 F DEBUG   : backtrace:
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #00 pc 0000000005f8ad50  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!libwebviewchromium.so (BuildId: e06b67cbc1edda8c5ec0aee3a5ec810b5ccbc6d8)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #01 pc 0000000001c821b4  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!libwebviewchromium.so (BuildId: e06b67cbc1edda8c5ec0aee3a5ec810b5ccbc6d8)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #02 pc 0000000005f8ad7c  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!libwebviewchromium.so (BuildId: e06b67cbc1edda8c5ec0aee3a5ec810b5ccbc6d8)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #03 pc 0000000006556c34  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!libwebviewchromium.so (BuildId: e06b67cbc1edda8c5ec0aee3a5ec810b5ccbc6d8)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #04 pc 00000000075b6cfc  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!libwebviewchromium.so (BuildId: e06b67cbc1edda8c5ec0aee3a5ec810b5ccbc6d8)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #05 pc 0000000003be77fc  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!libwebviewchromium.so (BuildId: e06b67cbc1edda8c5ec0aee3a5ec810b5ccbc6d8)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #06 pc 0000000003759600  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!libwebviewchromium.so (BuildId: e06b67cbc1edda8c5ec0aee3a5ec810b5ccbc6d8)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #07 pc 00000000031a7c88  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!libwebviewchromium.so (BuildId: e06b67cbc1edda8c5ec0aee3a5ec810b5ccbc6d8)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #08 pc 00000000031a7844  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!libwebviewchromium.so (BuildId: e06b67cbc1edda8c5ec0aee3a5ec810b5ccbc6d8)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #09 pc 0000000005fd7bd8  /data/app/~~bu3GLILmSZJUt1-y9CIeRw==/com.google.android.webview-3iE6DKwBzpiEQL-SsJk6Jg==/base.apk!libwebviewchromium.so (BuildId: e06b67cbc1edda8c5ec0aee3a5ec810b5ccbc6d8)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #10 pc 0000000000018184  /system/lib64/libutils.so (android::Looper::pollInner(int)+916) (BuildId: 35086774ccd6a31df507943fb218149a)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #11 pc 0000000000017d84  /system/lib64/libutils.so (android::Looper::pollOnce(int, int*, int*, void**)+116) (BuildId: 35086774ccd6a31df507943fb218149a)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #12 pc 0000000000154fa4  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce(_JNIEnv*, _jobject*, long, int)+48) (BuildId: f5282a9c8dd6d2535a490ff65f1319c8)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #13 pc 0000000000288270  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+144) (BuildId: a47994c420371ffbd05d16fc9a15ac9f)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #14 pc 0000000000270cf4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+612) (BuildId: a47994c420371ffbd05d16fc9a15ac9f)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #15 pc 00000000006a456c  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)+1888) (BuildId: a47994c420371ffbd05d16fc9a15ac9f)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #16 pc 00000000004a1b2c  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)+684) (BuildId: a47994c420371ffbd05d16fc9a15ac9f)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #17 pc 00000000004b2178  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+8) (BuildId: a47994c420371ffbd05d16fc9a15ac9f)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #18 pc 00000000004712cc  /system/framework/framework.jar (android.os.MessageQueue.next+0)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #19 pc 00000000004b1584  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+1216) (BuildId: a47994c420371ffbd05d16fc9a15ac9f)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #20 pc 00000000002883a8  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+88) (BuildId: a47994c420371ffbd05d16fc9a15ac9f)
+12-24 20:52:56.608 32628 32628 F DEBUG   :       #21 pc 0000000002055844  /memfd:jit-cache (deleted)
+12-24 20:52:58.223 32674 32695 I EngineInstaller: profile patch seeded -> /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/cordis.patch.yml
+12-24 20:52:58.223 32674 32695 I EngineInstaller: node_modules link seeded -> /data/user/0/com.dsh.shell/files/dsh-home/profiles/dsh-mobile/node_modules
+12-24 20:52:58.224 32674 32695 I EngineService: engine dir=/data/data/com.dsh.shell/files/engine-f278621271898ea8
+12-24 20:52:58.252 32674 32695 I EngineInstaller: home sync: 4 files, changed=0
+12-24 20:52:58.268 32674 32695 I DSHSHELL: engine started: libnode=/data/app/~~zUiJIm-LE0X-zag3fXrL_Q==/com.dsh.shell-ryf7x8BZZsFwtmnAE35vRg==/lib/arm64/libnode.so engineDir=/data/data/com.dsh.shell/files/engine-f278621271898ea8 dshHome=/data/user/0/com.dsh.shell/files/dsh-home bridgeFd=86
+12-24 20:53:01.202 32674 32702 I EngineService: engine listening http://127.0.0.1:40997 entryUrl=http://127.0.0.1:40997/?token=PLLaAKxqihmhITIL_jLjOrZTGNoe_51VyCxtuTSM0Mk

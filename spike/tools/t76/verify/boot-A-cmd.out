@@ -1,0 +1,1 @@
+BOOT-A FAIL exit=null errTail=    at async runCli (file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/node_modules/@deepseek-ai/dsh/lib/bin.js:21:2) |     at async file:///C:/LOCAL/DSHA/repo/android/build/payload-staging/bin/dsh.mjs:52:13 | [probe-entry 2026-12-24T12:54:23.023Z +3.1s] runCli resolved (main CLI promise settled) exitCode=undefined undefined | 

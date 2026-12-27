@@ -1,0 +1,2 @@
+﻿round,asleep_wakefulness,denied_while_asleep,deferred_log,listening_while_asleep,listen_ms_after_wake,engine_listening_seen,terminal_never_listened,freeze_lines,pass,note
+1,Dozing,1,1,0,,0,0,92,0,pid_asleep=24224;pid_after=;wk_after=Awake

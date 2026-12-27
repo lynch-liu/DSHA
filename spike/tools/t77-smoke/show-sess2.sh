@@ -1,0 +1,2 @@
+ls -la files/dsh-home/sessions/--data-local-tmp--/session-f1d5cae9-947b-4136-8782-438e7da1d45a/ 2>/dev/null
+tail -c 800 files/dsh-home/sessions/--data-local-tmp--/session-f1d5cae9-947b-4136-8782-438e7da1d45a/session.jsonl 2>/dev/null

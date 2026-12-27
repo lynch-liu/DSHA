@@ -1,0 +1,1 @@
+grep -n 'llm\|model\|error\|Error\|failed\|tool' files/dsh-home/engine-stdout.log | tail -15
