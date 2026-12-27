@@ -271,6 +271,16 @@ if (-not (Test-Path $PnpmCjs)) { throw "missing pnpm entrypoint: $PnpmCjs" }
     --app-boot (Join-Path $PayloadSrc 'node_modules\@deepseek-ai\dsh-app-boot\lib\index.js') `
     --pnpm $PnpmCjs --work $PreinstallWork --report $PreinstallReport `
     --builtin-source (Join-Path $PayloadSrc 'node_modules\@dsh-android')
+if ($LASTEXITCODE -ne 0) { throw "t82 preinstall failed (exit $LASTEXITCODE); see $Build\preinstall-plugins.log" }
+# The device has no system pnpm. Ship the same CLI distribution used above in
+# the staged engine so plugin operations in the running app can invoke it with
+# the embedded Node launcher; preload/android-env.cjs publishes that command.
+$PnpmPackage = Split-Path -Parent (Split-Path -Parent $PnpmCjs)
+$RuntimePnpmDst = Join-Path $PayloadSrc 'node_modules\pnpm'
+if (-not (Test-Path (Join-Path $PnpmPackage 'bin\pnpm.mjs'))) { throw "missing pnpm runtime: $PnpmPackage" }
+if (Test-Path $RuntimePnpmDst) { Remove-Item $RuntimePnpmDst -Recurse -Force }
+Copy-Item $PnpmPackage $RuntimePnpmDst -Recurse -Force
+if (-not (Test-Path (Join-Path $RuntimePnpmDst 'bin\pnpm.mjs'))) { throw "pnpm runtime staging failed: $RuntimePnpmDst" }
 # Android engine preload: pins plugin temp paths to the app-private directory
 # and publishes the executable Node launcher to plugin host code.
 $AndroidPreload = Join-Path $root 'preload\android-env.cjs'
@@ -284,7 +294,21 @@ if (-not $EntryText.Contains('import "./android-env.cjs";')) {
     $EntryText = $EntryText.Replace($EntryImport, "import `"./android-env.cjs`";`n$EntryImport")
     [System.IO.File]::WriteAllText($EntryPath, $EntryText, [System.Text.UTF8Encoding]::new($false))
 }
-if ($LASTEXITCODE -ne 0) { throw "t82 preinstall failed (exit $LASTEXITCODE); see $Build\preinstall-plugins.log" }
+# The preloader supplies the Android package-manager executable to the public
+# runCli launcher option, so profile plugin operations need no PATH pnpm shim.
+$EntryCall = 'await runCli();'
+$EntryCallPatched = 'await runCli(globalThis.__dshaAndroidCliOptions);'
+if ($EntryText.Contains($EntryCall)) {
+    $EntryText = $EntryText.Replace($EntryCall, $EntryCallPatched)
+    [System.IO.File]::WriteAllText($EntryPath, $EntryText, [System.Text.UTF8Encoding]::new($false))
+} elseif (-not $EntryText.Contains($EntryCallPatched)) {
+    throw "engine entry missing expected runCli call: $EntryPath"
+}
+# dsh-market re-invokes the CLI through process.argv[1] when it ends in
+# bin.js, bin.ts or dsh. Stage an extensionless copy of the patched entry so
+# child invocations load the same preload and launcher-owned pnpm invocation.
+$SelfEntryPath = Join-Path $PayloadSrc 'bin\dsh'
+Copy-Item $EntryPath $SelfEntryPath -Force
 # Compress-Archive 在 Windows 上写反斜杠条目名（bin\dsh.mjs），设备端 ZipInputStream
 # 会按字面文件名落盘 → 全部平铺成反斜杠文件名，node require 全挂。改用 .NET
 # ZipFile，条目名强制正斜杠（与 T102 engine.zip 口径一致，deflate）。
