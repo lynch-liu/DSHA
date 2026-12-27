@@ -217,6 +217,30 @@ if ($ProbeT71) {
     & (Join-Path $RepoRoot 'spike\tools\t71-probe\inject-probe.ps1') -PayloadDir $PayloadSrc
     if ($LASTEXITCODE -ne 0) { throw 't71 probe injection failed' }
 }
+# t81: npm-published client bundles still carry the build-time placeholder
+# `{}.DSH_CLIENT_VERSION`. The official web build substitutes it; serving the
+# raw lib/client.js leaves it undefined, so the account UI throws
+# "account: this client build carries no DSH_CLIENT_VERSION" before any sign-in
+# RPC is sent. Inline the real package version into every bundle that still
+# carries the placeholder (5 bundles at 0.3.0-rc.4), on the staged payload only,
+# so every build is reproducible and no device file is hand-patched.
+$ClientVersion = (Get-Content (Join-Path $PayloadSrc 'node_modules\@deepseek-ai\dsh-web-app\package.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version
+if (-not $ClientVersion) { throw 'client version placeholder patch: cannot read dsh-web-app version' }
+$ClientVersionPatched = 0
+$ClientVersionAlready = 0
+$ClientVersionLiteral = '"' + $ClientVersion + '"'
+Get-ChildItem (Join-Path $PayloadSrc 'node_modules\@deepseek-ai') -Recurse -Filter 'client.js' -File | ForEach-Object {
+    $clientText = [System.IO.File]::ReadAllText($_.FullName)
+    if ($clientText.Contains('{}.DSH_CLIENT_VERSION')) {
+        [System.IO.File]::WriteAllText($_.FullName, $clientText.Replace('{}.DSH_CLIENT_VERSION', $ClientVersionLiteral), [System.Text.UTF8Encoding]::new($false))
+        $ClientVersionPatched++
+    } elseif ($clientText.Contains($ClientVersionLiteral)) {
+        # already inlined by an earlier build on the same staging tree
+        $ClientVersionAlready++
+    }
+}
+if ($ClientVersionPatched -eq 0 -and $ClientVersionAlready -eq 0) { throw 'client version placeholder patch: no bundle carried {}.DSH_CLIENT_VERSION and none was already inlined' }
+Write-Host "client version placeholder: inlined $ClientVersion into $ClientVersionPatched bundles ($ClientVersionAlready already inlined)"
 # Compress-Archive 在 Windows 上写反斜杠条目名（bin\dsh.mjs），设备端 ZipInputStream
 # 会按字面文件名落盘 → 全部平铺成反斜杠文件名，node require 全挂。改用 .NET
 # ZipFile，条目名强制正斜杠（与 T102 engine.zip 口径一致，deflate）。

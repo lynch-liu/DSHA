@@ -62,6 +62,22 @@ class EngineService : Service() {
         // 不影响首次冷启；同进程内 Activity 重建/重开时服务已在跑，原 ACTION_LISTEN
         // 广播发出时进程里还没有 Activity 的 receiver —— 由 onStartCommand 重发补链。
         @Volatile var lastEntryUrl: String? = null
+        // t80：API 37 真机实证，同进程动态 RECEIVER_NOT_EXPORTED receiver 收不到
+        // 隐式 action 自广播（dumpsys：enq 后 terminalCount=0、dispatchClockTime=1970
+        // 永不派发），t79「重发广播补链」无效。改为进程内直接回调（壳 Activity 与
+        // EngineService 同进程同 UID），广播仅作兼容兜底并 setPackage 显式化。
+        private val uiObservers = java.util.concurrent.CopyOnWriteArrayList<(String, String?) -> Unit>()
+        fun addUiObserver(o: (String, String?) -> Unit) { if (!uiObservers.contains(o)) uiObservers.add(o) }
+        fun removeUiObserver(o: (String, String?) -> Unit) { uiObservers.remove(o) }
+    }
+
+    /** t80：把服务事件（ACTION_LISTEN / ACTION_DIED）直送同进程 UI 观察者。 */
+    private fun notifyUi(action: String, value: String?) {
+        val i = Intent(action).setPackage(packageName)
+        if (action == ACTION_LISTEN) i.putExtra(EXTRA_ENTRY_URL, value)
+        else i.putExtra(EXTRA_LAST_FAILURE, value)
+        sendBroadcast(i)
+        handler.post { for (o in uiObservers) runCatching { o(action, value) } }
     }
 
     private var engineStarted = false
@@ -156,7 +172,7 @@ class EngineService : Service() {
             val cached = lastEntryUrl
             if (cached != null) {
                 Log.i(TAG, "engine already running; re-sending ACTION_LISTEN entryUrl=$cached")
-                sendBroadcast(Intent(ACTION_LISTEN).putExtra(EXTRA_ENTRY_URL, cached))
+                notifyUi(ACTION_LISTEN, cached)
             }
             return START_STICKY
         }
@@ -171,6 +187,8 @@ class EngineService : Service() {
     private fun startEngineWithRetry(attempt: Int) {
         Thread({
             try {
+                // t80：重启期间旧 entryUrl 失效，先清缓存，避免 UI 拿到过期地址。
+                lastEntryUrl = null
                 val engineDir = EngineInstaller.ensure(this) ?: run {
                     engineStartFailed("engine ensure FAILED", attempt)
                     return@Thread
@@ -220,7 +238,7 @@ class EngineService : Service() {
                     // onResume 读到旧失败文件会跳过 maybeStartService，UI 卡死。
                     runCatching { File(filesDir, LAST_FAILURE_FILE).delete() }
                         .onFailure { Log.e(TAG, "clear last failure FAILED: ${it.message}") }
-                    sendBroadcast(Intent(ACTION_LISTEN).putExtra(EXTRA_ENTRY_URL, entryUrl))
+                    notifyUi(ACTION_LISTEN, entryUrl)
                 }
             } catch (e: Exception) {
                 engineStartFailed("engine thread FAILED: ${e.javaClass.name}: ${e.message}", attempt)
@@ -242,7 +260,7 @@ class EngineService : Service() {
         }
         runCatching { File(filesDir, LAST_FAILURE_FILE).writeText("$reason\n") }
             .onFailure { Log.e(TAG, "write last failure FAILED: ${it.message}") }
-        sendBroadcast(Intent(ACTION_DIED).putExtra(EXTRA_LAST_FAILURE, reason))
+        notifyUi(ACTION_DIED, reason)
         cancelKeepaliveAlarm()
         releaseWakeLock()
         stopSelf()
@@ -315,7 +333,7 @@ class EngineService : Service() {
             File(filesDir, LAST_FAILURE_FILE).writeText(
                 "engine process restart (watchdog) at " + System.currentTimeMillis() + "\n")
         }.onFailure { Log.e(TAG, "write last failure FAILED: " + it.message) }
-        sendBroadcast(Intent(ACTION_DIED).putExtra(EXTRA_LAST_FAILURE, "watchdog: engine process restart"))
+        notifyUi(ACTION_DIED, "watchdog: engine process restart")
         watchdogRunnable?.let { handler.removeCallbacks(it) }
         watchdogRunnable = null
         runCatching { pendingWatchdog?.cancel(false) }

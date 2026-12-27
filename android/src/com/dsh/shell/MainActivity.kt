@@ -10,18 +10,22 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.Message
 import android.content.pm.PackageManager
 import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
 import android.view.View
 import android.webkit.ConsoleMessage
+import android.webkit.CookieManager
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.webkit.WebChromeClient
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 
@@ -51,6 +55,8 @@ class MainActivity : Activity() {
 
     private lateinit var webView: WebView
     private lateinit var status: TextView
+    private lateinit var popupLayer: FrameLayout
+    private var authPopup: WebView? = null
     private val handler = Handler(Looper.getMainLooper())
 
     private var engineUrl: String? = null
@@ -63,28 +69,44 @@ class MainActivity : Activity() {
 
     private val listenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            when (intent.action) {
-                EngineService.ACTION_LISTEN -> {
-                    engineUrl = intent.getStringExtra(EngineService.EXTRA_ENTRY_URL)
-                    listenTimeout?.let { handler.removeCallbacks(it) }
-                    listenTimeout = null
-                    startAttempts = 0
-                    Log.i(TAG, "engine listening: $engineUrl")
-                    status.text = "engine ready"
-                    status.setTextColor(0xFF138A4A.toInt())
-                    loadEngine(engineUrl)
-                }
-                // m2a-keepalive：RestartPolicy 终态（有界重试耗尽）→ 原因可见 + 一键重启
-                EngineService.ACTION_DIED -> {
-                    val reason = intent.getStringExtra(EngineService.EXTRA_LAST_FAILURE)
-                        ?: lastFailureText()
-                    engineUrl = null
-                    Log.w(TAG, "engine died: $reason")
-                    status.text = "engine exited: $reason"
-                    status.setTextColor(0xFFB22222.toInt())
-                    status.setOnClickListener { restartEngine() }
-                    status.text = "engine exited: $reason — tap to restart"
-                }
+            val action = intent.action
+            val value = if (action == EngineService.ACTION_DIED) {
+                intent.getStringExtra(EngineService.EXTRA_LAST_FAILURE)
+            } else {
+                intent.getStringExtra(EngineService.EXTRA_ENTRY_URL)
+            }
+            handleServiceEvent(action, value)
+        }
+    }
+
+    // t80：进程内直连回调（EngineService.notifyUi），与广播兜底汇聚到同一处。
+    private val serviceUiObserver: (String, String?) -> Unit = { action, value ->
+        handleServiceEvent(action, value)
+    }
+
+    private fun handleServiceEvent(action: String?, value: String?) {
+        when (action) {
+            EngineService.ACTION_LISTEN -> {
+                if (value == null || engineUrl == value) return
+                engineUrl = value
+                listenTimeout?.let { handler.removeCallbacks(it) }
+                listenTimeout = null
+                startAttempts = 0
+                Log.i(TAG, "engine listening: $engineUrl")
+                status.text = "engine ready"
+                status.setTextColor(0xFF138A4A.toInt())
+                loadEngine(engineUrl)
+            }
+            // m2a-keepalive：RestartPolicy 终态（有界重试耗尽）→ 原因可见 + 一键重启
+            EngineService.ACTION_DIED -> {
+                val reason = value ?: lastFailureText()
+                engineUrl = null
+                EngineService.lastEntryUrl = null
+                Log.w(TAG, "engine died: $reason")
+                status.text = "engine exited: $reason"
+                status.setTextColor(0xFFB22222.toInt())
+                status.setOnClickListener { restartEngine() }
+                status.text = "engine exited: $reason — tap to restart"
             }
         }
     }
@@ -218,6 +240,10 @@ class MainActivity : Activity() {
             // （opaque origin），SPA snapshot store rehydration 失败约 15 条非致命 console
             // 错误。显式开启 DOM 存储，loopback http origin 下 localStorage 可用。
             settings.domStorageEnabled = true
+            // t81：账号登录走 window.open('about:blank') 弹窗（BrowserLogin），需允许多窗口
+            // 才会回调 WebChromeClient.onCreateWindow。
+            settings.javaScriptCanOpenWindowsAutomatically = true
+            settings.setSupportMultipleWindows(true)
         }
         root.addView(status)
         // m2a-keepalive 判据⑤：体检入口（4 类问题状态 + 可执行入口）
@@ -241,7 +267,17 @@ class MainActivity : Activity() {
         )
         // m2a-keepalive：体检容器不在 onCreate 预建空占位（t80 根因：非空占位让
         // showDoctor 的首次构建分支永远不成立）；点「自检」时 showDoctor() 懒构建并挂载。
-        setContentView(root)
+        // t81：登录弹窗层——子 WebView 覆盖在根布局之上，平时 GONE。
+        popupLayer = FrameLayout(this).apply {
+            setBackgroundColor(Color.BLACK)
+            visibility = View.GONE
+        }
+        setContentView(FrameLayout(this).apply {
+            addView(root, FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+            addView(popupLayer, FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        })
         // m2a-keepalive：状态栏点按 = 引擎不在时一键重启
         status.setOnClickListener { if (engineUrl == null) restartEngine() }
         // t33：dev/local 构建口径开启 WebView CDP 调试（真机验证 plugin bundle 加载）。
@@ -257,6 +293,12 @@ class MainActivity : Activity() {
                 request: WebResourceRequest,
             ): WebResourceResponse? {
                 if (!request.isForMainFrame) return super.shouldInterceptRequest(view, request)
+                // t81：CSP 注入只针对本机引擎页面；外站（OAuth 授权页等）原样交给 WebView，
+                // 否则会把只放行 loopback 的 CSP 注入 platform.deepseek.com 把登录页脚本全拦死。
+                val reqHost = request.url.host ?: ""
+                if (reqHost != "127.0.0.1" && reqHost != "localhost" && reqHost != "::1" && reqHost != "[::1]") {
+                    return super.shouldInterceptRequest(view, request)
+                }
                 Log.i(TAG, "CSP intercept: main-frame ${request.url}")
                 // 1) 先走 super（命中缓存/已缓冲响应时直接拿到 body）
                 var body: String? = null
@@ -357,11 +399,59 @@ class MainActivity : Activity() {
                 Log.i(TAG, "console ${consoleMessage.messageLevel()}: ${consoleMessage.message()}")
                 return true
             }
+
+            // t81（真机 19:28 用户实测「点登录没反应」）：dsh-client-ui-settings-account 的
+            // BrowserLogin.begin() 先 window.open('about:blank','_blank') 再 popup.location.replace
+            // (authorizeUrl)。Android WebView 未实现 onCreateWindow 时 window.open 返回 null，
+            // 弹窗从不打开、授权页从未加载（引擎无任何 [deepseek-account] 日志）。接管后弹窗由
+            // 子 WebView 承载：授权页 https://platform.deepseek.com → 登录后 302 回
+            // http://127.0.0.1:<enginePort>/oauth/callback，由 WebView 网络栈直达引擎完成 PKCE 兑换。
+            override fun onCreateWindow(view: WebView?, isDialog: Boolean, isUserGesture: Boolean, resultMsg: Message): Boolean {
+                Log.i(TAG, "onCreateWindow isDialog=$isDialog isUserGesture=$isUserGesture")
+                closeAuthPopup()
+                val popup = WebView(this@MainActivity).apply {
+                    settings.javaScriptEnabled = true
+                    settings.domStorageEnabled = true
+                    settings.allowFileAccess = true
+                    settings.allowContentAccess = true
+                    settings.javaScriptCanOpenWindowsAutomatically = true
+                    settings.setSupportMultipleWindows(true)
+                    // https 授权页顶层跳回 http loopback 回调：兼容模式避免被当混合内容拦。
+                    settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+                    CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                    webViewClient = object : WebViewClient() {
+                        override fun shouldOverrideUrlLoading(v: WebView?, request: WebResourceRequest): Boolean {
+                            Log.i(TAG, "popup navigating: ${request.url.host}${request.url.path}")
+                            return false
+                        }
+                    }
+                    webChromeClient = object : WebChromeClient() {
+                        override fun onConsoleMessage(consoleMessage: ConsoleMessage): Boolean {
+                            Log.i(TAG, "popup console ${consoleMessage.messageLevel()}: ${consoleMessage.message()}")
+                            return true
+                        }
+                        override fun onCloseWindow(window: WebView?) {
+                            Log.i(TAG, "popup onCloseWindow")
+                            closeAuthPopup(window)
+                        }
+                    }
+                }
+                authPopup = popup
+                popupLayer.addView(popup, FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+                popupLayer.visibility = View.VISIBLE
+                val transport = resultMsg.obj as WebView.WebViewTransport
+                transport.webView = popup
+                resultMsg.sendToTarget()
+                return true
+            }
         }
         // API 33+（t77/API37 真机实证）：运行时注册 receiver 必须显式声明导出标志，
         // 否则 SecurityException 直接打死 Activity。listenReceiver 只收同进程
         // EngineService 的内部广播 → NOT_EXPORTED（最小权限，符合 D-3 安全模型）。
         registerReceiver(listenReceiver, IntentFilter(EngineService.ACTION_LISTEN), Context.RECEIVER_NOT_EXPORTED)
+        // t80：主通道——进程内直连监听（API 37 上隐式自广播对 NOT_EXPORTED 不派发）。
+        EngineService.addUiObserver(serviceUiObserver)
     }
 
     override fun onResume() {
@@ -387,6 +477,10 @@ class MainActivity : Activity() {
                 status.setTextColor(0xFFB22222.toInt())
                 return
             }
+        }
+        // t80：Activity 重建/重开而服务已 listen 时，直接取进程级缓存（不依赖广播）。
+        EngineService.lastEntryUrl?.let { cached ->
+            if (engineUrl == null) handleServiceEvent(EngineService.ACTION_LISTEN, cached)
         }
         maybeStartService()
     }
@@ -457,6 +551,12 @@ class MainActivity : Activity() {
         val timeout = object : Runnable {
             override fun run() {
                 if (engineUrl != null) return
+                // t80：广播丢失兜底——超时前先看服务缓存是否已有 entryUrl。
+                EngineService.lastEntryUrl?.let { cached ->
+                    Log.i(TAG, "listen timeout: using cached entryUrl from EngineService")
+                    handleServiceEvent(EngineService.ACTION_LISTEN, cached)
+                    return
+                }
                 startAttempts++
                 if (startAttempts >= MAX_START_ATTEMPTS) {
                     Log.e(TAG, "engine never listened after $MAX_START_ATTEMPTS attempts")
@@ -484,8 +584,39 @@ class MainActivity : Activity() {
         webView.loadUrl(url)
     }
 
+    /** t81：移除登录弹窗（JS window.close()/父页 popup.close() 或用户按返回键时）。 */
+    private fun closeAuthPopup(popup: WebView? = authPopup) {
+        if (popup == null) return
+        if (popup !== authPopup) {
+            runCatching { popup.destroy() }
+            return
+        }
+        authPopup = null
+        try {
+            popup.stopLoading()
+            popupLayer.removeAllViews()
+            popupLayer.visibility = View.GONE
+            popup.destroy()
+        } catch (e: Exception) {
+            Log.w(TAG, "closeAuthPopup: ${e.javaClass.simpleName}: ${e.message}")
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        if (authPopup != null) {
+            Log.i(TAG, "back pressed: closing auth popup")
+            closeAuthPopup()
+            return
+        }
+        @Suppress("DEPRECATION")
+        super.onBackPressed()
+    }
+
     override fun onDestroy() {
+        closeAuthPopup()
         super.onDestroy()
         unregisterReceiver(listenReceiver)
+        EngineService.removeUiObserver(serviceUiObserver)
     }
 }
