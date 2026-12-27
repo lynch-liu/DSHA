@@ -1,6 +1,8 @@
 package com.dsh.shell
 
 import java.io.File
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
  * t74/t8：home 层增量同步 JVM 自检（EngineInstaller.syncHomeTemplate / homeDir /
@@ -51,6 +53,9 @@ object HomeSyncCheck {
         copyFailureNoManifest()
         homeDirFirstRunMigration()
         seedProfilePatchOverwrites()
+        bundledFreshInstallKeepsRuntimeUpdates()
+        legacyProfileMigratesToBundledDefaults()
+        interruptedBundledSeedPreservesRealModules()
         println("$passed/${(passed + failed)} checks passed, failed=$failed")
         if (failed > 0) System.exit(1)
     }
@@ -208,6 +213,137 @@ object HomeSyncCheck {
         EngineInstaller.seedProfilePatch(filesDir, engineDir)
         check("seed: re-seeded with v2 after payload update",
             readIfExists(File(filesDir, "dsh-home/profiles/dsh-mobile/cordis.patch.yml")) == "patch: v2\n")
+    }
+
+    /** t82: payload with a real plugin tree bundled into the profile. */
+    private fun makeBundledPayload(engineDir: File, patchVersion: String = "v1"): File {
+        makePayload(engineDir, patchVersion)
+        val profile = File(engineDir, "files/dsh-home/profiles/dsh-mobile")
+        writeFile(
+            File(profile, "package.json"),
+            "{\"name\":\"dsh-mobile\",\"private\":true," +
+                "\"dependencies\":{\"dshmarket\":\"1.0.0\",\"@scope/helper\":\"2.0.0\"}," +
+                "\"dsh\":{\"profile\":{\"bundles\":[\"base-bundle\",\"dshmarket\",\"@scope/helper\"]}}}\n",
+        )
+        writeFile(File(profile, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n")
+        writeFile(
+            File(profile, "node_modules/dshmarket/package.json"),
+            "{\"name\":\"dshmarket\",\"version\":\"1.0.0\"}\n",
+        )
+        writeFile(
+            File(profile, "node_modules/@scope/helper/package.json"),
+            "{\"name\":\"@scope/helper\",\"version\":\"2.0.0\"}\n",
+        )
+        return profile
+    }
+
+    private fun bundles(file: File): List<String> {
+        val array: JSONArray = JSONObject(file.readText()).getJSONObject("dsh")
+            .getJSONObject("profile").getJSONArray("bundles")
+        return (0 until array.length()).map { array.getString(it) }
+    }
+
+    private fun createDirLink(link: File, target: File): Boolean {
+        link.parentFile?.mkdirs()
+        return runCatching {
+            java.nio.file.Files.createSymbolicLink(link.toPath(), target.toPath())
+            java.nio.file.Files.isSymbolicLink(link.toPath())
+        }.getOrDefault(false)
+    }
+
+    /** t82 首装：真实 node_modules 随模板落盘；之后运行期更新与锁文件不被重播种/同步回退。 */
+    private fun bundledFreshInstallKeepsRuntimeUpdates() {
+        val filesDir = tempDir()
+        val engineDir = File(filesDir, "engine-test10")
+        makeBundledPayload(engineDir)
+        File(filesDir, "engine").deleteRecursively()
+        engineDir.copyRecursively(File(filesDir, "engine"))
+        val home = EngineInstaller.homeDir(filesDir)
+        val profile = File(home, "profiles/dsh-mobile")
+        val modules = File(profile, "node_modules")
+        check("bundled fresh: node_modules is a real directory", modules.isDirectory && !java.nio.file.Files.isSymbolicLink(modules.toPath()))
+        check("bundled fresh: plugin dependency copied", File(modules, "@scope/helper/package.json").isFile)
+        check("bundled fresh: manifest carries exact defaults",
+            JSONObject(File(profile, "package.json").readText()).getJSONObject("dependencies").getString("dshmarket") == "1.0.0")
+        check("bundled fresh: preinstall marker written", File(home, ".preinstalled-plugins-v1").isFile)
+        val sync = readIfExists(File(home, ".home-sync")) ?: ""
+        check("bundled fresh: sync manifest excludes runtime-owned tree",
+            !sync.contains("node_modules/") && !sync.contains("profiles/dsh-mobile/package.json\t"), sync.take(240))
+
+        // Runtime pnpm update after first boot: manifest pin, lock and installed code belong to the user.
+        val runtimeManifest = "{\"name\":\"dsh-mobile\",\"dependencies\":{\"dshmarket\":\"1.99.0\",\"@scope/helper\":\"2.0.0\"},\"dsh\":{\"profile\":{\"bundles\":[\"base-bundle\",\"dshmarket\",\"@scope/helper\"]}}}\n"
+        writeFile(File(profile, "package.json"), runtimeManifest)
+        writeFile(File(profile, "pnpm-lock.yaml"), "runtime-updated-lock\n")
+        writeFile(File(modules, "dshmarket/package.json"), "{\"name\":\"dshmarket\",\"version\":\"1.99.0\"}\n")
+        val canonicalEngine = File(filesDir, "engine").canonicalFile
+        EngineInstaller.syncHomeTemplate(filesDir, canonicalEngine)
+        EngineInstaller.seedProfilePatch(filesDir, canonicalEngine)
+        check("bundled runtime: manifest update survives sync and re-seed", File(profile, "package.json").readText() == runtimeManifest)
+        check("bundled runtime: lockfile survives", readIfExists(File(profile, "pnpm-lock.yaml")) == "runtime-updated-lock\n")
+        check("bundled runtime: installed plugin code survives",
+            JSONObject(File(modules, "dshmarket/package.json").readText()).getString("version") == "1.99.0")
+        // A later APK's new shell-owned patch still syncs.
+        writeFile(File(canonicalEngine, "files/dsh-home/profiles/dsh-mobile/cordis.patch.yml"), "patch: v-next\n")
+        EngineInstaller.syncHomeTemplate(filesDir, canonicalEngine)
+        check("bundled runtime: new payload patch still syncs",
+            readIfExists(File(profile, "cordis.patch.yml")) == "patch: v-next\n")
+    }
+
+    /** t82 旧装升级：仅替换旧 node_modules 链接，保留用户 manifest 字段/依赖/bundles，缺省只补一次。 */
+    private fun legacyProfileMigratesToBundledDefaults() {
+        val filesDir = tempDir()
+        val engineDir = File(filesDir, "engine-test11")
+        makeBundledPayload(engineDir)
+        val home = File(filesDir, "dsh-home")
+        val profile = File(home, "profiles/dsh-mobile")
+        writeFile(File(home, ".home-migrated"), "migrated\n")
+        val existingManifest = "{\"name\":\"dsh-mobile\",\"private\":true," +
+            "\"dependencies\":{\"existing-plugin\":\"7.0.0\"}," +
+            "\"dsh\":{\"profile\":{\"bundles\":[\"existing-plugin\"]}},\"userSetting\":42}\n"
+        writeFile(File(profile, "package.json"), existingManifest)
+        writeFile(File(profile, "cordis.yml"), "user profile\n")
+        val oldTarget = File(filesDir, "legacy-engine-node_modules")
+        writeFile(File(oldTarget, "legacy-only.txt"), "old tree\n")
+        val modules = File(profile, "node_modules")
+        val linked = createDirLink(modules, oldTarget)
+        EngineInstaller.seedProfilePatch(filesDir, engineDir)
+        val migrated = JSONObject(File(profile, "package.json").readText())
+        val deps = migrated.getJSONObject("dependencies")
+        check("legacy bundled: existing dependency preserved", deps.getString("existing-plugin") == "7.0.0")
+        check("legacy bundled: missing defaults added exact", deps.getString("dshmarket") == "1.0.0" && deps.getString("@scope/helper") == "2.0.0")
+        check("legacy bundled: unrelated user field preserved", migrated.getInt("userSetting") == 42)
+        check("legacy bundled: user bundle kept first, only newly added defaults appended",
+            bundles(File(profile, "package.json")) == listOf("existing-plugin", "dshmarket", "@scope/helper"))
+        check("legacy bundled: user cordis.yml untouched", readIfExists(File(profile, "cordis.yml")) == "user profile\n")
+        check("legacy bundled: real plugin tree now present", File(modules, "dshmarket/package.json").isFile && !java.nio.file.Files.isSymbolicLink(modules.toPath()))
+        check("legacy bundled: old engine link target not deleted", File(oldTarget, "legacy-only.txt").isFile)
+        if (linked) check("legacy bundled: symlink was replaced", !java.nio.file.Files.isSymbolicLink(modules.toPath())) else println("SKIP legacy bundled symlink creation unsupported on this host")
+        check("legacy bundled: marker written", File(home, ".preinstalled-plugins-v1").isFile)
+        // Runtime update after migration is never reset by subsequent seed calls.
+        writeFile(File(profile, "package.json"), migrated.put("dependencies", deps.put("dshmarket", "1.99.0")).toString())
+        EngineInstaller.seedProfilePatch(filesDir, engineDir)
+        check("legacy bundled: later seed does not downgrade runtime manifest",
+            JSONObject(File(profile, "package.json").readText()).getJSONObject("dependencies").getString("dshmarket") == "1.99.0")
+    }
+
+    /** t82 中断恢复：已发布的真实 node_modules 不重拷/不删，幂等补齐 manifest 后落标记。 */
+    private fun interruptedBundledSeedPreservesRealModules() {
+        val filesDir = tempDir()
+        val engineDir = File(filesDir, "engine-test12")
+        val bundled = makeBundledPayload(engineDir)
+        val home = File(filesDir, "dsh-home")
+        val profile = File(home, "profiles/dsh-mobile")
+        File(home, ".home-migrated").apply { parentFile?.mkdirs(); writeText("migrated\n") }
+        File(bundled, "node_modules/dshmarket").copyRecursively(File(profile, "node_modules/dshmarket"), overwrite = true)
+        writeFile(File(profile, "node_modules/@scope/helper/package.json"), "{\"name\":\"@scope/helper\",\"version\":\"2.0.0\"}\n")
+        writeFile(File(profile, "node_modules/local-sentinel.txt"), "do not recopy\n")
+        writeFile(File(profile, "package.json"), "{\"name\":\"dsh-mobile\"}\n")
+        EngineInstaller.seedProfilePatch(filesDir, engineDir)
+        val deps = JSONObject(File(profile, "package.json").readText()).getJSONObject("dependencies")
+        check("interrupted bundled: real tree preserved", readIfExists(File(profile, "node_modules/local-sentinel.txt")) == "do not recopy\n")
+        check("interrupted bundled: defaults merged", deps.getString("dshmarket") == "1.0.0" && deps.getString("@scope/helper") == "2.0.0")
+        check("interrupted bundled: bundles appended", bundles(File(profile, "package.json")) == listOf("dshmarket", "@scope/helper"))
+        check("interrupted bundled: marker written after manifest", File(home, ".preinstalled-plugins-v1").isFile)
     }
 
     private fun tempDir(): File =

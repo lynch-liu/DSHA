@@ -3,3 +3,11 @@ packages:
 
 nodeLinker: hoisted
 autoInstallPeers: false
+
+# The profile's node_modules is shipped in the APK or updated on the phone.
+# Resolve optional/native dependencies for the Android arm64 runtime, not the build host.
+supportedArchitectures:
+  os:
+    - android
+  cpu:
+    - arm64

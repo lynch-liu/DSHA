@@ -241,6 +241,22 @@ Get-ChildItem (Join-Path $PayloadSrc 'node_modules\@deepseek-ai') -Recurse -Filt
 }
 if ($ClientVersionPatched -eq 0 -and $ClientVersionAlready -eq 0) { throw 'client version placeholder patch: no bundle carried {}.DSH_CLIENT_VERSION and none was already inlined' }
 Write-Host "client version placeholder: inlined $ClientVersion into $ClientVersionPatched bundles ($ClientVersionAlready already inlined)"
+# t82: resolve npm latest on every build and preinstall the nine default plugins
+# into the staged profile itself. The stage starts clean, so no host profile or
+# package-manager state is reused. Its node_modules is a real directory that is
+# zipped into engine.zip and seeded on first install (or migrated on upgrade).
+$PreinstallScript = Join-Path $RepoRoot 'android\ci\preinstall-plugins.mjs'
+$PreinstallWork = Join-Path $Build 't82-pnpm'
+$PreinstallReport = Join-Path $Build 'preinstalled-plugins.json'
+$PnpmCjs = 'C:\LOCAL\DSHA\dsh-src\node_modules\pnpm\bin\pnpm.cjs'
+$NodeExe = (Get-Command node -ErrorAction Stop).Source
+if (-not (Test-Path $PnpmCjs)) { throw "missing pnpm entrypoint: $PnpmCjs" }
+& $NodeExe $PreinstallScript `
+    --profile (Join-Path $PayloadSrc 'files\dsh-home\profiles\dsh-mobile') `
+    --app-boot (Join-Path $PayloadSrc 'node_modules\@deepseek-ai\dsh-app-boot\lib\index.js') `
+    --pnpm $PnpmCjs --work $PreinstallWork --report $PreinstallReport `
+    --builtin-source (Join-Path $PayloadSrc 'node_modules\@dsh-android')
+if ($LASTEXITCODE -ne 0) { throw "t82 preinstall failed (exit $LASTEXITCODE); see $Build\preinstall-plugins.log" }
 # Compress-Archive 在 Windows 上写反斜杠条目名（bin\dsh.mjs），设备端 ZipInputStream
 # 会按字面文件名落盘 → 全部平铺成反斜杠文件名，node require 全挂。改用 .NET
 # ZipFile，条目名强制正斜杠（与 T102 engine.zip 口径一致，deflate）。

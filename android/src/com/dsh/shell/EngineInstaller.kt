@@ -2,11 +2,14 @@ package com.dsh.shell
 
 import android.content.Context
 import android.util.Log
+import java.io.BufferedInputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.security.MessageDigest
 import java.util.zip.ZipInputStream
 import kotlin.system.measureTimeMillis
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
  * T103 引擎服务 · 首次装载状态机（定稿 D2 口径，D-3=A 内嵌）。
@@ -28,6 +31,14 @@ object EngineInstaller {
 
     /** t74：home 模板增量同步清单（DSH_HOME 根；壳层所有，dotfile 引擎不读）。 */
     private const val HOME_SYNC_MANIFEST = ".home-sync"
+    private const val PROFILE_REL = "profiles/dsh-mobile"
+
+    /**
+     * t82: set after the bundled default plugins have been seeded into an existing
+     * device profile. From then on its manifest, lockfile and node_modules belong
+     * to the user/runtime; later boots and engine upgrades must not reset them.
+     */
+    private const val PREINSTALL_MARKER = ".preinstalled-plugins-v1"
 
     /**
      * t74：不同步回灌的引擎运行期拥有文件/用户数据目录。
@@ -36,6 +47,8 @@ object EngineInstaller {
      */
     private val HOME_SYNC_SKIP_BASENAMES = setOf("cordis.yml", "engine-stdout.log")
     private val HOME_SYNC_SKIP_DIRS = setOf("sessions", "logs", "cache", "history")
+    private val HOME_SYNC_RUNTIME_OWNED_FILES = setOf("$PROFILE_REL/package.json", "$PROFILE_REL/pnpm-lock.yaml")
+    private val HOME_SYNC_RUNTIME_OWNED_PREFIXES = listOf("$PROFILE_REL/node_modules/")
 
     /** @return 已装载引擎目录 files/engine/<sha16>/（symlink 目标）；失败返回 null。 */
     fun ensure(context: Context): File? {
@@ -43,9 +56,7 @@ object EngineInstaller {
         // t29 修复：必须比对 APK 内 engine.zip 的 sha16 与 current——只信 current
         // 会让新 APK 的新载荷永远不装（实测：7880d236 载荷装了却仍跑旧树 59051552）。
         val assetSha16 = try {
-            context.assets.open(ASSETS_ZIP).use { it.readBytes() }
-                .let { MessageDigest.getInstance("SHA-256").digest(it) }
-                .take(8).joinToString("") { "%02x".format(it) }
+            assetSha256(context).substring(0, 16)
         } catch (e: Exception) {
             Log.e(TAG, "read asset sha FAILED: ${e.message}")
             return null
@@ -67,16 +78,29 @@ object EngineInstaller {
         return install(context, filesDir, assetSha16)
     }
 
+    /** Stream the APK asset: the bundled engine is far larger than the process heap limit. */
+    private fun assetSha256(context: Context): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        val buf = ByteArray(64 * 1024)
+        BufferedInputStream(context.assets.open(ASSETS_ZIP), 64 * 1024).use { input ->
+            while (true) {
+                val n = input.read(buf)
+                if (n < 0) break
+                digest.update(buf, 0, n)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
+    }
+
     private fun install(context: Context, filesDir: File, assetSha16: String? = null): File? {
         val t = measureTimeMillis {
-            val asset = context.assets.open(ASSETS_ZIP).use { it.readBytes() }
-            val sha256 = MessageDigest.getInstance("SHA-256").digest(asset)
-            val sha16 = sha256.take(8).joinToString("") { "%02x".format(it) }
+            val sha256 = assetSha256(context)
+            val sha16 = sha256.substring(0, 16)
             if (assetSha16 != null && assetSha16 != sha16) {
                 Log.e(TAG, "asset sha mismatch during install: expected=$assetSha16 got=$sha16")
                 return null
             }
-            Log.i(TAG, "engine.zip sha256=${sha256.joinToString("") { "%02x".format(it) }} sha16=$sha16")
+            Log.i(TAG, "engine.zip sha256=$sha256 sha16=$sha16")
 
             val staging = File(filesDir, "engine-staging/$sha16").apply { mkdirs() }
             // 自愈：残留 staging 从上次被杀的安装重来
@@ -84,7 +108,7 @@ object EngineInstaller {
             staging.mkdirs()
 
             val t0 = System.currentTimeMillis()
-            ZipInputStream(asset.inputStream()).use { zin ->
+            ZipInputStream(BufferedInputStream(context.assets.open(ASSETS_ZIP), 64 * 1024)).use { zin ->
                 var entry = zin.nextEntry
                 var count = 0
                 while (entry != null) {
@@ -185,15 +209,124 @@ object EngineInstaller {
             // package.json 后以 import.meta.resolve 解析）——该目录没有 node_modules
             // （桌面 profile 由 pnpm 落 node_modules，设备上没有）→ ModuleNotFoundError。
             // 补 node_modules 符号链接指回引擎树（不可变、按 sha16 版本化）。
-            seedNodeModulesLink(filesDir, engineDir)
+            if (hasBundledProfileDependencies(engineDir)) {
+                ensureProfileDependencies(filesDir, engineDir)
+            } else {
+                // Legacy payloads without the preinstalled profile still use the
+                // engine store link. New payloads own a real profile node_modules.
+                seedNodeModulesLink(filesDir, engineDir)
+            }
         }.onFailure { Log.e(TAG, "seed profile patch FAILED: ${it.message}") }
+    }
+
+    private fun hasBundledProfileDependencies(engineDir: File): Boolean {
+        val src = File(engineDir, "files/dsh-home/$PROFILE_REL")
+        return File(src, "node_modules").isDirectory && File(src, "package.json").isFile
+    }
+
+    /**
+     * t82: one-time seed for a device that already has DSH_HOME from an older APK.
+     * Its node_modules was a symlink into the immutable engine tree. Replace only
+     * that link with a real copied dependency directory, merge newly bundled
+     * dependencies/bundles into the existing manifest without replacing user
+     * entries, then record completion. A real directory already present (including
+     * one left by an interrupted seed) is preserved.
+     */
+    private fun ensureProfileDependencies(filesDir: File, engineDir: File) {
+        val home = File(filesDir, "dsh-home")
+        if (!File(home, ".home-migrated").isFile) return
+        if (File(home, PREINSTALL_MARKER).isFile) return
+        val bundledProfile = File(engineDir, "files/dsh-home/$PROFILE_REL")
+        val bundledModules = File(bundledProfile, "node_modules")
+        val bundledManifest = File(bundledProfile, "package.json")
+        if (!bundledModules.isDirectory || !bundledManifest.isFile) return
+
+        val profile = File(home, PROFILE_REL).apply { mkdirs() }
+        val modules = File(profile, "node_modules")
+        val modulesPath = modules.toPath()
+        if (java.nio.file.Files.isSymbolicLink(modulesPath)) {
+            val oldTarget = runCatching { java.nio.file.Files.readSymbolicLink(modulesPath) }.getOrNull()
+            java.nio.file.Files.delete(modulesPath)
+            Log.i(TAG, "preinstall: removed legacy node_modules link -> $oldTarget")
+        }
+        if (!java.nio.file.Files.exists(modulesPath, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+            val staging = File(profile, ".node_modules-preinstall.tmp")
+            if (staging.exists()) staging.deleteRecursively()
+            bundledModules.copyRecursively(staging, overwrite = true)
+            if (!staging.renameTo(modules)) {
+                staging.deleteRecursively()
+                error("cannot publish preinstalled node_modules at ${modules.absolutePath}")
+            }
+            Log.i(TAG, "preinstall: copied bundled node_modules -> ${modules.absolutePath}")
+        } else if (!java.nio.file.Files.isDirectory(modulesPath, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+            error("profile node_modules is neither a directory nor a symlink: ${modules.absolutePath}")
+        } else {
+            Log.i(TAG, "preinstall: preserving existing real node_modules")
+        }
+
+        val manifest = File(profile, "package.json")
+        if (!manifest.isFile) {
+            bundledManifest.copyTo(manifest, overwrite = true)
+        } else {
+            mergeBundledDependencies(manifest, bundledManifest)
+        }
+        val marker = File(home, "$PREINSTALL_MARKER.tmp")
+        marker.writeText("preinstalled at ${System.currentTimeMillis()}\n")
+        java.nio.file.Files.move(
+            marker.toPath(), File(home, PREINSTALL_MARKER).toPath(),
+            java.nio.file.StandardCopyOption.REPLACE_EXISTING,
+            java.nio.file.StandardCopyOption.ATOMIC_MOVE,
+        )
+        Log.i(TAG, "preinstall: bundled defaults seeded into existing profile")
+    }
+
+    /** Preserve every existing dependency/bundle choice; only add missing bundled defaults. */
+    private fun mergeBundledDependencies(target: File, bundled: File) {
+        val current = JSONObject(target.readText(Charsets.UTF_8))
+        val incoming = JSONObject(bundled.readText(Charsets.UTF_8))
+        val deps = current.optJSONObject("dependencies") ?: JSONObject()
+        val incomingDeps = incoming.optJSONObject("dependencies") ?: JSONObject()
+        val added = mutableSetOf<String>()
+        for (name in incomingDeps.keys()) {
+            if (!deps.has(name)) {
+                deps.put(name, incomingDeps.get(name))
+                added.add(name)
+            }
+        }
+        current.put("dependencies", deps)
+        val dsh = current.optJSONObject("dsh") ?: JSONObject().also { current.put("dsh", it) }
+        val profile = dsh.optJSONObject("profile") ?: JSONObject().also { dsh.put("profile", it) }
+        val bundles = profile.optJSONArray("bundles") ?: JSONArray().also { profile.put("bundles", it) }
+        val present = (0 until bundles.length()).mapNotNull { bundles.optString(it).takeIf { s -> s.isNotEmpty() } }.toSet()
+        val incomingBundles = incoming.optJSONObject("dsh")?.optJSONObject("profile")?.optJSONArray("bundles")
+        if (incomingBundles != null) {
+            for (i in 0 until incomingBundles.length()) {
+                val name = incomingBundles.optString(i)
+                if (name in added && name !in present) bundles.put(name)
+            }
+        }
+        val tmp = File(target.parentFile, "${target.name}.t82.tmp")
+        tmp.writeText(current.toString(2) + "\n", Charsets.UTF_8)
+        try {
+            java.nio.file.Files.move(
+                tmp.toPath(), target.toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING,
+                java.nio.file.StandardCopyOption.ATOMIC_MOVE,
+            )
+        } catch (e: java.nio.file.AtomicMoveNotSupportedException) {
+            java.nio.file.Files.move(tmp.toPath(), target.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        }
     }
 
     private fun seedNodeModulesLink(filesDir: File, engineDir: File) {
         runCatching {
             val link = File(File(filesDir, "dsh-home"), "profiles/dsh-mobile/node_modules").toPath()
             val target = File(engineDir, "node_modules").toPath()
-            if (java.nio.file.Files.exists(link, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+            if (java.nio.file.Files.isDirectory(link, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                Log.i(TAG, "real profile node_modules present; not replacing with engine link")
+                return
+            }
+            if (java.nio.file.Files.isSymbolicLink(link)) {
                 java.nio.file.Files.deleteIfExists(link)
             }
             java.nio.file.Files.createSymbolicLink(link, target)
@@ -232,12 +365,20 @@ object EngineInstaller {
         MessageDigest.getInstance("SHA-256").digest(file.readBytes())
             .joinToString("") { "%02x".format(it) }
 
+    private fun managesBundledProfile(homeTemplate: File): Boolean =
+        File(homeTemplate, "$PROFILE_REL/node_modules").isDirectory && File(homeTemplate, "$PROFILE_REL/package.json").isFile
+
+    private fun isRuntimeOwnedProfilePath(homeTemplate: File, rel: String): Boolean =
+        managesBundledProfile(homeTemplate) &&
+            (rel in HOME_SYNC_RUNTIME_OWNED_FILES || HOME_SYNC_RUNTIME_OWNED_PREFIXES.any { rel.startsWith(it) })
+
     /** 收集 payload 模板文件：relPath（'/' 分隔）-> "sha256:size"。哈希失败的文件跳过并记日志。 */
     private fun collectPayloadFiles(src: File): Map<String, String> {
         val out = linkedMapOf<String, String>()
         src.walkTopDown().forEach { f ->
             if (f.isFile) {
                 val rel = src.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+                if (isRuntimeOwnedProfilePath(src, rel)) return@forEach
                 val digest = runCatching { sha256Of(f) + ":" + f.length() }.getOrNull()
                 if (digest != null) out[rel] = digest
                 else Log.e(TAG, "hash payload file FAILED: $rel")
@@ -283,7 +424,7 @@ object EngineInstaller {
         for ((rel, digest) in payload) {
             val base = rel.substringAfterLast('/')
             if (HOME_SYNC_SKIP_DIRS.any { rel == it || rel.startsWith("$it/") } ||
-                base.startsWith('.') || base in HOME_SYNC_SKIP_BASENAMES
+                base.startsWith('.') || base in HOME_SYNC_SKIP_BASENAMES || isRuntimeOwnedProfilePath(src, rel)
             ) continue
             val dst = File(home, rel)
             // 比对以目标哈希为准（清单仅作审计记录）：内容一致即零拷贝，
@@ -334,6 +475,9 @@ object EngineInstaller {
             java.nio.channels.FileChannel.open(
                 File(home, ".home-migrated").toPath(), java.nio.file.StandardOpenOption.WRITE,
             ).use { it.force(true) }
+            if (File(src, "$PROFILE_REL/node_modules").isDirectory && File(src, "$PROFILE_REL/package.json").isFile) {
+                File(home, PREINSTALL_MARKER).writeText("preinstalled from payload at ${System.currentTimeMillis()}\n")
+            }
             // 首启全量路径：迁移即清单（免二次拷贝）
             writeSyncManifest(home, collectPayloadFiles(src))
             Log.i(TAG, "DSH_HOME migrated -> ${home.absolutePath}")
