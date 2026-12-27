@@ -86,8 +86,9 @@ Python 3.12）都是本机路径，须 self-hosted Windows runner；骨架如实
 
 ## 8. D-7 发布通道（t2，2026-12-27 落地）
 
-壳包（`android/build/shell.apk`，build.ps1 产物）的 GitHub Releases 发布通道 =
-`release-shell.ps1`（签名闸 → sha256 sidecar → 版本说明 → 上传 + 回读校验，
-默认 dry-run）+ `.github/workflows/release-shell.yml`（CI 半段）。用法、前置条件
-（仓库/token/tag）与启用顺序见 [docs/RELEASE-D7-GITHUB.md](../docs/RELEASE-D7-GITHUB.md)。
-当前前置缺失（remote 仅 gitcode.com、无 token、无 tag），通道如实保持「未启用」。
+壳包（`android/build/shell.apk`，build.ps1 产物）的 **GitCode Releases** 发布通道 =
+`release-shell.ps1`（2026-12-28 按用户决策从 GitHub 版改造：签名闸 → sha256 sidecar →
+版本说明 → GitCode API v5 multipart 上传 + 回读校验，默认 dry-run）。用法、前置条件
+（token/tag）与启用顺序见 [docs/RELEASE-D7-GITCODE.md](../docs/RELEASE-D7-GITCODE.md)。
+当前缺 PAT（`GITCODE_TOKEN`）与 tag，通道如实保持「未启用」；`.github` workflow 已随
+决策移除，CI 半段以后以 GitCode 流水线另接。

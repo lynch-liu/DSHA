@@ -1,18 +1,19 @@
 # D-7 release driver: build shell.apk -> apksigner verify gate -> sha256 sidecar
-# + release notes -> GitHub Releases upload.
+# + release notes -> GitCode Releases upload (Gitee-compatible API v5).
 #
-# Chain (D-7 = GitHub Releases, user decision v18 / D-9 batch 4):
+# Chain (D-7 = GitCode Releases, user decision 2026-12-28; supersedes the
+# GitHub variant - the repository lives on gitcode.com):
 #   android/build.ps1        -> android/build/shell.apk (apksigner-signed, debug ks)
 #   apksigner verify         -> signature gate (fail = no release, no upload)
 #   Get-FileHash SHA256      -> <asset>.sha256 sidecar + version-notes body
-#   GitHub REST API          -> create release(tag) + upload APK + upload sidecar
+#   GitCode API v5           -> create release(tag) + upload APK + upload sidecar
 #
 # Safety: DryRun defaults to $true (plan only, nothing leaves the machine).
 # Real upload requires ALL preconditions; any missing -> explicit failure,
 # never a fake success:
-#   - a GitHub repo (-Repo owner/name, or parsed from a github.com remote)
-#   - a token with write access ($env:GITHUB_TOKEN / $env:GH_TOKEN / -Token)
-#   - the tag already pushed to that GitHub repo (this script never creates tags)
+#   - a GitCode repo (-Repo owner/name, or parsed from a gitcode.com remote)
+#   - a token with write access ($env:GITCODE_TOKEN / $env:GITCODE_PAT / -Token)
+#   - the tag already pushed to that repo (this script never creates tags)
 #
 # NOTE: ASCII-only comments on purpose (PowerShell 5.1 reads BOM-less .ps1 as
 # ANSI; CJK comment bytes can break parsing - same rule as build-split.ps1).
@@ -22,12 +23,12 @@
 #   powershell -NoProfile -ExecutionPolicy Bypass -File android\ci\release-shell.ps1
 #       -Tag v0.1.0 -Apk android\build\shell.apk            # dry-run plan
 #       -Tag v0.1.0 -Apk android\build\shell.apk -Upload     # real upload
-#       -Tag v0.1.0 -DualAbi                               # build then plan
+#       -Tag v0.1.0 -DualAbi                                # build then plan
 param(
     [string]$Tag,                      # release tag, e.g. v0.1.0
     [string]$RepoRoot = 'C:\LOCAL\DSHA\repo',
-    [string]$Repo,                     # GitHub owner/name (default: github remote)
-    [string]$Token,                    # default: $env:GITHUB_TOKEN / $env:GH_TOKEN
+    [string]$Repo,                     # GitCode owner/name (default: gitcode remote)
+    [string]$Token,                    # default: $env:GITCODE_TOKEN / $env:GITCODE_PAT
     [string]$NotesFile,                # extra markdown appended to the notes body
     [string]$Apk,                      # prebuilt APK to release (skips build)
     [switch]$SkipBuild,                # explicit: do not invoke build.ps1
@@ -37,8 +38,8 @@ param(
     [string]$OutDir,                   # default: android\ci\out (gitignored)
     [switch]$DryRun,                   # default is dry-run; kept for readability
     [switch]$Upload,                   # real upload (implies DryRun=$false)
-    [switch]$Prerelease,               # mark the GitHub release as prerelease
-    [string]$ApiBase = 'https://api.github.com'
+    [switch]$Prerelease,               # mark the release as prerelease
+    [string]$ApiBase = 'https://gitcode.com/api/v5'
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -66,7 +67,7 @@ function GitOut([string[]]$GitArgs) {
     return $out
 }
 
-# ---- 0. toolchain paths (same??? as build.ps1 / verify-split-apk.ps1) ----
+# ---- 0. toolchain paths (same as build.ps1 / verify-split-apk.ps1) ----
 $JdkHome    = 'C:\Users\ishan\tools\jdk21\jdk-21.0.13.1+2'
 $BuildTools = Join-Path $env:LOCALAPPDATA 'Android\Sdk\build-tools\37.0.0'
 $ApkSigner  = Join-Path $BuildTools 'apksigner.bat'
@@ -93,29 +94,29 @@ if ($prev) {
 }
 if (-not $changelog) { $changelog = '(no commits)' }
 
-# ---- 2. GitHub repo resolution ----
+# ---- 2. GitCode repo resolution ----
 if (-not $Repo) {
     $origin = [string](GitOut @('-C', $RepoRoot, 'remote', 'get-url', 'origin'))
-    if ($origin -match 'github\.com[/:]([^/]+)/([^/]+?)(?:\.git)?$') {
+    if ($origin -match 'gitcode\.com[/:]([^/]+)/([^/]+?)(?:\.git)?$') {
         $Repo = "$($Matches[1])/$($Matches[2])"
     }
 }
 if ($Repo -and ($Repo -notmatch '^[^/\s]+/[^/\s]+$')) { Fail "invalid -Repo '$Repo' (expect owner/name)" }
 if (-not $Repo) {
     if ($dry) {
-        Info '[dry-run] no GitHub repo resolved (no -Repo, no github.com remote); plan targets REPO=OWNER/REPO'
+        Info '[dry-run] no GitCode repo resolved (no -Repo, no gitcode.com remote); plan targets REPO=OWNER/REPO'
     } else {
-        Fail 'no GitHub repo: pass -Repo owner/name or configure a github.com remote (current remote is not GitHub)'
+        Fail 'no GitCode repo: pass -Repo owner/name or configure a gitcode.com remote (current remote is not GitCode)'
     }
 }
 
 # ---- 3. token resolution (never echoed) ----
-if (-not $Token) { $Token = $env:GITHUB_TOKEN }
-if (-not $Token) { $Token = $env:GH_TOKEN }
+if (-not $Token) { $Token = $env:GITCODE_TOKEN }
+if (-not $Token) { $Token = $env:GITCODE_PAT }
 $hasToken = -not [string]::IsNullOrEmpty($Token)
 if (-not $hasToken) {
-    if ($dry) { Info '[dry-run] no token found (GITHUB_TOKEN/GH_TOKEN/-Token); real upload would fail here' }
-    else { Fail 'no GitHub token: set GITHUB_TOKEN (or GH_TOKEN) or pass -Token (never echoed)' }
+    if ($dry) { Info '[dry-run] no token found (GITCODE_TOKEN/GITCODE_PAT/-Token); real upload would fail here' }
+    else { Fail 'no GitCode token: set GITCODE_TOKEN (or GITCODE_PAT) or pass -Token (never echoed)' }
 }
 
 # ---- 4. build (unless releasing a prebuilt APK) ----
@@ -189,13 +190,12 @@ $manifest = [ordered]@{
 }
 ($manifest | ConvertTo-Json -Depth 4) | Set-Content (Join-Path $OutDir "release-manifest-$Tag.json") -Encoding UTF8
 
-# ---- 9. GitHub Releases ----
+# ---- 9. GitCode Releases (Gitee-compatible API v5) ----
 $headers = @{
-    Authorization       = "Bearer $Token"
-    Accept              = 'application/vnd.github+json'
-    'X-GitHub-Api-Version' = '2022-11-28'
+    Authorization = "token $Token"
+    Accept        = 'application/json'
 }
-function Api([string]$method, [string]$url, $body = $null, [string]$ctype = 'application/vnd.github+json', [int]$timeoutSec = 60) {
+function Api([string]$method, [string]$url, $body = $null, [string]$ctype = 'application/json', [int]$timeoutSec = 60) {
     $params = @{ Method = $method; Uri = $url; Headers = $headers; TimeoutSec = $timeoutSec }
     if ($ctype) { $params.ContentType = $ctype }
     if ($null -ne $body) {
@@ -205,7 +205,32 @@ function Api([string]$method, [string]$url, $body = $null, [string]$ctype = 'app
     try { return Invoke-RestMethod @params } catch {
         $detail = ''
         if ($_.ErrorDetails.Message) { $detail = $_.ErrorDetails.Message }
-        Fail "GitHub API $method $url failed: $($_.Exception.Message) $detail"
+        Fail "GitCode API $method $url failed: $($_.Exception.Message) $detail"
+    }
+}
+
+# multipart/form-data upload (PS 5.1 has no -Form): attachment endpoint
+function Upload-Asset([string]$url, [string]$fieldName, [string]$fileName, [byte[]]$data) {
+    $boundary = "----DSHBoundary" + [System.Guid]::NewGuid().ToString('N')
+    $disp = "form-data; name=`"$fieldName`"; filename=`"$fileName`""
+    $head = "--$boundary`r`nContent-Disposition: $disp`r`nContent-Type: application/octet-stream`r`n`r`n"
+    $tail = "`r`n--$boundary--`r`n"
+    $headBytes = [System.Text.Encoding]::UTF8.GetBytes($head)
+    $tailBytes = [System.Text.Encoding]::UTF8.GetBytes($tail)
+    $ms = New-Object System.IO.MemoryStream
+    $ms.Write($headBytes, 0, $headBytes.Length)
+    $ms.Write($data, 0, $data.Length)
+    $ms.Write($tailBytes, 0, $tailBytes.Length)
+    $bodyBytes = $ms.ToArray()
+    $params = @{
+        Method = 'POST'; Uri = $url; Headers = $headers; TimeoutSec = 1800
+        ContentType = "multipart/form-data; boundary=$boundary"
+        Body = $bodyBytes
+    }
+    try { return Invoke-RestMethod @params } catch {
+        $detail = ''
+        if ($_.ErrorDetails.Message) { $detail = $_.ErrorDetails.Message }
+        Fail "upload failed: $($_.Exception.Message) $detail"
     }
 }
 
@@ -224,11 +249,11 @@ if ($dry) {
     Write-Host 'planned calls  :'
     Write-Host "  GET  /repos/$repoDisplay (token access check)"
     Write-Host "  GET  /repos/$repoDisplay/git/refs/tags/$Tag (tag must exist on the remote)"
-    Write-Host "  POST /repos/$repoDisplay/releases {tag_name,name,body($($notes.Length) chars),draft:false,prerelease:$($Prerelease.ToString().ToLower())}"
-    Write-Host "  POST /repos/$repoDisplay/releases/{id}/assets?name=$AssetName (application/octet-stream, $bytes bytes)"
-    Write-Host "  POST /repos/$repoDisplay/releases/{id}/assets?name=$shaName (application/octet-stream, sidecar)"
-    Write-Host "  GET  /repos/$repoDisplay/releases/tags/$Tag (verify 2 assets, sizes, browser_download_url)"
-    Write-Host "artifacts written under $OutDir"
+    Write-Host "  POST /repos/$repoDisplay/releases {tag_name,name,body($($notes.Length) chars),prerelease:$($Prerelease.ToString().ToLower())}"
+    Write-Host "  POST /repos/$repoDisplay/releases/{id}/attachments (multipart: $AssetName, $bytes bytes)"
+    Write-Host "  POST /repos/$repoDisplay/releases/{id}/attachments (multipart: $shaName, sidecar)"
+    Write-Host "  GET  /repos/$repoDisplay/releases/tags/$Tag (verify 2 assets, sizes)"
+    Write-Host 'artifacts written under $OutDir'
     Write-Host '=== DRY-RUN done: PASS (plan only) ==='
     exit 0
 }
@@ -240,32 +265,29 @@ $relBody = @{
     tag_name   = $Tag
     name       = "DSHA shell $Tag"
     body       = $notes
-    draft      = $false
     prerelease = [bool]$Prerelease
 }
 $rel = Api 'POST' "$ApiBase/repos/$Repo/releases" $relBody
 $rid = $rel.id
-Write-Host "release created: id=$rid url=$($rel.html_url)"
+Write-Host "release created: id=$rid"
 
 $apkBytes = [System.IO.File]::ReadAllBytes($Apk)
-$up1 = Api 'POST' "$ApiBase/repos/$Repo/releases/$rid/assets?name=$AssetName" $apkBytes 'application/octet-stream' 1800
-Write-Host "asset uploaded : $($up1.name) state=$($up1.state) size=$($up1.size)"
+$up1 = Upload-Asset "$ApiBase/repos/$Repo/releases/$rid/attachments" 'asset' $AssetName $apkBytes
+Write-Host "asset uploaded : $($up1.name) size=$($up1.size)"
 
 $shaBytes = [System.Text.Encoding]::UTF8.GetBytes("$hash  $AssetName")
-$up2 = Api 'POST' "$ApiBase/repos/$Repo/releases/$rid/assets?name=$shaName" $shaBytes 'application/octet-stream' 60
-Write-Host "sidecar uploaded: $($up2.name) state=$($up2.state)"
+$up2 = Upload-Asset "$ApiBase/repos/$Repo/releases/$rid/attachments" 'asset' $shaName $shaBytes
+Write-Host "sidecar uploaded: $($up2.name) size=$($up2.size)"
 
 $final = Api 'GET' "$ApiBase/repos/$Repo/releases/tags/$Tag"
 $names = @($final.assets | ForEach-Object { $_.name })
 $apkAsset = @($final.assets | Where-Object { $_.name -eq $AssetName })[0]
 $shaAsset = @($final.assets | Where-Object { $_.name -eq $shaName })[0]
-$okApk = ($null -ne $apkAsset) -and ($apkAsset.size -eq $bytes) -and ($apkAsset.state -eq 'uploaded')
-$okSha = ($null -ne $shaAsset) -and ($shaAsset.state -eq 'uploaded')
+# GitCode release assets are verified by presence + size (state field differs
+# from GitHub's; do not require state == uploaded here).
+$okApk = ($null -ne $apkAsset) -and ($apkAsset.size -eq $bytes)
+$okSha = ($null -ne $shaAsset) -and ($shaAsset.size -eq $shaBytes.Length)
 if (-not ($okApk -and $okSha)) { Fail "post-upload verification failed (assets on release: $($names -join ', '))" }
 
-Write-Host "verified       : 2 assets present, apk size matches ($bytes), states uploaded"
-Write-Host "release url    : $($final.html_url)"
-Write-Host "apk url        : $($apkAsset.browser_download_url)"
-Write-Host "sha256 url     : $($shaAsset.browser_download_url)"
+Write-Host "verified       : 2 assets present, apk size matches ($bytes)"
 Write-Host '=== UPLOAD done: PASS ==='
-

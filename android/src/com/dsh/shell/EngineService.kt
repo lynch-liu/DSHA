@@ -206,7 +206,8 @@ class EngineService : Service() {
 
                 // D-11 ② 局域网访问：host/trustedHost 启动时读 LAN 设置——开关变化
                 // 需重启引擎生效（UI 文案明示；默认关 ⇒ 回环 + 无 --trusted-host）。
-                val lanHost = if (LanAccess.isEnabled(this@EngineService)) LanAccess.getHost(this@EngineService) else "127.0.0.1"
+                val lanEnabled = LanAccess.isEnabled(this@EngineService)
+                val lanHost = if (lanEnabled) LanAccess.getHost(this@EngineService) else "127.0.0.1"
                 val rc = EngineNative.startEngine(
                     applicationInfo.nativeLibraryDir,
                     engineDir.absolutePath,
@@ -214,7 +215,9 @@ class EngineService : Service() {
                     engineFd,
                     ctrlPipe[1].fd,
                     host = lanHost,
-                    trustedHost = if (LanAccess.isEnabled(this@EngineService)) lanHost else null,
+                    trustedHost = if (lanEnabled) lanHost else null,
+                    // t1 验收遗留：设备侧按端口过滤，LAN 开启时固定 8787（PC 侧防火墙规则已存在）
+                    enginePort = if (lanEnabled) 8787 else 0,
                 )
                 bridgeRefs += bridgePair
                 ctrlPipeRefs += ctrlPipe

@@ -38,6 +38,7 @@ static char g_engineDir[1024];
 static char g_nativeLibDir[1024];
 static char g_dshHost[64] = "127.0.0.1";        // D-11 LAN: 回环默认，LAN 开启时改为所选 IP
 static const char *g_dshTrustedHost = NULL;     // D-11 LAN: 非 NULL 时追加 --trusted-host
+static int g_enginePort = 0;                     // 0 = OS-assigned; LAN 开启时固定 8787（设备侧按端口过滤，t1 验收遗留）
 
 // Third-party plugins derive their writable home and temporary directories
 // from these variables. Apply them before libnode loads, and again on the
@@ -107,7 +108,7 @@ static void *engine_thread(void *arg) {
     snprintf(argvBuf[5], sizeof(argvBuf[5]), "--host");
     snprintf(argvBuf[6], sizeof(argvBuf[6]), "%s", g_dshHost);
     snprintf(argvBuf[7], sizeof(argvBuf[7]), "--port");
-    snprintf(argvBuf[8], sizeof(argvBuf[8]), "0");
+    snprintf(argvBuf[8], sizeof(argvBuf[8]), "%d", g_enginePort);
     snprintf(argvBuf[9], sizeof(argvBuf[9]), "--no-open");
     if (g_dshTrustedHost != NULL) {
         snprintf(argvBuf[10], sizeof(argvBuf[10]), "--trusted-host");
@@ -138,7 +139,8 @@ Java_com_dsh_shell_EngineNative_startEngine(JNIEnv *env, jclass clazz,
                                             jstring nativeLibDirJ, jstring engineDirJ,
                                             jstring dshHomeJ,
                                             jint bridgeFd, jint ctrlWriteFd,
-                                            jstring hostJ, jstring trustedHostJ) {
+                                            jstring hostJ, jstring trustedHostJ,
+                                            jint enginePortJ) {
     const char *nativeLibDir = (*env)->GetStringUTFChars(env, nativeLibDirJ, NULL);
     const char *engineDir = (*env)->GetStringUTFChars(env, engineDirJ, NULL);
     const char *dshHome = (*env)->GetStringUTFChars(env, dshHomeJ, NULL);
@@ -146,6 +148,7 @@ Java_com_dsh_shell_EngineNative_startEngine(JNIEnv *env, jclass clazz,
         ? (*env)->GetStringUTFChars(env, hostJ, NULL) : g_dshHost;
     const char *trustedHost = (trustedHostJ != NULL)
         ? (*env)->GetStringUTFChars(env, trustedHostJ, NULL) : NULL;
+    g_enginePort = enginePortJ;
 
     char libnodePath[1024], libcxxPath[1024];
     snprintf(libnodePath, sizeof(libnodePath), "%s/libnode.so", nativeLibDir);

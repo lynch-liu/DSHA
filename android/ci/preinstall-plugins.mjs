@@ -43,21 +43,60 @@ function within(parent, child) {
   return rel !== '' && !rel.startsWith('..') && !rel.startsWith(sep)
 }
 
-async function fetchLatest(registry, name) {
-  const url = `${registry.replace(/\/$/, '')}/${encodeURIComponent(name)}/latest`
+// Resolve the newest registry version compatible with the bundled runtime.
+// When a newly published "latest" is incompatible (e.g. a plugin shipped an
+// engines.dsh floor above the runtime), walk back to the newest compatible
+// release instead of failing the build; the report records the fallback.
+async function resolveLatest(registry, name, appBoot) {
+  const url = `${registry.replace(/\/$/, '')}/${encodeURIComponent(name)}`
   const response = await fetch(url, {
     headers: { accept: 'application/json' },
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     cache: 'no-store',
   })
   if (!response.ok) fail(`${name}: registry returned HTTP ${response.status}`)
-  const manifest = await response.json()
-  if (manifest.name !== name) fail(`${name}: registry returned manifest for ${manifest.name}`)
-  if (typeof manifest.version !== 'string'
-    || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(manifest.version)) {
-    fail(`${name}: registry returned invalid latest version ${manifest.version}`)
+  const packument = await response.json()
+  if (packument.name !== name) fail(`${name}: registry returned packument for ${packument.name}`)
+  const latestTag = packument['dist-tags']?.latest
+  const versions = Object.keys(packument.versions ?? {})
+    .filter(v => typeof packument.versions[v]?.name === 'string'
+      && /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(v))
+    .sort(compareVersions)
+    .reverse()
+  if (versions.length === 0) fail(`${name}: registry packument carries no valid versions`)
+  let picked = null
+  let fallback = false
+  for (const version of versions) {
+    const manifest = packument.versions[version]
+    if (manifest.name !== name) continue
+    try {
+      assertCompatible(appBoot, manifest)
+    } catch (error) {
+      continue // incompatible candidate: try the next older release
+    }
+    picked = manifest
+    fallback = version !== latestTag
+    break
   }
-  return manifest
+  if (!picked) fail(`${name}: no registry version is compatible with dsh ${appBoot.getDshRuntimeVersion()}`)
+  return { manifest: picked, latestTag, fallback }
+}
+
+function compareVersions(a, b) {
+  const pa = a.split('+')[0].split('-')
+  const pb = b.split('+')[0].split('-')
+  const na = pa[0].split('.').map(Number)
+  const nb = pb[0].split('.').map(Number)
+  for (let i = 0; i < 3; i += 1) {
+    const d = (na[i] ?? 0) - (nb[i] ?? 0)
+    if (d !== 0) return d
+  }
+  const preA = pa[1] ?? ''
+  const preB = pb[1] ?? ''
+  if (preA === preB) return 0
+  if (!preA) return 1 // release ranks above prerelease
+  if (!preB) return -1
+  return preA < preB ? -1 : 1
 }
 
 function assertCompatible(appBoot, manifest) {
@@ -174,11 +213,14 @@ async function main() {
 
   const appBoot = await import(pathToFileURL(resolve(options['app-boot'])).href)
   const runtimeVersion = appBoot.getDshRuntimeVersion()
-  const latest = await Promise.all(PLUGINS.map(name => fetchLatest(registry, name)))
-  for (const manifest of latest) assertCompatible(appBoot, manifest)
+  const resolved = await Promise.all(PLUGINS.map(name => resolveLatest(registry, name, appBoot)))
+  for (const { manifest } of resolved) assertCompatible(appBoot, manifest)
+  const latest = resolved.map(r => r.manifest)
   const specs = latest.map(p => `${p.name}@${p.version}`)
-  console.log(`preinstall: resolving ${specs.length} npm latest versions against dsh ${runtimeVersion}`)
-  for (const p of latest) console.log(`  ${p.name}@${p.version}`)
+  console.log(`preinstall: resolving ${specs.length} newest compatible versions against dsh ${runtimeVersion}`)
+  for (const r of resolved) {
+    console.log(`  ${r.manifest.name}@${r.manifest.version}${r.fallback ? ' (latest incompatible; fell back)' : ''}`)
+  }
 
   const run = await runPnpm({ pnpm: resolve(options.pnpm), profile, work, storeDir, cacheDir, registry, specs })
   writeFileSync(logPath, run.output, 'utf8')
@@ -229,7 +271,7 @@ async function main() {
     policy: 'npm latest resolved at every DSHA build; exact versions installed with lifecycle scripts disabled',
     registry,
     dshRuntimeVersion: runtimeVersion,
-    plugins: latest.map(p => ({ name: p.name, version: p.version, requested: 'latest', bundle: true, compatible: true })),
+    plugins: resolved.map(r => ({ name: r.manifest.name, version: r.manifest.version, requested: 'latest', bundle: true, compatible: true, fallback: r.fallback })),
     builtins,
     bundles: [...bundles],
     tree: { files: tree.files, bytes: tree.bytes, symlinks: tree.links.length },
