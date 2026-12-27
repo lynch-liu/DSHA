@@ -1,0 +1,2 @@
+﻿--------- beginning of crash
+12-27 09:08:32.828 20714 20729 F libc    : FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x78c6610978)

@@ -1,0 +1,787 @@
+*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+LineageOS Version: '24.0-20261225-NIGHTLY-hotdog'
+Build fingerprint: 'OnePlus/OnePlus7TPro/OnePlus7TPro:12/SKQ1.211113.001/Q.202303230244:user/release-keys'
+Kernel Release: '4.14.357-openela-perf-g8921b8bd4d74'
+Revision: '0'
+ABI: 'arm64'
+Timestamp: 1970-01-01 00:19:17.110314061+0000
+Process uptime: 2s
+Executable: /vendor/bin/wvmkiller
+Cmdline: /vendor/bin/wvmkiller
+pid: 1770, ppid: 1, tid: 1770, name: wvmkiller  >>> /vendor/bin/wvmkiller <<<
+uid: 1000
+signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+Abort message: 'Check failed: status == Status::OK '
+    x0  0000000000000000  x1  00000000000006ea  x2  0000000000000006  x3  0000007fea1c9080
+    x4  0000007755885000  x5  0000007755885000  x6  0000007755885000  x7  0000000000006bce
+    x8  00000000000000f0  x9  7ea4c7d2cbb7bf21  x10 000000ff00000020  x11 00000000047f29aa
+    x12 0000000000000018  x13 0000000000000485  x14 00044aa1fed40000  x15 00003487ac2a549a
+    x16 000000774e9014c0  x17 000000774e8e8040  x18 00000077553a0000  x19 00000000000006ea
+    x20 00000000000006ea  x21 00000000ffffffff  x22 b4000076cd37a210  x23 00000077546d4ec0
+    x24 000000000000000e  x25 00000077546d4ec0  x26 0000007fea1c9a88  x27 00000077546d4ec0
+    x28 0000007fea1c9750  x29 0000007fea1c9100
+    lr  000000774e886528  sp  0000007fea1c9080  pc  000000774e88654c  pst 0000000000000000
+    esr 0000000000000000  vg  0000000000000000
+
+15 total frames
+backtrace:
+      #00 pc 000000000007754c  /apex/com.android.runtime/lib64/bionic/libc.so (abort+160) (BuildId: 837f046404741c0cf1716ddc0b2cafd9)
+      #01 pc 0000000000009768  /system/lib64/liblog.so (__android_log_default_aborter+12) (BuildId: 3bca76ad72c4eb8184bdc6ef85227888)
+      #02 pc 0000000000013a48  /vendor/lib64/libbase.so (android::base::LogMessage::~LogMessage()+540) (BuildId: a50684681c40c04e6427360d5a3b2dca)
+      #03 pc 000000000001060c  /vendor/bin/wvmkiller (std::__1::__function::__func<disableL1Hidl()::$_0::operator()(android::hardware::drm::V1_0::Status, android::sp<android::hardware::drm::V1_0::IDrmPlugin> const&) const::'lambda'(android::hardware::drm::V1_0::Status, android::hardware::hidl_string const&), void (android::hardware::drm::V1_0::Status, android::hardware::hidl_string const&)>::operator()(android::hardware::drm::V1_0::Status&&, android::hardware::hidl_string const&) (.9c1b85176c91df890786d9953a3fdfd9)+224) (BuildId: 63f887ad3420b4ffd4aa7837090e267d)
+      #04 pc 0000000000055e4c  /vendor/lib64/android.hardware.drm@1.0.so (std::__1::__function::__func<android::hardware::drm::V1_0::BpHwDrmPlugin::_hidl_getPropertyString(android::hardware::IInterface*, android::hardware::details::HidlInstrumentor*, android::hardware::hidl_string const&, std::__1::function<void (android::hardware::drm::V1_0::Status, android::hardware::hidl_string const&)>)::$_0, void (android::hardware::Parcel&)>::operator()(android::hardware::Parcel&) (.fc0e39d65ae7c0f779c3baf55973bde4)+248) (BuildId: 29e91631b894cf3278f9917b8a5ee76b)
+      #05 pc 0000000000056028  /vendor/lib64/libhidlbase.so (android::hardware::BpHwBinder::transact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+184) (BuildId: 570c7fe5e5910b147b2423a7491b0c9c)
+      #06 pc 0000000000041224  /vendor/lib64/android.hardware.drm@1.0.so (android::hardware::drm::V1_0::BpHwDrmPlugin::_hidl_getPropertyString(android::hardware::IInterface*, android::hardware::details::HidlInstrumentor*, android::hardware::hidl_string const&, std::__1::function<void (android::hardware::drm::V1_0::Status, android::hardware::hidl_string const&)>)+408) (BuildId: 29e91631b894cf3278f9917b8a5ee76b)
+      #07 pc 000000000004579c  /vendor/lib64/android.hardware.drm@1.0.so (android::hardware::drm::V1_0::BpHwDrmPlugin::getPropertyString(android::hardware::hidl_string const&, std::__1::function<void (android::hardware::drm::V1_0::Status, android::hardware::hidl_string const&)>)+148) (BuildId: 29e91631b894cf3278f9917b8a5ee76b)
+      #08 pc 0000000000010420  /vendor/bin/wvmkiller (std::__1::__function::__func<disableL1Hidl()::$_0, void (android::hardware::drm::V1_0::Status, android::sp<android::hardware::drm::V1_0::IDrmPlugin> const&)>::operator()(android::hardware::drm::V1_0::Status&&, android::sp<android::hardware::drm::V1_0::IDrmPlugin> const&) (.9c1b85176c91df890786d9953a3fdfd9)+112) (BuildId: 63f887ad3420b4ffd4aa7837090e267d)
+      #09 pc 000000000003c4fc  /vendor/lib64/android.hardware.drm@1.0.so (std::__1::__function::__func<android::hardware::drm::V1_0::BpHwDrmFactory::_hidl_createPlugin(android::hardware::IInterface*, android::hardware::details::HidlInstrumentor*, android::hardware::hidl_array<unsigned char, 16ul> const&, android::hardware::hidl_string const&, std::__1::function<void (android::hardware::drm::V1_0::Status, android::sp<android::hardware::drm::V1_0::IDrmPlugin> const&)>)::$_0, void (android::hardware::Parcel&)>::operator()(android::hardware::Parcel&) (.8077fd65e659fe76e18ad5f133872140)+400) (BuildId: 29e91631b894cf3278f9917b8a5ee76b)
+      #10 pc 0000000000056028  /vendor/lib64/libhidlbase.so (android::hardware::BpHwBinder::transact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+184) (BuildId: 570c7fe5e5910b147b2423a7491b0c9c)
+      #11 pc 0000000000037148  /vendor/lib64/android.hardware.drm@1.0.so (android::hardware::drm::V1_0::BpHwDrmFactory::_hidl_createPlugin(android::hardware::IInterface*, android::hardware::details::HidlInstrumentor*, android::hardware::hidl_array<unsigned char, 16ul> const&, android::hardware::hidl_string const&, std::__1::function<void (android::hardware::drm::V1_0::Status, android::sp<android::hardware::drm::V1_0::IDrmPlugin> const&)>)+448) (BuildId: 29e91631b894cf3278f9917b8a5ee76b)
+      #12 pc 00000000000373dc  /vendor/lib64/android.hardware.drm@1.0.so (android::hardware::drm::V1_0::BpHwDrmFactory::createPlugin(android::hardware::hidl_array<unsigned char, 16ul> const&, android::hardware::hidl_string const&, std::__1::function<void (android::hardware::drm::V1_0::Status, android::sp<android::hardware::drm::V1_0::IDrmPlugin> const&)>)+160) (BuildId: 29e91631b894cf3278f9917b8a5ee76b)
+      #13 pc 0000000000006d38  /vendor/bin/wvmkiller (main+1788) (BuildId: 63f887ad3420b4ffd4aa7837090e267d)
+      #14 pc 000000000006a6fc  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+124) (BuildId: 837f046404741c0cf1716ddc0b2cafd9)
+
+Note: To display stack pointer information, use the pbtombstone tool:
+        pbtombstone --display-sp tombstone_XX.pb
+
+memory near x3 ([stack]):
+    0000007fea1c9060 b4000076cd37a210 0000007fea1c9140  ..7.v...@.......
+    0000007fea1c9070 0000005b05927dde 0000007fea1c91d0  .}..[...........
+    0000007fea1c9080 0000000000000000 00000000ffffffff  ................
+    0000007fea1c9090 000003e8000006ea 0000000000000000  ................
+    0000007fea1c90a0 0000000000000000 0000000000000000  ................
+    0000007fea1c90b0 0000000000000000 0000000000000000  ................
+    0000007fea1c90c0 0000000000000000 0000000000000000  ................
+    0000007fea1c90d0 0000000000000000 0000000000000000  ................
+    0000007fea1c90e0 0000000000000000 0000000000000000  ................
+    0000007fea1c90f0 0000000000000000 0000000000000000  ................
+    0000007fea1c9100 0000007fea1c9130 00000077521ec76c  0.......l..Rw...
+    0000007fea1c9110 0000007fea1c9140 0000000000000020  @....... .......
+    0000007fea1c9120 0000005b05927dde 0000007fea1c91d0  .}..[...........
+    0000007fea1c9130 0000007fea1c9190 000000774d3a1a4c  ........L.:Mw...
+    0000007fea1c9140 0000000000000029 0000000000000023  ).......#.......
+    0000007fea1c9150 b4000076ed3788d0 0000000000000030  ..7.v...0.......
+
+memory near x4 ([vvar]):
+    0000007755884fe0 0000000000000000 0000000000000000  ................
+    0000007755884ff0 0000000000000000 0000000000000000  ................
+    0000007755885000 0000000045c72999 0000000000000038  .).E....8.......
+    0000007755885010 00086ba9e4557429 0000000000000485  )tU..k..........
+    0000007755885020 0006acfbfed01800 0000000000000485  ................
+    0000007755885030 0000000006acfbfe fffffffffffffbb3  ................
+    0000007755885040 0000000001beade5 3415555500006be2  .........k..UU.4
+    0000007755885050 3415555500000018 0000000000000000  ....UU.4........
+    0000007755885060 0000000100000000 0000000000000000  ................
+    0000007755885070 0000000000000000 0000000000000000  ................
+    0000007755885080 0000000000000000 0000000000000000  ................
+    0000007755885090 0000000000000000 0000000000000000  ................
+    00000077558850a0 0000000000000000 0000000000000000  ................
+    00000077558850b0 0000000000000000 0000000000000000  ................
+    00000077558850c0 0000000000000000 0000000000000000  ................
+    00000077558850d0 0000000000000000 0000000000000000  ................
+
+memory near x5 ([vvar]):
+    0000007755884fe0 0000000000000000 0000000000000000  ................
+    0000007755884ff0 0000000000000000 0000000000000000  ................
+    0000007755885000 0000000045c72999 0000000000000038  .).E....8.......
+    0000007755885010 00086ba9e4557429 0000000000000485  )tU..k..........
+    0000007755885020 0006acfbfed01800 0000000000000485  ................
+    0000007755885030 0000000006acfbfe fffffffffffffbb3  ................
+    0000007755885040 0000000001beade5 3415555500006be2  .........k..UU.4
+    0000007755885050 3415555500000018 0000000000000000  ....UU.4........
+    0000007755885060 0000000100000000 0000000000000000  ................
+    0000007755885070 0000000000000000 0000000000000000  ................
+    0000007755885080 0000000000000000 0000000000000000  ................
+    0000007755885090 0000000000000000 0000000000000000  ................
+    00000077558850a0 0000000000000000 0000000000000000  ................
+    00000077558850b0 0000000000000000 0000000000000000  ................
+    00000077558850c0 0000000000000000 0000000000000000  ................
+    00000077558850d0 0000000000000000 0000000000000000  ................
+
+memory near x6 ([vvar]):
+    0000007755884fe0 0000000000000000 0000000000000000  ................
+    0000007755884ff0 0000000000000000 0000000000000000  ................
+    0000007755885000 0000000045c72999 0000000000000038  .).E....8.......
+    0000007755885010 00086ba9e4557429 0000000000000485  )tU..k..........
+    0000007755885020 0006acfbfed01800 0000000000000485  ................
+    0000007755885030 0000000006acfbfe fffffffffffffbb3  ................
+    0000007755885040 0000000001beade5 3415555500006be2  .........k..UU.4
+    0000007755885050 3415555500000018 0000000000000000  ....UU.4........
+    0000007755885060 0000000100000000 0000000000000000  ................
+    0000007755885070 0000000000000000 0000000000000000  ................
+    0000007755885080 0000000000000000 0000000000000000  ................
+    0000007755885090 0000000000000000 0000000000000000  ................
+    00000077558850a0 0000000000000000 0000000000000000  ................
+    00000077558850b0 0000000000000000 0000000000000000  ................
+    00000077558850c0 0000000000000000 0000000000000000  ................
+    00000077558850d0 0000000000000000 0000000000000000  ................
+
+memory near x16 (/apex/com.android.runtime/lib64/bionic/libc.so):
+    000000774e9014a0 000000774e89b224 000000774e898384  $..Nw......Nw...
+    000000774e9014b0 000000774e8a4994 000000774e89a39c  .I.Nw......Nw...
+    000000774e9014c0 000000774e8e8040 000000774e8af88c  @..Nw......Nw...
+    000000774e9014d0 000000774e8af180 0000000000000000  ...Nw...........
+    000000774e9014e0 000000774e87a9c0 000000774e89fa60  ...Nw...`..Nw...
+    000000774e9014f0 000000774e8e9980 000000774e8e8d40  ...Nw...@..Nw...
+    000000774e901500 000000774e8e8e00 000000774e8a4b08  ...Nw....K.Nw...
+    000000774e901510 000000774e89c818 000000774e89c73c  ...Nw...<..Nw...
+    000000774e901520 000000774e88ec6c 000000774e8c546c  l..Nw...lT.Nw...
+    000000774e901530 000000774e8c5e94 000000774e8867e8  .^.Nw....g.Nw...
+    000000774e901540 000000774e8e9000 000000774e89ee18  ...Nw......Nw...
+    000000774e901550 000000774e8c60c0 000000774e89f028  .`.Nw...(..Nw...
+    000000774e901560 000000774e8abf5c 000000774e8a4c10  \..Nw....L.Nw...
+    000000774e901570 000000774e8a1520 000000774e899e90   ..Nw......Nw...
+    000000774e901580 0000007755908400 000000774e88c808  ...Uw......Nw...
+    000000774e901590 000000774e89ed78 000000774e8c58e0  x..Nw....X.Nw...
+
+memory near x17 (/apex/com.android.runtime/lib64/bionic/libc.so):
+    000000774e8e8020 d50323bfa8c67bfd f9400bf6d65f03c0  .{...#...._...@.
+    000000774e8e8030 17fffff0aa1f03f5 0000000094004c92  .........L......
+    000000774e8e8040 d4000001d28015c8 54cf1d22b13ffc1f  ..........?."..T
+    000000774e8e8050 d503201fd65f03c0 d503201fd503201f  .._.. ... ... ..
+    000000774e8e8060 d503201fd503201f d503201fd503201f  . ... ... ... ..
+    000000774e8e8070 d503201fd503201f d503201fd503201f  . ... ... ... ..
+    000000774e8e8080 d4000001d2801608 54cf1b22b13ffc1f  ..........?."..T
+    000000774e8e8090 d503201fd65f03c0 d503201fd503201f  .._.. ... ... ..
+    000000774e8e80a0 d503201fd503201f d503201fd503201f  . ... ... ... ..
+    000000774e8e80b0 d503201fd503201f d503201fd503201f  . ... ... ... ..
+    000000774e8e80c0 d4000001d28015e8 54cf1922b13ffc1f  ..........?."..T
+    000000774e8e80d0 d503201fd65f03c0 d503201fd503201f  .._.. ... ... ..
+    000000774e8e80e0 d503201fd503201f d503201fd503201f  . ... ... ... ..
+    000000774e8e80f0 d503201fd503201f d503201fd503201f  . ... ... ... ..
+    000000774e8e8100 d4000001d2801628 54cf1722b13ffc1f  (.........?."..T
+    000000774e8e8110 d503201fd65f03c0 d503201fd503201f  .._.. ... ... ..
+
+memory near x18:
+    00000077553a0000 0000000000000000 0000000000000000  ................
+    00000077553a0010 0000000000000000 0000000000000000  ................
+    00000077553a0020 0000000000000000 0000000000000000  ................
+    00000077553a0030 0000000000000000 0000000000000000  ................
+    00000077553a0040 0000000000000000 0000000000000000  ................
+    00000077553a0050 0000000000000000 0000000000000000  ................
+    00000077553a0060 0000000000000000 0000000000000000  ................
+    00000077553a0070 0000000000000000 0000000000000000  ................
+    00000077553a0080 0000000000000000 0000000000000000  ................
+    00000077553a0090 0000000000000000 0000000000000000  ................
+    00000077553a00a0 0000000000000000 0000000000000000  ................
+    00000077553a00b0 0000000000000000 0000000000000000  ................
+    00000077553a00c0 0000000000000000 0000000000000000  ................
+    00000077553a00d0 0000000000000000 0000000000000000  ................
+    00000077553a00e0 0000000000000000 0000000000000000  ................
+    00000077553a00f0 0000000000000000 0000000000000000  ................
+
+memory near x22 ([anon:scudo:primary]):
+    00000076cd37a1f0 0000000000000000 0000000000000000  ................
+    00000076cd37a200 946b00000012810c 0000000000000000  ......k.........
+    00000076cd37a210 000000774d53a2a8 000000774d539d88  ..SMw.....SMw...
+    00000076cd37a220 000000774d5499c0 0000000000000000  ..TMw...........
+    00000076cd37a230 0000000000000000 0000000000000000  ................
+    00000076cd37a240 b4000076ed378550 b4000076ed378573  P.7.v...s.7.v...
+    00000076cd37a250 b4000076ed37857f 0000000000000031  ..7.v...1.......
+    00000076cd37a260 000000000000002f b4000076ed378550  /.......P.7.v...
+    00000076cd37a270 b4000076ed378573 0000000000000010  s.7.v...........
+    00000076cd37a280 000000774d53a2d0 0000000000001002  ..SMw...........
+    00000076cd37a290 0000000000000006 0000000000000000  ................
+    00000076cd37a2a0 0000000000000000 b4000076cd37a218  ..........7.v...
+    00000076cd37a2b0 000000774d5499c0 0000000000000000  ..TMw...........
+    00000076cd37a2c0 0000000000000000 0000000000000000  ................
+    00000076cd37a2d0 0000000000000000 0000000000000000  ................
+    00000076cd37a2e0 0000000000000000 0000000000000000  ................
+
+memory near x23 ([anon:stack_and_tls:main]):
+    00000077546d4ea0 0000000000000000 0000000000000000  ................
+    00000077546d4eb0 0000000000000000 00000077546d4f00  .........OmTw...
+    00000077546d4ec0 000000775589c2a8 0000007755a37048  ...Uw...Hp.Uw...
+    00000077546d4ed0 0000000000000000 0000000000000000  ................
+    00000077546d4ee0 0000000000000000 7ea4c7d2cbb7bf21  ........!......~
+    00000077546d4ef0 000000774e90b6c0 0000000000000000  ...Nw...........
+    00000077546d4f00 0000000000000000 0000000000000000  ................
+    00000077546d4f10 0000000000000001 b40000768d384010  .........@8.v...
+    00000077546d4f20 0000000000000001 b40000768d38a130  ........0.8.v...
+    00000077546d4f30 0000000000000000 0000000000000000  ................
+    00000077546d4f40 0000000000000000 0000000000000000  ................
+    00000077546d4f50 0000000000000000 0000000000000000  ................
+    00000077546d4f60 0000000000000000 0000000000000000  ................
+    00000077546d4f70 0000000000000000 0000000000000000  ................
+    00000077546d4f80 0000000000000000 0000000000000000  ................
+    00000077546d4f90 0000000000000000 0000000000000000  ................
+
+memory near x25 ([anon:stack_and_tls:main]):
+    00000077546d4ea0 0000000000000000 0000000000000000  ................
+    00000077546d4eb0 0000000000000000 00000077546d4f00  .........OmTw...
+    00000077546d4ec0 000000775589c2a8 0000007755a37048  ...Uw...Hp.Uw...
+    00000077546d4ed0 0000000000000000 0000000000000000  ................
+    00000077546d4ee0 0000000000000000 7ea4c7d2cbb7bf21  ........!......~
+    00000077546d4ef0 000000774e90b6c0 0000000000000000  ...Nw...........
+    00000077546d4f00 0000000000000000 0000000000000000  ................
+    00000077546d4f10 0000000000000001 b40000768d384010  .........@8.v...
+    00000077546d4f20 0000000000000001 b40000768d38a130  ........0.8.v...
+    00000077546d4f30 0000000000000000 0000000000000000  ................
+    00000077546d4f40 0000000000000000 0000000000000000  ................
+    00000077546d4f50 0000000000000000 0000000000000000  ................
+    00000077546d4f60 0000000000000000 0000000000000000  ................
+    00000077546d4f70 0000000000000000 0000000000000000  ................
+    00000077546d4f80 0000000000000000 0000000000000000  ................
+    00000077546d4f90 0000000000000000 0000000000000000  ................
+
+memory near x26 ([stack]):
+    0000007fea1c9a60 0000005b05937010 0000007fea1c99d0  .p..[...........
+    0000007fea1c9a70 0000000000000000 0000005b0592d2a4  ............[...
+    0000007fea1c9a80 0000007fea1c9a60 2e64696f72646e61  `.......android.
+    0000007fea1c9a90 6572617764726168 7244492e6d72642e  hardware.drm.IDr
+    0000007fea1c9aa0 79726f746361466d 6e6976656469772f  mFactory/widevin
+    0000007fea1c9ab0 0000000000000065 0000000000000000  e...............
+    0000007fea1c9ac0 0000000000000000 0000000000000000  ................
+    0000007fea1c9ad0 0000000000000000 0000000000000000  ................
+    0000007fea1c9ae0 0000000000000000 0000000000000000  ................
+    0000007fea1c9af0 0000000000000000 0000000000000000  ................
+    0000007fea1c9b00 0000000000000000 0000000000000000  ................
+    0000007fea1c9b10 0000000000000000 0000000000000000  ................
+    0000007fea1c9b20 0000000000000000 0000000000000000  ................
+    0000007fea1c9b30 0000000000000000 0000000000000000  ................
+    0000007fea1c9b40 0000000000000000 0000000000000000  ................
+    0000007fea1c9b50 0000000000000000 0000000000000000  ................
+
+memory near x27 ([anon:stack_and_tls:main]):
+    00000077546d4ea0 0000000000000000 0000000000000000  ................
+    00000077546d4eb0 0000000000000000 00000077546d4f00  .........OmTw...
+    00000077546d4ec0 000000775589c2a8 0000007755a37048  ...Uw...Hp.Uw...
+    00000077546d4ed0 0000000000000000 0000000000000000  ................
+    00000077546d4ee0 0000000000000000 7ea4c7d2cbb7bf21  ........!......~
+    00000077546d4ef0 000000774e90b6c0 0000000000000000  ...Nw...........
+    00000077546d4f00 0000000000000000 0000000000000000  ................
+    00000077546d4f10 0000000000000001 b40000768d384010  .........@8.v...
+    00000077546d4f20 0000000000000001 b40000768d38a130  ........0.8.v...
+    00000077546d4f30 0000000000000000 0000000000000000  ................
+    00000077546d4f40 0000000000000000 0000000000000000  ................
+    00000077546d4f50 0000000000000000 0000000000000000  ................
+    00000077546d4f60 0000000000000000 0000000000000000  ................
+    00000077546d4f70 0000000000000000 0000000000000000  ................
+    00000077546d4f80 0000000000000000 0000000000000000  ................
+    00000077546d4f90 0000000000000000 0000000000000000  ................
+
+memory near x28 ([stack]):
+    0000007fea1c9730 0000000000000000 0000000000000000  ................
+    0000007fea1c9740 0000000000000025 00000000520e2c58  %.......X,.R....
+    0000007fea1c9750 0000000000000000 0000000000000000  ................
+    0000007fea1c9760 0000000000000000 0000000000000000  ................
+    0000007fea1c9770 0000000000000000 00000074bd12b000  ............t...
+    0000007fea1c9780 0000000000000020 0000000000000020   ....... .......
+    0000007fea1c9790 0000000000000020 00000074bd12b020   ....... ...t...
+    0000007fea1c97a0 0000000000000001 0000000000000001  ................
+    0000007fea1c97b0 0000000000000001 0000000000000000  ................
+    0000007fea1c97c0 0000000000010001 000000774e6a31cc  .........1jNw...
+    0000007fea1c97d0 b40000768d38a130 000000774e692208  0.8.v...."iNw...
+    0000007fea1c97e0 0000000000000000 0000000000000000  ................
+    0000007fea1c97f0 0000000000000000 0000000000000000  ................
+    0000007fea1c9800 0000000000000000 b40000772d37a850  ........P.7-w...
+    0000007fea1c9810 00000000000000a0 00000000000000f0  ................
+    0000007fea1c9820 00000000000000a0 b40000764d381460  ........`.8Mv...
+
+memory near x29 ([stack]):
+    0000007fea1c90e0 0000000000000000 0000000000000000  ................
+    0000007fea1c90f0 0000000000000000 0000000000000000  ................
+    0000007fea1c9100 0000007fea1c9130 00000077521ec76c  0.......l..Rw...
+    0000007fea1c9110 0000007fea1c9140 0000000000000020  @....... .......
+    0000007fea1c9120 0000005b05927dde 0000007fea1c91d0  .}..[...........
+    0000007fea1c9130 0000007fea1c9190 000000774d3a1a4c  ........L.:Mw...
+    0000007fea1c9140 0000000000000029 0000000000000023  ).......#.......
+    0000007fea1c9150 b4000076ed3788d0 0000000000000030  ..7.v...0.......
+    0000007fea1c9160 000000077fffffff b40000764d381371  ........q.8Mv...
+    0000007fea1c9170 0000005b05927df7 0000000000000049  .}..[...I.......
+    0000007fea1c9180 b4000076ed3788d0 7ea4c7d2cbb7bf21  ..7.v...!......~
+    0000007fea1c9190 0000007fea1c91f0 0000005b05936610  .........f..[...
+    0000007fea1c91a0 0000007fea1c93d0 0000007fea1c93d0  ................
+    0000007fea1c91b0 0000000000000000 00000077546d4ec0  .........NmTw...
+    0000007fea1c91c0 0000007fea1c9500 00000074bd12b090  ............t...
+    0000007fea1c91d0 b4000076cd37a210 0000000000000078  ..7.v...x.......
+
+memory near lr (/apex/com.android.runtime/lib64/bionic/libc.so):
+    000000774e886500 128000156f00e400 ad0003e0aa0003f4  ...o............
+    000000774e886510 ad0203e0ad0103e0 b9000bf5ad0303e0  ................
+    000000774e886520 9401d413b90013f3 b90017e093407e68  ........h~@.....
+    000000774e886530 f9000fff93407e81 528000c2910003e3  .~@............R
+    000000774e886540 52801e08aa0803e0 b6f80080d4000001  .......R........
+    000000774e886550 9401d33f4b0003f3 528000c0b9000013  ...K?..........R
+    000000774e886560 9401d3bfaa1f03e1 9401d40952801580  ...........R....
+    000000774e886570 52801640aa0003f3 6f00e4009401d406  ....@..R.......o
+    000000774e886580 ad0003e0aa0003f4 ad0203e0ad0103e0  ................
+    000000774e886590 b9000bf5ad0303e0 9401d3f5b90013f3  ................
+    000000774e8865a0 b90017e093407e68 f9000fff93407e81  h~@......~@.....
+    000000774e8865b0 528000c2910003e3 52801e08aa0803e0  .......R.......R
+    000000774e8865c0 b6f80080d4000001 9401d3214b0003f3  ...........K!...
+    000000774e8865d0 52800fe0b9000013 d503245f9401d4f2  .......R...._$..
+    000000774e8865e0 5a8054007100001f d503245fd65f03c0  ...q.T.Z.._._$..
+    000000774e8865f0 da805400f100001f d503245fd65f03c0  .....T...._._$..
+
+memory near sp ([stack]):
+    0000007fea1c9060 b4000076cd37a210 0000007fea1c9140  ..7.v...@.......
+    0000007fea1c9070 0000005b05927dde 0000007fea1c91d0  .}..[...........
+    0000007fea1c9080 0000000000000000 00000000ffffffff  ................
+    0000007fea1c9090 000003e8000006ea 0000000000000000  ................
+    0000007fea1c90a0 0000000000000000 0000000000000000  ................
+    0000007fea1c90b0 0000000000000000 0000000000000000  ................
+    0000007fea1c90c0 0000000000000000 0000000000000000  ................
+    0000007fea1c90d0 0000000000000000 0000000000000000  ................
+    0000007fea1c90e0 0000000000000000 0000000000000000  ................
+    0000007fea1c90f0 0000000000000000 0000000000000000  ................
+    0000007fea1c9100 0000007fea1c9130 00000077521ec76c  0.......l..Rw...
+    0000007fea1c9110 0000007fea1c9140 0000000000000020  @....... .......
+    0000007fea1c9120 0000005b05927dde 0000007fea1c91d0  .}..[...........
+    0000007fea1c9130 0000007fea1c9190 000000774d3a1a4c  ........L.:Mw...
+    0000007fea1c9140 0000000000000029 0000000000000023  ).......#.......
+    0000007fea1c9150 b4000076ed3788d0 0000000000000030  ..7.v...0.......
+
+memory near pc (/apex/com.android.runtime/lib64/bionic/libc.so):
+    000000774e886520 9401d413b90013f3 b90017e093407e68  ........h~@.....
+    000000774e886530 f9000fff93407e81 528000c2910003e3  .~@............R
+    000000774e886540 52801e08aa0803e0 b6f80080d4000001  .......R........
+    000000774e886550 9401d33f4b0003f3 528000c0b9000013  ...K?..........R
+    000000774e886560 9401d3bfaa1f03e1 9401d40952801580  ...........R....
+    000000774e886570 52801640aa0003f3 6f00e4009401d406  ....@..R.......o
+    000000774e886580 ad0003e0aa0003f4 ad0203e0ad0103e0  ................
+    000000774e886590 b9000bf5ad0303e0 9401d3f5b90013f3  ................
+    000000774e8865a0 b90017e093407e68 f9000fff93407e81  h~@......~@.....
+    000000774e8865b0 528000c2910003e3 52801e08aa0803e0  .......R.......R
+    000000774e8865c0 b6f80080d4000001 9401d3214b0003f3  ...........K!...
+    000000774e8865d0 52800fe0b9000013 d503245f9401d4f2  .......R...._$..
+    000000774e8865e0 5a8054007100001f d503245fd65f03c0  ...q.T.Z.._._$..
+    000000774e8865f0 da805400f100001f d503245fd65f03c0  .....T...._._$..
+    000000774e886600 da805400f100001f d503245fd65f03c0  .....T...._._$..
+    000000774e886610 da805400f100001f d503245fd65f03c0  .....T...._._$..
+
+memory map (212 entries):
+    0000005b'05926000-0000005b'0592bfff r--         0      6000  /vendor/bin/wvmkiller (BuildId: 63f887ad3420b4ffd4aa7837090e267d)
+                               VmFlags: rd mr mw me dw
+    0000005b'0592c000-0000005b'05936fff r-x      6000      b000  /vendor/bin/wvmkiller (BuildId: 63f887ad3420b4ffd4aa7837090e267d)
+                               VmFlags: rd ex mr mw me dw
+    0000005b'05937000-0000005b'05937fff r--     11000      1000  /vendor/bin/wvmkiller (BuildId: 63f887ad3420b4ffd4aa7837090e267d)
+                               VmFlags: rd mr mw me dw ac
+    0000005b'05938000-0000005b'05938fff rw-     12000      1000  /vendor/bin/wvmkiller (BuildId: 63f887ad3420b4ffd4aa7837090e267d)
+                               VmFlags: rd wr mr mw me dw ac
+    00000074'bd327000-00000074'bd5fefff ---         0    2d8000  [anon:cfi shadow]
+                               VmFlags: mr mw me nr
+    00000074'bd5ff000-00000074'bd5fffff r--         0      1000  [anon:cfi shadow]
+                               VmFlags: rd mr mw me ac
+    00000074'bd600000-00000074'bd6cffff ---         0     d0000  [anon:cfi shadow]
+                               VmFlags: mr mw me nr
+    00000074'bd6d0000-00000074'bd6d0fff r--         0      1000  [anon:cfi shadow]
+                               VmFlags: rd mr mw me ac
+    00000074'bd6d1000-00000074'bd6e0fff ---         0     10000  [anon:cfi shadow]
+                               VmFlags: mr mw me nr
+    00000074'bd6e1000-00000074'bd6e1fff r--         0      1000  [anon:cfi shadow]
+                               VmFlags: rd mr mw me ac
+    00000074'bd6e2000-00000075'3d326fff ---         0  7fc45000  [anon:cfi shadow]
+                               VmFlags: mr mw me nr
+    00000075'3d327000-00000075'3d329fff r--         0      3000  /system/lib64/libnetd_client.so (BuildId: 9c1d5f1520e18a83d81150184112b520)
+                               VmFlags: rd mr mw me
+    00000075'3d32a000-00000075'3d32dfff r-x      3000      4000  /system/lib64/libnetd_client.so (BuildId: 9c1d5f1520e18a83d81150184112b520)
+                               VmFlags: rd ex mr mw me
+    00000075'3d32e000-00000075'3d32efff r--      7000      1000  /system/lib64/libnetd_client.so (BuildId: 9c1d5f1520e18a83d81150184112b520)
+                               VmFlags: rd mr mw me ac
+    00000075'3d32f000-00000075'3d32ffff rw-      8000      1000  /system/lib64/libnetd_client.so (BuildId: 9c1d5f1520e18a83d81150184112b520)
+                               VmFlags: rd wr mr mw me ac
+    00000075'3d374000-00000075'3d37cfff ---         0      9000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000075'3d37d000-00000075'3d3bcfff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000075'3d3bd000-00000075'6d381fff ---         0  2ffc5000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000075'6d382000-00000075'6d3c1fff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000075'6d3c2000-00000075'ed37cfff ---         0  7ffbb000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000075'ed37d000-00000075'ed3bcfff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000075'ed3bd000-00000076'1d377fff ---         0  2ffbb000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000076'1d378000-00000076'1d3b7fff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000076'1d3b8000-00000076'4d380fff ---         0  2ffc9000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000076'4d381000-00000076'4d3c0fff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000076'4d3c1000-00000076'5d379fff ---         0   ffb9000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000076'5d37a000-00000076'5d3b9fff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000076'5d3ba000-00000076'7d383fff ---         0  1ffca000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000076'7d384000-00000076'7d3c3fff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000076'7d3c4000-00000076'8d383fff ---         0   ffc0000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000076'8d384000-00000076'8d3c3fff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000076'8d3c4000-00000076'9d37cfff ---         0   ffb9000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000076'9d37d000-00000076'9d3bcfff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000076'9d3bd000-00000076'ad37dfff ---         0   ffc1000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000076'ad37e000-00000076'ad3bdfff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000076'ad3be000-00000076'cd375fff ---         0  1ffb8000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000076'cd376000-00000076'cd3b5fff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000076'cd3b6000-00000076'dd378fff ---         0   ffc3000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000076'dd379000-00000076'dd3b8fff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000076'dd3b9000-00000076'ed377fff ---         0   ffbf000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000076'ed378000-00000076'ed3b7fff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000076'ed3b8000-00000077'0d37afff ---         0  1ffc3000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000077'0d37b000-00000077'0d3bafff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000077'0d3bb000-00000077'2d376fff ---         0  1ffbc000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000077'2d377000-00000077'2d3b6fff rw-         0     40000  [anon:scudo:primary]
+                               VmFlags: rd wr mr mw me ac
+    00000077'2d3b7000-00000077'4d373fff ---         0  1ffbd000  [anon:scudo:primary_reserve]
+                               VmFlags: mr mw me nr
+    00000077'4d374000-00000077'4d375fff r--         0      2000  /vendor/lib64/android.hardware.common-V2-ndk.so (BuildId: 91aa8da0c3b886dcb181aa01f66d73db)
+                               VmFlags: rd mr mw me
+    00000077'4d376000-00000077'4d376fff r-x      2000      1000  /vendor/lib64/android.hardware.common-V2-ndk.so (BuildId: 91aa8da0c3b886dcb181aa01f66d73db)
+                               VmFlags: rd ex mr mw me
+    00000077'4d377000-00000077'4d377fff r--      3000      1000  /vendor/lib64/android.hardware.common-V2-ndk.so (BuildId: 91aa8da0c3b886dcb181aa01f66d73db)
+                               VmFlags: rd mr mw me ac
+    00000077'4d378000-00000077'4d378fff rw-      4000      1000  /vendor/lib64/android.hardware.common-V2-ndk.so (BuildId: 91aa8da0c3b886dcb181aa01f66d73db)
+                               VmFlags: rd wr mr mw me ac
+    00000077'4d38e000-00000077'4d39bfff r--         0      e000  /vendor/lib64/libbase.so (BuildId: a50684681c40c04e6427360d5a3b2dca)
+                               VmFlags: rd mr mw me
+    00000077'4d39c000-00000077'4d3bafff r-x      e000     1f000  /vendor/lib64/libbase.so (BuildId: a50684681c40c04e6427360d5a3b2dca)
+                               VmFlags: rd ex mr mw me
+    00000077'4d3bb000-00000077'4d3bbfff r--     2d000      1000  /vendor/lib64/libbase.so (BuildId: a50684681c40c04e6427360d5a3b2dca)
+                               VmFlags: rd mr mw me ac
+    00000077'4d3bc000-00000077'4d3bcfff rw-         0      1000  [anon:.bss]
+                               VmFlags: rd wr mr mw me ac
+    00000077'4d3cf000-00000077'4d3ddfff r--         0      f000  /vendor/lib64/libutils.so (BuildId: 40d0dbc8de1e186d0bc1da1821afda5a)
+                               VmFlags: rd mr mw me
+    00000077'4d3de000-00000077'4d3edfff r-x      f000     10000  /vendor/lib64/libutils.so (BuildId: 40d0dbc8de1e186d0bc1da1821afda5a)
+                               VmFlags: rd ex mr mw me
+    00000077'4d3ee000-00000077'4d3eefff r--     1f000      1000  /vendor/lib64/libutils.so (BuildId: 40d0dbc8de1e186d0bc1da1821afda5a)
+                               VmFlags: rd mr mw me ac
+    00000077'4d3ef000-00000077'4d3effff rw-     20000      1000  /vendor/lib64/libutils.so (BuildId: 40d0dbc8de1e186d0bc1da1821afda5a)
+                               VmFlags: rd wr mr mw me ac
+    00000077'4d420000-00000077'4d49bfff r--         0     7c000  /vendor/lib64/libc++.so (BuildId: 56192fb2cb9cf0b9c297ac2c2e3e1b0eb27543a4) (load bias 0x4000)
+                               VmFlags: rd mr mw me
+    00000077'4d49c000-00000077'4d49efff ---         0      3000
+                               VmFlags: mr mw me
+    00000077'4d49f000-00000077'4d533fff --x     7b000     95000  /vendor/lib64/libc++.so (BuildId: 56192fb2cb9cf0b9c297ac2c2e3e1b0eb27543a4) (load bias 0x4000)
+                               VmFlags: ex mr mw me
+    00000077'4d534000-00000077'4d536fff ---         0      3000
+                               VmFlags: mr mw me
+    00000077'4d537000-00000077'4d53ffff r--    10f000      9000  /vendor/lib64/libc++.so (BuildId: 56192fb2cb9cf0b9c297ac2c2e3e1b0eb27543a4) (load bias 0x4000)
+                               VmFlags: rd mr mw me ac
+    00000077'4d540000-00000077'4d542fff ---         0      3000
+                               VmFlags: mr mw me
+    00000077'4d543000-00000077'4d543fff rw-    117000      1000  /vendor/lib64/libc++.so (BuildId: 56192fb2cb9cf0b9c297ac2c2e3e1b0eb27543a4) (load bias 0x4000)
+                               VmFlags: rd wr mr mw me ac
+    00000077'4d544000-00000077'4d54afff rw-         0      7000  [anon:.bss]
+                               VmFlags: rd wr mr mw me ac
+    00000077'4d592000-00000077'4d5a0fff r--         0      f000  /system/lib64/libutils.so (BuildId: 967b4035ed717dcb0e7e5e6afb08a477)
+                               VmFlags: rd mr mw me
+    00000077'4d5a1000-00000077'4d5b0fff r-x      f000     10000  /system/lib64/libutils.so (BuildId: 967b4035ed717dcb0e7e5e6afb08a477)
+                               VmFlags: rd ex mr mw me
+    00000077'4d5b1000-00000077'4d5b1fff r--     1f000      1000  /system/lib64/libutils.so (BuildId: 967b4035ed717dcb0e7e5e6afb08a477)
+                               VmFlags: rd mr mw me ac
+    00000077'4d5b2000-00000077'4d5b2fff rw-     20000      1000  /system/lib64/libutils.so (BuildId: 967b4035ed717dcb0e7e5e6afb08a477)
+                               VmFlags: rd wr mr mw me ac
+    00000077'4d5f2000-00000077'4d5f2fff r--         0      1000  /vendor/lib64/android.hardware.drm.common-V1-ndk.so (BuildId: 62ebdc971d3af8612e232b94a02ca13f)
+                               VmFlags: rd mr mw me
+    00000077'4d5f3000-00000077'4d5f3fff r-x      1000      1000  /vendor/lib64/android.hardware.drm.common-V1-ndk.so (BuildId: 62ebdc971d3af8612e232b94a02ca13f)
+                               VmFlags: rd ex mr mw me
+    00000077'4d5f4000-00000077'4d5f4fff r--      2000      1000  /vendor/lib64/android.hardware.drm.common-V1-ndk.so (BuildId: 62ebdc971d3af8612e232b94a02ca13f)
+                               VmFlags: rd mr mw me ac
+    00000077'4d5f5000-00000077'4d5f5fff rw-      3000      1000  /vendor/lib64/android.hardware.drm.common-V1-ndk.so (BuildId: 62ebdc971d3af8612e232b94a02ca13f)
+                               VmFlags: rd wr mr mw me ac
+    00000077'4d600000-00000077'4e5fffff ---         0   1000000
+                               VmFlags: mr mw me
+    00000077'4e650000-00000077'4e690fff r--         0     41000  /vendor/lib64/libhidlbase.so (BuildId: 570c7fe5e5910b147b2423a7491b0c9c)
+                               VmFlags: rd mr mw me
+    00000077'4e691000-00000077'4e6ecfff r-x     41000     5c000  /vendor/lib64/libhidlbase.so (BuildId: 570c7fe5e5910b147b2423a7491b0c9c)
+                               VmFlags: rd ex mr mw me
+    00000077'4e6ed000-00000077'4e6f8fff r--     9d000      c000  /vendor/lib64/libhidlbase.so (BuildId: 570c7fe5e5910b147b2423a7491b0c9c)
+                               VmFlags: rd mr mw me ac
+    00000077'4e6f9000-00000077'4e6f9fff rw-     a9000      1000  /vendor/lib64/libhidlbase.so (BuildId: 570c7fe5e5910b147b2423a7491b0c9c)
+                               VmFlags: rd wr mr mw me ac
+    00000077'4e70d000-00000077'4e75cfff r--         0     50000  /system/lib64/libbinder.so (BuildId: 64df7cbf758a5b9c1751a920535dbcb0)
+                               VmFlags: rd mr mw me
+    00000077'4e75d000-00000077'4e7dcfff r-x     50000     80000  /system/lib64/libbinder.so (BuildId: 64df7cbf758a5b9c1751a920535dbcb0)
+                               VmFlags: rd ex mr mw me
+    00000077'4e7dd000-00000077'4e7edfff r--     d0000     11000  /system/lib64/libbinder.so (BuildId: 64df7cbf758a5b9c1751a920535dbcb0)
+                               VmFlags: rd mr mw me ac
+    00000077'4e7ee000-00000077'4e7eefff rw-     e1000      1000  /system/lib64/libbinder.so (BuildId: 64df7cbf758a5b9c1751a920535dbcb0)
+                               VmFlags: rd wr mr mw me ac
+    00000077'4e80f000-00000077'4e867fff r--         0     59000  /apex/com.android.runtime/lib64/bionic/libc.so (BuildId: 837f046404741c0cf1716ddc0b2cafd9)
+                               VmFlags: rd mr mw me
+    00000077'4e868000-00000077'4e8fdfff r-x     59000     96000  /apex/com.android.runtime/lib64/bionic/libc.so (BuildId: 837f046404741c0cf1716ddc0b2cafd9)
+                               VmFlags: rd ex mr mw me
+    00000077'4e8fe000-00000077'4e902fff r--     ef000      5000  /apex/com.android.runtime/lib64/bionic/libc.so (BuildId: 837f046404741c0cf1716ddc0b2cafd9)
+                               VmFlags: rd mr mw me ac
+    00000077'4e903000-00000077'4e903fff rw-     f4000      1000  /apex/com.android.runtime/lib64/bionic/libc.so (BuildId: 837f046404741c0cf1716ddc0b2cafd9)
+                               VmFlags: rd wr mr mw me ac
+    00000077'4e904000-00000077'4e914fff rw-         0     11000  [anon:.bss]
+                               VmFlags: rd wr mr mw me ac
+    00000077'4e915000-00000077'4e915fff r--         0      1000  [anon:.bss]
+                               VmFlags: rd mr mw me ac
+    00000077'4e916000-00000077'4e91dfff rw-         0      8000  [anon:.bss]
+                               VmFlags: rd wr mr mw me ac
+    00000077'4e960000-00000077'4e968fff r--         0      9000  /vendor/lib64/libcutils.so (BuildId: 05af2f5aedd4b75f5350667b081c1e13)
+                               VmFlags: rd mr mw me
+    00000077'4e969000-00000077'4e973fff r-x      9000      b000  /vendor/lib64/libcutils.so (BuildId: 05af2f5aedd4b75f5350667b081c1e13)
+                               VmFlags: rd ex mr mw me
+    00000077'4e974000-00000077'4e975fff r--     14000      2000  /vendor/lib64/libcutils.so (BuildId: 05af2f5aedd4b75f5350667b081c1e13)
+                               VmFlags: rd mr mw me ac
+    00000077'4e976000-00000077'4e976fff rw-     16000      1000  /vendor/lib64/libcutils.so (BuildId: 05af2f5aedd4b75f5350667b081c1e13)
+                               VmFlags: rd wr mr mw me ac
+    00000077'4e9ad000-00000077'4e9adfff r--         0      1000  /apex/com.android.runtime/lib64/bionic/libdl_android.so (BuildId: e3537f4d21b83c34358857cc7f29647e)
+                               VmFlags: rd mr mw me
+    00000077'4e9ae000-00000077'4e9aefff r-x      1000      1000  /apex/com.android.runtime/lib64/bionic/libdl_android.so (BuildId: e3537f4d21b83c34358857cc7f29647e)
+                               VmFlags: rd ex mr mw me
+    00000077'4e9af000-00000077'4e9affff r--      2000      1000  /apex/com.android.runtime/lib64/bionic/libdl_android.so (BuildId: e3537f4d21b83c34358857cc7f29647e)
+                               VmFlags: rd mr mw me ac
+    00000077'4e9c3000-00000077'4e9d5fff r--         0     13000  /system/lib64/libbinder_ndk.so (BuildId: e5a0a69a6a011d18975e902c2a56f8a4)
+                               VmFlags: rd mr mw me
+    00000077'4e9d6000-00000077'4e9e9fff r-x     13000     14000  /system/lib64/libbinder_ndk.so (BuildId: e5a0a69a6a011d18975e902c2a56f8a4)
+                               VmFlags: rd ex mr mw me
+    00000077'4e9ea000-00000077'4e9ebfff r--     27000      2000  /system/lib64/libbinder_ndk.so (BuildId: e5a0a69a6a011d18975e902c2a56f8a4)
+                               VmFlags: rd mr mw me ac
+    00000077'4e9ec000-00000077'4e9ecfff rw-         0      1000  [anon:.bss]
+                               VmFlags: rd wr mr mw me ac
+    00000077'4ea00000-00000077'51ffffff ---         0   3600000
+                               VmFlags: mr mw me
+    00000077'5200f000-00000077'5206efff rw-         0     60000  [anon:linker_alloc]
+                               VmFlags: rd wr mr mw me ac
+    00000077'5206f000-00000077'5206ffff r--         0      1000  /system/lib64/libvndksupport.so (BuildId: 7b67b9c51eca35ae49e332dc84314246)
+                               VmFlags: rd mr mw me
+    00000077'52070000-00000077'52070fff r-x      1000      1000  /system/lib64/libvndksupport.so (BuildId: 7b67b9c51eca35ae49e332dc84314246)
+                               VmFlags: rd ex mr mw me
+    00000077'52071000-00000077'52071fff r--      2000      1000  /system/lib64/libvndksupport.so (BuildId: 7b67b9c51eca35ae49e332dc84314246)
+                               VmFlags: rd mr mw me ac
+    00000077'52072000-00000077'52072fff rw-         0      1000  [anon:.bss]
+                               VmFlags: rd wr mr mw me ac
+    00000077'520a1000-00000077'520a1fff r--         0      1000  /apex/com.android.runtime/lib64/bionic/libdl.so (BuildId: bed4774ffdf1192c81fabd213b878c31)
+                               VmFlags: rd mr mw me
+    00000077'520a2000-00000077'520a2fff r-x      1000      1000  /apex/com.android.runtime/lib64/bionic/libdl.so (BuildId: bed4774ffdf1192c81fabd213b878c31)
+                               VmFlags: rd ex mr mw me
+    00000077'520a3000-00000077'520a3fff r--      2000      1000  /apex/com.android.runtime/lib64/bionic/libdl.so (BuildId: bed4774ffdf1192c81fabd213b878c31)
+                               VmFlags: rd mr mw me ac
+    00000077'520a4000-00000077'520a4fff r--         0      1000  [anon:.bss]
+                               VmFlags: rd mr mw me ac
+    00000077'520cd000-00000077'520f0fff r--         0     24000  /vendor/lib64/android.hardware.drm@1.0.so (BuildId: 29e91631b894cf3278f9917b8a5ee76b)
+                               VmFlags: rd mr mw me
+    00000077'520f1000-00000077'52131fff r-x     24000     41000  /vendor/lib64/android.hardware.drm@1.0.so (BuildId: 29e91631b894cf3278f9917b8a5ee76b)
+                               VmFlags: rd ex mr mw me
+    00000077'52132000-00000077'52138fff r--     65000      7000  /vendor/lib64/android.hardware.drm@1.0.so (BuildId: 29e91631b894cf3278f9917b8a5ee76b)
+                               VmFlags: rd mr mw me ac
+    00000077'52139000-00000077'52139fff rw-     6c000      1000  /vendor/lib64/android.hardware.drm@1.0.so (BuildId: 29e91631b894cf3278f9917b8a5ee76b)
+                               VmFlags: rd wr mr mw me ac
+    00000077'52145000-00000077'52153fff r--         0      f000  /system/lib64/libapexsupport.so (BuildId: 17773be75efdff15d53605bbcda8b950)
+                               VmFlags: rd mr mw me
+    00000077'52154000-00000077'52168fff r-x      f000     15000  /system/lib64/libapexsupport.so (BuildId: 17773be75efdff15d53605bbcda8b950)
+                               VmFlags: rd ex mr mw me
+    00000077'52169000-00000077'5216afff r--     24000      2000  /system/lib64/libapexsupport.so (BuildId: 17773be75efdff15d53605bbcda8b950)
+                               VmFlags: rd mr mw me ac
+    00000077'5216b000-00000077'5216bfff rw-     26000      1000  /system/lib64/libapexsupport.so (BuildId: 17773be75efdff15d53605bbcda8b950)
+                               VmFlags: rd wr mr mw me ac
+    00000077'5218d000-00000077'5219afff r--         0      e000  /system/lib64/libbase.so (BuildId: fe5cf71a8d2dc030ab4432f479dc44d9)
+                               VmFlags: rd mr mw me
+    00000077'5219b000-00000077'521b9fff r-x      e000     1f000  /system/lib64/libbase.so (BuildId: fe5cf71a8d2dc030ab4432f479dc44d9)
+                               VmFlags: rd ex mr mw me
+    00000077'521ba000-00000077'521bafff r--     2d000      1000  /system/lib64/libbase.so (BuildId: fe5cf71a8d2dc030ab4432f479dc44d9)
+                               VmFlags: rd mr mw me ac
+    00000077'521bb000-00000077'521bbfff rw-         0      1000  [anon:.bss]
+                               VmFlags: rd wr mr mw me ac
+    00000077'521e3000-00000077'521e7fff r--         0      5000  /system/lib64/liblog.so (BuildId: 3bca76ad72c4eb8184bdc6ef85227888)
+                               VmFlags: rd mr mw me
+    00000077'521e8000-00000077'521f0fff r-x      5000      9000  /system/lib64/liblog.so (BuildId: 3bca76ad72c4eb8184bdc6ef85227888)
+                               VmFlags: rd ex mr mw me
+    00000077'521f1000-00000077'521f1fff r--      e000      1000  /system/lib64/liblog.so (BuildId: 3bca76ad72c4eb8184bdc6ef85227888)
+                               VmFlags: rd mr mw me ac
+    00000077'521f2000-00000077'521f2fff rw-      f000      1000  /system/lib64/liblog.so (BuildId: 3bca76ad72c4eb8184bdc6ef85227888)
+                               VmFlags: rd wr mr mw me ac
+    00000077'52202000-00000077'52214fff r--         0     13000  /vendor/lib64/android.hardware.drm-V1-ndk.so (BuildId: 1bf40105bf51bdaf1c52e2f379109cbf)
+                               VmFlags: rd mr mw me
+    00000077'52215000-00000077'52227fff r-x     13000     13000  /vendor/lib64/android.hardware.drm-V1-ndk.so (BuildId: 1bf40105bf51bdaf1c52e2f379109cbf)
+                               VmFlags: rd ex mr mw me
+    00000077'52228000-00000077'52229fff r--     26000      2000  /vendor/lib64/android.hardware.drm-V1-ndk.so (BuildId: 1bf40105bf51bdaf1c52e2f379109cbf)
+                               VmFlags: rd mr mw me ac
+    00000077'5222a000-00000077'5222afff rw-     28000      1000  /vendor/lib64/android.hardware.drm-V1-ndk.so (BuildId: 1bf40105bf51bdaf1c52e2f379109cbf)
+                               VmFlags: rd wr mr mw me ac
+    00000077'5225b000-00000077'52263fff r--         0      9000  /system/lib64/libcutils.so (BuildId: 7ee328181e947aaf02ce3a67a2a5bc89)
+                               VmFlags: rd mr mw me
+    00000077'52264000-00000077'5226efff r-x      9000      b000  /system/lib64/libcutils.so (BuildId: 7ee328181e947aaf02ce3a67a2a5bc89)
+                               VmFlags: rd ex mr mw me
+    00000077'5226f000-00000077'52270fff r--     14000      2000  /system/lib64/libcutils.so (BuildId: 7ee328181e947aaf02ce3a67a2a5bc89)
+                               VmFlags: rd mr mw me ac
+    00000077'52271000-00000077'52271fff rw-     16000      1000  /system/lib64/libcutils.so (BuildId: 7ee328181e947aaf02ce3a67a2a5bc89)
+                               VmFlags: rd wr mr mw me ac
+    00000077'52299000-00000077'522b8fff r--         0     20000  /dev/__properties__/u:object_r:hwservicemanager_prop:s0
+                               VmFlags: rd mr me ms
+    00000077'522b9000-00000077'52334fff r--         0     7c000  /system/lib64/libc++.so (BuildId: 56192fb2cb9cf0b9c297ac2c2e3e1b0eb27543a4) (load bias 0x4000)
+                               VmFlags: rd mr mw me
+    00000077'52335000-00000077'52337fff ---         0      3000
+                               VmFlags: mr mw me
+    00000077'52338000-00000077'523ccfff --x     7b000     95000  /system/lib64/libc++.so (BuildId: 56192fb2cb9cf0b9c297ac2c2e3e1b0eb27543a4) (load bias 0x4000)
+                               VmFlags: ex mr mw me
+    00000077'523cd000-00000077'523cffff ---         0      3000
+                               VmFlags: mr mw me
+    00000077'523d0000-00000077'523d8fff r--    10f000      9000  /system/lib64/libc++.so (BuildId: 56192fb2cb9cf0b9c297ac2c2e3e1b0eb27543a4) (load bias 0x4000)
+                               VmFlags: rd mr mw me ac
+    00000077'523d9000-00000077'523dbfff ---         0      3000
+                               VmFlags: mr mw me
+    00000077'523dc000-00000077'523dcfff rw-    117000      1000  /system/lib64/libc++.so (BuildId: 56192fb2cb9cf0b9c297ac2c2e3e1b0eb27543a4) (load bias 0x4000)
+                               VmFlags: rd wr mr mw me ac
+    00000077'523dd000-00000077'523e3fff rw-         0      7000  [anon:.bss]
+                               VmFlags: rd wr mr mw me ac
+    00000077'52400000-00000077'543fffff ---         0   2000000
+                               VmFlags: mr mw me
+    00000077'54403000-00000077'54422fff r--         0     20000  /dev/__properties__/u:object_r:log_file_logger_prop:s0
+                               VmFlags: rd mr me ms
+    00000077'54423000-00000077'54442fff r--         0     20000  /dev/__properties__/u:object_r:log_tag_prop:s0
+                               VmFlags: rd mr me ms
+    00000077'54443000-00000077'54455fff r--         0     13000  /apex/com.android.runtime/lib64/bionic/libm.so (BuildId: c0c7e062f78dcea835e7de9e29bcb614)
+                               VmFlags: rd mr mw me
+    00000077'54456000-00000077'54479fff r-x     13000     24000  /apex/com.android.runtime/lib64/bionic/libm.so (BuildId: c0c7e062f78dcea835e7de9e29bcb614)
+                               VmFlags: rd ex mr mw me
+    00000077'5447a000-00000077'5447afff r--     37000      1000  /apex/com.android.runtime/lib64/bionic/libm.so (BuildId: c0c7e062f78dcea835e7de9e29bcb614)
+                               VmFlags: rd mr mw me ac
+    00000077'5447b000-00000077'5447bfff rw-     38000      1000  /apex/com.android.runtime/lib64/bionic/libm.so (BuildId: c0c7e062f78dcea835e7de9e29bcb614)
+                               VmFlags: rd wr mr mw me ac
+    00000077'54499000-00000077'54499fff rw-         0      1000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'544a9000-00000077'544a9fff rw-         0      1000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'544b1000-00000077'544b1fff rw-         0      1000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'544cb000-00000077'544eafff r--         0     20000  /dev/__properties__/u:object_r:heapprofd_prop:s0
+                               VmFlags: rd mr me ms
+    00000077'544eb000-00000077'5450afff r--         0     20000  /dev/__properties__/u:object_r:libc_debug_prop:s0
+                               VmFlags: rd mr me ms
+    00000077'5450b000-00000077'5450bfff rw-         0      1000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'5450e000-00000077'5452dfff r--         0     20000  /dev/__properties__/u:object_r:gwp_asan_prop:s0
+                               VmFlags: rd mr me ms
+    00000077'5452e000-00000077'5454dfff r--         0     20000  /dev/__properties__/u:object_r:debug_prop:s0
+                               VmFlags: rd mr me ms
+    00000077'5454e000-00000077'5456dfff r--         0     20000  /dev/__properties__/properties_serial
+                               VmFlags: rd mr me ms
+    00000077'5456e000-00000077'5458ffff r--         0     22000  /dev/__properties__/property_info
+                               VmFlags: rd mr me ms
+    00000077'54590000-00000077'545affff r--         0     20000  /dev/__properties__/u:object_r:servicemanager_prop:s0
+                               VmFlags: rd mr me ms
+    00000077'545b0000-00000077'545cffff r--         0     20000  /dev/__properties__/u:object_r:build_prop:s0
+                               VmFlags: rd mr me ms
+    00000077'545d0000-00000077'545effff r--         0     20000  /dev/__properties__/u:object_r:vendor_socket_hook_prop:s0
+                               VmFlags: rd mr me ms
+    00000077'545f0000-00000077'546affff r--         0     c0000  [anon:linker_alloc]
+                               VmFlags: rd mr mw me ac
+    00000077'546b0000-00000077'546b0fff rw-         0      1000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'546b2000-00000077'546b2fff rw-         0      1000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'546b4000-00000077'546b4fff rw-         0      1000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'546b6000-00000077'546b6fff rw-         0      1000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'546b9000-00000077'546b9fff rw-         0      1000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'546bb000-00000077'546bbfff rw-         0      1000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'546bd000-00000077'546bdfff rw-         0      1000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'546bf000-00000077'546c0fff rw-         0      2000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'546cd000-00000077'546d2fff rw-         0      6000  [anon:System property context nodes]
+                               VmFlags: rd wr mr mw me ac
+    00000077'546d3000-00000077'546d3fff ---         0      1000
+                               VmFlags: mr mw me nr
+    00000077'546d4000-00000077'546d7fff rw-         0      4000  [anon:stack_and_tls:main]
+                               VmFlags: rd wr mr mw me nr
+    00000077'546d8000-00000077'546d8fff ---         0      1000
+                               VmFlags: mr mw me nr
+    00000077'546d9000-00000077'546dffff rw-         0      7000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'546e0000-00000077'546fffff r--         0     20000  /dev/__properties__/u:object_r:vndk_prop:s0
+                               VmFlags: rd mr me ms
+    00000077'54700000-00000077'54702fff rw-         0      3000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'54703000-00000077'54722fff r--         0     20000  /dev/__properties__/u:object_r:device_config_memory_safety_native_prop:s0
+                               VmFlags: rd mr me ms
+    00000077'54723000-00000077'54742fff r--         0     20000  /dev/__properties__/u:object_r:arm64_memtag_prop:s0
+                               VmFlags: rd mr me ms
+    00000077'54743000-00000077'547a2fff r--         0     60000  [anon:linker_alloc]
+                               VmFlags: rd mr mw me ac
+    00000077'547a3000-00000077'547c2fff r--         0     20000  /dev/__properties__/u:object_r:debug_prop:s0
+                               VmFlags: rd mr me ms
+    00000077'547c3000-00000077'547c3fff ---         0      1000
+                               VmFlags: mr mw me
+    00000077'547c4000-00000077'547cbfff rw-         0      8000
+                               VmFlags: rd wr mr mw me ac
+    00000077'547cc000-00000077'547ccfff ---         0      1000
+                               VmFlags: mr mw me
+    00000077'547cd000-00000077'547ecfff r--         0     20000  /dev/__properties__/properties_serial
+                               VmFlags: rd mr me ms
+    00000077'547ed000-00000077'547f2fff rw-         0      6000  [anon:System property context nodes]
+                               VmFlags: rd wr mr mw me ac
+    00000077'547f3000-00000077'54814fff r--         0     22000  /dev/__properties__/property_info
+                               VmFlags: rd mr me ms
+    00000077'54815000-00000077'54874fff r--         0     60000  [anon:linker_alloc]
+                               VmFlags: rd mr mw me ac
+    00000077'54875000-00000077'54876fff rw-         0      2000  [anon:bionic_alloc_small_objects]
+                               VmFlags: rd wr mr mw me ac
+    00000077'54877000-00000077'54877fff r--         0      1000  [anon:atexit handlers]
+                               VmFlags: rd mr mw me ac
+    00000077'54878000-00000077'5539ffff ---         0    b28000
+                               VmFlags: mr mw me
+    00000077'553a0000-00000077'553a3fff rw-         0      4000
+                               VmFlags: rd wr mr mw me ac
+    00000077'553a4000-00000077'55877fff ---         0    4d4000
+                               VmFlags: mr mw me
+    00000077'55878000-00000077'55878fff ---         0      1000
+                               VmFlags: mr mw me ac
+    00000077'55879000-00000077'55880fff rw-         0      8000  [anon:thread signal stack]
+                               VmFlags: rd wr mr mw me ac
+    00000077'55881000-00000077'55881fff rw-         0      1000  [anon:arc4random data]
+                               VmFlags: rd wr mr mw me ac wf
+    00000077'55882000-00000077'55882fff rw-         0      1000  [anon:abort message]
+                               VmFlags: rd wr mr mw me ac
+    00000077'55883000-00000077'55883fff r--         0      1000  [anon:atexit handlers]
+                               VmFlags: rd mr mw me ac
+    00000077'55884000-00000077'55884fff rw-         0      1000  [anon:arc4random data]
+                               VmFlags: rd wr mr mw me ac wf
+    00000077'55885000-00000077'55885fff r--         0      1000  [vvar]
+                               VmFlags: rd mr de
+    00000077'55886000-00000077'55886fff r-x         0      1000  [vdso]
+                               VmFlags: rd ex mr mw me de
+    00000077'55887000-00000077'558d3fff r--         0     4d000  /apex/com.android.runtime/bin/linker64 (BuildId: 119654aac0b8e8bf52300b524d546d38)
+                               VmFlags: rd mr mw me dw
+    00000077'558d4000-00000077'55a25fff r-x     4d000    152000  /apex/com.android.runtime/bin/linker64 (BuildId: 119654aac0b8e8bf52300b524d546d38)
+                               VmFlags: rd ex mr mw me dw
+    00000077'55a26000-00000077'55a2ffff r--    19f000      a000  /apex/com.android.runtime/bin/linker64 (BuildId: 119654aac0b8e8bf52300b524d546d38)
+                               VmFlags: rd mr mw me dw ac
+    00000077'55a30000-00000077'55a32fff rw-    1a9000      3000  /apex/com.android.runtime/bin/linker64 (BuildId: 119654aac0b8e8bf52300b524d546d38)
+                               VmFlags: rd wr mr mw me dw ac
+    00000077'55a33000-00000077'55a34fff rw-         0      2000  [anon:.bss]
+                               VmFlags: rd wr mr mw me ac
+    00000077'55a35000-00000077'55a35fff r--         0      1000  [anon:.bss]
+                               VmFlags: rd mr mw me ac
+    00000077'55a36000-00000077'55a59fff rw-         0     24000  [anon:.bss]
+                               VmFlags: rd wr mr mw me ac
+    0000007f'ea1aa000-0000007f'ea1cbfff rw-         0     22000  [stack]
+                               VmFlags: rd wr mr mw me gd ac
+
+open files:
+    fd 0: /dev/null (unowned)
+    fd 1: /dev/null (unowned)
+    fd 2: /dev/null (unowned)
+    fd 3: /dev/binderfs/binder (unowned)
+    fd 4: /sys/kernel/tracing/trace_marker (unowned)
+    fd 5: socket:[20176] (unowned)
+    fd 6: /dev/binderfs/hwbinder (unowned)
+    fd 7: /sys/kernel/tracing/trace_marker (unowned)
