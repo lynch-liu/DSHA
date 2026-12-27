@@ -10,6 +10,7 @@ import android.os.SystemClock
 import android.util.DisplayMetrics
 import android.util.Log
 import android.view.Display
+import java.io.File
 
 /**
  * FR-CAP-4 · background screen (virtual display) — M2a gating + degradation, M2b real path.
@@ -48,6 +49,9 @@ internal object BackgroundScreen {
     /** am start --display timeout through the shell channel. */
     private const val LAUNCH_TIMEOUT_MS = 10_000L
 
+    /** appops muting timeout through the shell channel. */
+    private const val MUTE_TIMEOUT_MS = 10_000L
+
     /** Last failure reason for the virtual-display path; null = no failure recorded. */
     @Volatile
     private var lastDisplayError: String? = null
@@ -66,6 +70,18 @@ internal object BackgroundScreen {
 
     /** Shell identity is present only when the shell channel is ready. */
     fun shellIdentityPresent(): Boolean = shellChannelReady
+
+    /** M2b-plus muter seam: inject the shell exec for JVM self-check (null = real DeviceShell.exec). */
+    @Volatile
+    internal var muterExec: ((String, Long) -> ShellResult?)? = null
+
+    /** M2b-plus muter seam: shell readiness predicate for JVM self-check (null = DeviceShell.readyFlow). */
+    @Volatile
+    internal var muterShellReady: (() -> Boolean)? = null
+
+    /** M2b-plus muter seam: ledger file for JVM self-check (null = AppContext.filesDir fallback). */
+    @Volatile
+    internal var muterLedgerFile: File? = null
 
     /** Runtime gate for one app_launch (pure — JVM-testable, no Android needed). */
     sealed interface Gate {
@@ -335,14 +351,39 @@ internal object BackgroundScreen {
 
     private fun muter(): AudioMuter = audioMuter ?: realAudioMuter()
 
-    private fun realAudioMuter(): AudioMuter = object : AudioMuter {
-        // Per-app audio muting is not exposed by AudioManager; the shell service
-        // (setAudioMuted) is M2b-plus. The honest answer is "cannot mute" — never a
-        // global stream mute, that would silence the user's own phone.
-        override fun mute(pkg: String): Boolean = false
+    internal fun realAudioMuter(): AudioMuter {
+        val exec: (String, Long) -> ShellResult? = muterExec ?: { cmd, t ->
+            runCatching { DeviceShell.exec(cmd, t) }.getOrNull()
+        }
+        val ready: () -> Boolean = muterShellReady ?: { DeviceShell.readyFlow }
+        val ledgerFile = muterLedgerFile ?: File(
+            AppContext.get()?.filesDir ?: File("/data/local/tmp"),
+            DisplayOps.MUTE_LEDGER_NAME,
+        )
+        val ledger = MuteLedger(ledgerFile)
+        return object : AudioMuter {
+            override fun mute(pkg: String): Boolean {
+                if (!ready()) return false
+                // Record the ORIGINAL mode before muting so unmute restores it exactly.
+                val originalMode = runCatching {
+                    val r = exec(DisplayOps.getAudioModeCommand(pkg), MUTE_TIMEOUT_MS)
+                    if (r == null || r.code != 0) "default" else MuteLedger.parseMode(r.output)
+                }.getOrDefault("default")
+                val ok = runCatching {
+                    val r = exec(DisplayOps.muteCommand(pkg), MUTE_TIMEOUT_MS)
+                    r != null && r.code == 0
+                }.getOrDefault(false)
+                if (ok) ledger.put(pkg, originalMode, 0)
+                return ok
+            }
 
-        override fun unmute(pkg: String) {
-            // Nothing was muted in-process; the shell service would restore it here.
+            override fun unmute(pkg: String) {
+                if (!ready()) return
+                val entry = ledger.get(pkg)
+                val mode = if (entry != null) MuteLedger.restoreMode(entry.first) else "allow"
+                runCatching { exec(DisplayOps.unmuteCommand(pkg, 0, mode), MUTE_TIMEOUT_MS) }
+                ledger.remove(pkg)
+            }
         }
     }
 

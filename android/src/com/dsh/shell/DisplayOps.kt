@@ -43,6 +43,10 @@ internal object DisplayOps {
     fun unmuteCommand(pkg: String, user: Int = 0, mode: String = "allow"): String =
         "appops set --user $user " + pkg.trim() + " PLAY_AUDIO " + mode.trim()
 
+    /** muting 前读取 [pkg] 当前 PLAY_AUDIO 模式（记录原模式，恢复时按原样回灌）。 */
+    fun getAudioModeCommand(pkg: String, user: Int = 0): String =
+        "appops get --user $user " + pkg.trim() + " PLAY_AUDIO"
+
     /**
      * display id 解析：dumpsys display 的 mViewports 行
      * （DisplayViewport{... displayId=N, uniqueId='local:...' ...}）。
