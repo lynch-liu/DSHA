@@ -83,3 +83,11 @@ Python 3.12）都是本机路径，须 self-hosted Windows runner；骨架如实
 - 双 split 各自只带本 ABI 的 libnode.so（U-3=C 双包口径）；两包均 <180MB 软线（arm64 余 8.9%、x64 余 6.6%），距 220MB 触发线分别低 34.2% / 30.8%。
 - x86_64 包比 arm64 包大 4,280,308 B（4.08 MiB），与 t9/t12 记录的 x64 libnode strip 后比 arm64 大 4.67MB raw 的口径一致（APK 内 brotli 压缩后差异缩小）。
 - 与 t43 未 strip 口径对比：arm64 split 190,436,323 B → strip 后 163,927,011 B，省 26.5MB（-13.9%）；x64 split 173,282,263 B → 168,207,319 B，省 5.1MB（-2.9%）。
+
+## 8. D-7 发布通道（t2，2026-12-27 落地）
+
+壳包（`android/build/shell.apk`，build.ps1 产物）的 GitHub Releases 发布通道 =
+`release-shell.ps1`（签名闸 → sha256 sidecar → 版本说明 → 上传 + 回读校验，
+默认 dry-run）+ `.github/workflows/release-shell.yml`（CI 半段）。用法、前置条件
+（仓库/token/tag）与启用顺序见 [docs/RELEASE-D7-GITHUB.md](../docs/RELEASE-D7-GITHUB.md)。
+当前前置缺失（remote 仅 gitcode.com、无 token、无 tag），通道如实保持「未启用」。
