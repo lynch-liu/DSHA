@@ -60,6 +60,19 @@ foreach ($abi in $abis) {
         -o (Join-Path $outDir 'libdshshell.so') `
         (Join-Path $root 'jni\dshshell.c') -ldl -llog
     if ($LASTEXITCODE -ne 0) { throw "clang failed for $abi" }
+    # billion-context needs a real executable Node for its proxy child. Ship a
+    # tiny launcher in nativeLibraryDir beside libnode.so; $ORIGIN makes its
+    # DT_NEEDED libraries resolve from that directory.
+    if ($abi -eq 'arm64-v8a') {
+        # Pass libc++_shared.so by path: adding its directory to -L also exposes
+        # the adjacent static libc.a, which the linker would otherwise pull
+        # into the PIE and crash before libnode initializes.
+        $runnerArgs = @("--target=$triple", '-O2', '-fno-emulated-tls', '-o', (Join-Path $outDir 'libbili_node.so'),
+            (Join-Path $root 'jni\node_runner.c'), '-L', $Prebuilts,
+            '-Wl,-rpath,$ORIGIN', '-Wl,--enable-new-dtags', '-lnode', (Get-LibcppShared $abi), '-ldl', '-llog')
+        & $Clang @runnerArgs
+        if ($LASTEXITCODE -ne 0) { throw "node runner link failed for $abi" }
+    }
     Write-Host "native ok: $abi"
 }
 
@@ -149,6 +162,8 @@ foreach ($abi in $abis) {
     Copy-Item (Join-Path $Build "obj\$abi\libdshshell.so") $libDir
     Copy-Item $LibnodeStripped (Join-Path $libDir 'libnode.so')
     Copy-Item (Get-LibcppShared $abi) $libDir
+    $runnerOut = Join-Path $Build "obj\$abi\libbili_node.so"
+    if (Test-Path $runnerOut) { Copy-Item $runnerOut $libDir }
 }
 $assetDir = Join-Path $Build 'assets\engine'
 New-Item -ItemType Directory -Force -Path $assetDir | Out-Null
@@ -256,6 +271,19 @@ if (-not (Test-Path $PnpmCjs)) { throw "missing pnpm entrypoint: $PnpmCjs" }
     --app-boot (Join-Path $PayloadSrc 'node_modules\@deepseek-ai\dsh-app-boot\lib\index.js') `
     --pnpm $PnpmCjs --work $PreinstallWork --report $PreinstallReport `
     --builtin-source (Join-Path $PayloadSrc 'node_modules\@dsh-android')
+# Android engine preload: pins plugin temp paths to the app-private directory
+# and publishes the executable Node launcher to plugin host code.
+$AndroidPreload = Join-Path $root 'preload\android-env.cjs'
+if (-not (Test-Path $AndroidPreload)) { throw "missing Android preload: $AndroidPreload" }
+Copy-Item $AndroidPreload (Join-Path $PayloadSrc 'bin\android-env.cjs') -Force
+$EntryPath = Join-Path $PayloadSrc 'bin\dsh.mjs'
+$EntryText = [System.IO.File]::ReadAllText($EntryPath)
+if (-not $EntryText.Contains('import "./android-env.cjs";')) {
+    $EntryImport = 'import { runCli } from "../node_modules/@deepseek-ai/dsh/lib/bin.js";'
+    if (-not $EntryText.Contains($EntryImport)) { throw "engine entry missing expected bin.js import: $EntryPath" }
+    $EntryText = $EntryText.Replace($EntryImport, "import `"./android-env.cjs`";`n$EntryImport")
+    [System.IO.File]::WriteAllText($EntryPath, $EntryText, [System.Text.UTF8Encoding]::new($false))
+}
 if ($LASTEXITCODE -ne 0) { throw "t82 preinstall failed (exit $LASTEXITCODE); see $Build\preinstall-plugins.log" }
 # Compress-Archive 在 Windows 上写反斜杠条目名（bin\dsh.mjs），设备端 ZipInputStream
 # 会按字面文件名落盘 → 全部平铺成反斜杠文件名，node require 全挂。改用 .NET

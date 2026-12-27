@@ -35,6 +35,34 @@ static int g_ctrlWriteFd = -1;
 static node_start_fn g_nodeStart = NULL;
 static char g_dshHome[1024];
 static char g_engineDir[1024];
+static char g_nativeLibDir[1024];
+
+// Third-party plugins derive their writable home and temporary directories
+// from these variables. Apply them before libnode loads, and again on the
+// engine thread once DSH_HOME is available. Node's embedded os.tmpdir() still
+// returns /tmp on Android; android/preload/android-env.cjs overrides it in JS
+// before plugins load.
+static void configure_plugin_runtime_env(const char *nativeLibDir, const char *dshHome) {
+    char tmpDir[1100];
+    snprintf(tmpDir, sizeof(tmpDir), "%s/tmp", dshHome);
+    mkdir(tmpDir, 0700);
+    setenv("HOME", dshHome, 1);
+    setenv("TMPDIR", tmpDir, 1);
+    setenv("TEMP", tmpDir, 1);
+    setenv("TMP", tmpDir, 1);
+    setenv("DSH_ANDROID_NATIVE_LIB_DIR", nativeLibDir, 1);
+
+    // billion-context spawns its local proxy as a child Node process. The
+    // in-process engine's execPath is not a CLI, so point it at the launcher
+    // shipped beside libnode.so in the APK's executable nativeLibraryDir.
+    char nodeRunner[1100];
+    snprintf(nodeRunner, sizeof(nodeRunner), "%s/libbili_node.so", nativeLibDir);
+    if (access(nodeRunner, X_OK) == 0) {
+        setenv("BILLION_CONTEXT_NODE", nodeRunner, 1);
+    } else {
+        LOGE("billion-context Node runner unavailable: %s", nodeRunner);
+    }
+}
 
 // Runs in a detached thread: setenv DSH_BRIDGE_FD + DSH_HOME, chdir into the engine
 // payload root, then node::Start with the dsh-mobile argv set (script =
@@ -53,12 +81,8 @@ static void *engine_thread(void *arg) {
     // t29：Node os.tmpdir() 在无 TMPDIR/TEMP/TMP 时回落到 /tmp（安卓不存在）→
     // dsh-spill-local 的 mkdtemp 直接 ENOENT（"2 entries did not activate"）。
     // 指向 app 私有目录并预建。
-    char tmpDir[1100];
-    snprintf(tmpDir, sizeof(tmpDir), "%s/tmp", g_dshHome);
-    mkdir(tmpDir, 0700);
-    setenv("TMPDIR", tmpDir, 1);
-    setenv("TEMP", tmpDir, 1);
-    setenv("TMP", tmpDir, 1);
+    configure_plugin_runtime_env(g_nativeLibDir, g_dshHome);
+
 
     char argvBuf[10][1024];
     char *argv[10];
@@ -107,6 +131,7 @@ Java_com_dsh_shell_EngineNative_startEngine(JNIEnv *env, jclass clazz,
     char libnodePath[1024], libcxxPath[1024];
     snprintf(libnodePath, sizeof(libnodePath), "%s/libnode.so", nativeLibDir);
     snprintf(libcxxPath, sizeof(libcxxPath), "%s/libc++_shared.so", nativeLibDir);
+    configure_plugin_runtime_env(nativeLibDir, dshHome);
 
     // libc++_shared must be RTLD_GLOBAL before libnode: libnode's DT_NEEDED sees the
     // already-loaded global copy (t103 loadfree-check: RTLD_LOCAL leaves its symbols
@@ -121,6 +146,7 @@ Java_com_dsh_shell_EngineNative_startEngine(JNIEnv *env, jclass clazz,
     g_bridgeFd = bridgeFd;
     snprintf(g_engineDir, sizeof(g_engineDir), "%s", engineDir);
     snprintf(g_dshHome, sizeof(g_dshHome), "%s", dshHome);
+    snprintf(g_nativeLibDir, sizeof(g_nativeLibDir), "%s", nativeLibDir);
     // 控制 write 端同步 dup2 到 fd 2/1（线程启动前完成，Java 侧无需保留引用）。
     // 注意：fd 由 Kotlin 的 ParcelFileDescriptor 拥有——native 侧绝不 close()
     // （fdsan 会 abort：attempted to close fd owned by ParcelFileDescriptor）。

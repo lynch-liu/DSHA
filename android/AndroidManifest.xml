@@ -42,7 +42,7 @@
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
 
     <application
-        android:label="DSH Shell"
+        android:label="DSHA"
         android:debuggable="true"
         android:usesCleartextTraffic="false"
         android:networkSecurityConfig="@xml/network_security_config"
@@ -61,6 +61,7 @@
         <!-- T110 引导 + T107 WebView 壳：一次性 Activity，引擎起来后加载真实产品首屏 -->
         <activity
             android:name=".MainActivity"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar"
             android:exported="true"
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|keyboardHidden">
