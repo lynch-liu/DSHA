@@ -1,0 +1,16 @@
+=== t2 stage 6: post-idle-release verification (2026-12-27 10:26:46, captured directly after the 620s wait window elapsed) ===
+$ adb -s d25353bb shell "appops get --user 0 com.android.settings PLAY_AUDIO"
+PLAY_AUDIO: allow          <- unmute restored ORIGINAL mode (was allow before muting)
+$ adb -s d25353bb shell "run-as com.dsh.shell cat files/dsh_audio_mute"
+(empty)                    <- MuteLedger cleared after release
+$ adb -s d25353bb shell "dumpsys display | grep -c 'DSH background screen'"
+0                         <- virtual display destroyed
+
+$ adb -s d25353bb shell "logcat -d | grep -E 'BackgroundScreen|DSH background' | tail -6"
+12-27 10:16:34.723  1853  9933 I DisplayDeviceRepository: Display device added: DisplayDeviceInfo{"DSH background screen": ... owner com.dsh.shell (uid 10177) ...}
+12-27 10:26:34.911  1853  2700 V VirtualDisplayAdapter: Release VirtualDisplay DSH background screen
+12-27 10:26:34.912  1358  2018 D SurfaceFlinger: Destroying virtual display: DSH background screen
+12-27 10:26:34.913 28299 28299 W BackgroundScreen: background display released (idle after 600001ms)
+12-27 10:26:44.923  2640  2661 V WindowManagerShell: PipDisplayReconnectHandler: onDisplayRemoved: displayId=2
+
+RESULT: G6 PASS — idle release at exactly 600001ms, unmute restored original allow, ledger cleared, virtual display destroyed.
