@@ -129,7 +129,7 @@ dsh 官方 Web 形态在 npm 上是**完整可安装**的（本次实测）：
 - ❌ 不做 Root 模式、不做 proot/Termux 内置发行版（可选 `termux_run` 复用用户自己的 Termux，与 DSH-Android 相同）。
 - ❌ 不 fork dsh、不改 dsh 源码（只用 profile / bundle patch / 插件 / 构建期补丁，与 DSH-Android 同路子）。
 - ❌ 不在本期做远程 SSH 主机模式（DSH-Android 的设置 → 远程主机功能，列为 P2）。
-- ❌ 不面向 x86_64 用户设备发布、不做 32 位、不支持 Android 11（API 30）及以下（D-4：最低 Android 12 / API 31）；不做 Google Play 分发（能力组合决定了不可上架 Play）。**U-1 已拍板（用户 m01236，2026-12-23）：arm64+x86_64 双 ABI 同进首发 APK**（旧「x86_64 仅开发/CI/模拟器、首发是否纳入待 U-1」口径作废）；T001-X64 的 x86_64 产物进入首发包体，安装后磁盘占用口径见 §4.6 U-3（待 t14 出数后提请用户）。
+- ❌ 不面向 x86_64 用户设备发布、不做 32 位、不支持 Android 13（API 33）及以下（D-11：最低 Android 14 / API 34，2026-12-27 用户拍板，取代 D-4 的安卓12口径）；不做 Google Play 分发（能力组合决定了不可上架 Play）。**U-1 已拍板（用户 m01236，2026-12-23）：arm64+x86_64 双 ABI 同进首发 APK**（旧「x86_64 仅开发/CI/模拟器、首发是否纳入待 U-1」口径作废）；T001-X64 的 x86_64 产物进入首发包体，安装后磁盘占用口径见 §4.6 U-3（待 t14 出数后提请用户）。
 - ❌ 不自建模型代理或中转计费；不做账号体系（DeepSeek OAuth 登录 + 用户自带 API key）。
 - ❌ 不重写 dsh 的对话/轨迹 UI（这是本项目相对 DSH-Android 的立项目标）。
 
@@ -226,7 +226,7 @@ dsh 官方 Web 形态在 npm 上是**完整可安装**的（本次实测）：
 | **AD-6** | 我们的设置放哪 | (a) 独立原生「设置」Activity；(b) 在壳内底部 Tab「设置」内做多标签：`引擎` / `设备权限` / `数据与存储` / `关于`，同时把「打开 DSH 设置」深链到 Web `/settings` | **(b)**：满足"沿用 dsh 原生设置页 + 我们的设置作为独立标签页"的诉求 |
 | **AD-7** | 引擎升级范围 | (a) 只升 JS 引擎（engine.zip）；(b) 连 `libnode.so` 一起 OTA → Android 14+ 禁止从应用目录加载未随 APK 分发的 `.so`，且绕开 Play/系统校验，安全与合规双雷 | **(a)**；壳在升级页明确"引擎运行时（Node/原生库）随 APK 更新"，Node 大版本变更时引导升 APK |
 | **AD-8** | 后台自动化 | (a) 交给 dsh 的 `schedule` 行（Web 平面有 `dsh-schedule`）→ 引擎被空闲停止后不动，且无法在锁屏下驱动无障碍；(b) 保留 App 侧 TriggerHub（AlarmManager / 事件源 / 规则白名单） | **(b)**，复用 DSH-Android `core/trigger/` |
-| **AD-9** | 兼容性 | **minSdk 31（Android 12，D-4 已由用户拍板）、targetSdk 36**；WebView 最低内核要求 Chromium **120+**（低于则只读降级页并提示升级 Android System WebView）；首发 ABI：**已拍板（用户 m01236，2026-12-23）：arm64+x86_64 双 ABI 同进首发 APK**（旧「待 U-1、x86_64 仅开发/模拟器」口径作废）；安装后磁盘占用口径见 §4.6 U-3（待 t14 出数后提请用户，不代拍） | APK 平台基线采纳；双 ABI 已定。注意 APK minSdk 31 与引擎 native 的 NDK 目标 API 26 是两个参数（§4.6） |
+| **AD-9** | 兼容性 | **minSdk 34（Android 14，D-11 已由用户拍板 2026-12-27，取代 D-4 的 31）、targetSdk 36**；WebView 最低内核要求 Chromium **120+**（低于则只读降级页并提示升级 Android System WebView）；首发 ABI：**已拍板（用户 m01236，2026-12-23）：arm64+x86_64 双 ABI 同进首发 APK**（旧「待 U-1、x86_64 仅开发/模拟器」口径作废）；安装后磁盘占用口径见 §4.6 U-3（待 t14 出数后提请用户，不代拍） | APK 平台基线采纳；双 ABI 已定。注意 APK minSdk 34 与引擎 native 的 NDK 目标 API 26 是两个参数（§4.6） |
 | **AD-10** | 上游基线 | ① 先用 DSH-Android 已验证的 0.2.2-rc.5 打通再升版；② 直接 0.3.0-rc.4（Web 平面行齐全、内置插件设置、React 19 运行时、0.2.2 的若干遗留问题已修） | **已决：②直接 0.3.0-rc.4**。实测依据（§4.4-A）：23 个上游补丁中 **4 个随 SDK 通道一起丢弃、1 个（07 profile 模板）改为自带模板**，剩下 18 个里**真正需要重锚的只有 04 / 05 / 13 三个，且失败原因全是"上下文漂移"而非 API 删除**——代价可控，同时省掉"先做 0.2 再删 SDK 通道"的双份返工。新增硬成本：**dsh 0.3 要求 Node ≥24.22.3 → 必须自建 libnode 产物线**（关键路径 T001） |
 | **AD-11** | 复用方式 | ① fork DSH-Android 仓库改造；② 新建仓库、按模块移植并注明来源 | **已决：②新建仓库 `DSHA` + 按模块移植**（移植清单与工作量见 §4.5）。理由：我们要删掉的是它最大的一块（`feature/conversation` 4.7k 行、`core/session` 3.8k 行、`feature/extensions` 2.6k 行的面板/权限卡逻辑），fork 会把"不该存在的代码"长期留在树里，且上游仍在快速演化（10 天内 rc.1→rc.4），保持"上游 + 移植来源"双线可追 |
 
@@ -306,37 +306,38 @@ App 冷启
 
 ### 4.6 平台基线：D-3 / D-4 已拍板后的交付与兼容口径（2026-12-23）
 
-> **决策来源**：用户原话「安卓版本最低我想支持到安卓12，引擎我想包括在apk里。」（2026-12-23，由队长转达）。这是**用户拍板**，不是实测结论，也不代表实现或真机验证已完成。D-3 的决策前论证见 [`docs/decisions/D-3-engine-delivery.md`](decisions/D-3-engine-delivery.md)（历史保留，状态已回填为已定）；本节只登记拍板后的产品口径、约束与待办。
+> **决策来源**：用户原话「安卓版本最低我想支持到安卓12，引擎我想包括在apk里。」（2026-12-23，由队长转达）。这是**用户拍板**，不是实测结论，也不代表实现或真机验证已完成。**2026-12-27 更新：兼容下限已由用户改为安卓14 / API 34（D-11），本句历史原话保留不改写。** D-3 的决策前论证见 [`docs/decisions/D-3-engine-delivery.md`](decisions/D-3-engine-delivery.md)（历史保留，状态已回填为已定）；本节只登记拍板后的产品口径、约束与待办。
 
 | 决策 | 拍板结果 | 生效范围 | 不等同于 / 未完成 |
 |---|---|---|---|
-| **D-4** minSdk | **最低支持 Android 12，即 API 31** | APK 的 `minSdk = 31`；兼容矩阵以 Android 12–16（API 31–36）为目标档；Android 11 及以下不再支持。构建机尚未创建 Gradle 工程，`android/app/build.gradle.kts` 的 `defaultConfig.minSdk = 31` 是落地要求，当前未写入代码。 | 不代表 Android 12–16 已真机验证；不规定所有设备都必须有 Chromium 120+；首发 ABI 范围已由用户拍板（U-1：双 ABI 同进首发，2026-12-23），安装后磁盘口径见 U-3。 |
+| **D-4** minSdk（**已被 D-11 取代，2026-12-27**） | ~~**最低支持 Android 12，即 API 31**~~ → **D-11：最低 Android 14 / API 34** | APK 的 `minSdk = 34`（D-11）；兼容矩阵以 Android 14–16（API 34–36）为目标档；Android 13 及以下不再支持。构建机尚未创建 Gradle 工程，`android/app/build.gradle.kts` 的 `defaultConfig.minSdk = 34` 是落地要求，当前未写入代码。 | 不代表 Android 14–16 已真机验证；不规定所有设备都必须有 Chromium 120+；首发 ABI 范围已由用户拍板（U-1：双 ABI 同进首发，2026-12-23），安装后磁盘口径见 U-3。 |
 | **D-3** 引擎交付 | **首发引擎包含在 APK 内**（出厂内嵌 `engine.zip` 于 APK `assets`，首次启动校验后解压到 `files/engine/<sha16>/` 再拉起） | 只覆盖首发/随 APK 出厂的引擎；M3 的引擎 OTA 双通道不变。**本阶段不实现"首启下载引擎"分支**，该备选仅作为历史方案保留在 D-3 简报中。 | 当前只有脚本草案（`engine/build-engine.sh`，T102-PREP）与文档口径；正式出厂包、嵌入 APK、首次装载与校验均未实现、未实测；具体 assets 路径/压缩容器由 T102/T103 落地时确认。 |
 | **D-8** 命名与目标复核 | **项目名与 App 名统一为 DSHA**（「DSHA」「DSHA」作为项目名弃用）；三条目标复核登记：插件/皮肤可安装（既有 G5）、**Shizuku+无障碍授权后进行手机操作（新增能力项）**、**后台运行/定时任务唤醒 app 照常跑（S-5 保活，OnePlus OxygenOS 纳入实测范围）** | 全部当前面向文档；App 包名建议 `com.dsha.app`（提请 M1 壳层开工时定）；引擎 profile 名 `DSHA` 是技术标识符，**不随项目名改名** | 用户 2026-12-23 19:53 直接指示（原话见 [`docs/decisions/D-8-naming-and-goals.md`](decisions/D-8-naming-and-goals.md) §1）；Shizuku 集成方式、无障碍服务形态**无技术方案**（留 M1+ 规划）；S-5 保活未实测 |
-| **D-4 追认**（2026-12-24 19:35，用户）兼容性下限 | **维持最低 Android 12 / API 31，不上抬不下探**；并写死一条此前未明写的硬约束：高 API 能力**不得**靠抬 `minSdk` 实现，必须运行时门控 + 优雅降级（当前唯一条目 = FR-CAP-4 后台屏 `:406`） | 只补「门控而非抬 minSdk」这一面；`:106`/`:287`/`:203`/`:639`/`:676` 与 RUNBOOK `:4`、M1-readiness `:245` 原口径不变 | 不代表 Android 12–16 已真机验证；不代表已具备 Android 14 设备；登记见 [`docs/decisions/D-10-compat-floor-and-m2-revision.md`](decisions/D-10-compat-floor-and-m2-revision.md) ① |
+| **D-4 追认**（2026-12-24 19:35，用户）兼容性下限（**已被 D-11 取代，2026-12-27**） | ~~**维持最低 Android 12 / API 31，不上抬不下探**；并写死一条此前未明写的硬约束：高 API 能力**不得**靠抬 `minSdk` 实现，必须运行时门控 + 优雅降级（当前唯一条目 = FR-CAP-4 后台屏 `:406`）~~ → **D-11 抬到 Android 14 / API 34**；「不得抬 minSdk」硬约束随之作废（抬 minSdk 正是本次用户所选路径），FR-CAP-4 门控保留为防御性代码 | 只补「门控而非抬 minSdk」这一面；`:106`/`:287`/`:203`/`:639`/`:676` 与 RUNBOOK `:4`、M1-readiness `:245` 原口径不变（**上述各处已由 D-11 同步改为安卓14**） | 不代表 Android 14–16 已真机验证；不代表已具备 Android 14 设备；登记见 [`docs/decisions/D-10-compat-floor-and-m2-revision.md`](decisions/D-10-compat-floor-and-m2-revision.md) ①（历史） |
 | **D-10** M2 里程碑定义修订 | **M2 拆为 M2a / M2b**：**M2a 载荷与工具面真实化**（组合层 execHosts、14 项设备工具从桩转真、保活与体检、FR-CAP-5 工作目录、内存红线治理）出口 **alpha-2**；**M2b Shizuku/ADB 增强 + 后台屏**（FR-SHK-1..5、FR-CAP-4）出口 **beta-1** | 只改排期语义与 FR 归属（§11 `:649` 已拆两行、`:406`/`:407`、DoD `:665`/`:666` 已加注）；FR 编号、优先级、判据实质不变 | **仅文档口径，未开工**（用户：「做完之后先别急着开工，等我指示」）；登记见 [`docs/decisions/D-10-compat-floor-and-m2-revision.md`](decisions/D-10-compat-floor-and-m2-revision.md) |
+| **D-11** 兼容下限抬升 + 局域网访问 + 开机自启开关（2026-12-27 20:25，用户） | ① **最低支持 Android 14 / API 34**（取代 D-4/D-10① 的安卓12 口径，理由：全设备统一支持后台屏）；② **局域网访问提升为正式功能**（FR-UI-9：默认关 + 风险披露 + 自选 IP + 固定 token，token 强制）；③ **开机自启做成开关**，放权限授权页面（默认关，取代「open-to-start 不做自启」口径） | §2.2 非目标、AD-9、§4.6、§6.2 FR-ENG-1、§6.3 FR-CAP-4、§6.4 FR-UI-9/FR-UI-10、§6.5 权限表（新增自启项）、§7.3 清单 minSdk、§8 兼容、§10 R-1、Q-6、§11、M0/M2a/M2b、DoD 真机矩阵 | 拍板≠实现：minSdk 34 落地（构建脚本已改）、LAN 访问与自启开关的代码改造按 `TASK-BOARD-20261227.md` n2–n4 执行；登记见 [`docs/decisions/D-11-min-sdk34-and-lan-access.md`](decisions/D-11-min-sdk34-and-lan-access.md) |
 
 **两个不同的版本参数（不得混写）**
 
 | 参数 | 值 | 现状 / 落点 | 说明 |
 |---|---|---|---|
-| APK `minSdk` | **31**（Android 12） | 尚未建 Android 工程；落地时写 `android/app/build.gradle.kts` → `defaultConfig.minSdk = 31`（文件尚不存在，当前仅 `android/README.md`） | 决定可安装的系统下限、系统 API 可用性与部分平台行为。 |
+| APK `minSdk` | **34**（Android 14，D-11） | 尚未建 Android 工程；落地时写 `android/app/build.gradle.kts` → `defaultConfig.minSdk = 34`（文件尚不存在，当前仅 `android/README.md`）；**无 Gradle 管线的 dev 冒烟包已按 D-11 改 `repo/android/build.ps1` / `build-t73-fix.ps1` 的 `--min-sdk-version 34`** | 决定可安装的系统下限、系统 API 可用性与部分平台行为。 |
 | 引擎 native 的 NDK 目标 API | **26** | 已存在于 `engine/build-libnode.sh:29`（`ANDROID_API="${ANDROID_API:-26}"`）与 `engine/tools/prepare_libnode_build.py` 的 `--api` 默认值 26 | 决定 libnode 编译所用 sysroot/符号基线；**不是**用户可见的系统下限。 |
 
-**结论与边界**：APK minSdk 从原计划的 29 抬到 31，只改变壳的安装/运行平台基线；引擎 native 目标仍是 API 26，原有 T001（arm64）与 T001-X64 产物**不因此作废、无需因 D-4 重编**。低 API 级编译产物在更高 API 设备上可运行的判断是 Android 链接/ABI 的常规预期，但因 R4（无 arm64 真机）**尚未在真机上验证**，不得写成已通过；若后续要收紧 native 目标需另立任务，不在本次拍板范围。
+**结论与边界**：APK minSdk 原计划 29 → D-4 抬到 31 → **D-11 再抬到 34（Android 14）**，只改变壳的安装/运行平台基线；引擎 native 目标仍是 API 26，原有 T001（arm64）与 T001-X64 产物**不因此作废、无需因 D-4/D-11 重编**。低 API 级编译产物在更高 API 设备上可运行的判断是 Android 链接/ABI 的常规预期，但因 R4（无 arm64 真机）**尚未在真机上验证**，不得写成已通过；若后续要收紧 native 目标需另立任务，不在本次拍板范围。
 
 **平台约束逐条（D-4 抬高下限后的影响面）**
 
 | # | 约束 | 判定 | 对实现的含义 / 待验证 |
 |---|---|---|---|
-| P-1 | `minSdk` 与 `targetSdk` 是独立参数；行为变更主要跟 `targetSdk` 走，抬 `minSdk` 不会豁免 target 行为 | 确定（Android 平台规则） | 维持 `targetSdk = 36`；后台启动 FGS 限制、通知运行时权限、精确闹钟、附近设备权限等按 target 36 与运行 API 逐项处理，不能因"最低 Android 12"而删掉。 |
+| P-1 | `minSdk` 与 `targetSdk` 是独立参数；行为变更主要跟 `targetSdk` 走，抬 `minSdk` 不会豁免 target 行为 | 确定（Android 平台规则） | 维持 `targetSdk = 36`；后台启动 FGS 限制、通知运行时权限、精确闹钟、附近设备权限等按 target 36 与运行 API 逐项处理，不能因"最低 Android 14"而删掉。 |
 | P-2 | API 29/30 才有的旧分支不再需要：`MANAGE_EXTERNAL_STORAGE` 在所有支持设备上均走系统授权页而非旧运行时分支；`BLUETOOTH`/`BLUETOOTH_ADMIN` 的旧权限兼容分支不覆盖目标区间 | 确定 | 权限表 files 行已改为统一系统页；Android 12+ 蓝牙扫描/连接按 `BLUETOOTH_SCAN`/`BLUETOOTH_CONNECT` 等运行时权限处理。 |
-| P-3 | 通知运行时权限 `POST_NOTIFICATIONS`：API 33+ 需运行时申请；API 31–32 安装后通知默认开启（用户仍可在设置关闭） | 确定 | 权限页 notifications 项须按运行 API 分支；Android 12 上不应弹不存在的运行时权限框。 |
-| P-4 | 前台服务：Android 12+ 限制从后台启动 FGS；target 36 下 `foregroundServiceType` 必须声明，`specialUse` 类型还需清单属性与上架审核说明 | 确定 | `:engine` 的 specialUse FGS 声明与启动路径/通知渠道按 Android 12–16 全部验证；不因 minSdk 31 而简化。 |
-| P-5 | 精确闹钟 `SCHEDULE_EXACT_ALARM` 的特殊访问授权、target 33+ 的默认授予/拒绝差异及替代权限 `USE_EXACT_ALARM` 的资格 | 部分待核实 | FR-AUTO-1/权限页 exact_alarm 在 Android 12–16 各版本行为以真机实测为准；文档不预填"默认已授予/已拒绝"结论。 |
+| P-3 | 通知运行时权限 `POST_NOTIFICATIONS`：API 33+ 需运行时申请；API 31–32 安装后通知默认开启（用户仍可在设置关闭） | 确定 | 权限页 notifications 项须按运行 API 分支。**D-11 后 minSdk=34，API 31–32 分支实际不可达**，仅作平台事实保留；Android 13 及以下设备不在支持范围。 |
+| P-4 | 前台服务：Android 12+ 限制从后台启动 FGS；target 36 下 `foregroundServiceType` 必须声明，`specialUse` 类型还需清单属性与上架审核说明 | 确定 | `:engine` 的 specialUse FGS 声明与启动路径/通知渠道按 Android 14–16 全部验证；开机自启（D-11 ③）走系统 `BOOT_COMPLETED` 广播，仍受该后台启动限制约束，需保活引导配合。 |
+| P-5 | 精确闹钟 `SCHEDULE_EXACT_ALARM` 的特殊访问授权、target 33+ 的默认授予/拒绝差异及替代权限 `USE_EXACT_ALARM` 的资格 | 部分待核实 | FR-AUTO-1/权限页 exact_alarm 在 Android 14–16 各版本行为以真机实测为准；文档不预填"默认已授予/已拒绝"结论。 |
 | P-6 | 无障碍、通知使用权等受限设置的侧载保护：较新 Android 上侧载应用可能需要用户在应用信息页允许受限设置 | 部分待核实（版本差异与安装渠道影响大） | 首次引导/权限页需在目标真机矩阵实测并给修复指引；不在文档里假定 adb 安装与商店安装等价。 |
 | P-7 | 所有文件访问（`MANAGE_EXTERNAL_STORAGE`）始终是特殊系统页授权；精确闹钟、写系统设置、电池优化、悬浮窗同理 | 确定 | 原生权限页跳转与 `onResume` 重算保持；移除仅 API 29 的运行时分支。 |
-| P-8 | 系统 API 级别不等于 WebView 内核版本：Android 12+ 设备仍可能因未更新 WebView 而低于 Chromium 120+ | 确定（机制） | WebView ≥120 的基线检查与低内核只读降级页保留；D-4 已由用户定 minSdk，S-1 的 Chromium 采样只作降级/兼容验证，不再用于决定或提高 minSdk。 |
+| P-8 | 系统 API 级别不等于 WebView 内核版本：Android 14+ 设备仍可能因未更新 WebView 而低于 Chromium 120+ | 确定（机制） | WebView ≥120 的基线检查与低内核只读降级页保留；D-11 已由用户定 minSdk 34，S-1 的 Chromium 采样只作降级/兼容验证，不再用于决定或提高 minSdk。 |
 | P-9 | Android 15（API 35）+ 的 16 KB page size 设备加载旧对齐 native 库的兼容性；以及本机是否支持 16 KB 模拟器镜像 | **构建侧已对齐，真机未测** | T001/T001-X64 的 libnode.so 与该类设备的加载：**arm64 实测 3×PT_LOAD p_align=16384（队长解析 ELF），x86_64 产物 SHA256SUMS.json 亦记录全 16384——构建侧两枚均已对齐**；真机 16 KB 设备加载仍未测，列为真机接入时的检查项（R4 未关闭），不下「已解决」结论。 |
 | P-10 | 内嵌 `engine.zip` 与原生运行时叠加后的安装包/下载体积 | **风险，已有主机侧首批实测，成品 APK 仍待实测** | 见 §8 包体与 §10.1 R-10：arm64 libnode 原件 138,701,472 B；主机 `llvm-strip --strip-unneeded` 副本 112,195,712 B。双 ABI 即使两份都 strip 也已超 220 MB 触发线（不含任何引擎 JS 与壳）；这些是主机侧实测，不是成品 APK 体积。 |
 
@@ -384,8 +385,6 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 
 ---
 
-> **实现校正（2026-12-27）**：上表保留需求基线。FR-ENG-1/2 的已落地载体是由 `node_runner.c` 链接嵌入式 Node 的 `libbili_node.so` 启动器、引擎入口预加载 `android-env.cjs` 与宿主同版本 pnpm CLI；FR-ENG-4 的入口送达除广播外还有进程内直连与轮询兜底。实际边界与验收见 §0.1。
-
 ## 6. 功能需求
 
 优先级：**P0** = 首发必须；**P1** = 首发尽量、可随后补丁；**P2** = 明确后续版本。
@@ -403,7 +402,7 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 
 | ID | 需求 | 优先级 | 验收 |
 |---|---|---|---|
-| FR-ENG-1 | `:engine` 前台服务（`specialUse`）内用 `libdshengine.so` 起 Node 24 → `dsh --profile DSHA`，不依赖 root/Termux/proot | P0 | 在 Android 12–16 目标矩阵的主流机上通过（原计划的台数/ROM 覆盖不因 D-4 收缩；真机实测未做）；`adb shell dumpsys activity services` 可见服务与通知 |
+| FR-ENG-1 | `:engine` 前台服务（`specialUse`）内用 `libdshengine.so` 起 Node 24 → `dsh --profile DSHA`，不依赖 root/Termux/proot | P0 | 在 Android 14–16 目标矩阵的主流机上通过（原计划的台数/ROM 覆盖不因 D-4/D-11 收缩；真机实测未做）；`adb shell dumpsys activity services` 可见服务与通知 |
 | FR-ENG-2 | 引擎参数：`--expose-internals`（argv）、`--require mobile-env.cjs`、`--host 127.0.0.1 --port 0`、`NODE_OPTIONS=--max-old-space-size=768`；`AT_SECURE` 导致被忽略的 env 由预加载脚本恢复 | P0 | 与 DSH-Android `android-env.cjs` 等价测试通过 |
 | FR-ENG-3 | 目录与环境：`HOME=files/home`（工作区，经 DocumentsProvider 暴露为"DSH"）、`DSH_HOME=files/dsh-home`、`TMPDIR=cacheDir/tmp`、`NODE_EXTRA_CA_CERTS`（系统 CA ∪ 用户安装 CA − 用户停用）、`NODE_COMPILE_CACHE`、代理透传（`HTTP(S)_PROXY`/`NO_PROXY`，回环总走直连） | P0 | 改系统代理后重启引擎生效；自定义 CA 可访问 MITM 测试服务器 |
 | FR-ENG-4 | **绑定信息回报**：引擎通过控制通道把 `port`/`protocol` 告知壳；壳超时 30s 判定启动失败 | P0 | 端口变化后 WebView 重新加载，不残留旧 token |
@@ -411,6 +410,8 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 | FR-ENG-6 | 崩溃恢复：SDK/bridge EOF、binder 死亡只算一次；`RestartPolicy` 1/2/4s 退避，10min 内 3 次失败熔断；引擎重启后壳保留 UI 状态并提示"已恢复"（Web 前端自己从会话日志续） | P0 | 手动 `kill -9 :engine` → 自动重启且会话可继续；熔断时给"安全模式启动（暂停三方插件）" |
 | FR-ENG-7 | 时区/语言变化在空闲时重启引擎；配置项变更（provider/key/模型）按 DSH-Android 语义处理（未开会话热更、已开则空闲重启） | P1 | 单测 + 手测各 1 例 |
 | FR-ENG-8 | `termux_run`（可选）：装了 Termux 时申请 `com.termux.permission.RUN_COMMAND`，把命令交给用户 Termux 执行 | P1 | 错误码齐全：`termux_unavailable` / `termux_not_allowed` / `permission_missing` / `termux_no_reply` |
+
+> **实现校正（2026-12-27）**：上表保留需求基线。FR-ENG-1/2 的已落地载体是由 `node_runner.c` 链接嵌入式 Node 的 `libbili_node.so` 启动器、引擎入口预加载 `android-env.cjs` 与宿主同版本 pnpm CLI；FR-ENG-4 的入口送达除广播外还有进程内直连与轮询兜底。实际边界与验收见 §0.1。
 
 ### 6.3 设备能力（FR-CAP）
 
@@ -433,7 +434,7 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 | FR-CAP-1 | 上述工具在 dsh 里按 `--profile DSHA` 正常注册、可被模型调用，结果回到 WebUI 的工具卡片（用 dsh 官方 `ui-tool`/`action-cards` 平面，不再自绘） | P0 | `capability/list` 单测 + 真机跑通 files/screen/system/notifications 各 2 个工具 |
 | FR-CAP-2 | 缺权限时桥返回 `permission_missing`，`android-host` 插件把它转成 Web 可见的授权卡（含"去开启"，点击跳原生页 `/android/host/grant#<id>`） | P0 | 授权完成后自动重试原调用 |
 | FR-CAP-3 | 超时与取消语义照搬 §3.1：`timeoutMs` 单源、App 提前 5s 应答、`capability/cancel`、动手前 re-check、引擎丢失全量取消 | P0 | 与 DSH-Android 相同的取消测试用例通过（陈旧坐标不点击、短信不重发） |
-| FR-CAP-4 | 后台屏（虚拟屏）：Android 14+ 且有 shell 身份时 `app_launch` 自动建后台屏（"它操作，我照常用手机"）；失败把原因带回（`lastDisplayError`） | P1 | 开启后 Agent 操作期间前台不被抢占。**归 M2b（D-10）**；Android 14+ 是**运行时门控**，API 31–33 上须给出 `lastDisplayError` 并以非虚拟屏路径继续，不得靠抬 minSdk 规避（D-4 追认 2026-12-24） |
+| FR-CAP-4 | 后台屏（虚拟屏）：Android 14+ 且有 shell 身份时 `app_launch` 自动建后台屏（"它操作，我照常用手机"）；失败把原因带回（`lastDisplayError`） | P1 | 开启后 Agent 操作期间前台不被抢占。**归 M2b（D-10）**；Android 14+ 是**运行时门控**——**D-11 后 minSdk=34，API 31–33 降级分支实际不可达**，`SDK_INT < 34` 门控保留为防御性代码（防引擎清单/设备低于下限时仍给可见原因）；不再存在「不得抬 minSdk」约束（D-11 取代 D-4 追认）。 |
 | FR-CAP-5 | 工作目录：会话可选 `home` 子目录或外部存储/SD 卡路径（树 URI → 真实路径），每次 prompt 前校验权限/存在性 | P1 | 无权限时卡片引导，用户选择不丢失（不被 dsh 静默回落 HOME）。**归 M2a（D-10）**：t66 已于 2026-12-24 19:13 真机 UI 端到端 PASS（`spike/evidence/T66-PICKER/`），余 android `home`/`documentDir` 分支 = t78 |
 | FR-CAP-6 | 只给用户看的卡片（`ToolResult.card`）由 `android-host` 转成 dsh 前端自定义 tool renderer，或退化为纯文本 | P1 | 不进入发给模型的结果、不改变计费 |
 | FR-CAP-7 | **Shizuku + 无障碍授权后进行手机操作**（桌面端 cua/computer-use 的安卓等价能力，**新增能力项**，D-8 目标复核登记）：在 Shizuku（shell 身份）与无障碍授权就绪后，Agent 可执行手机级操作（读屏/点按/输入等），等价于桌面端 cua 的安卓形态 | P1 | 需规划 spike（新增）+ M1+ 里程碑落点；集成方式（Shizuku 集成路径、无障碍服务形态）留 M1+ 规划；依赖真机实测 |
@@ -450,8 +451,8 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 | FR-UI-6 | 外链、`intent://`、`market://`、`tel:`、`mailto:`、非 http(s) scheme 一律交给系统且先确认；`dshdroid://` 由壳消费 | P0 | 无静默外部跳转；深链白名单测试通过 |
 | FR-UI-7 | 文件与图片：`<input type=file>` 接管、图片压缩（长边 ≤4096）、会话附件落 `HOME`；WebUI 里的图片查看（`ImageView` 或原生预览） | P1 | 相册/文件/PDF 各选一次可用 |
 | FR-UI-8 | 下拉刷新=引擎重启（危险，须二次确认）或"重新加载页面"（可配置）；长按复制/选中保持浏览器默认 | P1 | 不会误触重启 |
-| FR-UI-9 | 调试：debug 包允许 `setWebContentsDebuggingEnabled(true)` + 开发者选项里的"局域网访问（调试）" | P0（debug） | release 包不可从 Chrome DevTools 连接 |
-| FR-UI-10 | WebView 内核过低（<120）：原生提示页 + 跳 Play/厂商市场升级，可选择"仍要尝试"（只读模式） | P0 | 即使 Android 12+ 设备仍停留在低于 120 的未更新 WebView，也不白屏/死循环（需真机或等效旧内核环境实测；Android 10 已不在支持范围） |
+| FR-UI-9 | **局域网访问（D-11 提升为正式功能）**：设置开关（**默认关**）开启后引擎绑定本机局域网 IP，PC/平板经 `http://<手机IP>:<port>` + **固定 token** 访问官方界面；开启时风险披露（同 Wi-Fi 任何人可访问）+ 自选 IP；关闭回退全回环。token 强制，不允许无 token 对外暴露；trustedHosts/NSC/CSP 只放行所选 IP。debug 包另允许 `setWebContentsDebuggingEnabled(true)` | P0 | release 包同样可用（不再限 debug）；默认关、token 强制、风险披露三条件缺一不可；release 包不可从 Chrome DevTools 连接。**（2026-12-28 t1 真机已验：重启后开关复位关（绑 127.0.0.1），自检页开启后绑 `0.0.0.0:192.168.31.157`，PC 同 Wi-Fi `Test-NetConnection` True，无 token 请求 401 门禁生效。遗留：引擎端口随机 + 设备侧按端口过滤（PC→设备新端口 SYN 超时，8787 规则管不到该方向）⇒ 建议 LAN 模式固定端口，不阻塞验收）** |
+| FR-UI-10 | WebView 内核过低（<120）：原生提示页 + 跳 Play/厂商市场升级，可选择"仍要尝试"（只读模式） | P0 | 即使 Android 14+ 设备仍停留在低于 120 的未更新 WebView，也不白屏/死循环（需真机或等效旧内核环境实测；Android 13 及以下已不在支持范围） |
 | FR-UI-11 | 崩溃后恢复：`onSaveInstanceState` 只存 URL/token-less 引用；恢复时走引擎重启+首 token 再签 | P0 | 进程被杀重建后回到同一视图，不泄漏 token |
 | FR-UI-12 | 首帧加速：Web 前端资源预加载（`WebView` 预热 + 引擎并行）、`NODE_COMPILE_CACHE` 命中、本地 `gzip` level 1 / 1KB 阈值（沿用 dsh 默认） | P1 | P50 冷启动 ≤5s（含首屏渲染） |
 
@@ -463,7 +464,7 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 |---|---|---|---|---|
 | 1 | notifications | 通知 | 全部 | 运行时（33+） |
 | 2 | battery | 不受电池优化限制 | 全部 | 系统页 |
-| 3 | files | 所有文件访问 | files | 系统页（全部支持版本；D-4 minSdk 31，不再覆盖 API 29 的旧运行时分支） |
+| 3 | files | 所有文件访问 | files | 系统页（全部支持版本；D-11 minSdk 34，不再覆盖 API ≤33 的旧运行时分支） |
 | 4 | accessibility | 无障碍（屏幕操作） | screen, apps | 受限设置 |
 | 5 | notif_access | 通知使用权 | notifications, media, rules | 受限设置 |
 | 6 | exact_alarm | 闹钟和提醒 | rules | 系统页 |
@@ -475,6 +476,7 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 | 12 | comms | 联系人、短信、通话记录、日历 | comms | 运行时（受限） |
 | 13 | termux | Termux 命令 | system | 运行时（装了才显示） |
 | 14 | overlay | 悬浮窗 | — | 系统页 |
+| 15 | **boot_autostart** | **开机自启**（D-11 ③）：开关默认关；打开 = 注册 `RECEIVE_BOOT_COMPLETED`，重启后自动拉起引擎；厂商 ROM（ColorOS 等）无公开 API，仍引导用户去系统设置开「自启动」 | 保活 | 开关 + 系统引导双路径 |
 
 | ID | 需求 | 优先级 | 验收 |
 |---|---|---|---|
@@ -484,6 +486,7 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 | FR-PERM-4 | 「一键体检」（ReliabilityDoctor）：精确闹钟/后台弹出界面/自启动/电池/无障碍等，每项带修复 Intent，与设置 → 关于里的自检共用一套检查 | P0 | 小米/ vivo / OPPO / 华为 各 1 台跑通 |
 | FR-PERM-5 | 在 WebUI 里也可访问：设置页「手机权限」行 → `dshdroid://permissions` → 打开原生页；从引擎工具返回的 `permission_missing` 卡片同源跳转 | P0 | 双向跳转链路无死链 |
 | FR-PERM-6 | 通知 App 白名单页、勿扰/媒体控制相关子页保持与 DSH-Android 一致 | P1 | — |
+| FR-PERM-7 | **开机自启开关（D-11 ③）**：权限页新增「开机自启」开关行（默认关），状态可见；打开后注册 `BOOT_COMPLETED` receiver（幂等：引擎已在跑不重复拉起）；厂商 ROM 无公开 API 时引导系统设置「自启动」；机器可采日志沿用 PermissionPage tag 口径 | P1 | 真机重启：开关开→引擎自起、界面可达；开关关→不自起。**（2026-12-28 t1 真机已验两态 PASS：开=重启自启、关=无；UI 开关行待 D-11 WIP 目录接线，已装机 APK 早于接线，文件级验证可用）** |
 
 ### 6.6 Shizuku 与自连 ADB（FR-SHK）
 
@@ -524,7 +527,7 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 
 | ID | 需求 | 优先级 | 验收 |
 |---|---|---|---|
-| FR-AUTO-1 | TriggerHub 平移：定时（AlarmManager 精确）、Wi-Fi/蓝牙/充电/低电量/耳机/亮灭屏解锁、通知到达、某 App 打开、进出区域；条件（时段/星期/电量/充电中）；`cooldownSeconds`+`dailyLimit`+不重叠 | P0 | 与 DSH-Android 相同的规则模型与数据库迁移脚本；15 分钟以下间隔的深度休眠推迟提示；API 31+ / target 36 下的精确闹钟特殊访问须在 Android 12–16 真机核验并在权限页给修复入口（授权默认值以实测为准，见 §4.6 P-5） |
+| FR-AUTO-1 | TriggerHub 平移：定时（AlarmManager 精确）、Wi-Fi/蓝牙/充电/低电量/耳机/亮灭屏解锁、通知到达、某 App 打开、进出区域；条件（时段/星期/电量/充电中）；`cooldownSeconds`+`dailyLimit`+不重叠 | P0 | 与 DSH-Android 相同的规则模型与数据库迁移脚本；15 分钟以下间隔的深度休眠推迟提示；API 34+ / target 36 下的精确闹钟特殊访问须在 Android 14–16 真机核验并在权限页给修复入口（授权默认值以实测为准，见 §4.6 P-5） |
 | FR-AUTO-2 | 无人值守动作：`steps` 直接调 CapabilityHub（不启引擎不调模型）；`agent` 起 `auto_<ruleId>_<uuid>` 会话（Web 平面可见，同样受权限模式约束） | P0 | 断网/无权限/hardline 命中时的错误码可测 |
 | FR-AUTO-3 | 自动化管理 UI 由 dsh Web 的 `dsh-schedule` 平面承担？**否**：本期沿用原生自动化页，并在其中提供"在 Web 里查看该次运行"深链 | P1 | 从规则执行记录能跳到对应会话视图 |
 | FR-ENTRY-1 | 悬浮球（可关）：对话/派活/发送当前屏幕；主界面在前台时自动隐藏 | P1 | 悬浮球入口不需要 WebView 在前台（QuickActivity 共用桥） |
@@ -578,7 +581,7 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
   "engine": { "version": "0.3.1", "dshVersion": "0.3.0-rc.4", "nodeVersion": "24.22.1" },
   "zip":  { "name": "engine-0.3.1.zip", "size": 31457280, "sha256": "…", "urls": ["…", "…"] },
   "sig":  { "algo": "ed25519", "value": "…", "keyId": "8f2c…" },
-  "compat": { "minShellVersionCode": 30, "bridgeProtocol": 2, "abi": ["arm64-v8a"], "minSdk": 31 },
+  "compat": { "minShellVersionCode": 30, "bridgeProtocol": 2, "abi": ["arm64-v8a"], "minSdk": 34 },
   "notes": { "zh": "markdown", "en": "markdown" },
   "publishedAt": "2026-12-20T00:00:00Z",
   "revertTo": "0.3.0"
@@ -614,7 +617,7 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 | 存储 | 建议预留 500MB；低于 200MB 可用时阻止升级并提示；`files/engine/<old>` 仅保留 1 份 |
 | 功耗 | 空闲（无常驻）时 `:engine` 停止、无 wakelock、通知不常驻；有任务时持 `PARTIAL_WAKE_LOCK`（10 分钟超时、30 秒节流续期；等待用户时不持有）；后台自动化在 Doze 下允许被推迟 ≥15min 并在 UI 说明 |
 | 稳定 | 崩溃率（App）<0.3%，引擎熔断触发率 <0.2%/设备/天；WebView 渲染进程被杀后 3s 内自动重建 |
-| 兼容 | **Android 12–16（API 31–36，D-4 已定最低 Android 12）**；首发 ABI **已拍板（用户 m01236，2026-12-23）：arm64+x86_64 双 ABI 同进首发**（旧「x86_64 仅开发/模拟器、是否进包待 U-1」口径作废；安装后磁盘口径见 U-3，待 t14 出数后提请用户）；主流 ROM（MIUI/HyperOS、ColorOS、OriginOS、MagicOS、One UI、Pixel）；**OnePlus OxygenOS 保活策略纳入 S-5 实测范围（D-8 目标复核）**；WebView 内核 ≥120（低版本走降级提示；API 级别高不等于内核新）；不假设 GMS（区域围栏退化为 `addProximityAlert`） |
+| 兼容 | **Android 14–16（API 34–36，D-11 已定最低 Android 14，取代 D-4 的安卓12）**；首发 ABI **已拍板（用户 m01236，2026-12-23）：arm64+x86_64 双 ABI 同进首发**（旧「x86_64 仅开发/模拟器、是否进包待 U-1」口径作废；安装后磁盘口径见 U-3，待 t14 出数后提请用户）；主流 ROM（MIUI/HyperOS、ColorOS、OriginOS、MagicOS、One UI、Pixel）；**OnePlus OxygenOS 保活策略纳入 S-5 实测范围（D-8 目标复核）**；WebView 内核 ≥120（低版本走降级提示；API 级别高不等于内核新）；不假设 GMS（区域围栏退化为 `addProximityAlert`） |
 | i18n | 中文（默认）/ 英文 / 俄文，与 dsh 前端语言联动（`DSH_ANDROID_LOCALE` 语义沿用），新增语言只改 `locales_config.xml` + `values-<code>` |
 | 无障碍 | 原生页通过 TalkBack 朗读（标题+用途+状态），触摸目标 ≥48dp；Web 平面无障碍由上游负责 |
 | 安全 | §5 全部；不收集任何遥测（`otel`/`session-telemetry-otel` 行禁用）；日志脱敏；崩溃栈不外发（仅本地）|
@@ -636,7 +639,7 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 
 | ID | 风险 | 影响 | 缓解 |
 |---|---|---|---|
-| R-1 | **dsh Web 前端在 WebView 内核上不可用**（esbuild/vite target、`??=`、`Array.prototype.at`、`structuredClone`、Container Queries、`Intl.Segmenter` 等） | 直接不可发布 | **Spike S1** 先验证 `@deepseek-ai/dsh-web-frontend` dist 在 Android WebView 120/130 上跑通并建立浏览器兼容基线。**D-4 已由用户定为 minSdk 31**，S-1 不再用于决定或提高 minSdk；Chromium 门槛只用于内核过低时的降级提示与兼容验证。注意系统 API ≥31 不保证 WebView ≥120（未更新内核的设备仍需实测）；截至 2026-12-23 S-1 为 Host 阻塞、未判定 |
+| R-1 | **dsh Web 前端在 WebView 内核上不可用**（esbuild/vite target、`??=`、`Array.prototype.at`、`structuredClone`、Container Queries、`Intl.Segmenter` 等） | 直接不可发布 | **Spike S1** 先验证 `@deepseek-ai/dsh-web-frontend` dist 在 Android WebView 120/130 上跑通并建立浏览器兼容基线。**D-11 已由用户定为 minSdk 34**，S-1 不再用于决定或提高 minSdk；Chromium 门槛只用于内核过低时的降级提示与兼容验证。注意系统 API ≥34 不保证 WebView ≥120（未更新内核的设备仍需实测）；截至 2026-12-23 S-1 为 Host 阻塞、未判定 |
 | R-2 | **Web 平面在 bionic 上的隐藏依赖**：`dsh-terminal`(`pty`)、`node:sqlite`（`session-query-sqlite` 用 `:memory:`，0.2.2 时 Node 24 已带）、`sharp`(wasm 补丁)、`code-runtime-worker`(worker_threads)、`file-upload`(multer)、`dsh-cua` | 部分行启动失败 → 引擎整体起不来 | Spike S2：在 `:engine` 里逐行禁用不可用项（`terminal`、`cua-native`、`workspace-dependencies`、`directory-picker-native` → `-browse`），用 dsh 的 `optional` 启动语义，失败仅降级不阻断（沿用 DSH-Android 补丁 01–04 的思路）。**t21 初查更新（2026-12-23，模拟器实测+源码 grep，详见 `docs/M1-readiness.md` §9 与 RUNBOOK §2.4.1）**：① **内置 `node:sqlite` 模拟器实测可用**（SQLite 3.54.1，内存库建表/写读成功）——利好，本项风险下调；② **`node-pty`/`sharp` 未改包不可加载**（缺 `libutil.so.1`/`libvips-cpp.so.8.18.7`），但二者均**懒加载**（`subprocess-local`、`attachment-local`），失败有优雅降级路径（`SUBPROCESS_PTY_UNAVAILABLE` / sharp 失败测试可 mock），**不在 web server 启动路径上**，不会阻断引擎启动；影响是功能级（终端/PTY、附件图像）。**推断**：node-pty 缺失可能只是 Android util 并入 libc 所致，非根本不可移植——不得写成「Android 不可能」；模拟器口径 ≠ 真机，R4 未关闭 |
 | R-3 | **无 SDK 通道后，壳丢失"会话真相"**：通知、悬浮球、后台屏、锁屏等待需要知道会话状态 | 关键体验缺失或需要双客户端 | AD-3 的控制副通道 `android/host/*`（引擎→壳推送最小事件集：turn 起止、待审批、等待用户）；Spike S4 确认不需要复制 `session.event` 全量 |
 | R-4 | **两个客户端并发**（WebUI + 我们的原生入口），dsh 的会话/权限语义按 Peer 隔离 | 行为不一致（例如悬浮球任务不在 Web 里出现） | 原生入口一律"创建会话 + 深链到 Web 视图"，不自己跑 prompt；文档化 Peer 模型 |
@@ -666,7 +669,7 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 | Q-3 | 引擎升级通道与签名私钥管理 | GitHub Release + CI 签 / 自建发布服务 | GitHub Releases 为主（沿用 update.json 机制），发布私钥进 CI Secret，支持 `keyId` 轮换与吊销列表内置 |
 | Q-4 | 悬浮球/语音/输入法等入口是否首发 | P0 / P1 | P1：WebUI 首发不依赖；能力桥与授权链路首发完备，随后加壳层入口 |
 | Q-5 | 是否需要远程主机（SSH 驱动电脑 dsh）| P0 / P2 | P2（本项目重点在本地引擎 + WebUI；SSH 客户端可后移至 M6） |
-| Q-6 | minSdk / WebView 内核门槛 | **已定（D-4）** | **用户拍板（2026-12-23）：最低 Android 12 / minSdk 31**（原备选 29/31/33 不再待选，不再由 S-1 数据决定）。WebView <120 的低内核只读降级提示页保留；S-1 的 Chromium 结果只用于兼容/降级验证与记录最低可用经验值 |
+| Q-6 | minSdk / WebView 内核门槛 | **已定（D-11，取代 D-4）** | **用户拍板（2026-12-27）：最低 Android 14 / minSdk 34**（原 D-4 拍板安卓12/31 已被取代；原备选 29/31/33 不再待选，不再由 S-1 数据决定）。WebView <120 的低内核只读降级提示页保留；S-1 的 Chromium 结果只用于兼容/降级验证与记录最低可用经验值 |
 
 ---
 
@@ -674,10 +677,10 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 
 | 里程碑 | 目标 | 出口 |
 |---|---|---|
-| **M0 可行性 Spike（1–2 周）** | 真机上：`:engine` 起 **0.3.0-rc.4 的 profile `DSHA`** → WebView 加载 → 能对话；同批启动 **libnode ≥24.22.3 产物线** | S-1…S-6 有实测结论、风险表更新、AD/Q 决策定稿。**注（2026-12-23）**：minSdk 不再等 S-1，已由用户 D-4 定为 31；S-1 尚未判定，且 arm64 真机（R4）仍缺；不以决策已定冒充 Spike 已通过 |
+| **M0 可行性 Spike（1–2 周）** | 真机上：`:engine` 起 **0.3.0-rc.4 的 profile `DSHA`** → WebView 加载 → 能对话；同批启动 **libnode ≥24.22.3 产物线** | S-1…S-6 有实测结论、风险表更新、AD/Q 决策定稿。**注（2026-12-23）**：minSdk 不再等 S-1，已由用户 D-4 定为 31；**注（2026-12-27，D-11）**：下限再抬至 34（Android 14）；S-1 尚未判定，且 arm64 真机（R4）仍缺；不以决策已定冒充 Spike 已通过 |
 | **M1 最小可用内核（4–5 周）** | **自建 libnode 预编译产物（Node ≥24.22.3，dsh 0.3 硬要求）** + profile `DSHA`（0.3.0-rc.4 基线，重锚补丁 04/05/13、弃用 SDK 通道相关补丁）+ 能力桥 + 权限页 + 引擎生命周期 + 引导 + 崩溃恢复 | alpha 内部包，10 条主流程通过 |
-| **M2a 载荷与工具面真实化（2–3 周）** | 组合层补 execHosts 提供端 + 14 项设备工具从桩转真 + 保活/重启策略与体检页 + FR-CAP-5 工作目录端到端 + 壳侧 `files/dsh-home` 增量同步 + 息屏/锁屏冷启 + 内存红线治理（D-9 ①） | **alpha-2**：现有 Android 12（API 31）真机上工具面经 RPC 实测可调、息屏后可自恢复、工作目录端到端可用；**无 Shizuku 依赖、无新硬件依赖，可立即开工** |
-| **M2b Shizuku/ADB 增强 + 后台屏（2–3 周）** | FR-SHK-1..5 全量、FR-CAP-4（Android 14+ 运行时门控，API 31–33 走 `lastDisplayError` 降级，**不抬 minSdk**——D-4 追认） | **beta-1**，能力对齐 DSH-Android 的 shell 侧部分；**进入条件**：Android 14+ 机型 + 16KB page 机型（RD-12）+ DoD `:676` 真机矩阵台数 |
+| **M2a 载荷与工具面真实化（2–3 周）** | 组合层补 execHosts 提供端 + 14 项设备工具从桩转真 + 保活/重启策略与体检页 + FR-CAP-5 工作目录端到端 + 壳侧 `files/dsh-home` 增量同步 + 息屏/锁屏冷启 + 内存红线治理（D-9 ①） | **alpha-2**：现有 Android 14+（API 34+）真机上工具面经 RPC 实测可调、息屏后可自恢复、工作目录端到端可用；**无 Shizuku 依赖、无新硬件依赖，可立即开工** |
+| **M2b Shizuku/ADB 增强 + 后台屏（2–3 周）** | FR-SHK-1..5 全量、FR-CAP-4（Android 14+ 运行时门控保留为防御性代码——D-11 后 minSdk=34，API<34 分支实际不可达） | **beta-1**，能力对齐 DSH-Android 的 shell 侧部分；**进入条件**：16KB page 机型（RD-12）（DoD 真机矩阵已于 2026-12-27 按用户决定改为单设备+模拟器口径，不再作为进入条件；Android 14+ 已成 D-11 下限） |
 | *（D-10 注，2026-12-24）* | 原单行「**M2 Shizuku/ADB 增强 + 后台屏**｜FR-SHK 全量、FR-CAP-4/5、保活与体检」按用户拍板拆为上方两行：**FR-CAP-5、保活、体检归 M2a**；**FR-SHK 全量与 FR-CAP-4 归 M2b**；beta-1 档位定义不变，只是推迟到有 shell 身份与 Android 14+ 机型的阶段 | 登记 [`docs/decisions/D-10-compat-floor-and-m2-revision.md`](decisions/D-10-compat-floor-and-m2-revision.md)；本轮只改口径，未开工 |
 | **M3 引擎升级（2–3 周）** | §7 全量（含回滚、探针、多源、签名） | beta-2，升级演练 20 次全绿 |
 | **M4 入口/自动化/打磨（2–3 周）** | FR-AUTO、FR-ENTRY、i18n、无障碍、性能达标 | RC，公开测试（100 人） |
@@ -695,7 +698,7 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 - [ ] 对话 / 轨迹 / 审批 / 提问 / 停止 / 插话在 WebUI 中可用；权限模式（仅可查看 / 询问 / 完全访问）行为与上游一致且 `dangerous` 设备工具总要确认
 - [ ] 14 项权限页 1:1 对齐；授权后自动重试；「去系统设置」路径正确；体检页在 4 个主流 ROM 上给出可执行修复
 - [ ] Shizuku 一键安装 + 开机启动引导；自连 ADB 配对一次成功；两条 shell 通道结果标注 `via …`
-- [ ] 后台屏（Android 14+）：Agent 操作时前台不被占用；失败原因可见。**属 M2b（D-10）**；Android 14+ 机型是 M2b 进入条件，**不是全项目门槛**——在 API 31–33 设备上本条的预期结果是「降级原因可见」而非判失败（D-4 追认）
+- [ ] 后台屏（Android 14+）：Agent 操作时前台不被占用；失败原因可见。**属 M2b（D-10）**；**D-11 后 minSdk=34，API<34 设备不可安装**，「API 31–33 降级原因可见」的预期结果随之下线（门控保留为防御性代码）
 - [ ] 装一个 Web-only 插件（皮肤市场）→ 安装成功，其面板出现在 **dsh 原生设置页**，保存生效
 - [ ] 引擎升级：正常链路 + 校验失败 + 探针失败自动回滚 + 回滚到上一版 + 本地导入，5 条用例全绿
 - [ ] 自动化：定时/通知/充电/区域四类各 1 条规则 24h 内准点（±1min）跑通；漏跑有可见原因
@@ -705,7 +708,7 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 
 - [ ] 单测：能力桥（超时/取消/挂起重查）、清单解析与校验、`RestartPolicy`、`PermissionCatalog` 与 `locales_config.xml` 一致性
 - [ ] 契约测试：真引擎 + 假模型 + 假桥（对齐 DSH-Android `js/test/`），含 `capability/list` 快照与工具清单基线（防计费重排）
-- [ ] 真机矩阵：Android 12/13/14/15/16（API 31–36）× Pixel/小米/vivo/OPPO/三星至少 8 台过 P0 用例（D-4 最低 Android 12 后不再要求 Android 10/11 档；台数与 ROM 覆盖沿用原计划）
+- [ ] 真机矩阵（**2026-12-27 用户决定：放弃多厂真机矩阵，改单设备+模拟器口径**）：现有真机 d25353bb（OnePlus 7T Pro，LineageOS 24 / Android 17 / API 37，高于 D-11 下限）+ x86_64 模拟器（API 31 档）过 P0 用例；多厂 ROM（小米/vivo/OPPO/三星等）覆盖降为设备到位后补验，不阻塞本期出口
 - [ ] 性能基线：冷启、首屏、桥往返、内存峰值、后台 8h 耗电（对比无 DSH 的空载）
 - [ ] 安全用例：同机 App 连回环端口被拒；无 token 的 API/upgrade 请求 401/403；诊断包不含 key；WebView 内核过低走降级页
 - [ ] 无障碍（TalkBack）、字体缩放 200%、深色、i18n（zh/en）过一遍，无阻断
@@ -725,7 +728,6 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 | 权限页 14 项与文案 | `app/src/main/java/io/github/jackwener/dsh/feature/settings/PermissionCatalog.kt`、`SettingsScreen.kt:PhoneSection` |
 | 更新清单格式与容错策略 | `core/update/{UpdateManifest,AppUpdater,UpdateFetch}.kt`、`docs/RELEASE.md` |
 | `dsh --profile web`、默认 `127.0.0.1:3080`、拒绝未指定地址、`--trusted-host`/`--public-url` | `@deepseek-ai/dsh` docs/subsystems/web-server.zh.md、`bundle/web-app/cordis.patch.yml` |
-- **v0.12（2026-12-27，t80–t88 真机交付快照，lead）**：新增 §0.1 已实现口径与九个默认插件的 t88 版本表，更新文档状态；§6.2 加实现校正。交付范围：官方账号登录链路、九个最新兼容插件的构建期预装与运行时保留、去原生标题栏及应用名 DSHA、billion-context 代理启动、dsh-market 真机市场内安装/加载/卸载。提交 `db7a94c`、`d3cc6b5`、`2c04eed`、`812b84b` 均已推送；t88 全量 APK 的实测与残余边界见 §0.1。本版只记录 t80–t88 交付，不改写既有决策状态。
 | 前端 dist 由 `dsh-web-app` 解析 `@deepseek-ai/dsh-web-frontend` 同包目录下的 `dist/index.html` 提供 | 实测 0.3.0-rc.4 的 `bundle/web-app/lib/index.js:78`；`@deepseek-ai/dsh-web-frontend@0.3.0-rc.4` dist 实测 2.53MB / 21 文件（BSD-3-Clause） |
 | dsh Web 默认 `openBrowser: true`，经 npm `open` 起平台 opener 子进程；可用 `--no-open` / `openBrowser: false` 关闭 | 实测 0.3.0-rc.4 的 `bundle/web-app/lib/index.js:31-45, 169-188` |
 | **23 个上游构建期补丁在 0.3.0-rc.4 上的可应用性**（部分取样，11 个目标包）：可直接应用 02/06/09/12/15/20 + llm-lite 系列 / **需重锚 04、05、13、07、11、21** / 待全树确认 01、19、24 | 本次实测：串行 `patch -p1 --dry-run` + 应用后看 `.rej`；失败点全是上下文漂移（`dsh-bash-local` 的 `execute(spec)` 上方增行、`dsh-attachment-local` 的 import 增加 `stat`、`dsh-official-bundles` 行结构变化、`dsh-sdk-jsonrpc-server` 偏移） |
@@ -754,6 +756,9 @@ dshdroid://web/session/<id>          WebUI · 指定会话（需控制通道可�
 
 ### 13.4 变更日志
 
+- **v0.13（2026-12-27，用户决定：放弃多厂真机矩阵）**：§12 DoD 真机矩阵条目由「Android 14/15/16 × Pixel/小米/vivo/OPPO/三星至少 8 台」改为**单设备+模拟器口径**——现有真机 d25353bb（OnePlus 7T Pro，LineageOS 24 / Android 17 / API 37）+ x86_64 模拟器（API 31 档）过 P0 用例，多厂 ROM 覆盖降为设备到位后补验，不阻塞本期出口；§11 M2b 进入条件同步去掉「DoD `:676` 真机矩阵台数」一项（16KB page 机型 RD-12 保留为遗留检查项）。决策背景：设备不足，用户 2026-12-27 拍板放弃多厂矩阵（见 [`docs/M2-exit-review.md`](M2-exit-review.md) §5）。**（2026-12-28 补：t1 真机验收四项已回——① LAN 访问 PASS（同 Wi-Fi 可达、无 token 401 门禁生效；遗留：引擎端口随机，建议 LAN 模式固定端口）；② 开机自启开关两态 PASS（UI 开关行待 D-11 WIP 接线）；③ 32 次真实 prompt ~35min soak PASS（峰值 PSS ~501MB、RSS ~618MB 无漂移）；④ RD-12 如实：设备仅 4KB 页、无 16KB 机型可测，构建侧原生库 PT_LOAD 全 0x4000）——FR-UI-9/FR-PERM-7 验收列已标真机已验，详见 [`docs/M2-exit-review.md`](M2-exit-review.md) §5。）**
+- **v0.12（2026-12-27，t80–t88 真机交付快照，lead）**：新增 §0.1 已实现口径与九个默认插件的 t88 版本表，更新文档状态；§6.2 加实现校正。交付范围：官方账号登录链路、九个最新兼容插件的构建期预装与运行时保留、去原生标题栏及应用名 DSHA、billion-context 代理启动、dsh-market 真机市场内安装/加载/卸载。提交 `db7a94c`、`d3cc6b5`、`2c04eed`、`812b84b` 均已推送；t88 全量 APK 的实测与残余边界见 §0.1。本版只记录 t80–t88 交付，不改写既有决策状态。
+- **v0.11（2026-12-27，D-11 用户拍板口径）**：① **最低支持 Android 14 / minSdk 34**（取代 D-4/D-10① 的安卓12/31；构建脚本 `build.ps1`/`build-t73-fix.ps1` 已改 34，AndroidManifest 注释同步）；② **局域网访问提升为正式功能**（FR-UI-9 重写：默认关 + 风险披露 + 自选 IP + 固定 token，token 强制，release 包可用）；③ **开机自启开关**（FR-PERM-7 + 权限表 #15：默认关、`BOOT_COMPLETED` receiver、厂商 ROM 系统引导）；④ §2.2 非目标、AD-9、§4.6（决策表加 D-11 行、D-4/D-4追认标被取代）、P-1/P-3/P-4/P-5/P-8、FR-ENG-1、FR-CAP-4（门控保留为防御性代码）、FR-UI-10、权限表 files 行、FR-AUTO-1、§7.3 清单 minSdk、§8 兼容、R-1、Q-6、M0/M2a/M2b、§12 DoD 真机矩阵全部同步。历史证据文件（`spike/evidence/*` 等）不改写；决策登记见 [`docs/decisions/D-11-min-sdk34-and-lan-access.md`](decisions/D-11-min-sdk34-and-lan-access.md)。
 - v0.9（2026-12-21）：首版草稿，含 M0 Spike 计划与 6 项待决问题。
 - v0.9 同步（2026-12-23，D-3/D-4 用户拍板口径；实现与真机验证状态不变）：新增 §4.6（APK minSdk 31 与引擎 NDK 目标 API 26 分立、Android 12–16 平台约束与待核实项、D-3 首发内嵌/后续 OTA）；同步术语、非目标、AD-9、架构时序、供应链、FR-ENG-1/FR-UI-10/权限表/FR-AUTO-1、§7 首发路径说明与清单示例 minSdk、§8 包体/兼容（t14 主机实测体积风险）、R-1/R-10、Q-6、M0 注与真机矩阵。Q-6 关闭为已定；新增待用户确认 U-1（首发 ABI），未替用户作决定；无任何真机/成品 APK 数据被写成实测通过。
 - v0.10（2026-12-23，D-8 用户拍板口径）：项目名与 App 名统一为 **DSHA**（「DSHA」「DSHA」作为项目名弃用；引擎 profile 名 `DSHA` 为技术标识符不改名；App 包名建议 `com.dsha.app` 提请 M1 定）；三条目标复核登记——插件/皮肤可安装（既有 G5 确认）、**Shizuku+无障碍授权后进行手机操作（新增能力项 G7/FR-CAP-7，集成方式留 M1+ 规划）**、**后台运行/定时任务唤醒 app 照常跑（G8，S-5 保活实测范围，OnePlus OxygenOS 纳入）**；决策登记表加 D-8 行；决策简报见 [`docs/decisions/D-8-naming-and-goals.md`](decisions/D-8-naming-and-goals.md)。历史证据文件（`spike/evidence/*` 等）不改写。
