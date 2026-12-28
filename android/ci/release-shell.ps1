@@ -39,6 +39,7 @@ param(
     [switch]$Upload,                   # real upload (implies DryRun=$false)
     [switch]$Prerelease,               # mark the GitHub release as prerelease
     [string]$ApiBase = 'https://api.github.com'
+    [string]$UploadBase = 'https://uploads.github.com'   # asset uploads MUST go here, not api.github.com (404)
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -232,8 +233,8 @@ if ($dry) {
     Write-Host "  GET  /repos/$repoDisplay (token access check)"
     Write-Host "  GET  /repos/$repoDisplay/git/refs/tags/$Tag (tag must exist on the remote)"
     Write-Host "  POST /repos/$repoDisplay/releases {tag_name,name,body($($notes.Length) chars),draft:false,prerelease:$($Prerelease.ToString().ToLower())}"
-    Write-Host "  POST /repos/$repoDisplay/releases/{id}/assets?name=$AssetName (application/octet-stream, $bytes bytes)"
-    Write-Host "  POST /repos/$repoDisplay/releases/{id}/assets?name=$shaName (application/octet-stream, sidecar)"
+    Write-Host "  POST $UploadBase/repos/$repoDisplay/releases/{id}/assets?name=$AssetName (application/octet-stream, $bytes bytes)"
+    Write-Host "  POST $UploadBase/repos/$repoDisplay/releases/{id}/assets?name=$shaName (application/octet-stream, sidecar)"
     Write-Host "  GET  /repos/$repoDisplay/releases/tags/$Tag (verify 2 assets, sizes, browser_download_url)"
     Write-Host "artifacts written under $OutDir"
     Write-Host '=== DRY-RUN done: PASS (plan only) ==='
@@ -255,11 +256,11 @@ $rid = $rel.id
 Write-Host "release created: id=$rid url=$($rel.html_url)"
 
 $apkBytes = [System.IO.File]::ReadAllBytes($Apk)
-$up1 = Api 'POST' "$ApiBase/repos/$Repo/releases/$rid/assets?name=$AssetName" $apkBytes 'application/octet-stream' 1800
+$up1 = Api 'POST' "$UploadBase/repos/$Repo/releases/$rid/assets?name=$AssetName" $apkBytes 'application/octet-stream' 1800
 Write-Host "asset uploaded : $($up1.name) state=$($up1.state) size=$($up1.size)"
 
 $shaBytes = [System.Text.Encoding]::UTF8.GetBytes("$hash  $AssetName")
-$up2 = Api 'POST' "$ApiBase/repos/$Repo/releases/$rid/assets?name=$shaName" $shaBytes 'application/octet-stream' 60
+$up2 = Api 'POST' "$UploadBase/repos/$Repo/releases/$rid/assets?name=$shaName" $shaBytes 'application/octet-stream' 60
 Write-Host "sidecar uploaded: $($up2.name) state=$($up2.state)"
 
 $final = Api 'GET' "$ApiBase/repos/$Repo/releases/tags/$Tag"
@@ -275,4 +276,3 @@ Write-Host "release url    : $($final.html_url)"
 Write-Host "apk url        : $($apkAsset.browser_download_url)"
 Write-Host "sha256 url     : $($shaAsset.browser_download_url)"
 Write-Host '=== UPLOAD done: PASS ==='
-
