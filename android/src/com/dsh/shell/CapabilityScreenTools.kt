@@ -52,7 +52,7 @@ internal object CapabilityScreenTools {
         if (svc == null) {
             return Outcome.err(
                 "unavailable",
-                "accessibility service not enabled: enable DSHA Shell in Settings > Accessibility, or run: adb shell settings put secure enabled_accessibility_services com.dsh.shell/com.dsh.shell.DshAccessibilityService",
+                "accessibility service not enabled: enable DSHA in Settings > Accessibility, or run: adb shell settings put secure enabled_accessibility_services com.dsh.shell/com.dsh.shell.DshAccessibilityService",
             )
         }
         val root = svc.getRootInActiveWindow()
@@ -77,7 +77,7 @@ internal object CapabilityScreenTools {
         if (svc == null) {
             return Outcome.err(
                 "unavailable",
-                "accessibility service not enabled: enable DSHA Shell in Settings > Accessibility, or run: adb shell settings put secure enabled_accessibility_services com.dsh.shell/com.dsh.shell.DshAccessibilityService",
+                "accessibility service not enabled: enable DSHA in Settings > Accessibility, or run: adb shell settings put secure enabled_accessibility_services com.dsh.shell/com.dsh.shell.DshAccessibilityService",
             )
         }
         val x = intArg(args, "x", -1, MAX_COORD)
@@ -184,4 +184,3 @@ class DshAccessibilityService : AccessibilityService() {
         // No interruptible work in this service.
     }
 }
-

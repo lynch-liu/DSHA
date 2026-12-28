@@ -57,7 +57,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File android\ci\release-shell.ps1
 | `-Apk <path>` | 直接发布已有 APK（跳过构建） |
 | `-SkipBuild` | 显式不构建（与 `-Apk` 同用） |
 | `-DualAbi` / `-Arm64Only` | 构建时 ABI 口径（默认 arm64-v8a） |
-| `-AssetName <name>` | Release 内文件名（默认 `DSHA-shell-<tag>.apk`） |
+| `-AssetName <name>` | Release 内文件名（默认 `DSHA-<tag>.apk`） |
 | `-NotesFile <md>` | 追加到版本说明的额外 markdown |
 | `-Prerelease` | 标记 GitHub prerelease |
 | `-Upload` | 真实上传（缺省 = dry-run） |

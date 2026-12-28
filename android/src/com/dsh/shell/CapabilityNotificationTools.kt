@@ -43,7 +43,7 @@ internal object CapabilityNotificationTools {
         if (svc == null) {
             return Outcome.err(
                 "unavailable",
-                "notification listener not enabled: enable DSHA Shell in Settings > Notifications > Notification access, or run: adb shell settings put secure enabled_notification_listeners com.dsh.shell/com.dsh.shell.DshNotificationListener",
+                "notification listener not enabled: enable DSHA in Settings > Notifications > Notification access, or run: adb shell settings put secure enabled_notification_listeners com.dsh.shell/com.dsh.shell.DshNotificationListener",
             )
         }
         val limit = intArg(args, "limit", DEFAULT_LIMIT, MAX_LIMIT)
@@ -141,7 +141,7 @@ internal object CapabilityNotificationTools {
     }
 
     private const val NOTIFICATION_LISTENER_HINT =
-        "notification listener not enabled: enable DSHA Shell in Settings > Notifications > Notification access, or run: adb shell settings put secure enabled_notification_listeners com.dsh.shell/com.dsh.shell.DshNotificationListener"
+        "notification listener not enabled: enable DSHA in Settings > Notifications > Notification access, or run: adb shell settings put secure enabled_notification_listeners com.dsh.shell/com.dsh.shell.DshNotificationListener"
 
     private fun strArg(args: Map<String, Any?>, key: String): String? {
         val raw = args[key]?.toString().orEmpty()

@@ -90,7 +90,7 @@ object CapabilityHub {
         descriptor(
             "screen_read", "screen", "read",
             "Dump the focused window accessibility tree as indented lines (class, viewId, text, bounds). "
-                + "Needs the DSHA Shell accessibility service enabled.",
+                + "Needs the DSHA accessibility service enabled.",
             false, 30_000,
             schema(
                 integer("maxNodes", "Maximum nodes to dump (default 300, cap 2000)"),
@@ -98,7 +98,7 @@ object CapabilityHub {
         ),
         descriptor(
             "screen_tap", "screen", "write",
-            "Tap a coordinate through the accessibility gesture dispatcher. Needs the DSHA Shell "
+            "Tap a coordinate through the accessibility gesture dispatcher. Needs the DSHA "
                 + "accessibility service enabled.",
             true, 60_000,
             schema(
@@ -123,7 +123,7 @@ object CapabilityHub {
         ),
         descriptor(
             "notification_list", "notifications", "sensitive",
-            "List active notifications as key/pkg/title/body lines. Needs the DSHA Shell notification "
+            "List active notifications as key/pkg/title/body lines. Needs the DSHA notification "
                 + "listener enabled.",
             false, 30_000,
             schema(

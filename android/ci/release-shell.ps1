@@ -33,12 +33,12 @@ param(
     [switch]$SkipBuild,                # explicit: do not invoke build.ps1
     [switch]$DualAbi,                  # build arm64-v8a + x86_64
     [switch]$Arm64Only,                # build arm64-v8a only (build.ps1 default)
-    [string]$AssetName,                # default: DSHA-shell-<tag>.apk
+    [string]$AssetName,                # default: DSHA-<tag>.apk
     [string]$OutDir,                   # default: android\ci\out (gitignored)
     [switch]$DryRun,                   # default is dry-run; kept for readability
     [switch]$Upload,                   # real upload (implies DryRun=$false)
     [switch]$Prerelease,               # mark the GitHub release as prerelease
-    [string]$ApiBase = 'https://api.github.com'
+    [string]$ApiBase = 'https://api.github.com',
     [string]$UploadBase = 'https://uploads.github.com'   # asset uploads MUST go here, not api.github.com (404)
 )
 $ErrorActionPreference = 'Stop'
@@ -135,7 +135,7 @@ if (-not $SkipBuild -and -not $Apk) {
 if (-not $Apk) { Fail 'no APK: pass -Apk <path> or let the script build (-SkipBuild requires -Apk)' }
 if (-not (Test-Path -LiteralPath $Apk)) { Fail "APK not found: $Apk" }
 
-if (-not $AssetName) { $AssetName = "DSHA-shell-$Tag.apk" }
+if (-not $AssetName) { $AssetName = "DSHA-$Tag.apk" }
 
 # ---- 5. signature gate (build.ps1 signs; release re-verifies before upload) ----
 Info "[gate] apksigner verify $Apk"
