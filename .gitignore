@@ -82,3 +82,9 @@ __pycache__/
 # recovery: large reproducible artifacts (12-27)
 spike/evidence/T77-RERUN/apk-extract/
 spike/evidence/M2B-BGSCREEN/raw/*.zip
+
+# D-11 acceptance evidence binaries (extracts/APK copies stay on disk, not in git)
+spike/evidence/**/installed/
+spike/evidence/*.apk
+spike/evidence/**/libnode.so
+

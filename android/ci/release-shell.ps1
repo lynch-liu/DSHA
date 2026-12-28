@@ -200,7 +200,14 @@ function Api([string]$method, [string]$url, $body = $null, [string]$ctype = 'app
     if ($ctype) { $params.ContentType = $ctype }
     if ($null -ne $body) {
         if ($body -is [byte[]]) { $params.Body = $body }
-        else { $params.Body = ($body | ConvertTo-Json -Depth 6 -Compress) }
+        else {
+            # PS 5.1 sends string bodies in a mangled encoding; GitHub then
+            # rejects the JSON ("Problems parsing JSON"). Serialize locally
+            # and hand over UTF-8 bytes (verified 2026-12-28 against the real
+            # API with a Chinese release-notes body).
+            $jsonBody = $body | ConvertTo-Json -Depth 6 -Compress
+            $params.Body = [System.Text.Encoding]::UTF8.GetBytes($jsonBody)
+        }
     }
     try { return Invoke-RestMethod @params } catch {
         $detail = ''
