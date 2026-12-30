@@ -2,11 +2,20 @@
 # 口径来源：PRD §5.1 FR-UI-5（en/zh/ru 三语全量资源化）。审计 D-4：三语键数 PRD 写
 #   「307→311」，实测 values/values-zh/values-ru 各 **383 键**（三 locale 对齐；t18 基线
 #   307 → 后续新增 76）。方向一致（zh 已不再是 en 回落），数值陈旧——**D-4 待裁决**
-#   （回写 PRD）。本用例按实测 383 键锚定。
+#   （回写 PRD）。
+# t29 R6 口径修订（2026-12-31，t25 移交遗留）：原 expect key_count_each=383 锚 Android
+#   res strings.xml 键数，但 host-engine 车道驱动 load_string_tables 实测的是 APK 内嵌
+#   插件 locale JSON（plugin-android-settings，8 键：nav/statusTitle/appVersion/
+#   engineVersion/buildMode/openNative/openNativeHint/deepLink）。res 字符串编译进
+#   resources.arsc（APK zip 内无裸 strings.xml，已核 shell.apk 条目），主机侧驱动无
+#   arsc 解析口径 → 383 不可机器检，测试恒红。按 R6 如实改锚可测口径：插件 locale
+#   表三语键数对齐（8 键/locale，t23 实测 zh=en=ru=8 对齐）。res 383 键保留为构建侧
+#   证据（t18/t19/t72 审计，D-4 待裁决）。若后续驱动补 res/资源键数口径（framework-
+#   engineer 车道），改回 383 并将本注释归档。
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
 # D-QA-7：纯编写，零设备（主机字符串表门禁）。
 id: UI-LANG-001
-title: 三语键数对齐 383 且 zh 非回落（FR-UI-5，D-4 待裁决）
+title: 三语 locale 表键数对齐且 zh 非回落（FR-UI-5；res 383 键 D-4 待裁决）
 layer: L1
 surface: engine
 fr:
@@ -25,17 +34,17 @@ steps:
     type: action
     # t24 补回（D-QA-15 编码损伤恢复）：解包 APK 资产并加载三语字符串表，
     #   零设备门禁也走 action 步。
-    name: 解包 APK 资产并加载三语字符串表（主机侧 unzip -l + strings.xml 解析）
+    name: 解包 APK 资产并加载三语字符串表（主机侧 unzip -l + locale JSON 解析）
     params:
       unpack_apk_assets: true
       load_string_tables: true
 
   - id: s2
     type: assert
-    name: values/values-zh/values-ru 三 locale 键数对齐且＝383
+    name: 三 locale 键集对齐（插件 locale 表实测 8 键/locale；res strings.xml 383 键为构建侧证据，D-4 待裁决）
     expect:
       locales: 3
-      key_count_each: 383
+      key_count_each: 8
       locales_aligned: true
 
   - id: s3

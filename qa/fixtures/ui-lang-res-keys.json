@@ -1,0 +1,21 @@
+{
+  "schema": "dsh-qa-fixture/1",
+  "id": "ui-lang-res-keys",
+  "spec": "specs/ui/ui-lang-001.yml",
+  "fr": "FR-UI-5",
+  "purpose": "FR-UI-5 res strings.xml 三语键集期望记录（构建侧证据锚）",
+  "measured_by": "build-side audit（t18 基线 307 → 后续新增 76）",
+  "evidence": ["spike/evidence/T18-I18N-FIX", "spike/evidence/T19-AUTO-ENTRY", "spike/evidence/T72-LOCALIZE", "qa/notes/prd-audit/prd-audit-report.md#D-4"],
+  "locales": ["zh", "en", "ru"],
+  "key_count_each": 383,
+  "locales_aligned": true,
+  "machine_checkable_by_host_engine": false,
+  "note": "res 字符串编译进 resources.arsc（APK zip 内无裸 strings.xml，2026-12-31 核 shell.apk 条目），host-engine 驱动 load_string_tables 无 arsc 解析口径——本键集当前不可机器检，保留待 framework-engineer 车道补 res 键数口径后回写 spec expect（D-4 待裁决，PRD 数值 311 亦陈旧）。",
+  "plugin_locale_table_measured": {
+    "source": "APK 内嵌 engine.zip → plugin-android-settings/locale/*.json",
+    "key_count_each": 8,
+    "keys": ["nav", "statusTitle", "appVersion", "engineVersion", "buildMode", "openNative", "openNativeHint", "deepLink"],
+    "machine_checkable_by_host_engine": true,
+    "spec_expect": "specs/ui/ui-lang-001.yml s2 key_count_each=8（t29 R6 修订锚点）"
+  }
+}
