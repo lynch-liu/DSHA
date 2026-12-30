@@ -11,6 +11,8 @@ layer: L1
 surface: engine
 fr:
   - FR-UI-5
+device:
+  - host-engine
 status: active
 owner: spec-writer
 tags:
@@ -20,6 +22,15 @@ tags:
 
 steps:
   - id: s1
+    type: action
+    # t24 补回（D-QA-15 编码损伤恢复）：解包 APK 资产并加载三语字符串表，
+    #   零设备门禁也走 action 步。
+    name: 解包 APK 资产并加载三语字符串表（主机侧 unzip -l + strings.xml 解析）
+    params:
+      unpack_apk_assets: true
+      load_string_tables: true
+
+  - id: s2
     type: assert
     name: values/values-zh/values-ru 三 locale 键数对齐且＝383
     expect:
@@ -27,14 +38,14 @@ steps:
       key_count_each: 383
       locales_aligned: true
 
-  - id: s2
+  - id: s3
     type: assert
     name: zh 非空回落（zh 键为真实译文非 en 拷贝）；ru 零 CJK
     expect:
       zh_not_fallback_to_en: true
       ru_zero_cjk: true
 
-  - id: s3
+  - id: s4
     type: shot
     name: 字符串表审计报告截图（证据非判定）
-    path: shots/ui-lang-001-s3.png
+    path: shots/ui-lang-001-s4.png

@@ -27,6 +27,15 @@ steps:
       timeout_ms: 120000
 
   - id: s2
+    type: action
+    # t26 预检：补引擎 listening 等待步——WebView 加载源是引擎 origin，R1 冷启 85-200s，
+    #   无此步则 s3/s5 的 webview_loaded 断言在引擎未就绪时误判（与 onb-first-001/eng-plugins-001 同口径）。
+    name: 等待引擎 listening（端口从当次 logcat entryUrl 取，§6 轮换口径）
+    params:
+      wait_for: engine_listening
+      timeout_ms: 300000
+
+  - id: s3
     type: assert
     name: 全屏 WebView 挂载且加载完成（§6 像素面：非零高度）
     expect:
@@ -34,21 +43,21 @@ steps:
       webview_width_px_min: 100
       webview_loaded: true
 
-  - id: s3
+  - id: s4
     type: assert
     name: 加载源为当次引擎 origin（端口随当次 entryUrl 轮换，§6）且 console 无错误
     expect:
       webview_url_regex: '^https?://(127\.0\.0\.1|localhost):\d+'
       console_errors: 0
 
-  - id: s4
+  - id: s5
     type: action
     name: 深链唤起会话页（dshdroid:// 由 MainActivity 处理）
     params:
       deep_link: 'dshdroid://session/slice-001'
       timeout_ms: 30000
 
-  - id: s5
+  - id: s6
     type: assert
     name: 会话深链路由到 WebView 且路由片段正确（?dsh=session/<id>）
     expect:
@@ -56,7 +65,7 @@ steps:
       webview_loaded: true
       webview_url_contains: 'dsh=session/slice-001'
 
-  - id: s6
+  - id: s7
     type: shot
     name: 会话页全屏截图（像素面人审取证：截屏非黑；非判定）
-    path: shots/ui-web-001-s6.png
+    path: shots/ui-web-001-s7.png

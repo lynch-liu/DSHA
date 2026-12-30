@@ -9,7 +9,7 @@
 |---|---|---|
 | **D-1**（已裁决=D-QA-6，备案） | FR-ENG-2 预装插件清单脱节：构建清单 8+4 vs PRD §5.2 的 9 | 已在 KANBAN 裁决，随下方构建侧一并处理 |
 | **D-2** | FR-UI-3 设置页分区口径陈旧（PRD 描述高于实现） | 回写 PRD（成本低于补实现） |
-| **D-3** | FR-ENTRY-1 深链 host 覆盖被 PRD 高估（DeepLink.kt 只按 host 解析，`?page=` 不支持——QA 实测冷启热发均落顶层设置页；QA-T21 已按 host 锚定修订 10 个用例 expect，ui-page-002/automgt-001 原误锚 MainActivity 已修正） | 回写 PRD 或补齐实现 |
+| **D-3** | FR-ENTRY-1 深链 host 覆盖被 PRD 高估（DeepLink.kt 只按 host 解析，`?page=` 不支持——QA 实测冷启热发均落顶层设置页；QA-T21 已按 host 锚定修订 10 个用例 expect，ui-page-002/automgt-001 原误锚 MainActivity 已修正）；t26 预检新增：ENTRY-NATIVE s2 `dshdroid://permissions` 实测落 MainActivity（permissions host 未收录进 DeepLink 路由）、s8 doctor 页标题缺失 | 回写 PRD 或补齐实现（DeepLink 路由表补 permissions host + doctor 页标题） |
 | **D-4** | FR-UI-5 三语键数陈旧 | 回写 PRD |
 | **D-5** | FR-ENG-7 工具面部分缺失（dsh-help-me-to-ask 未入 0.4 构建清单；同 D-1 根因） | 随构建侧一并裁决 |
 

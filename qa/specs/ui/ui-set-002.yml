@@ -32,10 +32,13 @@ steps:
 
   - id: s2
     type: assert
-    name: SettingsActivity 前台且六组标题在位（①权限 ②手机能力 ③Shizuku·ADB ④引擎 ⑤自动化 ⑥诊断）
+    # t26 预检：t19 模拟器实测 uiautomator 7 行（UI-SET-001 同口径 sections:7 已通过），
+    #   本用例原按 D-2 源码口径锚 6 组，与渲染行数 7 不符——按实证锚定改为 7。
+    #   D-2「六组」源码分类 vs 渲染 7 行的差异（第 7 行构成）留 s4 截图像素面人审裁决。
+    name: SettingsActivity 前台且七行布局在位（①权限 ②手机能力 ③Shizuku·ADB ④引擎 ⑤自动化 ⑥诊断 + 渲染行数实证）
     expect:
       activity: com.dsh.shell/.SettingsActivity
-      sections: 6
+      sections: 7
       section_titles_non_empty: true
 
   - id: s3

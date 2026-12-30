@@ -29,7 +29,9 @@ steps:
     name: 等待引擎 listening（端口从当次 logcat entryUrl 取，§6 轮换口径）
     params:
       wait_for: engine_listening
-      timeout_ms: 120000
+      timeout_ms: 300000
+    # t26 预检：t19 模拟器 s1 在 120s 击穿（duration 120079ms）——R1 冷启 85-200s，
+    #   模拟器更慢；onb-first-001 同口径已按 300s 修订，此处对齐。
 
   - id: s2
     type: assert
@@ -68,6 +70,9 @@ steps:
       method: POST
       api: pluginInventory/list
       rpc_envelope: client-request
+      timeout_ms: 60000
+    # t26 预检：t19 s4 默认 30s 击穿（engine 未 listening 时 RPC 流挂起）；
+    #   s1 修到 300s 后引擎在位，60s 给足余量。
 
   - id: s5
     type: assert

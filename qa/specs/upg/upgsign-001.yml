@@ -11,6 +11,8 @@ layer: L1
 surface: engine
 fr:
   - FR-UPG-2
+device:
+  - host-engine
 status: active
 owner: spec-writer
 tags:

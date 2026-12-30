@@ -9,6 +9,8 @@ layer: L2
 surface: bridge
 fr:
   - FR-AUTO-5
+device:
+  - host-engine
 status: active
 owner: spec-writer
 tags:

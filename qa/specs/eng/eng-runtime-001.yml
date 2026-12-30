@@ -10,6 +10,8 @@ layer: L1
 surface: engine
 fr:
   - FR-ENG-1
+device:
+  - host-engine
 status: active
 owner: spec-writer
 tags:
@@ -18,19 +20,27 @@ tags:
 
 steps:
   - id: s1
+    type: action
+    # t24 补回（D-QA-15 编码损伤恢复）：解包当次引擎 fixture（闭包装配清单），
+    #   零设备门禁也走 action 步。
+    name: 解包当次引擎 fixture（主机侧读引擎闭包装配清单）
+    params:
+      unpack_engine_fixture: true
+
+  - id: s2
     type: assert
     name: libnode.so 双 ABI（arm64-v8a / armeabi-v7a）在 APK 资产在位
     expect:
       libnode_abis: 2
 
-  - id: s2
+  - id: s3
     type: assert
     name: 引擎闭包 bundle 组合层完整（build.ps1 读 files/dsh-home/profiles/dsh-mobile）
     expect:
       profile_dir: files/dsh-home/profiles/dsh-mobile
       closure_complete: true
 
-  - id: s3
+  - id: s4
     type: shot
     name: 资产清单审计报告截图（证据非判定）
-    path: shots/eng-runtime-001-s3.png
+    path: shots/eng-runtime-001-s4.png

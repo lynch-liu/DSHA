@@ -11,6 +11,8 @@ layer: L1
 surface: engine
 fr:
   - FR-ENG-6
+device:
+  - host-engine
 status: active
 owner: spec-writer
 tags:
@@ -20,20 +22,29 @@ tags:
 
 steps:
   - id: s1
+    type: action
+    # t24 补回（D-QA-15 编码损伤恢复）：load_node_pty 在 glibc_missing 环境下加载，
+    #   复现 ERR_DLOPEN_FAILED 的前置动作步。
+    name: 加载 node-pty（env=glibc_missing，主机侧驱动缺口复现前置）
+    params:
+      load_node_pty: true
+      env: glibc_missing
+
+  - id: s2
     type: assert
     name: node-pty 在 glibc 缺失环境复现 ERR_DLOPEN_FAILED（library libutil.so.1 not found）
     expect:
       dlopen_error_reproduced: true
       error_signature: 'ERR_DLOPEN_FAILED: library "libutil.so.1" not found'
 
-  - id: s2
+  - id: s3
     type: assert
     name: 降级/替代路径生效（terminal 禁用注释口径 cordis.patch.yml:44）
     expect:
       fallback_active: true
       terminal_panel_degraded_not_fatal: true
 
-  - id: s3
+  - id: s4
     type: shot
     name: 降级审计报告截图（证据非判定）
-    path: shots/eng-pty-001-s3.png
+    path: shots/eng-pty-001-s4.png
