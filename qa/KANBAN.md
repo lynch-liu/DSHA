@@ -44,12 +44,12 @@
 | QA-T4 ✅ 闭环切片 spec 编写 | spec-writer | `repo/qa/specs/onb/`、`ui/`、`entry/`、`eng/`（5 FR 真实用例，替换 example 占位） | QA-T1（schema 冻结） | ① 5 个 FR 各 ≥1 条用例，id 对齐矩阵待补条目；② 用例走 schema 校验（audit-matrix --spec）；③ 断言全部结构化可机器检（R3），沿用 §6 口径（像素面/RPC 鉴权/端口轮换） | **已签收**（队长实跑 6/6 schema 通过；onb-first-001 抽查达标：结构化断言+端口 token 从当次 entryUrl 取+R7 标注；交接笔记含 id↔FR 映射与包名证据 com.dsh.shell） |
 | QA-T5 emulator 驱动（L3/L4） | framework-engineer | `repo/qa/engine/src/drivers/emulator.mjs` + registry 注册 | QA-T2（引擎骨架）、QA-T4（spec 就位后联调） | ① adb 连接 emulator-5556（API35）；② L3 仪器用例（权限目录/深链解析）跑通；③ L4 WebView CDP 驱动：深链→设置页→截图非黑+WebView 非零高度（§6 像素面）；④ 产物落 reports/ | 待分配 |
 | QA-T6 真机驱动（L5） | framework-engineer | `repo/qa/engine/src/drivers/real.mjs` + registry 注册 | QA-T5（复用 emulator 驱动基座） | ① OnePlus 7T Pro adb 连接；② 真机跑闭环切片用例集；③ 首启方案（pm clear 范围）**队长先向用户确认**（R7）；④ 产物落 reports/，矩阵 last_run 更新 | 待分配（真机首启需用户确认 R7） |
-| QA-T4b FR-ONB-2 资产用例补写 | spec-writer | `repo/qa/specs/onb/onb-assets-001.yml`（新增文件） | QA-T4（同组延续） | ① FR-ONB-2（内嵌 Node 运行时 + dsh 引擎，壳更新自带新出厂包）≥1 条用例：APK 内嵌 engine.zip + libnode.so 双 ABI 资产在位（L1/engine 主机侧解包校验）；② audit-matrix --spec 通过；③ 交接笔记列 id↔FR 映射供队长登记矩阵 | 待分配 |
+| QA-T4b ✅ FR-ONB-2 资产用例补写 | spec-writer | `repo/qa/specs/onb/onb-assets-001.yml`（新增文件） | QA-T4（同组延续） | ① FR-ONB-2（内嵌 Node 运行时 + dsh 引擎，壳更新自带新出厂包）≥1 条用例：APK 内嵌 engine.zip + libnode.so 双 ABI 资产在位（L1/engine 主机侧解包校验）；② audit-matrix --spec 通过；③ 交接笔记列 id↔FR 映射供队长登记矩阵 | **已签收**（队长核验：ONB-ASSETS-001 schema 通过；D-QA-4 矩阵一次性登记执行完毕，audit-matrix exit=0 零孤儿零失效） |
 
 ## §3 进度记录（按阶段）
 
 - **阶段 0 · 地基**（~2 天）：✅ **完成收口**（21:52）。QA-T1 ✅ schema+审计工具（队长核验签收）；QA-T2 ✅ 执行引擎+报告器（队长实跑四条退出码路径+产物核验签收）；QA-T3 ✅ 矩阵骨架（队长自核）。引擎 CLI `qa run` 可用，退出码契约 0/1/2 冻结。
-- 阶段 1 · 闭环切片（~3 天）：🔄 开工（QA-T4 spec 编写 / QA-T5 emulator 驱动 / QA-T6 真机驱动，真机首启 pm clear 待用户确认 R7）
+- 阶段 1 · 闭环切片（~3 天）：🔄 开工（QA-T4 ✅ / QA-T4b ✅ / QA-T5 emulator 驱动进行中 framework-engineer / QA-T6 真机驱动排队，真机首启 pm clear 待用户确认 R7）
 - 阶段 2 · PRD 完整度审计（~2 天）：未开始
 - 阶段 3 · 按 FR 组铺开（spec-writers×6 并行）：未开始
 - 阶段 4 · 防回归加固（~2 天）：未开始

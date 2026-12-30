@@ -1,0 +1,64 @@
+# onb-assets-001.yml — 闭环切片：FR-ONB-2 APK 内嵌资产在位校验（engine.zip + libnode.so 双 ABI）
+# 口径来源：PRD §5.1 FR-ONB-2（内嵌 Node 运行时 + dsh 引擎，壳更新自带新出厂包）、
+#   android/README.md:30（assets/engine/engine.zip 出厂载荷路径）、D3-EMBED README（lib/<abi>/libnode.so
+#   原生库通道 + 双 ABI arm64-v8a/x86_64 + libc++_shared.so 必须内嵌）、android/ci/README.md（U-3=C
+#   AAB per-abi split stored）、apk-embed-manifest.json（APK 指纹 = apk-embed-<engine.zip sha 前 16>）。
+# 主机侧 L1/engine 解包口径（unzip -l APK 查条目，不落设备）；版本不硬编码：sha 从当次装配清单读。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+id: ONB-ASSETS-001
+title: APK 内嵌 engine.zip 与 libnode.so 双 ABI 资产在位（FR-ONB-2）
+layer: L1
+surface: engine
+fr:
+  - FR-ONB-2
+status: active
+owner: spec-writer
+tags:
+  - slice
+  - apk-assets
+
+steps:
+  - id: s1
+    type: action
+    name: 解包当次 APK 清单（主机侧 unzip -l，查 assets/engine.zip 与 lib/<abi>/libnode.so）
+    params:
+      apk_source: build_apk_artifact
+      list_entries: true
+
+  - id: s2
+    type: assert
+    name: 出厂 engine.zip 在位（assets/engine/engine.zip，尺寸下限 sanity，sha 从当次清单读不硬编码版本）
+    expect:
+      apk_engine_zip_present: true
+      engine_zip_size_min: 1000000
+      engine_zip_sha_recorded: true
+
+  - id: s3
+    type: assert
+    name: libnode.so 双 ABI 在位（arm64-v8a + x86_64，ELF 机器字长可机检）
+    expect:
+      libnode_abi_count: 2
+      libnode_arm64_v8a_present: true
+      libnode_x86_64_present: true
+      libnode_arm64_elf_machine: aarch64
+      libnode_x64_elf_machine: x86-64
+
+  - id: s4
+    type: assert
+    name: libc++_shared.so 随原生库通道内嵌（libnode DT_NEEDED 依赖，R4 硬规范）
+    expect:
+      libcxx_shared_arm64_present: true
+      libcxx_shared_x64_present: true
+
+  - id: s5
+    type: assert
+    name: 壳更新联动（新 APK sha ↔ engine.zip sha 记录联动，取可机检子集：装配清单记录存在且对应）
+    expect:
+      apk_sha_recorded: true
+      engine_zip_sha_in_apk_manifest: true
+      engine_sha_matches_apk_fingerprint: true
+
+  - id: s6
+    type: shot
+    name: APK 资产清单取证（unzip -l 输出摘录；非判定）
+    path: shots/onb-assets-001-s6.png

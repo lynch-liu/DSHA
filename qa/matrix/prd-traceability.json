@@ -2,23 +2,84 @@
   "schema_version": 1,
   "updated": "2026-12-30",
   "specs": {
-    "EX-SET-001": {
-      "fr": ["FR-UI-3"],
-      "title": "示例：设置页可达（schema 校验样例）",
+    "ONB-FIRST-001": {
+      "fr": ["FR-ONB-1"],
+      "title": "首启校验解压内嵌引擎并启动 listening（FR-ONB-1）",
+      "layer": "L5",
+      "surface": "device",
+      "device": ["real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "ONB-ASSETS-001": {
+      "fr": ["FR-ONB-2"],
+      "title": "APK 内嵌 engine.zip + libnode.so 双 ABI 资产在位（FR-ONB-2）",
+      "layer": "L1",
+      "surface": "engine",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "UI-WEB-001": {
+      "fr": ["FR-UI-1"],
+      "title": "WebView 加载官方 Web UI 并完成 mock 登录（FR-UI-1）",
       "layer": "L4",
       "surface": "webview",
       "device": ["emulator", "real"],
-      "status": "draft",
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "UI-SET-001": {
+      "fr": ["FR-UI-3"],
+      "title": "设置页七区可达且逐项可操作（FR-UI-3）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "ENTRY-NATIVE-001": {
+      "fr": ["FR-ENTRY-1"],
+      "title": "深链唤起（native 面：permissions/settings/engine/diagnostics 四落点）",
+      "layer": "L3",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "ENTRY-WEB-001": {
+      "fr": ["FR-ENTRY-1"],
+      "title": "深链唤起（webview 面：session/page/settings 路由 + 未知 host 拦截）",
+      "layer": "L3",
+      "surface": "webview",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "ENG-PLUG-001": {
+      "fr": ["FR-ENG-2"],
+      "title": "9 插件预装载 + profile 状态保留（FR-ENG-2）",
+      "layer": "L3",
+      "surface": "device",
+      "device": ["emulator", "real"],
+      "status": "active",
       "last_run": null,
       "evidence": null
     }
   },
   "frs": {
-    "FR-ONB-1": { "title": "首启解压引擎并启动 listening", "cases": [], "status": "active", "last_run": null },
-    "FR-UI-1": { "title": "WebView 加载官方 Web UI 并完成 mock 登录", "cases": [], "status": "active", "last_run": null },
-    "FR-UI-3": { "title": "设置页七区可达且逐项可操作", "cases": ["EX-SET-001"], "status": "active", "last_run": null },
-    "FR-ENTRY-1": { "title": "深链唤起", "cases": [], "status": "active", "last_run": null },
-    "FR-ENG-2": { "title": "9 插件预装载", "cases": [], "status": "active", "last_run": null }
+    "FR-ONB-1": { "title": "首启解压引擎并启动 listening", "cases": ["ONB-FIRST-001"], "status": "active", "last_run": null },
+    "FR-ONB-2": { "title": "内嵌 Node 运行时 + dsh 引擎，壳更新自带新出厂包", "cases": ["ONB-ASSETS-001"], "status": "active", "last_run": null },
+    "FR-UI-1": { "title": "WebView 加载官方 Web UI 并完成 mock 登录", "cases": ["UI-WEB-001"], "status": "active", "last_run": null },
+    "FR-UI-3": { "title": "设置页七区可达且逐项可操作", "cases": ["UI-SET-001"], "status": "active", "last_run": null },
+    "FR-ENTRY-1": { "title": "深链唤起", "cases": ["ENTRY-NATIVE-001", "ENTRY-WEB-001"], "status": "active", "last_run": null },
+    "FR-ENG-2": { "title": "9 插件预装载", "cases": ["ENG-PLUG-001"], "status": "active", "last_run": null }
   },
   "deferrals": []
 }
