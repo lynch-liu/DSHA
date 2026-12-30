@@ -22,7 +22,12 @@
      config.cmd --url https://github.com/lynch-liu/DSHA --token <registration-token> --name dsha-runner-win --labels self-hosted,windows,adb
      ```
    - **服务模式未装成**：新版 runner（2.339）已移除 `svc.cmd`；`RunnerService.exe install` 挂起无输出、未注册出 Windows 服务（Get-Service/sc query 均无）。**当前以分离进程运行**：`cmd /c run.cmd`（cmd PID 21240 → Runner.Listener PID 28028，06:01 启动，Hidden 窗口），已验证 online。
-4. **仓库 Actions Variables（QA_DEVICE_JOBS / QA_EMULATOR_SERIAL / QA_REAL_SERIAL）**：**未设置**——QA_DEVICE_JOBS=true 会开启设备 job，属 CI 行为变更，需队长/用户裁决（t21 清单第 4 步留待决策）。
+4. **仓库 Actions Variables（QA_DEVICE_JOBS / QA_EMULATOR_SERIAL / QA_REAL_SERIAL）**：**已设置并验证**（2026-12-31 06:05，用户放行设备作业开启后由 test-architect 补设）：
+   - `QA_DEVICE_JOBS = true`
+   - `QA_EMULATOR_SERIAL = emulator-5554`
+   - `QA_REAL_SERIAL = d25353bb`（USB 口径；WiFi 192.168.31.157:38479 为同机第二 transport，CI 默认走 USB）
+   - 创建端点：`POST /repos/lynch-liu/DSHA/actions/variables`，body `{"name":..., "value":...}` → 201 Created ×3；GET 列表回读三个值全部落盘 ✓
+   - **404 根因（队长与我先后踩坑）**：`PUT /repos/{owner}/{repo}/actions/variables/{name}` 是**更新已存在**变量的端点，变量不存在时 GitHub 统一回 404 Not Found（而非 403，不泄露存在性）；**创建新变量必须走 POST 集合端点**（官方文档 "Create a repository variable"：POST .../actions/variables → 201）。旧文档/部分博客把创建写成 PUT，是本坑来源。诊断证据：经典 PAT（ghp_，repo 全权限）+ 公开非 fork 仓库 + Actions enabled=True/allowed=all，PUT 仍 404 → 排除权限/仓库状态因素。
 5. **验收**：见文首（API 200 + online + 标签齐）。
 6. **回滚安全**：Settings → Actions → Runners 移除 dsha-runner-win 即可；runner 目录 `C:\actions-runner` 可整目录删除。
 
@@ -30,5 +35,5 @@
 
 1. **持久性**：当前 runner 是分离进程（本机重启/注销即失活）。建议后续以管理员身份补服务安装（`RunnerService.exe install` + `start`，或配置计划任务），我这次因 install 挂起未装成——需要时我可以再试（可能需管理员会话）。
 2. **runner 位置**：`C:\actions-runner`（含 `_work` 默认工作目录）；zip 临时包已清理。
-3. **设备 Variables**：待裁决后我再补（serial 用 `adb devices` 取）。
+3. ~~设备 Variables~~ 已补（见 §二.4）。
 4. 凭据卫生：PAT 文件权限建议收紧为仅当前用户可读；注册 token 为 1 小时一次性，有效期过后如需重新注册按 §二.3 流程再换。
