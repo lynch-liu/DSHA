@@ -3,7 +3,7 @@
 > 更新时间：2026-12-30 21:40 · 维护人：lead · **测试体系建设唯一事实源**（开发看板 `docs/KANBAN.md` 管功能开发；本板管测试体系建设）
 > v1：**CI 测试体系建设开工**（用户 2026-12-30 批准六阶段计划 + 管理看板 + 维护指南要求）。阶段 0 地基任务卡已拆分（QA-T1 schema / QA-T2 引擎 / QA-T3 矩阵骨架），写域互斥。
 > 设备：d25353bb（**真机** OnePlus 7T Pro / Android 12 / API 31 / arm64）· 模拟器 `emulator-5556`（API35 / x86_64）· CI runner = 本机 self-hosted（方案 B 活树，阶段 5 注册）
-> 体系文档：用例 `repo/qa/specs/`（声明式 YAML）· 矩阵 `repo/qa/matrix/prd-traceability.json`（唯一事实源）· 维护指南 `repo/qa/MAINTENANCE.md`（阶段 5 落仓）· 报告归档 `repo/qa/reports/`
+> 体系文档：用例 `repo/qa/specs/`（声明式 YAML）· 矩阵 `repo/qa/matrix/prd-traceability.json`（唯一事实源）· 维护指南 `repo/qa/MAINTENANCE.md`（已落仓，D-QA-5）· 报告归档 `repo/qa/reports/`
 
 ## §0 阅读协议（所有代理开工第一动作，缺一不可）
 
@@ -61,6 +61,7 @@
 - **D-QA-2**（2026-12-30，用户要求）：建专用管理看板 `repo/qa/KANBAN.md`，所有代理开工必读；规章 R1–R12。
 - **D-QA-3**（2026-12-30，用户要求）：测试体系维护迭代标准工作指南 `repo/qa/MAINTENANCE.md`（M1–M7 场景路由 + 用例生命周期 + 职责矩阵 + 评审节奏 + 版本管理），阶段 5 落仓并经一次真实 M1 场景演练验证。
 - **D-QA-4**（2026-12-30，队长）：QA-T4 签收口径——① 矩阵登记待 QA-T4b（FR-ONB-2 资产用例）完成后一次性登记，登记后 audit-matrix 转绿（orphan_fr=0）；② EX-SET-001 矩阵条目删除（真实用例 UI-SET-001 替代），example 文件保留作 schema 冒烟样例；已知瑕疵：example-001.yml 的 `com.dsh.app` 包名与真机 `com.dsh.shell` 不符（schema 样例不落设备，不阻塞，标记备查）；③ engine/diagnostics 深链落点按「MainActivity 前台+页面可见」断言，实测不同按 R6 如实 FAIL（可能为真实发现）。
+- **D-QA-5**（2026-12-30，队长）：MAINTENANCE.md 提前落仓（用户维护指南要求，不等阶段 5）——M1–M7 场景路由 + 用例生命周期 + 防回归门禁 + 职责矩阵 + 评审节奏 + 版本管理；阶段 1 验收时用一次真实 M1 场景演练验证指南可用性。
 
 ## §5 变更流程
 
