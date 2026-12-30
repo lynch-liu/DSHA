@@ -124,7 +124,8 @@
 - **注册**：`config.cmd` 交互式打标签 `self-hosted,Windows,X64,adb`（内置标签大写）；runner 装 `C:\actions-runner`，分离进程 `cmd /c run.cmd` 运行（新版无 svc.cmd，服务模式未装）。
 - **放行设备作业**：仓库变量 `QA_DEVICE_JOBS=true` + `QA_EMULATOR_SERIAL=emulator-5554` + `QA_REAL_SERIAL=<usb-serial>`（创建走 POST 集合端点）。
 - **触发**：push 自动跑 gate；手动 `POST /repos/{owner}/{repo}/actions/workflows/ci.yml/dispatches {"ref":"main"}`（PAT header）。
-- **观察**：`GET /actions/runs/{id}/jobs` 看派发；runner 日志 `C:\actions-runner\_diag\Runner_*.log`（"Listening for Jobs" 后无新行=未派发，查标签大小写）。
+- **观察**：`GET /actions/runs/{id}/jobs` 看派发；runner 日志 `C:\actions-runner\_diag\Runner_*.log`（"Listening for Jobs" 后无新行=未派发，先查标签大小写，再查 GitHub 状态页事故）。
+- **GitHub 侧事故**：作业全员 queued（含托管作业）时查 `https://www.githubstatus.com/api/v2/incidents/unresolved.json`——Actions degraded_performance 时本侧无解，等事故解除（实测 2026-12-31 事故 7tc25rmr251l「Run start delays for Actions runners」即此情形）。
 - **首跑口径**：gate 作业=audit-matrix（全量动态发现）+ mock 回归 + host-engine L1；设备作业=emulator/real 集；host-engine L1 在构建修复前如实红（D-QA-10），不放宽。
 
 ---
