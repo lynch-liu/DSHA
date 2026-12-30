@@ -100,8 +100,8 @@ docs/PRD-*.md  ──拆解──▶  FR-xxx（功能需求条目）
 - gate① spec 完整性：动态发现 `qa/specs/**` + schema 校验（目录分组后按文件名匹配，勿用整路径）。
 - gate② mock 全量词面：当前仅 example-001 可跑；词面修补（mock-gap-report.md W-1..W-5：包名、权限面、设备键来源）完成后 B 类用例纳入绿集。
 - gate③ 追溯矩阵：orphan_fr / orphan_case / broken_ref 零容忍。
-- 设备作业：`workflow_dispatch` + vars（QA_DEVICE_JOBS / QA_EMULATOR_SERIAL / QA_REAL_SERIAL）门控；runner 注册六步清单见 `notes/t18-ci-runner-and-mock-gap-handoff.md`（需用户 PAT + 网络）。
-- 日常本地跑：`node qa/engine/cli.mjs run <spec> --device <mock|host-engine|emulator|real> --serial <serial>`。
+- 设备作业：`workflow_dispatch` + vars（QA_DEVICE_JOBS / QA_EMULATOR_SERIAL / QA_REAL_SERIAL）门控；runner 已注册（github.com/lynch-liu/DSHA，`C:\actions-runner`，标签 self-hosted/windows/x64/adb；2026-12-31 t30 在线验收）。**仓库变量创建坑**：`PUT .../actions/variables/{name}` 是更新端点（变量不存在回 404），**创建必须 POST 集合端点** `POST .../actions/variables`（body name+value → 201）；runner 服务安装新版无 svc.cmd，分离进程 `run.cmd` 运行即可（重启失活，需持久化时 `RunnerService.exe install`）。
+- 日常本地跑：`node qa/engine/src/cli.mjs run <spec> --device <mock|host-engine|emulator|real> --serial <serial>`。
 
 ---
 
