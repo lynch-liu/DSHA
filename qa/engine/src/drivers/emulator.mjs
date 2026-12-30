@@ -491,10 +491,11 @@ export function createEmulatorDriver({ serial } = {}) {
     const { out, err } = adb(['-s', serialValue, 'shell', 'dumpsys', section], { timeoutMs: 90000 })
     return { out: out || '', err: err || '' }
   }
-  // logcat 增量标记（引擎/崩溃留痕）
+  // logcat 增量标记（引擎/崩溃留痕）；pattern 兼容字符串（t28：autonotify s4 传 'dsh' 字符串致 pattern.test 崩溃）
   function logcatGrep(pattern, { lines = 4000 } = {}) {
+    const re = typeof pattern === 'string' ? new RegExp(pattern) : pattern
     const { out } = adb(['-s', serialValue, 'logcat', '-d', '-t', String(lines)])
-    const hits = out.split('\n').filter((l) => pattern.test(l))
+    const hits = out.split('\n').filter((l) => re.test(l))
     return { hits, sample: hits.slice(0, 3) }
   }
 
