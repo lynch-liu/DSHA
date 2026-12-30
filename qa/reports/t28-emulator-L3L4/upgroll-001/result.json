@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-035359-j3mu7a",
+  "generated_at": "2026-12-30T19:54:00.142Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\upg\\upgroll-001.yml",
+      "id": "UPGROLL-001",
+      "title": "探针失败自动回滚旧版可用且失败日志入口在位（FR-UPG-3）",
+      "layer": "L1",
+      "surface": "engine",
+      "fr": [
+        "FR-UPG-3"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "注入探针失败（新版本 engine/<sha16> 就位后探针超时）",
+          "status": "passed",
+          "duration_ms": 69,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "自动回滚：current 指回旧 sha16、新目录删除、旧版可用",
+          "status": "failed",
+          "duration_ms": 371,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "rolled_back",
+              "expect": true,
+              "actual": "engine 目录历史 sha16 目录 0 个",
+              "ok": false,
+              "detail": "run-as ls profile files → "
+            },
+            {
+              "key": "current_points_old_sha16",
+              "expect": true,
+              "actual": "engine 目录历史 sha16 目录 0 个",
+              "ok": false,
+              "detail": "run-as ls profile files → "
+            },
+            {
+              "key": "new_dir_removed",
+              "expect": true,
+              "actual": "engine 目录历史 sha16 目录 0 个",
+              "ok": false,
+              "detail": "run-as ls profile files → "
+            },
+            {
+              "key": "old_version_usable",
+              "expect": true,
+              "actual": "engine 目录历史 sha16 目录 0 个",
+              "ok": false,
+              "detail": "run-as ls profile files → "
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "rolled_back": true,
+            "current_points_old_sha16": true,
+            "new_dir_removed": true,
+            "old_version_usable": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "失败日志入口在位（engine-update journal 记失败操作）",
+          "status": "failed",
+          "duration_ms": 123,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "failure_log_entry_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "run-as cat upgrade-journal.jsonl 失败（构建侧日志口径缺失）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "failure_log_entry_present": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "回滚状态机报告截图（证据非判定）",
+          "status": "passed",
+          "duration_ms": 282,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\upgroll-001\\shots\\upgroll-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\upgroll-001\\shots\\upgroll-001-s4.png",
+            "bytes": 15580
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 4,
+    "steps_passed": 2,
+    "steps_failed": 2,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 847
+  }
+}

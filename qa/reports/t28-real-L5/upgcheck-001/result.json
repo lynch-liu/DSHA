@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-033818-pwpmxv",
+  "generated_at": "2026-12-30T19:39:19.372Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "real",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\upg\\upgcheck-001.yml",
+      "id": "UPGCHECK-001",
+      "title": "引擎升级全链：检查→下载→验签→暂存→重启→提交（FR-UPG-1）",
+      "layer": "L5",
+      "surface": "device",
+      "fr": [
+        "FR-UPG-1"
+      ],
+      "device": [
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "深链唤起引擎管理页（host=engine）",
+          "status": "failed",
+          "duration_ms": 30010,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": "步骤超时（30s）",
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "当前状态卡与当前版本标签在位",
+          "status": "failed",
+          "duration_ms": 30136,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": "步骤超时（30s）",
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.shell/.MainActivity",
+            "engine_management_page_visible": true,
+            "status_card_present": true,
+            "current_version_label_present": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "action",
+          "name": "检查更新（stable 通道，双确认口径）",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "更新状态机落终态（up_to_date 或 available→…→committed，只升不降）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "state_in",
+              "expect": [
+                "up_to_date",
+                "available",
+                "downloading",
+                "verifying",
+                "staged",
+                "committed"
+              ],
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "monotonic_upgrade_only",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "state_in": [
+              "up_to_date",
+              "available",
+              "downloading",
+              "verifying",
+              "staged",
+              "committed"
+            ],
+            "monotonic_upgrade_only": true
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shot",
+          "name": "引擎管理页/升级结果截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 570,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-real-L5\\upgcheck-001\\shots\\upgcheck-001-s5.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-real-L5\\upgcheck-001\\shots\\upgcheck-001-s5.png",
+            "bytes": 292084
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 5,
+    "steps_passed": 2,
+    "steps_failed": 3,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 60717
+  }
+}

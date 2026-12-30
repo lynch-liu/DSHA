@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-035157-qyhxwf",
+  "generated_at": "2026-12-30T19:51:58.111Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 0,
+  "verdict": "passed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\upg\\upgindep-001.yml",
+      "id": "UPGINDEP-001",
+      "title": "APK 与引擎更新独立且 minShellVersionCode 不兼容阻断（FR-UPG-7）",
+      "layer": "L1",
+      "surface": "engine",
+      "fr": [
+        "FR-UPG-7"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "加载 minShellVersionCode 不兼容的 engine-latest.json fixture",
+          "status": "passed",
+          "duration_ms": 1,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "校验顺序阻断且不静默降级",
+          "status": "passed",
+          "duration_ms": 194,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "blocked",
+              "expect": true,
+              "actual": "升级状态机面：run-as ls engine root 有当前目录",
+              "ok": true,
+              "detail": "run-as ls engine root → bin,checks,files,native,node-runner.sh,node_modules,package.json,prebuilts,repo,runtime"
+            },
+            {
+              "key": "block_reason",
+              "expect": "min_shell_version_code",
+              "actual": "升级状态机面：run-as ls engine root 有当前目录",
+              "ok": true,
+              "detail": "run-as ls engine root → bin,checks,files,native,node-runner.sh,node_modules,package.json,prebuilts,repo,runtime"
+            },
+            {
+              "key": "no_silent_downgrade",
+              "expect": true,
+              "actual": "升级状态机面：run-as ls engine root 有当前目录",
+              "ok": true,
+              "detail": "run-as ls engine root → bin,checks,files,native,node-runner.sh,node_modules,package.json,prebuilts,repo,runtime"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "blocked": true,
+            "block_reason": "min_shell_version_code",
+            "no_silent_downgrade": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "APK 更新与引擎更新互不影响（双通道独立）",
+          "status": "passed",
+          "duration_ms": 124,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "apk_update_independent",
+              "expect": true,
+              "actual": "升级状态机面：run-as ls engine root 有当前目录",
+              "ok": true,
+              "detail": "run-as ls engine root → bin,checks,files,native,node-runner.sh,node_modules,package.json,prebuilts,repo,runtime"
+            },
+            {
+              "key": "engine_update_independent",
+              "expect": true,
+              "actual": "升级状态机面：run-as ls engine root 有当前目录",
+              "ok": true,
+              "detail": "run-as ls engine root → bin,checks,files,native,node-runner.sh,node_modules,package.json,prebuilts,repo,runtime"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "apk_update_independent": true,
+            "engine_update_independent": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "阻断报告截图（证据非判定）",
+          "status": "passed",
+          "duration_ms": 282,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\upgindep-001\\shots\\upgindep-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\upgindep-001\\shots\\upgindep-001-s4.png",
+            "bytes": 15580
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 1,
+    "cases_failed": 0,
+    "steps_total": 4,
+    "steps_passed": 4,
+    "steps_failed": 0,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 603
+  }
+}

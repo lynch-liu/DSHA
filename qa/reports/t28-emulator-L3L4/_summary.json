@@ -1,0 +1,443 @@
+[
+  {
+    "id": "autoalarm-001",
+    "exit": 0,
+    "ms": 861,
+    "failed": 0,
+    "steps": 4,
+    "complete": true,
+    "tail": "退出码 0（全绿） | "
+  },
+  {
+    "id": "automgt-001",
+    "exit": 0,
+    "ms": 13418,
+    "failed": 0,
+    "steps": 5,
+    "complete": true,
+    "tail": "退出码 0（全绿） | "
+  },
+  {
+    "id": "autonative-001",
+    "exit": 0,
+    "ms": 10765,
+    "failed": 0,
+    "steps": 5,
+    "complete": true,
+    "tail": "退出码 0（全绿） | "
+  },
+  {
+    "id": "autonotify-001",
+    "exit": 1,
+    "ms": 8754,
+    "failed": 1,
+    "steps": 5,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "capaccess-001",
+    "exit": 0,
+    "ms": 6586,
+    "failed": 0,
+    "steps": 3,
+    "complete": true,
+    "tail": "退出码 0（全绿） | "
+  },
+  {
+    "id": "capbg-001",
+    "exit": 1,
+    "ms": 3086,
+    "failed": 1,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "capcard-001",
+    "exit": 1,
+    "ms": 6137,
+    "failed": 2,
+    "steps": 5,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "capvia-001",
+    "exit": 1,
+    "ms": 2658,
+    "failed": 1,
+    "steps": 3,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "capworkdir-001",
+    "exit": 1,
+    "ms": 5682,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "compatalias-001",
+    "exit": 1,
+    "ms": 2739,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "compatguard-001",
+    "exit": 1,
+    "ms": 14596,
+    "failed": 1,
+    "steps": 5,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "compatscan-001",
+    "exit": 1,
+    "ms": 8380,
+    "failed": 2,
+    "steps": 5,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "diagdoctor-001",
+    "exit": 1,
+    "ms": 5562,
+    "failed": 1,
+    "steps": 3,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "diaglog-001",
+    "exit": 1,
+    "ms": 740,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "diagmgmt-001",
+    "exit": 1,
+    "ms": 6153,
+    "failed": 1,
+    "steps": 3,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "eng-market-001",
+    "exit": 1,
+    "ms": 855,
+    "failed": 2,
+    "steps": 5,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "eng-plug-002",
+    "exit": 1,
+    "ms": 759,
+    "failed": 1,
+    "steps": 5,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "eng-plugins-001",
+    "exit": 1,
+    "ms": 363074,
+    "failed": 4,
+    "steps": 6,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "eng-skin-001",
+    "exit": 0,
+    "ms": 5884,
+    "failed": 0,
+    "steps": 3,
+    "complete": true,
+    "tail": "退出码 0（全绿） | "
+  },
+  {
+    "id": "eng-tools-001",
+    "exit": 1,
+    "ms": 642,
+    "failed": 1,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "entry-ball-001",
+    "exit": 1,
+    "ms": 641,
+    "failed": 2,
+    "steps": 5,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "entry-deep-002",
+    "exit": 1,
+    "ms": 3028,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "entry-native-001",
+    "exit": 1,
+    "ms": 19972,
+    "failed": 3,
+    "steps": 9,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "entry-notify-001",
+    "exit": 1,
+    "ms": 15285,
+    "failed": 1,
+    "steps": 5,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "entry-shortcut-001",
+    "exit": 1,
+    "ms": 5240,
+    "failed": 1,
+    "steps": 5,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "entry-web-001",
+    "exit": 1,
+    "ms": 19135,
+    "failed": 2,
+    "steps": 7,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "entry-widget-001",
+    "exit": 1,
+    "ms": 5511,
+    "failed": 2,
+    "steps": 5,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "example-001",
+    "exit": 1,
+    "ms": 5747,
+    "failed": 1,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "onb-assets-001",
+    "exit": 1,
+    "ms": 858,
+    "failed": 4,
+    "steps": 6,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "perm-zone-001",
+    "exit": 1,
+    "ms": 11657,
+    "failed": 2,
+    "steps": 5,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "permautostart-001",
+    "exit": 1,
+    "ms": 8907,
+    "failed": 2,
+    "steps": 5,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "permcopy-001",
+    "exit": 1,
+    "ms": 5732,
+    "failed": 1,
+    "steps": 3,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "permdeep-001",
+    "exit": 1,
+    "ms": 5979,
+    "failed": 1,
+    "steps": 3,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "permdev-001",
+    "exit": 1,
+    "ms": 5681,
+    "failed": 1,
+    "steps": 3,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "shk-card-001",
+    "exit": 1,
+    "ms": 5560,
+    "failed": 1,
+    "steps": 3,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "shk-guide-001",
+    "exit": 1,
+    "ms": 5543,
+    "failed": 1,
+    "steps": 3,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "shkinstall-001",
+    "exit": 1,
+    "ms": 5378,
+    "failed": 2,
+    "steps": 5,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "ui-access-001",
+    "exit": 1,
+    "ms": 2798,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "ui-brand-001",
+    "exit": 1,
+    "ms": 10520,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "ui-inject-001",
+    "exit": 1,
+    "ms": 6760,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "ui-page-002",
+    "exit": 1,
+    "ms": 10672,
+    "failed": 2,
+    "steps": 5,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "ui-set-002",
+    "exit": 1,
+    "ms": 6633,
+    "failed": 1,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "ui-settings-001",
+    "exit": 1,
+    "ms": 5929,
+    "failed": 1,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "ui-web-001",
+    "exit": 1,
+    "ms": 315259,
+    "failed": 4,
+    "steps": 7,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "upgadv-001",
+    "exit": 1,
+    "ms": 5716,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "upgcache-001",
+    "exit": 0,
+    "ms": 677,
+    "failed": 0,
+    "steps": 4,
+    "complete": true,
+    "tail": "退出码 0（全绿） | "
+  },
+  {
+    "id": "upgindep-001",
+    "exit": 0,
+    "ms": 670,
+    "failed": 0,
+    "steps": 4,
+    "complete": true,
+    "tail": "退出码 0（全绿） | "
+  },
+  {
+    "id": "upgjournal-001",
+    "exit": 1,
+    "ms": 121109,
+    "failed": 3,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  },
+  {
+    "id": "upgroll-001",
+    "exit": 1,
+    "ms": 921,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": " || "
+  }
+]

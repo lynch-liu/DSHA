@@ -1,0 +1,51 @@
+[
+  {
+    "id": "autoagent-001",
+    "exit": 0,
+    "ms": 681,
+    "failed": 0,
+    "steps": 4
+  },
+  {
+    "id": "autocharge-001",
+    "exit": 0,
+    "ms": 586,
+    "failed": 0,
+    "steps": 4
+  },
+  {
+    "id": "onb-first-001",
+    "exit": 1,
+    "ms": 9594,
+    "failed": 4,
+    "steps": 5
+  },
+  {
+    "id": "shkadb-001",
+    "exit": 0,
+    "ms": 564,
+    "failed": 0,
+    "steps": 6
+  },
+  {
+    "id": "ui-ru-001",
+    "exit": 1,
+    "ms": 11708,
+    "failed": 2,
+    "steps": 4
+  },
+  {
+    "id": "upgcheck-001",
+    "exit": 1,
+    "ms": 60787,
+    "failed": 3,
+    "steps": 5
+  },
+  {
+    "id": "upgcompat-001",
+    "exit": 0,
+    "ms": 1706,
+    "failed": 0,
+    "steps": 4
+  }
+]

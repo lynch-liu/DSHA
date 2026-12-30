@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-033638-s9dgdb",
+  "generated_at": "2026-12-30T19:36:44.801Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\cap\\capcard-001.yml",
+      "id": "CAPCARD-001",
+      "title": "permission_missing 授权卡出现与授权后自动继续（FR-CAP-3）",
+      "layer": "L4",
+      "surface": "native",
+      "fr": [
+        "FR-CAP-3"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "触发 permission_missing 调用（缺权限工具）",
+          "status": "passed",
+          "duration_ms": 5407,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "原生授权卡出现且 requestedId 命中",
+          "status": "failed",
+          "duration_ms": 183,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "activity",
+              "expect": "com.dsh.shell/.MainActivity",
+              "actual": "com.dsh.shell/.MainActivity",
+              "ok": true,
+              "detail": "前台 activity 实测 com.dsh.shell/.MainActivity"
+            },
+            {
+              "key": "grant_card_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面文本命中关键词（授权卡）=false"
+            },
+            {
+              "key": "requested_id_matched",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面关键词（requested_id_matched）命中=false"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.shell/.MainActivity",
+            "grant_card_present": true,
+            "requested_id_matched": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "action",
+          "name": "系统授权返回",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "原调用自动继续；永久拒绝路径引导系统设置",
+          "status": "failed",
+          "duration_ms": 173,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "original_call_resumed",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面关键词（original_call_resumed）命中=false"
+            },
+            {
+              "key": "permanent_deny_guides_system_settings",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面文本全命中 2 组关键词=false"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "original_call_resumed": true,
+            "permanent_deny_guides_system_settings": true
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shot",
+          "name": "授权卡截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 305,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\capcard-001\\shots\\capcard-001-s5.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\capcard-001\\shots\\capcard-001-s5.png",
+            "bytes": 15580
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 5,
+    "steps_passed": 3,
+    "steps_failed": 2,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 6068
+  }
+}

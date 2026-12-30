@@ -1,0 +1,243 @@
+== autonotify-001 (1/5)
+s4:ACTION pattern.test is not a function
+
+== capbg-001 (1/4)
+s3:mute_ledger_present 页面文本命中关键词（静音台账）=false
+
+== capcard-001 (2/5)
+s2:grant_card_present 页面文本命中关键词（授权卡）=false
+s2:requested_id_matched 页面关键词（requested_id_matched）命中=false
+s4:original_call_resumed 页面关键词（original_call_resumed）命中=false
+s4:permanent_deny_guides_system_settings 页面文本全命中 2 组关键词=false
+
+== capvia-001 (1/3)
+s2:via_in via 标注命中：无（页面文本实测）
+s2:shizuku_only_capabilities_listed Shizuku-only 能力清单命中 0/2：无
+
+== capworkdir-001 (2/4)
+s2:home_branch_present 页面文本命中关键词（首页分支）=false
+s2:external_storage_branch_present 页面文本命中关键词（存储分支）=false
+s3:uri_to_path_resolved 页面关键词（uri_to_path_resolved）命中=false
+s3:pre_prompt_validation 页面关键词（pre_prompt_validation）命中=false
+
+== compatalias-001 (2/4)
+s2:content_type_woff2 CDP Network 捕获 0 条响应；无 woff 响应捕获
+s2:compat_header CDP Network 捕获 0 条响应；X-Client-Via=(未捕获)；woff 响应 0 条
+s2:cache_control_no_store CDP Network 捕获 0 条响应；no-store 响应 0 条
+s2:client_via CDP Network 捕获 0 条响应；client-via 头响应 0 条
+s3:fonts_loaded document.fonts 测量失败（CDP 不可用）
+s3:bitmaps_ok 位图清单 CDP 集成留痕（模拟器侧不重复测量）
+
+== compatguard-001 (1/5)
+s2:alias_not_takeover 页面以原始服务呈现（关键词命中=false；别名接管面由 dump 关键词判定）
+s2:original_served 页面以原始服务呈现（关键词命中=false；别名接管面由 dump 关键词判定）
+
+== compatscan-001 (2/5)
+s2:engine_management_page_visible 页面含目标区标题=false
+s2:missing_assets_export_listed 页面文本关键词（missing_assets_export_listed）命中=false
+s2:bare_root_refs_count 页面文本裸根相对引用（../）实测 0（expect=8）
+s4:rescan_refreshed 页面文本关键词（rescan_refreshed）命中=false
+
+== diagdoctor-001 (1/3)
+s2:doctor_entry_present 页面文本命中关键词（诊断入口）=false
+s2:doctor_title_present 页面文本命中关键词（诊断标题）=false
+
+== diaglog-001 (2/4)
+s2:exit_info_txt_present run-as ls files/engine-811013fbaa84ad08/files/dsh-home/
+s2:tombstone_present run-as ls files/engine-811013fbaa84ad08/files/dsh-home/
+s3:stdout_log_appended run-as ls files/engine-811013fbaa84ad08/files/dsh-home/
+
+== diagmgmt-001 (1/3)
+s2:engine_management_page_visible 页面含目标区标题=false
+s2:status_card_present 页面文本命中关键词（状态卡）=false
+s2:check_update_entry_present 页面文本命中关键词（检查更新入口）=false
+s2:advanced_area_present 页面文本命中关键词（高级区）=false
+s2:rollback_entry_present 页面文本命中关键词（回滚入口）=false
+
+== eng-market-001 (2/5)
+s2:plugin_count_before profile node_modules 实测 7 个 manifest 插件（明细 billion-cont
+s2:plugin_count_after profile node_modules 实测 7 个 manifest 插件（明细 billion-cont
+s2:hot_load run-as ls engine home → cordis.patch.yml
+cordis.yml
+n
+s2:pnpm_writes_profile run-as ls engine home → cordis.patch.yml
+cordis.yml
+n
+s4:plugin_count_after_uninstall profile node_modules 实测 7 个 manifest 插件（明细 billion-cont
+s4:no_residue run-as ls engine home → cordis.patch.yml
+cordis.yml
+n
+
+== eng-plug-002 (1/5)
+s2:npm_plugins_loaded profile node_modules 实测 7 个 manifest 插件（明细 billion-cont
+s2:android_builtin_plugins profile node_modules 实测 7 个 manifest 插件（明细 billion-cont
+s2:dshmarket_version cordis.patch.yml 版本口径命中=false
+
+== eng-plugins-001 (4/6)
+s1:ACTION 步骤超时（300s）
+s2:plugin_count profile node_modules 实测 7 个 manifest 插件（明细 billion-cont
+s2:plugin_dsh_agent_teams_present node_modules/dsh-agent-teams=false
+s2:plugin_dsh_session_archive_delete_present node_modules/dsh-session-archive-delete=false
+s2:plugin_dsh_help_me_to_ask_present node_modules/dsh-help-me-to-ask=false
+s4:ACTION 步骤超时（60s）
+s5:cookie_set entryUrl GET set-cookie=(空)
+s5:rpc_status POST /api/(未走 RPC 流) → HTTP null
+
+== eng-tools-001 (1/4)
+s1:acp_endpoint cordis.yml（engine root）acp/endpoint 口径命中=false
+
+== entry-ball-001 (2/5)
+s2:ball_size_dp dumpsys window 悬浮态=false（球交互语义由构建侧留痕，模拟器侧如实测量窗口面）
+s2:auto_hide_on_foreground dumpsys window 悬浮态=false（球交互语义由构建侧留痕，模拟器侧如实测量窗口面）
+s4:tap_removes dumpsys window 悬浮态=false（球交互语义由构建侧留痕，模拟器侧如实测量窗口面）
+s4:long_press_drags dumpsys window 悬浮态=false（球交互语义由构建侧留痕，模拟器侧如实测量窗口面）
+s4:send_screen_works dumpsys window 悬浮态=false（球交互语义由构建侧留痕，模拟器侧如实测量窗口面）
+
+== entry-deep-002 (2/4)
+s2:hosts_resolved /etc/hosts 实测解析 2 行
+s3:engine_page_via_extra 页面关键词（engine_page_via_extra）命中=false
+s3:doctor_page_via_extra 页面关键词（doctor_page_via_extra）命中=false
+
+== entry-native-001 (3/9)
+s2:activity 前台 activity 实测 com.dsh.shell/.MainActivity
+s6:engine_management_page_visible 页面含目标区标题=false
+s8:reliability_doctor_page_visible 页面含目标区标题=false
+
+== entry-notify-001 (1/5)
+s4:view_reached_per_type 页面关键词（view_reached_per_type）命中=false
+s4:routing_correct 页面关键词（routing_correct）命中=false
+
+== entry-shortcut-001 (1/5)
+s4:side_key_binding_status 页面文本侧键绑定口径命中=false
+
+== entry-web-001 (2/7)
+s2:webview_loaded CDP 不可用：CDP 未发现 WebView 页面目标（WebContentsDebuggingEnable
+s2:webview_url_contains url=(空)
+s4:webview_loaded CDP eval 失败：Cannot read properties of null (reading 'wr
+s4:settings_android_section_present 页面文本命中关键词（Android 设备区）=false
+
+== entry-widget-001 (2/5)
+s2:tile_size 页面关键词（tile_size）命中=false
+s2:status_text_refreshed 页面关键词（status_text_refreshed）命中=false
+s4:share_targets_registered 页面关键词（share_targets_registered）命中=false
+s4:share_routed 页面关键词（share_routed）命中=false
+
+== example-001 (1/4)
+s3:webview_height_px_min 实测 0px vs 100
+
+== onb-assets-001 (4/6)
+s2:apk_engine_zip_present APK 指纹/内嵌 engine.zip 面属主机侧口径（模拟器 run-as 无 engine.zip 文件
+s2:engine_zip_size_min APK 指纹/内嵌 engine.zip 面属主机侧口径（模拟器 run-as 无 engine.zip 文件
+s2:engine_zip_sha_recorded APK 指纹/内嵌 engine.zip 面属主机侧口径（模拟器 run-as 无 engine.zip 文件
+s3:libnode_abi_count 双 ABI libnode.so 实测 0/2
+s3:libnode_arm64_v8a_present run-as ls native/arm64-v8a → hello-addon.node
+s3:libnode_x86_64_present run-as ls native/x86_64 → 
+s3:libnode_arm64_elf_machine native/arm64-v8a libnode.so=false
+s3:libnode_x64_elf_machine native/x86_64 libnode.so=false
+s4:libcxx_shared_arm64_present run-as ls native/arm64-v8a → hello-addon.node
+s4:libcxx_shared_x64_present run-as ls native/x86_64 → 
+s5:apk_sha_recorded APK 指纹/内嵌 engine.zip 面属主机侧口径（模拟器 run-as 无 engine.zip 文件
+s5:engine_zip_sha_in_apk_manifest APK 指纹/内嵌 engine.zip 面属主机侧口径（模拟器 run-as 无 engine.zip 文件
+s5:engine_sha_matches_apk_fingerprint APK 指纹/内嵌 engine.zip 面属主机侧口径（模拟器 run-as 无 engine.zip 文件
+
+== perm-zone-001 (2/5)
+s2:permission_item_count 页面文本节点实测 6
+s2:item_status_non_empty 页面关键词（item_status_non_empty）命中=false
+s4:system_permission_page_reached 页面关键词（system_permission_page_reached）命中=false
+s4:return_context_preserved 页面关键词（return_context_preserved）命中=false
+
+== permautostart-001 (2/5)
+s2:autostart_switch_present 页面文本命中关键词（自启动开关）=false
+s2:autostart_default_off 页面关键词（autostart_default_off）命中=false
+s4:switch_state 页面关键词（switch_state）命中=false
+s4:boot_receiver_enabled dumpsys package 命中=false
+
+== permcopy-001 (1/3)
+s2:trilingual_copy_present 页面文本命中关键词（三语文案）=false
+s2:locales 页面关键词（locales）命中=false
+s2:purpose_copy_non_empty 页面关键词（purpose_copy_non_empty）命中=false
+
+== permdeep-001 (1/3)
+s2:deep_link_resolved 页面关键词（deep_link_resolved）命中=false
+s2:requested_id_matched 页面关键词（requested_id_matched）命中=false
+
+== permdev-001 (1/3)
+s2:permission_item_count 页面文本节点实测 6
+
+== shk-card-001 (1/3)
+s2:shizuku_not_ready_card_present 页面文本命中关键词（Shizuku 未就绪卡）=false
+s2:shell_channel 页面关键词（shell_channel）命中=false
+
+== shk-guide-001 (1/3)
+s2:shizuku_zone_visible 页面文本命中关键词（Shizuku 区）=false
+s2:entry_count 页面文本节点实测 6
+
+== shkinstall-001 (2/5)
+s2:shizuku_apk_embedded run-as ls files/shizuku.apk → (空)（hash/signature 校验语义由构
+s2:hash_verified run-as ls files/shizuku.apk → (空)（hash/signature 校验语义由构
+s2:signature_verified run-as ls files/shizuku.apk → (空)（hash/signature 校验语义由构
+s4:install_completed run-as ls files/shizuku.apk → (空)（hash/signature 校验语义由构
+s4:version_current run-as ls files/shizuku.apk → (空)（hash/signature 校验语义由构
+
+== ui-access-001 (2/4)
+s2:switch_announcements_present manifest/品牌面实测命中=false（像素面人审由 shot 覆盖）
+s2:content_description_matches_label manifest/品牌面实测命中=false（像素面人审由 shot 覆盖）
+s3:touch_target_min_dp manifest/品牌面实测命中=false（像素面人审由 shot 覆盖）
+s3:icon_audit_status icon_audit_status：待 U5/证据面人审（模拟器侧不裁定）
+
+== ui-brand-001 (2/4)
+s2:splash_scale aapt2 badging 启动屏/黑底命中=false
+s2:black_background_fullscreen aapt2 badging 启动屏/黑底命中=false
+s2:user_approved_status user_approved_status：像素面人审（模拟器侧不裁定，shot 步取证）
+s3:foreground_logo_centered foreground_logo_centered：像素面人审（模拟器侧不裁定，shot 步取证）
+
+== ui-inject-001 (2/4)
+s2:order cordis.patch.yml 含「90」=false
+s2:status_line_read_only 页面文本命中关键词（只读状态行）=false
+s2:jump_to_native_button 页面文本命中关键词（跳原生设置按钮）=false
+s3:engine_device_version_injected 页面文本命中关键词（引擎版本注入）=false
+s3:locales 页面关键词（locales）命中=false
+
+== ui-page-002 (2/5)
+s2:runtime_grant_counter_present 页面文本命中关键词（运行时授权计数）=false
+s4:state_recomputed_on_resume 页面关键词（state_recomputed_on_resume）命中=false
+s4:context_preserved 页面关键词（context_preserved）命中=false
+s4:doctor_entry_present 页面文本命中关键词（诊断入口）=false
+
+== ui-set-002 (1/4)
+s3:phone_capability_zone_present 页面文本命中关键词（能力桥区）=false
+s3:capability_switches 页面文本命中关键词（能力开关组）=false
+s3:lan_in_shizuku_subpage 页面文本命中关键词（Shizuku 子页 LAN）=false
+s3:boot_autostart_in_permission_page 页面文本命中关键词（权限页自启动）=false
+
+== ui-settings-001 (1/4)
+s3:settings_index_visible activity=com.dsh.shell/.SettingsActivity，标题命中=false
+s3:permission_zone_present 权限区条目在位=false
+
+== ui-web-001 (4/7)
+s2:ACTION 步骤超时（300s）
+s3:webview_height_px_min 实测 0px vs 100
+s3:webview_width_px_min 实测 0px vs 100
+s3:webview_loaded CDP eval 失败：Cannot read properties of null (reading 'wr
+s4:webview_url_regex url=(空)
+s6:webview_loaded CDP eval 失败：Cannot read properties of null (reading 'wr
+s6:webview_url_contains url=(空)
+
+== upgadv-001 (2/4)
+s2:engine_management_page_visible 页面含目标区标题=false
+s3:rollback_risk_notice_present 页面文本命中关键词（回滚风险提示）=false
+
+== upgjournal-001 (3/4)
+s1:ACTION 步骤超时（30s）
+s2:journal_pure_jsonl run-as cat upgrade-journal.jsonl 失败（构建侧日志口径缺失）
+s2:whitelist_fields_only run-as cat upgrade-journal.jsonl 失败（构建侧日志口径缺失）
+s2:fields run-as cat upgrade-journal.jsonl 失败（构建侧日志口径缺失）
+s3:unclassified_on_unknown run-as cat upgrade-journal.jsonl 失败（构建侧日志口径缺失）
+s3:sensitive_data_absent run-as cat upgrade-journal.jsonl 失败（构建侧日志口径缺失）
+
+== upgroll-001 (2/4)
+s2:rolled_back run-as ls profile files → 
+s2:current_points_old_sha16 run-as ls profile files → 
+s2:new_dir_removed run-as ls profile files → 
+s2:old_version_usable run-as ls profile files → 
+s3:failure_log_entry_present run-as cat upgrade-journal.jsonl 失败（构建侧日志口径缺失）

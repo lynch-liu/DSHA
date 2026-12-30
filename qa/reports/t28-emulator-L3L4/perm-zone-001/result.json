@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-034458-xmjarz",
+  "generated_at": "2026-12-30T19:45:09.663Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\perm\\perm-zone-001.yml",
+      "id": "PERM-ZONE-001",
+      "title": "权限页 15 项目录逐项状态与跳系统授权页（FR-PERM-1）",
+      "layer": "L4",
+      "surface": "native",
+      "fr": [
+        "FR-PERM-1"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "深链唤起原生权限页",
+          "status": "passed",
+          "duration_ms": 4824,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "权限目录 15 项在位且逐项状态（✓/○）非空",
+          "status": "failed",
+          "duration_ms": 2,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "activity",
+              "expect": "com.dsh.shell/.MainActivity",
+              "actual": "com.dsh.shell/.MainActivity",
+              "ok": true,
+              "detail": "前台 activity 实测 com.dsh.shell/.MainActivity"
+            },
+            {
+              "key": "permission_item_count",
+              "expect": 15,
+              "actual": 6,
+              "ok": false,
+              "detail": "页面文本节点实测 6"
+            },
+            {
+              "key": "item_status_non_empty",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面关键词（item_status_non_empty）命中=false"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.shell/.MainActivity",
+            "permission_item_count": 15,
+            "item_status_non_empty": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "action",
+          "name": "点首项跳系统授权页",
+          "status": "passed",
+          "duration_ms": 6456,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "落系统授权页且授权返回后权限页上下文不丢",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "system_permission_page_reached",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面关键词（system_permission_page_reached）命中=false"
+            },
+            {
+              "key": "return_context_preserved",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面关键词（return_context_preserved）命中=false"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "system_permission_page_reached": true,
+            "return_context_preserved": true
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shot",
+          "name": "权限页截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 303,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\perm-zone-001\\shots\\perm-zone-001-s5.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\perm-zone-001\\shots\\perm-zone-001-s5.png",
+            "bytes": 15580
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 5,
+    "steps_passed": 3,
+    "steps_failed": 2,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 11586
+  }
+}

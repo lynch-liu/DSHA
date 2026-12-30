@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-033710-rbegoc",
+  "generated_at": "2026-12-30T19:37:18.873Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\compat\\compatscan-001.yml",
+      "id": "COMPATSCAN-001",
+      "title": "兼容扫描清单入管理页⑤且 onResume 重扫（FR-COMPAT-2）",
+      "layer": "L4",
+      "surface": "native",
+      "fr": [
+        "FR-COMPAT-2"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "深链唤起引擎管理页⑤兼容清单区（host=engine）",
+          "status": "passed",
+          "duration_ms": 5078,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "⑤清单列缺 ./assets/* export 与裸根相对引用（dsh-claude-style 口径）",
+          "status": "failed",
+          "duration_ms": 540,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "activity",
+              "expect": "com.dsh.shell/.MainActivity",
+              "actual": "com.dsh.shell/.MainActivity",
+              "ok": true,
+              "detail": "前台 activity 实测 com.dsh.shell/.MainActivity"
+            },
+            {
+              "key": "engine_management_page_visible",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面含目标区标题=false"
+            },
+            {
+              "key": "missing_assets_export_listed",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面文本关键词（missing_assets_export_listed）命中=false"
+            },
+            {
+              "key": "bare_root_refs_count",
+              "expect": 8,
+              "actual": 0,
+              "ok": false,
+              "detail": "页面文本裸根相对引用（../）实测 0（expect=8）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.shell/.MainActivity",
+            "engine_management_page_visible": true,
+            "missing_assets_export_listed": true,
+            "bare_root_refs_count": 8
+          }
+        },
+        {
+          "id": "s3",
+          "type": "action",
+          "name": "onResume 重扫（页面切回前台）",
+          "status": "passed",
+          "duration_ms": 2210,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "重扫后清单刷新",
+          "status": "failed",
+          "duration_ms": 174,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "rescan_refreshed",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面文本关键词（rescan_refreshed）命中=false"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "rescan_refreshed": true
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shot",
+          "name": "管理页⑤兼容清单截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 305,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\compatscan-001\\shots\\compatscan-001-s5.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\compatscan-001\\shots\\compatscan-001-s5.png",
+            "bytes": 15580
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 5,
+    "steps_passed": 3,
+    "steps_failed": 2,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 8307
+  }
+}

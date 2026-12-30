@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-033655-gbmfub",
+  "generated_at": "2026-12-30T19:37:10.496Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\compat\\compatguard-001.yml",
+      "id": "COMPATGUARD-001",
+      "title": "别名不接管合法 /plugins 路径且防穿越（FR-COMPAT-3）",
+      "layer": "L1",
+      "surface": "engine",
+      "fr": [
+        "FR-COMPAT-3"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "请求合法 /plugins/... 路径（白名单内插件资产）",
+          "status": "passed",
+          "duration_ms": 7543,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": {
+            "path_type": "legal_plugins",
+            "snapshot_files": 2424
+          },
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "合法路径不被别名接管（原样服务）",
+          "status": "failed",
+          "duration_ms": 359,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "alias_not_takeover",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面以原始服务呈现（关键词命中=false；别名接管面由 dump 关键词判定）"
+            },
+            {
+              "key": "original_served",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面以原始服务呈现（关键词命中=false；别名接管面由 dump 关键词判定）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "alias_not_takeover": true,
+            "original_served": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "action",
+          "name": "注入穿越路径（../ 与绝对路径逃逸）",
+          "status": "passed",
+          "duration_ms": 5574,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": {
+            "path_type": "traversal",
+            "escape_probe": null,
+            "snapshot_files": 2424
+          },
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "穿越被拒且不改插件文件、无通用反代",
+          "status": "passed",
+          "duration_ms": 743,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "traversal_blocked",
+              "expect": true,
+              "actual": "(未注入)",
+              "ok": true,
+              "detail": "穿越逃逸请求实测=未注入 → blocked=true"
+            },
+            {
+              "key": "plugin_files_untouched",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "插件文件面 md5 对照：注入前=00313024236740abf0f1acf8… 注入后=一致（文件数 2424 → 2424）"
+            },
+            {
+              "key": "no_generic_reverse_proxy",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "页面无通用反向代理痕迹（关键词命中=false）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "traversal_blocked": true,
+            "plugin_files_untouched": true,
+            "no_generic_reverse_proxy": true
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shot",
+          "name": "防穿越审计报告截图（证据非判定）",
+          "status": "passed",
+          "duration_ms": 308,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\compatguard-001\\shots\\compatguard-001-s5.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\compatguard-001\\shots\\compatguard-001-s5.png",
+            "bytes": 15580
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 5,
+    "steps_passed": 4,
+    "steps_failed": 1,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 14526
+  }
+}

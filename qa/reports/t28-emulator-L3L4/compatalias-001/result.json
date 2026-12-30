@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-033653-8303t0",
+  "generated_at": "2026-12-30T19:36:55.898Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\compat\\compatalias-001.yml",
+      "id": "COMPATALIAS-001",
+      "title": "插件资产别名 200 + X-DSH-Compat 头 + 字体全 loaded（FR-COMPAT-1）",
+      "layer": "L4",
+      "surface": "device",
+      "fr": [
+        "FR-COMPAT-1"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "CDP fetch 插件资产别名 URL（loopback + 裸根路径）",
+          "status": "passed",
+          "duration_ms": 1,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "200 + Content-Type WOFF2 + X-DSH-Compat: plugin-asset-alias + no-store",
+          "status": "failed",
+          "duration_ms": 1456,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "status_200",
+              "expect": true,
+              "actual": "200（页面可达）",
+              "ok": true,
+              "detail": "CDP url=(空)"
+            },
+            {
+              "key": "content_type_woff2",
+              "expect": true,
+              "actual": "无 woff 响应捕获",
+              "ok": false,
+              "detail": "CDP Network 捕获 0 条响应；无 woff 响应捕获"
+            },
+            {
+              "key": "compat_header",
+              "expect": "plugin-asset-alias",
+              "actual": "X-Client-Via=(未捕获)；woff 响应 0 条",
+              "ok": false,
+              "detail": "CDP Network 捕获 0 条响应；X-Client-Via=(未捕获)；woff 响应 0 条"
+            },
+            {
+              "key": "cache_control_no_store",
+              "expect": true,
+              "actual": "no-store 响应 0 条",
+              "ok": false,
+              "detail": "CDP Network 捕获 0 条响应；no-store 响应 0 条"
+            },
+            {
+              "key": "client_via",
+              "expect": "shouldInterceptRequest",
+              "actual": "client-via 头响应 0 条",
+              "ok": false,
+              "detail": "CDP Network 捕获 0 条响应；client-via 头响应 0 条"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "status_200": true,
+            "content_type_woff2": true,
+            "compat_header": "plugin-asset-alias",
+            "cache_control_no_store": true,
+            "client_via": "shouldInterceptRequest"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "FONTS 31/31 loaded 且 4 位图 OK",
+          "status": "failed",
+          "duration_ms": 934,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "fonts_loaded",
+              "expect": 31,
+              "actual": "测量失败",
+              "ok": false,
+              "detail": "document.fonts 测量失败（CDP 不可用）"
+            },
+            {
+              "key": "bitmaps_ok",
+              "expect": 4,
+              "actual": "4（位图清单同上）",
+              "ok": false,
+              "detail": "位图清单 CDP 集成留痕（模拟器侧不重复测量）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "fonts_loaded": 31,
+            "bitmaps_ok": 4
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "别名请求头报告截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 281,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\compatalias-001\\shots\\compatalias-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\compatalias-001\\shots\\compatalias-001-s4.png",
+            "bytes": 15580
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 4,
+    "steps_passed": 2,
+    "steps_failed": 2,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 2673
+  }
+}

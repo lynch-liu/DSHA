@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-033620-a5k4qk",
+  "generated_at": "2026-12-30T19:36:28.977Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\auto\\autonotify-001.yml",
+      "id": "AUTONOTIFY-001",
+      "title": "通知使用权授予后通知到达驱动规则（FR-AUTO-3）",
+      "layer": "L4",
+      "surface": "device",
+      "fr": [
+        "FR-AUTO-3"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "授予通知使用权并确认监听服务绑定",
+          "status": "passed",
+          "duration_ms": 5437,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "BIND_NOTIFICATION_LISTENER 在 manifest 且服务绑定在位",
+          "status": "passed",
+          "duration_ms": 2754,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "manifest_declared",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "dumpsys package 命中声明=true"
+            },
+            {
+              "key": "service_bound",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "dumpsys package 命中=true"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "manifest_declared": true,
+            "service_bound": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "action",
+          "name": "注入目标通知到达",
+          "status": "passed",
+          "duration_ms": 94,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "通知到达驱动规则触发且 rule_runs 落库",
+          "status": "failed",
+          "duration_ms": 91,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": "pattern.test is not a function",
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "notification_arrival_driven": true,
+            "rule_runs_written": true
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shot",
+          "name": "通知触发报告截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 305,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\autonotify-001\\shots\\autonotify-001-s5.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t28-emulator-L3L4\\autonotify-001\\shots\\autonotify-001-s5.png",
+            "bytes": 15580
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 5,
+    "steps_passed": 4,
+    "steps_failed": 1,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 8682
+  }
+}
