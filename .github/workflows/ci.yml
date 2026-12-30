@@ -8,8 +8,8 @@
 #   emulator / real —— 设备作业：默认 skip，仅 workflow_dispatch 且
 #              仓库变量 QA_DEVICE_JOBS=true 时启用（用户放行后配置 serial 变量即可开跑）
 #
-# Runner 约定（D-QA-1）：self-hosted runner 挂本机，runs-on 标签 = [self-hosted, windows, adb]；
-#   注册 runner 时须打齐三个标签（self-hosted / windows / adb），设备作业另需设备可达
+# Runner 约定（D-QA-1）：self-hosted runner 挂本机，runs-on 标签 = [self-hosted, Windows, X64, adb]
+#   （GitHub 内置标签大小写敏感：Windows/X64 大写；注册 runner 时须打齐标签：self-hosted / Windows / X64 / adb），设备作业另需设备可达
 #   （USB 或 WiFi adb，serial 经仓库变量 QA_EMULATOR_SERIAL / QA_REAL_SERIAL 注入，缺省取唯一设备）。
 # 引擎零依赖（Node 内置模块），无需 npm install；Node >= 18（engines 口径）。
 
@@ -26,7 +26,7 @@ jobs:
   # ---- PR 门禁（M5 快车道：不碰设备，D-QA-7 兼容） ----
   gate:
     name: 门禁 · audit-matrix + mock 回归 + host-engine L1
-    runs-on: [self-hosted, windows, adb]
+    runs-on: [self-hosted, Windows, X64, adb]
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
@@ -58,7 +58,7 @@ jobs:
   emulator:
     name: 设备作业 · emulator（L3/L4）
     if: ${{ github.event_name == 'workflow_dispatch' && vars.QA_DEVICE_JOBS == 'true' }}
-    runs-on: [self-hosted, windows, adb]
+    runs-on: [self-hosted, Windows, X64, adb]
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
@@ -80,7 +80,7 @@ jobs:
   real:
     name: 设备作业 · real（L5 真机）
     if: ${{ github.event_name == 'workflow_dispatch' && vars.QA_DEVICE_JOBS == 'true' }}
-    runs-on: [self-hosted, windows, adb]
+    runs-on: [self-hosted, Windows, X64, adb]
     steps:
       - name: real 用例集（serial 取 QA_REAL_SERIAL，缺省取唯一真机）
         run: |

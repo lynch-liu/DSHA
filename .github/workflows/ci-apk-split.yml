@@ -44,7 +44,7 @@ concurrency:
 jobs:
   build-split:
     name: split per-abi 双包构建
-    runs-on: [self-hosted, windows]
+    runs-on: [self-hosted, Windows, X64]
     timeout-minutes: 45
     steps:
       - name: Checkout
