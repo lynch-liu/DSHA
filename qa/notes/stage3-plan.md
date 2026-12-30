@@ -48,8 +48,8 @@
 
 ## 4. 批次节奏建议
 
-- 批次 1（本批）：shk + upg + diag（6 用例，audit-matrix --spec 全过）
-- 批次 2：perm + cap + 补 shk/upg/diag 剩余 FR（SHK-1/SHK-3、UPG-3/4/5/6/7/8、DIAG-1）
+- 批次 1 ✅（t12）：shk + upg + diag（6 用例，audit-matrix --spec 全过，handoff 已交）
+- 批次 2 ✅（t11）：perm + cap + 补 shk/upg/diag 剩余 FR（SHK-1/SHK-3、UPG-3/4/5/6/7/8、DIAG-1；21 用例，audit-matrix --spec 全过，handoff 已交）
 - 批次 3：auto + compat
 - 批次 4：ui + entry + eng（M3 裁决落定后）
 - 每批交付：specs + handoff（id↔FR 映射）→ 队长登记矩阵 → audit-matrix 全绿

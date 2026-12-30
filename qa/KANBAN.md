@@ -56,7 +56,7 @@
 - **阶段 0 · 地基**（~2 天）：✅ **完成收口**（21:52）。QA-T1 ✅ schema+审计工具（队长核验签收）；QA-T2 ✅ 执行引擎+报告器（队长实跑四条退出码路径+产物核验签收）；QA-T3 ✅ 矩阵骨架（队长自核）。引擎 CLI `qa run` 可用，退出码契约 0/1/2 冻结。
 - 阶段 1 · 闭环切片（~3 天）：🔄 spec ✅（T4/T4b/T4c）· 驱动 ✅（T5 emulator / T6 real，验收②挂起 D-QA-7）· QA-T5b ✅ RPC 两段式（真机信封流 PASS）· QA-T5c ✅ 插件键映射修复（真机只读复跑 s2：9 键逐一有 actual，6 true+3 false 如实报）· QA-T8 ✅ L1 主机侧驱动（构建侧真实发现 D-QA-10） · **设备验证整体挂起待用户放行（只读诊断除外）**
 - 阶段 2 · PRD 完整度审计（~2 天）：✅ **完成收口**——QA-T7 报告落盘 `repo/qa/notes/prd-audit/`（prd-audit-report.md + fr-matrix.md）：66 FR 条目 = 实证完全覆盖 52 / 部分·代码级 8 / 实证偏差 3 / 缺失 3（PRD 自标 ❌ 无隐瞒）/ 登记项 4；偏差 D-1..D-5 与反向缺口 G-1..G-6 已列，**M3 裁决项报用户**（D-QA-9）
-- 阶段 3 · 按 FR 组铺开：🔄 首批完成——QA-T9 ✅（stage3-plan.md 11 组计划 + 首批 6 用例 shk/upg/diag：矩阵已登记，audit-matrix exit=0 零孤儿）；QA-T10 ✅（CI 工作流落地：gate 三门禁实测——audit-matrix exit 0 / mock exit 0 / host-engine 如实 exit 1=D-QA-10 已知构建态；设备作业默认 skip 待用户放行）。**队长改进（已本地验证）**：gate ① 改为动态发现 qa/specs/**（13 用例自动纳入门禁，M1/M3 新增用例无需改 ci.yml；本地复跑 exit 0、13/13 schema 通过）；遗留=self-hosted runner 注册（阶段 5）+ mock 全量词面待评审
+- 阶段 3 · 按 FR 组铺开：🔄 批次 1+2 完成——QA-T9 ✅（stage3-plan.md 11 组计划 + 首批 6 用例）；QA-T11 ✅ 批次 2（21 用例：perm 5 + cap 7 + shk 补 2 + upg 补 6 + diag 补 1，21/21 schema 通过，矩阵已登记 audit-matrix exit=0 零孤儿）；QA-T10 ✅（CI 工作流：gate 三门禁实测——audit-matrix exit 0 / mock exit 0 / host-engine 如实 exit 1=D-QA-10 已知构建态；设备作业默认 skip 待用户放行）。**队长改进**：gate ① 动态发现 qa/specs/**（34 用例自动纳入门禁，M1/M3 无需改 ci.yml）。**体系现状：34 条用例 / 33 个 FR 映射**。遗留=self-hosted runner 注册（阶段 5）+ mock 全量词面待评审 + 批次 3（auto+compat）待派
 - 阶段 4 · 防回归加固（~2 天）：未开始
 - 阶段 5 · CI 集成 + MAINTENANCE.md（~2 天）：未开始
 

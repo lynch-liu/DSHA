@@ -131,6 +131,216 @@
       "status": "active",
       "last_run": null,
       "evidence": null
+    },
+    "PERM-ZONE-001": {
+      "fr": ["FR-PERM-1"],
+      "title": "权限区 15 项目录（FR-PERM-1）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "PERMCOPY-001": {
+      "fr": ["FR-PERM-2"],
+      "title": "权限三语文案（FR-PERM-2）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "PERMAUTOSTART-001": {
+      "fr": ["FR-PERM-3"],
+      "title": "自启开关（FR-PERM-3）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "PERMDEEP-001": {
+      "fr": ["FR-PERM-4"],
+      "title": "permission_missing 深链（FR-PERM-4）",
+      "layer": "L3",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "PERMDEV-001": {
+      "fr": ["FR-PERM-5"],
+      "title": "dev am start（L3）",
+      "layer": "L3",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "CAPBRIDGE-001": {
+      "fr": ["FR-CAP-1"],
+      "title": "socketpair 桥（L2/bridge 零设备）",
+      "layer": "L2",
+      "surface": "bridge",
+      "device": ["host-engine"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "CAPTOOLS-001": {
+      "fr": ["FR-CAP-2"],
+      "title": "14 工具（FR-CAP-2，注 U-9）",
+      "layer": "L2",
+      "surface": "engine",
+      "device": ["host-engine"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "CAPCARD-001": {
+      "fr": ["FR-CAP-3"],
+      "title": "授权卡（FR-CAP-3）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "CAPBG-001": {
+      "fr": ["FR-CAP-4"],
+      "title": "后台屏（FR-CAP-4）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "CAPWORKDIR-001": {
+      "fr": ["FR-CAP-5"],
+      "title": "工作目录（FR-CAP-5）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "CAPVIA-001": {
+      "fr": ["FR-CAP-6"],
+      "title": "via 标注（FR-CAP-6）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "CAPACCESS-001": {
+      "fr": ["FR-CAP-7"],
+      "title": "无障碍（FR-CAP-7）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "SHKINSTALL-001": {
+      "fr": ["FR-SHK-1"],
+      "title": "一键装（FR-SHK-1）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "SHKADB-001": {
+      "fr": ["FR-SHK-3"],
+      "title": "自连 ADB（FR-SHK-3，L5 real-only 首条真机主验证）",
+      "layer": "L5",
+      "surface": "device",
+      "device": ["real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "UPGROLL-001": {
+      "fr": ["FR-UPG-3"],
+      "title": "回滚状态机（FR-UPG-3，注 U-3）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "UPGCOMPAT-001": {
+      "fr": ["FR-UPG-4"],
+      "title": "升级后数据完整（FR-UPG-4，L5 real）",
+      "layer": "L5",
+      "surface": "device",
+      "device": ["real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "UPGADV-001": {
+      "fr": ["FR-UPG-5"],
+      "title": "高级区六项（FR-UPG-5）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "UPGCACHE-001": {
+      "fr": ["FR-UPG-6"],
+      "title": "流式 64KB（FR-UPG-6）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "UPGINDEP-001": {
+      "fr": ["FR-UPG-7"],
+      "title": "独立+minShell 阻断（FR-UPG-7）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "UPGJOURNAL-001": {
+      "fr": ["FR-UPG-8"],
+      "title": "白名单 JSONL（FR-UPG-8）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "DIAGLOG-001": {
+      "fr": ["FR-DIAG-1"],
+      "title": "崩溃取证四路（FR-DIAG-1）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
     }
   },
   "frs": {
@@ -145,7 +355,28 @@
     "FR-UPG-1": { "title": "升级全链", "cases": ["UPGCHECK-001"], "status": "active", "last_run": null },
     "FR-UPG-2": { "title": "sha256/Ed25519 拒装主机门禁", "cases": ["UPGSIGN-001"], "status": "active", "last_run": null },
     "FR-DIAG-2": { "title": "一键体检入口", "cases": ["DIAGDOCTOR-001"], "status": "active", "last_run": null },
-    "FR-DIAG-3": { "title": "引擎管理页状态卡/检查更新/高级区", "cases": ["DIAGMGMT-001"], "status": "active", "last_run": null }
+    "FR-DIAG-3": { "title": "引擎管理页状态卡/检查更新/高级区", "cases": ["DIAGMGMT-001"], "status": "active", "last_run": null },
+    "FR-PERM-1": { "title": "权限区 15 项目录", "cases": ["PERM-ZONE-001"], "status": "active", "last_run": null },
+    "FR-PERM-2": { "title": "权限三语文案", "cases": ["PERMCOPY-001"], "status": "active", "last_run": null },
+    "FR-PERM-3": { "title": "自启开关", "cases": ["PERMAUTOSTART-001"], "status": "active", "last_run": null },
+    "FR-PERM-4": { "title": "permission_missing 深链", "cases": ["PERMDEEP-001"], "status": "active", "last_run": null },
+    "FR-PERM-5": { "title": "dev am start", "cases": ["PERMDEV-001"], "status": "active", "last_run": null },
+    "FR-CAP-1": { "title": "socketpair 桥", "cases": ["CAPBRIDGE-001"], "status": "active", "last_run": null },
+    "FR-CAP-2": { "title": "14 工具", "cases": ["CAPTOOLS-001"], "status": "active", "last_run": null },
+    "FR-CAP-3": { "title": "授权卡", "cases": ["CAPCARD-001"], "status": "active", "last_run": null },
+    "FR-CAP-4": { "title": "后台屏", "cases": ["CAPBG-001"], "status": "active", "last_run": null },
+    "FR-CAP-5": { "title": "工作目录", "cases": ["CAPWORKDIR-001"], "status": "active", "last_run": null },
+    "FR-CAP-6": { "title": "via 标注", "cases": ["CAPVIA-001"], "status": "active", "last_run": null },
+    "FR-CAP-7": { "title": "无障碍", "cases": ["CAPACCESS-001"], "status": "active", "last_run": null },
+    "FR-SHK-1": { "title": "一键装", "cases": ["SHKINSTALL-001"], "status": "active", "last_run": null },
+    "FR-SHK-3": { "title": "自连 ADB", "cases": ["SHKADB-001"], "status": "active", "last_run": null },
+    "FR-UPG-3": { "title": "回滚状态机", "cases": ["UPGROLL-001"], "status": "active", "last_run": null },
+    "FR-UPG-4": { "title": "升级后数据完整", "cases": ["UPGCOMPAT-001"], "status": "active", "last_run": null },
+    "FR-UPG-5": { "title": "高级区六项", "cases": ["UPGADV-001"], "status": "active", "last_run": null },
+    "FR-UPG-6": { "title": "流式 64KB", "cases": ["UPGCACHE-001"], "status": "active", "last_run": null },
+    "FR-UPG-7": { "title": "独立+minShell 阻断", "cases": ["UPGINDEP-001"], "status": "active", "last_run": null },
+    "FR-UPG-8": { "title": "白名单 JSONL", "cases": ["UPGJOURNAL-001"], "status": "active", "last_run": null },
+    "FR-DIAG-1": { "title": "崩溃取证四路", "cases": ["DIAGLOG-001"], "status": "active", "last_run": null }
   },
   "deferrals": []
 }
