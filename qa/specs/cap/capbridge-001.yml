@@ -1,11 +1,15 @@
-﻿# capbridge-001.yml 鈥?闃舵 3 鎵规 2锛欶R-CAP-1 鑳藉姏妗?socketpair JSON-RPC
-# 鍙ｅ緞鏉ユ簮锛歅RD 搂5.3 FR-CAP-1锛圞otlin 鈫?寮曟搸 socketpair 鎹㈣ JSON-RPC 2.0 DSH_BRIDGE_FD锛?#   capability list/invoke/cancel锛涙帶鍒跺壇閫氶亾 android/host/listen銆乤ndroid/host/ready锛夈€?#   CapabilityHub.kt:26,371-375锛圤s.socketpair AF_UNIX锛夈€丆ontrolChannel.kt銆?# R1锛氬０鏄庡紡鏁版嵁锛屾棤鑴氭湰閫昏緫锛汻3锛氬垽瀹氳蛋 assert锛宻hot 浠呭彇璇併€?# D-QA-7锛氱函缂栧啓锛屼笉纰拌澶囥€?id: CAPBRIDGE-001
-title: 鑳藉姏妗?socketpair JSON-RPC 涓庢帶鍒跺壇閫氶亾灏辩华锛團R-CAP-1锛?layer: L2
+# capbridge-001.yml — 阶段 3 批次 2：FR-CAP-1 能力桥 socketpair JSON-RPC
+# 口径来源：PRD §5.3 FR-CAP-1（Kotlin ↔ 引擎 socketpair 换行 JSON-RPC 2.0 DSH_BRIDGE_FD；
+#   capability list/invoke/cancel；控制副通道 android/host/listen、android/host/ready）、
+#   CapabilityHub.kt:26,371-375（Os.socketpair AF_UNIX）、ControlChannel.kt。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: CAPBRIDGE-001
+title: 能力桥 socketpair JSON-RPC 与控制副通道就绪（FR-CAP-1）
+layer: L2
 surface: bridge
 fr:
   - FR-CAP-1
-device:
-  - host-engine
 status: active
 owner: spec-writer
 tags:
@@ -15,12 +19,14 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 鎷夎捣妗ヤ細璇濓紙DSH_BRIDGE_FD 娉ㄥ叆锛?    params:
+    name: 拉起桥会话（DSH_BRIDGE_FD 注入）
+    params:
       bridge_env: DSH_BRIDGE_FD
 
   - id: s2
     type: assert
-    name: socketpair JSON-RPC 閫氶亾鍙敤锛坙ist/invoke/cancel 涓夋硶锛?    expect:
+    name: socketpair JSON-RPC 通道可用（list/invoke/cancel 三法）
+    expect:
       socketpair_connected: true
       rpc_methods:
         - capability_list
@@ -29,12 +35,12 @@ steps:
 
   - id: s3
     type: assert
-    name: 鎺у埗鍓€氶亾 android/host/ready 蹇冭烦鍦ㄤ綅
+    name: 控制副通道 android/host/ready 心跳在位
     expect:
       control_channel: android/host/ready
       ready_heartbeat: true
 
   - id: s4
     type: shot
-    name: 妗ヤ細璇濇姤鍛婃埅鍥撅紙璇佹嵁闈炲垽瀹氾級
+    name: 桥会话报告截图（证据非判定）
     path: shots/capbridge-001-s4.png

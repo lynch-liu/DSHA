@@ -1,11 +1,14 @@
-﻿# autosteps-001.yml 鈥?闃舵 3 鎵规 3锛欶R-AUTO-5 steps 鐩磋皟 CapabilityHub
-# 鍙ｅ緞鏉ユ簮锛歅RD 搂5.5 FR-AUTO-5锛坰teps 鐩磋皟 CapabilityHub锛屼笉鍚紩鎿庝笉璋冩ā鍨嬶級銆?#   t14 瑙﹀彂鈫掗棬绂佲啋鎵ц鈫掕惤搴撯啋閫氱煡閾捐矾閫氾紱Steps 涓嶅彈 Agent 鑵?401 褰卞搷銆?# R1锛氬０鏄庡紡鏁版嵁锛屾棤鑴氭湰閫昏緫锛汻3锛氬垽瀹氳蛋 assert锛宻hot 浠呭彇璇併€?# D-QA-7锛氱函缂栧啓锛屼笉纰拌澶囥€?id: AUTOSTEPS-001
-title: steps 鐩磋皟 CapabilityHub 閾捐矾锛團R-AUTO-5锛?layer: L2
+# autosteps-001.yml — 阶段 3 批次 3：FR-AUTO-5 steps 直调 CapabilityHub
+# 口径来源：PRD §5.5 FR-AUTO-5（steps 直调 CapabilityHub，不启引擎不调模型）、
+#   t14 触发→门禁→执行→落库→通知链路通；Steps 不受 Agent 腿 401 影响。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: AUTOSTEPS-001
+title: steps 直调 CapabilityHub 链路（FR-AUTO-5）
+layer: L2
 surface: bridge
 fr:
   - FR-AUTO-5
-device:
-  - host-engine
 status: active
 owner: spec-writer
 tags:
@@ -15,13 +18,13 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 瑙﹀彂瑙勫垯骞舵墽琛?steps锛堢洿璋?CapabilityHub锛屼笉鍚紩鎿庝笉璋冩ā鍨嬶級
+    name: 触发规则并执行 steps（直调 CapabilityHub，不启引擎不调模型）
     params:
       steps_direct_hub: true
 
   - id: s2
     type: assert
-    name: 瑙﹀彂鈫掗棬绂佲啋鎵ц鈫掕惤搴撯啋閫氱煡閾捐矾閫氫笖 Steps 涓嶅彈 Agent 鑵?401 褰卞搷
+    name: 触发→门禁→执行→落库→通知链路通且 Steps 不受 Agent 腿 401 影响
     expect:
       chain_reachable: true
       no_engine_start: true
@@ -30,4 +33,5 @@ steps:
 
   - id: s3
     type: shot
-    name: steps 閾捐矾鎶ュ憡鎴浘锛堣瘉鎹潪鍒ゅ畾锛?    path: shots/autosteps-001-s3.png
+    name: steps 链路报告截图（证据非判定）
+    path: shots/autosteps-001-s3.png

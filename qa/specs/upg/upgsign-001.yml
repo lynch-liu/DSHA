@@ -1,11 +1,16 @@
-﻿# upgsign-001.yml 鈥?闃舵 3 棣栨壒锛欶R-UPG-2 楠岀鎷掕锛堜富鏈洪棬绂侊紝闆惰澶囷級
-# 鍙ｅ緞鏉ユ簮锛歅RD 搂5.6 FR-UPG-2锛坰ha256/Ed25519 涓嶇鎷掕骞跺垹鏂囦欢锛屼笉鍒?current锛涘彧鍗囦笉闄嶏級銆?#   搂4.3 鍗囩骇閾撅紙澹虫牎楠岄『搴忥細format 鈫?abi/minSdk 鈫?minShellVersionCode 鈫?keyId 鈫?绛惧悕 鈫?SHA-256锛夈€?#   EngineManifest.kt:130-136,189-193锛圗d25519 over 瑙勮寖鍖?JSON锛宼rusted-keys/dsh-prod-20261228.json锛夈€?#   UpdateCheck 105/105 涓绘満闂ㄧ銆?# R1锛氬０鏄庡紡鏁版嵁锛屾棤鑴氭湰閫昏緫锛汻3锛氬垽瀹氳蛋 assert锛宻hot 浠呭彇璇併€?# D-QA-7锛氫富鏈轰晶鍙 fixture锛屼笉纰拌澶囥€?id: UPGSIGN-001
-title: 娓呭崟 sha256/Ed25519 涓嶇鎷掕涓斾笉鍒?current锛團R-UPG-2锛?layer: L1
+# upgsign-001.yml — 阶段 3 首批：FR-UPG-2 验签拒装（主机门禁，零设备）
+# 口径来源：PRD §5.6 FR-UPG-2（sha256/Ed25519 不符拒装并删文件，不切 current；只升不降）、
+#   §4.3 升级链（壳校验顺序：format → abi/minSdk → minShellVersionCode → keyId → 签名 → SHA-256）、
+#   EngineManifest.kt:130-136,189-193（Ed25519 over 规范化 JSON，trusted-keys/dsh-prod-20261228.json）、
+#   UpdateCheck 105/105 主机门禁。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：主机侧只读 fixture，不碰设备。
+id: UPGSIGN-001
+title: 清单 sha256/Ed25519 不符拒装且不切 current（FR-UPG-2）
+layer: L1
 surface: engine
 fr:
   - FR-UPG-2
-device:
-  - host-engine
 status: active
 owner: spec-writer
 tags:
@@ -16,14 +21,14 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 鍔犺浇 sha256 涓嶇鐨?engine-latest.json fixture
+    name: 加载 sha256 不符的 engine-latest.json fixture
     params:
       manifest_path: fixtures/engine-latest-badsha.json
       check: sha256
 
   - id: s2
     type: assert
-    name: sha256 涓嶇鎷掕锛歳ejected 涓?current 鏈垏鎹€佸潖鏂囦欢鍒犻櫎
+    name: sha256 不符拒装：rejected 且 current 未切换、坏文件删除
     expect:
       rejected: true
       reject_reason: sha256_mismatch
@@ -32,18 +37,20 @@ steps:
 
   - id: s3
     type: action
-    name: 鍔犺浇 Ed25519 绛惧悕涓嶇鐨?engine-latest.json fixture
+    name: 加载 Ed25519 签名不符的 engine-latest.json fixture
     params:
       manifest_path: fixtures/engine-latest-badsig.json
       check: ed25519
 
   - id: s4
     type: assert
-    name: 绛惧悕涓嶇鎷掕锛歳ejected 涓?current 鏈垏鎹?    expect:
+    name: 签名不符拒装：rejected 且 current 未切换
+    expect:
       rejected: true
       reject_reason: signature_invalid
       current_unchanged: true
 
   - id: s5
     type: shot
-    name: 楠岀鎷掕鎶ュ憡鎴浘锛堣瘉鎹潪鍒ゅ畾锛?    path: shots/upgsign-001-s5.png
+    name: 验签拒装报告截图（证据非判定）
+    path: shots/upgsign-001-s5.png

@@ -1,14 +1,18 @@
-﻿# autotrig-001.yml 鈥?闃舵 3 鎵规 3锛欶R-AUTO-1 TriggerHub 瑙勫垯鏍稿績杩佺Щ
-# 鍙ｅ緞鏉ユ簮锛歅RD 搂5.5 FR-AUTO-1锛堝洓绫昏Е鍙戝櫒锛氬畾鏃?閫氱煡/鍏呯數/鍖哄煙锛涙潯浠讹紱
-#   cooldownSeconds/dailyLimit/涓嶉噸鍙狅紱鍚岃鍒欐ā鍨嬩笌 DB锛夈€乼10 JVM 鍗曟祴 49/0 鍏ㄧ豢銆?#   t14 瀹炲簱 DDL 涓?RuleSchema 涓€鑷?PASS銆?# 娉ㄨ锛圙-5锛夛細PRD FR-AUTO-1 闇€姹傛枃鏈惈銆屽尯鍩熴€嶈Е鍙戝櫒锛圙eofence锛夛紝瀹¤ G-5 鎸囧嚭 FR-AUTO
-#   琛ㄦ灇涓惧彧鍒?TIME/NOTIFICATION/CHARGING鈥斺€旀寜闇€姹傛枃鏈洓绫诲彛寰勫啓锛屽尯鍩熻Е鍙戝櫒鐢ㄤ緥
-#   瑕嗙洊鍥存爮杩涘叆/绂诲紑浜嬩欢锛圱riggerReceiver.kt:31銆乀riggerHub.kt:196,412-413锛夈€?# R1锛氬０鏄庡紡鏁版嵁锛屾棤鑴氭湰閫昏緫锛汻3锛氬垽瀹氳蛋 assert锛宻hot 浠呭彇璇併€?# D-QA-7锛氱函缂栧啓锛屼笉纰拌澶囥€?id: AUTOTRIG-001
-title: TriggerHub 鍥涚被瑙﹀彂鍣ㄤ笌鍐峰嵈/闄愰/涓嶉噸鍙犵害鏉燂紙FR-AUTO-1锛?layer: L2
+# autotrig-001.yml — 阶段 3 批次 3：FR-AUTO-1 TriggerHub 规则核心迁移
+# 口径来源：PRD §5.5 FR-AUTO-1（四类触发器：定时/通知/充电/区域；条件；
+#   cooldownSeconds/dailyLimit/不重叠；同规则模型与 DB）、t10 JVM 单测 49/0 全绿、
+#   t14 实库 DDL 与 RuleSchema 一致 PASS。
+# 注记（G-5）：PRD FR-AUTO-1 需求文本含「区域」触发器（Geofence），审计 G-5 指出 FR-AUTO
+#   表枚举只列 TIME/NOTIFICATION/CHARGING——按需求文本四类口径写，区域触发器用例
+#   覆盖围栏进入/离开事件（TriggerReceiver.kt:31、TriggerHub.kt:196,412-413）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: AUTOTRIG-001
+title: TriggerHub 四类触发器与冷却/限额/不重叠约束（FR-AUTO-1）
+layer: L2
 surface: bridge
 fr:
   - FR-AUTO-1
-device:
-  - host-engine
 status: active
 owner: spec-writer
 tags:
@@ -18,12 +22,14 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 鍔犺浇瑙勫垯妯″瀷骞惰窇 TriggerHub JVM 鍙ｅ緞锛?9/0 鍩虹嚎锛?    params:
+    name: 加载规则模型并跑 TriggerHub JVM 口径（49/0 基线）
+    params:
       suite: TriggerHubTest
 
   - id: s2
     type: assert
-    name: 鍥涚被瑙﹀彂鍣ㄦ敞鍐岋紙瀹氭椂/閫氱煡/鍏呯數/鍖哄煙 Geofence锛変笌鏉′欢姹傚€?    expect:
+    name: 四类触发器注册（定时/通知/充电/区域 Geofence）与条件求值
+    expect:
       trigger_types:
         - time
         - notification
@@ -33,11 +39,13 @@ steps:
 
   - id: s3
     type: assert
-    name: cooldownSeconds/dailyLimit/涓嶉噸鍙犵害鏉熺敓鏁?    expect:
+    name: cooldownSeconds/dailyLimit/不重叠约束生效
+    expect:
       cooldown_enforced: true
       daily_limit_enforced: true
       no_overlap: true
 
   - id: s4
     type: shot
-    name: 瑙勫垯妯″瀷鎶ュ憡鎴浘锛堣瘉鎹潪鍒ゅ畾锛?    path: shots/autotrig-001-s4.png
+    name: 规则模型报告截图（证据非判定）
+    path: shots/autotrig-001-s4.png

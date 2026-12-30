@@ -1,12 +1,17 @@
-﻿# captools-001.yml 鈥?闃舵 3 鎵规 2锛欶R-CAP-2 14 椤硅澶囧伐鍏?RPC 鍙皟
-# 鍙ｅ緞鏉ユ簮锛歅RD 搂5.3 FR-CAP-2锛?4 椤硅澶囧伐鍏蜂粠妗╄浆鐪熷苟缁?RPC 鐪熸満鍙皟锛夈€?#   docs/T104-tools-14.md銆丆apabilityDeviceTools.kt:19-60 / CapabilityFileTools.kt /
-#   CapabilityScreenTools.kt / CapabilityNotificationTools.kt銆?# 娉ㄨ锛圲-9锛夛細0.4 鏋勫缓涓?android 鎻掍欢 engines 闂ㄧ鏈楠屸€斺€旀墽琛屾椂濡傞棬绂佹嫤宸ュ叿璋冪敤锛?#   濡傚疄 FAIL 鎶?U-9锛屼笉鏀?expect銆?# R1锛氬０鏄庡紡鏁版嵁锛屾棤鑴氭湰閫昏緫锛汻3锛氬垽瀹氳蛋 assert锛宻hot 浠呭彇璇併€?# D-QA-7锛氱函缂栧啓锛屼笉纰拌澶囥€?id: CAPTOOLS-001
-title: 14 椤硅澶囧伐鍏风粡 RPC 閫愪竴鍙皟锛團R-CAP-2锛?layer: L2
+# captools-001.yml — 阶段 3 批次 2：FR-CAP-2 14 项设备工具 RPC 可调
+# 口径来源：PRD §5.3 FR-CAP-2（14 项设备工具从桩转真并经 RPC 真机可调）、
+#   docs/T104-tools-14.md、CapabilityDeviceTools.kt:19-60 / CapabilityFileTools.kt /
+#   CapabilityScreenTools.kt / CapabilityNotificationTools.kt。
+# 注记（U-9）：0.4 构建下 android 插件 engines 门禁未复验——执行时如门禁拦工具调用，
+#   如实 FAIL 报 U-9，不改 expect。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: CAPTOOLS-001
+title: 14 项设备工具经 RPC 逐一可调（FR-CAP-2）
+layer: L2
 surface: bridge
 fr:
   - FR-CAP-2
-device:
-  - host-engine
 status: active
 owner: spec-writer
 tags:
@@ -16,13 +21,14 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 鑳藉姏妗?list 鏋氫妇宸ュ叿娓呭崟
+    name: 能力桥 list 枚举工具清单
     params:
       rpc_method: capability_list
 
   - id: s2
     type: assert
-    name: 宸ュ叿鏁?14 涓旂櫧鍚嶅崟宸ュ叿閫愪竴 invoke 杩斿洖缁撴瀯鍖栫粨鏋?    expect:
+    name: 工具数 14 且白名单工具逐一 invoke 返回结构化结果
+    expect:
       tool_count: 14
       whitelist_tools_invoke_ok: true
       tools:
@@ -34,4 +40,5 @@ steps:
 
   - id: s3
     type: shot
-    name: 宸ュ叿璋冪敤鎶ュ憡鎴浘锛堣瘉鎹潪鍒ゅ畾锛?    path: shots/captools-001-s3.png
+    name: 工具调用报告截图（证据非判定）
+    path: shots/captools-001-s3.png
