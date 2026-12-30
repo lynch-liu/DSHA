@@ -1,5 +1,5 @@
 # example-001.yml — schema 校验样例（QA-T1）
-# id 与矩阵 specs.EX-SET-001 对齐（FR-UI-3：设置页七区可达且逐项可操作）
+# id 与矩阵 specs.EX-SET-001 对齐（FR-UI-3：设置页六组可达且逐项可操作）
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 只是取证。
 id: EX-SET-001
 title: 示例：设置页可达（schema 校验样例）
@@ -26,7 +26,7 @@ steps:
 
   - id: s2
     type: assert
-    name: 设置页 Activity 前台且七区标题在位
+    name: 设置页 Activity 前台且六组标题在位
     # t27（QA-T24）：包名已修正 com.dsh.app→com.dsh.shell（实测落
     #   com.dsh.shell/.SettingsActivity）；sections 按 t23 batch10 装机 APK 实测锚 6。
     expect:

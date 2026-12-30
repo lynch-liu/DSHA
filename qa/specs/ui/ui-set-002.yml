@@ -3,12 +3,13 @@
 #   **六组**——①权限 ②手机能力（五组开关，接 CapabilityStore）③Shizuku·ADB ④引擎 ⑤自动化
 #   ⑥诊断；LAN 开关移入 Shizuku·ADB 子页（:541 showShizukuPage 含 LAN）、开机自启移入
 #   权限页（:236 BootAccess 行）。PRD §5.1 FR-UI-3 旧「七区平铺」口径（①权限 ②Shizuku
-#   ③引擎更新 ④LAN ⑤开机自启 ⑥诊断 ⑦自动化）在注释标注 **D-2 待裁决**（回写 PRD 或补实现）。
-#   旧七区口径用例 UI-SET-001 保留（PRD 口径），本用例按实现现状锚定。
+#   ③引擎更新 ④LAN ⑤开机自启 ⑥诊断 ⑦自动化）已由 v2.2 按 M3 裁决②回写作废。
+#   t32（QA-T28，PRD v2.2 对齐）：D-2 已裁决——六组为 PRD 定稿口径，本用例与
+#   UI-SET-001 同锚实测 6。
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
 # D-QA-7：纯编写，不碰设备；执行等用户放行。
 id: UI-SET-002
-title: 设置页六组布局实证锚定（FR-UI-3，D-2 待裁决）
+title: 设置页六组布局实证锚定（FR-UI-3）
 layer: L4
 surface: native
 fr:
@@ -34,8 +35,8 @@ steps:
     type: assert
     # t27（QA-T24）：t23 batch10 装机 APK 实测 sections=6（CDP innerText 6 行 +
     #   uiautomator 0 行）——装机 APK 渲染六区，与 t19 口径 7 的差异属构建侧
-    #   （已报队长）。按实测锚定 6：D-2 源码分类六组与渲染 6 行一致；若 M3/D-2 裁
-    #   七区应存在，构建修复后改回 7。
+    #   （已报队长）。按实测锚定 6：D-2 源码分类六组与渲染 6 行一致；v2.2 已裁六组
+    #   定稿（与 PRD 一致），无需改回 7。
     name: SettingsActivity 前台且六行布局在位（①权限 ②手机能力 ③Shizuku·ADB ④引擎 ⑤自动化 ⑥诊断 + 渲染行数实证）
     expect:
       activity: com.dsh.shell/.SettingsActivity

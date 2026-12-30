@@ -1,16 +1,16 @@
 # eng-plug-002.yml — 阶段 3 批次 4：FR-ENG-2 预装插件清单（锚定构建清单 8+4）
-# 口径来源：QA-T7 审计 D-1（= D-QA-6，队长已裁决 spec 保持 PRD 口径）：PRD §5.2
-#   FR-ENG-2 声明 9 npm 插件；实际 android/build/preinstalled-plugins.json
+# 口径来源：PRD v2.2 §5.2 FR-ENG-2（用户 2026-12-31 裁决 M4：预装 9→8，移除
+#   dsh-agent-teams、dsh-help-me-to-ask，新增 dsh-context@0.101.3；dshmarket
+#   1.89.3 以构建清单为准）；android/build/preinstalled-plugins.json
 #   （generatedAt 2026-12-30T14:04:20Z）为 **8 npm + 4 @dsh-android 内置**
-#   （android-shell、plugin-android-settings、plugin-auto-approval 新、plugin-device）；
-#   缺 @nanmicoder/dsh-agent-teams@0.1.34 与 dsh-help-me-to-ask@1.0.5，多出 dsh-context@0.101.3；
-#   dshmarket 1.89.3（PRD 1.89.1 漂移）。**D-1/D-5 待裁决**：按构建清单锚定写，
-#   PRD 口径用例 ENG-PLUG-001 保留；装机 FAIL（agent-teams/help-me-to-ask 不在构建
-#   清单）＝真实发现，按裁决上报不改 spec 迁就构建。
+#   （android-shell、plugin-android-settings、plugin-auto-approval 新、plugin-device）。
+#   t32（QA-T28，PRD v2.2 对齐）：原 D-1/D-5「PRD 9 vs 构建 8」分歧已由 v2.2 回写
+#   消解——PRD 与构建清单一致；本用例按构建清单锚定核对装机（agent-teams /
+#   help-me-to-ask 不在清单＝裁决移除的预期结果，非 FAIL）。
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
 # D-QA-7：纯编写，不碰设备；执行等用户放行。
 id: ENG-PLUG-002
-title: 构建清单 8+4 预装插件装机核对（FR-ENG-2，D-1/D-5 待裁决）
+title: 构建清单 8+4 预装插件装机核对（FR-ENG-2，v2.2 已对齐）
 layer: L3
 surface: device
 fr:
@@ -23,7 +23,6 @@ owner: spec-writer
 tags:
   - stage3
   - plugins
-  - pending_adjudication
 
 steps:
   - id: s1
@@ -42,7 +41,7 @@ steps:
 
   - id: s3
     type: assert
-    name: PRD 9 清单中 agent-teams / help-me-to-ask 不在构建清单（装机 FAIL=真实发现，D-1）
+    name: 裁决移除项不在构建清单、dsh-context 在清单（v2.2 口径，预期非 FAIL）
     expect:
       agent_teams_in_manifest: false
       help_me_to_ask_in_manifest: false

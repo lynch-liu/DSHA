@@ -1,15 +1,20 @@
-# eng-plugins-001.yml — 闭环切片：FR-ENG-2 预装 9 插件落种子且运行时保留用户状态
-# 口径来源：PRD §5.2 FR-ENG-2（9 插件清单 + preinstalled-plugins.json 快照）、t65-connection-diag.md:105
-#   （run-as com.dsh.shall 口径：files/engine-*/files/dsh-home/profiles/dsh-mobile/cordis.patch.yml）、
-#   §6（RPC 鉴权：GET /?token= → Set-Cookie → 带 Cookie POST /api；端口从当次 logcat entryUrl 取）。
+# eng-plugins-001.yml — 闭环切片：FR-ENG-2 预装 8 插件落种子且运行时保留用户状态
+# 口径来源：PRD v2.2 §5.2 FR-ENG-2（8 插件清单 + preinstalled-plugins.json 快照）、
+#   t65-connection-diag.md:105（run-as com.dsh.shall 口径：files/engine-*/files/dsh-home/
+#   profiles/dsh-mobile/cordis.patch.yml）、§6（RPC 鉴权：GET /?token= → Set-Cookie →
+#   带 Cookie POST /api；端口从当次 logcat entryUrl 取）。
+# t32（QA-T28，PRD v2.2 对齐）：v2.2 回写（用户 2026-12-31 裁决 M4）：预装插件 9→8——
+#   移除 dsh-agent-teams、dsh-help-me-to-ask，新增 dsh-context@0.101.3；dshmarket
+#   1.89.1→1.89.3 以构建清单为准。原 D-QA-6①「spec 按 PRD 9 口径不迁就构建物」的
+#   装机 FAIL 随之消解——PRD 与构建清单一致（8 npm + 4 @dsh-android 内置）。
 # RPC 两段式口径（D-QA-6③，t65 §7/T69 §9.3/S-1 真实流量证据）：POST /api/<service>/<method> +
 #   client-request 信封（{"type":"client-request","rpcId":"...","method":"<svc>/<method>","payload":{}}）；
 #   单段 POST /api/plugins 必然 404（GET /api/* 回落静态层是设计行为）。
-# 插件目录键 ↔ node_modules 目录名映射：plugin_dsh_agent_teams_present ↔ @nanmicoder/dsh-agent-teams，
+# 插件目录键 ↔ node_modules 目录名映射：plugin_dsh_context_present ↔ dsh-context@0.101.3，
 #   plugin_dsh_session_archive_delete_present ↔ @device1999/dsh-session-archive-delete（scope 前缀由驱动展开）。
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
 id: ENG-PLUG-001
-title: 预装 9 插件在位且用户状态保留（FR-ENG-2）
+title: 预装 8 插件在位且用户状态保留（FR-ENG-2）
 layer: L3
 surface: device
 fr:
@@ -35,21 +40,20 @@ steps:
 
   - id: s2
     type: assert
-    # plugin_count: 9 与 9 个具名插件断言保持不动（D-QA-6①）：spec 按 PRD §5.2 口径，不迁就构建物。
-    #   今日构建清单 android/build/preinstalled-plugins.json = 8 预装 + 4 内置，与 PRD 9 插件清单脱节
-    #   （缺 dsh-agent-teams、dsh-help-me-to-ask，多出 dsh-context）→ 装机 FAIL = 真实发现，
-    #   走 M2/M3 报用户裁决（更新 PRD 或修构建），不在用例侧迁就。
-    name: 9 个预装插件目录在位（PRD FR-ENG-2 清单口径）
+    # t32（QA-T28，PRD v2.2 对齐）：plugin_count 9→8，named 清单改 v2.2 口径——
+    #   移除 plugin_dsh_agent_teams_present / plugin_dsh_help_me_to_ask_present
+    #   （M4 用户裁决移除），新增 plugin_dsh_context_present（dsh-context@0.101.3）。
+    #   与构建清单 preinstalled-plugins.json 8 npm 一致，装机应绿。
+    name: 8 个预装插件目录在位（PRD v2.2 FR-ENG-2 清单口径）
     expect:
-      plugin_count: 9
+      plugin_count: 8
       plugin_dshmarket_present: true
       plugin_dsh_skin_market_present: true
-      plugin_dsh_agent_teams_present: true
       plugin_dsh_claude_style_present: true
       plugin_dsh_session_archive_delete_present: true
       plugin_dsh_better_sidebar_present: true
       plugin_billion_context_present: true
-      plugin_dsh_help_me_to_ask_present: true
+      plugin_dsh_context_present: true
       plugin_dsh_subagent_models_present: true
 
   - id: s3

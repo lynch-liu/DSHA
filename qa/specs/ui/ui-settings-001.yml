@@ -1,9 +1,13 @@
-# ui-settings-001.yml — 闭环切片：FR-UI-3 原生设置页七区可达（替换 example 占位 EX-SET-001）
-# 口径来源：PRD §5.1 FR-UI-3（六区 → ⑦自动化规则后共七区）、SettingsActivity.kt（纯代码构建、
+# ui-settings-001.yml — 闭环切片：FR-UI-3 原生设置页六组可达（替换 example 占位 EX-SET-001）
+# 口径来源：PRD v2.2 §5.1 FR-UI-3（原生设置页六组：①权限（含开机自启行）②手机能力
+#   （五组开关）③Shizuku·ADB（含 LAN 子页）④引擎 ⑤自动化 ⑥诊断；v2.2 按 M3 裁决②
+#   「回写 PRD 承认六区」定稿，旧七区平铺口径作废）、SettingsActivity.kt（纯代码构建、
 #   dshdroid://settings 深链落本页，exported=true 可冷启动直达）、§6（像素面：原生页截屏非黑）。
+# t32（QA-T28，PRD v2.2 对齐）：标题/步骤名七区→六组；expect sections 保持实测锚 6
+#   （装机 APK 渲染六区，与六组口径一致）。
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
 id: UI-SET-001
-title: 原生设置页七区可达且标题在位（FR-UI-3）
+title: 原生设置页六组可达且标题在位（FR-UI-3）
 layer: L4
 surface: native
 fr:
@@ -27,10 +31,10 @@ steps:
 
   - id: s2
     type: assert
-    name: SettingsActivity 前台且七区标题在位
+    name: SettingsActivity 前台且六组标题在位
     # t27（QA-T24）：t23 batch10 装机 APK 实测 sections=6（CDP innerText 6 行，
     #   uiautomator 0 行）。t19 口径 7 与装机 APK 渲染 6 的差异属构建侧（已报队长）；
-    #   按实测锚定 6。PRD 标题「六区 → ⑦自动化规则后共七区」口径本身即六区起。
+    #   按实测锚定 6——与 PRD v2.2 六组口径一致（旧七区平铺已作废，M3 裁决②回写）。
     expect:
       activity: com.dsh.shell/.SettingsActivity
       sections: 6

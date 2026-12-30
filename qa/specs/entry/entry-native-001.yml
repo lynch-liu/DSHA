@@ -45,10 +45,10 @@ steps:
 
   - id: s4
     type: assert
-    name: SettingsActivity 前台且七区在位（FR-UI-3 同口径）
+    name: SettingsActivity 前台且六组在位（FR-UI-3 同口径）
     # t27（QA-T24）：t23 batch10 装机 APK 实测 sections=6（uiautomator 0 行 +
     #   CDP innerText 6 行）。t19 口径 7 与装机 APK 渲染 6 的差异属构建侧（已报队长）；
-    #   按实测锚定 6。若 M3/D-2 裁七区应存在，构建修复后改回 7。
+    #   按实测锚定 6——与 PRD v2.2 六组口径一致（M3 裁决②回写，旧七区平铺作废）。
     expect:
       activity: com.dsh.shell/.SettingsActivity
       sections: 6

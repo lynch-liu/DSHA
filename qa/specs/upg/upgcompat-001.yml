@@ -1,6 +1,8 @@
 # upgcompat-001.yml — 阶段 3 批次 2：FR-UPG-4 升级后数据完整
 # 口径来源：PRD §5.6 FR-UPG-4（升级后会话数据/三方插件/工作区完整）、
-#   t6：升级后 9 插件预装 + SPA 正常；profile 在 DSH_HOME 不随引擎目录替换。
+#   t6：升级后 9 插件预装 + SPA 正常（t6 当时构建口径；v2.2 起预装 8 插件——
+#   M4 用户裁决移除 dsh-agent-teams/dsh-help-me-to-ask、新增 dsh-context）；
+#   profile 在 DSH_HOME 不随引擎目录替换。
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
 # D-QA-7：纯编写，不碰设备；执行等用户放行。
 id: UPGCOMPAT-001
