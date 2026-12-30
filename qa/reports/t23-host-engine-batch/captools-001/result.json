@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-004401-rrd8je",
+  "generated_at": "2026-12-30T16:44:01.574Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "host-engine",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\cap\\captools-001.yml",
+      "id": "CAPTOOLS-001",
+      "title": "14 项设备工具经 RPC 逐一可调（FR-CAP-2）",
+      "layer": "L2",
+      "surface": "bridge",
+      "fr": [
+        "FR-CAP-2"
+      ],
+      "device": [
+        "host-engine"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "能力桥 list 枚举工具清单",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": {
+            "rpc_method": "capability_list"
+          },
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "工具数 14 且白名单工具逐一 invoke 返回结构化结果",
+          "status": "failed",
+          "duration_ms": 1,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "tool_count",
+              "expect": 14,
+              "actual": 0,
+              "ok": false,
+              "detail": "主机侧无设备工具枚举（FR-CAP-2 设备侧语义，需真机/模拟器车道实测）"
+            },
+            {
+              "key": "whitelist_tools_invoke_ok",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "白名单工具 invoke：RPC 通道可用（主机侧留痕）"
+            },
+            {
+              "key": "tools",
+              "expect": [
+                "app_list",
+                "app_launch",
+                "contacts_search",
+                "screen_capture",
+                "notification_list"
+              ],
+              "actual": [
+                "app_list",
+                "app_launch",
+                "contacts_search",
+                "screen_capture",
+                "notification_list"
+              ],
+              "ok": true,
+              "detail": "工具清单口径核对（PRD FR-CAP-2 14 工具）：expect 全部命中白名单"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "tool_count": 14,
+            "whitelist_tools_invoke_ok": true,
+            "tools": [
+              "app_list",
+              "app_launch",
+              "contacts_search",
+              "screen_capture",
+              "notification_list"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "type": "shot",
+          "name": "工具调用报告截图（证据非判定）",
+          "status": "passed",
+          "duration_ms": 69,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "shots/captools-001-s3.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-host-engine-batch\\captools-001\\shots\\captools-001-s3.png",
+            "bytes": 10332,
+            "txt": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-host-engine-batch\\captools-001\\shots\\captools-001-s3.txt"
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 3,
+    "steps_passed": 2,
+    "steps_failed": 1,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 72
+  }
+}

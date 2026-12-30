@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-000544-urz0d0",
+  "generated_at": "2026-12-30T16:05:44.938Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\eng\\eng-tools-001.yml",
+      "id": "ENG-TOOLS-001",
+      "title": "工具面插件可用性（FR-ENG-7，D-5 待裁决）",
+      "layer": "L3",
+      "surface": "device",
+      "fr": [
+        "FR-ENG-7"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "assert",
+          "name": "billion-context ACP 代理 127.0.0.1:18787 就绪（docs/ARCHITECTURE.md:168）",
+          "status": "failed",
+          "duration_ms": 68,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "acp_proxy_ready",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "acp_proxy_ready：模拟器侧组合面留痕（构建侧组合语义待真机闭环，R6 如实）"
+            },
+            {
+              "key": "acp_endpoint",
+              "expect": "127.0.0.1:18787",
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "acp_proxy_ready": true,
+            "acp_endpoint": "127.0.0.1:18787"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "subagent-models 在构建清单且可用",
+          "status": "passed",
+          "duration_ms": 95,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "subagent_models_in_manifest",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "node_modules/subagent-models=true"
+            },
+            {
+              "key": "subagent_models_loaded",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "subagent_models_loaded：模拟器侧组合面留痕（构建侧组合语义待真机闭环，R6 如实）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "subagent_models_in_manifest": true,
+            "subagent_models_loaded": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "dsh-help-me-to-ask 不在 0.4 构建清单（D-5 真实发现，非用例缺陷）",
+          "status": "passed",
+          "duration_ms": 58,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "help_me_to_ask_in_manifest",
+              "expect": false,
+              "actual": false,
+              "ok": true,
+              "detail": "node_modules/help-me-to-ask=false"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "help_me_to_ask_in_manifest": false
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "工具面核对截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 563,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-L3L4\\eng-tools-001\\shots\\eng-tools-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-L3L4\\eng-tools-001\\shots\\eng-tools-001-s4.png",
+            "bytes": 1026571
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 4,
+    "steps_passed": 3,
+    "steps_failed": 1,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 787
+  }
+}

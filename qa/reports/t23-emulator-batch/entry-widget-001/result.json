@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-025534-zekn69",
+  "generated_at": "2026-12-30T18:55:40.031Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\entry\\entry-widget-001.yml",
+      "id": "ENTRY-WIDGET-001",
+      "title": "磁贴 2x1 状态刷新与分享目标 SEND/SEND_MULTIPLE（FR-ENTRY-3）",
+      "layer": "L4",
+      "surface": "device",
+      "fr": [
+        "FR-ENTRY-3"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "拉出快捷设置面板观察磁贴（2x1）",
+          "status": "passed",
+          "duration_ms": 4393,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "磁贴 2x1 在位且引擎 ready/stopped 文案随状态刷新",
+          "status": "failed",
+          "duration_ms": 347,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "tile_size",
+              "expect": "2x1",
+              "actual": false,
+              "ok": false,
+              "detail": "页面关键词（tile_size）命中=false"
+            },
+            {
+              "key": "status_text_refreshed",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面关键词（status_text_refreshed）命中=false"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "tile_size": "2x1",
+            "status_text_refreshed": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "action",
+          "name": "系统分享面板发 SEND 与 SEND_MULTIPLE 目标",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "分享目标收包并路由（t21③ SHARE PASS 口径）",
+          "status": "failed",
+          "duration_ms": 340,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "share_targets_registered",
+              "expect": 2,
+              "actual": false,
+              "ok": false,
+              "detail": "页面关键词（share_targets_registered）命中=false"
+            },
+            {
+              "key": "share_routed",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面关键词（share_routed）命中=false"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "share_targets_registered": 2,
+            "share_routed": true
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shot",
+          "name": "磁贴/分享面板截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 287,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-batch\\entry-widget-001\\shots\\entry-widget-001-s5.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-batch\\entry-widget-001\\shots\\entry-widget-001-s5.png",
+            "bytes": 15580
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 5,
+    "steps_passed": 3,
+    "steps_failed": 2,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 5368
+  }
+}

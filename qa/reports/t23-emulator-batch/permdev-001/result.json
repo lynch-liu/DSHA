@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-025617-1g01tv",
+  "generated_at": "2026-12-30T18:56:23.329Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\perm\\permdev-001.yml",
+      "id": "PERMDEV-001",
+      "title": "dev 口径 adb am start 唤起权限页（FR-PERM-5）",
+      "layer": "L3",
+      "surface": "device",
+      "fr": [
+        "FR-PERM-5"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "adb am start 直起 PermissionActivity（dev 口径）",
+          "status": "passed",
+          "duration_ms": 5267,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "权限页前台且 15 项目录在位",
+          "status": "failed",
+          "duration_ms": 2,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "activity",
+              "expect": "com.dsh.shell/.PermissionActivity",
+              "actual": "com.dsh.shell/.PermissionActivity",
+              "ok": true,
+              "detail": "前台 activity 实测 com.dsh.shell/.PermissionActivity"
+            },
+            {
+              "key": "permission_item_count",
+              "expect": 15,
+              "actual": 6,
+              "ok": false,
+              "detail": "页面文本节点实测 6"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.shell/.PermissionActivity",
+            "permission_item_count": 15
+          }
+        },
+        {
+          "id": "s3",
+          "type": "shot",
+          "name": "dev 直起权限页截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 293,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-batch\\permdev-001\\shots\\permdev-001-s3.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-batch\\permdev-001\\shots\\permdev-001-s3.png",
+            "bytes": 15580
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 3,
+    "steps_passed": 2,
+    "steps_failed": 1,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 5562
+  }
+}

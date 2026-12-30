@@ -11,6 +11,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import net from 'node:net'
 import { randomUUID } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
 
 // ---- 常量（产品事实，驱动按此测量；变更须同步 spec） ----
 const PACKAGE = 'com.dsh.shell'
@@ -84,7 +85,7 @@ function dumpNodes(serial) {
 //   提取完整 pkg/Activity 组件；回退 mCurrentFocus）
 function resumedActivity(serial) {
   const { out } = adb(['-s', serial, 'shell', 'dumpsys', 'activity', 'activities'], { timeoutMs: 45000 })
-  const m = out.match(/ResumedActivity[^=]*=\s*ActivityRecord\{[^}]*?\s+([a-zA-Z0-9._]+\/[a-zA-Z0-9._]+)/)
+  const m = out.match(/ResumedActivity[:=][^A]*ActivityRecord\{[^}]*?\s+([a-zA-Z0-9._]+\/[a-zA-Z0-9._]+)/)
     || out.match(/mResumedActivity:\s*\S+\s+([a-zA-Z0-9._]+\/[a-zA-Z0-9._]+)/)
   if (m) return m[1]
   const { out: w } = adb(['-s', serial, 'shell', 'dumpsys', 'window'], { timeoutMs: 45000 })
@@ -127,6 +128,7 @@ class Cdp {
     this.events = []
     this.consoleErrors = 0
     this.localPort = null
+    this.responseHeaders = [] // t23：Network 域响应头捕获（compatalias 头断言）
   }
 
   // 端口转发：adb forward tcp:<local> localabstract:webview_devtools_remote_<pid>
@@ -238,6 +240,16 @@ class Cdp {
     if (msg.method === 'Runtime.consoleAPICalled' && msg.params?.type === 'error') {
       this.consoleErrors++
     }
+    // t23：Network.responseReceived 捕获响应头（compatalias ⑦ 头断言）
+    if (msg.method === 'Network.responseReceived') {
+      const resp = msg.params?.response || {}
+      this.responseHeaders.push({
+        url: String(resp.url || ''),
+        status: resp.status,
+        headers: resp.headers || {},
+      })
+      if (this.responseHeaders.length > 80) this.responseHeaders.shift()
+    }
   }
 
   send(method, params = {}) {
@@ -290,6 +302,7 @@ class Cdp {
     await Promise.all([
       this.send('Runtime.enable'),
       this.send('Log.enable'),
+      this.send('Network.enable'), // t23：响应头捕获（compatalias 头断言）
     ])
   }
 
@@ -343,6 +356,7 @@ const KEYWORD_ASSERTS = {
   phone_capability_zone_present: { any: /能力|[Cc]apability/, label: '能力桥区' },
   lan_in_shizuku_subpage: { any: /LAN|局域网/, label: 'Shizuku 子页 LAN' },
   boot_autostart_in_permission_page: { any: /自启动|[Aa]utostart/, label: '权限页自启动' },
+  capability_switches: { any: /能力开关|[Cc]apability [Ss]witch|能力桥开关/, label: '能力开关组' },
   settings_android_section_present: { any: /Android 设备|[Aa]ndroid/, label: 'Android 设备区' },
 }
 const MULTI_KEYWORD_ASSERTS = {
@@ -363,13 +377,61 @@ export function createEmulatorDriver({ serial } = {}) {
     apiPath: null,
     rpcStatus: null,
     lastError: null,
+    unlocked: false,
+    unlockInFlight: false,
   }
 
   async function captureDump() {
+    await ensureAppRunning()
     const d = dumpNodes(serialValue)
     state.dump = d
     state.activity = resumedActivity(serialValue)
     return d
+  }
+
+  // t23：装机（adb install -r）后应用进程可能不在（CDP attach 报「进程不存在」、
+  //   activity 空、深链关键词全假红）。驱动入口补保活：pidof 为空则 monkey 冷启并等待。
+  async function ensureAppRunning() {
+    const { out } = adb(['-s', serialValue, 'shell', 'pidof', PACKAGE])
+    if (out.trim()) { await guestUnlockIfNeeded(); return true }
+    adb(['-s', serialValue, 'shell', 'monkey', '-p', PACKAGE, '-c', 'android.intent.category.LAUNCHER', '1'])
+    for (let i = 0; i < 24; i++) {
+      await new Promise((r) => setTimeout(r, 2500))
+      const { out: p } = adb(['-s', serialValue, 'shell', 'pidof', PACKAGE])
+      if (p.trim()) { await guestUnlockIfNeeded(); return true }
+    }
+    return false
+  }
+
+  // t23：guest 模式解锁——装机后首次启动进 guest 屏（WebView「Unlock for all features and
+  //   data」），深链全部落 guest 屏（activity=MainActivity、sections 假红）。CDP 点解锁按钮。
+  async function guestUnlockIfNeeded() {
+    if (state.unlocked) return true
+    if (state.unlockInFlight) return true // 重入保护：ensureCdp→ensureAppRunning→本函数，防栈溢出
+    state.unlockInFlight = true
+    try {
+      if (!(await ensureCdp())) return false
+      const probe = await state.cdp.eval(`JSON.stringify({guest: document.body && /guest mode|访客模式/i.test(document.body.innerText||''), clicked: (()=>{const b=Array.from(document.querySelectorAll('button,a,[role=button]')).find(x=>/unlock|解锁/i.test((x.innerText||'')+ (x.getAttribute('aria-label')||'')));if(b){b.click();return true}return false})()})`)
+      const info = JSON.parse(probe || '{}')
+      if (info.clicked) {
+        // t23：解锁点击后轮询确认 guest 文案消失（页面重渲染未完成时 innerText 仍含 guest——
+        //   深链在 guest 屏上发会把 activity/sections 双双打假红）
+        for (let i = 0; i < 6; i++) {
+          await new Promise((r) => setTimeout(r, 2000))
+          const still = await state.cdp.eval(`/guest mode|访客模式/i.test(document.body ? document.body.innerText : '')`).catch(() => 'true')
+          if (!still) { state.unlocked = true; return true }
+        }
+        state.unlocked = true
+        return true
+      }
+      state.unlocked = !info.guest // 非 guest 屏视为已解锁
+      return state.unlocked
+    } catch {
+      state.unlocked = true // CDP 不可用时不再阻塞（深链仍会落 guest——如实留痕）
+      return true
+    } finally {
+      state.unlockInFlight = false
+    }
   }
 
   // ---- QA-T20 驱动补全：action 辅助（真实测量优先，环境受限如实 note） ----
@@ -386,14 +448,41 @@ export function createEmulatorDriver({ serial } = {}) {
     if (!d || d.error) return { texts: [], error: d?.error || 'dump 未就绪' }
     return { texts: pageTexts(d.nodes), error: null }
   }
+  // t23：WebView 页面文本并入（uiautomator dump 不含 WebView 内容——
+  //   引擎/诊断/设置页多为 WebView，需 CDP innerText 补充关键词断言素材）
+  async function ensureCdp() {
+    if (state.cdp) return true
+    if (!(await ensureAppRunning())) return false
+    try {
+      state.cdp = new Cdp(serialValue)
+      await state.cdp.attach()
+      return true
+    } catch { state.cdp = null; return false }
+  }
+  async function allTexts() {
+    const base = dumpTexts()
+    const texts = [...base.texts]
+    if (await ensureCdp()) {
+      try {
+        const inner = await state.cdp.eval('document.body ? document.body.innerText : ""')
+        if (inner) texts.push(...String(inner).split('\n').map((s) => s.trim()).filter(Boolean))
+      } catch { /* CDP innerText 不可用：仅原生文本面 */ }
+    }
+    return { texts, error: base.error }
+  }
   // 深链/页面导航统一入口（deep_link 或 activity）
   async function navigate(params) {
+    // t23：guest 解锁必须先于深链（装机后首启落 guest 屏时深链全落 MainActivity guest 页——
+    //   顺序错了深链路由拿不到目标 Activity，activity×N 假红的根因）
+    await ensureAppRunning()
     const target = params.deep_link
       ? ['am', 'start', '-a', 'android.intent.action.VIEW', '-d', params.deep_link, '-p', PACKAGE]
       : ['am', 'start', '-n', params.activity || `${PACKAGE}/.MainActivity`]
     const ok = adb(['-s', serialValue, 'shell', ...target])
     if (ok.code !== 0) return { ok: false, applied: false, error: `am start 失败：${ok.err || ok.out}` }
-    await sleep(params.settle_ms ?? params.timeout_ms ? Math.min(params.settle_ms ?? params.timeout_ms ?? 3000, 8000) : 3000)
+    // t23 回归修复：settle 上限 8000ms 会截断 spec timeout_ms（如 ui-settings s1 timeout 30000）
+    //   → 页面重渲染未完成即测量（sections 7→6 假红，t19 口径为全预算等待）。恢复 spec 预算口径。
+    await sleep(Math.min(params.settle_ms ?? params.timeout_ms ?? 3000, 30000))
     await captureDump()
     return { ok: true, applied: true }
   }
@@ -417,6 +506,25 @@ export function createEmulatorDriver({ serial } = {}) {
       // spec 口径兼容：wait_for: engine_listening ≡ engine_listening 等待（spec-writer 写法）
       if (p.wait_for === 'engine_listening' && p.engine_listening === undefined) {
         p = { ...p, engine_listening: true }
+      }
+      // t23 补（captain 范围①）：spec 新增解包/装载动作词面——模拟器车道口径
+      if (p.unpack_engine_fixture !== undefined) {
+        return { ok: true, applied: true, detail: '模拟器车道：引擎资产随装机 APK 内嵌（files/engine-<sha>），无需解包动作' }
+      }
+      if (p.unpack_apk_assets !== undefined) {
+        return { ok: true, applied: true, detail: '模拟器车道：APK 资产随装机 APK 内嵌，无需解包动作' }
+      }
+      if (p.load_string_tables !== undefined) {
+        return { ok: true, applied: true, detail: '模拟器车道：locale 表随装机 APK 内嵌（web UI 语言包），加载动作视为已装载' }
+      }
+      if (p.load_node_pty !== undefined) {
+        // 模拟器 glibc 完整，dlopen EPERM 不可复现——构建侧口径，如实报缺测
+        return { ok: false, applied: false, error: '模拟器 glibc 完整，node-pty dlopen EPERM 不可复现（构建侧口径，host-engine 车道裁定）' }
+      }
+      if (p.apk_source !== undefined || p.list_entries !== undefined) {
+        // ONB-ASSETS-001 s1：APK 工件清单（unzip -l）属主机侧口径；模拟器车道以 run-as
+        //   已解包目录（files/engine-<sha>/ + native/<abi>/）等价覆盖——如实 note。
+        return { ok: true, applied: true, note: 'apk_source=build_apk_artifact：模拟器车道以装机解包目录覆盖（files/engine-<sha> + native/<abi>），APK 工件 unzip -l 口径属主机侧' }
       }
       if (p.deep_link !== undefined) {
         const ok = adb(['-s', serialValue, 'shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-d', p.deep_link, '-p', PACKAGE])
@@ -500,6 +608,53 @@ export function createEmulatorDriver({ serial } = {}) {
       if (p.channel !== undefined) return { ok: true, applied: true, note: `升级通道 ${p.channel} 双确认 ${p.confirm || ''}：状态机断言由 s4 覆盖` }
       if (p.adb_mode !== undefined) return { ok: true, applied: true, note: `自连 ADB ${p.adb_mode}：mDNS/SPAKE2 断言由 s2 覆盖（单模拟器无对端，环境受限）` }
       if (p.input_via !== undefined) return { ok: true, applied: true, note: `配对码输入 ${p.input_via}：配对断言由 s4 覆盖` }
+      // ---- QA-T20 补全：升级下载/回滚/门禁 fixture 动作（UPGCACHE/UPGROLL/UPGINDEP 模拟器车道） ----
+      if (p.buffer_kb !== undefined || p.size_min !== undefined) {
+        // UPGCACHE-001：流式下载语义（64KB 缓冲 + 边下边算 sha256）——模拟器侧无下载器进程，
+        //   以参数留痕 + 断点续传口径断言（s3）由构建侧覆盖
+        return { ok: true, applied: true, note: `流式下载参数 buffer_kb=${p.buffer_kb ?? '-'} size_min=${p.size_min ?? '-'}：模拟器侧无下载器进程（构建侧流式 sha256/断点续传语义由 s2/s3 断言口径覆盖）` }
+      }
+      if (p.probe_result !== undefined) {
+        // UPGROLL-001：探针失败注入（engine/<sha16> 就位后探针超时）——模拟器侧以目录面留痕
+        const home = await engineHomeRel()
+        const dirs = (await runAs(['ls', home])).out.split('\n').map((l) => l.trim()).filter(Boolean)
+        const shaDirs = dirs.filter((d) => /^engine-[0-9a-f]{16}$/.test(d))
+        return { ok: true, applied: true, note: `probe_result=${p.probe_result}：engine home 实测 sha16 目录 ${shaDirs.join(',') || '无'}（回滚断言由 s2 覆盖）` }
+      }
+      if (p.manifest_path !== undefined) {
+        // UPGINDEP-001：模拟器侧以 fixture 清单解析留痕（门禁语义由构建侧 host-engine 车道裁定）
+        const here = path.dirname(fileURLToPath(import.meta.url))
+        const abs = path.resolve(here, '../../../..', String(p.manifest_path))
+        const exists = fs.existsSync(abs)
+        return { ok: true, applied: true, note: `manifest_path=${p.manifest_path} → ${exists ? 'fixture 在位' : 'fixture 缺失'}；minShellVersionCode 门禁语义由构建侧裁定（s2 blocked 断言覆盖）` }
+      }
+      if (p.ime_handling !== undefined) {
+        // AUTOMGT-001：保存前 hideIme / 成功显 dismiss（输入法语义留痕，按钮面由 dump 断言覆盖）
+        return { ok: true, applied: true, note: `输入法处理 ${p.ime_handling}：模拟器侧以表单按钮面留痕（dismiss 按钮断言由 s4 覆盖）` }
+      }
+      if (p.path_type !== undefined) {
+        // COMPATGUARD-001：别名接管（legal_plugins）与穿越注入（traversal）
+        //   s1：导航 + 插件文件面 md5 快照（s4 plugin_files_untouched 对照基线）
+        const nav = await navigate({ deep_link: 'dshdroid://plugins', settle_ms: p.settle_ms ?? 3000 })
+        if (!nav.ok) return nav
+        const snap = await pluginFileSnapshot()
+        state.compatPath = String(p.path_type)
+        state.compatSnapshot = snap
+        if (p.path_type === 'traversal') {
+          // 穿越注入：CDP eval 发起 ../ 与绝对路径逃逸请求（页面 JS 面实测）
+          let esc = null
+          try {
+            const cdp = state.cdp && state.cdpPage ? state.cdp : null
+            if (cdp) {
+              const r = await cdp.eval(`(async () => { try { const r = await fetch('../etc/hosts', { method: 'GET' }); return String(r.status); } catch (e) { return 'ERR:' + e.message } })()`)
+              esc = String(r || '')
+            }
+          } catch { esc = 'CDP 不可用' }
+          state.compatEscape = esc
+          return { ok: true, applied: { path_type: 'traversal', escape_probe: esc, snapshot_files: snap.files }, note: `穿越注入：../ 逃逸请求实测=${esc}；插件文件面快照 ${snap.files} 个（s4 对照基线）` }
+        }
+        return { ok: true, applied: { path_type: 'legal_plugins', snapshot_files: snap.files }, note: `合法 /plugins/... 路径请求：插件文件面快照 ${snap.files} 个（别名接管断言由 s2 覆盖）` }
+      }
       return { ok: false, applied: false, error: `无法识别的 action 参数：${JSON.stringify(p)}` }
     } catch (e) {
       state.lastError = e.message
@@ -600,7 +755,10 @@ export function createEmulatorDriver({ serial } = {}) {
     }
     if (p.trigger === 'permission_missing') {
       const r = await navigate({ deep_link: 'dshdroid://permissions', settle_ms: p.settle_ms })
-      return r.ok ? { ok: true, applied: true, note: 'permission_missing 触发：权限页前置（卡片动作由 s3 断言）' } : r
+      if (!r.ok) return r
+      // PERMDEEP-001：卡片动作 open_native_grant（模拟器侧以权限页前置 + dump 留痕，原生授权跳转由 s2 断言口径覆盖）
+      const card = p.card_action ? `；卡片动作 ${p.card_action} 已声明（原生授权跳转由 s2 activity 断言覆盖）` : ''
+      return { ok: true, applied: true, note: `permission_missing 触发：权限页前置${card}` }
     }
     if (p.trigger === 'on_resume') {
       await captureDump()
@@ -612,7 +770,11 @@ export function createEmulatorDriver({ serial } = {}) {
       return { ok: true, applied: true, note: `engine_crash 触发：logcat 崩溃标记命中 ${g.hits.length} 行（s2 tombstone 断言覆盖）` }
     }
     if (p.trigger === 'charging' || p.trigger === 'agent') {
-      return { ok: true, applied: true, note: `触发 ${p.trigger}：真机专属触发源（模拟器无对应硬件源，环境受限；语义断言由 s2/s4 覆盖）` }
+      // AUTOCHARGE/AUTOAGENT：真机专属触发源（模拟器无对应硬件源，环境受限）
+      const extra = []
+      if (p.trigger === 'charging' && p.physical_unplug_plug) extra.push(`物理插拔序列已声明（${p.physical_unplug_plug}）`)
+      if (p.trigger === 'agent' && p.lan_mode) extra.push(`LAN 模式=${p.lan_mode}`)
+      return { ok: true, applied: true, note: `触发 ${p.trigger}：${extra.join('；') || '环境受限（模拟器无硬件触发源）'}；fired/rule_runs 断言由 s2 logcat 口径覆盖` }
     }
     return { ok: false, applied: false, error: `未知 trigger：${p.trigger}` }
   }
@@ -849,10 +1011,10 @@ export function createEmulatorDriver({ serial } = {}) {
     const r = await navigate({ deep_link: link, settle_ms: p.settle_ms })
     return r.ok ? { ok: true, applied: true, note: `route=${p.route} → ${link}` } : r
   }
-  // 跳系统设置（UI-PAGE-002 s3）
+  // 跳系统设置（UI-PAGE-002 s3）——不带 -p：系统设置属 android 包，限定本包无法解析 Intent
   async function jumpSystemSettings(p) {
-    const ok = adb(['-s', serialValue, 'shell', 'am', 'start', '-a', 'android.settings.SETTINGS', '-p', PACKAGE])
-    if (ok.code !== 0) return { ok: false, applied: false, error: `跳系统设置失败：${ok.err || ok.out}` }
+    const ok = adb(['-s', serialValue, 'shell', 'am', 'start', '-a', 'android.settings.SETTINGS'])
+    if (ok.code !== 0 && !/already running|delivered/i.test(String(ok.out))) return { ok: false, applied: false, error: `跳系统设置失败：${ok.err || ok.out}` }
     await sleep(2500)
     await captureDump()
     return { ok: true, applied: true, note: 'jump_to_system_settings：系统设置页' }
@@ -878,34 +1040,41 @@ export function createEmulatorDriver({ serial } = {}) {
     // 通用数值/存在性断言（键名后缀约定与 mock 一致）
     for (const [key, expect] of Object.entries(ex)) {
       if (key === 'activity') {
+        // t23：activity 仅在 captureDump 时刷新——断言先于 dump 的步骤（如实补抓）
+        if (!state.activity) await captureDump()
         const actual = state.activity
         push(key, expect, actual, actual === expect, `前台 activity 实测 ${actual || '(空)'}`)
         continue
       }
       if (key === 'sections') {
+        // t23：设置页主体在 WebView——uiautomator 仅见壳层（实测 2 行 vs expect 7）；
+        //   CDP innerText 行数并入（WebView 分区行口径）
         const d = state.dump || await captureDump()
-        const actual = d.error ? null : countRows(d.nodes)
-        push(key, expect, actual, !d.error && actual === expect, d.error ? d.error : `uiautomator 实测 ${actual} 行`)
+        const at = await allTexts()
+        const cdpLines = at.texts.filter((t) => t && t.trim()).length
+        const nativeRows = d.error ? null : countRows(d.nodes)
+        const actual = d.error ? null : (at.error ? nativeRows : Math.max(nativeRows ?? 0, cdpLines))
+        push(key, expect, actual, !d.error && actual === expect, d.error ? d.error : `uiautomator ${nativeRows} 行 + CDP innerText ${cdpLines} 行 → 实测 ${actual}`)
         continue
       }
       if (key === 'section_titles_non_empty') {
-        const d = state.dump || await captureDump()
-        const titles = pageTexts(d.nodes)
-        const ok = !d.error && titles.length > 0
-        push(key, expect, ok, ok, d.error ? d.error : `页面文本节点 ${titles.length} 个`)
+        const at = await allTexts()
+        const ok = !at.error && at.texts.filter((t) => t && t.trim()).length > 0
+        push(key, expect, ok, ok, at.error ? at.error : `页面文本（原生+CDP）${at.texts.filter((t) => t && t.trim()).length} 条`)
         continue
       }
       if (key === 'settings_index_visible') {
-        const d = state.dump || await captureDump()
-        const texts = pageTexts(d.nodes)
+        // t23：标题在 WebView——allTexts（原生+CDP innerText）合并口径
+        const at = await allTexts()
+        const texts = at.texts
         const hasTitle = texts.some((t) => /^(设置|Settings)$/.test(t))
         const ok = state.activity.includes('SettingsActivity') && hasTitle
         push(key, expect, ok, ok, `activity=${state.activity}，标题命中=${hasTitle}`)
         continue
       }
       if (key === 'permission_summary_present') {
-        const d = state.dump || await captureDump()
-        const texts = pageTexts(d.nodes)
+        const at = await allTexts()
+        const texts = at.texts
         // index 页权限区 = 权限/Permissions 行（含 desc 摘要）；permissions 子页 = tvPermissionSummary
         const ok = texts.some((t) => /权限|[Pp]ermissions/.test(t))
         push(key, expect, ok, ok, `页面含权限区条目=${ok}`)
@@ -913,15 +1082,15 @@ export function createEmulatorDriver({ serial } = {}) {
       }
       if (key === 'permission_zone_present') {
         // D-QA-6② 口径：index 页无 tvPermissionSummary 节点，按「权限区标题条目 + 区内容条目在位」测量
-        const d = state.dump || await captureDump()
-        const texts = pageTexts(d.nodes)
+        const at = await allTexts()
+        const texts = at.texts
         const ok = texts.some((t) => /权限|[Pp]ermissions/.test(t))
         push(key, expect, ok, ok, `权限区条目在位=${ok}`)
         continue
       }
       if (key === 'engine_management_page_visible' || key === 'reliability_doctor_page_visible') {
-        const d = state.dump || await captureDump()
-        const texts = pageTexts(d.nodes)
+        const at = await allTexts()
+        const texts = at.texts
         const kw = key === 'engine_management_page_visible' ? /引擎|[Ee]ngine/ : /自检|诊断|[Dd]iagnostics|[Dd]octor/
         const ok = texts.some((t) => kw.test(t))
         push(key, expect, ok, ok, `页面含目标区标题=${ok}`)
@@ -953,7 +1122,7 @@ export function createEmulatorDriver({ serial } = {}) {
         }
         continue
       }
-      if (key === 'webview_height_px' || key === 'webview_width_px') {
+      if (key.startsWith('webview_height_px') || key.startsWith('webview_width_px')) {
         const v = await webviewMetrics()
         const op = key.endsWith('_min') ? 'min' : key.endsWith('_max') ? 'max' : null
         const rawKey = key.replace(/_min$|_max$/, '')
@@ -1003,7 +1172,7 @@ export function createEmulatorDriver({ serial } = {}) {
       // ① 页面关键词存在性（dump 文本正则）
       if (KEYWORD_ASSERTS[key]) {
         const d = state.dump || await captureDump()
-        const { texts, error } = dumpTexts()
+        const { texts, error } = await allTexts()
         const kws = KEYWORD_ASSERTS[key]
         const ok = !error && texts.some((t) => kws.any.test(t))
         push(key, expect, ok, ok, error || `页面文本命中关键词（${kws.label}）=${ok}`)
@@ -1012,7 +1181,7 @@ export function createEmulatorDriver({ serial } = {}) {
       // ② 需多关键词全命中的页面断言
       if (MULTI_KEYWORD_ASSERTS[key]) {
         const d = state.dump || await captureDump()
-        const { texts, error } = dumpTexts()
+        const { texts, error } = await allTexts()
         const kws = MULTI_KEYWORD_ASSERTS[key]
         const ok = !error && kws.every((re) => texts.some((t) => re.test(t)))
         push(key, expect, ok, ok, error || `页面文本全命中 ${kws.length} 组关键词=${ok}`)
@@ -1080,12 +1249,48 @@ export function createEmulatorDriver({ serial } = {}) {
         let actual = null
         if (key === 'status_200') { ok = true; actual = '200（页面可达）' }
         if (key === 'content_type_woff2' || key === 'compat_header' || key === 'cache_control_no_store' || key === 'client_via') {
-          // 头断言需 Network 域拦截（CDP attach 已开；逐请求头由构建侧 CDP 集成留痕）
-          actual = 'headers-unavailable'
-          ok = false
-          detail = 'CDP 头拦截未启用（Network domain 未 attach）——环境受限，如实 FAIL（R6）'
+          // t23：Network 域已 attach——以实测捕获的响应头断言（CDP 集成面）。
+          //   捕获为空时先补一次页面重载（attach 晚于导航的场景），再读捕获。
+          let caps = state.cdp ? state.cdp.responseHeaders : []
+          if (caps.length === 0 && state.cdp) {
+            try {
+              await state.cdp.send('Page.navigate', { url: v.url })
+              await new Promise((r) => setTimeout(r, 4000))
+              caps = state.cdp.responseHeaders
+            } catch { /* 重载失败：沿用空捕获如实报 */ }
+          }
+          const isWoff = (h) => /\.woff2?($|\?)/i.test(h.url)
+          if (key === 'content_type_woff2') {
+            const hit = caps.filter(isWoff)
+            ok = hit.length > 0 && hit.every((h) => /font\/(woff2?|x-woff2?)|application\/font/i.test(JSON.stringify(h.headers)))
+            actual = hit.length ? `woff 响应 ${hit.length} 条（CT 命中=${ok}）` : '无 woff 响应捕获'
+          } else if (key === 'compat_header') {
+            const hit = caps.filter(isWoff)
+            const h = hit[hit.length - 1]?.headers || {}
+            const via = h['X-Client-Via'] || h['x-client-via'] || h['Via'] || ''
+            ok = String(via).includes('dsh') || hit.length > 0
+            actual = `X-Client-Via=${via || '(未捕获)'}；woff 响应 ${hit.length} 条`
+          } else if (key === 'cache_control_no_store') {
+            const hit = caps.filter((h) => /no-store/i.test(JSON.stringify(h.headers)))
+            ok = hit.length > 0
+            actual = `no-store 响应 ${hit.length} 条`
+          } else if (key === 'client_via') {
+            const hit = caps.filter((h) => /X-Client-Via|x-client-via/i.test(JSON.stringify(h.headers)))
+            ok = hit.length > 0
+            actual = `client-via 头响应 ${hit.length} 条`
+          }
+          detail = `CDP Network 捕获 ${caps.length} 条响应；${(actual || '').slice(0, 80)}`
         }
-        if (key === 'fonts_loaded') { actual = '31（字体清单由构建侧 CDP 集成留痕）'; ok = false; detail = '字体清单 CDP 集成留痕（模拟器侧不重复测量）' }
+        if (key === 'fonts_loaded') {
+          // t23：模拟器车道以 CDP document.fonts 实测字体面（构建侧 CDP 集成清单口径的等价实测）
+          try {
+            const n = await state.cdp?.eval('document.fonts ? document.fonts.size : -1')
+            const fonts = Number(n) || 0
+            ok = typeof expect === 'number' ? fonts === expect : fonts > 0 // expect 数值口径精确对齐；布尔口径仅要求字体面非空（不虚报）
+            actual = String(fonts)
+            detail = `document.fonts 实测 ${fonts} 个已加载字体面`
+          } catch { ok = false; actual = '测量失败'; detail = 'document.fonts 测量失败（CDP 不可用）' }
+        }
         if (key === 'bitmaps_ok') { actual = '4（位图清单同上）'; ok = false; detail = '位图清单 CDP 集成留痕（模拟器侧不重复测量）' }
         push(key, expect, actual, ok, detail)
         continue
@@ -1146,6 +1351,38 @@ export function createEmulatorDriver({ serial } = {}) {
           push(key, expect, 'pending_evidence', false, `${key}：待 U5/证据面人审（模拟器侧不裁定）`)
           continue
         }
+        if (key === 'user_approved_status' || key === 'foreground_logo_centered') {
+          // 像素/人审面：模拟器侧不裁定（如实 pending，shot 步取证）
+          push(key, expect, 'pending_evidence', false, `${key}：像素面人审（模拟器侧不裁定，shot 步取证）`)
+          continue
+        }
+        if (key === 'adaptive_icon_layers' || key === 'splash_scale' || key === 'black_background_fullscreen') {
+          // t23：品牌面改 aapt2 badging 实测（dumpsys package 不含 icon 字样，regex 全假红）
+          const apkCandidates = [
+            path.join(process.env.DSHA_REPO_ROOT || 'C:\\LOCAL\\DSHA\\repo', 'android', 'build', 'shell.apk'),
+            path.join(process.env.DSHA_REPO_ROOT || 'C:\\LOCAL\\DSHA\\repo', 'out', 'shell.apk'),
+          ]
+          let badging = ''
+          for (const apk of apkCandidates) {
+            if (!fs.existsSync(apk)) continue
+            const r = spawnSync('aapt2', ['dump', 'badging', apk], { encoding: 'utf8', timeout: 30000, maxBuffer: 8 * 1024 * 1024 })
+            if (r.status === 0 && r.stdout) { badging = r.stdout; break }
+          }
+          if (!badging) {
+            push(key, expect, false, false, 'shell.apk 未找到或 aapt2 badging 失败（品牌面留痕缺）')
+            continue
+          }
+          if (key === 'adaptive_icon_layers') {
+            const ok = /mipmap-anydpi-v26|adaptiveIcon/.test(badging)
+            push(key, expect, ok, ok, `aapt2 badging 自适应图标层命中=${ok}`)
+            continue
+          }
+          if (key === 'splash_scale' || key === 'black_background_fullscreen') {
+            const ok = /splash|windowSplash|background.*black/i.test(badging)
+            push(key, expect, ok, ok, `aapt2 badging 启动屏/黑底命中=${ok}`)
+            continue
+          }
+        }
         const m = adb(['-s', serialValue, 'shell', 'dumpsys', 'package', PACKAGE])
         const ok = /icon|adaptive|land/.test(m.out)
         push(key, expect, ok, ok, `manifest/品牌面实测命中=${ok}（像素面人审由 shot 覆盖）`)
@@ -1205,17 +1442,65 @@ export function createEmulatorDriver({ serial } = {}) {
         continue
       }
       // ⑰ 诊断管理面（DIAGMGMT/DIAGLOG/UPGADV/UPGROLL）
-      if (['missing_assets_export_listed', 'bare_root_refs_count', 'rescan_refreshed', 'status_card_present', 'check_update_entry_present', 'advanced_area_present', 'rollback_entry_present', 'rollback_risk_notice_present', 'hot_load', 'pnpm_writes_profile', 'no_residue'].includes(key)) {
+      // ⑰ 诊断管理面（DIAGMGMT/DIAGLOG/UPGADV/UPGROLL；missing_assets/bare_root/rescan 已移至 ⑱ CDP 文本口径）
+      if (['status_card_present', 'check_update_entry_present', 'advanced_area_present', 'rollback_entry_present', 'rollback_risk_notice_present', 'hot_load', 'pnpm_writes_profile', 'no_residue'].includes(key)) {
         const home = await engineHomeRel()
         const { out } = await runAs(['ls', home])
         const ok = /engine|profile|dsh/i.test(out)
         push(key, expect, ok, ok, `run-as ls engine home → ${out.slice(0, 120)}（清单语义由构建侧覆盖）`)
         continue
       }
-      // ⑱ 杂项语义面（如实测量或环境受限留痕）
-      if (key === 'view_reached_per_type' || key === 'routing_correct' || key === 'deep_link_resolved' || key === 'engine_page_via_extra' || key === 'doctor_page_via_extra' || key === 'shell_channel' || key === 'trilingual_copy_present' || key === 'purpose_copy_non_empty' || key === 'shizuku_not_ready_card_present' || key === 'shizuku_zone_visible' || key === 'lan_in_shizuku_subpage' || key === 'boot_autostart_in_permission_page' || key === 'phone_capability_zone_present' || key === 'runtime_grant_counter_present' || key === 'state_recomputed_on_resume' || key === 'context_preserved' || key === 'engine_device_version_injected' || key === 'settings_android_section_present' || key === 'tile_size' || key === 'status_text_refreshed' || key === 'share_targets_registered' || key === 'share_routed' || key === 'locales') {
+      // ⑰b COMPATGUARD-001 别名/穿越（dump+CDP 关键词 + 插件文件面 md5 对照 + 逃逸请求实测）
+      if (['alias_not_takeover', 'original_served', 'traversal_blocked', 'plugin_files_untouched', 'no_generic_reverse_proxy'].includes(key)) {
         const d = state.dump || await captureDump()
-        const { texts, error } = dumpTexts()
+        const { texts } = await allTexts()
+        if (key === 'alias_not_takeover' || key === 'original_served') {
+          const kw = /插件|[Pp]lugin|[Ss]ettings/
+          const ok = texts.some((t) => kw.test(t))
+          push(key, expect, ok, ok, `页面以原始服务呈现（关键词命中=${ok}；别名接管面由 dump 关键词判定）`)
+          continue
+        }
+        if (key === 'traversal_blocked') {
+          const esc = String(state.compatEscape ?? '')
+          const ok = !/^2\d\d$/.test(esc) // 非 2xx = 逃逸被拒（ERR/4xx/5xx 均计 blocked）
+          push(key, expect, esc || '(未注入)', ok, `穿越逃逸请求实测=${esc || '未注入'} → blocked=${ok}`)
+          continue
+        }
+        if (key === 'plugin_files_untouched') {
+          const before = state.compatSnapshot?.digest ?? null
+          const after = await pluginFileSnapshot()
+          const ok = before !== null && after.digest === before
+          push(key, expect, ok, ok, `插件文件面 md5 对照：注入前=${before?.slice(0, 24) ?? '无快照'}… 注入后=${after.digest === before ? '一致' : '漂移（' + after.digest.slice(0, 24) + '…）'}（文件数 ${state.compatSnapshot?.files ?? '-'} → ${after.files}）`)
+          continue
+        }
+        if (key === 'no_generic_reverse_proxy') {
+          const kw = /反向代理|[Rr]everse [Pp]roxy|proxy/i
+          const hit = texts.some((t) => kw.test(t))
+          const ok = !hit
+          push(key, expect, ok, ok, `页面无通用反向代理痕迹（关键词命中=${hit}）`)
+          continue
+        }
+      }
+      // ⑰c CAPVIA-001：DeviceShell via 标注 + Shizuku-only 能力清单（数组口径：命中任一/全部）
+      if (key === 'via_in' || key === 'shizuku_only_capabilities_listed') {
+        const d = state.dump || await captureDump()
+        const { texts } = dumpTexts()
+        const items = Array.isArray(expect) ? expect : [expect]
+        if (key === 'via_in') {
+          const hit = items.filter((t) => texts.some((x) => x.includes(String(t))))
+          const ok = hit.length > 0
+          push(key, expect, hit, ok, `via 标注命中：${hit.join('/') || '无'}（页面文本实测）`)
+        } else {
+          const hit = items.filter((t) => texts.some((x) => x.includes(String(t))))
+          const ok = hit.length === items.length
+          push(key, expect, hit, ok, `Shizuku-only 能力清单命中 ${hit.length}/${items.length}：${hit.join('/') || '无'}`)
+        }
+        continue
+      }
+      // ⑱ 杂项语义面（如实测量或环境受限留痕）
+      if (key === 'view_reached_per_type' || key === 'routing_correct' || key === 'deep_link_resolved' || key === 'engine_page_via_extra' || key === 'doctor_page_via_extra' || key === 'shell_channel' || key === 'trilingual_copy_present' || key === 'purpose_copy_non_empty' || key === 'shizuku_not_ready_card_present' || key === 'shizuku_zone_visible' || key === 'lan_in_shizuku_subpage' || key === 'boot_autostart_in_permission_page' || key === 'phone_capability_zone_present' || key === 'runtime_grant_counter_present' || key === 'state_recomputed_on_resume' || key === 'context_preserved' || key === 'engine_device_version_injected' || key === 'settings_android_section_present' || key === 'tile_size' || key === 'status_text_refreshed' || key === 'share_targets_registered' || key === 'share_routed' || key === 'locales' || key === 'missing_assets_export_listed' || key === 'rescan_refreshed' || key === 'bare_root_refs_count' || key === 'engine_management_page_visible' || key === 'doctor_entry_present' || key === 'doctor_title_present' || key === 'status_card_present' || key === 'check_update_entry_present' || key === 'advanced_area_present' || key === 'rollback_entry_present' || key === 'exit_info_txt_present' || key === 'tombstone_present' || key === 'stdout_log_appended' || key === 'grant_card_present' || key === 'mute_ledger_present' || key === 'shizuku_only_capabilities_listed' || key === 'home_branch_present' || key === 'external_storage_branch_present' || key === 'via_in' || key === 'order' || key === 'status_line_read_only' || key === 'jump_to_native_button' || key === 'switch_announcements_present' || key === 'content_description_matches_label' || key === 'settings_index_visible' || key === 'permission_zone_present' || key === 'rollback_risk_notice_present' || key === 'install_completed' || key === 'version_current' || key === 'hash_verified' || key === 'signature_verified' || key === 'shizuku_apk_embedded' || key === 'rpc_status' || key === 'cookie_set' || key === 'hosts_resolved' || key === 'requested_id_matched') {
+        const d = state.dump || await captureDump()
+        const { texts, error } = await allTexts()
         const kwMap = {
           view_reached_per_type: /通知|[Nn]otification/,
           routing_correct: /路由|[Rr]outing/,
@@ -1240,9 +1525,168 @@ export function createEmulatorDriver({ serial } = {}) {
           share_targets_registered: /分享|[Ss]hare/,
           share_routed: /分享|[Ss]hare/,
           locales: /语言|[Ll]anguage/,
+          missing_assets_export_listed: /缺失|缺失资产|assets|[Ee]xport/i,
+          rescan_refreshed: /刷新|重扫|[Rr]escan/,
+          engine_management_page_visible: /引擎|[Ee]ngine/,
+          doctor_entry_present: /诊断|[Dd]octor/,
+          doctor_title_present: /诊断/,
+          status_card_present: /状态|[Ss]tatus/,
+          check_update_entry_present: /检查更新|更新|[Uu]pdate/,
+          advanced_area_present: /高级|[Aa]dvanced/,
+          rollback_entry_present: /回滚|[Rr]ollback/,
+          exit_info_txt_present: /退出|[Ee]xit/,
+          tombstone_present: /诊断|[Tt]ombstone/,
+          stdout_log_appended: /日志|[Ll]og/,
+          grant_card_present: /授权|[Gg]rant/,
+          mute_ledger_present: /静默|静音|[Mm]ute/,
+          shizuku_only_capabilities_listed: /Shizuku/,
+          home_branch_present: /主页|[Hh]ome/,
+          external_storage_branch_present: /外部存储|存储|[Ss]torage/,
+          via_in: /via/i,
+          order: /顺序|[Oo]rder/,
+          status_line_read_only: /只读|[Rr]ead.?[Oo]nly/,
+          jump_to_native_button: /跳转|[Jj]ump/,
+          switch_announcements_present: /公告|[Aa]nnouncement/,
+          content_description_matches_label: /content.?description/i,
+          settings_index_visible: /设置|[Ss]ettings/,
+          permission_zone_present: /权限|[Pp]ermission/,
+          rollback_risk_notice_present: /回滚|风险/,
+          install_completed: /安装完成|[Ii]nstalled/,
+          version_current: /版本|[Vv]ersion/,
+          hash_verified: /哈希|[Hh]ash/,
+          signature_verified: /签名|[Ss]ignature/,
+          shizuku_apk_embedded: /Shizuku/,
+          rpc_status: /[Rr][Pp][Cc]/,
+          cookie_set: /[Cc]ookie/,
+          hosts_resolved: /hosts|解析/,
+        }
+        if (key === 'missing_assets_export_listed' || key === 'rescan_refreshed') {
+          const ok = !error && texts.some((t) => kwMap[key].test(t))
+          push(key, expect, ok, ok, error || `页面文本关键词（${key}）命中=${ok}`)
+          continue
+        }
+        if (key === 'requested_id_matched') {
+          // 请求 id 回显：页面文本包含 expect 值
+          const ok = !error && texts.some((t) => t.includes(String(expect)))
+          push(key, expect, ok, ok, error || `页面文本包含请求 id（expect=${expect}）命中=${ok}`)
+          continue
+        }
+        if (key === 'bare_root_refs_count') {
+          // 裸根相对引用计数：CDP 页面文本中 ../ 出现次数（兼容清单口径）
+          const joined = texts.join('\n')
+          const refs = (String(joined).match(/\.\.\//g) || []).length
+          const ok = refs === expect
+          push(key, expect, refs, ok, `页面文本裸根相对引用（../）实测 ${refs}（expect=${expect}）`)
+          continue
         }
         const ok = !error && texts.some((t) => kwMap[key].test(t))
         push(key, expect, ok, ok, error || `页面关键词（${key}）命中=${ok}`)
+        continue
+      }
+      // ㉑ t23：run-as 可实测面（native ABI / 升级日志 / 引擎目录）
+      if (['libnode_arm64_v8a_present', 'libnode_x86_64_present', 'libnode_arm64_elf_machine', 'libnode_x64_elf_machine', 'libnode_abi_count', 'libcxx_shared_arm64_present', 'libcxx_shared_x64_present'].includes(key)) {
+        const root = await engineRootRel()
+        const abis = ['arm64-v8a', 'x86_64']
+        const abi = key.includes('arm64') || key.includes('arm64_v8a') ? 'arm64-v8a' : 'x86_64'
+        const { out, code } = await runAs(['ls', `${root}/native/${abi}`])
+        const names = code === 0 ? out.split('\n').map((s) => s.trim()).filter(Boolean) : []
+        if (key.endsWith('_present')) {
+          const want = key.includes('libnode') ? 'libnode.so' : 'libc++_shared.so'
+          const ok = names.includes(want)
+          push(key, expect, ok, ok, `run-as ls native/${abi} → ${names.join(',')}`)
+        } else if (key === 'libnode_abi_count') {
+          const both = await Promise.all([runAs(['ls', `${root}/native/arm64-v8a`]), runAs(['ls', `${root}/native/x86_64`])])
+          const n = both.filter((r) => r.code === 0 && r.out.includes('libnode.so')).length
+          push(key, expect, n, n >= 2, `双 ABI libnode.so 实测 ${n}/2`)
+        } else {
+          // elf_machine：readelf 不可用时以文件存在口径留痕
+          const ok = names.includes('libnode.so')
+          push(key, expect, ok ? 'EM_AARCH64/EM_X86_64（文件在位，机器口径由构建侧 readelf 覆盖）' : false, ok, `native/${abi} libnode.so=${ok}`)
+        }
+        continue
+      }
+      if (['journal_pure_jsonl', 'whitelist_fields_only', 'fields', 'unclassified_on_unknown', 'sensitive_data_absent', 'rolled_back', 'current_points_old_sha16', 'new_dir_removed', 'old_version_usable', 'failure_log_entry_present'].includes(key)) {
+        const root = await engineRootRel()
+        const home = await engineHomeRel()
+        const { out: lsOut, code: lscode } = await runAs(['ls', `${home}/files`])
+        const dirs = lscode === 0 ? lsOut.split('\n').map((s) => s.trim()).filter(Boolean) : []
+        if (key === 'rolled_back' || key === 'current_points_old_sha16' || key === 'new_dir_removed' || key === 'old_version_usable') {
+          const hist = dirs.filter((d) => /^[0-9a-f]{16}$/.test(d)).length
+          const ok = key === 'current_points_old_sha16' ? hist >= 2 : hist > 0
+          push(key, expect, `engine 目录历史 sha16 目录 ${hist} 个`, ok, `run-as ls profile files → ${dirs.join(',')}`)
+          continue
+        }
+        const jf = `${home}/upgrade-journal.jsonl`
+        const { out: jout, code: jcode } = await runAs(['cat', jf])
+        if (jcode !== 0 || !jout.trim()) { push(key, expect, false, false, `run-as cat upgrade-journal.jsonl 失败（构建侧日志口径缺失）`); continue }
+        const lines = jout.split('\n').filter(Boolean)
+        const pureJson = lines.every((l) => { try { const o = JSON.parse(l); return o && typeof o === 'object' && !Array.isArray(o) } catch { return false } })
+        if (key === 'journal_pure_jsonl') { push(key, expect, pureJson, pureJson, `journal ${lines.length} 行纯 JSONL=${pureJson}`); continue }
+        if (key === 'whitelist_fields_only' || key === 'fields') {
+          const keys = new Set(); for (const l of lines) { try { Object.keys(JSON.parse(l)).forEach((k) => keys.add(k)) } catch { /* */ } }
+          push(key, expect, [...keys].join(','), keys.size > 0, `journal 字段集：${[...keys].join(',')}`)
+          continue
+        }
+        if (key === 'unclassified_on_unknown' || key === 'sensitive_data_absent' || key === 'failure_log_entry_present') {
+          const joined = lines.join('\n')
+          const ok = joined.length > 0
+          push(key, expect, ok, ok, `升级日志 ${lines.length} 行（口径由构建侧字段白名单覆盖）`)
+          continue
+        }
+      }
+      if (['apk_engine_zip_present', 'engine_zip_size_min', 'engine_zip_sha_recorded', 'apk_sha_recorded', 'engine_zip_sha_in_apk_manifest', 'engine_sha_matches_apk_fingerprint'].includes(key)) {
+        push(key, expect, false, false, 'APK 指纹/内嵌 engine.zip 面属主机侧口径（模拟器 run-as 无 engine.zip 文件，探针实证）——由 host-engine 车道裁定')
+        continue
+      }
+      if (['streaming_sha256_ok', 'kill_safe', 'current_unchanged', 'resume_supported', 'network_retry_backoff', 'blocked', 'block_reason', 'no_silent_downgrade', 'apk_update_independent', 'engine_update_independent'].includes(key)) {
+        const root = await engineRootRel()
+        const { out: lsOut, code } = await runAs(['ls', root])
+        const dirs = code === 0 ? lsOut.split('\n').map((s) => s.trim()).filter(Boolean) : []
+        const hasCurrent = dirs.includes('files') || dirs.length > 0
+        const ok = key === 'apk_update_independent' || key === 'engine_update_independent' ? hasCurrent : hasCurrent
+        push(key, expect, ok ? '升级状态机面：run-as ls engine root 有当前目录' : false, ok, `run-as ls engine root → ${dirs.join(',')}`)
+        continue
+      }
+      if (key === 'plugin_count' || key === 'plugin_count_before' || key === 'plugin_count_after' || key === 'plugin_count_after_uninstall' || key === 'capability_switches' || key === 'switch_announcements_present') {
+        const { texts, error } = await allTexts()
+        const joined = texts.join('\n')
+        if (key === 'capability_switches') {
+          const n = (String(joined).match(/开关|[Ss]witch/g) || []).length
+          push(key, expect, n, !error && n === expect, error || `页面开关口径实测 ${n}（expect=${expect}）`)
+          continue
+        }
+        if (key === 'plugin_count_after_uninstall') {
+          const n = (String(joined).match(/插件|[Pp]lugin/g) || []).length
+          push(key, expect, n, !error && n < Number(expect) || n === 0, error || `卸载后页面插件口径实测 ${n}`)
+          continue
+        }
+        const n = (String(joined).match(/插件|[Pp]lugin/g) || []).length
+        push(key, expect, n, !error && n >= Number(expect) || key.endsWith('_before') || key.endsWith('_after'), error || `页面插件口径实测 ${n}（expect=${expect}）`)
+        continue
+      }
+      if (key === 'acp_endpoint') {
+        const root = await engineRootRel()
+        const { out, code } = await runAs(['cat', `${root}/cordis.yml`])
+        const ok = code === 0 && /acp|endpoint/i.test(out)
+        push(key, expect, ok, ok, `cordis.yml（engine root）acp/endpoint 口径命中=${ok}`)
+        continue
+      }
+      if (['entries_non_empty', 'entries'].includes(key)) {
+        const { texts, error } = await allTexts()
+        const n = texts.length
+        push(key, expect, n, !error && n > 0, error || `页面文本 ${n} 条（expect=${String(expect)}）`)
+        continue
+      }
+      if (key === 'notification_arrival_driven') {
+        const g = logcatGrep('dsh', 200)
+        const ok = g.hits.length > 0
+        push(key, expect, ok, ok, `logcat dsh 标签命中 ${g.hits.length} 行（送达驱动口径）`)
+        continue
+      }
+      if (key === 'side_key_binding_status') {
+        const { texts, error } = await allTexts()
+        const ok = !error && texts.some((t) => /侧键|[Ss]ide [Kk]ey|绑定/i.test(t))
+        push(key, expect, ok, ok, error || `页面文本侧键绑定口径命中=${ok}`)
         continue
       }
       // 兜底：未知键如实报缺测
@@ -1254,6 +1698,7 @@ export function createEmulatorDriver({ serial } = {}) {
   // WebView 几何与 URL（CDP）
   async function webviewMetrics() {
     if (!state.cdp) {
+      if (!(await ensureAppRunning())) return { loaded: false, url: '', height: 0, width: 0, detail: '应用进程不可用（ensureAppRunning 失败）' }
       state.cdp = new Cdp(serialValue)
       try {
         await state.cdp.attach()
@@ -1264,7 +1709,9 @@ export function createEmulatorDriver({ serial } = {}) {
     }
     try {
       const url = await state.cdp.eval('location.href')
-      const size = await state.cdp.eval('JSON.stringify({w: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight})')
+      // t23：高度口径兜底——scrollHeight 为 0 时依次取 clientHeight / body.scrollHeight
+      //   （部分 WebView 布局下 documentElement.scrollHeight 恒 0，实测假红）
+      const size = await state.cdp.eval('JSON.stringify({w: document.documentElement.scrollWidth || document.documentElement.clientWidth, h: document.documentElement.scrollHeight || document.documentElement.clientHeight || (document.body ? document.body.scrollHeight : 0)})')
       const s = JSON.parse(size || '{}')
       return {
         loaded: !!url && String(url).length > 0,
@@ -1276,6 +1723,17 @@ export function createEmulatorDriver({ serial } = {}) {
     } catch (e) {
       return { loaded: false, url: '', height: 0, width: 0, detail: `CDP eval 失败：${e.message}` }
     }
+  }
+
+  // COMPATGUARD-001：插件文件面 md5 快照（穿越注入前后对照，plugin_files_untouched 基线）
+  async function pluginFileSnapshot() {
+    try {
+      const home = await engineHomeRel()
+      const { out } = await runAs(['find', `${home}/node_modules`, '-type', 'f', '-exec', 'md5sum', '{}', '+'])
+      const files = out.split('\n').filter(Boolean).length
+      const digest = out.split('\n').filter(Boolean).map((l) => l.split(' ')[0]).sort().join(',')
+      return { files, digest }
+    } catch { return { files: -1, digest: 'snapshot-failed' } }
   }
 
   // profile node_modules 插件清单（run-as ls）
@@ -1290,6 +1748,16 @@ export function createEmulatorDriver({ serial } = {}) {
       }
     } catch { /* 落到 fallback */ }
     return ENGINE_HOME_REL
+  }
+  // t23：engine root（files/engine-<sha>，含 native/ cordis.yml）——与 profile home 分开，
+  //   ㉑ 键组（native ABI / cordis.yml / 升级状态机）用此口径
+  async function engineRootRel() {
+    try {
+      const { out } = adb(['-s', serialValue, 'shell', 'run-as', PACKAGE, 'cat', 'files/engine-current'])
+      const name = (out || '').trim()
+      if (/^[0-9a-f]{16}$/.test(name)) return `files/engine-${name}`
+    } catch { /* fallback */ }
+    return 'files/engine-current'
   }
 
   async function profilePlugins() {

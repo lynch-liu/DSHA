@@ -1,0 +1,298 @@
+[
+  {
+    "id": "autoalarm-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\autoalarm\\autoalarm-001.yml"
+  },
+  {
+    "id": "automgt-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\automgt\\automgt-001.yml"
+  },
+  {
+    "id": "autonative-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\autonative\\autonative-001.yml"
+  },
+  {
+    "id": "autonotify-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\autonotify\\autonotify-001.yml"
+  },
+  {
+    "id": "capaccess-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\capaccess\\capaccess-001.yml"
+  },
+  {
+    "id": "capbg-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\capbg\\capbg-001.yml"
+  },
+  {
+    "id": "capcard-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\capcard\\capcard-001.yml"
+  },
+  {
+    "id": "capvia-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\capvia\\capvia-001.yml"
+  },
+  {
+    "id": "capworkdir-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\capworkdir\\capworkdir-001.yml"
+  },
+  {
+    "id": "compatalias-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\compatalias\\compatalias-001.yml"
+  },
+  {
+    "id": "compatscan-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\compatscan\\compatscan-001.yml"
+  },
+  {
+    "id": "diagdoctor-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\diagdoctor\\diagdoctor-001.yml"
+  },
+  {
+    "id": "diaglog-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\diaglog\\diaglog-001.yml"
+  },
+  {
+    "id": "diagmgmt-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\diagmgmt\\diagmgmt-001.yml"
+  },
+  {
+    "id": "eng-market-001",
+    "exit": 1,
+    "ms": 860,
+    "failed": 2,
+    "steps": 5,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "eng-plug-002",
+    "exit": 1,
+    "ms": 724,
+    "failed": 1,
+    "steps": 5,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "eng-plugins-001",
+    "exit": 1,
+    "ms": 300008,
+    "failed": null,
+    "steps": null,
+    "tail": " || "
+  },
+  {
+    "id": "eng-skin-001",
+    "exit": 0,
+    "ms": 5944,
+    "failed": 0,
+    "steps": 3,
+    "complete": true,
+    "tail": "reporter=both · result.json → C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-L3L4\\eng-skin-001/result.json · report.html → C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-L3L4\\eng-skin-001/report.html | 退出码 0（全绿） | "
+  },
+  {
+    "id": "eng-tools-001",
+    "exit": 1,
+    "ms": 852,
+    "failed": 1,
+    "steps": 4,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "entry-ball-001",
+    "exit": 1,
+    "ms": 899,
+    "failed": 2,
+    "steps": 5,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "entry-deep-002",
+    "exit": 1,
+    "ms": 2817,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "entry-native-001",
+    "exit": 1,
+    "ms": 18658,
+    "failed": 2,
+    "steps": 9,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "entry-notify-001",
+    "exit": 1,
+    "ms": 4514,
+    "failed": 1,
+    "steps": 5,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "entry-shortcut-001",
+    "exit": 1,
+    "ms": 4621,
+    "failed": 1,
+    "steps": 5,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "entry-web-001",
+    "exit": 1,
+    "ms": 14841,
+    "failed": 2,
+    "steps": 7,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "entry-widget-001",
+    "exit": 1,
+    "ms": 4680,
+    "failed": 2,
+    "steps": 5,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "perm-zone-001",
+    "exit": 1,
+    "ms": 11309,
+    "failed": 2,
+    "steps": 5,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "permautostart-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\permautostart\\permautostart-001.yml"
+  },
+  {
+    "id": "permcopy-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\permcopy\\permcopy-001.yml"
+  },
+  {
+    "id": "permdeep-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\permdeep\\permdeep-001.yml"
+  },
+  {
+    "id": "permdev-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\permdev\\permdev-001.yml"
+  },
+  {
+    "id": "shk-card-001",
+    "exit": 1,
+    "ms": 5075,
+    "failed": 1,
+    "steps": 3,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "shk-guide-001",
+    "exit": 1,
+    "ms": 4959,
+    "failed": 1,
+    "steps": 3,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "shkinstall-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\shkinstall\\shkinstall-001.yml"
+  },
+  {
+    "id": "ui-access-001",
+    "exit": 1,
+    "ms": 2495,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "ui-brand-001",
+    "exit": 1,
+    "ms": 10433,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "ui-inject-001",
+    "exit": 1,
+    "ms": 5655,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "ui-page-002",
+    "exit": 1,
+    "ms": 5511,
+    "failed": 3,
+    "steps": 5,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  ||       ✗ 跳系统设置失败：Error: Activity not started, unable to resolve Intent { act=android.settings.SETTINGS flg=0x10000000 pkg=com.dsh.shell } | "
+  },
+  {
+    "id": "ui-set-002",
+    "exit": 1,
+    "ms": 5013,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "ui-settings-001",
+    "exit": 1,
+    "ms": 5069,
+    "failed": 2,
+    "steps": 4,
+    "complete": true,
+    "tail": "退出码 1（存在 FAIL） |  || "
+  },
+  {
+    "id": "ui-web-001",
+    "exit": 1,
+    "ms": 300010,
+    "failed": null,
+    "steps": null,
+    "tail": " || "
+  },
+  {
+    "id": "upgadv-001",
+    "error": "spec missing",
+    "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\upgadv\\upgadv-001.yml"
+  }
+]

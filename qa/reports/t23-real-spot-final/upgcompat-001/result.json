@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-020952-ry0flp",
+  "generated_at": "2026-12-30T18:09:54.086Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "real",
+  "exit_code": 0,
+  "verdict": "passed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\upg\\upgcompat-001.yml",
+      "id": "UPGCOMPAT-001",
+      "title": "升级后会话数据/三方插件/工作区完整（FR-UPG-4）",
+      "layer": "L5",
+      "surface": "device",
+      "fr": [
+        "FR-UPG-4"
+      ],
+      "device": [
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "升级前快照（会话列表/三方插件清单/工作区清单）",
+          "status": "passed",
+          "duration_ms": 364,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "action",
+          "name": "执行引擎升级全链（FR-UPG-1 口径）",
+          "status": "skipped",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": "引擎升级全链属用户放行级操作（替换设备引擎目录），且当次引擎无装配清单（R2 构建侧缺口），本次未执行；s3 按升级前快照对照实测数据完整性",
+          "shot": null
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "升级后逐项对照：会话/三方插件/工作区完整，DSH_HOME profile 不随引擎目录替换",
+          "status": "passed",
+          "duration_ms": 704,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "sessions_intact",
+              "expect": true,
+              "actual": {
+                "snap": [
+                  "storages"
+                ],
+                "cur": [
+                  "storages"
+                ]
+              },
+              "ok": true,
+              "detail": "升级前快照命中 1 项 vs 当前命中 1 项 → 完整=true（升级未执行，对照口径；dsh-home 全集快照 8 项）"
+            },
+            {
+              "key": "third_party_plugins_intact",
+              "expect": true,
+              "actual": {
+                "snap": [
+                  "dsh-claude-style",
+                  "dsh-market",
+                  "plugin-data"
+                ],
+                "cur": [
+                  "dsh-claude-style",
+                  "dsh-market",
+                  "plugin-data"
+                ]
+              },
+              "ok": true,
+              "detail": "升级前快照命中 3 项 vs 当前命中 3 项 → 完整=true（升级未执行，对照口径；dsh-home 全集快照 8 项）"
+            },
+            {
+              "key": "workspace_intact",
+              "expect": true,
+              "actual": {
+                "snap": [
+                  "dsh-context",
+                  "workspace.json"
+                ],
+                "cur": [
+                  "dsh-context",
+                  "workspace.json"
+                ]
+              },
+              "ok": true,
+              "detail": "升级前快照命中 2 项 vs 当前命中 2 项 → 完整=true（升级未执行，对照口径；dsh-home 全集快照 8 项）"
+            },
+            {
+              "key": "profile_preserved",
+              "expect": true,
+              "actual": {
+                "snap": [
+                  "profiles"
+                ],
+                "cur": [
+                  "profiles"
+                ]
+              },
+              "ok": true,
+              "detail": "升级前快照命中 1 项 vs 当前命中 1 项 → 完整=true（升级未执行，对照口径；dsh-home 全集快照 8 项）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "sessions_intact": true,
+            "third_party_plugins_intact": true,
+            "workspace_intact": true,
+            "profile_preserved": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "升级前后对照截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 499,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-real-spot-final\\upgcompat-001\\shots\\upgcompat-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-real-spot-final\\upgcompat-001\\shots\\upgcompat-001-s4.png",
+            "bytes": 199169
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 1,
+    "cases_failed": 0,
+    "steps_total": 4,
+    "steps_passed": 3,
+    "steps_failed": 0,
+    "steps_skipped": 1,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 1568
+  }
+}

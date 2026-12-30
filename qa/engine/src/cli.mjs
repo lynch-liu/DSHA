@@ -168,7 +168,14 @@ async function runCase(specFile, device, outDir, deviceName) {
               rec.status = 'failed';
               for (const a of rec.assertions) a.detail = `${a.detail}；${failReason}`;
             } else {
-              rec.status = rec.assertions.every((a) => a.ok) ? 'passed' : 'failed';
+              // R6 空绿堵洞：assert 步零断言产出 = 驱动词面未收录该 expect 键集，
+              //   不得以 every()=true 空绿放行（t19 四个 L2 语义用例曾因此假绿）
+              if (rec.assertions.length === 0) {
+                rec.status = 'failed';
+                rec.error = 'assert 步零断言产出（驱动词面未收录该 expect 键集）——R6 如实判失败，不得空绿';
+              } else {
+                rec.status = rec.assertions.every((a) => a.ok) ? 'passed' : 'failed';
+              }
             }
           } else if (step.type === 'shot') {
             rec.shot = device.captureShot(step.path, outDir);

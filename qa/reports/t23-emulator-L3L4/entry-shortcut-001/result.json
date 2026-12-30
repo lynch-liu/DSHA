@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-000611-w0occq",
+  "generated_at": "2026-12-30T16:06:16.454Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\entry\\entry-shortcut-001.yml",
+      "id": "ENTRY-SHORTCUT-001",
+      "title": "快捷方式与 requestPinShortcut（FR-ENTRY-5，侧键待补）",
+      "layer": "L4",
+      "surface": "device",
+      "fr": [
+        "FR-ENTRY-5"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "长按应用图标观察静态/动态快捷方式",
+          "status": "passed",
+          "duration_ms": 2045,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "静态/动态快捷方式发布在位",
+          "status": "passed",
+          "duration_ms": 2000,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "static_shortcuts_present",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "dumpsys 快捷方式面命中=true"
+            },
+            {
+              "key": "dynamic_shortcuts_present",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "dumpsys 快捷方式面命中=true"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "static_shortcuts_present": true,
+            "dynamic_shortcuts_present": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "action",
+          "name": "requestPinShortcut 钉一张快捷方式",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "钉快捷方式成功；侧键绑定验证列为待补（真机未记）",
+          "status": "failed",
+          "duration_ms": 270,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "pin_shortcut_ok",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "dumpsys 快捷方式面命中=true"
+            },
+            {
+              "key": "side_key_binding_status",
+              "expect": "pending_evidence",
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "pin_shortcut_ok": true,
+            "side_key_binding_status": "pending_evidence"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shot",
+          "name": "快捷方式菜单截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 238,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-L3L4\\entry-shortcut-001\\shots\\entry-shortcut-001-s5.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-L3L4\\entry-shortcut-001\\shots\\entry-shortcut-001-s5.png",
+            "bytes": 26225
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 5,
+    "steps_passed": 4,
+    "steps_failed": 1,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 4555
+  }
+}

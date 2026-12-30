@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-025558-ek1jv3",
+  "generated_at": "2026-12-30T18:56:06.148Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\perm\\permautostart-001.yml",
+      "id": "PERMAUTOSTART-001",
+      "title": "开机自启开关默认关且幂等注册 BootReceiver（FR-PERM-3）",
+      "layer": "L4",
+      "surface": "native",
+      "fr": [
+        "FR-PERM-3"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "深链唤起原生权限页（自启开关在本页）",
+          "status": "passed",
+          "duration_ms": 4775,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "自启开关在位且默认关",
+          "status": "failed",
+          "duration_ms": 179,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "activity",
+              "expect": "com.dsh.shell/.PermissionActivity",
+              "actual": "com.dsh.shell/.MainActivity",
+              "ok": false,
+              "detail": "前台 activity 实测 com.dsh.shell/.MainActivity"
+            },
+            {
+              "key": "autostart_switch_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面文本命中关键词（自启动开关）=false"
+            },
+            {
+              "key": "autostart_default_off",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面关键词（autostart_default_off）命中=false"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.shell/.PermissionActivity",
+            "autostart_switch_present": true,
+            "autostart_default_off": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "action",
+          "name": "翻转自启开关（SP+组件注册双写）",
+          "status": "passed",
+          "duration_ms": 2192,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "开关状态与 BootReceiver 注册一致（幂等）",
+          "status": "failed",
+          "duration_ms": 501,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "switch_state",
+              "expect": "on",
+              "actual": false,
+              "ok": false,
+              "detail": "页面关键词（switch_state）命中=false"
+            },
+            {
+              "key": "boot_receiver_enabled",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "dumpsys package 命中=false"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "switch_state": "on",
+            "boot_receiver_enabled": true
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shot",
+          "name": "自启开关截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 302,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-batch\\permautostart-001\\shots\\permautostart-001-s5.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-batch\\permautostart-001\\shots\\permautostart-001-s5.png",
+            "bytes": 15580
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 5,
+    "steps_passed": 3,
+    "steps_failed": 2,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 7949
+  }
+}

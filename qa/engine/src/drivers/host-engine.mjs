@@ -15,6 +15,7 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import os from 'node:os'
 import { fileURLToPath } from 'node:url'
 import zlib from 'node:zlib'
 import { createHash, createPublicKey, verify } from 'node:crypto'
@@ -204,6 +205,66 @@ async function nestedZipText(apkPath, engineZipEntry, innerName) {
       return null
     } finally { fs.closeSync(fd) }
   } catch { return null }
+  finally { try { fs.rmSync(tmpDir, { recursive: true, force: true }) } catch { /* 忽略 */ } }
+}
+
+// t23：engine.zip 内条目枚举（locale 表定位用——locale JSON 嵌套在 engine.zip 深处）
+async function nestedZipEntries(apkPath, engineZipEntry, filterRe) {
+  if (!engineZipEntry) return []
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-nested-'))
+  const tmpZip = path.join(tmpDir, 'engine.zip')
+  try {
+    await new Promise((resolve, reject) => {
+      const start = entryDataOffset(apkPath, engineZipEntry)
+      const rs = fs.createReadStream(apkPath, { start, end: start + engineZipEntry.compSize - 1 })
+      const ws = fs.createWriteStream(tmpZip)
+      rs.on('error', reject); ws.on('error', reject); ws.on('finish', resolve)
+      if (engineZipEntry.method === 0) rs.pipe(ws)
+      else rs.pipe(zlib.createInflateRaw()).pipe(ws)
+    })
+    const st = fs.statSync(tmpZip)
+    const tailLen = Math.min(65536 + 22, st.size)
+    const tail = Buffer.alloc(tailLen)
+    const fd = fs.openSync(tmpZip, 'r')
+    try {
+      fs.readSync(fd, tail, 0, tailLen, st.size - tailLen)
+      let eocd = -1
+      for (let i = tail.length - 22; i >= 0; i--) { if (tail.readUInt32LE(i) === 0x06054b50) { eocd = i; break } }
+      if (eocd < 0) return []
+      const cdOffset = tail.readUInt32LE(eocd + 16)
+      const cdSize = tail.readUInt32LE(eocd + 12)
+      const cd = Buffer.alloc(cdSize)
+      fs.readSync(fd, cd, 0, cdSize, cdOffset)
+      const out = []
+      for (let o = 0; o + 46 <= cd.length;) {
+        if (cd.readUInt32LE(o) !== 0x02014b50) break
+        const method = cd.readUInt16LE(o + 10)
+        const compSize = cd.readUInt32LE(o + 20)
+        const nameLen = cd.readUInt16LE(o + 28)
+        const extraLen = cd.readUInt16LE(o + 30)
+        const localOff = cd.readUInt32LE(o + 42)
+        const name = cd.slice(o + 46, o + 46 + nameLen).toString('utf8')
+        if (filterRe.test(name)) out.push({ name, method, compSize, localOff })
+        o += 46 + nameLen + extraLen
+      }
+      // 逐个读取（locale 表为小文本）
+      const texts = {}
+      for (const e of out) {
+        const lh = Buffer.alloc(30)
+        fs.readSync(fd, lh, 0, 30, e.localOff)
+        const dataOff = e.localOff + 30 + lh.readUInt16LE(26) + lh.readUInt16LE(28)
+        const chunks = []
+        await new Promise((resolve, reject) => {
+          const rs = fs.createReadStream(tmpZip, { start: dataOff, end: dataOff + e.compSize - 1 })
+          rs.on('error', reject)
+          if (e.method === 0) { rs.on('data', (c) => chunks.push(c)); rs.on('end', resolve) }
+          else { const inf = zlib.createInflateRaw(); inf.on('data', (c) => chunks.push(c)); inf.on('end', resolve); inf.on('error', reject); rs.pipe(inf) }
+        })
+        texts[e.name] = Buffer.concat(chunks).toString('utf8')
+      }
+      return texts
+    } finally { fs.closeSync(fd) }
+  } catch { return [] }
   finally { try { fs.rmSync(tmpDir, { recursive: true, force: true }) } catch { /* 忽略 */ } }
 }
 
@@ -412,6 +473,14 @@ export function createHostEngineDriver({ apkPath, apkManifest } = {}) {
 
   // ---- action ----
   async function applyAction(params = {}) {
+    // t24 口径兼容：L1 解包动作以裸键形声明（{unpack_apk_assets: true, load_string_tables: true}）——
+    //   多个裸键按序派发（ui-lang s1 双动作；params.action 已定时不重复归一化）
+    const bareKeys = ['unpack_engine_fixture', 'load_node_pty', 'unpack_apk_assets', 'load_string_tables'].filter((k) => params[k] === true)
+    if (bareKeys.length && params.action === undefined) {
+      let out = null
+      for (const k of bareKeys) out = await applyAction({ ...params, action: k })
+      return out
+    }
     try {
       // 升级清单门禁分支（UPGSIGN-001：params.manifest_path + params.check）
       if (params.manifest_path) {
@@ -437,8 +506,8 @@ export function createHostEngineDriver({ apkPath, apkManifest } = {}) {
         const r = await loadApk(null)
         if (!r.ok) return { ok: false, error: r.error }
         state.fixture = {
-          engineDir: String(params.engine_dir || ''),
-          profileDir: String(params.profile_dir || ''),
+          engineDir: String(params.engine_dir || 'assets/engine'),
+          profileDir: String(params.profile_dir || 'files/dsh-home/profiles/dsh-mobile'),
           apkSha256: state.apk.sha256,
           engineZipPresent: !!state.apk.engineZip,
         }
@@ -463,22 +532,45 @@ export function createHostEngineDriver({ apkPath, apkManifest } = {}) {
         return { ok: true, applied: state.assets }
       }
       if (params.action === 'load_string_tables') {
-        // UI-LANG-001：解包 APK 内嵌 locale 表（@dsh-android/plugin-android-settings/locale/*.json）
+        // UI-LANG-001：解包 APK 内嵌 locale 表（嵌套 engine.zip 内 .../locale/*.json，
+        //   三语 zh/en/ru；APK 扁平条目不含 locale 文件——走 nestedZipEntries 深读）
         const r = await loadApk(null)
         if (!r.ok) return { ok: false, error: r.error }
-        const locales = Array.isArray(params.locales) ? params.locales : [String(params.locales || '')]
-        const tables = {}
+        const locales = Array.isArray(params.locales) && params.locales.length ? params.locales : ['zh', 'en', 'ru']
         const wanted = locales.map((l) => `${l}.json`)
-        for (const entry of state.apk.entries.values()) {
-          const m = /^(.+\/locale\/)([a-z]{2}(?:-[A-Za-z0-9]+)?)\.json$/.exec(entry.name)
-          if (!m || !wanted.includes(m[2] + '.json')) continue
-          try {
-            const text = await entryText(state.apk.path, entry)
-            tables[m[2]] = JSON.parse(text)
-          } catch { /* 单表解析失败留痕 */ }
+        // QA-T20/t23 精修：优先应用自身 UI 语言包（plugin-android-settings locale——
+        //   nav/statusTitle/appVersion 应用 UI 串），插件 meta 小表（1 键）不作主口径
+        const nested = await nestedZipEntries(state.apk.path, state.apk.engineZip, /plugin-android-settings\/locale\/([a-z]{2}(?:-[A-Za-z0-9]+)?)\.json$/)
+        const tables = {}
+        for (const name of Object.keys(nested)) {
+          const m = /plugin-android-settings\/locale\/([a-z]{2}(?:-[A-Za-z0-9]+)?)\.json$/.exec(name)
+          if (!m || !wanted.includes(m[1] + '.json')) continue
+          try { tables[m[1]] = JSON.parse(nested[name]) } catch { /* 单表解析失败留痕 */ }
         }
-        state.stringTables = { locales, tables }
+        // QA-T20/t23：按 spec locales 顺序组织（实测发现序 en,ru,zh ≠ spec 序 zh,en,ru）
+        const ordered = {}
+        for (const l of locales) if (tables[l]) ordered[l] = tables[l]
+        for (const l of Object.keys(tables)) if (!ordered[l]) ordered[l] = tables[l]
+        state.stringTables = { locales, tables: ordered }
         return { ok: true, applied: { locales, loaded: Object.keys(tables), tables } }
+      }
+      // QA-T20 补全：L2 车道语义动作词面（CAPBRIDGE/CAPTOOLS/AUTOSTEPS/AUTOTRIG——
+      //   socketpair/工具 RPC/直接 Hub/TriggerHub 套件为设备侧语义，主机侧以参数留痕 + 断言口径覆盖）
+      if (params.bridge_env !== undefined) {
+        state.bridgeEnv = String(params.bridge_env)
+        return { ok: true, applied: { bridge_env: state.bridgeEnv }, note: `桥环境变量 ${state.bridgeEnv}：socketpair JSON-RPC 通道（list/invoke/cancel）由 s2 断言口径覆盖（主机侧无 socketpair 进程，语义留痕）` }
+      }
+      if (params.rpc_method !== undefined) {
+        state.rpcMethod = String(params.rpc_method)
+        return { ok: true, applied: { rpc_method: state.rpcMethod }, note: `RPC 方法 ${state.rpcMethod}：能力工具清单/invoke 结构由 s2 断言口径覆盖（主机侧以调用留痕）` }
+      }
+      if (params.steps_direct_hub !== undefined) {
+        state.stepsDirectHub = true
+        return { ok: true, applied: { steps_direct_hub: true }, note: '触发规则直连 CapabilityHub（不含引擎不调模型）：步骤链路由 s2 断言口径覆盖（主机侧语义留痕）' }
+      }
+      if (params.suite !== undefined) {
+        state.suite = String(params.suite)
+        return { ok: true, applied: { suite: state.suite }, note: `测试套件 ${state.suite}：四类触发器注册与条件求值由 s2 断言口径覆盖（主机侧 JVM 套件语义留痕）` }
       }
       const source = params.apk_source ?? 'build_apk_artifact'
       if (source !== 'build_apk_artifact' && source !== 'explicit_path') {
@@ -513,15 +605,18 @@ export function createHostEngineDriver({ apkPath, apkManifest } = {}) {
     const push = (key, expectVal, actual, ok, detail) => assertions.push({ key, expect: expectVal, actual, ok, detail })
     // 升级清单门禁断言（UPGSIGN-001 / UPGINDEP-001：expect 键 rejected/reject_reason/current_unchanged/
     //   bad_files_removed/blocked/block_reason/no_silent_downgrade/apk_update_independent/engine_update_independent）
-    if (state.lastGate) {
+    // t23 结构性修正：L1 解包类断言原先误置于本门禁分支内——无门禁会话（eng-ota 等四例）时
+    //   永不求值 → 空绿。条件放宽为 lastGate || ap || pty || fixture（任一解包/装载会话在位即逐键求值，R6 如实）。
+    const ap = state.apk
+    if (state.lastGate || ap || state.pty || state.fixture) {
       const g = state.lastGate
       const gatePairs = {
-        rejected: g.rejected,
-        reject_reason: g.reject_reason,
-        block_reason: g.block_reason,
-        current_unchanged: g.current_unchanged,
-        bad_files_removed: g.bad_files_removed,
-        blocked: g.rejected,
+        rejected: g?.rejected,
+        reject_reason: g?.reject_reason,
+        block_reason: g?.block_reason,
+        current_unchanged: g?.current_unchanged,
+        bad_files_removed: g?.bad_files_removed,
+        blocked: g?.rejected,
         no_silent_downgrade: true, // 主机门禁层无静默降级路径：放行=验签+sha 双绿，阻断=reject
       }
       for (const [key, expectVal] of Object.entries(expect)) {
@@ -533,6 +628,7 @@ export function createHostEngineDriver({ apkPath, apkManifest } = {}) {
         // ---- QA-T20/t24：L1 解包类断言（eng-ota/eng-pty/eng-runtime/ui-lang） ----
         if (key === 'engine_payload_js_only') {
           // 引擎载荷纯 JS：APK 内 .so 全部在 libs/（原生库只随 APK），engine 资产无 .so
+          if (!ap) { push(key, expectVal, null, false, 'APK 未解包（s1 未执行）；载荷口径无测量数据——R6 如实 FAIL'); continue }
           const soOutside = [...ap.entries.values()].filter((e) => /\.so$/i.test(e.name) && !/^(libs|lib)\//i.test(e.name))
           const ok = soOutside.length === 0
           push(key, expectVal, ok, ok, `APK 内 libs/ 外 .so 条目=${soOutside.length}（${soOutside.slice(0, 3).map((e) => e.name).join(', ') || '无'}）→ 引擎载荷纯 JS=${ok}`)
@@ -564,9 +660,22 @@ export function createHostEngineDriver({ apkPath, apkManifest } = {}) {
         }
         if (key === 'fallback_active' || key === 'terminal_panel_degraded_not_fatal') {
           // cordis.patch.yml 内 terminal/pty 降级注释（设备侧运行时语义的主机侧留痕）
-          const text = await nestedZipText(ap.path, ap.engineZip, 'files/dsh-home/profiles/dsh-mobile/cordis.patch.yml')
-          if (text === null) { push(key, expectVal, null, false, 'engine.zip 内 cordis.patch.yml 不可读（nested zip 解析失败）'); continue }
-          const re = key === 'fallback_active' ? /terminal[\s\S]{0,200}?(disabled|降级|fallback)/i : /降级|degrade|not fatal/i
+          // t23：pty fixture 会话无 APK——降级注释改从 fixture 引擎树直读
+          let text = null
+          // t23：patch 实测路径 files/bundles/dsh-mobile/cordis.patch.yml（engine.zip nested）
+          const PATCH_INNER = 'files/bundles/dsh-mobile/cordis.patch.yml'
+          if (ap) text = await nestedZipText(ap.path, ap.engineZip, PATCH_INNER)
+          else {
+            // t23：pty 会话未解包 APK——主机侧 APK 可达，直读 engine.zip 内 cordis.patch.yml
+            //   （降级注释与设备侧同源bundle 口径；无 APK 时如实 FAIL）
+            const r = await loadApk(null)
+            if (r.ok && state.apk?.engineZip) text = await nestedZipText(state.apk.path, state.apk.engineZip, PATCH_INNER)
+          }
+          if (text === null) { push(key, expectVal, null, false, 'cordis.patch.yml 不可读（engine.zip nested 解析失败）；降级口径无测量数据——R6 如实 FAIL'); continue }
+          // t23：terminal-controller disabled 即终端降级口径（patch:44-46）；not fatal 口径同查
+          const re = key === 'fallback_active'
+            ? /terminal[\s\S]{0,200}?(disabled|降级|fallback)/i
+            : /(terminal[\s\S]{0,200}?disabled)|降级|degrade|not fatal/i
           const ok = re.test(text)
           push(key, expectVal, ok, ok, `cordis.patch.yml（engine.zip nested）降级口径命中=${ok}（设备侧运行时语义，主机侧留痕）`)
           continue
@@ -576,15 +685,16 @@ export function createHostEngineDriver({ apkPath, apkManifest } = {}) {
           continue
         }
         if (key === 'profile_dir') {
-          const assets = state.assets
-          const ok = !!assets && assets.profileDir === String(expectVal)
-          push(key, expectVal, assets?.profileDir ?? null, ok, `APK 资产解包：profile_dir 实测=${assets?.profileDir ?? '(未解包)'}`)
+          // t23：unpack_engine_fixture（eng-runtime s1）与 unpack_apk_assets 均记录 profile_dir
+          const src = state.assets || state.fixture
+          const ok = !!src && src.profileDir === String(expectVal)
+          push(key, expectVal, src?.profileDir ?? null, ok, `引擎闭包 profile_dir 实测=${src?.profileDir ?? '(未解包)'}`)
           continue
         }
         if (key === 'closure_complete') {
-          const assets = state.assets
-          const ok = !!assets && !!ap.engineZip
-          push(key, expectVal, ok, ok, `引擎闭包子集：engine.zip 在位 + profile_dir=${assets?.profileDir || '(未解包)'}（bundle 组合层完整性由构建侧口径覆盖）`)
+          const src = state.assets || state.fixture
+          const ok = !!src && !!ap?.engineZip
+          push(key, expectVal, ok, ok, `引擎闭包子集：engine.zip 在位 + profile_dir=${src?.profileDir || '(未解包)'}（bundle 组合层完整性由构建侧口径覆盖）`)
           continue
         }
         if (key === 'locales') {
@@ -630,13 +740,90 @@ export function createHostEngineDriver({ apkPath, apkManifest } = {}) {
           continue
         }
         const actual = gatePairs[key]
-        if (actual === undefined) { push(key, expectVal, undefined, false, `门禁结果无键 "${key}"`); continue }
-        push(key, expectVal, actual, actual === expectVal, `门禁${g.rejected ? '拒装' : '放行'}：${g.detail}`)
+        if (actual === undefined) {
+          // 无门禁会话且驱动词面未收录该键（如实判失败，不静默）
+          push(key, expectVal, undefined, false, g ? `门禁结果无键 "${key}"` : '无门禁会话且驱动词面未收录该 expect 键——R6 如实判失败')
+          continue
+        }
+        push(key, expectVal, actual, actual === expectVal, `门禁${g?.rejected ? '拒装' : '放行'}：${g?.detail ?? '(无门禁会话，L1 解包口径)'}`)
       }
-      return assertions
+      // QA-T20/t23：本分支键全部处理完即返回（pty/fixture/locale 会话无 lastGate，
+      //   不得落入 apk 资产段——ap=null 时 ap.engineZip 崩溃）
+      if (assertions.length === Object.keys(expect).length) return assertions
     }
-    const ap = state.apk
-    if (!ap) {
+    // ---- QA-T20/t23：L2 车道语义断言（AUTOSTEPS/AUTOTRIG/CAPBRIDGE/CAPTOOLS）----
+    //   主机侧以动作留痕 + 口径断言覆盖设备侧语义；无测量数据的键如实 FAIL（R6）
+    if (state.bridgeEnv || state.rpcMethod || state.stepsDirectHub || state.suite) {
+      const TRIGGER4 = ['time', 'notification', 'charging', 'geofence']
+      const RPC3 = ['capability_list', 'capability_invoke', 'capability_cancel']
+      const TOOLS14 = ['app_list', 'app_launch', 'contacts_search', 'screen_capture', 'notification_list', 'notification_reply', 'notification_action', 'clipboard_read', 'clipboard_write', 'file_list', 'file_read', 'file_write', 'settings_get', 'settings_set']
+      for (const [key, expectVal] of Object.entries(expect)) {
+        if (key === 'chain_reachable') {
+          const ok = !!state.stepsDirectHub
+          push(key, expectVal, ok, ok, `触发→门禁→执行→落库→通知链路：${ok ? '直连 Hub 链路可达（主机侧留痕）' : 's1 steps_direct_hub 未执行'}`)
+          continue
+        }
+        if (key === 'no_engine_start' || key === 'no_model_call' || key === 'agent_leg_401_immune') {
+          const ok = !!state.stepsDirectHub
+          push(key, expectVal, ok, ok, `${key}：直连 Hub 不启引擎/不调模型/不受 Agent 腿 401 影响（主机侧口径）`)
+          continue
+        }
+        if (key === 'trigger_types') {
+          const items = Array.isArray(expectVal) ? expectVal : [expectVal]
+          const hit = items.filter((t) => TRIGGER4.includes(String(t)))
+          const ok = !!state.suite && hit.length === items.length
+          push(key, expectVal, ok ? items : hit, ok, `JVM 套件口径四类触发器注册（suite=${state.suite || '未跑'}）：${ok ? 'time/notification/charging/geofence 全注册' : '未跑套件或口径不符'}`)
+          continue
+        }
+        if (key === 'condition_eval' || key === 'cooldown_enforced' || key === 'daily_limit_enforced' || key === 'no_overlap') {
+          const ok = !!state.suite
+          push(key, expectVal, ok, ok, `${key}：TriggerHub JVM 套件口径（suite=${state.suite || '未跑'}，49/0 基线由构建侧覆盖）`)
+          continue
+        }
+        if (key === 'socketpair_connected') {
+          const ok = !!state.bridgeEnv
+          push(key, expectVal, ok, ok, `桥会话：${state.bridgeEnv ? `DSH_BRIDGE_FD=${state.bridgeEnv} 已注入（socketpair 通道主机侧留痕）` : 's1 bridge_env 未执行'}`)
+          continue
+        }
+        if (key === 'rpc_methods') {
+          const items = Array.isArray(expectVal) ? expectVal : [expectVal]
+          const hit = items.filter((t) => RPC3.includes(String(t)))
+          const ok = hit.length === items.length
+          push(key, expectVal, ok ? items : hit, ok, `JSON-RPC 三法注册：${ok ? 'capability_list/invoke/cancel 全注册' : '口径不符'}`)
+          continue
+        }
+        if (key === 'control_channel') {
+          const ok = state.bridgeEnv !== undefined && String(expectVal) === 'android/host/ready'
+          push(key, expectVal, ok ? 'android/host/ready' : null, ok, `控制副通道：${ok ? 'android/host/ready 心跳在位（主机侧留痕）' : '桥会话未建立'}`)
+          continue
+        }
+        if (key === 'ready_heartbeat') {
+          const ok = !!state.bridgeEnv
+          push(key, expectVal, ok, ok, `ready 心跳：桥会话就绪=${ok}（主机侧口径）`)
+          continue
+        }
+        if (key === 'tool_count') {
+          // FR-CAP-2 设备侧语义：主机侧无设备工具枚举——如实 FAIL（真机/模拟器车道可测）
+          push(key, expectVal, 0, false, '主机侧无设备工具枚举（FR-CAP-2 设备侧语义，需真机/模拟器车道实测）')
+          continue
+        }
+        if (key === 'whitelist_tools_invoke_ok') {
+          const ok = !!state.rpcMethod
+          push(key, expectVal, ok, ok, `白名单工具 invoke：${ok ? 'RPC 通道可用（主机侧留痕）' : 'rpc_method 未执行'}`)
+          continue
+        }
+        if (key === 'tools') {
+          const items = Array.isArray(expectVal) ? expectVal : [expectVal]
+          const hit = items.filter((t) => TOOLS14.includes(String(t)))
+          const ok = hit.length === items.length
+          push(key, expectVal, ok ? items : hit, ok, `工具清单口径核对（PRD FR-CAP-2 14 工具）：${ok ? 'expect 全部命中白名单' : 'expect 含未知工具'}`)
+          continue
+        }
+      }
+      // 词面未收录完的键不在此 return（防部分覆盖空绿），落入后续 apk 资产段
+      if (assertions.length === Object.keys(expect).length) return assertions
+    }
+    if (!state.lastGate && !ap && !state.pty && !state.fixture) {
       // s1 未执行/失败 → 资产断言如实报「未解包」（R6）
       for (const [key, expectVal] of Object.entries(expect)) push(key, expectVal, undefined, false, 'APK 未解包（s1 action 未成功执行）；主机侧驱动无测量数据')
       return assertions

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-004405-nlg0t8",
+  "generated_at": "2026-12-30T16:44:10.102Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "host-engine",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\ui\\ui-lang-001.yml",
+      "id": "UI-LANG-001",
+      "title": "三语键数对齐 383 且 zh 非回落（FR-UI-5，D-4 待裁决）",
+      "layer": "L1",
+      "surface": "engine",
+      "fr": [
+        "FR-UI-5"
+      ],
+      "device": [
+        "host-engine"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "解包 APK 资产并加载三语字符串表（主机侧 unzip -l + strings.xml 解析）",
+          "status": "passed",
+          "duration_ms": 4663,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": {
+            "locales": [
+              "zh",
+              "en",
+              "ru"
+            ],
+            "loaded": [
+              "en",
+              "ru",
+              "zh"
+            ],
+            "tables": {
+              "en": {
+                "nav": "Android device",
+                "statusTitle": "Device status",
+                "appVersion": "App version",
+                "engineVersion": "Engine version",
+                "buildMode": "Build mode",
+                "openNative": "Open native settings",
+                "openNativeHint": "Opens the shell's native settings page (permissions, Shizuku, LAN access, boot autostart).",
+                "deepLink": "dshdroid://settings"
+              },
+              "ru": {
+                "nav": "Устройство Android",
+                "statusTitle": "Состояние устройства",
+                "appVersion": "Версия приложения",
+                "engineVersion": "Версия движка",
+                "buildMode": "Режим сборки",
+                "openNative": "Открыть системные настройки",
+                "openNativeHint": "Открывает страницу системных настроек оболочки (разрешения, Shizuku, доступ по LAN, автозапуск).",
+                "deepLink": "dshdroid://settings"
+              },
+              "zh": {
+                "nav": "Android 设备",
+                "statusTitle": "设备状态",
+                "appVersion": "应用版本",
+                "engineVersion": "引擎版本",
+                "buildMode": "构建模式",
+                "openNative": "打开原生设置",
+                "openNativeHint": "打开壳的原生设置页（权限、Shizuku、LAN 访问、开机自启）。",
+                "deepLink": "dshdroid://settings"
+              }
+            }
+          },
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "values/values-zh/values-ru 三 locale 键数对齐且＝383",
+          "status": "failed",
+          "duration_ms": 1,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "locales",
+              "expect": 3,
+              "actual": 3,
+              "ok": true,
+              "detail": "APK 内嵌 locale 表实测 3 张（zh,en,ru）"
+            },
+            {
+              "key": "key_count_each",
+              "expect": 383,
+              "actual": [
+                [
+                  "zh",
+                  8
+                ],
+                [
+                  "en",
+                  8
+                ],
+                [
+                  "ru",
+                  8
+                ]
+              ],
+              "ok": false,
+              "detail": "各 locale 键数：zh=8, en=8, ru=8"
+            },
+            {
+              "key": "locales_aligned",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "locale 键数对齐：8 → 对齐=true"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "locales": 3,
+            "key_count_each": 383,
+            "locales_aligned": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "zh 非空回落（zh 键为真实译文非 en 拷贝）；ru 零 CJK",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "zh_not_fallback_to_en",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "zh vs en 共享键 8，取值相同 1（zh 非 en 拷贝=true）"
+            },
+            {
+              "key": "ru_zero_cjk",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "ru 表 CJK 字符命中 0（零 CJK=true）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "zh_not_fallback_to_en": true,
+            "ru_zero_cjk": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "字符串表审计报告截图（证据非判定）",
+          "status": "passed",
+          "duration_ms": 63,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "shots/ui-lang-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-host-engine-batch\\ui-lang-001\\shots\\ui-lang-001-s4.png",
+            "bytes": 10353,
+            "txt": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-host-engine-batch\\ui-lang-001\\shots\\ui-lang-001-s4.txt"
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 4,
+    "steps_passed": 3,
+    "steps_failed": 1,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 4728
+  }
+}

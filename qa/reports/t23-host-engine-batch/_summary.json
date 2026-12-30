@@ -1,0 +1,74 @@
+[
+  {
+    "id": "autosteps-001",
+    "exit": 0,
+    "ms": 137,
+    "failed": 0,
+    "steps": 3,
+    "complete": true
+  },
+  {
+    "id": "autotrig-001",
+    "exit": 0,
+    "ms": 127,
+    "failed": 0,
+    "steps": 4,
+    "complete": true
+  },
+  {
+    "id": "capbridge-001",
+    "exit": 0,
+    "ms": 130,
+    "failed": 0,
+    "steps": 4,
+    "complete": true
+  },
+  {
+    "id": "captools-001",
+    "exit": 1,
+    "ms": 135,
+    "failed": 1,
+    "steps": 3,
+    "complete": true
+  },
+  {
+    "id": "eng-ota-001",
+    "exit": 0,
+    "ms": 1805,
+    "failed": 0,
+    "steps": 4,
+    "complete": true
+  },
+  {
+    "id": "eng-pty-001",
+    "exit": 1,
+    "ms": 123,
+    "failed": 1,
+    "steps": 4,
+    "complete": true
+  },
+  {
+    "id": "eng-runtime-001",
+    "exit": 0,
+    "ms": 1798,
+    "failed": 0,
+    "steps": 4,
+    "complete": true
+  },
+  {
+    "id": "ui-lang-001",
+    "exit": 1,
+    "ms": 4801,
+    "failed": 1,
+    "steps": 4,
+    "complete": true
+  },
+  {
+    "id": "upgsign-001",
+    "exit": 0,
+    "ms": 129,
+    "failed": 0,
+    "steps": 5,
+    "complete": true
+  }
+]

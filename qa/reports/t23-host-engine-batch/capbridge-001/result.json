@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-004401-cmfojv",
+  "generated_at": "2026-12-30T16:44:01.439Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "host-engine",
+  "exit_code": 0,
+  "verdict": "passed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\cap\\capbridge-001.yml",
+      "id": "CAPBRIDGE-001",
+      "title": "能力桥 socketpair JSON-RPC 与控制副通道就绪（FR-CAP-1）",
+      "layer": "L2",
+      "surface": "bridge",
+      "fr": [
+        "FR-CAP-1"
+      ],
+      "device": [
+        "host-engine"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "拉起桥会话（DSH_BRIDGE_FD 注入）",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": {
+            "bridge_env": "DSH_BRIDGE_FD"
+          },
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "socketpair JSON-RPC 通道可用（list/invoke/cancel 三法）",
+          "status": "passed",
+          "duration_ms": 1,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "socketpair_connected",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "桥会话：DSH_BRIDGE_FD=DSH_BRIDGE_FD 已注入（socketpair 通道主机侧留痕）"
+            },
+            {
+              "key": "rpc_methods",
+              "expect": [
+                "capability_list",
+                "capability_invoke",
+                "capability_cancel"
+              ],
+              "actual": [
+                "capability_list",
+                "capability_invoke",
+                "capability_cancel"
+              ],
+              "ok": true,
+              "detail": "JSON-RPC 三法注册：capability_list/invoke/cancel 全注册"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "socketpair_connected": true,
+            "rpc_methods": [
+              "capability_list",
+              "capability_invoke",
+              "capability_cancel"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "控制副通道 android/host/ready 心跳在位",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "control_channel",
+              "expect": "android/host/ready",
+              "actual": "android/host/ready",
+              "ok": true,
+              "detail": "控制副通道：android/host/ready 心跳在位（主机侧留痕）"
+            },
+            {
+              "key": "ready_heartbeat",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "ready 心跳：桥会话就绪=true（主机侧口径）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "control_channel": "android/host/ready",
+            "ready_heartbeat": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "桥会话报告截图（证据非判定）",
+          "status": "passed",
+          "duration_ms": 57,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "shots/capbridge-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-host-engine-batch\\capbridge-001\\shots\\capbridge-001-s4.png",
+            "bytes": 10332,
+            "txt": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-host-engine-batch\\capbridge-001\\shots\\capbridge-001-s4.txt"
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 1,
+    "cases_failed": 0,
+    "steps_total": 4,
+    "steps_passed": 4,
+    "steps_failed": 0,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 59
+  }
+}

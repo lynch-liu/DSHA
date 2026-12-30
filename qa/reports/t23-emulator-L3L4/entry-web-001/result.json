@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-000616-rfkwer",
+  "generated_at": "2026-12-30T16:06:31.295Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\entry\\entry-web-001.yml",
+      "id": "ENTRY-WEB-001",
+      "title": "深链 Web 落点：会话页/设置页路由与未知 host 拦截（FR-ENTRY-1）",
+      "layer": "L3",
+      "surface": "webview",
+      "fr": [
+        "FR-ENTRY-1"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "深链唤起会话页（PRD web/session/<id> 口径）",
+          "status": "passed",
+          "duration_ms": 4600,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "会话深链路由到 WebView 且路由片段正确（?dsh=session/<id>）",
+          "status": "failed",
+          "duration_ms": 410,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "activity",
+              "expect": "com.dsh.shell/.MainActivity",
+              "actual": "com.dsh.shell/.MainActivity",
+              "ok": true,
+              "detail": "前台 activity 实测 com.dsh.shell/.MainActivity"
+            },
+            {
+              "key": "webview_loaded",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "CDP 不可用：CDP 未发现 WebView 页面目标（WebContentsDebuggingEnabled 未开或页面未加载）"
+            },
+            {
+              "key": "webview_url_contains",
+              "expect": "dsh=session/slice-001",
+              "actual": "",
+              "ok": false,
+              "detail": "url=(空)"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.shell/.MainActivity",
+            "webview_loaded": true,
+            "webview_url_contains": "dsh=session/slice-001"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "action",
+          "name": "深链打开 Web 设置页（PRD web/settings 口径，android-settings 注入区块 FR-UI-4）",
+          "status": "passed",
+          "duration_ms": 4582,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "Web 设置页加载且 Android 设备区块在位（order=90 只读状态行 + 跳原生设置按钮）",
+          "status": "failed",
+          "duration_ms": 306,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "webview_loaded",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "CDP eval 失败：Cannot read properties of null (reading 'write')"
+            },
+            {
+              "key": "settings_android_section_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面文本命中关键词（Android 设备区）=false"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "webview_loaded": true,
+            "settings_android_section_present": true
+          }
+        },
+        {
+          "id": "s5",
+          "type": "action",
+          "name": "未知 host 深链（解析失败按无深链处理）",
+          "status": "passed",
+          "duration_ms": 4611,
+          "timeout_s": 15,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s6",
+          "type": "assert",
+          "name": "未知 host 不外泄不崩溃（壳层拦截，MainActivity 仍在前台）",
+          "status": "passed",
+          "duration_ms": 26,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "activity",
+              "expect": "com.dsh.shell/.MainActivity",
+              "actual": "com.dsh.shell/.MainActivity",
+              "ok": true,
+              "detail": "前台 activity 实测 com.dsh.shell/.MainActivity"
+            },
+            {
+              "key": "unknown_host_blocked",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "深链失败被壳拦回 MainActivity：true"
+            },
+            {
+              "key": "app_process_alive",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "pidof=7799"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.shell/.MainActivity",
+            "unknown_host_blocked": true,
+            "app_process_alive": true
+          }
+        },
+        {
+          "id": "s7",
+          "type": "shot",
+          "name": "Web 设置页截图（像素面人审取证：截屏非黑 + WebView 非零高度由 s4 口径覆盖；非判定）",
+          "status": "passed",
+          "duration_ms": 230,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-L3L4\\entry-web-001\\shots\\entry-web-001-s7.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-L3L4\\entry-web-001\\shots\\entry-web-001-s7.png",
+            "bytes": 26225
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 7,
+    "steps_passed": 5,
+    "steps_failed": 2,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 14765
+  }
+}

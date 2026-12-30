@@ -1,0 +1,34 @@
+[
+  {
+    "id": "shkadb-001",
+    "exit": 0,
+    "ms": 620,
+    "failed": 0,
+    "skipped": 3,
+    "steps": 6
+  },
+  {
+    "id": "autocharge-001",
+    "exit": 0,
+    "ms": 621,
+    "failed": 0,
+    "skipped": 2,
+    "steps": 4
+  },
+  {
+    "id": "autoagent-001",
+    "exit": 0,
+    "ms": 607,
+    "failed": 0,
+    "skipped": 3,
+    "steps": 4
+  },
+  {
+    "id": "upgcompat-001",
+    "exit": 0,
+    "ms": 1642,
+    "failed": 0,
+    "skipped": 1,
+    "steps": 4
+  }
+]

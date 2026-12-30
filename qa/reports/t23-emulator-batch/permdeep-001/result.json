@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-025611-4khrmw",
+  "generated_at": "2026-12-30T18:56:17.690Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\perm\\permdeep-001.yml",
+      "id": "PERMDEEP-001",
+      "title": "Web 侧 permission_missing 深链落原生授权项（FR-PERM-4）",
+      "layer": "L4",
+      "surface": "native",
+      "fr": [
+        "FR-PERM-4"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "Web 侧触发 permission_missing 卡片并点按",
+          "status": "passed",
+          "duration_ms": 5351,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "深链 dshdroid://permissions 落 PermissionActivity 且 requestedId 命中",
+          "status": "failed",
+          "duration_ms": 175,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "activity",
+              "expect": "com.dsh.shell/.PermissionActivity",
+              "actual": "com.dsh.shell/.MainActivity",
+              "ok": false,
+              "detail": "前台 activity 实测 com.dsh.shell/.MainActivity"
+            },
+            {
+              "key": "deep_link_resolved",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面关键词（deep_link_resolved）命中=false"
+            },
+            {
+              "key": "requested_id_matched",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "页面关键词（requested_id_matched）命中=false"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.shell/.PermissionActivity",
+            "deep_link_resolved": true,
+            "requested_id_matched": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "shot",
+          "name": "原生授权页截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 296,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-batch\\permdeep-001\\shots\\permdeep-001-s3.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-emulator-batch\\permdeep-001\\shots\\permdeep-001-s3.png",
+            "bytes": 15580
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 3,
+    "steps_passed": 2,
+    "steps_failed": 1,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 5822
+  }
+}

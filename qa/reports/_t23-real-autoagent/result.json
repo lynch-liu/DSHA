@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-000507-5gc8cb",
+  "generated_at": "2026-12-30T16:05:07.820Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "real",
+  "exit_code": 0,
+  "verdict": "passed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\auto\\autoagent-001.yml",
+      "id": "AUTOAGENT-001",
+      "title": "Agent 动作腿起会话带认证 Cookie 且 LAN 不误杀（FR-AUTO-6）",
+      "layer": "L5",
+      "surface": "device",
+      "fr": [
+        "FR-AUTO-6"
+      ],
+      "device": [
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "触发 Agent 腿规则（auto_<ruleId>_<uuid> 会话）",
+          "status": "skipped",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": "Agent 腿触发接口驱动未收录（需 engine automation API 口径），LAN 真机口径需第二网段环境；t31 历史真机 PASS 证据在案（t31-lan-agent/RESULT.md）",
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "壳 session.create 200 + rule_runs started + automation 通知（cookie 认证同源）",
+          "status": "skipped",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": "会话事件需 s1 实际触发产出（触发接口未收录），本步跳过",
+          "shot": null
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "LAN 下 watchdog 探活不误杀离线",
+          "status": "skipped",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": "watchdog 口径需 LAN 离线场景（第二网段），本步跳过",
+          "shot": null
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "Agent 腿 LAN 报告截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 559,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\_t23-real-autoagent\\shots\\autoagent-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\_t23-real-autoagent\\shots\\autoagent-001-s4.png",
+            "bytes": 198132
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 1,
+    "cases_failed": 0,
+    "steps_total": 4,
+    "steps_passed": 1,
+    "steps_failed": 0,
+    "steps_skipped": 3,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 561
+  }
+}

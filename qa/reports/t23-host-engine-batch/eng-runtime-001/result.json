@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "run_id": "20261231-004403-6rmpgr",
+  "generated_at": "2026-12-30T16:44:05.301Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "host-engine",
+  "exit_code": 0,
+  "verdict": "passed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\eng\\eng-runtime-001.yml",
+      "id": "ENG-RUNTIME-001",
+      "title": "libnode 双 ABI + 引擎闭包 + 独立 profile dsh-mobile（FR-ENG-1）",
+      "layer": "L1",
+      "surface": "engine",
+      "fr": [
+        "FR-ENG-1"
+      ],
+      "device": [
+        "host-engine"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "解包当次引擎 fixture（主机侧读引擎闭包装配清单）",
+          "status": "passed",
+          "duration_ms": 1666,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": {
+            "engineDir": "assets/engine",
+            "profileDir": "files/dsh-home/profiles/dsh-mobile",
+            "apkSha256": "4cff93a3d78c7f8ccfc9c166b436ff27f5be75fd460e39d2b4199210210088df",
+            "engineZipPresent": true
+          },
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "libnode.so 双 ABI（arm64-v8a / armeabi-v7a）在 APK 资产在位",
+          "status": "passed",
+          "duration_ms": 1,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "libnode_abis",
+              "expect": 2,
+              "actual": 2,
+              "ok": true,
+              "detail": "libnode.so ABI 数=2（arm64-v8a, x86_64）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "libnode_abis": 2
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "引擎闭包 bundle 组合层完整（build.ps1 读 files/dsh-home/profiles/dsh-mobile）",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "profile_dir",
+              "expect": "files/dsh-home/profiles/dsh-mobile",
+              "actual": "files/dsh-home/profiles/dsh-mobile",
+              "ok": true,
+              "detail": "引擎闭包 profile_dir 实测=files/dsh-home/profiles/dsh-mobile"
+            },
+            {
+              "key": "closure_complete",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "引擎闭包子集：engine.zip 在位 + profile_dir=files/dsh-home/profiles/dsh-mobile（bundle 组合层完整性由构建侧口径覆盖）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "profile_dir": "files/dsh-home/profiles/dsh-mobile",
+            "closure_complete": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "资产清单审计报告截图（证据非判定）",
+          "status": "passed",
+          "duration_ms": 62,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "shots/eng-runtime-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-host-engine-batch\\eng-runtime-001\\shots\\eng-runtime-001-s4.png",
+            "bytes": 10353,
+            "txt": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t23-host-engine-batch\\eng-runtime-001\\shots\\eng-runtime-001-s4.txt"
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 1,
+    "cases_failed": 0,
+    "steps_total": 4,
+    "steps_passed": 4,
+    "steps_failed": 0,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 1730
+  }
+}

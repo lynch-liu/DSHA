@@ -1,0 +1,3996 @@
+{
+ "cases": [
+  {
+   "id": "AUTOALARM-001",
+   "file": "auto/autoalarm-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "trigger": "time",
+      "once_at_epoch_ms_offset": "100"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "alarm_armed": "true",
+      "alarm_type": "RTC_WAKEUP",
+      "window_delivery": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "rule_runs_written": "true",
+      "automation_notification": "true",
+      "inexact_fallback_ui_notice": "true"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "AUTOMGT-001",
+   "file": "auto/automgt-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://settings",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.SettingsActivity",
+      "rule_list_present": "true",
+      "enabled_count_summary": "true",
+      "read_fail_fallback_zero": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {
+      "form_action": "create_rule",
+      "ime_handling": "hide_before_save"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "rules_row_written": "true",
+      "spec_correct": "true",
+      "engine_schedules": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "AUTONATIVE-001",
+   "file": "auto/autonative-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "launch": "same_app_start_activity"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.AutomationActivity",
+      "exported_false": "true",
+      "no_dsh_schedule_dependency": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://web/session/1"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "web_session_view_reached": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "AUTONOTIFY-001",
+   "file": "auto/autonotify-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "permission": "notification_listener"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "manifest_declared": "true",
+      "service_bound": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {
+      "inject_notification": "true"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "notification_arrival_driven": "true",
+      "rule_runs_written": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "CAPACCESS-001",
+   "file": "cap/capaccess-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": "click_by_description",
+     "params": {},
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "accessibility_granted": "true",
+      "content_description_resolved": "true",
+      "click_landed": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "CAPBG-001",
+   "file": "cap/capbg-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "display_mode": "virtual"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "virtual_display_present": "true",
+      "am_start_display_ok": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "mute_ledger_present": "true",
+      "degrade_non_blocking": "true"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "CAPCARD-001",
+   "file": "cap/capcard-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "trigger": "permission_missing"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.PermissionActivity",
+      "grant_card_present": "true",
+      "requested_id_matched": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {
+      "grant_result": "granted"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "original_call_resumed": "true",
+      "permanent_deny_guides_system_settings": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "CAPVIA-001",
+   "file": "cap/capvia-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "shell_entry": "DeviceShell"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {}
+    },
+    {
+     "id": "s3",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "CAPWORKDIR-001",
+   "file": "cap/capworkdir-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "picker": "workdir"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "home_branch_present": "true",
+      "external_storage_branch_present": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "uri_to_path_resolved": "true",
+      "pre_prompt_validation": "true"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "COMPATALIAS-001",
+   "file": "compat/compatalias-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "fetch_url_type": "plugin_asset_alias"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "status_200": "true",
+      "content_type_woff2": "true",
+      "compat_header": "plugin-asset-alias",
+      "cache_control_no_store": "true",
+      "client_via": "shouldInterceptRequest"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "fonts_loaded": "31",
+      "bitmaps_ok": "4"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "COMPATSCAN-001",
+   "file": "compat/compatscan-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://engine",
+      "area": "compat_list",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.MainActivity",
+      "engine_management_page_visible": "true",
+      "missing_assets_export_listed": "true",
+      "bare_root_refs_count": "8"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {
+      "trigger": "on_resume"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "rescan_refreshed": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "DIAGDOCTOR-001",
+   "file": "diag/diagdoctor-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://settings",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.SettingsActivity",
+      "doctor_entry_present": "true",
+      "doctor_title_present": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "DIAGLOG-001",
+   "file": "diag/diaglog-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "trigger": "engine_crash"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "exit_info_txt_present": "true",
+      "tombstone_present": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "logcat_dsh_engine_tag": "true",
+      "stdout_log_appended": "true"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "DIAGMGMT-001",
+   "file": "diag/diagmgmt-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://engine",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.MainActivity",
+      "engine_management_page_visible": "true",
+      "status_card_present": "true",
+      "check_update_entry_present": "true",
+      "advanced_area_present": "true",
+      "rollback_entry_present": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "ENG-MARKET-001",
+   "file": "eng/eng-market-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "plugin": "dsh-plugin-save-token",
+      "version": "2.4.1"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "plugin_count_before": "8",
+      "plugin_count_after": "9",
+      "hot_load": "true",
+      "pnpm_writes_profile": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {
+      "uninstall": "true"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "plugin_count_after_uninstall": "8",
+      "no_residue": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "ENG-PLUG-001",
+   "file": "eng/eng-plugins-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "wait_for": "engine_listening",
+      "timeout_ms": "300000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "plugin_count": "9",
+      "plugin_dshmarket_present": "true",
+      "plugin_dsh_skin_market_present": "true",
+      "plugin_dsh_agent_teams_present": "true",
+      "plugin_dsh_claude_style_present": "true",
+      "plugin_dsh_session_archive_delete_present": "true",
+      "plugin_dsh_better_sidebar_present": "true",
+      "plugin_billion_context_present": "true",
+      "plugin_dsh_help_me_to_ask_present": "true",
+      "plugin_dsh_subagent_models_present": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "profile_cordis_patch_present": "true",
+      "user_state_preserved": "true"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "action",
+     "action": null,
+     "params": {
+      "flow": "token_cookie_post_api",
+      "token_source": "entry_url_query",
+      "method": "POST",
+      "api": "pluginInventory/list",
+      "rpc_envelope": "client-request",
+      "timeout_ms": "60000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s5",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "cookie_set": "true",
+      "rpc_status": "200"
+     }
+    },
+    {
+     "id": "s6",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "ENG-PLUG-002",
+   "file": "eng/eng-plug-002.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "enumerate_plugins": "true"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "npm_plugins_loaded": "8",
+      "android_builtin_plugins": "4",
+      "dshmarket_version": "1.89.3"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "agent_teams_in_manifest": "false",
+      "help_me_to_ask_in_manifest": "false",
+      "extra_plugin_dsh_context": "true"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "seed_applied": "true",
+      "user_state_retained": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "ENG-SKIN-001",
+   "file": "eng/eng-skin-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "market": "skin"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "skin_install_applied": "true",
+      "third_party_plugins_available": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "ENG-TOOLS-001",
+   "file": "eng/eng-tools-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "acp_proxy_ready": "true",
+      "acp_endpoint": "127.0.0.1:18787"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "subagent_models_in_manifest": "true",
+      "subagent_models_loaded": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "help_me_to_ask_in_manifest": "false"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "ENTRY-BALL-001",
+   "file": "entry/entry-ball-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "overlay": "floating_ball"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "ball_size_dp": "52",
+      "auto_hide_on_foreground": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {},
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "tap_removes": "true",
+      "long_press_drags": "true",
+      "send_screen_works": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "ENTRY-DEEP-002",
+   "file": "entry/entry-deep-002.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {},
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "hosts_resolved": "5",
+      "unknown_host_returns_null": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "engine_page_via_extra": "true",
+      "doctor_page_via_extra": "true"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "ENTRY-NATIVE-001",
+   "file": "entry/entry-native-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://permissions",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.PermissionActivity"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://settings",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.SettingsActivity",
+      "sections": "7"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://engine",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s6",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.MainActivity",
+      "engine_management_page_visible": "true"
+     }
+    },
+    {
+     "id": "s7",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://diagnostics",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s8",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.MainActivity",
+      "reliability_doctor_page_visible": "true"
+     }
+    },
+    {
+     "id": "s9",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "ENTRY-NOTIFY-001",
+   "file": "entry/entry-notify-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "webview_not_started": "true"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "notification_delivered": "3"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {
+      "click_each": "true"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "view_reached_per_type": "true",
+      "routing_correct": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "ENTRY-SHORTCUT-001",
+   "file": "entry/entry-shortcut-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "launcher": "long_press"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "static_shortcuts_present": "true",
+      "dynamic_shortcuts_present": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {
+      "pin_shortcut": "true"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "pin_shortcut_ok": "true",
+      "side_key_binding_status": "pending_evidence"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "ENTRY-WEB-001",
+   "file": "entry/entry-web-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://session/slice-001",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.MainActivity",
+      "webview_loaded": "true",
+      "webview_url_contains": "dsh=session/slice-001"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://page/settings",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "webview_loaded": "true",
+      "settings_android_section_present": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://bogus/x",
+      "timeout_ms": "15000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s6",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.MainActivity",
+      "unknown_host_blocked": "true",
+      "app_process_alive": "true"
+     }
+    },
+    {
+     "id": "s7",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "ENTRY-WIDGET-001",
+   "file": "entry/entry-widget-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "panel": "quick_settings"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "tile_size": "2x1",
+      "status_text_refreshed": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {},
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "share_targets_registered": "2",
+      "share_routed": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "EX-SET-001",
+   "file": "example/example-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://settings",
+      "timeout_ms": "15000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.app/.SettingsActivity",
+      "sections": "7",
+      "section_titles_non_empty": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "webview_height_px_min": "100",
+      "console_errors": "0"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "PERM-ZONE-001",
+   "file": "perm/perm-zone-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://permissions",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.PermissionActivity",
+      "permission_item_count": "15",
+      "item_status_non_empty": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {
+      "item_index": "0"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "system_permission_page_reached": "true",
+      "return_context_preserved": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "PERMAUTOSTART-001",
+   "file": "perm/permautostart-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://permissions",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.PermissionActivity",
+      "autostart_switch_present": "true",
+      "autostart_default_off": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {
+      "switch": "boot_autostart",
+      "target_state": "on"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "switch_state": "on",
+      "boot_receiver_enabled": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "PERMCOPY-001",
+   "file": "perm/permcopy-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://permissions",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.PermissionActivity",
+      "trilingual_copy_present": "true",
+      "purpose_copy_non_empty": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "PERMDEEP-001",
+   "file": "perm/permdeep-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "trigger": "permission_missing",
+      "card_action": "open_native_grant"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.PermissionActivity",
+      "deep_link_resolved": "true",
+      "requested_id_matched": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "PERMDEV-001",
+   "file": "perm/permdev-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "am_start": "com.dsh.shell/.PermissionActivity"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.PermissionActivity",
+      "permission_item_count": "15"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "SHK-CARD-001",
+   "file": "shk/shk-card-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://settings",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.SettingsActivity",
+      "shizuku_not_ready_card_present": "true",
+      "shell_channel": "dual"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "SHK-GUIDE-001",
+   "file": "shk/shk-guide-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://settings",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.SettingsActivity",
+      "shizuku_zone_visible": "true",
+      "entry_count": "4",
+      "entries_non_empty": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "SHKINSTALL-001",
+   "file": "shk/shkinstall-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://settings",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "shizuku_apk_embedded": "true",
+      "hash_verified": "true",
+      "signature_verified": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": "install_shizuku",
+     "params": {},
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "install_completed": "true",
+      "version_current": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "UI-ACCESS-001",
+   "file": "ui/ui-access-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "talkback_enabled": "true",
+      "traverse": "settings_page"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "switch_announcements_present": "true",
+      "content_description_matches_label": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "touch_target_min_dp": "48",
+      "icon_audit_status": "pending_u5"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "UI-BRAND-001",
+   "file": "ui/ui-brand-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "cold_start": "true"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "splash_scale": "0.703",
+      "black_background_fullscreen": "true",
+      "user_approved_status": "kept"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "adaptive_icon_layers": "4",
+      "foreground_logo_centered": "true"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "UI-INJECT-001",
+   "file": "ui/ui-inject-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "route": "settings"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "slot_injected": "settings.section",
+      "plugin_id": "android-settings",
+      "order": "90",
+      "status_line_read_only": "true",
+      "jump_to_native_button": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "engine_device_version_injected": "true",
+      "locales": "4"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "UI-PAGE-002",
+   "file": "ui/ui-page-002.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://permissions",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.PermissionActivity",
+      "runtime_grant_counter_present": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "action",
+     "action": null,
+     "params": {
+      "jump_to_system_settings": "true"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "state_recomputed_on_resume": "true",
+      "context_preserved": "true",
+      "doctor_entry_present": "true"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "UI-SET-001",
+   "file": "ui/ui-settings-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://settings",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.SettingsActivity",
+      "sections": "7",
+      "section_titles_non_empty": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "settings_index_visible": "true",
+      "permission_zone_present": "true"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "UI-SET-002",
+   "file": "ui/ui-set-002.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://settings",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.SettingsActivity",
+      "sections": "7",
+      "section_titles_non_empty": "true"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "phone_capability_zone_present": "true",
+      "capability_switches": "5",
+      "lan_in_shizuku_subpage": "true",
+      "boot_autostart_in_permission_page": "true"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "UI-WEB-001",
+   "file": "ui/ui-web-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "package": "com.dsh.shell",
+      "activity": "com.dsh.shell/.MainActivity",
+      "timeout_ms": "120000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "action",
+     "action": null,
+     "params": {
+      "wait_for": "engine_listening",
+      "timeout_ms": "300000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "webview_height_px_min": "100",
+      "webview_width_px_min": "100",
+      "webview_loaded": "true"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "webview_url_regex": "^https?://(127\\.0\\.0\\.1|localhost):\\d+",
+      "console_errors": "0"
+     }
+    },
+    {
+     "id": "s5",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://session/slice-001",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s6",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.MainActivity",
+      "webview_loaded": "true",
+      "webview_url_contains": "dsh=session/slice-001"
+     }
+    },
+    {
+     "id": "s7",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "UPGADV-001",
+   "file": "upg/upgadv-001.yml",
+   "steps": [
+    {
+     "id": "s1",
+     "type": "action",
+     "action": null,
+     "params": {
+      "deep_link": "dshdroid://engine",
+      "area": "advanced",
+      "timeout_ms": "30000"
+     },
+     "expect": {}
+    },
+    {
+     "id": "s2",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "activity": "com.dsh.shell/.MainActivity",
+      "engine_management_page_visible": "true",
+      "advanced_entries_count": "6"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "assert",
+     "action": null,
+     "params": {},
+     "expect": {
+      "rollback_risk_notice_present": "true"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "shot",
+     "action": null,
+     "params": {},
+     "expect": {}
+    }
+   ]
+  }
+ ],
+ "actions": {
+  "trigger+once_at_epoch_ms_offset": [
+   {
+    "id": "AUTOALARM-001",
+    "step": "s1",
+    "params": {
+     "trigger": "time",
+     "once_at_epoch_ms_offset": "100"
+    }
+   }
+  ],
+  "deep_link+timeout_ms": [
+   {
+    "id": "AUTOMGT-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://settings",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "DIAGDOCTOR-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://settings",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "DIAGMGMT-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://engine",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "ENTRY-NATIVE-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://permissions",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "ENTRY-NATIVE-001",
+    "step": "s3",
+    "params": {
+     "deep_link": "dshdroid://settings",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "ENTRY-NATIVE-001",
+    "step": "s5",
+    "params": {
+     "deep_link": "dshdroid://engine",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "ENTRY-NATIVE-001",
+    "step": "s7",
+    "params": {
+     "deep_link": "dshdroid://diagnostics",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "ENTRY-WEB-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://session/slice-001",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "ENTRY-WEB-001",
+    "step": "s3",
+    "params": {
+     "deep_link": "dshdroid://page/settings",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "ENTRY-WEB-001",
+    "step": "s5",
+    "params": {
+     "deep_link": "dshdroid://bogus/x",
+     "timeout_ms": "15000"
+    }
+   },
+   {
+    "id": "EX-SET-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://settings",
+     "timeout_ms": "15000"
+    }
+   },
+   {
+    "id": "PERM-ZONE-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://permissions",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "PERMAUTOSTART-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://permissions",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "PERMCOPY-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://permissions",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "SHK-CARD-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://settings",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "SHK-GUIDE-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://settings",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "SHKINSTALL-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://settings",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "UI-PAGE-002",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://permissions",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "UI-SET-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://settings",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "UI-SET-002",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://settings",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "UI-WEB-001",
+    "step": "s5",
+    "params": {
+     "deep_link": "dshdroid://session/slice-001",
+     "timeout_ms": "30000"
+    }
+   }
+  ],
+  "form_action+ime_handling": [
+   {
+    "id": "AUTOMGT-001",
+    "step": "s3",
+    "params": {
+     "form_action": "create_rule",
+     "ime_handling": "hide_before_save"
+    }
+   }
+  ],
+  "launch": [
+   {
+    "id": "AUTONATIVE-001",
+    "step": "s1",
+    "params": {
+     "launch": "same_app_start_activity"
+    }
+   }
+  ],
+  "deep_link": [
+   {
+    "id": "AUTONATIVE-001",
+    "step": "s3",
+    "params": {
+     "deep_link": "dshdroid://web/session/1"
+    }
+   }
+  ],
+  "permission": [
+   {
+    "id": "AUTONOTIFY-001",
+    "step": "s1",
+    "params": {
+     "permission": "notification_listener"
+    }
+   }
+  ],
+  "inject_notification": [
+   {
+    "id": "AUTONOTIFY-001",
+    "step": "s3",
+    "params": {
+     "inject_notification": "true"
+    }
+   }
+  ],
+  "": [
+   {
+    "id": "CAPACCESS-001",
+    "step": "s1",
+    "params": {}
+   },
+   {
+    "id": "ENTRY-BALL-001",
+    "step": "s3",
+    "params": {}
+   },
+   {
+    "id": "ENTRY-DEEP-002",
+    "step": "s1",
+    "params": {}
+   },
+   {
+    "id": "ENTRY-WIDGET-001",
+    "step": "s3",
+    "params": {}
+   },
+   {
+    "id": "SHKINSTALL-001",
+    "step": "s3",
+    "params": {}
+   }
+  ],
+  "display_mode": [
+   {
+    "id": "CAPBG-001",
+    "step": "s1",
+    "params": {
+     "display_mode": "virtual"
+    }
+   }
+  ],
+  "trigger": [
+   {
+    "id": "CAPCARD-001",
+    "step": "s1",
+    "params": {
+     "trigger": "permission_missing"
+    }
+   },
+   {
+    "id": "COMPATSCAN-001",
+    "step": "s3",
+    "params": {
+     "trigger": "on_resume"
+    }
+   },
+   {
+    "id": "DIAGLOG-001",
+    "step": "s1",
+    "params": {
+     "trigger": "engine_crash"
+    }
+   }
+  ],
+  "grant_result": [
+   {
+    "id": "CAPCARD-001",
+    "step": "s3",
+    "params": {
+     "grant_result": "granted"
+    }
+   }
+  ],
+  "shell_entry": [
+   {
+    "id": "CAPVIA-001",
+    "step": "s1",
+    "params": {
+     "shell_entry": "DeviceShell"
+    }
+   }
+  ],
+  "picker": [
+   {
+    "id": "CAPWORKDIR-001",
+    "step": "s1",
+    "params": {
+     "picker": "workdir"
+    }
+   }
+  ],
+  "fetch_url_type": [
+   {
+    "id": "COMPATALIAS-001",
+    "step": "s1",
+    "params": {
+     "fetch_url_type": "plugin_asset_alias"
+    }
+   }
+  ],
+  "deep_link+area+timeout_ms": [
+   {
+    "id": "COMPATSCAN-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://engine",
+     "area": "compat_list",
+     "timeout_ms": "30000"
+    }
+   },
+   {
+    "id": "UPGADV-001",
+    "step": "s1",
+    "params": {
+     "deep_link": "dshdroid://engine",
+     "area": "advanced",
+     "timeout_ms": "30000"
+    }
+   }
+  ],
+  "plugin+version": [
+   {
+    "id": "ENG-MARKET-001",
+    "step": "s1",
+    "params": {
+     "plugin": "dsh-plugin-save-token",
+     "version": "2.4.1"
+    }
+   }
+  ],
+  "uninstall": [
+   {
+    "id": "ENG-MARKET-001",
+    "step": "s3",
+    "params": {
+     "uninstall": "true"
+    }
+   }
+  ],
+  "wait_for+timeout_ms": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s1",
+    "params": {
+     "wait_for": "engine_listening",
+     "timeout_ms": "300000"
+    }
+   },
+   {
+    "id": "UI-WEB-001",
+    "step": "s2",
+    "params": {
+     "wait_for": "engine_listening",
+     "timeout_ms": "300000"
+    }
+   }
+  ],
+  "flow+token_source+method+api+rpc_envelope+timeout_ms": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s4",
+    "params": {
+     "flow": "token_cookie_post_api",
+     "token_source": "entry_url_query",
+     "method": "POST",
+     "api": "pluginInventory/list",
+     "rpc_envelope": "client-request",
+     "timeout_ms": "60000"
+    }
+   }
+  ],
+  "enumerate_plugins": [
+   {
+    "id": "ENG-PLUG-002",
+    "step": "s1",
+    "params": {
+     "enumerate_plugins": "true"
+    }
+   }
+  ],
+  "market": [
+   {
+    "id": "ENG-SKIN-001",
+    "step": "s1",
+    "params": {
+     "market": "skin"
+    }
+   }
+  ],
+  "overlay": [
+   {
+    "id": "ENTRY-BALL-001",
+    "step": "s1",
+    "params": {
+     "overlay": "floating_ball"
+    }
+   }
+  ],
+  "webview_not_started": [
+   {
+    "id": "ENTRY-NOTIFY-001",
+    "step": "s1",
+    "params": {
+     "webview_not_started": "true"
+    }
+   }
+  ],
+  "click_each": [
+   {
+    "id": "ENTRY-NOTIFY-001",
+    "step": "s3",
+    "params": {
+     "click_each": "true"
+    }
+   }
+  ],
+  "launcher": [
+   {
+    "id": "ENTRY-SHORTCUT-001",
+    "step": "s1",
+    "params": {
+     "launcher": "long_press"
+    }
+   }
+  ],
+  "pin_shortcut": [
+   {
+    "id": "ENTRY-SHORTCUT-001",
+    "step": "s3",
+    "params": {
+     "pin_shortcut": "true"
+    }
+   }
+  ],
+  "panel": [
+   {
+    "id": "ENTRY-WIDGET-001",
+    "step": "s1",
+    "params": {
+     "panel": "quick_settings"
+    }
+   }
+  ],
+  "item_index": [
+   {
+    "id": "PERM-ZONE-001",
+    "step": "s3",
+    "params": {
+     "item_index": "0"
+    }
+   }
+  ],
+  "switch+target_state": [
+   {
+    "id": "PERMAUTOSTART-001",
+    "step": "s3",
+    "params": {
+     "switch": "boot_autostart",
+     "target_state": "on"
+    }
+   }
+  ],
+  "trigger+card_action": [
+   {
+    "id": "PERMDEEP-001",
+    "step": "s1",
+    "params": {
+     "trigger": "permission_missing",
+     "card_action": "open_native_grant"
+    }
+   }
+  ],
+  "am_start": [
+   {
+    "id": "PERMDEV-001",
+    "step": "s1",
+    "params": {
+     "am_start": "com.dsh.shell/.PermissionActivity"
+    }
+   }
+  ],
+  "talkback_enabled+traverse": [
+   {
+    "id": "UI-ACCESS-001",
+    "step": "s1",
+    "params": {
+     "talkback_enabled": "true",
+     "traverse": "settings_page"
+    }
+   }
+  ],
+  "cold_start": [
+   {
+    "id": "UI-BRAND-001",
+    "step": "s1",
+    "params": {
+     "cold_start": "true"
+    }
+   }
+  ],
+  "route": [
+   {
+    "id": "UI-INJECT-001",
+    "step": "s1",
+    "params": {
+     "route": "settings"
+    }
+   }
+  ],
+  "jump_to_system_settings": [
+   {
+    "id": "UI-PAGE-002",
+    "step": "s3",
+    "params": {
+     "jump_to_system_settings": "true"
+    }
+   }
+  ],
+  "package+activity+timeout_ms": [
+   {
+    "id": "UI-WEB-001",
+    "step": "s1",
+    "params": {
+     "package": "com.dsh.shell",
+     "activity": "com.dsh.shell/.MainActivity",
+     "timeout_ms": "120000"
+    }
+   }
+  ]
+ },
+ "keys": {
+  "alarm_armed": [
+   {
+    "id": "AUTOALARM-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "alarm_type": [
+   {
+    "id": "AUTOALARM-001",
+    "step": "s2",
+    "expect": "RTC_WAKEUP"
+   }
+  ],
+  "window_delivery": [
+   {
+    "id": "AUTOALARM-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "rule_runs_written": [
+   {
+    "id": "AUTOALARM-001",
+    "step": "s3",
+    "expect": "true"
+   },
+   {
+    "id": "AUTONOTIFY-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "automation_notification": [
+   {
+    "id": "AUTOALARM-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "inexact_fallback_ui_notice": [
+   {
+    "id": "AUTOALARM-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "activity": [
+   {
+    "id": "AUTOMGT-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.SettingsActivity"
+   },
+   {
+    "id": "AUTONATIVE-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.AutomationActivity"
+   },
+   {
+    "id": "CAPCARD-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.PermissionActivity"
+   },
+   {
+    "id": "COMPATSCAN-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.MainActivity"
+   },
+   {
+    "id": "DIAGDOCTOR-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.SettingsActivity"
+   },
+   {
+    "id": "DIAGMGMT-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.MainActivity"
+   },
+   {
+    "id": "ENTRY-NATIVE-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.PermissionActivity"
+   },
+   {
+    "id": "ENTRY-NATIVE-001",
+    "step": "s4",
+    "expect": "com.dsh.shell/.SettingsActivity"
+   },
+   {
+    "id": "ENTRY-NATIVE-001",
+    "step": "s6",
+    "expect": "com.dsh.shell/.MainActivity"
+   },
+   {
+    "id": "ENTRY-NATIVE-001",
+    "step": "s8",
+    "expect": "com.dsh.shell/.MainActivity"
+   },
+   {
+    "id": "ENTRY-WEB-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.MainActivity"
+   },
+   {
+    "id": "ENTRY-WEB-001",
+    "step": "s6",
+    "expect": "com.dsh.shell/.MainActivity"
+   },
+   {
+    "id": "EX-SET-001",
+    "step": "s2",
+    "expect": "com.dsh.app/.SettingsActivity"
+   },
+   {
+    "id": "PERM-ZONE-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.PermissionActivity"
+   },
+   {
+    "id": "PERMAUTOSTART-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.PermissionActivity"
+   },
+   {
+    "id": "PERMCOPY-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.PermissionActivity"
+   },
+   {
+    "id": "PERMDEEP-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.PermissionActivity"
+   },
+   {
+    "id": "PERMDEV-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.PermissionActivity"
+   },
+   {
+    "id": "SHK-CARD-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.SettingsActivity"
+   },
+   {
+    "id": "SHK-GUIDE-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.SettingsActivity"
+   },
+   {
+    "id": "UI-PAGE-002",
+    "step": "s2",
+    "expect": "com.dsh.shell/.PermissionActivity"
+   },
+   {
+    "id": "UI-SET-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.SettingsActivity"
+   },
+   {
+    "id": "UI-SET-002",
+    "step": "s2",
+    "expect": "com.dsh.shell/.SettingsActivity"
+   },
+   {
+    "id": "UI-WEB-001",
+    "step": "s6",
+    "expect": "com.dsh.shell/.MainActivity"
+   },
+   {
+    "id": "UPGADV-001",
+    "step": "s2",
+    "expect": "com.dsh.shell/.MainActivity"
+   }
+  ],
+  "rule_list_present": [
+   {
+    "id": "AUTOMGT-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "enabled_count_summary": [
+   {
+    "id": "AUTOMGT-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "read_fail_fallback_zero": [
+   {
+    "id": "AUTOMGT-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "rules_row_written": [
+   {
+    "id": "AUTOMGT-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "spec_correct": [
+   {
+    "id": "AUTOMGT-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "engine_schedules": [
+   {
+    "id": "AUTOMGT-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "exported_false": [
+   {
+    "id": "AUTONATIVE-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "no_dsh_schedule_dependency": [
+   {
+    "id": "AUTONATIVE-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "web_session_view_reached": [
+   {
+    "id": "AUTONATIVE-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "manifest_declared": [
+   {
+    "id": "AUTONOTIFY-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "service_bound": [
+   {
+    "id": "AUTONOTIFY-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "notification_arrival_driven": [
+   {
+    "id": "AUTONOTIFY-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "accessibility_granted": [
+   {
+    "id": "CAPACCESS-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "content_description_resolved": [
+   {
+    "id": "CAPACCESS-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "click_landed": [
+   {
+    "id": "CAPACCESS-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "virtual_display_present": [
+   {
+    "id": "CAPBG-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "am_start_display_ok": [
+   {
+    "id": "CAPBG-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "mute_ledger_present": [
+   {
+    "id": "CAPBG-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "degrade_non_blocking": [
+   {
+    "id": "CAPBG-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "grant_card_present": [
+   {
+    "id": "CAPCARD-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "requested_id_matched": [
+   {
+    "id": "CAPCARD-001",
+    "step": "s2",
+    "expect": "true"
+   },
+   {
+    "id": "PERMDEEP-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "original_call_resumed": [
+   {
+    "id": "CAPCARD-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "permanent_deny_guides_system_settings": [
+   {
+    "id": "CAPCARD-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "home_branch_present": [
+   {
+    "id": "CAPWORKDIR-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "external_storage_branch_present": [
+   {
+    "id": "CAPWORKDIR-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "uri_to_path_resolved": [
+   {
+    "id": "CAPWORKDIR-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "pre_prompt_validation": [
+   {
+    "id": "CAPWORKDIR-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "status_200": [
+   {
+    "id": "COMPATALIAS-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "content_type_woff2": [
+   {
+    "id": "COMPATALIAS-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "compat_header": [
+   {
+    "id": "COMPATALIAS-001",
+    "step": "s2",
+    "expect": "plugin-asset-alias"
+   }
+  ],
+  "cache_control_no_store": [
+   {
+    "id": "COMPATALIAS-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "client_via": [
+   {
+    "id": "COMPATALIAS-001",
+    "step": "s2",
+    "expect": "shouldInterceptRequest"
+   }
+  ],
+  "fonts_loaded": [
+   {
+    "id": "COMPATALIAS-001",
+    "step": "s3",
+    "expect": "31"
+   }
+  ],
+  "bitmaps_ok": [
+   {
+    "id": "COMPATALIAS-001",
+    "step": "s3",
+    "expect": "4"
+   }
+  ],
+  "engine_management_page_visible": [
+   {
+    "id": "COMPATSCAN-001",
+    "step": "s2",
+    "expect": "true"
+   },
+   {
+    "id": "DIAGMGMT-001",
+    "step": "s2",
+    "expect": "true"
+   },
+   {
+    "id": "ENTRY-NATIVE-001",
+    "step": "s6",
+    "expect": "true"
+   },
+   {
+    "id": "UPGADV-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "missing_assets_export_listed": [
+   {
+    "id": "COMPATSCAN-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "bare_root_refs_count": [
+   {
+    "id": "COMPATSCAN-001",
+    "step": "s2",
+    "expect": "8"
+   }
+  ],
+  "rescan_refreshed": [
+   {
+    "id": "COMPATSCAN-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "doctor_entry_present": [
+   {
+    "id": "DIAGDOCTOR-001",
+    "step": "s2",
+    "expect": "true"
+   },
+   {
+    "id": "UI-PAGE-002",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "doctor_title_present": [
+   {
+    "id": "DIAGDOCTOR-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "exit_info_txt_present": [
+   {
+    "id": "DIAGLOG-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "tombstone_present": [
+   {
+    "id": "DIAGLOG-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "logcat_dsh_engine_tag": [
+   {
+    "id": "DIAGLOG-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "stdout_log_appended": [
+   {
+    "id": "DIAGLOG-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "status_card_present": [
+   {
+    "id": "DIAGMGMT-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "check_update_entry_present": [
+   {
+    "id": "DIAGMGMT-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "advanced_area_present": [
+   {
+    "id": "DIAGMGMT-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "rollback_entry_present": [
+   {
+    "id": "DIAGMGMT-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "plugin_count_before": [
+   {
+    "id": "ENG-MARKET-001",
+    "step": "s2",
+    "expect": "8"
+   }
+  ],
+  "plugin_count_after": [
+   {
+    "id": "ENG-MARKET-001",
+    "step": "s2",
+    "expect": "9"
+   }
+  ],
+  "hot_load": [
+   {
+    "id": "ENG-MARKET-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "pnpm_writes_profile": [
+   {
+    "id": "ENG-MARKET-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "plugin_count_after_uninstall": [
+   {
+    "id": "ENG-MARKET-001",
+    "step": "s4",
+    "expect": "8"
+   }
+  ],
+  "no_residue": [
+   {
+    "id": "ENG-MARKET-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "plugin_count": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s2",
+    "expect": "9"
+   }
+  ],
+  "plugin_dshmarket_present": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "plugin_dsh_skin_market_present": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "plugin_dsh_agent_teams_present": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "plugin_dsh_claude_style_present": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "plugin_dsh_session_archive_delete_present": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "plugin_dsh_better_sidebar_present": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "plugin_billion_context_present": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "plugin_dsh_help_me_to_ask_present": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "plugin_dsh_subagent_models_present": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "profile_cordis_patch_present": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "user_state_preserved": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "cookie_set": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s5",
+    "expect": "true"
+   }
+  ],
+  "rpc_status": [
+   {
+    "id": "ENG-PLUG-001",
+    "step": "s5",
+    "expect": "200"
+   }
+  ],
+  "npm_plugins_loaded": [
+   {
+    "id": "ENG-PLUG-002",
+    "step": "s2",
+    "expect": "8"
+   }
+  ],
+  "android_builtin_plugins": [
+   {
+    "id": "ENG-PLUG-002",
+    "step": "s2",
+    "expect": "4"
+   }
+  ],
+  "dshmarket_version": [
+   {
+    "id": "ENG-PLUG-002",
+    "step": "s2",
+    "expect": "1.89.3"
+   }
+  ],
+  "agent_teams_in_manifest": [
+   {
+    "id": "ENG-PLUG-002",
+    "step": "s3",
+    "expect": "false"
+   }
+  ],
+  "help_me_to_ask_in_manifest": [
+   {
+    "id": "ENG-PLUG-002",
+    "step": "s3",
+    "expect": "false"
+   },
+   {
+    "id": "ENG-TOOLS-001",
+    "step": "s3",
+    "expect": "false"
+   }
+  ],
+  "extra_plugin_dsh_context": [
+   {
+    "id": "ENG-PLUG-002",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "seed_applied": [
+   {
+    "id": "ENG-PLUG-002",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "user_state_retained": [
+   {
+    "id": "ENG-PLUG-002",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "skin_install_applied": [
+   {
+    "id": "ENG-SKIN-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "third_party_plugins_available": [
+   {
+    "id": "ENG-SKIN-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "acp_proxy_ready": [
+   {
+    "id": "ENG-TOOLS-001",
+    "step": "s1",
+    "expect": "true"
+   }
+  ],
+  "acp_endpoint": [
+   {
+    "id": "ENG-TOOLS-001",
+    "step": "s1",
+    "expect": "127.0.0.1:18787"
+   }
+  ],
+  "subagent_models_in_manifest": [
+   {
+    "id": "ENG-TOOLS-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "subagent_models_loaded": [
+   {
+    "id": "ENG-TOOLS-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "ball_size_dp": [
+   {
+    "id": "ENTRY-BALL-001",
+    "step": "s2",
+    "expect": "52"
+   }
+  ],
+  "auto_hide_on_foreground": [
+   {
+    "id": "ENTRY-BALL-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "tap_removes": [
+   {
+    "id": "ENTRY-BALL-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "long_press_drags": [
+   {
+    "id": "ENTRY-BALL-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "send_screen_works": [
+   {
+    "id": "ENTRY-BALL-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "hosts_resolved": [
+   {
+    "id": "ENTRY-DEEP-002",
+    "step": "s2",
+    "expect": "5"
+   }
+  ],
+  "unknown_host_returns_null": [
+   {
+    "id": "ENTRY-DEEP-002",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "engine_page_via_extra": [
+   {
+    "id": "ENTRY-DEEP-002",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "doctor_page_via_extra": [
+   {
+    "id": "ENTRY-DEEP-002",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "sections": [
+   {
+    "id": "ENTRY-NATIVE-001",
+    "step": "s4",
+    "expect": "7"
+   },
+   {
+    "id": "EX-SET-001",
+    "step": "s2",
+    "expect": "7"
+   },
+   {
+    "id": "UI-SET-001",
+    "step": "s2",
+    "expect": "7"
+   },
+   {
+    "id": "UI-SET-002",
+    "step": "s2",
+    "expect": "7"
+   }
+  ],
+  "reliability_doctor_page_visible": [
+   {
+    "id": "ENTRY-NATIVE-001",
+    "step": "s8",
+    "expect": "true"
+   }
+  ],
+  "notification_delivered": [
+   {
+    "id": "ENTRY-NOTIFY-001",
+    "step": "s2",
+    "expect": "3"
+   }
+  ],
+  "view_reached_per_type": [
+   {
+    "id": "ENTRY-NOTIFY-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "routing_correct": [
+   {
+    "id": "ENTRY-NOTIFY-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "static_shortcuts_present": [
+   {
+    "id": "ENTRY-SHORTCUT-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "dynamic_shortcuts_present": [
+   {
+    "id": "ENTRY-SHORTCUT-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "pin_shortcut_ok": [
+   {
+    "id": "ENTRY-SHORTCUT-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "side_key_binding_status": [
+   {
+    "id": "ENTRY-SHORTCUT-001",
+    "step": "s4",
+    "expect": "pending_evidence"
+   }
+  ],
+  "webview_loaded": [
+   {
+    "id": "ENTRY-WEB-001",
+    "step": "s2",
+    "expect": "true"
+   },
+   {
+    "id": "ENTRY-WEB-001",
+    "step": "s4",
+    "expect": "true"
+   },
+   {
+    "id": "UI-WEB-001",
+    "step": "s3",
+    "expect": "true"
+   },
+   {
+    "id": "UI-WEB-001",
+    "step": "s6",
+    "expect": "true"
+   }
+  ],
+  "webview_url_contains": [
+   {
+    "id": "ENTRY-WEB-001",
+    "step": "s2",
+    "expect": "dsh=session/slice-001"
+   },
+   {
+    "id": "UI-WEB-001",
+    "step": "s6",
+    "expect": "dsh=session/slice-001"
+   }
+  ],
+  "settings_android_section_present": [
+   {
+    "id": "ENTRY-WEB-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "unknown_host_blocked": [
+   {
+    "id": "ENTRY-WEB-001",
+    "step": "s6",
+    "expect": "true"
+   }
+  ],
+  "app_process_alive": [
+   {
+    "id": "ENTRY-WEB-001",
+    "step": "s6",
+    "expect": "true"
+   }
+  ],
+  "tile_size": [
+   {
+    "id": "ENTRY-WIDGET-001",
+    "step": "s2",
+    "expect": "2x1"
+   }
+  ],
+  "status_text_refreshed": [
+   {
+    "id": "ENTRY-WIDGET-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "share_targets_registered": [
+   {
+    "id": "ENTRY-WIDGET-001",
+    "step": "s4",
+    "expect": "2"
+   }
+  ],
+  "share_routed": [
+   {
+    "id": "ENTRY-WIDGET-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "section_titles_non_empty": [
+   {
+    "id": "EX-SET-001",
+    "step": "s2",
+    "expect": "true"
+   },
+   {
+    "id": "UI-SET-001",
+    "step": "s2",
+    "expect": "true"
+   },
+   {
+    "id": "UI-SET-002",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "webview_height_px_min": [
+   {
+    "id": "EX-SET-001",
+    "step": "s3",
+    "expect": "100"
+   },
+   {
+    "id": "UI-WEB-001",
+    "step": "s3",
+    "expect": "100"
+   }
+  ],
+  "console_errors": [
+   {
+    "id": "EX-SET-001",
+    "step": "s3",
+    "expect": "0"
+   },
+   {
+    "id": "UI-WEB-001",
+    "step": "s4",
+    "expect": "0"
+   }
+  ],
+  "permission_item_count": [
+   {
+    "id": "PERM-ZONE-001",
+    "step": "s2",
+    "expect": "15"
+   },
+   {
+    "id": "PERMDEV-001",
+    "step": "s2",
+    "expect": "15"
+   }
+  ],
+  "item_status_non_empty": [
+   {
+    "id": "PERM-ZONE-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "system_permission_page_reached": [
+   {
+    "id": "PERM-ZONE-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "return_context_preserved": [
+   {
+    "id": "PERM-ZONE-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "autostart_switch_present": [
+   {
+    "id": "PERMAUTOSTART-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "autostart_default_off": [
+   {
+    "id": "PERMAUTOSTART-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "switch_state": [
+   {
+    "id": "PERMAUTOSTART-001",
+    "step": "s4",
+    "expect": "on"
+   }
+  ],
+  "boot_receiver_enabled": [
+   {
+    "id": "PERMAUTOSTART-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "trilingual_copy_present": [
+   {
+    "id": "PERMCOPY-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "purpose_copy_non_empty": [
+   {
+    "id": "PERMCOPY-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "deep_link_resolved": [
+   {
+    "id": "PERMDEEP-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "shizuku_not_ready_card_present": [
+   {
+    "id": "SHK-CARD-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "shell_channel": [
+   {
+    "id": "SHK-CARD-001",
+    "step": "s2",
+    "expect": "dual"
+   }
+  ],
+  "shizuku_zone_visible": [
+   {
+    "id": "SHK-GUIDE-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "entry_count": [
+   {
+    "id": "SHK-GUIDE-001",
+    "step": "s2",
+    "expect": "4"
+   }
+  ],
+  "entries_non_empty": [
+   {
+    "id": "SHK-GUIDE-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "shizuku_apk_embedded": [
+   {
+    "id": "SHKINSTALL-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "hash_verified": [
+   {
+    "id": "SHKINSTALL-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "signature_verified": [
+   {
+    "id": "SHKINSTALL-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "install_completed": [
+   {
+    "id": "SHKINSTALL-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "version_current": [
+   {
+    "id": "SHKINSTALL-001",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "switch_announcements_present": [
+   {
+    "id": "UI-ACCESS-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "content_description_matches_label": [
+   {
+    "id": "UI-ACCESS-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "touch_target_min_dp": [
+   {
+    "id": "UI-ACCESS-001",
+    "step": "s3",
+    "expect": "48"
+   }
+  ],
+  "icon_audit_status": [
+   {
+    "id": "UI-ACCESS-001",
+    "step": "s3",
+    "expect": "pending_u5"
+   }
+  ],
+  "splash_scale": [
+   {
+    "id": "UI-BRAND-001",
+    "step": "s2",
+    "expect": "0.703"
+   }
+  ],
+  "black_background_fullscreen": [
+   {
+    "id": "UI-BRAND-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "user_approved_status": [
+   {
+    "id": "UI-BRAND-001",
+    "step": "s2",
+    "expect": "kept"
+   }
+  ],
+  "adaptive_icon_layers": [
+   {
+    "id": "UI-BRAND-001",
+    "step": "s3",
+    "expect": "4"
+   }
+  ],
+  "foreground_logo_centered": [
+   {
+    "id": "UI-BRAND-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "slot_injected": [
+   {
+    "id": "UI-INJECT-001",
+    "step": "s2",
+    "expect": "settings.section"
+   }
+  ],
+  "plugin_id": [
+   {
+    "id": "UI-INJECT-001",
+    "step": "s2",
+    "expect": "android-settings"
+   }
+  ],
+  "order": [
+   {
+    "id": "UI-INJECT-001",
+    "step": "s2",
+    "expect": "90"
+   }
+  ],
+  "status_line_read_only": [
+   {
+    "id": "UI-INJECT-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "jump_to_native_button": [
+   {
+    "id": "UI-INJECT-001",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "engine_device_version_injected": [
+   {
+    "id": "UI-INJECT-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "locales": [
+   {
+    "id": "UI-INJECT-001",
+    "step": "s3",
+    "expect": "4"
+   }
+  ],
+  "runtime_grant_counter_present": [
+   {
+    "id": "UI-PAGE-002",
+    "step": "s2",
+    "expect": "true"
+   }
+  ],
+  "state_recomputed_on_resume": [
+   {
+    "id": "UI-PAGE-002",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "context_preserved": [
+   {
+    "id": "UI-PAGE-002",
+    "step": "s4",
+    "expect": "true"
+   }
+  ],
+  "settings_index_visible": [
+   {
+    "id": "UI-SET-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "permission_zone_present": [
+   {
+    "id": "UI-SET-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "phone_capability_zone_present": [
+   {
+    "id": "UI-SET-002",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "capability_switches": [
+   {
+    "id": "UI-SET-002",
+    "step": "s3",
+    "expect": "5"
+   }
+  ],
+  "lan_in_shizuku_subpage": [
+   {
+    "id": "UI-SET-002",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "boot_autostart_in_permission_page": [
+   {
+    "id": "UI-SET-002",
+    "step": "s3",
+    "expect": "true"
+   }
+  ],
+  "webview_width_px_min": [
+   {
+    "id": "UI-WEB-001",
+    "step": "s3",
+    "expect": "100"
+   }
+  ],
+  "webview_url_regex": [
+   {
+    "id": "UI-WEB-001",
+    "step": "s4",
+    "expect": "^https?://(127\\.0\\.0\\.1|localhost):\\d+"
+   }
+  ],
+  "advanced_entries_count": [
+   {
+    "id": "UPGADV-001",
+    "step": "s2",
+    "expect": "6"
+   }
+  ],
+  "rollback_risk_notice_present": [
+   {
+    "id": "UPGADV-001",
+    "step": "s3",
+    "expect": "true"
+   }
+  ]
+ }
+}
