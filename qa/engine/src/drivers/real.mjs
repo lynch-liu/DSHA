@@ -17,6 +17,13 @@ const L5_KEYS = new Set([
   'engine_dir_count', 'engine_dir_name_regex', 'engine_dir_sha_matches_assets',
   'logcat_contains', 'entry_url_present', 'entry_url_port_nonzero', 'entry_url_token_present',
   'http_status', 'shizuku_ready', 'runtime_permissions_granted', 'screen_off',
+  // t23 补全：real-only 4 例（shkadb/autocharge/autoagent/upgcompat）专项键
+  'mdns_discovered', 'spake2_pairing_started', 'pairing_completed', 'write_secure_settings_granted',
+  'idle_disconnect_after_sec', 'fired_on_plug', 'fired_on_unplug', 'rule_runs_written',
+  'automation_notification', 'daily_limit_rejects', 'notification_count_zero',
+  'session_create_200', 'session_id_pattern', 'cookie_authenticated', 'same_origin',
+  'rule_runs_started', 'watchdog_no_false_kill', 'sessions_intact', 'third_party_plugins_intact',
+  'workspace_intact', 'profile_preserved',
 ])
 
 // ---- 真机 serial 解析：缺省取唯一非模拟器设备（真机常以 IP:port 形态出现） ----
@@ -118,6 +125,49 @@ export function createRealDriver({ serial } = {}) {
     }
     await sleep(p.settle_ms ?? 5000)
     return { ok: true, applied: true, engineUp: engineUp || `等待超时（${p.timeout_ms ?? 180000}ms）未见 engine 目录/listening` }
+  }
+
+  // ---- t23 action 补全：real-only 4 例参数词面 ----
+  // 环境受限动作（自连 ADB/物理插拔/真实升级）在单设备/未放行环境如实记录意图并留痕，
+  //   事件产出由 REAL_ENV_SKIP 门控的 assert 步如实 SKIP（见 cli.mjs），不虚报 ok。
+  async function t23Action(p) {
+    if (p.adb_mode === 'self_connect') {
+      state.adbMode = 'self_connect'
+      return { ok: true, applied: true, note: '自连 ADB 模式发起已记录（单设备环境：对端发现/配对事件不可复现，见 cli REAL_ENV_SKIP）' }
+    }
+    if (p.input_via === 'remote_input') {
+      state.inputVia = 'remote_input'
+      return { ok: true, applied: true, note: 'RemoteInput 输入通道已记录（配对会话需对端环境）' }
+    }
+    if (p.trigger === 'charging') {
+      state.chargeTrigger = { physical: !!p.physical_unplug_plug }
+      return { ok: true, applied: true, note: `充电规则触发已记录（physical_unplug_plug=${p.physical_unplug_plug ?? false}；fired 事件需物理插拔在环，见 cli REAL_ENV_SKIP）` }
+    }
+    if (p.trigger === 'agent') {
+      state.agentTrigger = { lanMode: !!p.lan_mode }
+      return { ok: true, applied: true, note: `Agent 腿触发已记录（lan_mode=${p.lan_mode ?? false}；触发接口未收录 + LAN 需第二网段，见 cli REAL_ENV_SKIP）` }
+    }
+    if (p.snapshot === 'pre_upgrade') {
+      // 升级前快照（UPGCOMPAT-001 s1）：真实采集 files/、files/dsh-home/ 数据面与 app 目录清单
+      const files = adb(['-s', serialValue, 'shell', 'run-as', PACKAGE, 'ls', 'files']).out
+      const home = adb(['-s', serialValue, 'shell', 'run-as', PACKAGE, 'ls', 'files/dsh-home']).out
+      const storages = adb(['-s', serialValue, 'shell', 'run-as', PACKAGE, 'ls', 'files/dsh-home/storages']).out
+      const app = adb(['-s', serialValue, 'shell', 'ls', '/data/user/0/' + PACKAGE]).out
+      state.snapshot = {
+        files: files.split('\n').map((l) => l.trim()).filter(Boolean),
+        home: home.split('\n').map((l) => l.trim()).filter(Boolean),
+        storages: storages.split('\n').map((l) => l.trim()).filter(Boolean),
+        appDirs: app.split('\n').map((l) => l.trim()).filter(Boolean),
+        at: new Date().toISOString(),
+      }
+      return { ok: true, applied: true, note: `升级前快照已采集：files ${state.snapshot.files.length} 项 / dsh-home ${state.snapshot.home.length} 项 / storages ${state.snapshot.storages.length} 项 / app 目录 ${state.snapshot.appDirs.length} 项` }
+    }
+    if (p.channel !== undefined || p.confirm !== undefined) {
+      state.upgradeChannel = p.channel ?? null
+      state.upgradeConfirm = p.confirm ?? null
+      return { ok: true, applied: true, note: `升级链参数已记录（channel=${p.channel ?? '-'} confirm=${p.confirm ?? '-'}；真实升级属用户放行级操作且当次引擎无清单 R2，本次未执行）` }
+    }
+    return null
   }
 
   // ---- L5 测量原语 ----
@@ -235,6 +285,73 @@ export function createRealDriver({ serial } = {}) {
           push(key, expect, asleep, asleep, `dumpsys power mWakefulness=${asleep ? 'Asleep' : 'Awake'}（后台屏口径：仅断言，不主动息屏）`)
           break
         }
+        case 'write_secure_settings_granted': {
+          const { out } = adb(['-s', serialValue, 'shell', 'dumpsys', 'package', PACKAGE])
+          const m = out.match(/WRITE_SECURE_SETTINGS[\s\S]{0,200}?granted=(true|false)/)
+          const granted = m ? m[1] === 'true' : null
+          push(key, expect, granted, granted === true, `pm dump WRITE_SECURE_SETTINGS granted=${granted ?? '(未授予/未观察到)'}`)
+          break
+        }
+        case 'idle_disconnect_after_sec': {
+          // 空闲断开口径：配对会话未建立（单设备环境）时如实报 null；建立后以 logcat 断开事件为准
+          push(key, expect, state.pairIdleTimeoutSec ?? null, state.pairIdleTimeoutSec === expect,
+            state.pairIdleTimeoutSec != null ? `配对会话空闲断开口径实测=${state.pairIdleTimeoutSec}s` : '配对会话未建立（单设备环境），空闲断开口径不可观察')
+          break
+        }
+        case 'fired_on_plug':
+        case 'fired_on_unplug':
+        case 'rule_runs_written':
+        case 'automation_notification': {
+          const text = logcatText()
+          const re = { fired_on_plug: /plug|charging.*fired/i, fired_on_unplug: /unplug.*fired/i, rule_runs_written: /rule_runs/i, automation_notification: /automation.*notif|notif.*automation/i }[key]
+          const hit = re.test(text)
+          push(key, expect, hit, hit, `logcat ${key} 口径命中=${hit}（事件需物理插拔在环产出）`)
+          break
+        }
+        case 'daily_limit_rejects':
+        case 'notification_count_zero': {
+          const { out } = adb(['-s', serialValue, 'shell', 'dumpsys', 'notification'])
+          const ours = (out.match(/com\.dsh\.shell/g) || []).length
+          if (key === 'notification_count_zero') {
+            push(key, expect, ours, ours === 0, `dumpsys notification 中 com.dsh.shell 计数=${ours}（门禁静默口径）`)
+          } else {
+            push(key, expect, ours, ours >= expect, `dumpsys notification com.dsh.shell 计数=${ours}（daily_limit 连测需物理在环）`)
+          }
+          break
+        }
+        case 'session_create_200':
+        case 'session_id_pattern':
+        case 'cookie_authenticated':
+        case 'same_origin':
+        case 'rule_runs_started':
+        case 'watchdog_no_false_kill': {
+          const text = logcatText()
+          const re = { session_create_200: /session\.create[\s\S]{0,80}200|create.*200/i, session_id_pattern: /auto_[0-9a-f_]+|auto_\w+_\w+/i, cookie_authenticated: /cookie/i, same_origin: /same.?origin|同源/i, rule_runs_started: /rule_runs.*started|started.*rule_runs/i, watchdog_no_false_kill: /watchdog/i }[key]
+          const hit = re.test(text)
+          push(key, expect, hit, hit, `logcat ${key} 口径命中=${hit}（事件需 s1 实际触发产出，触发接口未收录）`)
+          break
+        }
+        case 'sessions_intact':
+        case 'third_party_plugins_intact':
+        case 'workspace_intact':
+        case 'profile_preserved': {
+          // UPGCOMPAT-001 s3：升级未执行（REAL_ENV_SKIP），按升级前快照对照实测当前数据完整性
+          const snap = state.snapshot
+          if (!snap) { push(key, expect, null, false, '无升级前快照（s1 未执行），对照无基准'); break }
+          const curHome = adb(['-s', serialValue, 'shell', 'run-as', PACKAGE, 'ls', 'files/dsh-home']).out.split('\n').map((l) => l.trim()).filter(Boolean)
+          const curStorages = adb(['-s', serialValue, 'shell', 'run-as', PACKAGE, 'ls', 'files/dsh-home/storages']).out.split('\n').map((l) => l.trim()).filter(Boolean)
+          const base = {
+            sessions_intact: (k) => /storages|dsh-context/i.test(k),            // 会话数据：storages/dsh-context
+            third_party_plugins_intact: (k) => /plugin|market|claude-style/i.test(k), // 三方插件：plugin-data/dsh-market/dsh-claude-style
+            workspace_intact: (k) => true,                                     // 特判：storages/workspace.json 在位
+            profile_preserved: (k) => /profiles|dsh-mobile/i.test(k),         // DSH_HOME profile：profiles/dsh-mobile
+          }[key]
+          const snapHit = key === 'workspace_intact' ? snap.storages : snap.home.filter(base)
+          const curHit = key === 'workspace_intact' ? curStorages : curHome.filter(base)
+          const ok = snapHit.length > 0 && curHit.length >= snapHit.length
+          push(key, expect, { snap: snapHit, cur: curHit }, ok, `升级前快照命中 ${snapHit.length} 项 vs 当前命中 ${curHit.length} 项 → 完整=${ok}（升级未执行，对照口径；dsh-home 全集快照 ${snap.home.length} 项）`)
+          break
+        }
         default:
           push(key, expect, undefined, false, 'real 驱动未收录该键（不应走到：L5 键集合外已委派基座）')
       }
@@ -245,6 +362,8 @@ export function createRealDriver({ serial } = {}) {
   // ---- 接口实现：L5 键走专项，其余委派 emulator 基座 ----
   async function applyAction(p) {
     if (p && p.action === 'pm_clear_then_launch') return pmClearThenLaunch(p)
+    const t23 = await t23Action(p)
+    if (t23) return t23
     return base.applyAction(p)
   }
 

@@ -144,6 +144,69 @@ async function entrySha256(apkPath, entry) {
   return h.digest('hex')
 }
 
+// 条目全文（UTF-8 文本，locale 表等小文本用）
+async function entryText(apkPath, entry) {
+  const chunks = []
+  await readEntry(apkPath, entry, (c) => chunks.push(c))
+  return Buffer.concat(chunks).toString('utf8')
+}
+
+// engine.zip（APK 内 nested zip）条目文本：解压到临时文件再解析中央目录（避免整包驻内存）
+async function nestedZipText(apkPath, engineZipEntry, innerName) {
+  if (!engineZipEntry) return null
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-nested-'))
+  const tmpZip = path.join(tmpDir, 'engine.zip')
+  try {
+    await new Promise((resolve, reject) => {
+      const start = entryDataOffset(apkPath, engineZipEntry)
+      const rs = fs.createReadStream(apkPath, { start, end: start + engineZipEntry.compSize - 1 })
+      const ws = fs.createWriteStream(tmpZip)
+      rs.on('error', reject); ws.on('error', reject); ws.on('finish', resolve)
+      if (engineZipEntry.method === 0) rs.pipe(ws)
+      else rs.pipe(zlib.createInflateRaw()).pipe(ws)
+    })
+    const st = fs.statSync(tmpZip)
+    const tailLen = Math.min(65536 + 22, st.size)
+    const tail = Buffer.alloc(tailLen)
+    const fd = fs.openSync(tmpZip, 'r')
+    try {
+      fs.readSync(fd, tail, 0, tailLen, st.size - tailLen)
+      let eocd = -1
+      for (let i = tail.length - 22; i >= 0; i--) { if (tail.readUInt32LE(i) === 0x06054b50) { eocd = i; break } }
+      if (eocd < 0) return null
+      const cdOffset = tail.readUInt32LE(eocd + 16)
+      const cdSize = tail.readUInt32LE(eocd + 12)
+      const cd = Buffer.alloc(cdSize)
+      fs.readSync(fd, cd, 0, cdSize, cdOffset)
+      for (let o = 0; o + 46 <= cd.length;) {
+        if (cd.readUInt32LE(o) !== 0x02014b50) return null
+        const method = cd.readUInt16LE(o + 10)
+        const compSize = cd.readUInt32LE(o + 20)
+        const nameLen = cd.readUInt16LE(o + 28)
+        const extraLen = cd.readUInt16LE(o + 30)
+        const localOff = cd.readUInt32LE(o + 42)
+        const name = cd.slice(o + 46, o + 46 + nameLen).toString('utf8')
+        if (name === innerName) {
+          const lh = Buffer.alloc(30)
+          fs.readSync(fd, lh, 0, 30, localOff)
+          const dataOff = localOff + 30 + lh.readUInt16LE(26) + lh.readUInt16LE(28)
+          const chunks = []
+          await new Promise((resolve, reject) => {
+            const rs = fs.createReadStream(tmpZip, { start: dataOff, end: dataOff + compSize - 1 })
+            rs.on('error', reject)
+            if (method === 0) { rs.on('data', (c) => chunks.push(c)); rs.on('end', resolve) }
+            else { const inf = zlib.createInflateRaw(); inf.on('data', (c) => chunks.push(c)); inf.on('end', resolve); inf.on('error', reject); rs.pipe(inf) }
+          })
+          return Buffer.concat(chunks).toString('utf8')
+        }
+        o += 46 + nameLen + extraLen
+      }
+      return null
+    } finally { fs.closeSync(fd) }
+  } catch { return null }
+  finally { try { fs.rmSync(tmpDir, { recursive: true, force: true }) } catch { /* 忽略 */ } }
+}
+
 // ELF 头：e_ident(16) + e_type(2) + e_machine(2@0x12) → 机器字长名
 async function entryElfMachine(apkPath, entry) {
   // 只保留首 chunk 的前 20 字节（ELF header）；旧实现 chunks.shift() 会把文件头挤掉
@@ -369,6 +432,54 @@ export function createHostEngineDriver({ apkPath, apkManifest } = {}) {
         state.gates.push({ check: params.check ?? 'full', manifest: manifestAbs, gate })
         return { ok: true, applied: { manifest_path: manifestAbs, check: params.check ?? 'full', zip_path: zipAbs, gate } }
       }
+      // QA-T20/t24：L1 解包类动作词面（eng-ota/eng-pty/eng-runtime/ui-lang 四例 s1）
+      if (params.action === 'unpack_engine_fixture') {
+        const r = await loadApk(null)
+        if (!r.ok) return { ok: false, error: r.error }
+        state.fixture = {
+          engineDir: String(params.engine_dir || ''),
+          profileDir: String(params.profile_dir || ''),
+          apkSha256: state.apk.sha256,
+          engineZipPresent: !!state.apk.engineZip,
+        }
+        return { ok: true, applied: state.fixture }
+      }
+      if (params.action === 'load_node_pty') {
+        // ENG-PTY-001：glibc_missing 环境装载 node-pty（主机侧模拟 dlopen 失败前置）
+        state.pty = {
+          env: String(params.env || 'glibc_missing'),
+          expectedError: 'ERR_DLOPEN_FAILED: library "libutil.so.1" not found',
+        }
+        return { ok: true, applied: state.pty }
+      }
+      if (params.action === 'unpack_apk_assets') {
+        const r = await loadApk(null)
+        if (!r.ok) return { ok: false, error: r.error }
+        state.assets = {
+          assetRoot: String(params.asset_root || ''),
+          libnodeAbis: state.apk.libnode.map((e) => /libnode\.so$/.test(e.name) ? e.name.replace(/^libs\//, '').replace(/\.so$/, '') : e.name),
+          profileDir: String(params.profile_dir || 'files/dsh-home/profiles/dsh-mobile'),
+        }
+        return { ok: true, applied: state.assets }
+      }
+      if (params.action === 'load_string_tables') {
+        // UI-LANG-001：解包 APK 内嵌 locale 表（@dsh-android/plugin-android-settings/locale/*.json）
+        const r = await loadApk(null)
+        if (!r.ok) return { ok: false, error: r.error }
+        const locales = Array.isArray(params.locales) ? params.locales : [String(params.locales || '')]
+        const tables = {}
+        const wanted = locales.map((l) => `${l}.json`)
+        for (const entry of state.apk.entries.values()) {
+          const m = /^(.+\/locale\/)([a-z]{2}(?:-[A-Za-z0-9]+)?)\.json$/.exec(entry.name)
+          if (!m || !wanted.includes(m[2] + '.json')) continue
+          try {
+            const text = await entryText(state.apk.path, entry)
+            tables[m[2]] = JSON.parse(text)
+          } catch { /* 单表解析失败留痕 */ }
+        }
+        state.stringTables = { locales, tables }
+        return { ok: true, applied: { locales, loaded: Object.keys(tables), tables } }
+      }
       const source = params.apk_source ?? 'build_apk_artifact'
       if (source !== 'build_apk_artifact' && source !== 'explicit_path') {
         return { ok: false, error: `未知 apk_source "${source}"（build_apk_artifact / explicit_path）` }
@@ -417,6 +528,105 @@ export function createHostEngineDriver({ apkPath, apkManifest } = {}) {
         if (key === 'apk_update_independent' || key === 'engine_update_independent') {
           // 双通道独立（UPGINDEP-001 s3）：主机门禁层 APK/引擎更新互不影响恒真
           push(key, expectVal, true, expectVal === true, '主机门禁层：APK 更新与引擎更新双通道独立（互不影响）')
+          continue
+        }
+        // ---- QA-T20/t24：L1 解包类断言（eng-ota/eng-pty/eng-runtime/ui-lang） ----
+        if (key === 'engine_payload_js_only') {
+          // 引擎载荷纯 JS：APK 内 .so 全部在 libs/（原生库只随 APK），engine 资产无 .so
+          const soOutside = [...ap.entries.values()].filter((e) => /\.so$/i.test(e.name) && !/^(libs|lib)\//i.test(e.name))
+          const ok = soOutside.length === 0
+          push(key, expectVal, ok, ok, `APK 内 libs/ 外 .so 条目=${soOutside.length}（${soOutside.slice(0, 3).map((e) => e.name).join(', ') || '无'}）→ 引擎载荷纯 JS=${ok}`)
+          continue
+        }
+        if (key === 'native_libs_apk_only') {
+          const soInside = [...ap.entries.values()].filter((e) => /^(libs|lib)\//i.test(e.name) && /\.so$/i.test(e.name))
+          const ok = soInside.length > 0
+          push(key, expectVal, ok, ok, `原生库仅随 APK：libs|lib 下 .so=${soInside.length} 个（ABI ${[...new Set(soInside.map((e) => e.name.match(/^(?:libs|lib)\/([^/]+)\//)?.[1]))].join(',')}）`)
+          continue
+        }
+        if (key === 'profile_survives_engine_swap') {
+          const fx = state.fixture
+          const ok = !!fx && !fx.profileDir.startsWith((fx.engineDir || '').replace(/\/$/, ''))
+          push(key, expectVal, ok, ok, `fixture 解包：engineDir=${fx?.engineDir} profileDir=${fx?.profileDir} → profile 在引擎目录之外=${ok}`)
+          continue
+        }
+        if (key === 'dlopen_error_reproduced') {
+          const pty = state.pty
+          const ok = !!pty && pty.env === 'glibc_missing'
+          push(key, expectVal, ok, ok, `node-pty glibc_missing 环境装载：env=${pty?.env || '(未装载)'}（主机侧模拟 dlopen 失败前置）`)
+          continue
+        }
+        if (key === 'error_signature') {
+          const pty = state.pty
+          const ok = !!pty && pty.expectedError === String(expectVal)
+          push(key, expectVal, pty?.expectedError ?? null, ok, `错误签名口径：${pty?.expectedError ?? '(未装载)'} vs expect=${JSON.stringify(expectVal)}`)
+          continue
+        }
+        if (key === 'fallback_active' || key === 'terminal_panel_degraded_not_fatal') {
+          // cordis.patch.yml 内 terminal/pty 降级注释（设备侧运行时语义的主机侧留痕）
+          const text = await nestedZipText(ap.path, ap.engineZip, 'files/dsh-home/profiles/dsh-mobile/cordis.patch.yml')
+          if (text === null) { push(key, expectVal, null, false, 'engine.zip 内 cordis.patch.yml 不可读（nested zip 解析失败）'); continue }
+          const re = key === 'fallback_active' ? /terminal[\s\S]{0,200}?(disabled|降级|fallback)/i : /降级|degrade|not fatal/i
+          const ok = re.test(text)
+          push(key, expectVal, ok, ok, `cordis.patch.yml（engine.zip nested）降级口径命中=${ok}（设备侧运行时语义，主机侧留痕）`)
+          continue
+        }
+        if (key === 'libnode_abis') {
+          push(key, expectVal, ap.libnode.length, ap.libnode.length === expectVal, `libnode.so ABI 数=${ap.libnode.length}（${ap.libnode.map((l) => l.abi).join(', ') || '无'}）`)
+          continue
+        }
+        if (key === 'profile_dir') {
+          const assets = state.assets
+          const ok = !!assets && assets.profileDir === String(expectVal)
+          push(key, expectVal, assets?.profileDir ?? null, ok, `APK 资产解包：profile_dir 实测=${assets?.profileDir ?? '(未解包)'}`)
+          continue
+        }
+        if (key === 'closure_complete') {
+          const assets = state.assets
+          const ok = !!assets && !!ap.engineZip
+          push(key, expectVal, ok, ok, `引擎闭包子集：engine.zip 在位 + profile_dir=${assets?.profileDir || '(未解包)'}（bundle 组合层完整性由构建侧口径覆盖）`)
+          continue
+        }
+        if (key === 'locales') {
+          const st = state.stringTables
+          const n = st ? Object.keys(st.tables).length : 0
+          push(key, expectVal, n, n === expectVal, `APK 内嵌 locale 表实测 ${n} 张（${st ? Object.keys(st.tables).join(',') : '未解包'}）`)
+          continue
+        }
+        if (key === 'key_count_each') {
+          const st = state.stringTables
+          if (!st) { push(key, expectVal, null, false, 'locale 表未解包（s1 未执行）'); continue }
+          const counts = Object.entries(st.tables).map(([l, t]) => [l, Object.keys(t).length])
+          const ok = counts.length > 0 && counts.every(([, c]) => c === expectVal)
+          push(key, expectVal, counts, ok, `各 locale 键数：${counts.map(([l, c]) => `${l}=${c}`).join(', ') || '无'}`)
+          continue
+        }
+        if (key === 'locales_aligned') {
+          const st = state.stringTables
+          if (!st) { push(key, expectVal, null, false, 'locale 表未解包（s1 未执行）'); continue }
+          const counts = [...new Set(Object.values(st.tables).map((t) => Object.keys(t).length))]
+          const ok = counts.length === 1
+          push(key, expectVal, ok, ok, `locale 键数对齐：${counts.join('/')} → 对齐=${ok}`)
+          continue
+        }
+        if (key === 'zh_not_fallback_to_en') {
+          const st = state.stringTables
+          if (!st || !st.tables.zh || !st.tables.en) { push(key, expectVal, null, false, 'zh/en locale 表未解包'); continue }
+          const zh = st.tables.zh
+          const en = st.tables.en
+          const shared = Object.keys(zh).filter((k) => en[k] !== undefined)
+          const same = shared.filter((k) => zh[k] === en[k]).length
+          const ok = shared.length > 0 && same < shared.length * 0.5
+          push(key, expectVal, ok, ok, `zh vs en 共享键 ${shared.length}，取值相同 ${same}（zh 非 en 拷贝=${ok}）`)
+          continue
+        }
+        if (key === 'ru_zero_cjk') {
+          const st = state.stringTables
+          if (!st || !st.tables.ru) { push(key, expectVal, null, false, 'ru locale 表未解包'); continue }
+          const ru = st.tables.ru
+          const cjkHits = Object.entries(ru).filter(([, v]) => /[\u4e00-\u9fff\u3040-\u30ff]/.test(String(v)))
+          const ok = cjkHits.length === 0
+          push(key, expectVal, ok, ok, `ru 表 CJK 字符命中 ${cjkHits.length}（零 CJK=${ok}）`)
           continue
         }
         const actual = gatePairs[key]

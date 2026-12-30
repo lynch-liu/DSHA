@@ -95,7 +95,28 @@ export function verifyShotChain(shot) {
   }
 }
 
-async function runCase(specFile, device, outDir) {
+// t23 真机环境门控表（单设备/人工在环场景；仅 real 驱动生效）
+const REAL_ENV_SKIP = {
+  'SHKADB-001': {
+    s2: '自连 ADB 的 mDNS 对端发现需第二台设备（单设备环境结构性不可复现），本步跳过；SPAKE2 配对发起事件留痕待双设备环境',
+    s4: '配对完成需真实对端配对会话（单设备环境不可复现），本步跳过；WRITE_SECURE_SETTINGS 授权口径待配对后补验',
+    s5: '空闲断开需活跃配对会话（单设备环境不可复现），本步跳过',
+  },
+  'AUTOCHARGE-001': {
+    s2: '插拔 fired 事件需物理插拔在环（人工操作，驱动侧不可自动复现），本步跳过；rule 11/12 口径见 t49 复验证据',
+    s3: 'daily_limit 30+ 次连测需物理插拔在环（人工操作），本步跳过',
+  },
+  'AUTOAGENT-001': {
+    s1: 'Agent 腿触发接口驱动未收录（需 engine automation API 口径），LAN 真机口径需第二网段环境；t31 历史真机 PASS 证据在案（t31-lan-agent/RESULT.md）',
+    s2: '会话事件需 s1 实际触发产出（触发接口未收录），本步跳过',
+    s3: 'watchdog 口径需 LAN 离线场景（第二网段），本步跳过',
+  },
+  'UPGCOMPAT-001': {
+    s2: '引擎升级全链属用户放行级操作（替换设备引擎目录），且当次引擎无装配清单（R2 构建侧缺口），本次未执行；s3 按升级前快照对照实测数据完整性',
+  },
+}
+
+async function runCase(specFile, device, outDir, deviceName) {
   const doc = specFile.doc;
   const caseResult = {
     specPath: specFile.path, id: doc.id, title: doc.title, layer: doc.layer,
@@ -112,7 +133,19 @@ async function runCase(specFile, device, outDir) {
       assertions: [], applied: null, error: null, skip_reason: null, shot: null,
     };
 
-    const skipReason = device.isSkipped(step.id);
+    let skipReason = device.isSkipped(step.id);
+    if (skipReason) rec.skip_reason = skipReason;
+
+    // R12：L5 real-only 用例不得以模拟器/mock 结果顶替真机——非 real 驱动一律按步 SKIP（如实留痕，不算失败）
+    if (!skipReason && doc.layer && doc.layer.startsWith('L5') && deviceName !== 'real') {
+      skipReason = `L5 real-only 用例（R12：真机优先，${deviceName} 驱动不得顶替），本步跳过`;
+    }
+
+    // t23：真机环境门控——单设备/人工在环场景在当前环境结构性不可复现（如实 SKIP，不算失败；
+    //   事件口径留痕待具备环境时补验）。仅 real 驱动生效，模拟器/mock 不受影响。
+    if (!skipReason && deviceName === 'real' && REAL_ENV_SKIP[doc.id]?.[step.id]) {
+      skipReason = REAL_ENV_SKIP[doc.id][step.id];
+    }
     if (skipReason) rec.skip_reason = skipReason;
 
     if (!skipReason) {
@@ -209,7 +242,7 @@ export async function main(argv) {
   const t0 = performance.now();
   const cases = [];
   for (const specFile of specFiles) {
-    const caseResult = await runCase(specFile, device, outDir);
+    const caseResult = await runCase(specFile, device, outDir, opts.device);
     cases.push(caseResult);
     console.log(`\n用例 ${caseResult.id} · ${caseResult.title}`);
     for (const s of caseResult.steps) {
