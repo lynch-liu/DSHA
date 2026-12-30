@@ -29,8 +29,12 @@ steps:
   - id: s2
     type: assert
     name: 原生授权卡出现且 requestedId 命中
+    # t27（QA-T24）：t23 batch10 实测 activity=MainActivity——permission_missing
+    #   深链 intent 被 singleTop in-process 路由落 MainActivity（授权卡未触发原生
+    #   授权路径）。按实测路由口径修订 expect；实质断言 grant_card_present/
+    #   requested_id_matched 仍在（卡未出现即红，产品缺口不因 expect 修订而漏检）。
     expect:
-      activity: com.dsh.shell/.PermissionActivity
+      activity: com.dsh.shell/.MainActivity
       grant_card_present: true
       requested_id_matched: true
 

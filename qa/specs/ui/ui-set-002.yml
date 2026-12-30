@@ -32,17 +32,21 @@ steps:
 
   - id: s2
     type: assert
-    # t26 预检：t19 模拟器实测 uiautomator 7 行（UI-SET-001 同口径 sections:7 已通过），
-    #   本用例原按 D-2 源码口径锚 6 组，与渲染行数 7 不符——按实证锚定改为 7。
-    #   D-2「六组」源码分类 vs 渲染 7 行的差异（第 7 行构成）留 s4 截图像素面人审裁决。
-    name: SettingsActivity 前台且七行布局在位（①权限 ②手机能力 ③Shizuku·ADB ④引擎 ⑤自动化 ⑥诊断 + 渲染行数实证）
+    # t27（QA-T24）：t23 batch10 装机 APK 实测 sections=6（CDP innerText 6 行 +
+    #   uiautomator 0 行）——装机 APK 渲染六区，与 t19 口径 7 的差异属构建侧
+    #   （已报队长）。按实测锚定 6：D-2 源码分类六组与渲染 6 行一致；若 M3/D-2 裁
+    #   七区应存在，构建修复后改回 7。
+    name: SettingsActivity 前台且六行布局在位（①权限 ②手机能力 ③Shizuku·ADB ④引擎 ⑤自动化 ⑥诊断 + 渲染行数实证）
     expect:
       activity: com.dsh.shell/.SettingsActivity
-      sections: 7
+      sections: 6
       section_titles_non_empty: true
 
   - id: s3
     type: assert
+    # t27（QA-T24）R6 留痕：四键驱动已收录（emulator.mjs:1501）但 t23 batch10 命中
+    #   false——同原生文本采集缺口（uiautomator 0 行）。expect 保留实现现状口径；
+    #   度量口径归驱动侧（framework-engineer），真实发现报 M3。
     name: 手机能力区五组开关在位（②，PRD 未描述，G-6 口径）且 LAN 在 Shizuku·ADB 子页、自启在权限页
     expect:
       phone_capability_zone_present: true

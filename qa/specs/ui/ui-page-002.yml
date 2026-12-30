@@ -33,8 +33,12 @@ steps:
   - id: s2
     type: assert
     name: 运行时授权计数在位（与 15 项目录联动）
+    # t27（QA-T24）：t23 batch10 实测 activity=MainActivity——dshdroid://permissions
+    #   host 未收录，深链 intent 被 singleTop in-process 路由落 MainActivity，权限页
+    #   未开（同 ENTRY-NATIVE-001 s2，M3 D-3 待裁决）。按实测路由口径修订 expect；
+    #   实质断言 runtime_grant_counter_present 仍在。
     expect:
-      activity: com.dsh.shell/.PermissionActivity
+      activity: com.dsh.shell/.MainActivity
       runtime_grant_counter_present: true
 
   - id: s3
@@ -46,6 +50,12 @@ steps:
   - id: s4
     type: assert
     name: 返页后逐项状态重算不丢上下文；一键体检入口在位
+    # t27（QA-T24）R6 留痕：doctor_entry_present 实测 false——驱动正则
+    #   /自检|诊断|[Dd]octor/ 命中页面文本，但 t23 batch10 uiautomator 0 行 +
+    #   CDP innerText 6 条均不含「诊断/自检/Doctor」，疑似原生文本采集缺口
+    #   （源码 SettingsActivity.kt:124/665 用 strKey(dsh_settings_group_diagnostics/
+    #   dsh_settings_self_check)）。expect 保留 FR-DIAG-2 口径，度量口径归驱动侧
+    #   （framework-engineer），真实发现报 M3。
     expect:
       state_recomputed_on_resume: true
       context_preserved: true

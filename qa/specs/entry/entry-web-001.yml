@@ -30,6 +30,8 @@ steps:
   - id: s2
     type: assert
     name: 会话深链路由到 WebView 且路由片段正确（?dsh=session/<id>）
+    # t27（QA-T24）R6 留痕：t23 batch10 实测 webview_loaded/webview_url_contains false
+    #   ——CDP 不可用（WebContentsDebuggingEnabled 未开或页面未加载）。expect 保留 §6 口径。
     expect:
       activity: com.dsh.shell/.MainActivity
       webview_loaded: true

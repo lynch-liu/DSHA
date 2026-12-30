@@ -31,6 +31,9 @@ steps:
   - id: s2
     type: assert
     name: 内置 Shizuku APK 资产在位且构建期哈希+签名校验通过
+    # t27（QA-T24）R6 留痕：t23 batch10 实测 run-as files/shizuku.apk (空)——内嵌
+    #   资产面按 host-engine 车道裁定口径（apk assets 走主机门禁），expect 保留 FR-SHK-1
+    #   口径，模拟器车道实测为空属车道裁定，不改 spec。
     expect:
       shizuku_apk_embedded: true
       hash_verified: true

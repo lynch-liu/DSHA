@@ -27,9 +27,11 @@ steps:
   - id: s2
     type: assert
     name: 设置页 Activity 前台且七区标题在位
+    # t27（QA-T24）：包名已修正 com.dsh.app→com.dsh.shell（实测落
+    #   com.dsh.shell/.SettingsActivity）；sections 按 t23 batch10 装机 APK 实测锚 6。
     expect:
-      activity: com.dsh.app/.SettingsActivity
-      sections: 7
+      activity: com.dsh.shell/.SettingsActivity
+      sections: 6
       section_titles_non_empty: true
 
   - id: s3

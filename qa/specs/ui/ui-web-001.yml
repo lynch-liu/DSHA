@@ -38,6 +38,9 @@ steps:
   - id: s3
     type: assert
     name: 全屏 WebView 挂载且加载完成（§6 像素面：非零高度）
+    # t27（QA-T24）R6 留痕：t23 batch10 实测 webview_height/width=0、CDP eval 失败
+    #   （WebContentsDebuggingEnabled 未开或页面未加载）——环境配置类，expect 保留
+    #   §6 口径（非零高度为产品要求），CDP 使能属环境配置，不改 spec。
     expect:
       webview_height_px_min: 100
       webview_width_px_min: 100
@@ -46,6 +49,8 @@ steps:
   - id: s4
     type: assert
     name: 加载源为当次引擎 origin（端口随当次 entryUrl 轮换，§6）且 console 无错误
+    # t27（QA-T24）R6 留痕：t23 batch10 实测 webview_url_regex 命中 false——CDP 不可用
+    #   （WebContentsDebuggingEnabled 未开）导致 url 测量为空。expect 保留 §6 口径。
     expect:
       webview_url_regex: '^https?://(127\.0\.0\.1|localhost):\d+'
       console_errors: 0
@@ -60,6 +65,8 @@ steps:
   - id: s6
     type: assert
     name: 会话深链路由到 WebView 且路由片段正确（?dsh=session/<id>）
+    # t27（QA-T24）R6 留痕：t23 batch10 实测 webview_url_contains 命中 false——同上
+    #   CDP 不可用（WebContentsDebuggingEnabled 未开）。expect 保留 §6 口径。
     expect:
       activity: com.dsh.shell/.MainActivity
       webview_loaded: true

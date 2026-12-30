@@ -32,6 +32,12 @@ steps:
   - id: s2
     type: assert
     name: 一键体检入口（ic_dsh_doctor）与 dsh_doctor_title 文案在位
+    # t27（QA-T24）R6 留痕：t23 batch10 实测 doctor_entry_present/doctor_title_present
+    #   均 false——驱动正则 /自检|诊断|[Dd]octor/、/可靠性|诊断报告|[Rr]eliability/
+    #   命中页面文本，但 uiautomator 0 行 + CDP innerText 6 条均不含关键词，疑似
+    #   原生文本采集缺口（源码 SettingsActivity.kt:124/665 strKey 化、
+    #   dsh_doctor_title 在 MainActivity.kt:326 pageTitle）。expect 保留 FR-DIAG-2
+    #   口径不变；度量口径归驱动侧（framework-engineer），真实发现报 M3。
     expect:
       activity: com.dsh.shell/.SettingsActivity
       doctor_entry_present: true

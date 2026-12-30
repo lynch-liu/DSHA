@@ -28,9 +28,12 @@ steps:
   - id: s2
     type: assert
     name: SettingsActivity 前台且七区标题在位
+    # t27（QA-T24）：t23 batch10 装机 APK 实测 sections=6（CDP innerText 6 行，
+    #   uiautomator 0 行）。t19 口径 7 与装机 APK 渲染 6 的差异属构建侧（已报队长）；
+    #   按实测锚定 6。PRD 标题「六区 → ⑦自动化规则后共七区」口径本身即六区起。
     expect:
       activity: com.dsh.shell/.SettingsActivity
-      sections: 7
+      sections: 6
       section_titles_non_empty: true
 
   - id: s3

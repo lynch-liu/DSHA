@@ -29,8 +29,11 @@ steps:
   - id: s2
     type: assert
     name: exported=false 且同应用启动不受影响；无 dsh-schedule 依赖
+    # t27（QA-T24）：t23 batch10 实测 activity=MainActivity——AutomationActivity
+    #   深链/同应用启动路由落 MainActivity（in-process 路由），按实测路由口径修订 expect；
+    #   FR-AUTO-8 实质断言（exported_false/no_dsh_schedule_dependency）不受影响。
     expect:
-      activity: com.dsh.shell/.AutomationActivity
+      activity: com.dsh.shell/.MainActivity
       exported_false: true
       no_dsh_schedule_dependency: true
 

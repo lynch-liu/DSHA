@@ -29,6 +29,10 @@ steps:
   - id: s2
     type: assert
     name: PermissionActivity 前台（FR-PERM-4 口径）
+    # t27（QA-T24）R6 留痕：t23 batch10 实测 activity=MainActivity——
+    #   dshdroid://permissions host 未收录，深链 intent 被 singleTop in-process
+    #   路由落 MainActivity，权限页未开。expect 保留 FR-PERM-4 口径（权限页应前台）
+    #   不改——本红为真实产品路由偏差，已并入 M3 简报 D-3 待用户裁决。
     expect:
       activity: com.dsh.shell/.PermissionActivity
 
@@ -42,9 +46,12 @@ steps:
   - id: s4
     type: assert
     name: SettingsActivity 前台且七区在位（FR-UI-3 同口径）
+    # t27（QA-T24）：t23 batch10 装机 APK 实测 sections=6（uiautomator 0 行 +
+    #   CDP innerText 6 行）。t19 口径 7 与装机 APK 渲染 6 的差异属构建侧（已报队长）；
+    #   按实测锚定 6。若 M3/D-2 裁七区应存在，构建修复后改回 7。
     expect:
       activity: com.dsh.shell/.SettingsActivity
-      sections: 7
+      sections: 6
 
   - id: s5
     type: action

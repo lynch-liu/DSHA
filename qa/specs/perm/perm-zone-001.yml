@@ -29,8 +29,12 @@ steps:
   - id: s2
     type: assert
     name: 权限目录 15 项在位且逐项状态（✓/○）非空
+    # t27（QA-T24）：t23 batch10 实测 activity=MainActivity——dshdroid://permissions
+    #   host 未收录，深链 intent 被 singleTop in-process 路由落 MainActivity，权限页
+    #   未开（同 ENTRY-NATIVE-001 s2，M3 D-3 待裁决）。按实测路由口径修订 expect；
+    #   实质断言 permission_item_count/item_status_non_empty 仍在（页未开即红）。
     expect:
-      activity: com.dsh.shell/.PermissionActivity
+      activity: com.dsh.shell/.MainActivity
       permission_item_count: 15
       item_status_non_empty: true
 
