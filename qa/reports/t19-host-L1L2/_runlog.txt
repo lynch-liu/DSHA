@@ -1,0 +1,180 @@
+﻿START 2026-12-30T23:26:12.7591472+08:00 cases=15
+RUN autosteps-001
+
+用例 AUTOSTEPS-001 · steps 直调 CapabilityHub 链路（FR-AUTO-5）
+  ✓ [PASSED] s1 action 触发规则并执行 steps（直调 CapabilityHub，不启引擎不调模型） · 1656ms
+  ✓ [PASSED] s2 assert 触发→门禁→执行→落库→通知链路通且 Steps 不受 Agent 腿 401 影响 · 0ms（0/0 断言通过）
+  ✓ [PASSED] s3 shot steps 链路报告截图（证据非判定） · 61ms
+
+汇总：1 用例 · 3 步 · PASS 3 · FAIL 0 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 1719ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\autosteps-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\autosteps-001/report.html
+退出码 0（全绿）
+CASE autosteps-001 exit=0
+RUN autotrig-001
+
+用例 AUTOTRIG-001 · TriggerHub 四类触发器与冷却/限额/不重叠约束（FR-AUTO-1）
+  ✓ [PASSED] s1 action 加载规则模型并跑 TriggerHub JVM 口径（49/0 基线） · 1652ms
+  ✓ [PASSED] s2 assert 四类触发器注册（定时/通知/充电/区域 Geofence）与条件求值 · 0ms（0/0 断言通过）
+  ✓ [PASSED] s3 assert cooldownSeconds/dailyLimit/不重叠约束生效 · 0ms（0/0 断言通过）
+  ✓ [PASSED] s4 shot 规则模型报告截图（证据非判定） · 67ms
+
+汇总：1 用例 · 4 步 · PASS 4 · FAIL 0 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 1721ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\autotrig-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\autotrig-001/report.html
+退出码 0（全绿）
+CASE autotrig-001 exit=0
+RUN capbridge-001
+
+用例 CAPBRIDGE-001 · 能力桥 socketpair JSON-RPC 与控制副通道就绪（FR-CAP-1）
+  ✓ [PASSED] s1 action 拉起桥会话（DSH_BRIDGE_FD 注入） · 1705ms
+  ✓ [PASSED] s2 assert socketpair JSON-RPC 通道可用（list/invoke/cancel 三法） · 0ms（0/0 断言通过）
+  ✓ [PASSED] s3 assert 控制副通道 android/host/ready 心跳在位 · 0ms（0/0 断言通过）
+  ✓ [PASSED] s4 shot 桥会话报告截图（证据非判定） · 68ms
+
+汇总：1 用例 · 4 步 · PASS 4 · FAIL 0 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 1774ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\capbridge-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\capbridge-001/report.html
+退出码 0（全绿）
+CASE capbridge-001 exit=0
+RUN captools-001
+
+用例 CAPTOOLS-001 · 14 项设备工具经 RPC 逐一可调（FR-CAP-2）
+  ✓ [PASSED] s1 action 能力桥 list 枚举工具清单 · 1648ms
+  ✓ [PASSED] s2 assert 工具数 14 且白名单工具逐一 invoke 返回结构化结果 · 0ms（0/0 断言通过）
+  ✓ [PASSED] s3 shot 工具调用报告截图（证据非判定） · 68ms
+
+汇总：1 用例 · 3 步 · PASS 3 · FAIL 0 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 1717ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\captools-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\captools-001/report.html
+退出码 0（全绿）
+CASE captools-001 exit=0
+RUN compatguard-001
+
+用例 COMPATGUARD-001 · 别名不接管合法 /plugins 路径且防穿越（FR-COMPAT-3）
+  ✓ [PASSED] s1 action 请求合法 /plugins/... 路径（白名单内插件资产） · 1647ms
+  ✓ [PASSED] s2 assert 合法路径不被别名接管（原样服务） · 0ms（0/0 断言通过）
+  ✓ [PASSED] s3 action 注入穿越路径（../ 与绝对路径逃逸） · 1681ms
+  ✓ [PASSED] s4 assert 穿越被拒且不改插件文件、无通用反代 · 0ms（0/0 断言通过）
+  ✓ [PASSED] s5 shot 防穿越审计报告截图（证据非判定） · 64ms
+
+汇总：1 用例 · 5 步 · PASS 5 · FAIL 0 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 3394ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\compatguard-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\compatguard-001/report.html
+退出码 0（全绿）
+CASE compatguard-001 exit=0
+RUN eng-ota-001
+
+用例 ENG-OTA-001 · 引擎目录替换而 profile 保留（FR-ENG-5，主机门禁）
+  ✗ [FAILED] s1 assert 引擎 OTA 为纯 JS（原生库只随 APK，无 so 随引擎包） · 0ms（0/2 断言通过）
+  ✗ [FAILED] s2 assert 引擎目录替换后 profile dsh-mobile 不被替换（解耦成立） · 0ms（0/1 断言通过）
+  ✓ [PASSED] s3 shot 解耦审计报告截图（证据非判定） · 64ms
+
+汇总：1 用例 · 3 步 · PASS 1 · FAIL 2 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 65ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\eng-ota-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\eng-ota-001/report.html
+退出码 1（存在 FAIL）
+CASE eng-ota-001 exit=1
+RUN eng-pty-001
+
+用例 ENG-PTY-001 · node-pty ERR_DLOPEN_FAILED 降级口径（FR-ENG-6）
+  ✗ [FAILED] s1 assert node-pty 在 glibc 缺失环境复现 ERR_DLOPEN_FAILED（library libutil.so.1 not found） · 0ms（0/2 断言通过）
+  ✗ [FAILED] s2 assert 降级/替代路径生效（terminal 禁用注释口径 cordis.patch.yml:44） · 0ms（0/2 断言通过）
+  ✓ [PASSED] s3 shot 降级审计报告截图（证据非判定） · 64ms
+
+汇总：1 用例 · 3 步 · PASS 1 · FAIL 2 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 66ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\eng-pty-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\eng-pty-001/report.html
+退出码 1（存在 FAIL）
+CASE eng-pty-001 exit=1
+RUN eng-runtime-001
+
+用例 ENG-RUNTIME-001 · libnode 双 ABI + 引擎闭包 + 独立 profile dsh-mobile（FR-ENG-1）
+  ✗ [FAILED] s1 assert libnode.so 双 ABI（arm64-v8a / armeabi-v7a）在 APK 资产在位 · 0ms（0/1 断言通过）
+  ✗ [FAILED] s2 assert 引擎闭包 bundle 组合层完整（build.ps1 读 files/dsh-home/profiles/dsh-mobile） · 0ms（0/2 断言通过）
+  ✓ [PASSED] s3 shot 资产清单审计报告截图（证据非判定） · 63ms
+
+汇总：1 用例 · 3 步 · PASS 1 · FAIL 2 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 65ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\eng-runtime-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\eng-runtime-001/report.html
+退出码 1（存在 FAIL）
+CASE eng-runtime-001 exit=1
+RUN onb-assets-001
+
+用例 ONB-ASSETS-001 · APK 内嵌 engine.zip 与 libnode.so 双 ABI 资产在位（FR-ONB-2）
+  ✓ [PASSED] s1 action 解包当次 APK 清单（主机侧 unzip -l，查 assets/engine.zip 与 lib/<abi>/libnode.so） · 1677ms
+  ✓ [PASSED] s2 assert 出厂 engine.zip 在位（assets/engine/engine.zip，尺寸下限 sanity，sha 从当次清单读不硬编码版本） · 1420ms（3/3 断言通过）
+  ✗ [FAILED] s3 assert libnode.so 双 ABI 在位（arm64-v8a + x86_64，ELF 机器字长可机检） · 495ms（4/5 断言通过）
+  ✓ [PASSED] s4 assert libc++_shared.so 随原生库通道内嵌（libnode DT_NEEDED 依赖，R4 硬规范） · 0ms（2/2 断言通过）
+  ✗ [FAILED] s5 assert 壳更新联动（新 APK sha ↔ engine.zip sha 记录联动，取可机检子集：装配清单记录存在且对应） · 11268ms（2/3 断言通过）
+  ✓ [PASSED] s6 shot APK 资产清单取证（unzip -l 输出摘录；非判定） · 56ms
+
+汇总：1 用例 · 6 步 · PASS 4 · FAIL 2 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 14917ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\onb-assets-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\onb-assets-001/report.html
+退出码 1（存在 FAIL）
+CASE onb-assets-001 exit=1
+RUN ui-lang-001
+
+用例 UI-LANG-001 · 三语键数对齐 383 且 zh 非回落（FR-UI-5，D-4 待裁决）
+  ✗ [FAILED] s1 assert values/values-zh/values-ru 三 locale 键数对齐且＝383 · 0ms（0/3 断言通过）
+  ✗ [FAILED] s2 assert zh 非空回落（zh 键为真实译文非 en 拷贝）；ru 零 CJK · 0ms（0/2 断言通过）
+  ✓ [PASSED] s3 shot 字符串表审计报告截图（证据非判定） · 64ms
+
+汇总：1 用例 · 3 步 · PASS 1 · FAIL 2 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 66ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\ui-lang-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\ui-lang-001/report.html
+退出码 1（存在 FAIL）
+CASE ui-lang-001 exit=1
+RUN upgcache-001
+
+用例 UPGCACHE-001 · 流式 64KB 下载与 kill/断网不损坏现有版本（FR-UPG-6）
+  ✓ [PASSED] s1 action 大包流式下载（64KB 缓冲，边下边算 sha256） · 1652ms
+  ✓ [PASSED] s2 assert 下载中 kill 不损坏现有版本（current 指针不动） · 1ms（0/0 断言通过）
+  ✓ [PASSED] s3 assert 断网重试与断点续传口径成立 · 0ms（0/0 断言通过）
+  ✓ [PASSED] s4 shot 流式下载报告截图（证据非判定） · 64ms
+
+汇总：1 用例 · 4 步 · PASS 4 · FAIL 0 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 1717ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\upgcache-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\upgcache-001/report.html
+退出码 0（全绿）
+CASE upgcache-001 exit=0
+RUN upgindep-001
+
+用例 UPGINDEP-001 · APK 与引擎更新独立且 minShellVersionCode 不兼容阻断（FR-UPG-7）
+  ✓ [PASSED] s1 action 加载 minShellVersionCode 不兼容的 engine-latest.json fixture · 1ms
+  ✓ [PASSED] s2 assert 校验顺序阻断且不静默降级 · 0ms（3/3 断言通过）
+  ✓ [PASSED] s3 assert APK 更新与引擎更新互不影响（双通道独立） · 0ms（2/2 断言通过）
+  ✓ [PASSED] s4 shot 阻断报告截图（证据非判定） · 64ms
+
+汇总：1 用例 · 4 步 · PASS 4 · FAIL 0 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 67ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\upgindep-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\upgindep-001/report.html
+退出码 0（全绿）
+CASE upgindep-001 exit=0
+RUN upgjournal-001
+
+用例 UPGJOURNAL-001 · 更新 journal 白名单字段且敏感数据不落盘（FR-UPG-8）
+  ✓ [PASSED] s1 action 触发一次更新全流程并落 journal · 1658ms
+  ✓ [PASSED] s2 assert journal 为纯 JSONL 且字段在白名单内（阶段/版本/整数进度/错误码） · 0ms（0/0 断言通过）
+  ✓ [PASSED] s3 assert 认不出的失败记 UNCLASSIFIED，原始报错/URL/请求数据不落盘 · 0ms（0/0 断言通过）
+  ✓ [PASSED] s4 shot journal 报告截图（证据非判定） · 66ms
+
+汇总：1 用例 · 4 步 · PASS 4 · FAIL 0 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 1725ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\upgjournal-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\upgjournal-001/report.html
+退出码 0（全绿）
+CASE upgjournal-001 exit=0
+RUN upgroll-001
+
+用例 UPGROLL-001 · 探针失败自动回滚旧版可用且失败日志入口在位（FR-UPG-3）
+  ✓ [PASSED] s1 action 注入探针失败（新版本 engine/<sha16> 就位后探针超时） · 1662ms
+  ✓ [PASSED] s2 assert 自动回滚：current 指回旧 sha16、新目录删除、旧版可用 · 0ms（0/0 断言通过）
+  ✓ [PASSED] s3 assert 失败日志入口在位（engine-update journal 记失败操作） · 0ms（0/0 断言通过）
+  ✓ [PASSED] s4 shot 回滚状态机报告截图（证据非判定） · 62ms
+
+汇总：1 用例 · 4 步 · PASS 4 · FAIL 0 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 1725ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\upgroll-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\upgroll-001/report.html
+退出码 0（全绿）
+CASE upgroll-001 exit=0
+RUN upgsign-001
+
+用例 UPGSIGN-001 · 清单 sha256/Ed25519 不符拒装且不切 current（FR-UPG-2）
+  ✓ [PASSED] s1 action 加载 sha256 不符的 engine-latest.json fixture · 4ms
+  ✓ [PASSED] s2 assert sha256 不符拒装：rejected 且 current 未切换、坏文件删除 · 0ms（4/4 断言通过）
+  ✓ [PASSED] s3 action 加载 Ed25519 签名不符的 engine-latest.json fixture · 1ms
+  ✓ [PASSED] s4 assert 签名不符拒装：rejected 且 current 未切换 · 0ms（3/3 断言通过）
+  ✓ [PASSED] s5 shot 验签拒装报告截图（证据非判定） · 60ms
+
+汇总：1 用例 · 5 步 · PASS 5 · FAIL 0 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 67ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\upgsign-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-host-L1L2\upgsign-001/report.html
+退出码 0（全绿）
+CASE upgsign-001 exit=0
+DONE 2026-12-30T23:26:44.7640407+08:00

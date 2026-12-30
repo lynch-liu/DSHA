@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "channel": "stable",
+  "engine": {
+    "version": "0.0.0-qa-fixture",
+    "dshVersion": "0.0.0-qa-fixture",
+    "nodeVersion": "24.22.3"
+  },
+  "zip": {
+    "name": "engine-fixture.zip",
+    "size": 186,
+    "sha256": "9d2d9ad3a47b16017740c0e66d97297352210a94bcab166119933529b989ae15",
+    "urls": [
+      "https://example.invalid/qa/engine-fixture.zip"
+    ]
+  },
+  "sig": {
+    "algo": "ed25519",
+    "value": "vouTyYhhao29C4zGTG5+B5baX8WvZdVnaemNhYYf6A1jVzGfbFf0jGoxYi2UkGmJtdY3qRsRimLAW0nSb8hGCA==",
+    "keyId": "qa-fixture-20261230"
+  },
+  "compat": {
+    "minShellVersionCode": 1,
+    "bridgeProtocol": 2,
+    "abi": [
+      "arm64-v8a"
+    ],
+    "minSdk": 34
+  },
+  "notes": {
+    "zh": "QA fixture",
+    "en": "QA fixture"
+  },
+  "publishedAt": 1767000000000
+}

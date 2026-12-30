@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "keys": [
+    {
+      "keyId": "qa-fixture-20261230",
+      "publicKey": "MCowBQYDK2VwAyEAJpZNHXfDI5XZz9ORBj7jAxGFingtqKZpUl9x4BVUq4c=",
+      "algo": "ed25519",
+      "createdAt": "2026-12-30T00:00:00.000Z",
+      "note": "QA 演练 throwaway 公钥（fixture 签名用）；私钥在仓库外 .qa-fixture-key.pem，非生产密钥"
+    }
+  ]
+}

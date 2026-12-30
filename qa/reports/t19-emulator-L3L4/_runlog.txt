@@ -1,0 +1,579 @@
+﻿START 2026-12-30T23:21:47.5172106+08:00 cases=42
+RUN autoalarm-001
+
+用例 AUTOALARM-001 · 定时触发精确闹钟投递与非精确降级说明（FR-AUTO-2）
+  ✗ [FAILED] s1 action 建探针规则（Time onceAtEpochMs=now+100s）并武装 · 1ms
+      ✗ 无法识别的 action 参数：{"trigger":"time","once_at_epoch_ms_offset":100}
+  ✗ [FAILED] s2 assert dumpsys alarm 见 RTC_WAKEUP *walarm*:com.dsh.shell.trigger.TIME 窗口内投递 · 0ms（0/3 断言通过）
+  ✗ [FAILED] s3 assert rule_runs 落库且 automation 通知到达；未授精确权限时非精确降级并在 UI 说明 · 0ms（0/3 断言通过）
+  ✓ [PASSED] s4 shot 定时触发报告截图（像素面人审取证：截屏非黑；非判定） · 275ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 278ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\autoalarm-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\autoalarm-001/report.html
+退出码 1（存在 FAIL）
+CASE autoalarm-001 exit=1
+RUN automgt-001
+
+用例 AUTOMGT-001 · 自动化管理 UI 列表/新建/启停与保存落库（FR-AUTO-7）
+  ✓ [PASSED] s1 action 打开设置页⑦自动化规则区 · 4620ms
+  ✗ [FAILED] s2 assert 规则列表与已启用规则数摘要在位（读失败回落 0） · 0ms（0/4 断言通过）
+  ✗ [FAILED] s3 action 新建规则并保存（保存前 hideIme，成功显式 dismiss） · 0ms
+      ✗ 无法识别的 action 参数：{"form_action":"create_rule","ime_handling":"hide_before_save"}
+  ✗ [FAILED] s4 assert 保存落库：rules 表行 + spec 正确 + 引擎采纳排程 · 0ms（0/3 断言通过）
+  ✓ [PASSED] s5 shot 自动化管理页截图（像素面人审取证：截屏非黑；非判定） · 238ms
+
+汇总：1 用例 · 5 步 · PASS 2 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 4861ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\automgt-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\automgt-001/report.html
+退出码 1（存在 FAIL）
+CASE automgt-001 exit=1
+RUN autonative-001
+
+用例 AUTONATIVE-001 · 管理页原生启动且跳 Web 会话深链（FR-AUTO-8）
+  ✗ [FAILED] s1 action 从设置页⑦同应用启动 AutomationActivity · 0ms
+      ✗ 无法识别的 action 参数：{"launch":"same_app_start_activity"}
+  ✗ [FAILED] s2 assert exported=false 且同应用启动不受影响；无 dsh-schedule 依赖 · 0ms（0/3 断言通过）
+  ✓ [PASSED] s3 action 跳 Web 会话深链（web/session/<id>） · 4592ms
+  ✗ [FAILED] s4 assert 深链落对应 Web 会话视图 · 0ms（0/1 断言通过）
+  ✓ [PASSED] s5 shot 原生管理页截图（像素面人审取证：截屏非黑；非判定） · 238ms
+
+汇总：1 用例 · 5 步 · PASS 2 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 4833ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\autonative-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\autonative-001/report.html
+退出码 1（存在 FAIL）
+CASE autonative-001 exit=1
+RUN autonotify-001
+
+用例 AUTONOTIFY-001 · 通知使用权授予后通知到达驱动规则（FR-AUTO-3）
+  ✗ [FAILED] s1 action 授予通知使用权并确认监听服务绑定 · 0ms
+      ✗ 无法识别的 action 参数：{"permission":"notification_listener"}
+  ✗ [FAILED] s2 assert BIND_NOTIFICATION_LISTENER 在 manifest 且服务绑定在位 · 0ms（0/2 断言通过）
+  ✗ [FAILED] s3 action 注入目标通知到达 · 0ms
+      ✗ 无法识别的 action 参数：{"inject_notification":true}
+  ✗ [FAILED] s4 assert 通知到达驱动规则触发且 rule_runs 落库 · 0ms（0/2 断言通过）
+  ✓ [PASSED] s5 shot 通知触发报告截图（像素面人审取证：截屏非黑；非判定） · 230ms
+
+汇总：1 用例 · 5 步 · PASS 1 · FAIL 4 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 233ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\autonotify-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\autonotify-001/report.html
+退出码 1（存在 FAIL）
+CASE autonotify-001 exit=1
+RUN capaccess-001
+
+用例 CAPACCESS-001 · 无障碍授权后手机操作可用（FR-CAP-7）
+  ✗ [FAILED] s1 action 无障碍服务授权后发起手机操作（点击 contentDescription 目标） · 1ms
+      ✗ 无法识别的 action 参数：{"action":"click_by_description"}
+  ✗ [FAILED] s2 assert contentDescription 读取与点击落点一致 · 1ms（0/3 断言通过）
+  ✓ [PASSED] s3 shot 无障碍操作截图（像素面人审取证：截屏非黑；非判定） · 233ms
+
+汇总：1 用例 · 3 步 · PASS 1 · FAIL 2 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 236ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\capaccess-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\capaccess-001/report.html
+退出码 1（存在 FAIL）
+CASE capaccess-001 exit=1
+RUN capbg-001
+
+用例 CAPBG-001 · 后台屏虚拟显示可用且按应用静音台账在位（FR-CAP-4）
+  ✗ [FAILED] s1 action 拉起后台屏（虚拟显示） · 0ms
+      ✗ 无法识别的 action 参数：{"display_mode":"virtual"}
+  ✗ [FAILED] s2 assert 虚拟显示在位且目标应用可 --display 拉起 · 0ms（0/2 断言通过）
+  ✗ [FAILED] s3 assert 按应用静音 appops 台账在位且降级不阻断 · 0ms（0/2 断言通过）
+  ✓ [PASSED] s4 shot 后台屏截图（像素面人审取证：截屏非黑；非判定） · 229ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 232ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\capbg-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\capbg-001/report.html
+退出码 1（存在 FAIL）
+CASE capbg-001 exit=1
+RUN capcard-001
+
+用例 CAPCARD-001 · permission_missing 授权卡出现与授权后自动继续（FR-CAP-3）
+  ✗ [FAILED] s1 action 触发 permission_missing 调用（缺权限工具） · 0ms
+      ✗ 无法识别的 action 参数：{"trigger":"permission_missing"}
+  ✗ [FAILED] s2 assert 原生授权卡出现且 requestedId 命中 · 0ms（0/3 断言通过）
+  ✗ [FAILED] s3 action 系统授权返回 · 0ms
+  ✗ [FAILED] s4 assert 原调用自动继续；永久拒绝路径引导系统设置 · 0ms（0/2 断言通过）
+      ✗ 无法识别的 action 参数：{"grant_result":"granted"}
+  ✓ [PASSED] s5 shot 授权卡截图（像素面人审取证：截屏非黑；非判定） · 231ms
+
+汇总：1 用例 · 5 步 · PASS 1 · FAIL 4 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 234ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\capcard-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\capcard-001/report.html
+退出码 1（存在 FAIL）
+CASE capcard-001 exit=1
+RUN capvia-001
+
+用例 CAPVIA-001 · DeviceShell 统一入口 Shizuku 优先且结果标注 via（FR-CAP-6）
+  ✗ [FAILED] s1 action 解析 DeviceShell 通道（Shizuku 优先降级 ADB） · 0ms
+      ✗ 无法识别的 action 参数：{"shell_entry":"DeviceShell"}
+  ✗ [FAILED] s2 assert via 标注为 Shizuku（就绪时）或 ADB（降级）且 Shizuku-only 能力单列 · 0ms（0/2 断言通过）
+  ✓ [PASSED] s3 shot DeviceShell 解析报告截图（证据非判定） · 232ms
+
+汇总：1 用例 · 3 步 · PASS 1 · FAIL 2 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 234ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\capvia-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\capvia-001/report.html
+退出码 1（存在 FAIL）
+CASE capvia-001 exit=1
+RUN capworkdir-001
+
+用例 CAPWORKDIR-001 · 工作目录选择（home/外部存储）与树 URI 映射（FR-CAP-5）
+  ✗ [FAILED] s1 action 打开工作目录选择器 · 0ms
+      ✗ 无法识别的 action 参数：{"picker":"workdir"}
+  ✗ [FAILED] s2 assert home 子目录与外部存储两分支可选 · 0ms（0/2 断言通过）
+  ✗ [FAILED] s3 assert 树 URI → 真实路径解析且 prompt 前校验通过 · 0ms（0/2 断言通过）
+  ✓ [PASSED] s4 shot 工作目录选择器截图（像素面人审取证：截屏非黑；非判定） · 233ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 236ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\capworkdir-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\capworkdir-001/report.html
+退出码 1（存在 FAIL）
+CASE capworkdir-001 exit=1
+RUN compatalias-001
+
+用例 COMPATALIAS-001 · 插件资产别名 200 + X-DSH-Compat 头 + 字体全 loaded（FR-COMPAT-1）
+  ✗ [FAILED] s1 action CDP fetch 插件资产别名 URL（loopback + 裸根路径） · 0ms
+      ✗ 无法识别的 action 参数：{"fetch_url_type":"plugin_asset_alias"}
+  ✗ [FAILED] s2 assert 200 + Content-Type WOFF2 + X-DSH-Compat: plugin-asset-alias + no-store · 0ms（0/5 断言通过）
+  ✗ [FAILED] s3 assert FONTS 31/31 loaded 且 4 位图 OK · 0ms（0/2 断言通过）
+  ✓ [PASSED] s4 shot 别名请求头报告截图（像素面人审取证：截屏非黑；非判定） · 227ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 230ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\compatalias-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\compatalias-001/report.html
+退出码 1（存在 FAIL）
+CASE compatalias-001 exit=1
+RUN compatscan-001
+
+用例 COMPATSCAN-001 · 兼容扫描清单入管理页⑤且 onResume 重扫（FR-COMPAT-2）
+  ✗ [FAILED] s1 action 打开引擎管理页⑤兼容清单区 · 0ms
+      ✗ 无法识别的 action 参数：{"page":"engine_mgmt","area":"compat_list","timeout_ms":30000}
+  ✗ [FAILED] s2 assert ⑤清单列缺 ./assets/* export 与裸根相对引用（dsh-claude-style 口径） · 0ms（0/3 断言通过）
+  ✗ [FAILED] s3 action onResume 重扫（页面切回前台） · 0ms
+  ✗ [FAILED] s4 assert 重扫后清单刷新 · 0ms（0/1 断言通过）
+      ✗ 无法识别的 action 参数：{"trigger":"on_resume"}
+  ✓ [PASSED] s5 shot 管理页⑤兼容清单截图（像素面人审取证：截屏非黑；非判定） · 231ms
+
+汇总：1 用例 · 5 步 · PASS 1 · FAIL 4 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 233ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\compatscan-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\compatscan-001/report.html
+退出码 1（存在 FAIL）
+CASE compatscan-001 exit=1
+RUN diagdoctor-001
+
+用例 DIAGDOCTOR-001 · 设置页⑥诊断区一键体检入口与标题在位（FR-DIAG-2）
+  ✓ [PASSED] s1 action 深链唤起原生设置页并落诊断区 · 4597ms
+  ✗ [FAILED] s2 assert 一键体检入口（ic_dsh_doctor）与 dsh_doctor_title 文案在位 · 0ms（1/3 断言通过）
+  ✓ [PASSED] s3 shot 诊断区截图（像素面人审取证：截屏非黑；非判定） · 243ms
+
+汇总：1 用例 · 3 步 · PASS 2 · FAIL 1 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 4842ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\diagdoctor-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\diagdoctor-001/report.html
+退出码 1（存在 FAIL）
+CASE diagdoctor-001 exit=1
+RUN diaglog-001
+
+用例 DIAGLOG-001 · 崩溃取证四路在位（exit-*.txt/tombstone/logcat/engine-stdout.log）（FR-DIAG-1）
+  ✗ [FAILED] s1 action 触发引擎崩溃（或读取最近一次 ApplicationExitInfo） · 0ms
+      ✗ 无法识别的 action 参数：{"trigger":"engine_crash"}
+  ✗ [FAILED] s2 assert ApplicationExitInfo → exit-*.txt 与 tombstone 取证文件落盘 · 0ms（0/2 断言通过）
+  ✗ [FAILED] s3 assert logcat DSH-ENGINE 与 engine-stdout.log 追加写在位 · 0ms（0/2 断言通过）
+  ✓ [PASSED] s4 shot 取证文件清单截图（像素面人审取证：截屏非黑；非判定） · 246ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 248ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\diaglog-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\diaglog-001/report.html
+退出码 1（存在 FAIL）
+CASE diaglog-001 exit=1
+RUN diagmgmt-001
+
+用例 DIAGMGMT-001 · 引擎管理页状态卡/检查更新/高级区入口在位（FR-DIAG-3）
+  ✗ [FAILED] s1 action 打开原生引擎管理页 · 0ms
+      ✗ 无法识别的 action 参数：{"page":"engine_mgmt","timeout_ms":30000}
+  ✗ [FAILED] s2 assert 状态卡+检查更新入口+高级区（回滚上一版）入口在位 · 1ms（0/5 断言通过）
+  ✓ [PASSED] s3 shot 引擎管理页截图（像素面人审取证：截屏非黑；非判定） · 240ms
+
+汇总：1 用例 · 3 步 · PASS 1 · FAIL 2 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 242ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\diagmgmt-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\diagmgmt-001/report.html
+退出码 1（存在 FAIL）
+CASE diagmgmt-001 exit=1
+RUN eng-market-001
+
+用例 ENG-MARKET-001 · 市场装/卸/热加载与卸载无残留（FR-ENG-3）
+  ✗ [FAILED] s1 action 市场安装 dsh-plugin-save-token@2.4.1（t88 口径） · 0ms
+      ✗ 无法识别的 action 参数：{"plugin":"dsh-plugin-save-token","version":"2.4.1"}
+  ✗ [FAILED] s2 assert 8→9 热加载（pnpm 经 libbili_node.so 写 DSH_HOME/profiles/dsh-mobile） · 0ms（0/4 断言通过）
+  ✗ [FAILED] s3 action 卸载该插件 · 0ms
+      ✗ 无法识别的 action 参数：{"uninstall":true}
+  ✗ [FAILED] s4 assert 卸载回 8 无残留 · 0ms（0/2 断言通过）
+  ✓ [PASSED] s5 shot 装卸热加载报告截图（像素面人审取证：截屏非黑；非判定） · 236ms
+
+汇总：1 用例 · 5 步 · PASS 1 · FAIL 4 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 238ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\eng-market-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\eng-market-001/report.html
+退出码 1（存在 FAIL）
+CASE eng-market-001 exit=1
+RUN eng-plug-002
+
+用例 ENG-PLUG-002 · 构建清单 8+4 预装插件装机核对（FR-ENG-2，D-1/D-5 待裁决）
+  ✗ [FAILED] s1 action 首启装载并枚举已装插件（对照 preinstalled-plugins.json） · 0ms
+      ✗ 无法识别的 action 参数：{"enumerate_plugins":true}
+  ✗ [FAILED] s2 assert 构建清单 8 npm + 4 @dsh-android 内置全部装载（dshmarket 1.89.3 口径） · 0ms（0/3 断言通过）
+  ✗ [FAILED] s3 assert PRD 9 清单中 agent-teams / help-me-to-ask 不在构建清单（装机 FAIL=真实发现，D-1） · 0ms（0/3 断言通过）
+  ✗ [FAILED] s4 assert 首次装载落种子且运行时保留用户状态（profile 不随引擎目录替换） · 0ms（0/2 断言通过）
+  ✓ [PASSED] s5 shot 装机清单核对截图（像素面人审取证：截屏非黑；非判定） · 244ms
+
+汇总：1 用例 · 5 步 · PASS 1 · FAIL 4 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 246ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\eng-plug-002/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\eng-plug-002/report.html
+退出码 1（存在 FAIL）
+CASE eng-plug-002 exit=1
+RUN eng-plugins-001
+
+用例 ENG-PLUG-001 · 预装 9 插件在位且用户状态保留（FR-ENG-2）
+  ✗ [FAILED] s1 action 等待引擎 listening（端口从当次 logcat entryUrl 取，§6 轮换口径） · 120071ms
+      ✗ 步骤超时（120s）
+  ✗ [FAILED] s2 assert 9 个预装插件目录在位（PRD FR-ENG-2 清单口径） · 599ms（6/10 断言通过）
+  ✓ [PASSED] s3 assert 用户状态保留（profile cordis.patch.yml 在位，t65 口径） · 119ms（2/2 断言通过）
+  ✗ [FAILED] s4 action RPC 鉴权流（§6：GET /?token= → Set-Cookie → 带 Cookie POST /api 两段式） · 30085ms
+      ✗ 步骤超时（30s）
+  ✗ [FAILED] s5 assert RPC 鉴权通过（cookie 落地且 POST /api/pluginInventory/list 200） · 0ms（0/2 断言通过）
+  ✓ [PASSED] s6 shot 引擎管理页截图（插件在位取证；非判定） · 266ms
+
+汇总：1 用例 · 6 步 · PASS 2 · FAIL 4 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 151142ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\eng-plugins-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\eng-plugins-001/report.html
+退出码 1（存在 FAIL）
+CASE eng-plugins-001 exit=1
+RUN eng-skin-001
+
+用例 ENG-SKIN-001 · 皮肤市场安装与第三方插件可用（FR-ENG-4）
+  ✗ [FAILED] s1 action 打开皮肤市场安装一款皮肤 · 0ms
+      ✗ 无法识别的 action 参数：{"market":"skin"}
+  ✗ [FAILED] s2 assert 皮肤安装生效且第三方插件（侧栏/团队/记忆）可装可用 · 0ms（0/2 断言通过）
+  ✓ [PASSED] s3 shot 皮肤安装后界面截图（像素面人审取证：截屏非黑；非判定） · 256ms
+
+汇总：1 用例 · 3 步 · PASS 1 · FAIL 2 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 258ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\eng-skin-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\eng-skin-001/report.html
+退出码 1（存在 FAIL）
+CASE eng-skin-001 exit=1
+RUN eng-tools-001
+
+用例 ENG-TOOLS-001 · 工具面插件可用性（FR-ENG-7，D-5 待裁决）
+  ✗ [FAILED] s1 assert billion-context ACP 代理 127.0.0.1:18787 就绪（docs/ARCHITECTURE.md:168） · 1ms（0/2 断言通过）
+  ✗ [FAILED] s2 assert subagent-models 在构建清单且可用 · 0ms（0/2 断言通过）
+  ✗ [FAILED] s3 assert dsh-help-me-to-ask 不在 0.4 构建清单（D-5 真实发现，非用例缺陷） · 0ms（0/1 断言通过）
+  ✓ [PASSED] s4 shot 工具面核对截图（像素面人审取证：截屏非黑；非判定） · 258ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 261ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\eng-tools-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\eng-tools-001/report.html
+退出码 1（存在 FAIL）
+CASE eng-tools-001 exit=1
+RUN entry-ball-001
+
+用例 ENTRY-BALL-001 · 悬浮球 52dp 点按/长按拖动/发送当前屏（FR-ENTRY-4）
+  ✗ [FAILED] s1 action 唤起悬浮球并观察尺寸 · 0ms
+      ✗ 无法识别的 action 参数：{"overlay":"floating_ball"}
+  ✗ [FAILED] s2 assert 悬浮球 52dp 在位且主界面前台自动隐藏 · 0ms（0/2 断言通过）
+  ✗ [FAILED] s3 action 点按移除 + 长按拖动 + 发送当前屏 · 0ms
+      ✗ 无法识别的 action 参数：{"gestures":["tap_remove","long_press_drag","send_current_screen"]}
+  ✗ [FAILED] s4 assert 三手势各自生效（t21③ 口径：点按移除、长按拖动 PASS） · 0ms（0/3 断言通过）
+  ✓ [PASSED] s5 shot 悬浮球手势截图（像素面人审取证：截屏非黑；非判定） · 245ms
+
+汇总：1 用例 · 5 步 · PASS 1 · FAIL 4 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 248ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\entry-ball-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\entry-ball-001/report.html
+退出码 1（存在 FAIL）
+CASE entry-ball-001 exit=1
+RUN entry-deep-002
+
+用例 ENTRY-DEEP-002 · 深链 5 host 实证锚定（FR-ENTRY-1，D-3 待裁决）
+  ✗ [FAILED] s1 action 依次唤起 5 个实证 host（session/page/settings/share/open） · 0ms
+      ✗ 无法识别的 action 参数：{"hosts":["session","page","settings","share","open"]}
+  ✗ [FAILED] s2 assert 5 host 各有落点且未知 host 返回 null 不猜 · 0ms（0/2 断言通过）
+  ✗ [FAILED] s3 assert engine/诊断页经 Activity extra 到达（EXTRA_SHOW_ENGINE_PAGE / EXTRA_SHOW_DOCTOR） · 0ms（0/2 断言通过）
+  ✓ [PASSED] s4 shot 深链落点截图（像素面人审取证：截屏非黑；非判定） · 249ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 251ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\entry-deep-002/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\entry-deep-002/report.html
+退出码 1（存在 FAIL）
+CASE entry-deep-002 exit=1
+RUN entry-native-001
+
+用例 ENTRY-NATIVE-001 · 深链唤起原生落点（permissions/settings/engine/diagnostics，FR-ENTRY-1）
+  ✓ [PASSED] s1 action 深链唤起权限页 · 4632ms
+  ✗ [FAILED] s2 assert PermissionActivity 前台（FR-PERM-4 口径） · 0ms（0/1 断言通过）
+  ✓ [PASSED] s3 action 深链唤起原生设置页 · 4591ms
+  ✓ [PASSED] s4 assert SettingsActivity 前台且七区在位（FR-UI-3 同口径） · 0ms（2/2 断言通过）
+  ✓ [PASSED] s5 action 深链唤起引擎管理页 · 4605ms
+  ✓ [PASSED] s6 assert 引擎管理页可见（MainActivity 内 enginePage，EXTRA_SHOW_ENGINE_PAGE 口径） · 0ms（2/2 断言通过）
+  ✓ [PASSED] s7 action 深链唤起诊断页 · 4589ms
+  ✗ [FAILED] s8 assert 诊断页可见（ReliabilityDoctor，EXTRA_SHOW_DOCTOR 口径） · 0ms（1/2 断言通过）
+  ✓ [PASSED] s9 shot 设置页截图（像素面人审取证：截屏非黑；非判定） · 233ms
+
+汇总：1 用例 · 9 步 · PASS 7 · FAIL 2 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 18653ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\entry-native-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\entry-native-001/report.html
+退出码 1（存在 FAIL）
+CASE entry-native-001 exit=1
+RUN entry-notify-001
+
+用例 ENTRY-NOTIFY-001 · 通知点击回对应视图且不依赖 WebView 已启动（FR-ENTRY-2）
+  ✗ [FAILED] s1 action WebView 未启动态下发三类通知（在跑/待审批/待解锁） · 0ms
+      ✗ 无法识别的 action 参数：{"webview_not_started":true,"notification_types":["running","pending_approval","pending_unlock"]}
+  ✗ [FAILED] s2 assert 通知发送不失败（不依赖 WebView 已启动） · 0ms（0/1 断言通过）
+  ✗ [FAILED] s3 action 依次点击三类通知 · 0ms
+      ✗ 无法识别的 action 参数：{"click_each":true}
+  ✗ [FAILED] s4 assert 点击回对应 WebUI 视图（session/page 路由） · 0ms（0/2 断言通过）
+  ✓ [PASSED] s5 shot 通知点击落点截图（像素面人审取证：截屏非黑；非判定） · 234ms
+
+汇总：1 用例 · 5 步 · PASS 1 · FAIL 4 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 237ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\entry-notify-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\entry-notify-001/report.html
+退出码 1（存在 FAIL）
+CASE entry-notify-001 exit=1
+RUN entry-shortcut-001
+
+用例 ENTRY-SHORTCUT-001 · 快捷方式与 requestPinShortcut（FR-ENTRY-5，侧键待补）
+  ✗ [FAILED] s1 action 长按应用图标观察静态/动态快捷方式 · 0ms
+      ✗ 无法识别的 action 参数：{"launcher":"long_press"}
+  ✗ [FAILED] s2 assert 静态/动态快捷方式发布在位 · 0ms（0/2 断言通过）
+  ✗ [FAILED] s3 action requestPinShortcut 钉一张快捷方式 · 0ms
+      ✗ 无法识别的 action 参数：{"pin_shortcut":true}
+  ✗ [FAILED] s4 assert 钉快捷方式成功；侧键绑定验证列为待补（真机未记） · 0ms（0/2 断言通过）
+  ✓ [PASSED] s5 shot 快捷方式菜单截图（像素面人审取证：截屏非黑；非判定） · 234ms
+
+汇总：1 用例 · 5 步 · PASS 1 · FAIL 4 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 237ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\entry-shortcut-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\entry-shortcut-001/report.html
+退出码 1（存在 FAIL）
+CASE entry-shortcut-001 exit=1
+RUN entry-web-001
+
+用例 ENTRY-WEB-001 · 深链 Web 落点：会话页/设置页路由与未知 host 拦截（FR-ENTRY-1）
+  ✓ [PASSED] s1 action 深链唤起会话页（PRD web/session/<id> 口径） · 4606ms
+  ✗ [FAILED] s2 assert 会话深链路由到 WebView 且路由片段正确（?dsh=session/<id>） · 405ms（1/3 断言通过）
+  ✓ [PASSED] s3 action 深链打开 Web 设置页（PRD web/settings 口径，android-settings 注入区块 FR-UI-4） · 4610ms
+  ✗ [FAILED] s4 assert Web 设置页加载且 Android 设备区块在位（order=90 只读状态行 + 跳原生设置按钮） · 305ms（0/2 断言通过）
+  ✓ [PASSED] s5 action 未知 host 深链（解析失败按无深链处理） · 4598ms
+  ✓ [PASSED] s6 assert 未知 host 不外泄不崩溃（壳层拦截，MainActivity 仍在前台） · 26ms（3/3 断言通过）
+  ✓ [PASSED] s7 shot Web 设置页截图（像素面人审取证：截屏非黑 + WebView 非零高度由 s4 口径覆盖；非判定） · 229ms
+
+汇总：1 用例 · 7 步 · PASS 5 · FAIL 2 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 14779ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\entry-web-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\entry-web-001/report.html
+退出码 1（存在 FAIL）
+CASE entry-web-001 exit=1
+RUN entry-widget-001
+
+用例 ENTRY-WIDGET-001 · 磁贴 2x1 状态刷新与分享目标 SEND/SEND_MULTIPLE（FR-ENTRY-3）
+  ✗ [FAILED] s1 action 拉出快捷设置面板观察磁贴（2x1） · 0ms
+      ✗ 无法识别的 action 参数：{"panel":"quick_settings"}
+  ✗ [FAILED] s2 assert 磁贴 2x1 在位且引擎 ready/stopped 文案随状态刷新 · 0ms（0/2 断言通过）
+  ✗ [FAILED] s3 action 系统分享面板发 SEND 与 SEND_MULTIPLE 目标 · 0ms
+  ✗ [FAILED] s4 assert 分享目标收包并路由（t21③ SHARE PASS 口径） · 0ms（0/2 断言通过）
+      ✗ 无法识别的 action 参数：{"share_types":["send","send_multiple"]}
+  ✓ [PASSED] s5 shot 磁贴/分享面板截图（像素面人审取证：截屏非黑；非判定） · 233ms
+
+汇总：1 用例 · 5 步 · PASS 1 · FAIL 4 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 236ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\entry-widget-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\entry-widget-001/report.html
+退出码 1（存在 FAIL）
+CASE entry-widget-001 exit=1
+RUN permautostart-001
+
+用例 PERMAUTOSTART-001 · 开机自启开关默认关且幂等注册 BootReceiver（FR-PERM-3）
+  ✓ [PASSED] s1 action 深链唤起原生权限页（自启开关在本页） · 4607ms
+  ✗ [FAILED] s2 assert 自启开关在位且默认关 · 0ms（0/3 断言通过）
+  ✗ [FAILED] s3 action 翻转自启开关（SP+组件注册双写） · 0ms
+      ✗ 无法识别的 action 参数：{"switch":"boot_autostart","target_state":"on"}
+  ✗ [FAILED] s4 assert 开关状态与 BootReceiver 注册一致（幂等） · 0ms（0/2 断言通过）
+  ✓ [PASSED] s5 shot 自启开关截图（像素面人审取证：截屏非黑；非判定） · 235ms
+
+汇总：1 用例 · 5 步 · PASS 2 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 4844ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\permautostart-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\permautostart-001/report.html
+退出码 1（存在 FAIL）
+CASE permautostart-001 exit=1
+RUN permcopy-001
+
+用例 PERMCOPY-001 · 权限说明三语文案在位（FR-PERM-2）
+  ✓ [PASSED] s1 action 深链唤起原生权限页 · 4599ms
+  ✗ [FAILED] s2 assert 权限标题+用途文案三语（zh/en/ru）齐位且非空 · 0ms（0/4 断言通过）
+  ✓ [PASSED] s3 shot 权限页文案截图（像素面人审取证：截屏非黑；非判定） · 233ms
+
+汇总：1 用例 · 3 步 · PASS 2 · FAIL 1 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 4834ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\permcopy-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\permcopy-001/report.html
+退出码 1（存在 FAIL）
+CASE permcopy-001 exit=1
+RUN permdeep-001
+
+用例 PERMDEEP-001 · Web 侧 permission_missing 深链落原生授权项（FR-PERM-4）
+  ✗ [FAILED] s1 action Web 侧触发 permission_missing 卡片并点按 · 0ms
+      ✗ 无法识别的 action 参数：{"trigger":"permission_missing","card_action":"open_native_grant"}
+  ✗ [FAILED] s2 assert 深链 dshdroid://permissions 落 PermissionActivity 且 requestedId 命中 · 0ms（0/3 断言通过）
+  ✓ [PASSED] s3 shot 原生授权页截图（像素面人审取证：截屏非黑；非判定） · 233ms
+
+汇总：1 用例 · 3 步 · PASS 1 · FAIL 2 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 235ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\permdeep-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\permdeep-001/report.html
+退出码 1（存在 FAIL）
+CASE permdeep-001 exit=1
+RUN permdev-001
+
+用例 PERMDEV-001 · dev 口径 adb am start 唤起权限页（FR-PERM-5）
+  ✗ [FAILED] s1 action adb am start 直起 PermissionActivity（dev 口径） · 0ms
+      ✗ 无法识别的 action 参数：{"am_start":"com.dsh.shell/.PermissionActivity"}
+  ✗ [FAILED] s2 assert 权限页前台且 15 项目录在位 · 0ms（0/2 断言通过）
+  ✓ [PASSED] s3 shot dev 直起权限页截图（像素面人审取证：截屏非黑；非判定） · 235ms
+
+汇总：1 用例 · 3 步 · PASS 1 · FAIL 2 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 237ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\permdev-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\permdev-001/report.html
+退出码 1（存在 FAIL）
+CASE permdev-001 exit=1
+RUN perm-zone-001
+
+用例 PERM-ZONE-001 · 权限页 15 项目录逐项状态与跳系统授权页（FR-PERM-1）
+  ✓ [PASSED] s1 action 深链唤起原生权限页 · 4603ms
+  ✗ [FAILED] s2 assert 权限目录 15 项在位且逐项状态（✓/○）非空 · 0ms（0/3 断言通过）
+  ✗ [FAILED] s3 action 点首项跳系统授权页 · 0ms
+      ✗ 无法识别的 action 参数：{"item_index":0}
+  ✗ [FAILED] s4 assert 落系统授权页且授权返回后权限页上下文不丢 · 0ms（0/2 断言通过）
+  ✓ [PASSED] s5 shot 权限页截图（像素面人审取证：截屏非黑；非判定） · 230ms
+
+汇总：1 用例 · 5 步 · PASS 2 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 4835ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\perm-zone-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\perm-zone-001/report.html
+退出码 1（存在 FAIL）
+CASE perm-zone-001 exit=1
+RUN shk-card-001
+
+用例 SHK-CARD-001 · Shizuku 未就绪卡片在位且双通道探针口径成立（FR-SHK-4）
+  ✓ [PASSED] s1 action 打开设置页 Shizuku 区（未就绪态观察卡片） · 4606ms
+  ✗ [FAILED] s2 assert 未就绪卡片节点在位（Shizuku 未就绪时；就绪后卡片消失并自动继续） · 0ms（1/3 断言通过）
+  ✓ [PASSED] s3 shot 未就绪卡片截图（像素面人审取证：截屏非黑；非判定） · 251ms
+
+汇总：1 用例 · 3 步 · PASS 2 · FAIL 1 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 4860ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\shk-card-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\shk-card-001/report.html
+退出码 1（存在 FAIL）
+CASE shk-card-001 exit=1
+RUN shk-guide-001
+
+用例 SHK-GUIDE-001 · 设置页 Shizuku 区四入口可达（FR-SHK-2）
+  ✓ [PASSED] s1 action 深链唤起原生设置页并落 Shizuku 区 · 4595ms
+  ✗ [FAILED] s2 assert Shizuku 区四入口在位（授权/打开/安装/开发者选项） · 0ms（1/4 断言通过）
+  ✓ [PASSED] s3 shot Shizuku 区整页截图（像素面人审取证：截屏非黑；非判定） · 273ms
+
+汇总：1 用例 · 3 步 · PASS 2 · FAIL 1 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 4870ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\shk-guide-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\shk-guide-001/report.html
+退出码 1（存在 FAIL）
+CASE shk-guide-001 exit=1
+RUN shkinstall-001
+
+用例 SHKINSTALL-001 · Shizuku APK 一键装/升且构建期哈希+签名校验（FR-SHK-1）
+  ✓ [PASSED] s1 action 打开设置页 Shizuku 区安装入口 · 4596ms
+  ✗ [FAILED] s2 assert 内置 Shizuku APK 资产在位且构建期哈希+签名校验通过 · 0ms（0/3 断言通过）
+  ✗ [FAILED] s3 action 一键安装/升级 Shizuku APK · 0ms
+      ✗ 无法识别的 action 参数：{"action":"install_shizuku"}
+  ✗ [FAILED] s4 assert 安装完成且版本为官方最新 · 0ms（0/2 断言通过）
+  ✓ [PASSED] s5 shot Shizuku 安装页截图（像素面人审取证：截屏非黑；非判定） · 250ms
+
+汇总：1 用例 · 5 步 · PASS 2 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 4849ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\shkinstall-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\shkinstall-001/report.html
+退出码 1（存在 FAIL）
+CASE shkinstall-001 exit=1
+RUN ui-access-001
+
+用例 UI-ACCESS-001 · TalkBack 开关播报在位 + 触摸目标 ≥48dp（FR-UI-7，U-5 部分覆盖）
+  ✗ [FAILED] s1 action TalkBack 开启后遍历设置页控件 · 0ms
+      ✗ 无法识别的 action 参数：{"talkback_enabled":true,"traverse":"settings_page"}
+  ✗ [FAILED] s2 assert Switch/自启开关 contentDescription=label 播报在位（t22/t23 修复口径） · 0ms（0/2 断言通过）
+  ✗ [FAILED] s3 assert 可点控件触摸目标 ≥48dp；全量图标 contentDescription 审计列为 U-5 待补 · 0ms（0/2 断言通过）
+  ✓ [PASSED] s4 shot TalkBack 焦点截图（像素面人审取证：截屏非黑；非判定） · 254ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 257ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\ui-access-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\ui-access-001/report.html
+退出码 1（存在 FAIL）
+CASE ui-access-001 exit=1
+RUN ui-brand-001
+
+用例 UI-BRAND-001 · 品牌图标与开屏保持现状验收（FR-UI-8，U-2 已拍板）
+  ✗ [FAILED] s1 action 冷启动抓开屏（1:1 叠层口径） · 0ms
+      ✗ 无法识别的 action 参数：{"cold_start":true}
+  ✗ [FAILED] s2 assert 开屏 0.703× 等比缩放且黑底满屏（t5 实测口径，用户拍板保持） · 0ms（0/3 断言通过）
+  ✗ [FAILED] s3 assert 自适应图标四层在位（前景 66% 居中 + 品牌黑底 + monochrome + legacy 兜底） · 0ms（0/2 断言通过）
+  ✓ [PASSED] s4 shot 开屏截图（像素面人审取证：截屏非黑；非判定） · 253ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 255ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\ui-brand-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\ui-brand-001/report.html
+退出码 1（存在 FAIL）
+CASE ui-brand-001 exit=1
+RUN ui-inject-001
+
+用例 UI-INJECT-001 · Web 设置页注入 Android 设备区块（FR-UI-4）
+  ✗ [FAILED] s1 action WebView 打开 dsh 设置页（settings.section 插槽） · 0ms
+      ✗ 无法识别的 action 参数：{"route":"settings"}
+  ✗ [FAILED] s2 assert android-settings 区块注入在位（order=90，只读状态行 + 跳原生按钮） · 0ms（0/5 断言通过）
+  ✗ [FAILED] s3 assert 主机半 __DSH_DSHA_DEVICE__ 注入引擎真实版本；四语文案在位 · 0ms（0/2 断言通过）
+  ✓ [PASSED] s4 shot Web 设置页 Android 设备区块截图（像素面人审取证：WebView 非零高度；非判定） · 252ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 254ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\ui-inject-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\ui-inject-001/report.html
+退出码 1（存在 FAIL）
+CASE ui-inject-001 exit=1
+RUN ui-page-002
+
+用例 UI-PAGE-002 · 权限页运行时计数/跳系统授权页/onResume 重算/一键体检（FR-UI-2）
+  ✓ [PASSED] s1 action 打开设置页①权限区 · 4602ms
+  ✗ [FAILED] s2 assert 运行时授权计数在位（与 15 项目录联动） · 0ms（0/2 断言通过）
+  ✗ [FAILED] s3 action 跳系统授权页再返页（onResume 重算） · 0ms
+  ✗ [FAILED] s4 assert 返页后逐项状态重算不丢上下文；一键体检入口在位 · 0ms（0/3 断言通过）
+      ✗ 无法识别的 action 参数：{"jump_to_system_settings":true}
+  ✓ [PASSED] s5 shot 权限区截图（像素面人审取证：截屏非黑；非判定） · 260ms
+
+汇总：1 用例 · 5 步 · PASS 2 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 4864ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\ui-page-002/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\ui-page-002/report.html
+退出码 1（存在 FAIL）
+CASE ui-page-002 exit=1
+RUN ui-set-002
+
+用例 UI-SET-002 · 设置页六组布局实证锚定（FR-UI-3，D-2 待裁决）
+  ✓ [PASSED] s1 action 深链唤起原生设置页 · 4605ms
+  ✗ [FAILED] s2 assert SettingsActivity 前台且六组标题在位（①权限 ②手机能力 ③Shizuku·ADB ④引擎 ⑤自动化 ⑥诊断） · 1ms（2/3 断言通过）
+  ✗ [FAILED] s3 assert 手机能力区五组开关在位（②，PRD 未描述，G-6 口径）且 LAN 在 Shizuku·ADB 子页、自启在权限页 · 0ms（0/4 断言通过）
+  ✓ [PASSED] s4 shot 设置页六组整页截图（像素面人审取证：截屏非黑；非判定） · 262ms
+
+汇总：1 用例 · 4 步 · PASS 2 · FAIL 2 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 4869ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\ui-set-002/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\ui-set-002/report.html
+退出码 1（存在 FAIL）
+CASE ui-set-002 exit=1
+RUN ui-settings-001
+
+用例 UI-SET-001 · 原生设置页七区可达且标题在位（FR-UI-3）
+  ✓ [PASSED] s1 action 深链唤起原生设置页 · 4604ms
+  ✓ [PASSED] s2 assert SettingsActivity 前台且七区标题在位 · 1ms（3/3 断言通过）
+  ✓ [PASSED] s3 assert 设置页壳层节点可见（uiautomator 只见壳层节点，§6 tap 口径）且权限区条目在位 · 0ms（2/2 断言通过）
+  ✓ [PASSED] s4 shot 设置页整页截图（像素面人审取证：截屏非黑；非判定） · 273ms
+
+汇总：1 用例 · 4 步 · PASS 4 · FAIL 0 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 4879ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\ui-settings-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\ui-settings-001/report.html
+退出码 0（全绿）
+CASE ui-settings-001 exit=0
+RUN ui-web-001
+
+用例 UI-WEB-001 · 全屏 WebView 加载完整 dsh Web 且深链由 MainActivity 处理（FR-UI-1）
+  ✗ [FAILED] s1 action 冷启动 MainActivity（全屏 WebView 壳） · 33ms
+      ✗ am start 失败：Exception occurred while executing 'start':
+java.lang.IllegalArgumentException: Bad component name: MainActivity
+	at android.content.Intent.parseCommandArgs(Intent.java:8768)
+	at com.android.server.am.ActivityManagerShellCommand.makeIntent(ActivityManagerShellCommand.java:542)
+	at com.android.server.am.ActivityManagerShellCommand.runStartActivity(ActivityManagerShellCommand.java:676)
+	at com.android.server.am.ActivityManagerShellCommand.onCommand(ActivityManagerShellCommand.java:246)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.am.ActivityManagerService.onShellCommand(ActivityManagerService.java:10471)
+	at android.os.Binder.shellCommand(Binder.java:1230)
+	at android.os.Binder.onTransact(Binder.java:1043)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5675)
+	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2812)
+	at android.os.Binder.execTransactInternal(Binder.java:1505)
+	at android.os.Binder.execTransact(Binder.java:1444)
+  ✗ [FAILED] s2 assert 全屏 WebView 挂载且加载完成（§6 像素面：非零高度） · 94ms（0/3 断言通过）
+  ✗ [FAILED] s3 assert 加载源为当次引擎 origin（端口随当次 entryUrl 轮换，§6）且 console 无错误 · 310ms（1/2 断言通过）
+  ✓ [PASSED] s4 action 深链唤起会话页（dshdroid:// 由 MainActivity 处理） · 4604ms
+  ✗ [FAILED] s5 assert 会话深链路由到 WebView 且路由片段正确（?dsh=session/<id>） · 625ms（1/3 断言通过）
+  ✓ [PASSED] s6 shot 会话页全屏截图（像素面人审取证：截屏非黑；非判定） · 241ms
+
+汇总：1 用例 · 6 步 · PASS 2 · FAIL 4 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 5907ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\ui-web-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\ui-web-001/report.html
+退出码 1（存在 FAIL）
+CASE ui-web-001 exit=1
+RUN upgadv-001
+
+用例 UPGADV-001 · 引擎管理页高级区六项入口与风险判定（FR-UPG-5）
+  ✗ [FAILED] s1 action 打开引擎管理页高级区 · 0ms
+      ✗ 无法识别的 action 参数：{"page":"engine_mgmt","area":"advanced","timeout_ms":30000}
+  ✗ [FAILED] s2 assert 高级区六项入口在位（回滚/清缓存/自定义源/本地导入/启动参数/常驻开关） · 0ms（0/3 断言通过）
+  ✗ [FAILED] s3 assert 回滚入口风险判定文案在位（实弹触发未验，U-3） · 0ms（0/1 断言通过）
+  ✓ [PASSED] s4 shot 高级区截图（像素面人审取证：截屏非黑；非判定） · 247ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 249ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\upgadv-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator-L3L4\upgadv-001/report.html
+退出码 1（存在 FAIL）
+CASE upgadv-001 exit=1
+DONE 2026-12-30T23:26:05.9506195+08:00

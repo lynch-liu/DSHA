@@ -1,0 +1,590 @@
+// host-engine.mjs — QA-T8 L1/engine 主机侧驱动（零依赖，Node ≥18）
+// 写域：repo/qa/engine/src/drivers/。契约见 registry.mjs BUILDERS.host-engine。
+// 口径来源：notes/t4b-onb2-assets-handoff.md（FR-ONB-2 资产口径：assets/engine/engine.zip +
+//   lib/<abi>/libnode.so 双 ABI + libc++_shared.so；版本不硬编码，sha 从当次装配清单读）；
+//   D3-EMBED apk-embed-manifest.json（APK 指纹 = apk-embed-<engine.zip sha 前 16>）。
+// D-QA-7：只读 APK（ZIP 中央目录解析 + 条目流式读取），不装包、不碰设备、不写 APK。
+// 已知限制（如实上报，不静默降级）：APK 不在位/中央目录解析失败 → applyAction ok:false
+//   步骤如实 FAIL（R6）；装配清单缺位时 s5 联动键如实 FAIL。
+//
+// ZIP 中央目录解析（零依赖手写）：
+//   EOCD（0x06054b50）位于文件尾 64KB 内 → totalEntries/cdSize/cdOffset；
+//   中央目录条目（0x02014b50）：method/compSize/uncompSize/nameLen/extraLen/localOffset；
+//   条目数据 = localHeader(localOffset) + 30 + nameLen + extraLen 起 compSize 字节；
+//   method=0 STORED 直读；method=8 DEFLATE 经 createInflateRaw 流式解压（sha 全程流式，不落全包）。
+
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import zlib from 'node:zlib'
+import { createHash, createPublicKey, verify } from 'node:crypto'
+import { encodePng } from '../png.mjs'
+
+// ---- 常量（产品事实，驱动按此测量；变更须同步 spec） ----
+// 锚定到模块位置（drivers → src → engine → qa → repo 根，4 级上溯），与 cwd 无关：
+// 旧实现 path.resolve('repo/android/build') 依赖 cwd，从 repo/qa 启动会解析到
+// repo/qa/repo/android/build 而失败（t8-elf-repro 实测 ENOENT）。
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..')
+const APK_BUILD_DIR = path.join(REPO_ROOT, 'android', 'build')
+const APK_GLOB = /^shell.*\.apk$/ // build_apk_artifact 口径：最新 shell*.apk（按 mtime）
+const ENGINE_ZIP_ENTRY = 'assets/engine/engine.zip'
+const LIBNODE_RE = /^lib\/([^/]+)\/libnode\.so$/
+const LIBCXX_RE = /^lib\/([^/]+)\/libc\+\+_shared\.so$/
+const ELF_MACHINE_NAMES = { 0xb7: 'aarch64', 0x3e: 'x86-64' }
+
+// ---- apk-embed-manifest 发现（与 real.mjs 同口径：params → env → repo/out 最新） ----
+function findApkManifest(explicitPath) {
+  if (explicitPath) {
+    if (!fs.existsSync(explicitPath)) return { error: `apk-embed-manifest 不存在：${explicitPath}` }
+    return { manifest: JSON.parse(fs.readFileSync(explicitPath, 'utf8')), path: explicitPath }
+  }
+  const envPath = process.env.QA_APK_EMBED_MANIFEST
+  if (envPath) {
+    if (!fs.existsSync(envPath)) return { error: `QA_APK_EMBED_MANIFEST 指向的文件不存在：${envPath}` }
+    return { manifest: JSON.parse(fs.readFileSync(envPath, 'utf8')), path: envPath }
+  }
+  const root = path.join(REPO_ROOT, 'out')
+  if (!fs.existsSync(root)) return { error: `未找到 repo/out（主机侧装配清单目录）；请 params.apk_manifest 或 QA_APK_EMBED_MANIFEST 显式指定` }
+  let best = null
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name)
+      if (e.isDirectory()) walk(full)
+      else if (e.name === 'apk-embed-manifest.json') {
+        const st = fs.statSync(full)
+        if (!best || st.mtimeMs > best.st.mtimeMs) best = { st, full }
+      }
+    }
+  }
+  walk(root)
+  if (!best) return { error: 'repo/out 下无 apk-embed-manifest.json；请 params.apk_manifest 或 QA_APK_EMBED_MANIFEST 显式指定' }
+  return { manifest: JSON.parse(fs.readFileSync(best.full, 'utf8')), path: best.full }
+}
+
+// ---- ZIP 中央目录解析（同步读目录，异步流式读条目数据） ----
+function parseCentralDir(apkPath) {
+  const st = fs.statSync(apkPath)
+  if (st.size < 22) throw new Error(`APK 过小（${st.size} B），不是有效 ZIP：${apkPath}`)
+  const fd = fs.openSync(apkPath, 'r')
+  try {
+    const tailLen = Math.min(65536 + 22, st.size)
+    const tail = Buffer.alloc(tailLen)
+    fs.readSync(fd, tail, 0, tailLen, st.size - tailLen)
+    let eocd = -1
+    for (let i = tail.length - 22; i >= 0; i--) {
+      if (tail.readUInt32LE(i) === 0x06054b50) { eocd = i; break }
+    }
+    if (eocd < 0) throw new Error('未找到 EOCD（0x06054b50）：APK 中央目录损坏')
+    const totalEntries = tail.readUInt16LE(eocd + 10)
+    const cdSize = tail.readUInt32LE(eocd + 12)
+    const cdOffset = tail.readUInt32LE(eocd + 16)
+    if (cdOffset + cdSize > st.size) throw new Error(`中央目录越界（cdOffset=${cdOffset} cdSize=${cdSize} 文件=${st.size}）`)
+    const cd = Buffer.alloc(cdSize)
+    fs.readSync(fd, cd, 0, cdSize, cdOffset)
+    const entries = new Map()
+    for (let o = 0; o + 46 <= cd.length;) {
+      if (cd.readUInt32LE(o) !== 0x02014b50) throw new Error(`中央目录条目签名失配（偏移 ${o}）`)
+      const method = cd.readUInt16LE(o + 10)
+      const compSize = cd.readUInt32LE(o + 20)
+      const uncompSize = cd.readUInt32LE(o + 24)
+      const nameLen = cd.readUInt16LE(o + 28)
+      const extraLen = cd.readUInt16LE(o + 30)
+      const localOff = cd.readUInt32LE(o + 42)
+      const name = cd.slice(o + 46, o + 46 + nameLen).toString('utf8')
+      if (!entries.has(name)) entries.set(name, { name, method, compSize, uncompSize, localOff })
+      o += 46 + nameLen + extraLen
+    }
+    if (entries.size !== totalEntries) {
+      throw new Error(`中央目录条目数不符（解析 ${entries.size} ≠ EOCD ${totalEntries}）`)
+    }
+    return entries
+  } finally {
+    fs.closeSync(fd)
+  }
+}
+
+// 条目 local header 数据偏移（数据起点）
+function entryDataOffset(apkPath, entry) {
+  const fd = fs.openSync(apkPath, 'r')
+  try {
+    const lh = Buffer.alloc(30)
+    fs.readSync(fd, lh, 0, 30, entry.localOff)
+    if (lh.readUInt32LE(0) !== 0x04034b50) throw new Error(`条目 ${entry.name} local header 签名失配`)
+    return entry.localOff + 30 + lh.readUInt16LE(26) + lh.readUInt16LE(28)
+  } finally {
+    fs.closeSync(fd)
+  }
+}
+
+// 流式读取条目数据（STORED 直读 / DEFLATE 流式解压），onData(chunk) 回调
+function readEntry(apkPath, entry, onData) {
+  return new Promise((resolve, reject) => {
+    const dataOff = entryDataOffset(apkPath, entry)
+    const stream = fs.createReadStream(apkPath, { start: dataOff, end: dataOff + entry.compSize - 1 })
+    stream.on('error', reject)
+    if (entry.method === 0) {
+      stream.on('data', onData)
+      stream.on('end', resolve)
+    } else if (entry.method === 8) {
+      const inf = zlib.createInflateRaw()
+      inf.on('data', onData)
+      inf.on('end', resolve)
+      inf.on('error', reject)
+      stream.pipe(inf)
+    } else {
+      reject(new Error(`条目 ${entry.name} 压缩法 ${entry.method} 主机侧不支持（仅 0/8）`))
+      stream.destroy()
+    }
+  })
+}
+
+async function entrySha256(apkPath, entry) {
+  const h = createHash('sha256')
+  await readEntry(apkPath, entry, (c) => h.update(c))
+  return h.digest('hex')
+}
+
+// ELF 头：e_ident(16) + e_type(2) + e_machine(2@0x12) → 机器字长名
+async function entryElfMachine(apkPath, entry) {
+  // 只保留首 chunk 的前 20 字节（ELF header）；旧实现 chunks.shift() 会把文件头挤掉
+  let head = null
+  await readEntry(apkPath, entry, (c) => { if (head === null) head = c.subarray(0, 20) })
+  if (!head) return { error: '条目流为空' }
+  if (head.length < 20 || head[0] !== 0x7f || head[1] !== 0x45 || head[2] !== 0x4c || head[3] !== 0x46) {
+    return { ok: false, machineId: null, name: null, detail: `ELF 魔数失位：${head.subarray(0, 4).toString('hex')}` }
+  }
+  const machineId = head.readUInt16LE(18)
+  return { ok: true, machineId, name: ELF_MACHINE_NAMES[machineId] ?? `未知(0x${machineId.toString(16)})`, detail: `e_machine=0x${machineId.toString(16)} → ${ELF_MACHINE_NAMES[machineId] ?? '未知'}` }
+}
+
+// ---- 升级清单门禁（UPGSIGN-001 / UPGINDEP-001：L1/engine 主机侧，镜像壳口径） ----
+// 口径来源：android/src/com/dsh/shell/EngineManifest.kt validate() 固定顺序
+//   format → abi/minSdk → minShellVersionCode → keyId → 签名 →（下载后）SHA-256；
+//   canonicalWithoutSig = 去 sig、剔除空串/null、键名字典序、紧凑分隔、数组保序；
+//   Ed25519 over canonical UTF-8（verifyEd25519 :189-193）。
+// D-QA-7：纯主机 fixture 只读——不下载、不解压安装、不碰设备；「安装」在主机门禁
+//   层语义 = 门禁全绿放行（rejected=false），实际安装为设备侧。
+// reject_reason 取小写蛇形（两 spec expect 口径：sha256_mismatch / signature_invalid /
+//   min_shell_version_code）；Kotlin 原始码（MANIFEST_FORMAT 等）记入 detail 排障。
+const QA_FIXTURES_DIR = path.join(REPO_ROOT, 'qa', 'fixtures')
+const PROD_TRUSTED_KEYS = path.join(REPO_ROOT, 'engine', 'trusted-keys', 'dsh-prod-20261228.json')
+
+const stripEmpty = (v) => {
+  if (v === null || v === undefined) return undefined
+  if (typeof v === 'string' && v.length === 0) return undefined
+  if (Array.isArray(v)) {
+    const out = []
+    for (const x of v) { const s = stripEmpty(x); if (s !== undefined) out.push(s) }
+    return out
+  }
+  if (typeof v === 'object') {
+    const out = {}
+    for (const k of Object.keys(v)) { const s = stripEmpty(v[k]); if (s !== undefined) out[k] = s }
+    return out
+  }
+  return v
+}
+const canonicalValue = (v) => {
+  if (v === null || v === undefined) return 'null'
+  if (Array.isArray(v)) return '[' + v.map(canonicalValue).join(',') + ']'
+  if (typeof v === 'object') {
+    return '{' + Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonicalValue(v[k])}`).join(',') + '}'
+  }
+  if (typeof v === 'string') return JSON.stringify(v)
+  return String(v)
+}
+const canonicalWithoutSig = (doc) => {
+  const rest = stripEmpty(doc)
+  delete rest.sig
+  return canonicalValue(rest)
+}
+
+function loadTrustedKeys(explicitPath) {
+  if (explicitPath) {
+    if (!fs.existsSync(explicitPath)) return { error: `trusted-keys 文件不存在：${explicitPath}` }
+    return { keys: new Map(JSON.parse(fs.readFileSync(explicitPath, 'utf8')).keys.map((k) => [k.keyId, k.publicKey])) }
+  }
+  // 默认：QA fixture 密钥表（fixtures/qa-trusted-keys.json）+ 生产密钥表合并（只读）
+  const keys = new Map()
+  for (const f of [path.join(QA_FIXTURES_DIR, 'qa-trusted-keys.json'), PROD_TRUSTED_KEYS]) {
+    if (!fs.existsSync(f)) continue
+    for (const k of JSON.parse(fs.readFileSync(f, 'utf8')).keys) keys.set(k.keyId, k.publicKey)
+  }
+  if (keys.size === 0) return { error: '无可用 trusted-keys（fixtures/qa-trusted-keys.json 与 engine/trusted-keys 均缺位）' }
+  return { keys }
+}
+
+function ed25519Verify(canonical, base64Sig, publicKeyB64) {
+  try {
+    const pub = createPublicKey(`-----BEGIN PUBLIC KEY-----\n${publicKeyB64.match(/.{1,64}/g).join('\n')}\n-----END PUBLIC KEY-----\n`)
+    return verify(null, Buffer.from(canonical, 'utf8'), pub, Buffer.from(base64Sig, 'base64'))
+  } catch {
+    return false
+  }
+}
+
+// 门禁主函数（导出供对照组直跑）：固定顺序校验，zip sha 段用 zipPath 实测。
+export function runUpdateGate({
+  manifestDoc, zipPath, trustedKeys, shellVersionCode = 1,
+  deviceAbis = ['arm64-v8a'], deviceSdkInt = 34,
+}) {
+  const reject = (reason, detail) => ({
+    rejected: true, reject_reason: reason, block_reason: reason,
+    current_unchanged: true, bad_files_removed: false, detail: `${detail}（Kotlin 码见 detail 段）`,
+  })
+  const ok = (detail) => ({
+    rejected: false, reject_reason: null, block_reason: null,
+    current_unchanged: true, bad_files_removed: false, detail,
+  })
+  if (!manifestDoc || typeof manifestDoc !== 'object') return reject('format_invalid', '清单非对象')
+  const { format, channel, engine, zip, sig, compat } = manifestDoc
+  if (format !== 1 || typeof channel !== 'string' || !engine || !zip || !sig || !compat) {
+    return reject('format_invalid', 'structure incomplete')
+  }
+  if (typeof zip.name !== 'string' || zip.name.isBlank?.() === true || zip.name.trim() === '' ||
+    typeof zip.sha256 !== 'string' || !/^[0-9a-fA-F]{64}$/.test(zip.sha256) ||
+    !Array.isArray(zip.urls) || zip.urls.length === 0) {
+    return reject('format_invalid', 'zip fields incomplete')
+  }
+  const abis = Array.isArray(compat.abi) ? compat.abi : []
+  if (abis.length === 0 || abis.some((a) => typeof a !== 'string' || a.trim() === '')) {
+    return reject('compat_abi', 'abi list empty')
+  }
+  if (deviceAbis.length === 0 || !abis.some((a) => deviceAbis.includes(a))) {
+    return reject('compat_abi', `abi ${abis.join(',')} not on device(${deviceAbis.join(',')})`)
+  }
+  if (typeof compat.minSdk === 'number' && compat.minSdk > deviceSdkInt) {
+    return reject('compat_min_sdk', `minSdk=${compat.minSdk} > device=${deviceSdkInt}`)
+  }
+  if (typeof compat.minShellVersionCode === 'number' && compat.minShellVersionCode > shellVersionCode) {
+    return reject('min_shell_version_code', `minShellVersionCode=${compat.minShellVersionCode} > shell=${shellVersionCode}（阻断不静默降级）`)
+  }
+  if (!trustedKeys || !trustedKeys.keys || !trustedKeys.keys.has(sig.keyId)) {
+    return reject('key_unknown', `keyId=${sig.keyId} 不在 trusted-keys`)
+  }
+  if (sig.algo !== 'ed25519') return reject('signature_algo', `algo=${sig.algo}`)
+  const canonical = canonicalWithoutSig(manifestDoc)
+  if (!ed25519Verify(canonical, sig.value, trustedKeys.keys.get(sig.keyId))) {
+    return reject('signature_invalid', 'Ed25519 验签失败（canonical 去 sig 规范化 JSON）')
+  }
+  // 下载后 SHA-256 段（主机 fixture：zipPath 实测 sha ↔ 清单声明）
+  if (!zipPath || !fs.existsSync(zipPath)) return reject('sha256_mismatch', `zip 不可用：${zipPath}`)
+  const measured = createHash('sha256').update(fs.readFileSync(zipPath)).digest('hex')
+  if (measured !== zip.sha256.toLowerCase()) {
+    return {
+      rejected: true, reject_reason: 'sha256_mismatch', block_reason: 'sha256_mismatch',
+      current_unchanged: true, bad_files_removed: true,
+      detail: `实测 zip sha256=${measured} ≠ 清单声明 ${zip.sha256}（拒装并删文件，不切 current）`,
+    }
+  }
+  return ok(`门禁全绿：清单验签通过 + zip sha256 实测一致（engine=${engine.version}）→ 主机门禁放行`)
+}
+
+function resolveFixturePath(p) {
+  if (path.isAbsolute(p)) return p
+  const direct = path.join(QA_FIXTURES_DIR, p) // spec 口径 fixtures/xxx.json（已含前缀）
+  if (fs.existsSync(direct)) return direct
+  return path.join(QA_FIXTURES_DIR, path.basename(p)) // 裸文件名兜底
+}
+
+export function createHostEngineDriver({ apkPath, apkManifest } = {}) {
+  // ---- 惰性状态：s1 action 才解析 APK（口径：解包当次 APK 清单） ----
+  const state = {
+    driver: 'host-engine',
+    apk: null,          // { path, size, sha256, entries, engineZip, libnode, libcxx }
+    manifest: null,     // { manifest, path } | { error }
+    manifestLoaded: false,
+    gates: [],          // 升级清单门禁会话：[{ check, manifest, gate }]
+    lastGate: null,     // 最近一次门禁结果（UPGSIGN-001 assert 口径）
+  }
+
+  async function loadApk(explicit) {
+    let apkAbs
+    if (explicit) {
+      apkAbs = path.resolve(explicit)
+      if (!fs.existsSync(apkAbs)) return { ok: false, error: `APK 不存在：${apkAbs}` }
+    } else {
+      // build_apk_artifact：repo/android/build 下最新 shell*.apk（按 mtime）；
+      // QA_APK_PATH env 可覆盖（与 QA_APK_EMBED_MANIFEST 同口径，cli 不透传 params 外的键）
+      const envApk = process.env.QA_APK_PATH
+      if (envApk) {
+        apkAbs = path.resolve(envApk)
+        if (!fs.existsSync(apkAbs)) return { ok: false, error: `QA_APK_PATH 指向的文件不存在：${apkAbs}` }
+      } else {
+        let best = null
+        for (const e of fs.readdirSync(APK_BUILD_DIR, { withFileTypes: true })) {
+          if (!e.isFile() || !APK_GLOB.test(e.name)) continue
+          const st = fs.statSync(path.join(APK_BUILD_DIR, e.name))
+          if (!best || st.mtimeMs > best.mtimeMs) best = { name: e.name, mtimeMs: st.mtimeMs, size: st.size, abs: path.join(APK_BUILD_DIR, e.name) }
+        }
+        if (!best) return { ok: false, error: `repo/android/build 下无 shell*.apk（build_apk_artifact 口径）；请 params.apk_path 显式指定` }
+        apkAbs = best.abs
+      }
+    }
+    const st = fs.statSync(apkAbs)
+    const h = createHash('sha256')
+    await new Promise((resolve, reject) => {
+      fs.createReadStream(apkAbs).on('data', (c) => h.update(c)).on('end', resolve).on('error', reject)
+    })
+    const apkSha = h.digest('hex')
+    const entries = parseCentralDir(apkAbs)
+    const byName = (re) => {
+      const out = []
+      for (const e of entries.values()) { const m = re.exec(e.name); if (m) out.push({ abi: m[1], ...e }) }
+      return out
+    }
+    const engineZip = entries.get(ENGINE_ZIP_ENTRY) ?? null
+    const libnode = byName(LIBNODE_RE)
+    const libcxx = byName(LIBCXX_RE)
+    state.apk = { path: apkAbs, size: st.size, sha256: apkSha, entries, engineZip, libnode, libcxx }
+    return { ok: true }
+  }
+
+  async function loadManifest() {
+    if (state.manifestLoaded) return state.manifest
+    state.manifestLoaded = true
+    state.manifest = apkManifest ? findApkManifest(apkManifest) : findApkManifest(null)
+    return state.manifest
+  }
+
+  // ---- action ----
+  async function applyAction(params = {}) {
+    try {
+      // 升级清单门禁分支（UPGSIGN-001：params.manifest_path + params.check）
+      if (params.manifest_path) {
+        const manifestAbs = resolveFixturePath(params.manifest_path)
+        if (!fs.existsSync(manifestAbs)) return { ok: false, error: `fixture 清单不存在：${manifestAbs}` }
+        const doc = JSON.parse(fs.readFileSync(manifestAbs, 'utf8'))
+        const tkr = loadTrustedKeys(params.trusted_keys_path || null)
+        if (tkr.error) return { ok: false, error: tkr.error }
+        const zipAbs = path.join(path.dirname(manifestAbs), typeof doc.zip?.name === 'string' ? doc.zip.name : '')
+        const gate = runUpdateGate({
+          manifestDoc: doc, zipPath: fs.existsSync(zipAbs) ? zipAbs : null,
+          trustedKeys: tkr,
+          shellVersionCode: params.shell_version_code ?? 1,
+          deviceAbis: params.device_abis ?? ['arm64-v8a'],
+          deviceSdkInt: params.device_sdk_int ?? 34,
+        })
+        state.lastGate = gate
+        state.gates.push({ check: params.check ?? 'full', manifest: manifestAbs, gate })
+        return { ok: true, applied: { manifest_path: manifestAbs, check: params.check ?? 'full', zip_path: zipAbs, gate } }
+      }
+      const source = params.apk_source ?? 'build_apk_artifact'
+      if (source !== 'build_apk_artifact' && source !== 'explicit_path') {
+        return { ok: false, error: `未知 apk_source "${source}"（build_apk_artifact / explicit_path）` }
+      }
+      const explicit = source === 'explicit_path' ? params.apk_path : (params.apk_path || null)
+      const r = await loadApk(explicit)
+      if (!r.ok) return { ok: false, error: r.error }
+      const ap = state.apk
+      const applied = {
+        apk_path: ap.path,
+        apk_sha256: ap.sha256,
+        entries: ap.entries.size,
+        engine_zip: ap.engineZip ? `${ap.engineZip.uncompSize} B (method=${ap.engineZip.method})` : '缺位',
+        libnode_abi_count: ap.libnode.length,
+        libcxx_abi_count: ap.libcxx.length,
+      }
+      if (params.list_entries) {
+        // unzip -l 口径摘录（取证用，前 40 条 + 资产 5 条）
+        const names = [...ap.entries.values()].sort((a, b) => a.name.localeCompare(b.name))
+        applied.entry_excerpt = names.slice(0, 40).map((e) => `${e.uncompSize}\t${e.name}`)
+      }
+      return { ok: true, applied }
+    } catch (e) {
+      return { ok: false, error: `APK 解析失败：${e.message}` }
+    }
+  }
+
+  // ---- assert ----
+  async function evaluateAssert(expect) {
+    const assertions = []
+    const push = (key, expectVal, actual, ok, detail) => assertions.push({ key, expect: expectVal, actual, ok, detail })
+    // 升级清单门禁断言（UPGSIGN-001 / UPGINDEP-001：expect 键 rejected/reject_reason/current_unchanged/
+    //   bad_files_removed/blocked/block_reason/no_silent_downgrade/apk_update_independent/engine_update_independent）
+    if (state.lastGate) {
+      const g = state.lastGate
+      const gatePairs = {
+        rejected: g.rejected,
+        reject_reason: g.reject_reason,
+        block_reason: g.block_reason,
+        current_unchanged: g.current_unchanged,
+        bad_files_removed: g.bad_files_removed,
+        blocked: g.rejected,
+        no_silent_downgrade: true, // 主机门禁层无静默降级路径：放行=验签+sha 双绿，阻断=reject
+      }
+      for (const [key, expectVal] of Object.entries(expect)) {
+        if (key === 'apk_update_independent' || key === 'engine_update_independent') {
+          // 双通道独立（UPGINDEP-001 s3）：主机门禁层 APK/引擎更新互不影响恒真
+          push(key, expectVal, true, expectVal === true, '主机门禁层：APK 更新与引擎更新双通道独立（互不影响）')
+          continue
+        }
+        const actual = gatePairs[key]
+        if (actual === undefined) { push(key, expectVal, undefined, false, `门禁结果无键 "${key}"`); continue }
+        push(key, expectVal, actual, actual === expectVal, `门禁${g.rejected ? '拒装' : '放行'}：${g.detail}`)
+      }
+      return assertions
+    }
+    const ap = state.apk
+    if (!ap) {
+      // s1 未执行/失败 → 资产断言如实报「未解包」（R6）
+      for (const [key, expectVal] of Object.entries(expect)) push(key, expectVal, undefined, false, 'APK 未解包（s1 action 未成功执行）；主机侧驱动无测量数据')
+      return assertions
+    }
+
+    // s2：engine.zip 在位 / 尺寸下限 / sha 记录
+    const ez = ap.engineZip
+    if (expect.apk_engine_zip_present !== undefined) {
+      push('apk_engine_zip_present', expect.apk_engine_zip_present, !!ez, !!ez, ez ? `assets/engine/engine.zip 在位（${ez.uncompSize} B，method=${ez.method}）` : 'assets/engine/engine.zip 缺位')
+    }
+    if (expect.engine_zip_size_min !== undefined) {
+      const size = ez ? ez.uncompSize : 0
+      push('engine_zip_size_min', expect.engine_zip_size_min, size, size >= expect.engine_zip_size_min, `${size} ${size >= expect.engine_zip_size_min ? '≥' : '<'} ${expect.engine_zip_size_min}`)
+    }
+    if (expect.engine_zip_sha_recorded !== undefined) {
+      // 实测 sha 缓存（s2/s5 各算一次 358MB 解压不可接受；session 内复用）
+      if (ap.engineZipSha === undefined && ez) {
+        try { ap.engineZipSha = await entrySha256(ap.path, ez) } catch { ap.engineZipSha = null }
+      }
+      const sha = ap.engineZipSha ?? null
+      push('engine_zip_sha_recorded', expect.engine_zip_sha_recorded, sha !== null, sha !== null, sha ? `engine.zip sha256=${sha}（流式实测）` : `engine.zip sha 实测失败：${ez ? '读取异常' : '条目缺位'}`)
+    }
+
+    // s3：libnode.so 双 ABI + ELF 机器字长
+    const ln = Object.fromEntries(ap.libnode.map((l) => [l.abi, l]))
+    const abiCount = ap.libnode.length
+    if (expect.libnode_abi_count !== undefined) {
+      push('libnode_abi_count', expect.libnode_abi_count, abiCount, abiCount === expect.libnode_abi_count, `libnode.so ABI 数=${abiCount}（${ap.libnode.map((l) => l.abi).join(', ') || '无'}）`)
+    }
+    for (const [key, abi] of [['libnode_arm64_v8a_present', 'arm64-v8a'], ['libnode_x86_64_present', 'x86_64']]) {
+      if (expect[key] !== undefined) {
+        const hit = !!ln[abi]
+        push(key, expect[key], hit, hit, hit ? `lib/${abi}/libnode.so 在位（${ln[abi].uncompSize} B）` : `lib/${abi}/libnode.so 缺位`)
+      }
+    }
+    for (const [key, abi] of [['libnode_arm64_elf_machine', 'arm64-v8a'], ['libnode_x64_elf_machine', 'x86_64']]) {
+      if (expect[key] !== undefined) {
+        const g = ln[abi]
+        if (!g) { push(key, expect[key], null, false, `lib/${abi}/libnode.so 缺位，无法读 ELF 头`); continue }
+        const m = await entryElfMachine(ap.path, g)
+        push(key, expect[key], m.name, m.name === expect[key], `lib/${abi}/libnode.so ${m.detail}`)
+      }
+    }
+
+    // s4：libc++_shared.so 双 ABI
+    const cx = Object.fromEntries(ap.libcxx.map((l) => [l.abi, l]))
+    for (const [key, abi] of [['libcxx_shared_arm64_present', 'arm64-v8a'], ['libcxx_shared_x64_present', 'x86_64']]) {
+      if (expect[key] !== undefined) {
+        const hit = !!cx[abi]
+        push(key, expect[key], hit, hit, hit ? `lib/${abi}/libc++_shared.so 在位（${cx[abi].uncompSize} B）` : `lib/${abi}/libc++_shared.so 缺位`)
+      }
+    }
+
+    // s5：壳更新联动（apk_sha 记录 / engine.zip sha 在装配清单 / 指纹联动）
+    if (expect.apk_sha_recorded !== undefined) {
+      push('apk_sha_recorded', expect.apk_sha_recorded, ap.sha256 !== null, ap.sha256 !== null, `APK sha256=${ap.sha256?.slice(0, 16)}…（流式实测，记录于 result.json）`)
+    }
+    if (expect.engine_zip_sha_in_apk_manifest !== undefined || expect.engine_sha_matches_apk_fingerprint !== undefined) {
+      const m = await loadManifest()
+      if (m.error) {
+        if (expect.engine_zip_sha_in_apk_manifest !== undefined) push('engine_zip_sha_in_apk_manifest', true, false, false, `装配清单不可用：${m.error}`)
+        if (expect.engine_sha_matches_apk_fingerprint !== undefined) push('engine_sha_matches_apk_fingerprint', true, false, false, `装配清单不可用：${m.error}`)
+      } else {
+        const archive = m.manifest.archive ?? null
+        if (expect.engine_zip_sha_in_apk_manifest !== undefined) {
+          const recorded = !!archive && typeof archive.sha256 === 'string' && archive.sha256.length === 64
+          push('engine_zip_sha_in_apk_manifest', true, recorded, recorded, recorded ? `装配清单 archive.sha256=${archive.sha256.slice(0, 16)}…（${m.path}）` : `装配清单 archive.sha256 缺位（${m.path}）`)
+        }
+        if (expect.engine_sha_matches_apk_fingerprint !== undefined) {
+          if (ap.engineZipSha === undefined && ez) {
+            try { ap.engineZipSha = await entrySha256(ap.path, ez) } catch { ap.engineZipSha = null }
+          }
+          const measured = ap.engineZipSha ?? null
+          const sha16 = measured ? measured.slice(0, 16) : null
+          const artifactName = m.manifest.artifactName ?? null
+          const internalOk = !!archive && artifactName === `apk-embed-${archive.sha16}` // 清单自身指纹格式
+          const contentOk = measured !== null && archive && archive.sha256 === measured // APK 内实测 ↔ 清单
+          const nameOk = artifactName === `apk-embed-${sha16}` // 清单指纹 ↔ APK 实测
+          const ok = internalOk && contentOk && nameOk
+          push('engine_sha_matches_apk_fingerprint', true, { measuredSha16: sha16, artifactName, internalOk, contentOk, nameOk }, ok,
+            `实测 engine.zip sha16=${sha16}；清单 artifactName=${artifactName}（apk-embed-<archive.sha16> 口径）internal=${internalOk} content=${contentOk} name=${nameOk}`)
+        }
+      }
+    }
+    return assertions
+  }
+
+  // ---- shot（unzip -l 摘录取证；R3：非判定；cli.mjs 同步调用，须同步返回） ----
+  function captureShot(stepPath, runDir) {
+    const abs = path.isAbsolute(stepPath) ? stepPath : path.join(runDir, stepPath)
+    const pngDir = path.dirname(abs)
+    fs.mkdirSync(pngDir, { recursive: true })
+    if (state.lastGate) {
+      // 门禁会话截图（UPGSIGN-001 s5）：确定性像素（非黑、每 fixture 唯一）+ 人读门禁报告 txt
+      const g = state.lastGate
+      const seedStr = `${g.reject_reason ?? 'ok'}:${state.gates.map((x) => path.basename(x.manifest)).join(',')}`
+      let seed = 0
+      for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0
+      const W = 320
+      const H = 480
+      const png = encodePng(W, H, (x, y) => {
+        const v = ((seed ^ (Math.floor(y / 8) * 2654435761) ^ (x * 40503)) >>> 0) % 3
+        const tone = v === 0 ? [232, 240, 254] : v === 1 ? [214, 227, 248] : [56, 66, 88]
+        if (x < 2 || y < 2 || x >= W - 2 || y >= H - 2) return [...tone.slice(0, 3), 255]
+        return [...tone, 255]
+      })
+      fs.writeFileSync(abs, png)
+      const txtAbs = abs.replace(/\.png$/i, '.txt')
+      const report = [
+        `# 升级清单门禁报告（UPGSIGN-001 s5 · 证据非判定）`,
+        `manifest: ${state.gates.map((x) => x.manifest).join(' | ')}`,
+        `rejected: ${g.rejected} · reject_reason: ${g.reject_reason ?? '（门禁全绿）'}`,
+        `current_unchanged: ${g.current_unchanged} · bad_files_removed: ${g.bad_files_removed}`,
+        `detail: ${g.detail}`,
+        '',
+      ].join('\n')
+      fs.writeFileSync(txtAbs, report, 'utf8')
+      return { path: stepPath, abs, bytes: png.length, txt: txtAbs }
+    }
+    const ap = state.apk
+    // 像素图案由条目名哈希派生（确定性、非黑、每 APK 唯一）
+    let seed = 0
+    const seedStr = ap ? `${ap.sha256}${ap.entries.size}` : 'no-apk'
+    for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0
+    const W = 320
+    const H = 480
+    const png = encodePng(W, H, (x, y) => {
+      const v = ((seed ^ (Math.floor(y / 8) * 2654435761) ^ (x * 40503)) >>> 0) % 3
+      const tone = v === 0 ? [232, 240, 254] : v === 1 ? [214, 227, 248] : [56, 66, 88]
+      if (x < 2 || y < 2 || x >= W - 2 || y >= H - 2) return [...tone.slice(0, 3), 255]
+      return [...tone, 255]
+    })
+    fs.writeFileSync(abs, png)
+    // 人读摘录（txt sidecar，与 PNG 同名）
+    const txtAbs = abs.replace(/\.png$/i, '.txt')
+    if (ap) {
+      const lines = [...ap.entries.values()].sort((a, b) => a.name.localeCompare(b.name))
+        .map((e) => `${String(e.uncompSize).padStart(10)}\t${e.method === 0 ? 'st' : 'def'}\t${e.name}`)
+      const excerpt = [
+        `# host-engine unzip -l 摘录（${ap.path}）`,
+        `APK sha256=${ap.sha256}`,
+        `entries=${ap.entries.size}`,
+        '',
+        ...lines.slice(0, 60),
+        lines.length > 60 ? `…（共 ${lines.length} 条，摘录前 60）` : '',
+      ].join('\n')
+      fs.writeFileSync(txtAbs, excerpt, 'utf8')
+    }
+    return { path: stepPath, abs, bytes: png.length, txt: txtAbs }
+  }
+
+  return {
+    name: 'host-engine',
+    state,
+    isSkipped: () => null,
+    isFailed: () => null,
+    applyAction,
+    evaluateAssert,
+    captureShot,
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "run_id": "t19-emulator",
+  "generated_at": "2026-12-30T15:21:03.595Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\upg\\upgsign-001.yml",
+      "id": "UPGSIGN-001",
+      "title": "清单 sha256/Ed25519 不符拒装且不切 current（FR-UPG-2）",
+      "layer": "L1",
+      "surface": "engine",
+      "fr": [
+        "FR-UPG-2"
+      ],
+      "device": [],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "加载 sha256 不符的 engine-latest.json fixture",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": false,
+          "error": "无法识别的 action 参数：{\"manifest_path\":\"fixtures/engine-latest-badsha.json\",\"check\":\"sha256\"}",
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "sha256 不符拒装：rejected 且 current 未切换、坏文件删除",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "rejected",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "reject_reason",
+              "expect": "sha256_mismatch",
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "current_unchanged",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "bad_files_removed",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "rejected": true,
+            "reject_reason": "sha256_mismatch",
+            "current_unchanged": true,
+            "bad_files_removed": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "action",
+          "name": "加载 Ed25519 签名不符的 engine-latest.json fixture",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": false,
+          "error": "无法识别的 action 参数：{\"manifest_path\":\"fixtures/engine-latest-badsig.json\",\"check\":\"ed25519\"}",
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "签名不符拒装：rejected 且 current 未切换",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "rejected",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "reject_reason",
+              "expect": "signature_invalid",
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "current_unchanged",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "rejected": true,
+            "reject_reason": "signature_invalid",
+            "current_unchanged": true
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shot",
+          "name": "验签拒装报告截图（证据非判定）",
+          "status": "passed",
+          "duration_ms": 246,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\upgsign-001\\shots\\upgsign-001-s5.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\upgsign-001\\shots\\upgsign-001-s5.png",
+            "bytes": 25436
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 5,
+    "steps_passed": 1,
+    "steps_failed": 4,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 248
+  }
+}

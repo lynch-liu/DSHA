@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "run_id": "t19-emulator-L3L4",
+  "generated_at": "2026-12-30T15:21:59.643Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\cap\\capworkdir-001.yml",
+      "id": "CAPWORKDIR-001",
+      "title": "工作目录选择（home/外部存储）与树 URI 映射（FR-CAP-5）",
+      "layer": "L3",
+      "surface": "device",
+      "fr": [
+        "FR-CAP-5"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "打开工作目录选择器",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": false,
+          "error": "无法识别的 action 参数：{\"picker\":\"workdir\"}",
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "home 子目录与外部存储两分支可选",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "home_branch_present",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "external_storage_branch_present",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "home_branch_present": true,
+            "external_storage_branch_present": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "树 URI → 真实路径解析且 prompt 前校验通过",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "uri_to_path_resolved",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "pre_prompt_validation",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "uri_to_path_resolved": true,
+            "pre_prompt_validation": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "工作目录选择器截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 233,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator-L3L4\\capworkdir-001\\shots\\capworkdir-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator-L3L4\\capworkdir-001\\shots\\capworkdir-001-s4.png",
+            "bytes": 25449
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 4,
+    "steps_passed": 1,
+    "steps_failed": 3,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 236
+  }
+}

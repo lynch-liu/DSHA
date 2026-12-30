@@ -695,3 +695,133 @@ reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\ui-se
 退出码 1（存在 FAIL）
 EXIT=1
 CASE ui-set-002 exit=1
+RUN ui-settings-001
+
+用例 UI-SET-001 · 原生设置页七区可达且标题在位（FR-UI-3）
+  ? [PASSED] s1 action 深链唤起原生设置页 · 4616ms
+  ? [PASSED] s2 assert SettingsActivity 前台且七区标题在位 · 1ms（3/3 断言通过）
+  ? [PASSED] s3 assert 设置页壳层节点可见（uiautomator 只见壳层节点，§6 tap 口径）且权限区条目在位 · 0ms（2/2 断言通过）
+  ? [PASSED] s4 shot 设置页整页截图（像素面人审取证：截屏非黑；非判定） · 255ms
+
+汇总：1 用例 · 4 步 · PASS 4 · FAIL 0 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 4874ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\ui-settings-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\ui-settings-001/report.html
+退出码 0（全绿）
+EXIT=0
+CASE ui-settings-001 exit=0
+RUN ui-web-001
+
+用例 UI-WEB-001 · 全屏 WebView 加载完整 dsh Web 且深链由 MainActivity 处理（FR-UI-1）
+  ? [FAILED] s1 action 冷启动 MainActivity（全屏 WebView 壳） · 42ms
+      ? am start 失败：Exception occurred while executing 'start':
+java.lang.IllegalArgumentException: Bad component name: MainActivity
+	at android.content.Intent.parseCommandArgs(Intent.java:8768)
+	at com.android.server.am.ActivityManagerShellCommand.makeIntent(ActivityManagerShellCommand.java:542)
+	at com.android.server.am.ActivityManagerShellCommand.runStartActivity(ActivityManagerShellCommand.java:676)
+	at com.android.server.am.ActivityManagerShellCommand.onCommand(ActivityManagerShellCommand.java:246)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.am.ActivityManagerService.onShellCommand(ActivityManagerService.java:10471)
+	at android.os.Binder.shellCommand(Binder.java:1230)
+	at android.os.Binder.onTransact(Binder.java:1043)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5675)
+	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2812)
+	at android.os.Binder.execTransactInternal(Binder.java:1505)
+	at android.os.Binder.execTransact(Binder.java:1444)
+  ? [FAILED] s2 assert 全屏 WebView 挂载且加载完成（§6 像素面：非零高度） · 93ms（0/3 断言通过）
+  ? [FAILED] s3 assert 加载源为当次引擎 origin（端口随当次 entryUrl 轮换，§6）且 console 无错误 · 304ms（1/2 断言通过）
+  ? [PASSED] s4 action 深链唤起会话页（dshdroid:// 由 MainActivity 处理） · 4612ms
+  ? [FAILED] s5 assert 会话深链路由到 WebView 且路由片段正确（?dsh=session/<id>） · 621ms（1/3 断言通过）
+  ? [PASSED] s6 shot 会话页全屏截图（像素面人审取证：截屏非黑；非判定） · 243ms
+
+汇总：1 用例 · 6 步 · PASS 2 · FAIL 4 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 5915ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\ui-web-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\ui-web-001/report.html
+退出码 1（存在 FAIL）
+EXIT=1
+CASE ui-web-001 exit=1
+RUN upgadv-001
+
+用例 UPGADV-001 · 引擎管理页高级区六项入口与风险判定（FR-UPG-5）
+  ? [FAILED] s1 action 打开引擎管理页高级区 · 0ms
+      ? 无法识别的 action 参数：{"page":"engine_mgmt","area":"advanced","timeout_ms":30000}
+  ? [FAILED] s2 assert 高级区六项入口在位（回滚/清缓存/自定义源/本地导入/启动参数/常驻开关） · 0ms（0/3 断言通过）
+  ? [FAILED] s3 assert 回滚入口风险判定文案在位（实弹触发未验，U-3） · 0ms（0/1 断言通过）
+  ? [PASSED] s4 shot 高级区截图（像素面人审取证：截屏非黑；非判定） · 252ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 254ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\upgadv-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\upgadv-001/report.html
+退出码 1（存在 FAIL）
+EXIT=1
+CASE upgadv-001 exit=1
+RUN upgcache-001
+
+用例 UPGCACHE-001 · 流式 64KB 下载与 kill/断网不损坏现有版本（FR-UPG-6）
+  ? [FAILED] s1 action 大包流式下载（64KB 缓冲，边下边算 sha256） · 0ms
+      ? 无法识别的 action 参数：{"buffer_kb":64,"size_min":300000000}
+  ? [FAILED] s2 assert 下载中 kill 不损坏现有版本（current 指针不动） · 0ms（0/3 断言通过）
+  ? [FAILED] s3 assert 断网重试与断点续传口径成立 · 0ms（0/2 断言通过）
+  ? [PASSED] s4 shot 流式下载报告截图（证据非判定） · 242ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 244ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\upgcache-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\upgcache-001/report.html
+退出码 1（存在 FAIL）
+EXIT=1
+CASE upgcache-001 exit=1
+RUN upgindep-001
+
+用例 UPGINDEP-001 · APK 与引擎更新独立且 minShellVersionCode 不兼容阻断（FR-UPG-7）
+  ? [FAILED] s1 action 加载 minShellVersionCode 不兼容的 engine-latest.json fixture · 0ms
+      ? 无法识别的 action 参数：{"manifest_path":"fixtures/engine-latest-minshell.json"}
+  ? [FAILED] s2 assert 校验顺序阻断且不静默降级 · 0ms（0/3 断言通过）
+  ? [FAILED] s3 assert APK 更新与引擎更新互不影响（双通道独立） · 0ms（0/2 断言通过）
+  ? [PASSED] s4 shot 阻断报告截图（证据非判定） · 238ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 240ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\upgindep-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\upgindep-001/report.html
+退出码 1（存在 FAIL）
+EXIT=1
+CASE upgindep-001 exit=1
+RUN upgjournal-001
+
+用例 UPGJOURNAL-001 · 更新 journal 白名单字段且敏感数据不落盘（FR-UPG-8）
+  ? [FAILED] s1 action 触发一次更新全流程并落 journal · 30067ms
+      ? 步骤超时（30s）
+  ? [FAILED] s2 assert journal 为纯 JSONL 且字段在白名单内（阶段/版本/整数进度/错误码） · 0ms（0/3 断言通过）
+  ? [FAILED] s3 assert 认不出的失败记 UNCLASSIFIED，原始报错/URL/请求数据不落盘 · 0ms（0/2 断言通过）
+  ? [PASSED] s4 shot journal 报告截图（证据非判定） · 242ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 30310ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\upgjournal-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\upgjournal-001/report.html
+退出码 1（存在 FAIL）
+EXIT=1
+CASE upgjournal-001 exit=1
+RUN upgroll-001
+
+用例 UPGROLL-001 · 探针失败自动回滚旧版可用且失败日志入口在位（FR-UPG-3）
+  ? [FAILED] s1 action 注入探针失败（新版本 engine/<sha16> 就位后探针超时） · 0ms
+      ? 无法识别的 action 参数：{"probe_result":"failed"}
+  ? [FAILED] s2 assert 自动回滚：current 指回旧 sha16、新目录删除、旧版可用 · 0ms（0/4 断言通过）
+  ? [FAILED] s3 assert 失败日志入口在位（engine-update journal 记失败操作） · 0ms（0/1 断言通过）
+  ? [PASSED] s4 shot 回滚状态机报告截图（证据非判定） · 254ms
+
+汇总：1 用例 · 4 步 · PASS 1 · FAIL 3 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 257ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\upgroll-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\upgroll-001/report.html
+退出码 1（存在 FAIL）
+EXIT=1
+CASE upgroll-001 exit=1
+RUN upgsign-001
+
+用例 UPGSIGN-001 · 清单 sha256/Ed25519 不符拒装且不切 current（FR-UPG-2）
+  ? [FAILED] s1 action 加载 sha256 不符的 engine-latest.json fixture · 0ms
+      ? 无法识别的 action 参数：{"manifest_path":"fixtures/engine-latest-badsha.json","check":"sha256"}
+  ? [FAILED] s2 assert sha256 不符拒装：rejected 且 current 未切换、坏文件删除 · 0ms（0/4 断言通过）
+  ? [FAILED] s3 action 加载 Ed25519 签名不符的 engine-latest.json fixture · 0ms
+      ? 无法识别的 action 参数：{"manifest_path":"fixtures/engine-latest-badsig.json","check":"ed25519"}
+  ? [FAILED] s4 assert 签名不符拒装：rejected 且 current 未切换 · 0ms（0/3 断言通过）
+  ? [PASSED] s5 shot 验签拒装报告截图（证据非判定） · 246ms
+
+汇总：1 用例 · 5 步 · PASS 1 · FAIL 4 · SKIP 0 · 截图 1 · 截图链断裂用例 0 · 用时 248ms
+reporter=both · result.json → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\upgsign-001/result.json · report.html → C:\LOCAL\DSHA\repo\qa\reports\t19-emulator\upgsign-001/report.html
+退出码 1（存在 FAIL）
+EXIT=1
+CASE upgsign-001 exit=1
+DONE 2026-12-30T23:21:03.6146340+08:00

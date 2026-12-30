@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "run_id": "20261230-233023-q555hm",
+  "generated_at": "2026-12-30T15:30:36.342Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "real",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\onb\\onb-first-001.yml",
+      "id": "ONB-FIRST-001",
+      "title": "首启校验解压内嵌引擎并启动 listening（FR-ONB-1）",
+      "layer": "L5",
+      "surface": "device",
+      "fr": [
+        "FR-ONB-1"
+      ],
+      "device": [
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "冷首启（pm clear 后启动 MainActivity；R7：真机首启方案需队长向用户确认）",
+          "status": "passed",
+          "duration_ms": 10015,
+          "timeout_s": 180,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "engine.zip 校验解压落 files/engine-<sha16>/（sha16 = zip sha256 前 16 位）",
+          "status": "failed",
+          "duration_ms": 233,
+          "timeout_s": 240,
+          "assertions": [
+            {
+              "key": "engine_dir_count",
+              "expect": 1,
+              "actual": 2,
+              "ok": false,
+              "detail": "files/ 下 engine-* 目录实测 2 个（engine-staging,engine-trusted-keys.json）"
+            },
+            {
+              "key": "engine_dir_name_regex",
+              "expect": "^engine-[0-9a-f]{16}$",
+              "actual": [
+                "engine-staging",
+                "engine-trusted-keys.json"
+              ],
+              "ok": false,
+              "detail": "目录名 engine-staging,engine-trusted-keys.json vs 正则 ^engine-[0-9a-f]{16}$"
+            },
+            {
+              "key": "engine_dir_sha_matches_assets",
+              "expect": true,
+              "actual": null,
+              "ok": false,
+              "detail": "未找到 repo/out（主机侧装配清单目录）；请 params.apk_manifest 或 QA_APK_EMBED_MANIFEST 显式指定"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "engine_dir_count": 1,
+            "engine_dir_name_regex": "^engine-[0-9a-f]{16}$",
+            "engine_dir_sha_matches_assets": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "引擎 listening 且入口回传（端口/token 从当次 logcat entryUrl 取，§6 轮换口径）",
+          "status": "failed",
+          "duration_ms": 777,
+          "timeout_s": 240,
+          "assertions": [
+            {
+              "key": "logcat_contains",
+              "expect": "dsh web listening",
+              "actual": false,
+              "ok": false,
+              "detail": "logcat 含 \"dsh web listening\"=false"
+            },
+            {
+              "key": "entry_url_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "entryUrl=(未取到)"
+            },
+            {
+              "key": "entry_url_port_nonzero",
+              "expect": true,
+              "actual": null,
+              "ok": false,
+              "detail": "entryUrl 端口=(未取到)"
+            },
+            {
+              "key": "entry_url_token_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "entryUrl token 参数=false（(未取到)）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "logcat_contains": "dsh web listening",
+            "entry_url_present": true,
+            "entry_url_port_nonzero": true,
+            "entry_url_token_present": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "引擎 HTTP 面就绪（未鉴权探活 401 属 listening 证据，RUNBOOK 口径）",
+          "status": "failed",
+          "duration_ms": 205,
+          "timeout_s": 240,
+          "assertions": [
+            {
+              "key": "http_status",
+              "expect": 401,
+              "actual": null,
+              "ok": false,
+              "detail": "无 entryUrl（先跑 wait_for/flow 取端口）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "http_status": 401
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shot",
+          "name": "首启后应用前台截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 1314,
+          "timeout_s": 240,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t20-onb-first\\shots\\onb-first-001-s5.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t20-onb-first\\shots\\onb-first-001-s5.png",
+            "bytes": 1675979
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 5,
+    "steps_passed": 2,
+    "steps_failed": 3,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 12546
+  }
+}

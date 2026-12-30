@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "run_id": "t19-host-L1L2",
+  "generated_at": "2026-12-30T15:26:38.909Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "host-engine",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\onb\\onb-assets-001.yml",
+      "id": "ONB-ASSETS-001",
+      "title": "APK 内嵌 engine.zip 与 libnode.so 双 ABI 资产在位（FR-ONB-2）",
+      "layer": "L1",
+      "surface": "engine",
+      "fr": [
+        "FR-ONB-2"
+      ],
+      "device": [],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "解包当次 APK 清单（主机侧 unzip -l，查 assets/engine.zip 与 lib/<abi>/libnode.so）",
+          "status": "passed",
+          "duration_ms": 1677,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": {
+            "apk_path": "C:\\LOCAL\\DSHA\\repo\\android\\build\\shell.apk",
+            "apk_sha256": "4cff93a3d78c7f8ccfc9c166b436ff27f5be75fd460e39d2b4199210210088df",
+            "entries": 49,
+            "engine_zip": "358154495 B (method=8)",
+            "libnode_abi_count": 2,
+            "libcxx_abi_count": 2,
+            "entry_excerpt": [
+              "12172\tAndroidManifest.xml",
+              "24314\tassets/engine/bundled-android-plugins.zip",
+              "4898\tassets/engine/engine-manifest.json",
+              "169961\tassets/engine/engine-size-report.json",
+              "3728\tassets/engine/engine-size-report.md",
+              "514\tassets/engine/engine-trusted-keys.json",
+              "77\tassets/engine/engine.sha256",
+              "358154495\tassets/engine/engine.zip",
+              "2571773\tassets/shizuku/shizuku.apk",
+              "2782856\tclasses.dex",
+              "6424\tlib/arm64-v8a/libbili_node.so",
+              "9485032\tlib/arm64-v8a/libc++_shared.so",
+              "15424\tlib/arm64-v8a/libdsh_flock.so",
+              "11464\tlib/arm64-v8a/libdshshell.so",
+              "112194968\tlib/arm64-v8a/libnode.so",
+              "9091400\tlib/x86_64/libc++_shared.so",
+              "9376\tlib/x86_64/libdshshell.so",
+              "112194968\tlib/x86_64/libnode.so",
+              "1319\tMETA-INF/DSH.RSA",
+              "4866\tMETA-INF/DSH.SF",
+              "4739\tMETA-INF/MANIFEST.MF",
+              "882981\tres/drawable-nodpi-v4/splash_logo.jpg",
+              "103539\tres/drawable-xxxhdpi-v4/ic_launcher_foreground.png",
+              "624\tres/drawable/ic_dsh_add.xml",
+              "744\tres/drawable/ic_dsh_automation.xml",
+              "640\tres/drawable/ic_dsh_check.xml",
+              "644\tres/drawable/ic_dsh_chevron_left.xml",
+              "644\tres/drawable/ic_dsh_chevron_right.xml",
+              "676\tres/drawable/ic_dsh_delete.xml",
+              "664\tres/drawable/ic_dsh_doctor.xml",
+              "744\tres/drawable/ic_dsh_edit.xml",
+              "1168\tres/drawable/ic_dsh_engine.xml",
+              "760\tres/drawable/ic_dsh_gauge.xml",
+              "824\tres/drawable/ic_dsh_phone_android.xml",
+              "680\tres/drawable/ic_dsh_power.xml",
+              "888\tres/drawable/ic_dsh_restart.xml",
+              "720\tres/drawable/ic_dsh_shield.xml",
+              "804\tres/drawable/ic_dsh_shizuku.xml",
+              "692\tres/drawable/ic_dsh_terminal.xml",
+              "568\tres/drawable/ic_launcher_background.xml"
+            ]
+          },
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "出厂 engine.zip 在位（assets/engine/engine.zip，尺寸下限 sanity，sha 从当次清单读不硬编码版本）",
+          "status": "passed",
+          "duration_ms": 1420,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "apk_engine_zip_present",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "assets/engine/engine.zip 在位（358154495 B，method=8）"
+            },
+            {
+              "key": "engine_zip_size_min",
+              "expect": 1000000,
+              "actual": 358154495,
+              "ok": true,
+              "detail": "358154495 ≥ 1000000"
+            },
+            {
+              "key": "engine_zip_sha_recorded",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "engine.zip sha256=811013fbaa84ad08aabb841aecfe5d42dee19b84d92757bdd2f4ac7fee84767b（流式实测）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "apk_engine_zip_present": true,
+            "engine_zip_size_min": 1000000,
+            "engine_zip_sha_recorded": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "libnode.so 双 ABI 在位（arm64-v8a + x86_64，ELF 机器字长可机检）",
+          "status": "failed",
+          "duration_ms": 495,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "libnode_abi_count",
+              "expect": 2,
+              "actual": 2,
+              "ok": true,
+              "detail": "libnode.so ABI 数=2（arm64-v8a, x86_64）"
+            },
+            {
+              "key": "libnode_arm64_v8a_present",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "lib/arm64-v8a/libnode.so 在位（112194968 B）"
+            },
+            {
+              "key": "libnode_x86_64_present",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "lib/x86_64/libnode.so 在位（112194968 B）"
+            },
+            {
+              "key": "libnode_arm64_elf_machine",
+              "expect": "aarch64",
+              "actual": "aarch64",
+              "ok": true,
+              "detail": "lib/arm64-v8a/libnode.so e_machine=0xb7 → aarch64"
+            },
+            {
+              "key": "libnode_x64_elf_machine",
+              "expect": "x86-64",
+              "actual": "aarch64",
+              "ok": false,
+              "detail": "lib/x86_64/libnode.so e_machine=0xb7 → aarch64"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "libnode_abi_count": 2,
+            "libnode_arm64_v8a_present": true,
+            "libnode_x86_64_present": true,
+            "libnode_arm64_elf_machine": "aarch64",
+            "libnode_x64_elf_machine": "x86-64"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "libc++_shared.so 随原生库通道内嵌（libnode DT_NEEDED 依赖，R4 硬规范）",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "libcxx_shared_arm64_present",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "lib/arm64-v8a/libc++_shared.so 在位（9485032 B）"
+            },
+            {
+              "key": "libcxx_shared_x64_present",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "lib/x86_64/libc++_shared.so 在位（9091400 B）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "libcxx_shared_arm64_present": true,
+            "libcxx_shared_x64_present": true
+          }
+        },
+        {
+          "id": "s5",
+          "type": "assert",
+          "name": "壳更新联动（新 APK sha ↔ engine.zip sha 记录联动，取可机检子集：装配清单记录存在且对应）",
+          "status": "failed",
+          "duration_ms": 11268,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "apk_sha_recorded",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "APK sha256=4cff93a3d78c7f8c…（流式实测，记录于 result.json）"
+            },
+            {
+              "key": "engine_zip_sha_in_apk_manifest",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "装配清单 archive.sha256=22ada28d0f500f2b…（C:\\LOCAL\\DSHA\\repo\\out\\t27\\apk-embed-dual\\apk-embed-manifest.json）"
+            },
+            {
+              "key": "engine_sha_matches_apk_fingerprint",
+              "expect": true,
+              "actual": {
+                "measuredSha16": "811013fbaa84ad08",
+                "artifactName": "apk-embed-22ada28d0f500f2b",
+                "internalOk": true,
+                "contentOk": false,
+                "nameOk": false
+              },
+              "ok": false,
+              "detail": "实测 engine.zip sha16=811013fbaa84ad08；清单 artifactName=apk-embed-22ada28d0f500f2b（apk-embed-<archive.sha16> 口径）internal=true content=false name=false"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "apk_sha_recorded": true,
+            "engine_zip_sha_in_apk_manifest": true,
+            "engine_sha_matches_apk_fingerprint": true
+          }
+        },
+        {
+          "id": "s6",
+          "type": "shot",
+          "name": "APK 资产清单取证（unzip -l 输出摘录；非判定）",
+          "status": "passed",
+          "duration_ms": 56,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "shots/onb-assets-001-s6.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-host-L1L2\\onb-assets-001\\shots\\onb-assets-001-s6.png",
+            "bytes": 10353,
+            "txt": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-host-L1L2\\onb-assets-001\\shots\\onb-assets-001-s6.txt"
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 6,
+    "steps_passed": 4,
+    "steps_failed": 2,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 14917
+  }
+}

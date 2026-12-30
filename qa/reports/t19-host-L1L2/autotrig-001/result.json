@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "run_id": "t19-host-L1L2",
+  "generated_at": "2026-12-30T15:26:16.361Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "host-engine",
+  "exit_code": 0,
+  "verdict": "passed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\auto\\autotrig-001.yml",
+      "id": "AUTOTRIG-001",
+      "title": "TriggerHub 四类触发器与冷却/限额/不重叠约束（FR-AUTO-1）",
+      "layer": "L2",
+      "surface": "bridge",
+      "fr": [
+        "FR-AUTO-1"
+      ],
+      "device": [],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "加载规则模型并跑 TriggerHub JVM 口径（49/0 基线）",
+          "status": "passed",
+          "duration_ms": 1652,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": {
+            "apk_path": "C:\\LOCAL\\DSHA\\repo\\android\\build\\shell.apk",
+            "apk_sha256": "4cff93a3d78c7f8ccfc9c166b436ff27f5be75fd460e39d2b4199210210088df",
+            "entries": 49,
+            "engine_zip": "358154495 B (method=8)",
+            "libnode_abi_count": 2,
+            "libcxx_abi_count": 2
+          },
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "四类触发器注册（定时/通知/充电/区域 Geofence）与条件求值",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "trigger_types": [
+              "time",
+              "notification",
+              "charging",
+              "geofence"
+            ],
+            "condition_eval": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "cooldownSeconds/dailyLimit/不重叠约束生效",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "cooldown_enforced": true,
+            "daily_limit_enforced": true,
+            "no_overlap": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "规则模型报告截图（证据非判定）",
+          "status": "passed",
+          "duration_ms": 67,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "shots/autotrig-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-host-L1L2\\autotrig-001\\shots\\autotrig-001-s4.png",
+            "bytes": 10353,
+            "txt": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-host-L1L2\\autotrig-001\\shots\\autotrig-001-s4.txt"
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 1,
+    "cases_failed": 0,
+    "steps_total": 4,
+    "steps_passed": 4,
+    "steps_failed": 0,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 1721
+  }
+}
