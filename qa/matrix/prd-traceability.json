@@ -341,6 +341,116 @@
       "status": "active",
       "last_run": null,
       "evidence": null
+    },
+    "AUTOTRIG-001": {
+      "fr": ["FR-AUTO-1"],
+      "title": "四类触发器含 Geofence 区域（FR-AUTO-1，L2/bridge 零设备；G-5 PRD 内部矛盾报 M3）",
+      "layer": "L2",
+      "surface": "bridge",
+      "device": ["host-engine"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "AUTOALARM-001": {
+      "fr": ["FR-AUTO-2"],
+      "title": "精确闹钟+非精确降级（FR-AUTO-2）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "AUTONOTIFY-001": {
+      "fr": ["FR-AUTO-3"],
+      "title": "通知使用权（FR-AUTO-3）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "AUTOCHARGE-001": {
+      "fr": ["FR-AUTO-4"],
+      "title": "物理拔插+daily_limit 静默（FR-AUTO-4，L5 real-only）",
+      "layer": "L5",
+      "surface": "device",
+      "device": ["real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "AUTOSTEPS-001": {
+      "fr": ["FR-AUTO-5"],
+      "title": "steps 直调 CapabilityHub（FR-AUTO-5，L2）",
+      "layer": "L2",
+      "surface": "bridge",
+      "device": ["host-engine"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "AUTOAGENT-001": {
+      "fr": ["FR-AUTO-6"],
+      "title": "Agent 腿 LAN cookie 同源（FR-AUTO-6，L5 real-only）",
+      "layer": "L5",
+      "surface": "device",
+      "device": ["real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "AUTOMGT-001": {
+      "fr": ["FR-AUTO-7"],
+      "title": "管理 UI 保存落库（FR-AUTO-7）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "AUTONATIVE-001": {
+      "fr": ["FR-AUTO-8"],
+      "title": "原生页+深链（FR-AUTO-8）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "COMPATALIAS-001": {
+      "fr": ["FR-COMPAT-1"],
+      "title": "别名 200+X-DSH-Compat 头+FONTS 31/31（FR-COMPAT-1）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "COMPATSCAN-001": {
+      "fr": ["FR-COMPAT-2"],
+      "title": "⑤清单+onResume 重扫（FR-COMPAT-2）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "COMPATGUARD-001": {
+      "fr": ["FR-COMPAT-3"],
+      "title": "防穿越不接管（FR-COMPAT-3，L1/engine 零设备）",
+      "layer": "L1",
+      "surface": "engine",
+      "device": ["host-engine"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
     }
   },
   "frs": {
@@ -376,7 +486,18 @@
     "FR-UPG-6": { "title": "流式 64KB", "cases": ["UPGCACHE-001"], "status": "active", "last_run": null },
     "FR-UPG-7": { "title": "独立+minShell 阻断", "cases": ["UPGINDEP-001"], "status": "active", "last_run": null },
     "FR-UPG-8": { "title": "白名单 JSONL", "cases": ["UPGJOURNAL-001"], "status": "active", "last_run": null },
-    "FR-DIAG-1": { "title": "崩溃取证四路", "cases": ["DIAGLOG-001"], "status": "active", "last_run": null }
+    "FR-DIAG-1": { "title": "崩溃取证四路", "cases": ["DIAGLOG-001"], "status": "active", "last_run": null },
+    "FR-AUTO-1": { "title": "四类触发器（含 Geofence，G-5 报 M3）", "cases": ["AUTOTRIG-001"], "status": "active", "last_run": null },
+    "FR-AUTO-2": { "title": "精确闹钟+非精确降级", "cases": ["AUTOALARM-001"], "status": "active", "last_run": null },
+    "FR-AUTO-3": { "title": "通知使用权", "cases": ["AUTONOTIFY-001"], "status": "active", "last_run": null },
+    "FR-AUTO-4": { "title": "物理拔插+daily_limit 静默", "cases": ["AUTOCHARGE-001"], "status": "active", "last_run": null },
+    "FR-AUTO-5": { "title": "steps 直调 CapabilityHub", "cases": ["AUTOSTEPS-001"], "status": "active", "last_run": null },
+    "FR-AUTO-6": { "title": "Agent 腿 LAN cookie 同源", "cases": ["AUTOAGENT-001"], "status": "active", "last_run": null },
+    "FR-AUTO-7": { "title": "管理 UI 保存落库", "cases": ["AUTOMGT-001"], "status": "active", "last_run": null },
+    "FR-AUTO-8": { "title": "原生页+深链", "cases": ["AUTONATIVE-001"], "status": "active", "last_run": null },
+    "FR-COMPAT-1": { "title": "别名 200+X-DSH-Compat 头+FONTS 31/31", "cases": ["COMPATALIAS-001"], "status": "active", "last_run": null },
+    "FR-COMPAT-2": { "title": "⑤清单+onResume 重扫", "cases": ["COMPATSCAN-001"], "status": "active", "last_run": null },
+    "FR-COMPAT-3": { "title": "防穿越不接管", "cases": ["COMPATGUARD-001"], "status": "active", "last_run": null }
   },
   "deferrals": []
 }
