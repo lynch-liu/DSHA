@@ -1,0 +1,97 @@
+# ci.yml — DSHA 测试体系 CI（QA-T10）
+#
+# 门禁结构（M5 快车道，见 qa/MAINTENANCE.md）：
+#   gate    —— PR 触发（pull_request + workflow_dispatch）：
+#              ① audit-matrix：矩阵审计（孤儿 FR/孤儿用例/断链）+ 全量用例 schema 校验
+#              ② mock 回归：引擎管线端到端冒烟（example-001，--device mock）
+#              ③ host-engine L1 资产用例：只读解包校验，不碰设备（D-QA-7 兼容）
+#   emulator / real —— 设备作业：默认 skip，仅 workflow_dispatch 且
+#              仓库变量 QA_DEVICE_JOBS=true 时启用（用户放行后配置 serial 变量即可开跑）
+#
+# Runner 约定（D-QA-1）：self-hosted runner 挂本机，runs-on 标签 = [self-hosted, windows, adb]；
+#   注册 runner 时须打齐三个标签（self-hosted / windows / adb），设备作业另需设备可达
+#   （USB 或 WiFi adb，serial 经仓库变量 QA_EMULATOR_SERIAL / QA_REAL_SERIAL 注入，缺省取唯一设备）。
+# 引擎零依赖（Node 内置模块），无需 npm install；Node >= 18（engines 口径）。
+
+name: QA CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  QA_REPO_ROOT: ${{ github.workspace }}
+
+jobs:
+  # ---- PR 门禁（M5 快车道：不碰设备，D-QA-7 兼容） ----
+  gate:
+    name: 门禁 · audit-matrix + mock 回归 + host-engine L1
+    runs-on: [self-hosted, windows, adb]
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 矩阵审计 + 全量用例 schema 校验（孤儿/失效/断链门禁，R9）
+        shell: pwsh
+        run: |
+          # 全量用例动态发现（qa/specs/** 递归，新增用例自动纳入门禁——M1/M3 无需改本文件）
+          $specArgs = @()
+          Get-ChildItem -Path qa/specs -Recurse -Filter *.yml |
+            Where-Object { $_.Name -notlike 'example*' } |
+            ForEach-Object { $specArgs += @('--spec', $_.FullName.Substring($PWD.Path.Length + 1)) }
+          if ($specArgs.Count -eq 0) { Write-Error "未发现任何用例 spec——体系异常，门禁红"; exit 1 }
+          node qa/tools/audit-matrix.mjs @specArgs
+        # 退出码 1 = 孤儿 FR/孤儿用例/断链/schema 失败 → 门禁红（R6 如实 FAIL，不放宽）
+
+      - name: mock 回归（引擎管线端到端冒烟，example-001 为 mock 设计样例）
+        run: node qa/engine/src/cli.mjs run --spec qa/specs/example/example-001.yml --device mock --reporter json --run-id ci-gate-mock
+        # 说明：mock 驱动只评估 mock 状态内键；设备侧断言键（emulator/real/host-engine 域）
+        #   不在 mock 回归范围（全量数据面覆盖由 audit-matrix --spec 承担），避免设备键误红门禁
+
+      - name: host-engine L1 资产用例（只读解包，不碰设备，D-QA-7 兼容）
+        run: node qa/engine/src/cli.mjs run --spec qa/specs/onb/onb-assets-001.yml --device host-engine --reporter json --run-id ci-gate-host-engine
+        # 注意（D-QA-10，构建侧裁决项待用户）：当前构建态本用例 s3/s5 预期红
+        #   （x86_64/libnode.so 装 AArch64 二进制 + apk-embed-manifest 未再生效）；
+        #   构建修复后本门禁自动转绿——如实红，不放宽断言
+
+  # ---- 设备作业：emulator（L3/L4）——默认 skip，放行后启用 ----
+  emulator:
+    name: 设备作业 · emulator（L3/L4）
+    if: ${{ github.event_name == 'workflow_dispatch' && vars.QA_DEVICE_JOBS == 'true' }}
+    runs-on: [self-hosted, windows, adb]
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: emulator 用例集（serial 取 QA_EMULATOR_SERIAL，缺省取唯一 emulator-*）
+        run: |
+          SERIAL="${{ vars.QA_EMULATOR_SERIAL }}"
+          node qa/engine/src/cli.mjs run \
+            --spec qa/specs/example/example-001.yml \
+            --spec qa/specs/ui/ui-settings-001.yml \
+            --spec qa/specs/ui/ui-web-001.yml \
+            --spec qa/specs/entry/entry-native-001.yml \
+            --spec qa/specs/entry/entry-web-001.yml \
+            --spec qa/specs/eng/eng-plugins-001.yml \
+            --device emulator --serial "${SERIAL}" --reporter json --run-id ci-emulator
+        # 设备验证挂起待用户放行（D-QA-7）；多台模拟器须显式传 serial
+
+  # ---- 设备作业：real（L5 真机）——默认 skip，放行后启用 ----
+  real:
+    name: 设备作业 · real（L5 真机）
+    if: ${{ github.event_name == 'workflow_dispatch' && vars.QA_DEVICE_JOBS == 'true' }}
+    runs-on: [self-hosted, windows, adb]
+    steps:
+      - name: real 用例集（serial 取 QA_REAL_SERIAL，缺省取唯一真机）
+        run: |
+          SERIAL="${{ vars.QA_REAL_SERIAL }}"
+          node qa/engine/src/cli.mjs run \
+            --spec qa/specs/onb/onb-first-001.yml \
+            --spec qa/specs/ui/ui-settings-001.yml \
+            --spec qa/specs/ui/ui-web-001.yml \
+            --spec qa/specs/entry/entry-native-001.yml \
+            --spec qa/specs/entry/entry-web-001.yml \
+            --spec qa/specs/eng/eng-plugins-001.yml \
+            --device real --serial "${SERIAL}" --reporter json --run-id ci-real
+        # R7 真机纪律：pm clear 等危险操作需队长向用户确认后以 params.confirm_pm_clear=true 执行；
+        #   本作业默认只跑只读诊断口径（D-QA-7 澄清）
