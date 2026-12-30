@@ -2,6 +2,8 @@
 # 口径来源：PRD §5.6 FR-UPG-5（回滚上一版、清下载缓存、自定义源、本地导入、启动参数、
 #   常驻开关等高级项）、EngineUi.kt（状态机/风险判定）。
 # 注记（U-3）：回滚按钮实弹触发未验——本用例验入口/状态机口径，实弹目检待用户。
+# R6 实测偏差（QA-T21 修订，报队长入 M3）：DeepLink.kt 只按 host 解析——高级区走
+#   host=engine 的引擎管理页内区，page 参数不生效（已删除）。
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
 # D-QA-7：纯编写，不碰设备。
 id: UPGADV-001
@@ -22,9 +24,9 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 打开引擎管理页高级区
+    name: 深链唤起引擎管理页高级区（host=engine）
     params:
-      page: engine_mgmt
+      deep_link: 'dshdroid://engine'
       area: advanced
       timeout_ms: 30000
 
@@ -33,6 +35,7 @@ steps:
     name: 高级区六项入口在位（回滚/清缓存/自定义源/本地导入/启动参数/常驻开关）
     expect:
       activity: com.dsh.shell/.MainActivity
+      engine_management_page_visible: true
       advanced_entries_count: 6
       entries:
         - rollback

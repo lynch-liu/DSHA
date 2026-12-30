@@ -31,8 +31,8 @@
     },
     "device": {
       "type": "array",
-      "items": { "type": "string", "enum": ["emulator", "real"] },
-      "description": "可跑设备：emulator(模拟器 API35) / real(OnePlus 7T Pro)；缺省 = 两者皆可"
+      "items": { "type": "string", "enum": ["emulator", "real", "host-engine", "mock"] },
+      "description": "可跑设备（与 engine/src/drivers/registry.mjs AVAILABLE_DEVICES 同口径）：emulator(模拟器 API35) / real(OnePlus 7T Pro) / host-engine(L1 主机侧，t8 起) / mock(mock 驱动回归)；缺省 = 两者皆可。QA-T19：矩阵 device 字段补全后本枚举必须覆盖 host-engine（R9 矩阵口径）"
     },
     "status": {
       "type": "string",

@@ -3,6 +3,8 @@
 #   SettingsActivity.kt（Shizuku 页）、EngineService.kt:88,133（授权窗自动弹）。
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
 # D-QA-7：纯编写，不碰设备；执行等用户放行。
+# R6 实测偏差（QA-T21 修订）：DeepLink.kt 只按 host 解析——Shizuku 区为设置页内区，
+#   page 参数不生效（已删除）。
 id: SHK-GUIDE-001
 title: 设置页 Shizuku 区四入口可达（FR-SHK-2）
 layer: L4
@@ -21,10 +23,9 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 深链唤起原生设置页并落 Shizuku 区
+    name: 深链唤起原生设置页并落 Shizuku 区（host=settings）
     params:
       deep_link: 'dshdroid://settings'
-      page: shizuku
       timeout_ms: 30000
 
   - id: s2

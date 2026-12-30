@@ -1,0 +1,326 @@
+== AUTOAGENT-001 (L5/device) Agent 动作腿起会话带认证 Cookie 且 LAN 不误杀（FR-AUTO-6）
+  s1 [action] 触发 Agent 腿规则（auto_<ruleId>_<uuid> 会话） params={"trigger":"agent","lan_mode":true} expect={}
+  s2 [assert] 壳 session.create 200 + rule_runs started + automation 通知（cookie 认证同源） params={} expect={"session_create_200":true,"session_id_pattern":"auto_rule_uuid","cookie_authenticated":true,"same_origin":true,"rule_runs_started":true,"automation_notification":true}
+  s3 [assert] LAN 下 watchdog 探活不误杀离线 params={} expect={"watchdog_no_false_kill":true}
+  s4 [shot] Agent 腿 LAN 报告截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== AUTOALARM-001 (L4/device) 定时触发精确闹钟投递与非精确降级说明（FR-AUTO-2）
+  s1 [action] 建探针规则（Time onceAtEpochMs=now+100s）并武装 params={"trigger":"time","once_at_epoch_ms_offset":100} expect={}
+  s2 [assert] dumpsys alarm 见 RTC_WAKEUP *walarm*:com.dsh.shell.trigger.TIME 窗口内投递 params={} expect={"alarm_armed":true,"alarm_type":"RTC_WAKEUP","window_delivery":true}
+  s3 [assert] rule_runs 落库且 automation 通知到达；未授精确权限时非精确降级并在 UI 说明 params={} expect={"rule_runs_written":true,"automation_notification":true,"inexact_fallback_ui_notice":true}
+  s4 [shot] 定时触发报告截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== AUTOCHARGE-001 (L5/device) 充电物理插拔触发与 daily_limit 门禁静默（FR-AUTO-4）
+  s1 [action] 建充电规则（rule 11/12 口径）并物理插线 params={"trigger":"charging","physical_unplug_plug":true} expect={}
+  s2 [assert] 插拔各 fired started + rule_runs 落库 + automation 通知 params={} expect={"fired_on_plug":true,"fired_on_unplug":true,"rule_runs_written":true,"automation_notification":true}
+  s3 [assert] daily_limit→1 直测 30+ 次拒绝且 dumpsys 通知计数＝零（门禁静默） params={} expect={"daily_limit_rejects":30,"notification_count_zero":true}
+  s4 [shot] 充电触发闭环报告截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== AUTOMGT-001 (L4/native) 自动化管理 UI 列表/新建/启停与保存落库（FR-AUTO-7）
+  s1 [action] 打开设置页⑦自动化规则区 params={"deep_link":"dshdroid://settings","page":"automation","timeout_ms":30000} expect={}
+  s2 [assert] 规则列表与已启用规则数摘要在位（读失败回落 0） params={} expect={"activity":"com.dsh.shell/.MainActivity","rule_list_present":true,"enabled_count_summary":true,"read_fail_fallback_zero":true}
+  s3 [action] 新建规则并保存（保存前 hideIme，成功显式 dismiss） params={"form_action":"create_rule","ime_handling":"hide_before_save"} expect={}
+  s4 [assert] 保存落库：rules 表行 + spec 正确 + 引擎采纳排程 params={} expect={"rules_row_written":true,"spec_correct":true,"engine_schedules":true}
+  s5 [shot] 自动化管理页截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== AUTONATIVE-001 (L4/native) 管理页原生启动且跳 Web 会话深链（FR-AUTO-8）
+  s1 [action] 从设置页⑦同应用启动 AutomationActivity params={"launch":"same_app_start_activity"} expect={}
+  s2 [assert] exported=false 且同应用启动不受影响；无 dsh-schedule 依赖 params={} expect={"activity":"com.dsh.shell/.AutomationActivity","exported_false":true,"no_dsh_schedule_dependency":true}
+  s3 [action] 跳 Web 会话深链（web/session/<id>） params={"deep_link":"dshdroid://web/session/1"} expect={}
+  s4 [assert] 深链落对应 Web 会话视图 params={} expect={"web_session_view_reached":true}
+  s5 [shot] 原生管理页截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== AUTONOTIFY-001 (L4/device) 通知使用权授予后通知到达驱动规则（FR-AUTO-3）
+  s1 [action] 授予通知使用权并确认监听服务绑定 params={"permission":"notification_listener"} expect={}
+  s2 [assert] BIND_NOTIFICATION_LISTENER 在 manifest 且服务绑定在位 params={} expect={"manifest_declared":true,"service_bound":true}
+  s3 [action] 注入目标通知到达 params={"inject_notification":true} expect={}
+  s4 [assert] 通知到达驱动规则触发且 rule_runs 落库 params={} expect={"notification_arrival_driven":true,"rule_runs_written":true}
+  s5 [shot] 通知触发报告截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== AUTOSTEPS-001 (L2/bridge) steps 直调 CapabilityHub 链路（FR-AUTO-5）
+  s1 [action] 触发规则并执行 steps（直调 CapabilityHub，不启引擎不调模型） params={"steps_direct_hub":true} expect={}
+  s2 [assert] 触发→门禁→执行→落库→通知链路通且 Steps 不受 Agent 腿 401 影响 params={} expect={"chain_reachable":true,"no_engine_start":true,"no_model_call":true,"agent_leg_401_immune":true}
+  s3 [shot] steps 链路报告截图（证据非判定） params={} expect={}
+== AUTOTRIG-001 (L2/bridge) TriggerHub 四类触发器与冷却/限额/不重叠约束（FR-AUTO-1）
+  s1 [action] 加载规则模型并跑 TriggerHub JVM 口径（49/0 基线） params={"suite":"TriggerHubTest"} expect={}
+  s2 [assert] 四类触发器注册（定时/通知/充电/区域 Geofence）与条件求值 params={} expect={"trigger_types":["time","notification","charging","geofence"],"condition_eval":true}
+  s3 [assert] cooldownSeconds/dailyLimit/不重叠约束生效 params={} expect={"cooldown_enforced":true,"daily_limit_enforced":true,"no_overlap":true}
+  s4 [shot] 规则模型报告截图（证据非判定） params={} expect={}
+== CAPACCESS-001 (L3/device) 无障碍授权后手机操作可用（FR-CAP-7）
+  s1 [action] 无障碍服务授权后发起手机操作（点击 contentDescription 目标） params={"action":"click_by_description"} expect={}
+  s2 [assert] contentDescription 读取与点击落点一致 params={} expect={"accessibility_granted":true,"content_description_resolved":true,"click_landed":true}
+  s3 [shot] 无障碍操作截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== CAPBG-001 (L3/device) 后台屏虚拟显示可用且按应用静音台账在位（FR-CAP-4）
+  s1 [action] 拉起后台屏（虚拟显示） params={"display_mode":"virtual"} expect={}
+  s2 [assert] 虚拟显示在位且目标应用可 --display 拉起 params={} expect={"virtual_display_present":true,"am_start_display_ok":true}
+  s3 [assert] 按应用静音 appops 台账在位且降级不阻断 params={} expect={"mute_ledger_present":true,"degrade_non_blocking":true}
+  s4 [shot] 后台屏截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== CAPBRIDGE-001 (L2/bridge) 能力桥 socketpair JSON-RPC 与控制副通道就绪（FR-CAP-1）
+  s1 [action] 拉起桥会话（DSH_BRIDGE_FD 注入） params={"bridge_env":"DSH_BRIDGE_FD"} expect={}
+  s2 [assert] socketpair JSON-RPC 通道可用（list/invoke/cancel 三法） params={} expect={"socketpair_connected":true,"rpc_methods":["capability_list","capability_invoke","capability_cancel"]}
+  s3 [assert] 控制副通道 android/host/ready 心跳在位 params={} expect={"control_channel":"android/host/ready","ready_heartbeat":true}
+  s4 [shot] 桥会话报告截图（证据非判定） params={} expect={}
+== CAPCARD-001 (L4/native) permission_missing 授权卡出现与授权后自动继续（FR-CAP-3）
+  s1 [action] 触发 permission_missing 调用（缺权限工具） params={"trigger":"permission_missing"} expect={}
+  s2 [assert] 原生授权卡出现且 requestedId 命中 params={} expect={"activity":"com.dsh.shell/.PermissionActivity","grant_card_present":true,"requested_id_matched":true}
+  s3 [action] 系统授权返回 params={"grant_result":"granted"} expect={}
+  s4 [assert] 原调用自动继续；永久拒绝路径引导系统设置 params={} expect={"original_call_resumed":true,"permanent_deny_guides_system_settings":true}
+  s5 [shot] 授权卡截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== CAPTOOLS-001 (L2/bridge) 14 项设备工具经 RPC 逐一可调（FR-CAP-2）
+  s1 [action] 能力桥 list 枚举工具清单 params={"rpc_method":"capability_list"} expect={}
+  s2 [assert] 工具数 14 且白名单工具逐一 invoke 返回结构化结果 params={} expect={"tool_count":14,"whitelist_tools_invoke_ok":true,"tools":["app_list","app_launch","contacts_search","screen_capture","notification_list"]}
+  s3 [shot] 工具调用报告截图（证据非判定） params={} expect={}
+== CAPVIA-001 (L3/device) DeviceShell 统一入口 Shizuku 优先且结果标注 via（FR-CAP-6）
+  s1 [action] 解析 DeviceShell 通道（Shizuku 优先降级 ADB） params={"shell_entry":"DeviceShell"} expect={}
+  s2 [assert] via 标注为 Shizuku（就绪时）或 ADB（降级）且 Shizuku-only 能力单列 params={} expect={"via_in":["Shizuku","ADB"],"shizuku_only_capabilities_listed":["background_screen","shell_files"]}
+  s3 [shot] DeviceShell 解析报告截图（证据非判定） params={} expect={}
+== CAPWORKDIR-001 (L3/device) 工作目录选择（home/外部存储）与树 URI 映射（FR-CAP-5）
+  s1 [action] 打开工作目录选择器 params={"picker":"workdir"} expect={}
+  s2 [assert] home 子目录与外部存储两分支可选 params={} expect={"home_branch_present":true,"external_storage_branch_present":true}
+  s3 [assert] 树 URI → 真实路径解析且 prompt 前校验通过 params={} expect={"uri_to_path_resolved":true,"pre_prompt_validation":true}
+  s4 [shot] 工作目录选择器截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== COMPATALIAS-001 (L4/device) 插件资产别名 200 + X-DSH-Compat 头 + 字体全 loaded（FR-COMPAT-1）
+  s1 [action] CDP fetch 插件资产别名 URL（loopback + 裸根路径） params={"fetch_url_type":"plugin_asset_alias"} expect={}
+  s2 [assert] 200 + Content-Type WOFF2 + X-DSH-Compat: plugin-asset-alias + no-store params={} expect={"status_200":true,"content_type_woff2":true,"compat_header":"plugin-asset-alias","cache_control_no_store":true,"client_via":"shouldInterceptRequest"}
+  s3 [assert] FONTS 31/31 loaded 且 4 位图 OK params={} expect={"fonts_loaded":31,"bitmaps_ok":4}
+  s4 [shot] 别名请求头报告截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== COMPATGUARD-001 (L1/engine) 别名不接管合法 /plugins 路径且防穿越（FR-COMPAT-3）
+  s1 [action] 请求合法 /plugins/... 路径（白名单内插件资产） params={"path_type":"legal_plugins"} expect={}
+  s2 [assert] 合法路径不被别名接管（原样服务） params={} expect={"alias_not_takeover":true,"original_served":true}
+  s3 [action] 注入穿越路径（../ 与绝对路径逃逸） params={"path_type":"traversal"} expect={}
+  s4 [assert] 穿越被拒且不改插件文件、无通用反代 params={} expect={"traversal_blocked":true,"plugin_files_untouched":true,"no_generic_reverse_proxy":true}
+  s5 [shot] 防穿越审计报告截图（证据非判定） params={} expect={}
+== COMPATSCAN-001 (L4/native) 兼容扫描清单入管理页⑤且 onResume 重扫（FR-COMPAT-2）
+  s1 [action] 打开引擎管理页⑤兼容清单区 params={"page":"engine_mgmt","area":"compat_list","timeout_ms":30000} expect={}
+  s2 [assert] ⑤清单列缺 ./assets/* export 与裸根相对引用（dsh-claude-style 口径） params={} expect={"activity":"com.dsh.shell/.MainActivity","missing_assets_export_listed":true,"bare_root_refs_count":8}
+  s3 [action] onResume 重扫（页面切回前台） params={"trigger":"on_resume"} expect={}
+  s4 [assert] 重扫后清单刷新 params={} expect={"rescan_refreshed":true}
+  s5 [shot] 管理页⑤兼容清单截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== DIAGDOCTOR-001 (L4/native) 设置页⑥诊断区一键体检入口与标题在位（FR-DIAG-2）
+  s1 [action] 深链唤起原生设置页并落诊断区 params={"deep_link":"dshdroid://settings","page":"diagnostics","timeout_ms":30000} expect={}
+  s2 [assert] 一键体检入口（ic_dsh_doctor）与 dsh_doctor_title 文案在位 params={} expect={"activity":"com.dsh.shell/.SettingsActivity","doctor_entry_present":true,"doctor_title_present":true}
+  s3 [shot] 诊断区截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== DIAGLOG-001 (L3/device) 崩溃取证四路在位（exit-*.txt/tombstone/logcat/engine-stdout.log）（FR-DIAG-1）
+  s1 [action] 触发引擎崩溃（或读取最近一次 ApplicationExitInfo） params={"trigger":"engine_crash"} expect={}
+  s2 [assert] ApplicationExitInfo → exit-*.txt 与 tombstone 取证文件落盘 params={} expect={"exit_info_txt_present":true,"tombstone_present":true}
+  s3 [assert] logcat DSH-ENGINE 与 engine-stdout.log 追加写在位 params={} expect={"logcat_dsh_engine_tag":true,"stdout_log_appended":true}
+  s4 [shot] 取证文件清单截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== DIAGMGMT-001 (L4/native) 引擎管理页状态卡/检查更新/高级区入口在位（FR-DIAG-3）
+  s1 [action] 打开原生引擎管理页 params={"page":"engine_mgmt","timeout_ms":30000} expect={}
+  s2 [assert] 状态卡+检查更新入口+高级区（回滚上一版）入口在位 params={} expect={"activity":"com.dsh.shell/.MainActivity","status_card_present":true,"check_update_entry_present":true,"advanced_area_present":true,"rollback_entry_present":true}
+  s3 [shot] 引擎管理页截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== ENG-MARKET-001 (L4/device) 市场装/卸/热加载与卸载无残留（FR-ENG-3）
+  s1 [action] 市场安装 dsh-plugin-save-token@2.4.1（t88 口径） params={"plugin":"dsh-plugin-save-token","version":"2.4.1"} expect={}
+  s2 [assert] 8→9 热加载（pnpm 经 libbili_node.so 写 DSH_HOME/profiles/dsh-mobile） params={} expect={"plugin_count_before":8,"plugin_count_after":9,"hot_load":true,"pnpm_writes_profile":true}
+  s3 [action] 卸载该插件 params={"uninstall":true} expect={}
+  s4 [assert] 卸载回 8 无残留 params={} expect={"plugin_count_after_uninstall":8,"no_residue":true}
+  s5 [shot] 装卸热加载报告截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== ENG-OTA-001 (L1/engine) 引擎目录替换而 profile 保留（FR-ENG-5，主机门禁）
+  s1 [assert] 引擎 OTA 为纯 JS（原生库只随 APK，无 so 随引擎包） params={} expect={"engine_payload_js_only":true,"native_libs_apk_only":true}
+  s2 [assert] 引擎目录替换后 profile dsh-mobile 不被替换（解耦成立） params={} expect={"profile_survives_engine_swap":true}
+  s3 [shot] 解耦审计报告截图（证据非判定） params={} expect={}
+== ENG-PLUG-002 (L3/device) 构建清单 8+4 预装插件装机核对（FR-ENG-2，D-1/D-5 待裁决）
+  s1 [action] 首启装载并枚举已装插件（对照 preinstalled-plugins.json） params={"enumerate_plugins":true} expect={}
+  s2 [assert] 构建清单 8 npm + 4 @dsh-android 内置全部装载（dshmarket 1.89.3 口径） params={} expect={"npm_plugins_loaded":8,"android_builtin_plugins":4,"dshmarket_version":"1.89.3"}
+  s3 [assert] PRD 9 清单中 agent-teams / help-me-to-ask 不在构建清单（装机 FAIL=真实发现，D-1） params={} expect={"agent_teams_in_manifest":false,"help_me_to_ask_in_manifest":false,"extra_plugin_dsh_context":true}
+  s4 [assert] 首次装载落种子且运行时保留用户状态（profile 不随引擎目录替换） params={} expect={"seed_applied":true,"user_state_retained":true}
+  s5 [shot] 装机清单核对截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== ENG-PLUG-001 (L3/device) 预装 9 插件在位且用户状态保留（FR-ENG-2）
+  s1 [action] 等待引擎 listening（端口从当次 logcat entryUrl 取，§6 轮换口径） params={"wait_for":"engine_listening","timeout_ms":120000} expect={}
+  s2 [assert] 9 个预装插件目录在位（PRD FR-ENG-2 清单口径） params={} expect={"plugin_count":9,"plugin_dshmarket_present":true,"plugin_dsh_skin_market_present":true,"plugin_dsh_agent_teams_present":true,"plugin_dsh_claude_style_present":true,"plugin_dsh_session_archive_delete_present":true,"plugin_dsh_better_sidebar_present":true,"plugin_billion_context_present":true,"plugin_dsh_help_me_to_ask_present":true,"plugin_dsh_subagent_models_present":true}
+  s3 [assert] 用户状态保留（profile cordis.patch.yml 在位，t65 口径） params={} expect={"profile_cordis_patch_present":true,"user_state_preserved":true}
+  s4 [action] RPC 鉴权流（§6：GET /?token= → Set-Cookie → 带 Cookie POST /api 两段式） params={"flow":"token_cookie_post_api","token_source":"entry_url_query","method":"POST","api":"pluginInventory/list","rpc_envelope":"client-request"} expect={}
+  s5 [assert] RPC 鉴权通过（cookie 落地且 POST /api/pluginInventory/list 200） params={} expect={"cookie_set":true,"rpc_status":200}
+  s6 [shot] 引擎管理页截图（插件在位取证；非判定） params={} expect={}
+== ENG-PTY-001 (L1/engine) node-pty ERR_DLOPEN_FAILED 降级口径（FR-ENG-6）
+  s1 [assert] node-pty 在 glibc 缺失环境复现 ERR_DLOPEN_FAILED（library libutil.so.1 not found） params={} expect={"dlopen_error_reproduced":true,"error_signature":"ERR_DLOPEN_FAILED: library \"libutil.so.1\" not found"}
+  s2 [assert] 降级/替代路径生效（terminal 禁用注释口径 cordis.patch.yml:44） params={} expect={"fallback_active":true,"terminal_panel_degraded_not_fatal":true}
+  s3 [shot] 降级审计报告截图（证据非判定） params={} expect={}
+== ENG-RUNTIME-001 (L1/engine) libnode 双 ABI + 引擎闭包 + 独立 profile dsh-mobile（FR-ENG-1）
+  s1 [assert] libnode.so 双 ABI（arm64-v8a / armeabi-v7a）在 APK 资产在位 params={} expect={"libnode_abis":2}
+  s2 [assert] 引擎闭包 bundle 组合层完整（build.ps1 读 files/dsh-home/profiles/dsh-mobile） params={} expect={"profile_dir":"files/dsh-home/profiles/dsh-mobile","closure_complete":true}
+  s3 [shot] 资产清单审计报告截图（证据非判定） params={} expect={}
+== ENG-SKIN-001 (L4/device) 皮肤市场安装与第三方插件可用（FR-ENG-4）
+  s1 [action] 打开皮肤市场安装一款皮肤 params={"market":"skin"} expect={}
+  s2 [assert] 皮肤安装生效且第三方插件（侧栏/团队/记忆）可装可用 params={} expect={"skin_install_applied":true,"third_party_plugins_available":true}
+  s3 [shot] 皮肤安装后界面截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== ENG-TOOLS-001 (L3/device) 工具面插件可用性（FR-ENG-7，D-5 待裁决）
+  s1 [assert] billion-context ACP 代理 127.0.0.1:18787 就绪（docs/ARCHITECTURE.md:168） params={} expect={"acp_proxy_ready":true,"acp_endpoint":"127.0.0.1:18787"}
+  s2 [assert] subagent-models 在构建清单且可用 params={} expect={"subagent_models_in_manifest":true,"subagent_models_loaded":true}
+  s3 [assert] dsh-help-me-to-ask 不在 0.4 构建清单（D-5 真实发现，非用例缺陷） params={} expect={"help_me_to_ask_in_manifest":false}
+  s4 [shot] 工具面核对截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== ENTRY-BALL-001 (L4/device) 悬浮球 52dp 点按/长按拖动/发送当前屏（FR-ENTRY-4）
+  s1 [action] 唤起悬浮球并观察尺寸 params={"overlay":"floating_ball"} expect={}
+  s2 [assert] 悬浮球 52dp 在位且主界面前台自动隐藏 params={} expect={"ball_size_dp":52,"auto_hide_on_foreground":true}
+  s3 [action] 点按移除 + 长按拖动 + 发送当前屏 params={"gestures":["tap_remove","long_press_drag","send_current_screen"]} expect={}
+  s4 [assert] 三手势各自生效（t21③ 口径：点按移除、长按拖动 PASS） params={} expect={"tap_removes":true,"long_press_drags":true,"send_screen_works":true}
+  s5 [shot] 悬浮球手势截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== ENTRY-DEEP-002 (L3/native) 深链 5 host 实证锚定（FR-ENTRY-1，D-3 待裁决）
+  s1 [action] 依次唤起 5 个实证 host（session/page/settings/share/open） params={"hosts":["session","page","settings","share","open"]} expect={}
+  s2 [assert] 5 host 各有落点且未知 host 返回 null 不猜 params={} expect={"hosts_resolved":5,"unknown_host_returns_null":true}
+  s3 [assert] engine/诊断页经 Activity extra 到达（EXTRA_SHOW_ENGINE_PAGE / EXTRA_SHOW_DOCTOR） params={} expect={"engine_page_via_extra":true,"doctor_page_via_extra":true}
+  s4 [shot] 深链落点截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== ENTRY-NATIVE-001 (L3/native) 深链唤起原生落点（permissions/settings/engine/diagnostics，FR-ENTRY-1）
+  s1 [action] 深链唤起权限页 params={"deep_link":"dshdroid://permissions","timeout_ms":30000} expect={}
+  s2 [assert] PermissionActivity 前台（FR-PERM-4 口径） params={} expect={"activity":"com.dsh.shell/.PermissionActivity"}
+  s3 [action] 深链唤起原生设置页 params={"deep_link":"dshdroid://settings","timeout_ms":30000} expect={}
+  s4 [assert] SettingsActivity 前台且七区在位（FR-UI-3 同口径） params={} expect={"activity":"com.dsh.shell/.SettingsActivity","sections":7}
+  s5 [action] 深链唤起引擎管理页 params={"deep_link":"dshdroid://engine","timeout_ms":30000} expect={}
+  s6 [assert] 引擎管理页可见（MainActivity 内 enginePage，EXTRA_SHOW_ENGINE_PAGE 口径） params={} expect={"activity":"com.dsh.shell/.MainActivity","engine_management_page_visible":true}
+  s7 [action] 深链唤起诊断页 params={"deep_link":"dshdroid://diagnostics","timeout_ms":30000} expect={}
+  s8 [assert] 诊断页可见（ReliabilityDoctor，EXTRA_SHOW_DOCTOR 口径） params={} expect={"activity":"com.dsh.shell/.MainActivity","reliability_doctor_page_visible":true}
+  s9 [shot] 设置页截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== ENTRY-NOTIFY-001 (L4/device) 通知点击回对应视图且不依赖 WebView 已启动（FR-ENTRY-2）
+  s1 [action] WebView 未启动态下发三类通知（在跑/待审批/待解锁） params={"webview_not_started":true,"notification_types":["running","pending_approval","pending_unlock"]} expect={}
+  s2 [assert] 通知发送不失败（不依赖 WebView 已启动） params={} expect={"notification_delivered":3}
+  s3 [action] 依次点击三类通知 params={"click_each":true} expect={}
+  s4 [assert] 点击回对应 WebUI 视图（session/page 路由） params={} expect={"view_reached_per_type":true,"routing_correct":true}
+  s5 [shot] 通知点击落点截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== ENTRY-SHORTCUT-001 (L4/device) 快捷方式与 requestPinShortcut（FR-ENTRY-5，侧键待补）
+  s1 [action] 长按应用图标观察静态/动态快捷方式 params={"launcher":"long_press"} expect={}
+  s2 [assert] 静态/动态快捷方式发布在位 params={} expect={"static_shortcuts_present":true,"dynamic_shortcuts_present":true}
+  s3 [action] requestPinShortcut 钉一张快捷方式 params={"pin_shortcut":true} expect={}
+  s4 [assert] 钉快捷方式成功；侧键绑定验证列为待补（真机未记） params={} expect={"pin_shortcut_ok":true,"side_key_binding_status":"pending_evidence"}
+  s5 [shot] 快捷方式菜单截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== ENTRY-WEB-001 (L3/webview) 深链 Web 落点：会话页/设置页路由与未知 host 拦截（FR-ENTRY-1）
+  s1 [action] 深链唤起会话页（PRD web/session/<id> 口径） params={"deep_link":"dshdroid://session/slice-001","timeout_ms":30000} expect={}
+  s2 [assert] 会话深链路由到 WebView 且路由片段正确（?dsh=session/<id>） params={} expect={"activity":"com.dsh.shell/.MainActivity","webview_loaded":true,"webview_url_contains":"dsh=session/slice-001"}
+  s3 [action] 深链打开 Web 设置页（PRD web/settings 口径，android-settings 注入区块 FR-UI-4） params={"deep_link":"dshdroid://page/settings","timeout_ms":30000} expect={}
+  s4 [assert] Web 设置页加载且 Android 设备区块在位（order=90 只读状态行 + 跳原生设置按钮） params={} expect={"webview_loaded":true,"settings_android_section_present":true}
+  s5 [action] 未知 host 深链（解析失败按无深链处理） params={"deep_link":"dshdroid://bogus/x","timeout_ms":15000} expect={}
+  s6 [assert] 未知 host 不外泄不崩溃（壳层拦截，MainActivity 仍在前台） params={} expect={"activity":"com.dsh.shell/.MainActivity","unknown_host_blocked":true,"app_process_alive":true}
+  s7 [shot] Web 设置页截图（像素面人审取证：截屏非黑 + WebView 非零高度由 s4 口径覆盖；非判定） params={} expect={}
+== ENTRY-WIDGET-001 (L4/device) 磁贴 2x1 状态刷新与分享目标 SEND/SEND_MULTIPLE（FR-ENTRY-3）
+  s1 [action] 拉出快捷设置面板观察磁贴（2x1） params={"panel":"quick_settings"} expect={}
+  s2 [assert] 磁贴 2x1 在位且引擎 ready/stopped 文案随状态刷新 params={} expect={"tile_size":"2x1","status_text_refreshed":true}
+  s3 [action] 系统分享面板发 SEND 与 SEND_MULTIPLE 目标 params={"share_types":["send","send_multiple"]} expect={}
+  s4 [assert] 分享目标收包并路由（t21③ SHARE PASS 口径） params={} expect={"share_targets_registered":2,"share_routed":true}
+  s5 [shot] 磁贴/分享面板截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== PERM-ZONE-001 (L4/native) 权限页 15 项目录逐项状态与跳系统授权页（FR-PERM-1）
+  s1 [action] 深链唤起原生权限页 params={"deep_link":"dshdroid://permissions","timeout_ms":30000} expect={}
+  s2 [assert] 权限目录 15 项在位且逐项状态（✓/○）非空 params={} expect={"activity":"com.dsh.shell/.PermissionActivity","permission_item_count":15,"item_status_non_empty":true}
+  s3 [action] 点首项跳系统授权页 params={"item_index":0} expect={}
+  s4 [assert] 落系统授权页且授权返回后权限页上下文不丢 params={} expect={"system_permission_page_reached":true,"return_context_preserved":true}
+  s5 [shot] 权限页截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== PERMAUTOSTART-001 (L4/native) 开机自启开关默认关且幂等注册 BootReceiver（FR-PERM-3）
+  s1 [action] 深链唤起原生权限页（自启开关在本页） params={"deep_link":"dshdroid://permissions","timeout_ms":30000} expect={}
+  s2 [assert] 自启开关在位且默认关 params={} expect={"activity":"com.dsh.shell/.PermissionActivity","autostart_switch_present":true,"autostart_default_off":true}
+  s3 [action] 翻转自启开关（SP+组件注册双写） params={"switch":"boot_autostart","target_state":"on"} expect={}
+  s4 [assert] 开关状态与 BootReceiver 注册一致（幂等） params={} expect={"switch_state":"on","boot_receiver_enabled":true}
+  s5 [shot] 自启开关截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== PERMCOPY-001 (L4/native) 权限说明三语文案在位（FR-PERM-2）
+  s1 [action] 深链唤起原生权限页 params={"deep_link":"dshdroid://permissions","timeout_ms":30000} expect={}
+  s2 [assert] 权限标题+用途文案三语（zh/en/ru）齐位且非空 params={} expect={"activity":"com.dsh.shell/.PermissionActivity","trilingual_copy_present":true,"locales":["zh","en","ru"],"purpose_copy_non_empty":true}
+  s3 [shot] 权限页文案截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== PERMDEEP-001 (L4/native) Web 侧 permission_missing 深链落原生授权项（FR-PERM-4）
+  s1 [action] Web 侧触发 permission_missing 卡片并点按 params={"trigger":"permission_missing","card_action":"open_native_grant"} expect={}
+  s2 [assert] 深链 dshdroid://permissions 落 PermissionActivity 且 requestedId 命中 params={} expect={"activity":"com.dsh.shell/.PermissionActivity","deep_link_resolved":true,"requested_id_matched":true}
+  s3 [shot] 原生授权页截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== PERMDEV-001 (L3/device) dev 口径 adb am start 唤起权限页（FR-PERM-5）
+  s1 [action] adb am start 直起 PermissionActivity（dev 口径） params={"am_start":"com.dsh.shell/.PermissionActivity"} expect={}
+  s2 [assert] 权限页前台且 15 项目录在位 params={} expect={"activity":"com.dsh.shell/.PermissionActivity","permission_item_count":15}
+  s3 [shot] dev 直起权限页截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== SHK-CARD-001 (L4/native) Shizuku 未就绪卡片在位且双通道探针口径成立（FR-SHK-4）
+  s1 [action] 打开设置页 Shizuku 区（未就绪态观察卡片） params={"deep_link":"dshdroid://settings","page":"shizuku","timeout_ms":30000} expect={}
+  s2 [assert] 未就绪卡片节点在位（Shizuku 未就绪时；就绪后卡片消失并自动继续） params={} expect={"activity":"com.dsh.shell/.SettingsActivity","shizuku_not_ready_card_present":true,"shell_channel":"dual"}
+  s3 [shot] 未就绪卡片截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== SHK-GUIDE-001 (L4/native) 设置页 Shizuku 区四入口可达（FR-SHK-2）
+  s1 [action] 深链唤起原生设置页并落 Shizuku 区 params={"deep_link":"dshdroid://settings","page":"shizuku","timeout_ms":30000} expect={}
+  s2 [assert] Shizuku 区四入口在位（授权/打开/安装/开发者选项） params={} expect={"activity":"com.dsh.shell/.SettingsActivity","shizuku_zone_visible":true,"entry_count":4,"entries_non_empty":true}
+  s3 [shot] Shizuku 区整页截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== SHKADB-001 (L5/device) 自连 ADB：mDNS 发现→SPAKE2 配对→授权→空闲断开（FR-SHK-3）
+  s1 [action] 发起自连 ADB（mDNS 发现） params={"adb_mode":"self_connect"} expect={}
+  s2 [assert] mDNS 发现到对端且 SPAKE2 配对发起 params={} expect={"mdns_discovered":true,"spake2_pairing_started":true}
+  s3 [action] 通知 RemoteInput 输配对码 params={"input_via":"remote_input"} expect={}
+  s4 [assert] 配对成功且 pm grant WRITE_SECURE_SETTINGS 生效 params={} expect={"pairing_completed":true,"write_secure_settings_granted":true}
+  s5 [assert] 空闲 3 分钟自动断开 params={} expect={"idle_disconnect_after_sec":180}
+  s6 [shot] 自连 ADB 全流程截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== SHKINSTALL-001 (L4/native) Shizuku APK 一键装/升且构建期哈希+签名校验（FR-SHK-1）
+  s1 [action] 打开设置页 Shizuku 区安装入口 params={"deep_link":"dshdroid://settings","page":"shizuku","timeout_ms":30000} expect={}
+  s2 [assert] 内置 Shizuku APK 资产在位且构建期哈希+签名校验通过 params={} expect={"shizuku_apk_embedded":true,"hash_verified":true,"signature_verified":true}
+  s3 [action] 一键安装/升级 Shizuku APK params={"action":"install_shizuku"} expect={}
+  s4 [assert] 安装完成且版本为官方最新 params={} expect={"install_completed":true,"version_current":true}
+  s5 [shot] Shizuku 安装页截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== UI-ACCESS-001 (L4/native) TalkBack 开关播报在位 + 触摸目标 ≥48dp（FR-UI-7，U-5 部分覆盖）
+  s1 [action] TalkBack 开启后遍历设置页控件 params={"talkback_enabled":true,"traverse":"settings_page"} expect={}
+  s2 [assert] Switch/自启开关 contentDescription=label 播报在位（t22/t23 修复口径） params={} expect={"switch_announcements_present":true,"content_description_matches_label":true}
+  s3 [assert] 可点控件触摸目标 ≥48dp；全量图标 contentDescription 审计列为 U-5 待补 params={} expect={"touch_target_min_dp":48,"icon_audit_status":"pending_u5"}
+  s4 [shot] TalkBack 焦点截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== UI-BRAND-001 (L4/device) 品牌图标与开屏保持现状验收（FR-UI-8，U-2 已拍板）
+  s1 [action] 冷启动抓开屏（1:1 叠层口径） params={"cold_start":true} expect={}
+  s2 [assert] 开屏 0.703× 等比缩放且黑底满屏（t5 实测口径，用户拍板保持） params={} expect={"splash_scale":0.703,"black_background_fullscreen":true,"user_approved_status":"kept"}
+  s3 [assert] 自适应图标四层在位（前景 66% 居中 + 品牌黑底 + monochrome + legacy 兜底） params={} expect={"adaptive_icon_layers":4,"foreground_logo_centered":true}
+  s4 [shot] 开屏截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== UI-INJECT-001 (L4/webview) Web 设置页注入 Android 设备区块（FR-UI-4）
+  s1 [action] WebView 打开 dsh 设置页（settings.section 插槽） params={"route":"settings"} expect={}
+  s2 [assert] android-settings 区块注入在位（order=90，只读状态行 + 跳原生按钮） params={} expect={"slot_injected":"settings.section","plugin_id":"android-settings","order":90,"status_line_read_only":true,"jump_to_native_button":true}
+  s3 [assert] 主机半 __DSH_DSHA_DEVICE__ 注入引擎真实版本；四语文案在位 params={} expect={"engine_device_version_injected":true,"locales":4}
+  s4 [shot] Web 设置页 Android 设备区块截图（像素面人审取证：WebView 非零高度；非判定） params={} expect={}
+== UI-LANG-001 (L1/engine) 三语键数对齐 383 且 zh 非回落（FR-UI-5，D-4 待裁决）
+  s1 [assert] values/values-zh/values-ru 三 locale 键数对齐且＝383 params={} expect={"locales":3,"key_count_each":383,"locales_aligned":true}
+  s2 [assert] zh 非空回落（zh 键为真实译文非 en 拷贝）；ru 零 CJK params={} expect={"zh_not_fallback_to_en":true,"ru_zero_cjk":true}
+  s3 [shot] 字符串表审计报告截图（证据非判定） params={} expect={}
+== UI-PAGE-002 (L4/native) 权限页运行时计数/跳系统授权页/onResume 重算/一键体检（FR-UI-2）
+  s1 [action] 打开设置页①权限区 params={"deep_link":"dshdroid://settings","page":"permission_zone","timeout_ms":30000} expect={}
+  s2 [assert] 运行时授权计数在位（与 15 项目录联动） params={} expect={"activity":"com.dsh.shell/.MainActivity","runtime_grant_counter_present":true}
+  s3 [action] 跳系统授权页再返页（onResume 重算） params={"jump_to_system_settings":true} expect={}
+  s4 [assert] 返页后逐项状态重算不丢上下文；一键体检入口在位 params={} expect={"state_recomputed_on_resume":true,"context_preserved":true,"doctor_entry_present":true}
+  s5 [shot] 权限区截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== UI-RU-001 (L5/device) ru-RU 冷启动设置页无 FATAL（FR-UI-6，U-6 部分覆盖）
+  s1 [action] 切应用 locale 为 ru-RU 后冷启动设置页（t22 修复口径：Application 级兜底注入） params={"locale":"ru-RU","cold_start":true} expect={}
+  s2 [assert] 三次冷启动无 FATAL（logcat 无 IllegalStateException / no app context） params={} expect={"cold_start_count":3,"fatal_free":true,"no_app_context_crash":true}
+  s3 [assert] 设置页俄文文案渲染（ru 热路径俄文正常，t21⑤ 口径） params={} expect={"ru_strings_rendered":true}
+  s4 [shot] ru-RU 设置页截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== UI-SET-002 (L4/native) 设置页六组布局实证锚定（FR-UI-3，D-2 待裁决）
+  s1 [action] 深链唤起原生设置页 params={"deep_link":"dshdroid://settings","timeout_ms":30000} expect={}
+  s2 [assert] SettingsActivity 前台且六组标题在位（①权限 ②手机能力 ③Shizuku·ADB ④引擎 ⑤自动化 ⑥诊断） params={} expect={"activity":"com.dsh.shell/.SettingsActivity","sections":6,"section_titles_non_empty":true}
+  s3 [assert] 手机能力区五组开关在位（②，PRD 未描述，G-6 口径）且 LAN 在 Shizuku·ADB 子页、自启在权限页 params={} expect={"phone_capability_zone_present":true,"capability_switches":5,"lan_in_shizuku_subpage":true,"boot_autostart_in_permission_page":true}
+  s4 [shot] 设置页六组整页截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== UI-SET-001 (L4/native) 原生设置页七区可达且标题在位（FR-UI-3）
+  s1 [action] 深链唤起原生设置页 params={"deep_link":"dshdroid://settings","timeout_ms":30000} expect={}
+  s2 [assert] SettingsActivity 前台且七区标题在位 params={} expect={"activity":"com.dsh.shell/.SettingsActivity","sections":7,"section_titles_non_empty":true}
+  s3 [assert] 设置页壳层节点可见（uiautomator 只见壳层节点，§6 tap 口径）且权限区条目在位 params={} expect={"settings_index_visible":true,"permission_zone_present":true}
+  s4 [shot] 设置页整页截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== UI-WEB-001 (L4/webview) 全屏 WebView 加载完整 dsh Web 且深链由 MainActivity 处理（FR-UI-1）
+  s1 [action] 冷启动 MainActivity（全屏 WebView 壳） params={"package":"com.dsh.shell","activity":"MainActivity","timeout_ms":120000} expect={}
+  s2 [assert] 全屏 WebView 挂载且加载完成（§6 像素面：非零高度） params={} expect={"webview_height_px_min":100,"webview_width_px_min":100,"webview_loaded":true}
+  s3 [assert] 加载源为当次引擎 origin（端口随当次 entryUrl 轮换，§6）且 console 无错误 params={} expect={"webview_url_regex":"^https?://(127.0.0.1|localhost):d+","console_errors":0}
+  s4 [action] 深链唤起会话页（dshdroid:// 由 MainActivity 处理） params={"deep_link":"dshdroid://session/slice-001","timeout_ms":30000} expect={}
+  s5 [assert] 会话深链路由到 WebView 且路由片段正确（?dsh=session/<id>） params={} expect={"activity":"com.dsh.shell/.MainActivity","webview_loaded":true,"webview_url_contains":"dsh=session/slice-001"}
+  s6 [shot] 会话页全屏截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== UPGADV-001 (L4/native) 引擎管理页高级区六项入口与风险判定（FR-UPG-5）
+  s1 [action] 打开引擎管理页高级区 params={"page":"engine_mgmt","area":"advanced","timeout_ms":30000} expect={}
+  s2 [assert] 高级区六项入口在位（回滚/清缓存/自定义源/本地导入/启动参数/常驻开关） params={} expect={"activity":"com.dsh.shell/.MainActivity","advanced_entries_count":6,"entries":["rollback","clear_cache","custom_source","local_import","launch_args","resident_switch"]}
+  s3 [assert] 回滚入口风险判定文案在位（实弹触发未验，U-3） params={} expect={"rollback_risk_notice_present":true}
+  s4 [shot] 高级区截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== UPGCACHE-001 (L1/engine) 流式 64KB 下载与 kill/断网不损坏现有版本（FR-UPG-6）
+  s1 [action] 大包流式下载（64KB 缓冲，边下边算 sha256） params={"buffer_kb":64,"size_min":300000000} expect={}
+  s2 [assert] 下载中 kill 不损坏现有版本（current 指针不动） params={} expect={"streaming_sha256_ok":true,"kill_safe":true,"current_unchanged":true}
+  s3 [assert] 断网重试与断点续传口径成立 params={} expect={"resume_supported":true,"network_retry_backoff":true}
+  s4 [shot] 流式下载报告截图（证据非判定） params={} expect={}
+== UPGCHECK-001 (L5/device) 引擎升级全链：检查→下载→验签→暂存→重启→提交（FR-UPG-1）
+  s1 [action] 打开原生引擎管理页 params={"page":"engine_mgmt","timeout_ms":30000} expect={}
+  s2 [assert] 当前状态卡与当前版本标签在位 params={} expect={"activity":"com.dsh.shell/.MainActivity","status_card_present":true,"current_version_label_present":true}
+  s3 [action] 检查更新（stable 通道，双确认口径） params={"channel":"stable","confirm":"dual"} expect={}
+  s4 [assert] 更新状态机落终态（up_to_date 或 available→…→committed，只升不降） params={} expect={"state_in":["up_to_date","available","downloading","verifying","staged","committed"],"monotonic_upgrade_only":true}
+  s5 [shot] 引擎管理页/升级结果截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== UPGCOMPAT-001 (L5/device) 升级后会话数据/三方插件/工作区完整（FR-UPG-4）
+  s1 [action] 升级前快照（会话列表/三方插件清单/工作区清单） params={"snapshot":"pre_upgrade"} expect={}
+  s2 [action] 执行引擎升级全链（FR-UPG-1 口径） params={"channel":"stable","confirm":"dual"} expect={}
+  s3 [assert] 升级后逐项对照：会话/三方插件/工作区完整，DSH_HOME profile 不随引擎目录替换 params={} expect={"sessions_intact":true,"third_party_plugins_intact":true,"workspace_intact":true,"profile_preserved":true}
+  s4 [shot] 升级前后对照截图（像素面人审取证：截屏非黑；非判定） params={} expect={}
+== UPGINDEP-001 (L1/engine) APK 与引擎更新独立且 minShellVersionCode 不兼容阻断（FR-UPG-7）
+  s1 [action] 加载 minShellVersionCode 不兼容的 engine-latest.json fixture params={"manifest_path":"fixtures/engine-latest-minshell.json"} expect={}
+  s2 [assert] 校验顺序阻断且不静默降级 params={} expect={"blocked":true,"block_reason":"min_shell_version_code","no_silent_downgrade":true}
+  s3 [assert] APK 更新与引擎更新互不影响（双通道独立） params={} expect={"apk_update_independent":true,"engine_update_independent":true}
+  s4 [shot] 阻断报告截图（证据非判定） params={} expect={}
+== UPGJOURNAL-001 (L1/engine) 更新 journal 白名单字段且敏感数据不落盘（FR-UPG-8）
+  s1 [action] 触发一次更新全流程并落 journal params={"flow":"full_chain"} expect={}
+  s2 [assert] journal 为纯 JSONL 且字段在白名单内（阶段/版本/整数进度/错误码） params={} expect={"journal_pure_jsonl":true,"whitelist_fields_only":true,"fields":["phase","target_version","progress_int","error_code"]}
+  s3 [assert] 认不出的失败记 UNCLASSIFIED，原始报错/URL/请求数据不落盘 params={} expect={"unclassified_on_unknown":true,"sensitive_data_absent":true}
+  s4 [shot] journal 报告截图（证据非判定） params={} expect={}
+== UPGROLL-001 (L1/engine) 探针失败自动回滚旧版可用且失败日志入口在位（FR-UPG-3）
+  s1 [action] 注入探针失败（新版本 engine/<sha16> 就位后探针超时） params={"probe_result":"failed"} expect={}
+  s2 [assert] 自动回滚：current 指回旧 sha16、新目录删除、旧版可用 params={} expect={"rolled_back":true,"current_points_old_sha16":true,"new_dir_removed":true,"old_version_usable":true}
+  s3 [assert] 失败日志入口在位（engine-update journal 记失败操作） params={} expect={"failure_log_entry_present":true}
+  s4 [shot] 回滚状态机报告截图（证据非判定） params={} expect={}
+== UPGSIGN-001 (L1/engine) 清单 sha256/Ed25519 不符拒装且不切 current（FR-UPG-2）
+  s1 [action] 加载 sha256 不符的 engine-latest.json fixture params={"manifest_path":"fixtures/engine-latest-badsha.json","check":"sha256"} expect={}
+  s2 [assert] sha256 不符拒装：rejected 且 current 未切换、坏文件删除 params={} expect={"rejected":true,"reject_reason":"sha256_mismatch","current_unchanged":true,"bad_files_removed":true}
+  s3 [action] 加载 Ed25519 签名不符的 engine-latest.json fixture params={"manifest_path":"fixtures/engine-latest-badsig.json","check":"ed25519"} expect={}
+  s4 [assert] 签名不符拒装：rejected 且 current 未切换 params={} expect={"rejected":true,"reject_reason":"signature_invalid","current_unchanged":true}
+  s5 [shot] 验签拒装报告截图（证据非判定） params={} expect={}

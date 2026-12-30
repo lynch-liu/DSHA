@@ -4,6 +4,8 @@
 #   EngineUi.kt（状态机/通道切换/双确认）、t6 截图 m6-checkupdate.png / m6-mgmt.png 口径。
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
 # D-QA-7：纯编写，不碰设备；执行等用户放行（回滚实弹触发未验=U-3，本用例只验入口在位）。
+# R6 实测偏差（QA-T21 修订，报队长入 M3）：DeepLink.kt 只按 host 解析——引擎管理页
+#   走 host=engine（MainActivity 内 enginePage，EXTRA_SHOW_ENGINE_PAGE 口径），page 参数不生效（已删除）。
 id: DIAGMGMT-001
 title: 引擎管理页状态卡/检查更新/高级区入口在位（FR-DIAG-3）
 layer: L4
@@ -22,9 +24,9 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 打开原生引擎管理页
+    name: 深链唤起引擎管理页（host=engine）
     params:
-      page: engine_mgmt
+      deep_link: 'dshdroid://engine'
       timeout_ms: 30000
 
   - id: s2
@@ -32,6 +34,7 @@ steps:
     name: 状态卡+检查更新入口+高级区（回滚上一版）入口在位
     expect:
       activity: com.dsh.shell/.MainActivity
+      engine_management_page_visible: true
       status_card_present: true
       check_update_entry_present: true
       advanced_area_present: true

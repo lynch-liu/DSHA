@@ -3,6 +3,8 @@
 #   ShizukuInstaller.kt:20（assets/shizuku/shizuku.apk，hash+签名校验）。
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
 # D-QA-7：纯编写，不碰设备；安装动作执行等用户放行。
+# R6 实测偏差（QA-T21 修订）：DeepLink.kt 只按 host 解析——Shizuku 区为设置页内区，
+#   page 参数不生效（已删除）。
 id: SHKINSTALL-001
 title: Shizuku APK 一键装/升且构建期哈希+签名校验（FR-SHK-1）
 layer: L4
@@ -21,10 +23,9 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 打开设置页 Shizuku 区安装入口
+    name: 打开设置页 Shizuku 区安装入口（host=settings）
     params:
       deep_link: 'dshdroid://settings'
-      page: shizuku
       timeout_ms: 30000
 
   - id: s2

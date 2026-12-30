@@ -10,6 +10,9 @@ layer: L1
 surface: engine
 fr:
   - FR-UPG-7
+device:
+  - emulator
+  - real
 status: active
 owner: spec-writer
 tags:

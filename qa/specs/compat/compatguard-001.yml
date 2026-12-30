@@ -9,6 +9,11 @@ layer: L1
 surface: engine
 fr:
   - FR-COMPAT-3
+# D-QA-12 口径修正（spec 侧）：词面为 WebView 请求面（host-engine 不可跑，QA-T14 基线红实证）
+# ——device 补为 emulator/real；矩阵侧 host-engine 待队长按 R9 同步（R9 不动矩阵）。
+device:
+  - emulator
+  - real
 status: active
 owner: spec-writer
 tags:

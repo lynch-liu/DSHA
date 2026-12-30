@@ -4,6 +4,11 @@
 #   ShellAccess.kt:143（开机启动提示）。
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
 # D-QA-7：纯编写，不碰设备；执行等用户放行。
+# R6 实测偏差（QA-T21 修订）：DeepLink.kt 只按 host 解析——Shizuku 区为设置页内区，
+#   page 参数不生效（已删除）。
+# 未就绪分支设备口径（t20 真机实证）：模拟器 adb 通道恒就绪、未就绪态不可复现；
+#   未就绪分支断言 **real-only**（需用户环境停 Shizuku server）；就绪分支（卡片消失自动继续）
+#   真机已得证（reports/t20-shk-card-real/）。
 id: SHK-CARD-001
 title: Shizuku 未就绪卡片在位且双通道探针口径成立（FR-SHK-4）
 layer: L4
@@ -22,15 +27,14 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 打开设置页 Shizuku 区（未就绪态观察卡片）
+    name: 打开设置页 Shizuku 区（host=settings；未就绪分支 real-only）
     params:
       deep_link: 'dshdroid://settings'
-      page: shizuku
       timeout_ms: 30000
 
   - id: s2
     type: assert
-    name: 未就绪卡片节点在位（Shizuku 未就绪时；就绪后卡片消失并自动继续）
+    name: 未就绪卡片节点在位（未就绪分支 real-only，模拟器不可复现；就绪后卡片消失并自动继续）
     expect:
       activity: com.dsh.shell/.SettingsActivity
       shizuku_not_ready_card_present: true

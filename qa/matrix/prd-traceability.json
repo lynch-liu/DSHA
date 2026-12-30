@@ -444,10 +444,10 @@
     },
     "COMPATGUARD-001": {
       "fr": ["FR-COMPAT-3"],
-      "title": "防穿越不接管（FR-COMPAT-3，L1/engine 零设备）",
+      "title": "防穿越不接管（FR-COMPAT-3，WebView 请求面）",
       "layer": "L1",
       "surface": "engine",
-      "device": ["host-engine"],
+      "device": ["emulator", "real"],
       "status": "active",
       "last_run": null,
       "evidence": null

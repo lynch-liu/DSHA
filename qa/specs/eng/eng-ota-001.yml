@@ -9,6 +9,9 @@ layer: L1
 surface: engine
 fr:
   - FR-ENG-5
+device:
+  - emulator
+  - real
 status: active
 owner: spec-writer
 tags:
@@ -17,19 +20,27 @@ tags:
 
 steps:
   - id: s1
+    type: action
+    name: 解包引擎包 fixture 并定位 profile（解耦口径：引擎目录可替换、profile 不动）
+    params:
+      action: unpack_engine_fixture
+      engine_dir: files/engine-current
+      profile_dir: files/dsh-home/profiles/dsh-mobile
+
+  - id: s2
     type: assert
     name: 引擎 OTA 为纯 JS（原生库只随 APK，无 so 随引擎包）
     expect:
       engine_payload_js_only: true
       native_libs_apk_only: true
 
-  - id: s2
+  - id: s3
     type: assert
     name: 引擎目录替换后 profile dsh-mobile 不被替换（解耦成立）
     expect:
       profile_survives_engine_swap: true
 
-  - id: s3
+  - id: s4
     type: shot
     name: 解耦审计报告截图（证据非判定）
-    path: shots/eng-ota-001-s3.png
+    path: shots/eng-ota-001-s4.png

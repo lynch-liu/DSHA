@@ -11,6 +11,9 @@ layer: L1
 surface: engine
 fr:
   - FR-ENG-6
+device:
+  - emulator
+  - real
 status: active
 owner: spec-writer
 tags:
@@ -20,20 +23,27 @@ tags:
 
 steps:
   - id: s1
+    type: action
+    name: 在 glibc 缺失环境解包装载 node-pty（复现 ERR_DLOPEN_FAILED 前置）
+    params:
+      action: load_node_pty
+      env: glibc_missing
+
+  - id: s2
     type: assert
     name: node-pty 在 glibc 缺失环境复现 ERR_DLOPEN_FAILED（library libutil.so.1 not found）
     expect:
       dlopen_error_reproduced: true
       error_signature: 'ERR_DLOPEN_FAILED: library "libutil.so.1" not found'
 
-  - id: s2
+  - id: s3
     type: assert
     name: 降级/替代路径生效（terminal 禁用注释口径 cordis.patch.yml:44）
     expect:
       fallback_active: true
       terminal_panel_degraded_not_fatal: true
 
-  - id: s3
+  - id: s4
     type: shot
     name: 降级审计报告截图（证据非判定）
-    path: shots/eng-pty-001-s3.png
+    path: shots/eng-pty-001-s4.png

@@ -3,6 +3,9 @@
 #   带修复 Intent）、SettingsActivity.kt:665（ic_dsh_doctor iconRow）、strings.xml:264（dsh_doctor_title）。
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
 # D-QA-7：纯编写，不碰设备；执行等用户放行。
+# R6 实测偏差（QA-T21 修订，报队长入 M3）：DeepLink.kt 只按 host 解析——
+#   实测冷启/热发 dshdroid://settings 均落顶层设置页，page 参数不生效（已删除）。
+#   诊断区为设置页内区（ic_dsh_doctor 在设置页内），不用深链 page 直达。
 id: DIAGDOCTOR-001
 title: 设置页⑥诊断区一键体检入口与标题在位（FR-DIAG-2）
 layer: L4
@@ -21,10 +24,9 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 深链唤起原生设置页并落诊断区
+    name: 深链唤起原生设置页（host=settings，诊断区为页内区）
     params:
       deep_link: 'dshdroid://settings'
-      page: diagnostics
       timeout_ms: 30000
 
   - id: s2

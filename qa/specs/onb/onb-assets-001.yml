@@ -11,6 +11,9 @@ layer: L1
 surface: engine
 fr:
   - FR-ONB-2
+device:
+  - emulator
+  - real
 status: active
 owner: spec-writer
 tags:

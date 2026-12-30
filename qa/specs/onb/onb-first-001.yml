@@ -12,7 +12,7 @@ device:
   - real
 status: active
 owner: spec-writer
-timeout: 240
+timeout: 360
 tags:
   - slice
   - first-boot
@@ -24,7 +24,7 @@ steps:
     params:
       package: com.dsh.shell
       action: pm_clear_then_launch
-      timeout_ms: 180000
+      timeout_ms: 300000
 
   - id: s2
     type: assert

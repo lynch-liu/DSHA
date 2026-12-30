@@ -10,6 +10,9 @@ layer: L1
 surface: engine
 fr:
   - FR-ENG-1
+device:
+  - emulator
+  - real
 status: active
 owner: spec-writer
 tags:
@@ -18,19 +21,26 @@ tags:
 
 steps:
   - id: s1
+    type: action
+    name: 解包 APK 资产并定位 libnode 双 ABI 与 profile 目录
+    params:
+      action: unpack_apk_assets
+      asset_root: files/dsh-home
+
+  - id: s2
     type: assert
     name: libnode.so 双 ABI（arm64-v8a / armeabi-v7a）在 APK 资产在位
     expect:
       libnode_abis: 2
 
-  - id: s2
+  - id: s3
     type: assert
     name: 引擎闭包 bundle 组合层完整（build.ps1 读 files/dsh-home/profiles/dsh-mobile）
     expect:
       profile_dir: files/dsh-home/profiles/dsh-mobile
       closure_complete: true
 
-  - id: s3
+  - id: s4
     type: shot
     name: 资产清单审计报告截图（证据非判定）
-    path: shots/eng-runtime-001-s3.png
+    path: shots/eng-runtime-001-s4.png

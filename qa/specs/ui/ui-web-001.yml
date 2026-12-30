@@ -23,7 +23,7 @@ steps:
     name: 冷启动 MainActivity（全屏 WebView 壳）
     params:
       package: com.dsh.shell
-      activity: MainActivity
+      activity: com.dsh.shell/.MainActivity
       timeout_ms: 120000
 
   - id: s2

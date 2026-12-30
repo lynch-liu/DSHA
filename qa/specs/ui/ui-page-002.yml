@@ -5,6 +5,8 @@
 #   （运行时计数/跳系统页/onResume 重算/一键体检）。
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
 # D-QA-7：纯编写，不碰设备；执行等用户放行。
+# R6 实测偏差（QA-T21 修订）：DeepLink.kt 只按 host 解析——权限页走 host=permissions
+#   （PermissionActivity），page 参数不生效（已删除，deep_link 改按 host 锚定）。
 id: UI-PAGE-002
 title: 权限页运行时计数/跳系统授权页/onResume 重算/一键体检（FR-UI-2）
 layer: L4
@@ -23,17 +25,16 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 打开设置页①权限区
+    name: 深链唤起权限页（host=permissions）
     params:
-      deep_link: 'dshdroid://settings'
-      page: permission_zone
+      deep_link: 'dshdroid://permissions'
       timeout_ms: 30000
 
   - id: s2
     type: assert
     name: 运行时授权计数在位（与 15 项目录联动）
     expect:
-      activity: com.dsh.shell/.MainActivity
+      activity: com.dsh.shell/.PermissionActivity
       runtime_grant_counter_present: true
 
   - id: s3

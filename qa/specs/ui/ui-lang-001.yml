@@ -11,6 +11,9 @@ layer: L1
 surface: engine
 fr:
   - FR-UI-5
+device:
+  - emulator
+  - real
 status: active
 owner: spec-writer
 tags:
@@ -20,6 +23,16 @@ tags:
 
 steps:
   - id: s1
+    type: action
+    name: 解包三语字符串表（values/values-zh/values-ru）
+    params:
+      action: load_string_tables
+      locales:
+        - en
+        - zh
+        - ru
+
+  - id: s2
     type: assert
     name: values/values-zh/values-ru 三 locale 键数对齐且＝383
     expect:
@@ -27,14 +40,14 @@ steps:
       key_count_each: 383
       locales_aligned: true
 
-  - id: s2
+  - id: s3
     type: assert
     name: zh 非空回落（zh 键为真实译文非 en 拷贝）；ru 零 CJK
     expect:
       zh_not_fallback_to_en: true
       ru_zero_cjk: true
 
-  - id: s3
+  - id: s4
     type: shot
     name: 字符串表审计报告截图（证据非判定）
-    path: shots/ui-lang-001-s3.png
+    path: shots/ui-lang-001-s4.png

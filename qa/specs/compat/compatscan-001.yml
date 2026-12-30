@@ -4,6 +4,8 @@
 #   裸根相对引用 8 条；sec5-compat-list.txt、mgmt-05-compat-list.png）。
 # R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
 # D-QA-7：纯编写，不碰设备；执行等用户放行。
+# R6 实测偏差（QA-T21 修订，报队长入 M3）：DeepLink.kt 只按 host 解析——⑤兼容清单区
+#   走 host=engine 的引擎管理页内区，page 参数不生效（已删除）。
 id: COMPATSCAN-001
 title: 兼容扫描清单入管理页⑤且 onResume 重扫（FR-COMPAT-2）
 layer: L4
@@ -22,9 +24,9 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 打开引擎管理页⑤兼容清单区
+    name: 深链唤起引擎管理页⑤兼容清单区（host=engine）
     params:
-      page: engine_mgmt
+      deep_link: 'dshdroid://engine'
       area: compat_list
       timeout_ms: 30000
 
@@ -33,6 +35,7 @@ steps:
     name: ⑤清单列缺 ./assets/* export 与裸根相对引用（dsh-claude-style 口径）
     expect:
       activity: com.dsh.shell/.MainActivity
+      engine_management_page_visible: true
       missing_assets_export_listed: true
       bare_root_refs_count: 8
 

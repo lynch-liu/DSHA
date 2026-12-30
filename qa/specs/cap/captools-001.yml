@@ -12,6 +12,9 @@ layer: L2
 surface: bridge
 fr:
   - FR-CAP-2
+device:
+  - emulator
+  - real
 status: active
 owner: spec-writer
 tags:
