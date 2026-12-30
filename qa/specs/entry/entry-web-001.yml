@@ -1,0 +1,70 @@
+# entry-web-001.yml — 闭环切片：FR-ENTRY-1 深链 Web 落点（session / web settings / 未知 host 拦截）
+# 口径来源：PRD §5.5 FR-ENTRY-1（web/session/<id>、web/settings）、DeepLink.kt:11-15,68-76
+#   （session → WebView ?dsh=session/<id>；page/<name> 打开页面；未知 host 解析失败按无深链处理）、
+#   MainActivity.kt:602-614（shouldOverrideUrlLoading 拦 dshdroid://，未知 scheme 不外泄）、§6（像素面）。
+# 注：PRD 口径「web/session/<id>」「web/settings」对应壳协议 dshdroid://session/<id> 与 dshdroid://page/settings。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+id: ENTRY-WEB-001
+title: 深链 Web 落点：会话页/设置页路由与未知 host 拦截（FR-ENTRY-1）
+layer: L3
+surface: webview
+fr:
+  - FR-ENTRY-1
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - slice
+  - deep-link
+
+steps:
+  - id: s1
+    type: action
+    name: 深链唤起会话页（PRD web/session/<id> 口径）
+    params:
+      deep_link: 'dshdroid://session/slice-001'
+      timeout_ms: 30000
+
+  - id: s2
+    type: assert
+    name: 会话深链路由到 WebView 且路由片段正确（?dsh=session/<id>）
+    expect:
+      activity: com.dsh.shell/.MainActivity
+      webview_loaded: true
+      webview_url_contains: 'dsh=session/slice-001'
+
+  - id: s3
+    type: action
+    name: 深链打开 Web 设置页（PRD web/settings 口径，android-settings 注入区块 FR-UI-4）
+    params:
+      deep_link: 'dshdroid://page/settings'
+      timeout_ms: 30000
+
+  - id: s4
+    type: assert
+    name: Web 设置页加载且 Android 设备区块在位（order=90 只读状态行 + 跳原生设置按钮）
+    expect:
+      webview_loaded: true
+      settings_android_section_present: true
+
+  - id: s5
+    type: action
+    name: 未知 host 深链（解析失败按无深链处理）
+    params:
+      deep_link: 'dshdroid://bogus/x'
+      timeout_ms: 15000
+
+  - id: s6
+    type: assert
+    name: 未知 host 不外泄不崩溃（壳层拦截，MainActivity 仍在前台）
+    expect:
+      activity: com.dsh.shell/.MainActivity
+      unknown_host_blocked: true
+      app_process_alive: true
+
+  - id: s7
+    type: shot
+    name: Web 设置页截图（像素面人审取证：截屏非黑 + WebView 非零高度由 s4 口径覆盖；非判定）
+    path: shots/entry-web-001-s7.png

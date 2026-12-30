@@ -41,9 +41,10 @@
 
 | 任务 | 负责人 | 写域（互斥） | 依赖 | 验收标准 | 状态 |
 |---|---|---|---|---|---|
-| QA-T4 闭环切片 spec 编写 | spec-writer | `repo/qa/specs/onb/`、`ui/`、`entry/`、`eng/`（5 FR 真实用例，替换 example 占位） | QA-T1（schema 冻结） | ① 5 个 FR 各 ≥1 条用例，id 对齐矩阵待补条目；② 用例走 schema 校验（audit-matrix --spec）；③ 断言全部结构化可机器检（R3），沿用 §6 口径（像素面/RPC 鉴权/端口轮换） | 待分配 |
+| QA-T4 ✅ 闭环切片 spec 编写 | spec-writer | `repo/qa/specs/onb/`、`ui/`、`entry/`、`eng/`（5 FR 真实用例，替换 example 占位） | QA-T1（schema 冻结） | ① 5 个 FR 各 ≥1 条用例，id 对齐矩阵待补条目；② 用例走 schema 校验（audit-matrix --spec）；③ 断言全部结构化可机器检（R3），沿用 §6 口径（像素面/RPC 鉴权/端口轮换） | **已签收**（队长实跑 6/6 schema 通过；onb-first-001 抽查达标：结构化断言+端口 token 从当次 entryUrl 取+R7 标注；交接笔记含 id↔FR 映射与包名证据 com.dsh.shell） |
 | QA-T5 emulator 驱动（L3/L4） | framework-engineer | `repo/qa/engine/src/drivers/emulator.mjs` + registry 注册 | QA-T2（引擎骨架）、QA-T4（spec 就位后联调） | ① adb 连接 emulator-5556（API35）；② L3 仪器用例（权限目录/深链解析）跑通；③ L4 WebView CDP 驱动：深链→设置页→截图非黑+WebView 非零高度（§6 像素面）；④ 产物落 reports/ | 待分配 |
 | QA-T6 真机驱动（L5） | framework-engineer | `repo/qa/engine/src/drivers/real.mjs` + registry 注册 | QA-T5（复用 emulator 驱动基座） | ① OnePlus 7T Pro adb 连接；② 真机跑闭环切片用例集；③ 首启方案（pm clear 范围）**队长先向用户确认**（R7）；④ 产物落 reports/，矩阵 last_run 更新 | 待分配（真机首启需用户确认 R7） |
+| QA-T4b FR-ONB-2 资产用例补写 | spec-writer | `repo/qa/specs/onb/onb-assets-001.yml`（新增文件） | QA-T4（同组延续） | ① FR-ONB-2（内嵌 Node 运行时 + dsh 引擎，壳更新自带新出厂包）≥1 条用例：APK 内嵌 engine.zip + libnode.so 双 ABI 资产在位（L1/engine 主机侧解包校验）；② audit-matrix --spec 通过；③ 交接笔记列 id↔FR 映射供队长登记矩阵 | 待分配 |
 
 ## §3 进度记录（按阶段）
 
@@ -59,6 +60,7 @@
 - **D-QA-1**（2026-12-30，用户批准）：六阶段计划获批；范围=闭环切片优先、真机 OnePlus 7T Pro、LLM 全 mock、GitHub Actions self-hosted runner 挂本机真机（USB adb，无线 adb 备选）。
 - **D-QA-2**（2026-12-30，用户要求）：建专用管理看板 `repo/qa/KANBAN.md`，所有代理开工必读；规章 R1–R12。
 - **D-QA-3**（2026-12-30，用户要求）：测试体系维护迭代标准工作指南 `repo/qa/MAINTENANCE.md`（M1–M7 场景路由 + 用例生命周期 + 职责矩阵 + 评审节奏 + 版本管理），阶段 5 落仓并经一次真实 M1 场景演练验证。
+- **D-QA-4**（2026-12-30，队长）：QA-T4 签收口径——① 矩阵登记待 QA-T4b（FR-ONB-2 资产用例）完成后一次性登记，登记后 audit-matrix 转绿（orphan_fr=0）；② EX-SET-001 矩阵条目删除（真实用例 UI-SET-001 替代），example 文件保留作 schema 冒烟样例；已知瑕疵：example-001.yml 的 `com.dsh.app` 包名与真机 `com.dsh.shell` 不符（schema 样例不落设备，不阻塞，标记备查）；③ engine/diagnostics 深链落点按「MainActivity 前台+页面可见」断言，实测不同按 R6 如实 FAIL（可能为真实发现）。
 
 ## §5 变更流程
 

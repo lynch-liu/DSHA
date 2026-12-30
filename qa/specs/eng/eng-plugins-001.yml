@@ -1,0 +1,72 @@
+# eng-plugins-001.yml — 闭环切片：FR-ENG-2 预装 9 插件落种子且运行时保留用户状态
+# 口径来源：PRD §5.2 FR-ENG-2（9 插件清单 + preinstalled-plugins.json 快照）、t65-connection-diag.md:105
+#   （run-as com.dsh.shall 口径：files/engine-*/files/dsh-home/profiles/dsh-mobile/cordis.patch.yml）、
+#   §6（RPC 鉴权：GET /?token= → Set-Cookie → 带 Cookie POST /api；端口从当次 logcat entryUrl 取）。
+# 插件目录键 ↔ node_modules 目录名映射：plugin_dsh_agent_teams_present ↔ @nanmicoder/dsh-agent-teams，
+#   plugin_dsh_session_archive_delete_present ↔ @device1999/dsh-session-archive-delete（scope 前缀由驱动展开）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+id: ENG-PLUG-001
+title: 预装 9 插件在位且用户状态保留（FR-ENG-2）
+layer: L3
+surface: device
+fr:
+  - FR-ENG-2
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - slice
+  - engine
+
+steps:
+  - id: s1
+    type: action
+    name: 等待引擎 listening（端口从当次 logcat entryUrl 取，§6 轮换口径）
+    params:
+      wait_for: engine_listening
+      timeout_ms: 120000
+
+  - id: s2
+    type: assert
+    name: 9 个预装插件目录在位（PRD FR-ENG-2 清单口径）
+    expect:
+      plugin_count: 9
+      plugin_dshmarket_present: true
+      plugin_dsh_skin_market_present: true
+      plugin_dsh_agent_teams_present: true
+      plugin_dsh_claude_style_present: true
+      plugin_dsh_session_archive_delete_present: true
+      plugin_dsh_better_sidebar_present: true
+      plugin_billion_context_present: true
+      plugin_dsh_help_me_to_ask_present: true
+      plugin_dsh_subagent_models_present: true
+
+  - id: s3
+    type: assert
+    name: 用户状态保留（profile cordis.patch.yml 在位，t65 口径）
+    expect:
+      profile_cordis_patch_present: true
+      user_state_preserved: true
+
+  - id: s4
+    type: action
+    name: RPC 鉴权流（§6：GET /?token= → Set-Cookie → 带 Cookie POST /api）
+    params:
+      flow: token_cookie_post_api
+      token_source: entry_url_query
+      method: POST
+      api: plugins
+
+  - id: s5
+    type: assert
+    name: RPC 鉴权通过（cookie 落地且 POST /api 200）
+    expect:
+      cookie_set: true
+      rpc_status: 200
+
+  - id: s6
+    type: shot
+    name: 引擎管理页截图（插件在位取证；非判定）
+    path: shots/eng-plugins-001-s6.png

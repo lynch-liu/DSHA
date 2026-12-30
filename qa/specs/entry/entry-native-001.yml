@@ -1,0 +1,80 @@
+# entry-native-001.yml — 闭环切片：FR-ENTRY-1 深链唤起原生落点（permissions / settings / engine / diagnostics）
+# 口径来源：PRD §4.5 + §5.5 FR-ENTRY-1、FR-PERM-4（dshdroid://permissions → PermissionActivity）、
+#   MainActivity.kt:220（settings → SettingsActivity）、SettingsActivity.kt:38（EXTRA_SHOW_ENGINE_PAGE /
+#   EXTRA_SHOW_DOCTOR 跨页入口）、§6（tap 坐标先扫像素取 bbox）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+id: ENTRY-NATIVE-001
+title: 深链唤起原生落点（permissions/settings/engine/diagnostics，FR-ENTRY-1）
+layer: L3
+surface: native
+fr:
+  - FR-ENTRY-1
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - slice
+  - deep-link
+
+steps:
+  - id: s1
+    type: action
+    name: 深链唤起权限页
+    params:
+      deep_link: 'dshdroid://permissions'
+      timeout_ms: 30000
+
+  - id: s2
+    type: assert
+    name: PermissionActivity 前台（FR-PERM-4 口径）
+    expect:
+      activity: com.dsh.shell/.PermissionActivity
+
+  - id: s3
+    type: action
+    name: 深链唤起原生设置页
+    params:
+      deep_link: 'dshdroid://settings'
+      timeout_ms: 30000
+
+  - id: s4
+    type: assert
+    name: SettingsActivity 前台且七区在位（FR-UI-3 同口径）
+    expect:
+      activity: com.dsh.shell/.SettingsActivity
+      sections: 7
+
+  - id: s5
+    type: action
+    name: 深链唤起引擎管理页
+    params:
+      deep_link: 'dshdroid://engine'
+      timeout_ms: 30000
+
+  - id: s6
+    type: assert
+    name: 引擎管理页可见（MainActivity 内 enginePage，EXTRA_SHOW_ENGINE_PAGE 口径）
+    expect:
+      activity: com.dsh.shell/.MainActivity
+      engine_management_page_visible: true
+
+  - id: s7
+    type: action
+    name: 深链唤起诊断页
+    params:
+      deep_link: 'dshdroid://diagnostics'
+      timeout_ms: 30000
+
+  - id: s8
+    type: assert
+    name: 诊断页可见（ReliabilityDoctor，EXTRA_SHOW_DOCTOR 口径）
+    expect:
+      activity: com.dsh.shell/.MainActivity
+      reliability_doctor_page_visible: true
+
+  - id: s9
+    type: shot
+    name: 设置页截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/entry-native-001-s9.png

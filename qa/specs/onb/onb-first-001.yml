@@ -1,0 +1,55 @@
+# onb-first-001.yml — 闭环切片：FR-ONB-1 首启从内嵌 engine.zip 校验解压并启动 listening
+# 口径来源：PRD §4.2 引擎启动链（zip 条目 sha256 前 16 位落 files/engine-<sha16>/）、
+#   RUNBOOK-engine-release.md（探针 ENGINE_LISTEN + httpReady /?token= → 401）、§6（端口/token 从当次 logcat entryUrl 取）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+id: ONB-FIRST-001
+title: 首启校验解压内嵌引擎并启动 listening（FR-ONB-1）
+layer: L5
+surface: device
+fr:
+  - FR-ONB-1
+device:
+  - real
+status: active
+owner: spec-writer
+timeout: 240
+tags:
+  - slice
+  - first-boot
+
+steps:
+  - id: s1
+    type: action
+    name: 冷首启（pm clear 后启动 MainActivity；R7：真机首启方案需队长向用户确认）
+    params:
+      package: com.dsh.shell
+      action: pm_clear_then_launch
+      timeout_ms: 180000
+
+  - id: s2
+    type: assert
+    name: engine.zip 校验解压落 files/engine-<sha16>/（sha16 = zip sha256 前 16 位）
+    expect:
+      engine_dir_count: 1
+      engine_dir_name_regex: '^engine-[0-9a-f]{16}$'
+      engine_dir_sha_matches_assets: true
+
+  - id: s3
+    type: assert
+    name: 引擎 listening 且入口回传（端口/token 从当次 logcat entryUrl 取，§6 轮换口径）
+    expect:
+      logcat_contains: 'dsh web listening'
+      entry_url_present: true
+      entry_url_port_nonzero: true
+      entry_url_token_present: true
+
+  - id: s4
+    type: assert
+    name: 引擎 HTTP 面就绪（未鉴权探活 401 属 listening 证据，RUNBOOK 口径）
+    expect:
+      http_status: 401
+
+  - id: s5
+    type: shot
+    name: 首启后应用前台截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/onb-first-001-s5.png
