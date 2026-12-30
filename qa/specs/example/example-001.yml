@@ -1,0 +1,45 @@
+# example-001.yml — schema 校验样例（QA-T1）
+# id 与矩阵 specs.EX-SET-001 对齐（FR-UI-3：设置页七区可达且逐项可操作）
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 只是取证。
+id: EX-SET-001
+title: 示例：设置页可达（schema 校验样例）
+layer: L4
+surface: webview
+fr:
+  - FR-UI-3
+device:
+  - emulator
+  - real
+status: draft
+owner: test-architect
+tags:
+  - example
+  - schema-smoke
+
+steps:
+  - id: s1
+    type: action
+    name: 深链唤起原生设置页
+    params:
+      deep_link: dshdroid://settings
+      timeout_ms: 15000
+
+  - id: s2
+    type: assert
+    name: 设置页 Activity 前台且七区标题在位
+    expect:
+      activity: com.dsh.app/.SettingsActivity
+      sections: 7
+      section_titles_non_empty: true
+
+  - id: s3
+    type: assert
+    name: WebView 加载完成且 console 无错误（§6 像素面验收：非零高度）
+    expect:
+      webview_height_px_min: 100
+      console_errors: 0
+
+  - id: s4
+    type: shot
+    name: 设置页整页截图（人审取证，非判定）
+    path: shots/example-001-s4.png

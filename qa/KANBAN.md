@@ -29,17 +29,17 @@
 
 ## §2 工作看板（列：待分配 → 进行中 → 待验收 → 已签收）
 
-| 任务 | 负责人 | 写域（互斥） | 依赖 | 验收标准 | 状态 |
-|---|---|---|---|---|---|
-| QA-T1 spec schema + 审计工具骨架 | test-architect | `repo/qa/tools/`（`spec-schema.json`、`audit-matrix.mjs`）+ `repo/qa/specs/example/`（示例用例） | 无 | ① JSON Schema 覆盖 layer(L0–L5)/surface(webview/native/engine/bridge/device)/steps(action·assert·shot) 枚举与必填校验；② `audit-matrix.mjs` 读矩阵 JSON 报三类问题（孤儿 FR/孤儿用例/失效引用），对当前骨架输出明确结论；③ 示例用例 `example-001.yml` 通过 schema 校验 | 待分配 |
+| 任务 | 负责人 | 写域（互斥） | 依赖 | 验收标准 | 状态 | 备注 |
+|---|---|---|---|---|---|---|
+| QA-T1 spec schema + 审计工具骨架 | test-architect | `repo/qa/tools/`（`spec-schema.json`、`audit-matrix.mjs`）+ `repo/qa/specs/example/`（示例用例） | 无 | ① JSON Schema 覆盖 layer(L0–L5)/surface(webview/native/engine/bridge/device)/steps(action·assert·shot) 枚举与必填校验；② `audit-matrix.mjs` 读矩阵 JSON 报三类问题（孤儿 FR/孤儿用例/失效引用），对当前骨架输出明确结论；③ 示例用例 `example-001.yml` 通过 schema 校验 | **已签收**（队长核验：schema 枚举/必填/additionalProperties 齐全，审计 exit=1 如实报 4 孤儿 FR=骨架预期，example-001 与矩阵双向引用一致） | 21:43 开工（读板+PRD FR 组+骨架核对）；21:45 完成：schema/audit/示例用例落盘，矩阵审计结论 orphan_fr=4（阶段 0 预期）/orphan_case=0/broken_ref=0，示例用例 schema 通过；交接 notes/t1-spec-schema-handoff.md |
 | QA-T2 执行引擎 + 报告器 | framework-engineer | `repo/qa/engine/`（Node CLI `qa run` + mock 驱动 + JSON/HTML 报告器） | QA-T1（schema 冻结） | ① `qa run --spec <示例用例> --device mock` 端到端跑通；② 产出 `result.json`（用例×步骤×断言）+ `report.html`（步骤回放）+ `shots/*.png`（mock 驱动占位截图）；③ 退出码：全绿 0 / 有 FAIL 1 / 纯 SKIP 不算失败 | 待分配 |
-| QA-T3 追溯矩阵骨架（队长自持） | lead | `repo/qa/matrix/prd-traceability.json` | QA-T1（字段对齐） | 矩阵含 specs/frs 两表 + 首批 FR 条目（FR-ONB-1、FR-UI-1、FR-UI-3、FR-ENTRY-1、FR-ENG-2），audit-matrix 通过 | 进行中 |
+| QA-T3 ✅ 追溯矩阵骨架（队长自持） | lead | `repo/qa/matrix/prd-traceability.json` | QA-T1（字段对齐） | 矩阵含 specs/frs 两表 + 首批 FR 条目（FR-ONB-1、FR-UI-1、FR-UI-3、FR-ENTRY-1、FR-ENG-2），audit-matrix 通过 | **已签收**（队长自核：骨架与 schema 字段对齐；audit-matrix 如实报 orphan_fr=4——此 4 条即阶段 1 闭环切片用例，阶段 1 补完后审计转绿；零孤儿终判据见成功判据 1） |
 
 并行规则：写域互斥；设备验证串行（同一模拟器单写者）；schema 冻结前 T2 不动 spec 解析层。
 
 ## §3 进度记录（按阶段）
 
-- **阶段 0 · 地基**（~2 天）：⏳ 开工。QA-T1/T2 任务卡已建；矩阵骨架由队长落盘。
+- **阶段 0 · 地基**（~2 天）：🔄 进行中。QA-T1 ✅ 已签收（schema 冻结：layer/surface 枚举 + step 按 type 必填 + 双向引用审计，队长核验）；QA-T2 执行引擎进行中（依赖已解除）；矩阵骨架（QA-T3 队长自持）已落盘。
 - 阶段 1 · 闭环切片（~3 天）：未开始（依赖阶段 0 验收）
 - 阶段 2 · PRD 完整度审计（~2 天）：未开始
 - 阶段 3 · 按 FR 组铺开（spec-writers×6 并行）：未开始

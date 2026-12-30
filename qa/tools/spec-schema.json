@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://dsh.local/qa/tools/spec-schema.json",
+  "title": "DSHA 测试用例声明式 Schema（qa/specs/*.yml）",
+  "description": "R1：用例是数据 —— 声明式 YAML，无脚本逻辑。layer/surface 为枚举；steps 按 type 必填对应字段。校验器见 tools/audit-matrix.mjs --spec。",
+  "type": "object",
+  "required": ["id", "title", "layer", "surface", "fr", "steps"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]+(-[A-Z]+)*-[0-9]{3,}$",
+      "description": "用例唯一 ID（大写前缀 + 数字），与矩阵 specs 键一致"
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "layer": {
+      "type": "string",
+      "enum": ["L0", "L1", "L2", "L3", "L4", "L5"],
+      "description": "L0 静态(CI ubuntu) / L1 引擎行为(主机 Node) / L2 桥契约(主机 JVM) / L3 壳仪器(模拟器 API35) / L4 UI E2E(CDP+uiautomator) / L5 真机专项(OnePlus 7T Pro)"
+    },
+    "surface": {
+      "type": "string",
+      "enum": ["webview", "native", "engine", "bridge", "device"],
+      "description": "执行面：webview | native | engine | bridge | device"
+    },
+    "fr": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^FR-[A-Z]+(-[A-Z]+)*-[0-9]+$" },
+      "description": "覆盖的 PRD FR 编号（R9：映射唯一事实源在矩阵 JSON）"
+    },
+    "device": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["emulator", "real"] },
+      "description": "可跑设备：emulator(模拟器 API35) / real(OnePlus 7T Pro)；缺省 = 两者皆可"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "active", "quarantined", "deprecated"],
+      "description": "R8：quarantined = flaky 隔离中，不静默删除"
+    },
+    "quarantined": { "type": "boolean" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "owner": { "type": "string", "minLength": 1 },
+    "timeout": { "type": "number", "minimum": 0 },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/step" }
+    }
+  },
+  "definitions": {
+    "step": {
+      "type": "object",
+      "required": ["id", "type", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^s[0-9]+$" },
+        "type": {
+          "type": "string",
+          "enum": ["action", "assert", "shot"],
+          "description": "action=操作 / assert=机器可检断言(R3) / shot=截图取证(R3：证据非判定)"
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "params": {
+          "type": "object",
+          "description": "action 必填：操作参数（目标/坐标/输入等）"
+        },
+        "expect": {
+          "description": "assert 必填：期望结果（字符串或结构化对象）",
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "object" }
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "shot 必填：截图落盘相对路径（reports/<run-id>/shots/ 下）"
+        },
+        "timeout": { "type": "number", "minimum": 0 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "action" } }, "required": ["type"] },
+          "then": { "required": ["params"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "assert" } }, "required": ["type"] },
+          "then": { "required": ["expect"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "shot" } }, "required": ["type"] },
+          "then": { "required": ["path"] }
+        }
+      ]
+    }
+  }
+}
