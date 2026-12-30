@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-30",
+  "specs": {
+    "EX-SET-001": {
+      "fr": ["FR-UI-3"],
+      "title": "示例：设置页可达（schema 校验样例）",
+      "layer": "L4",
+      "surface": "webview",
+      "device": ["emulator", "real"],
+      "status": "draft",
+      "last_run": null,
+      "evidence": null
+    }
+  },
+  "frs": {
+    "FR-ONB-1": { "title": "首启解压引擎并启动 listening", "cases": [], "status": "active", "last_run": null },
+    "FR-UI-1": { "title": "WebView 加载官方 Web UI 并完成 mock 登录", "cases": [], "status": "active", "last_run": null },
+    "FR-UI-3": { "title": "设置页七区可达且逐项可操作", "cases": ["EX-SET-001"], "status": "active", "last_run": null },
+    "FR-ENTRY-1": { "title": "深链唤起", "cases": [], "status": "active", "last_run": null },
+    "FR-ENG-2": { "title": "9 插件预装载", "cases": [], "status": "active", "last_run": null }
+  },
+  "deferrals": []
+}
