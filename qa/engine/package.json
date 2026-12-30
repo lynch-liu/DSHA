@@ -1,0 +1,13 @@
+{
+  "name": "qa-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DSHA 测试体系执行引擎（QA-T2）：qa run —— 声明式用例 + mock 驱动 + JSON/HTML 报告器。零依赖（仅 Node 内置模块）。",
+  "type": "module",
+  "bin": {
+    "qa": "bin/qa.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

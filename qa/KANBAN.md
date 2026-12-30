@@ -32,15 +32,23 @@
 | 任务 | 负责人 | 写域（互斥） | 依赖 | 验收标准 | 状态 | 备注 |
 |---|---|---|---|---|---|---|
 | QA-T1 spec schema + 审计工具骨架 | test-architect | `repo/qa/tools/`（`spec-schema.json`、`audit-matrix.mjs`）+ `repo/qa/specs/example/`（示例用例） | 无 | ① JSON Schema 覆盖 layer(L0–L5)/surface(webview/native/engine/bridge/device)/steps(action·assert·shot) 枚举与必填校验；② `audit-matrix.mjs` 读矩阵 JSON 报三类问题（孤儿 FR/孤儿用例/失效引用），对当前骨架输出明确结论；③ 示例用例 `example-001.yml` 通过 schema 校验 | **已签收**（队长核验：schema 枚举/必填/additionalProperties 齐全，审计 exit=1 如实报 4 孤儿 FR=骨架预期，example-001 与矩阵双向引用一致） | 21:43 开工（读板+PRD FR 组+骨架核对）；21:45 完成：schema/audit/示例用例落盘，矩阵审计结论 orphan_fr=4（阶段 0 预期）/orphan_case=0/broken_ref=0，示例用例 schema 通过；交接 notes/t1-spec-schema-handoff.md |
-| QA-T2 执行引擎 + 报告器 | framework-engineer | `repo/qa/engine/`（Node CLI `qa run` + mock 驱动 + JSON/HTML 报告器） | QA-T1（schema 冻结） | ① `qa run --spec <示例用例> --device mock` 端到端跑通；② 产出 `result.json`（用例×步骤×断言）+ `report.html`（步骤回放）+ `shots/*.png`（mock 驱动占位截图）；③ 退出码：全绿 0 / 有 FAIL 1 / 纯 SKIP 不算失败 | 待分配 |
+| QA-T2 ✅ 执行引擎 + 报告器 | framework-engineer | `repo/qa/engine/`（Node CLI `qa run` + mock 驱动 + JSON/HTML 报告器） | QA-T1（schema 冻结） | ① `qa run --spec <示例用例> --device mock` 端到端跑通；② 产出 `result.json`（用例×步骤×断言）+ `report.html`（步骤回放）+ `shots/*.png`（mock 驱动占位截图）；③ 退出码：全绿 0 / 有 FAIL 1 / 纯 SKIP 不算失败 | **已签收**（队长实跑四条路径：全绿 exit=0（4/4 步、5/5 断言）· `--mock-fail s3` exit=1 · 纯 SKIP exit=0 · 未知设备 exit=2；产物 result.json/report.html/PNG 签名核验在库。注：`--mock-skip` 需重复传参 `--mock-skip s1 --mock-skip s2 …`，README 已载） | 21:45 开工（读板+PRD FR-UI-3+QA-T1 交接冻结口径）；21:50 完成：engine/ 落盘（CLI+mock 驱动+JSON/HTML 报告器+零依赖 PNG 编码器），示例用例端到端全绿 exit 0（产物 reports/20261230-214953-fj1be4/），FAIL exit 1 / 纯 SKIP exit 0 / 结构错误 exit 2 均验证，PNG 320×480 完整性校验通过；交接 notes/t2-engine-handoff.md |
 | QA-T3 ✅ 追溯矩阵骨架（队长自持） | lead | `repo/qa/matrix/prd-traceability.json` | QA-T1（字段对齐） | 矩阵含 specs/frs 两表 + 首批 FR 条目（FR-ONB-1、FR-UI-1、FR-UI-3、FR-ENTRY-1、FR-ENG-2），audit-matrix 通过 | **已签收**（队长自核：骨架与 schema 字段对齐；audit-matrix 如实报 orphan_fr=4——此 4 条即阶段 1 闭环切片用例，阶段 1 补完后审计转绿；零孤儿终判据见成功判据 1） |
 
 并行规则：写域互斥；设备验证串行（同一模拟器单写者）；schema 冻结前 T2 不动 spec 解析层。
 
+**阶段 1 · 闭环切片**（用户批准范围优先：FR-ONB-1/2、FR-UI-1、FR-UI-3、FR-ENTRY-1、FR-ENG-2）
+
+| 任务 | 负责人 | 写域（互斥） | 依赖 | 验收标准 | 状态 |
+|---|---|---|---|---|---|
+| QA-T4 闭环切片 spec 编写 | spec-writer | `repo/qa/specs/onb/`、`ui/`、`entry/`、`eng/`（5 FR 真实用例，替换 example 占位） | QA-T1（schema 冻结） | ① 5 个 FR 各 ≥1 条用例，id 对齐矩阵待补条目；② 用例走 schema 校验（audit-matrix --spec）；③ 断言全部结构化可机器检（R3），沿用 §6 口径（像素面/RPC 鉴权/端口轮换） | 待分配 |
+| QA-T5 emulator 驱动（L3/L4） | framework-engineer | `repo/qa/engine/src/drivers/emulator.mjs` + registry 注册 | QA-T2（引擎骨架）、QA-T4（spec 就位后联调） | ① adb 连接 emulator-5556（API35）；② L3 仪器用例（权限目录/深链解析）跑通；③ L4 WebView CDP 驱动：深链→设置页→截图非黑+WebView 非零高度（§6 像素面）；④ 产物落 reports/ | 待分配 |
+| QA-T6 真机驱动（L5） | framework-engineer | `repo/qa/engine/src/drivers/real.mjs` + registry 注册 | QA-T5（复用 emulator 驱动基座） | ① OnePlus 7T Pro adb 连接；② 真机跑闭环切片用例集；③ 首启方案（pm clear 范围）**队长先向用户确认**（R7）；④ 产物落 reports/，矩阵 last_run 更新 | 待分配（真机首启需用户确认 R7） |
+
 ## §3 进度记录（按阶段）
 
-- **阶段 0 · 地基**（~2 天）：🔄 进行中。QA-T1 ✅ 已签收（schema 冻结：layer/surface 枚举 + step 按 type 必填 + 双向引用审计，队长核验）；QA-T2 执行引擎进行中（依赖已解除）；矩阵骨架（QA-T3 队长自持）已落盘。
-- 阶段 1 · 闭环切片（~3 天）：未开始（依赖阶段 0 验收）
+- **阶段 0 · 地基**（~2 天）：✅ **完成收口**（21:52）。QA-T1 ✅ schema+审计工具（队长核验签收）；QA-T2 ✅ 执行引擎+报告器（队长实跑四条退出码路径+产物核验签收）；QA-T3 ✅ 矩阵骨架（队长自核）。引擎 CLI `qa run` 可用，退出码契约 0/1/2 冻结。
+- 阶段 1 · 闭环切片（~3 天）：🔄 开工（QA-T4 spec 编写 / QA-T5 emulator 驱动 / QA-T6 真机驱动，真机首启 pm clear 待用户确认 R7）
 - 阶段 2 · PRD 完整度审计（~2 天）：未开始
 - 阶段 3 · 按 FR 组铺开（spec-writers×6 并行）：未开始
 - 阶段 4 · 防回归加固（~2 天）：未开始
