@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "run_id": "t5b-mock-regress-final",
+  "generated_at": "2026-12-30T14:25:24.201Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "mock",
+  "exit_code": 0,
+  "verdict": "passed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\example\\example-001.yml",
+      "id": "EX-SET-001",
+      "title": "示例：设置页可达（schema 校验样例）",
+      "layer": "L4",
+      "surface": "webview",
+      "fr": [
+        "FR-UI-3"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "draft",
+      "quarantined": false,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "深链唤起原生设置页",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 15,
+          "assertions": [],
+          "applied": {
+            "deep_link": {
+              "link": "dshdroid://settings",
+              "resolved_activity": "com.dsh.app/.SettingsActivity"
+            }
+          },
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "设置页 Activity 前台且七区标题在位",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "activity",
+              "expect": "com.dsh.app/.SettingsActivity",
+              "actual": "com.dsh.app/.SettingsActivity",
+              "ok": true,
+              "detail": "实际 \"com.dsh.app/.SettingsActivity\""
+            },
+            {
+              "key": "sections",
+              "expect": 7,
+              "actual": 7,
+              "ok": true,
+              "detail": "实际 7"
+            },
+            {
+              "key": "section_titles_non_empty",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "实际 true"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.app/.SettingsActivity",
+            "sections": 7,
+            "section_titles_non_empty": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "WebView 加载完成且 console 无错误（§6 像素面验收：非零高度）",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "webview_height_px_min",
+              "expect": 100,
+              "actual": 812,
+              "ok": true,
+              "detail": "812 >= 100"
+            },
+            {
+              "key": "console_errors",
+              "expect": 0,
+              "actual": 0,
+              "ok": true,
+              "detail": "实际 0"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "webview_height_px_min": 100,
+            "console_errors": 0
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "设置页整页截图（人审取证，非判定）",
+          "status": "passed",
+          "duration_ms": 16,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "shots/example-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t5b-mock-regress-final\\shots\\example-001-s4.png",
+            "bytes": 1398
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 1,
+    "cases_failed": 0,
+    "steps_total": 4,
+    "steps_passed": 4,
+    "steps_failed": 0,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "duration_ms": 18
+  }
+}

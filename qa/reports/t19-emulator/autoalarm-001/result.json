@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "run_id": "t19-emulator",
+  "generated_at": "2026-12-30T15:16:10.333Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\auto\\autoalarm-001.yml",
+      "id": "AUTOALARM-001",
+      "title": "定时触发精确闹钟投递与非精确降级说明（FR-AUTO-2）",
+      "layer": "L4",
+      "surface": "device",
+      "fr": [
+        "FR-AUTO-2"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "建探针规则（Time onceAtEpochMs=now+100s）并武装",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": false,
+          "error": "无法识别的 action 参数：{\"trigger\":\"time\",\"once_at_epoch_ms_offset\":100}",
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "dumpsys alarm 见 RTC_WAKEUP *walarm*:com.dsh.shell.trigger.TIME 窗口内投递",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "alarm_armed",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "alarm_type",
+              "expect": "RTC_WAKEUP",
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "window_delivery",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "alarm_armed": true,
+            "alarm_type": "RTC_WAKEUP",
+            "window_delivery": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "rule_runs 落库且 automation 通知到达；未授精确权限时非精确降级并在 UI 说明",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "rule_runs_written",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "automation_notification",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "inexact_fallback_ui_notice",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "rule_runs_written": true,
+            "automation_notification": true,
+            "inexact_fallback_ui_notice": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "定时触发报告截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 259,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\autoalarm-001\\shots\\autoalarm-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\autoalarm-001\\shots\\autoalarm-001-s4.png",
+            "bytes": 94149
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 4,
+    "steps_passed": 1,
+    "steps_failed": 3,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 262
+  }
+}

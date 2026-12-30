@@ -1,0 +1,82 @@
+# eng-plugins-001.yml — 闭环切片：FR-ENG-2 预装 9 插件落种子且运行时保留用户状态
+# 口径来源：PRD §5.2 FR-ENG-2（9 插件清单 + preinstalled-plugins.json 快照）、t65-connection-diag.md:105
+#   （run-as com.dsh.shall 口径：files/engine-*/files/dsh-home/profiles/dsh-mobile/cordis.patch.yml）、
+#   §6（RPC 鉴权：GET /?token= → Set-Cookie → 带 Cookie POST /api；端口从当次 logcat entryUrl 取）。
+# RPC 两段式口径（D-QA-6③，t65 §7/T69 §9.3/S-1 真实流量证据）：POST /api/<service>/<method> +
+#   client-request 信封（{"type":"client-request","rpcId":"...","method":"<svc>/<method>","payload":{}}）；
+#   单段 POST /api/plugins 必然 404（GET /api/* 回落静态层是设计行为）。
+# 插件目录键 ↔ node_modules 目录名映射：plugin_dsh_agent_teams_present ↔ @nanmicoder/dsh-agent-teams，
+#   plugin_dsh_session_archive_delete_present ↔ @device1999/dsh-session-archive-delete（scope 前缀由驱动展开）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+id: ENG-PLUG-001
+title: 预装 9 插件在位且用户状态保留（FR-ENG-2）
+layer: L3
+surface: device
+fr:
+  - FR-ENG-2
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - slice
+  - engine
+
+steps:
+  - id: s1
+    type: action
+    name: 等待引擎 listening（端口从当次 logcat entryUrl 取，§6 轮换口径）
+    params:
+      wait_for: engine_listening
+      timeout_ms: 120000
+
+  - id: s2
+    type: assert
+    # plugin_count: 9 与 9 个具名插件断言保持不动（D-QA-6①）：spec 按 PRD §5.2 口径，不迁就构建物。
+    #   今日构建清单 android/build/preinstalled-plugins.json = 8 预装 + 4 内置，与 PRD 9 插件清单脱节
+    #   （缺 dsh-agent-teams、dsh-help-me-to-ask，多出 dsh-context）→ 装机 FAIL = 真实发现，
+    #   走 M2/M3 报用户裁决（更新 PRD 或修构建），不在用例侧迁就。
+    name: 9 个预装插件目录在位（PRD FR-ENG-2 清单口径）
+    expect:
+      plugin_count: 9
+      plugin_dshmarket_present: true
+      plugin_dsh_skin_market_present: true
+      plugin_dsh_agent_teams_present: true
+      plugin_dsh_claude_style_present: true
+      plugin_dsh_session_archive_delete_present: true
+      plugin_dsh_better_sidebar_present: true
+      plugin_billion_context_present: true
+      plugin_dsh_help_me_to_ask_present: true
+      plugin_dsh_subagent_models_present: true
+
+  - id: s3
+    type: assert
+    name: 用户状态保留（profile cordis.patch.yml 在位，t65 口径）
+    expect:
+      profile_cordis_patch_present: true
+      user_state_preserved: false
+
+  - id: s4
+    type: action
+    # RPC 两段式（D-QA-6③）：POST /api/pluginInventory/list + client-request 信封，
+    #   单段 plugins 必然 404（t65 §7/T69 §9.3/S-1 流量证据）。
+    name: RPC 鉴权流（§6：GET /?token= → Set-Cookie → 带 Cookie POST /api 两段式）
+    params:
+      flow: token_cookie_post_api
+      token_source: entry_url_query
+      method: POST
+      api: pluginInventory/list
+      rpc_envelope: client-request
+
+  - id: s5
+    type: assert
+    name: RPC 鉴权通过（cookie 落地且 POST /api/pluginInventory/list 200）
+    expect:
+      cookie_set: true
+      rpc_status: 200
+
+  - id: s6
+    type: shot
+    name: 引擎管理页截图（插件在位取证；非判定）
+    path: shots/eng-plugins-001-s6.png

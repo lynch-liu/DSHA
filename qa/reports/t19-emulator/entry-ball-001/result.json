@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "run_id": "t19-emulator",
+  "generated_at": "2026-12-30T15:19:03.868Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\entry\\entry-ball-001.yml",
+      "id": "ENTRY-BALL-001",
+      "title": "悬浮球 52dp 点按/长按拖动/发送当前屏（FR-ENTRY-4）",
+      "layer": "L4",
+      "surface": "device",
+      "fr": [
+        "FR-ENTRY-4"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "唤起悬浮球并观察尺寸",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": false,
+          "error": "无法识别的 action 参数：{\"overlay\":\"floating_ball\"}",
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "悬浮球 52dp 在位且主界面前台自动隐藏",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "ball_size_dp",
+              "expect": 52,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "auto_hide_on_foreground",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "ball_size_dp": 52,
+            "auto_hide_on_foreground": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "action",
+          "name": "点按移除 + 长按拖动 + 发送当前屏",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": false,
+          "error": "无法识别的 action 参数：{\"gestures\":[\"tap_remove\",\"long_press_drag\",\"send_current_screen\"]}",
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "三手势各自生效（t21③ 口径：点按移除、长按拖动 PASS）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "tap_removes",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "long_press_drags",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "send_screen_works",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "tap_removes": true,
+            "long_press_drags": true,
+            "send_screen_works": true
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shot",
+          "name": "悬浮球手势截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 261,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\entry-ball-001\\shots\\entry-ball-001-s5.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\entry-ball-001\\shots\\entry-ball-001-s5.png",
+            "bytes": 94167
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 5,
+    "steps_passed": 1,
+    "steps_failed": 4,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 263
+  }
+}

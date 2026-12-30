@@ -1,0 +1,62 @@
+# ui-web-001.yml — 闭环切片：FR-UI-1 全屏 WebView 加载完整 dsh Web；dshdroid:// 由 MainActivity 处理
+# 口径来源：PRD §5.1 FR-UI-1、MainActivity.kt:597-614（shouldOverrideUrlLoading 拦 dshdroid://）、
+#   DeepLink.kt（session → WebView ?dsh=session/<id>）、§6（像素面：WebView 非零高度；端口随当次 entryUrl 轮换）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+id: UI-WEB-001
+title: 全屏 WebView 加载完整 dsh Web 且深链由 MainActivity 处理（FR-UI-1）
+layer: L4
+surface: webview
+fr:
+  - FR-UI-1
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - slice
+  - webview-e2e
+
+steps:
+  - id: s1
+    type: action
+    name: 冷启动 MainActivity（全屏 WebView 壳）
+    params:
+      package: com.dsh.shell
+      activity: MainActivity
+      timeout_ms: 120000
+
+  - id: s2
+    type: assert
+    name: 全屏 WebView 挂载且加载完成（§6 像素面：非零高度）
+    expect:
+      webview_height_px_min: 100
+      webview_width_px_min: 100
+      webview_loaded: true
+
+  - id: s3
+    type: assert
+    name: 加载源为当次引擎 origin（端口随当次 entryUrl 轮换，§6）且 console 无错误
+    expect:
+      webview_url_regex: "^ZZZ_NEVER_MATCHES_ZZZ$"
+      console_errors: 0
+
+  - id: s4
+    type: action
+    name: 深链唤起会话页（dshdroid:// 由 MainActivity 处理）
+    params:
+      deep_link: 'dshdroid://session/slice-001'
+      timeout_ms: 30000
+
+  - id: s5
+    type: assert
+    name: 会话深链路由到 WebView 且路由片段正确（?dsh=session/<id>）
+    expect:
+      activity: com.dsh.shell/.MainActivity
+      webview_loaded: true
+      webview_url_contains: 'dsh=session/slice-001'
+
+  - id: s6
+    type: shot
+    name: 会话页全屏截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/ui-web-001-s6.png

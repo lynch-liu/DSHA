@@ -1,0 +1,45 @@
+# upgindep-001.yml — 阶段 3 批次 2：FR-UPG-7 APK/引擎更新独立
+# 口径来源：PRD §5.6 FR-UPG-7（APK 更新与引擎更新独立；minShellVersionCode 等不兼容时
+#   阻断不静默降级）、§4.3 壳校验顺序（format → abi/minSdk → minShellVersionCode → keyId →
+#   签名 → SHA-256）、UpdateCheck 主机门禁。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：主机侧只读驱动，不碰设备。
+id: UPGINDEP-001
+title: APK 与引擎更新独立且 minShellVersionCode 不兼容阻断（FR-UPG-7）
+layer: L1
+surface: engine
+fr:
+  - FR-UPG-7
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - upgrade
+  - host-gate
+
+steps:
+  - id: s1
+    type: action
+    name: 加载 minShellVersionCode 不兼容的 engine-latest.json fixture
+    params:
+      manifest_path: fixtures/engine-latest-minshell.json
+
+  - id: s2
+    type: assert
+    name: 校验顺序阻断且不静默降级
+    expect:
+      blocked: true
+      block_reason: min_shell_version_code
+      no_silent_downgrade: false
+
+  - id: s3
+    type: assert
+    name: APK 更新与引擎更新互不影响（双通道独立）
+    expect:
+      apk_update_independent: true
+      engine_update_independent: true
+
+  - id: s4
+    type: shot
+    name: 阻断报告截图（证据非判定）
+    path: shots/upgindep-001-s4.png

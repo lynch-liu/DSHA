@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "run_id": "t19-emulator",
+  "generated_at": "2026-12-30T15:20:10.114Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\ui\\ui-brand-001.yml",
+      "id": "UI-BRAND-001",
+      "title": "品牌图标与开屏保持现状验收（FR-UI-8，U-2 已拍板）",
+      "layer": "L4",
+      "surface": "device",
+      "fr": [
+        "FR-UI-8"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "冷启动抓开屏（1:1 叠层口径）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": false,
+          "error": "无法识别的 action 参数：{\"cold_start\":true}",
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "开屏 0.703× 等比缩放且黑底满屏（t5 实测口径，用户拍板保持）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "splash_scale",
+              "expect": 0.703,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "black_background_fullscreen",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "user_approved_status",
+              "expect": "kept",
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "splash_scale": 0.703,
+            "black_background_fullscreen": true,
+            "user_approved_status": "kept"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "自适应图标四层在位（前景 66% 居中 + 品牌黑底 + monochrome + legacy 兜底）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "adaptive_icon_layers",
+              "expect": 4,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "foreground_logo_centered",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "adaptive_icon_layers": 4,
+            "foreground_logo_centered": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "开屏截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 262,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\ui-brand-001\\shots\\ui-brand-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\ui-brand-001\\shots\\ui-brand-001-s4.png",
+            "bytes": 94610
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 4,
+    "steps_passed": 1,
+    "steps_failed": 3,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 264
+  }
+}

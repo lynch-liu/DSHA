@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "run_id": "t5b-emulator-rerun",
+  "generated_at": "2026-12-30T14:21:27.439Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\ui\\ui-settings-001.yml",
+      "id": "UI-SET-001",
+      "title": "原生设置页七区可达且标题在位（FR-UI-3）",
+      "layer": "L4",
+      "surface": "native",
+      "fr": [
+        "FR-UI-3"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "深链唤起原生设置页",
+          "status": "failed",
+          "duration_ms": 39,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": false,
+          "error": "am start 失败：Error: Activity not started, unable to resolve Intent { act=android.intent.action.VIEW dat=dshdroid://settings/... flg=0x10000000 pkg=com.dsh.shell }",
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "SettingsActivity 前台且七区标题在位",
+          "status": "failed",
+          "duration_ms": 91,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "activity",
+              "expect": "com.dsh.shell/.SettingsActivity",
+              "actual": "",
+              "ok": false,
+              "detail": "前台 activity 实测 (空)"
+            },
+            {
+              "key": "sections",
+              "expect": 7,
+              "actual": null,
+              "ok": false,
+              "detail": "uiautomator dump 失败：adb.exe: more than one device/emulator"
+            },
+            {
+              "key": "section_titles_non_empty",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "uiautomator dump 失败：adb.exe: more than one device/emulator"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.shell/.SettingsActivity",
+            "sections": 7,
+            "section_titles_non_empty": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "设置页壳层节点可见（uiautomator 只见壳层节点，§6 tap 口径）且权限区条目在位",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "settings_index_visible",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "activity=com.google.android.dialer，标题命中=false"
+            },
+            {
+              "key": "permission_zone_present",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "settings_index_visible": true,
+            "permission_zone_present": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "设置页整页截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 278,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t5b-emulator-rerun\\shots\\ui-settings-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t5b-emulator-rerun\\shots\\ui-settings-001-s4.png",
+            "bytes": 160413
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 4,
+    "steps_passed": 1,
+    "steps_failed": 3,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "duration_ms": 408
+  }
+}

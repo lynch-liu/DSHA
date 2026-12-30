@@ -1,0 +1,5 @@
+# 升级清单门禁报告（UPGSIGN-001 s5 · 证据非判定）
+manifest: C:\LOCAL\DSHA\repo\qa\fixtures\engine-latest-minshell.json
+rejected: true · reject_reason: min_shell_version_code
+current_unchanged: true · bad_files_removed: false
+detail: minShellVersionCode=999 > shell=1（阻断不静默降级）（Kotlin 码见 detail 段）

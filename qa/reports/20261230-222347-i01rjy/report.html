@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DSHA QA 报告 · 20261230-222347-i01rjy</title>
+<style>
+  :root { --bg:#0f1420; --panel:#171e2e; --line:#2a3550; --fg:#e7ecf5; --muted:#93a0b8; --ok:#3ddc84; --bad:#ff6b6b; --skip:#f5c451; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.6 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+  .wrap { max-width:980px; margin:0 auto; padding:24px 20px 60px; }
+  header.report { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+  h1 { margin:0 0 6px; font-size:20px; }
+  .meta { color:var(--muted); font-size:13px; }
+  .badges { margin:10px 0 0; display:flex; gap:8px; flex-wrap:wrap; }
+  .badge { padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid var(--line); }
+  .badge.passed { color:var(--ok); border-color:var(--ok); }
+  .badge.failed { color:var(--bad); border-color:var(--bad); }
+  .badge.skipped { color:var(--skip); border-color:var(--skip); }
+  .stats { display:flex; gap:18px; flex-wrap:wrap; margin:14px 0 0; color:var(--muted); font-size:13px; }
+  .stats b { color:var(--fg); }
+  .case { margin-top:22px; }
+  .case-head { border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:12px; }
+  .case-head h2 { margin:0; font-size:16px; }
+  .case-meta { color:var(--muted); font-size:12.5px; margin-top:4px; }
+  .case-meta code { background:#0b101b; border:1px solid var(--line); border-radius:4px; padding:1px 6px; }
+  .case-stats { margin-top:6px; font-size:13px; }
+  .step { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--line); border-radius:8px; padding:10px 14px; margin-bottom:10px; }
+  .step.passed { border-left-color:var(--ok); }
+  .step.failed { border-left-color:var(--bad); }
+  .step.skipped { border-left-color:var(--skip); }
+  .step-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .step-no { color:var(--muted); min-width:18px; }
+  .step-id { background:#0b101b; border:1px solid var(--line); border-radius:4px; padding:1px 6px; color:#9fc3ff; }
+  .step-type { font-size:11px; padding:1px 8px; border-radius:4px; border:1px solid var(--line); color:var(--muted); text-transform:uppercase; }
+  .step-name { flex:1; min-width:200px; }
+  .step-meta { color:var(--muted); font-size:12px; }
+  .step-body { margin-top:8px; }
+  pre { background:#0b101b; border:1px solid var(--line); border-radius:6px; padding:10px; overflow:auto; font-size:12.5px; }
+  table.asserts { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px; }
+  table.asserts th, table.asserts td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  table.asserts th { background:#0b101b; color:var(--muted); font-weight:600; }
+  table.asserts code { color:#9fc3ff; }
+  .ok-cell { color:var(--ok); }
+  .bad-cell { color:var(--bad); }
+  tr.bad { background:rgba(255,107,107,.07); }
+  .detail { border-radius:6px; padding:8px 10px; font-size:13px; }
+  .detail.skip { background:rgba(245,196,81,.09); color:var(--skip); }
+  .detail.fail { background:rgba(255,107,107,.09); color:var(--bad); margin-top:6px; }
+  .shot { margin-top:8px; }
+  .shot img { max-width:320px; border:1px solid var(--line); border-radius:6px; display:block; }
+  .shot-note { color:var(--muted); font-size:12px; margin-top:6px; }
+  footer { margin-top:28px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="report">
+    <h1>DSHA QA 运行报告 <span class="meta">· 20261230-222347-i01rjy</span></h1>
+    <div class="meta">设备 <b>emulator</b> · 引擎 qa-engine 0.1.0 · Node v24.22.3 · 生成于 2026-12-30T14:23:48.045Z</div>
+    <div class="badges"><span class="badge failed">FAILED</span><span class="badge">退出码 1</span></div>
+    <div class="stats">
+      <span>用例 <b>1</b>（PASS 0 / FAIL 1）</span>
+      <span>步骤 <b>6</b></span>
+      <span class="ok-cell">PASS <b>1</b></span>
+      <span class="bad-cell">FAIL <b>5</b></span>
+      <span class="badge skipped" style="color:var(--skip)">SKIP <b>0</b>（不算失败，R6）</span>
+      <span>截图 <b>1</b></span>
+      <span>用时 <b>245ms</b></span>
+    </div>
+  </header>
+
+  <section class="case">
+    <header class="case-head">
+      <h2>1. APK 内嵌 engine.zip 与 libnode.so 双 ABI 资产在位（FR-ONB-2）</h2>
+      <div class="case-meta">
+        <code>ONB-ASSETS-001</code> · layer <code>L1</code> · surface <code>engine</code>
+        · FR FR-ONB-2 · 设备 <code>任意</code>
+        · 状态 <code>active</code>
+      </div>
+      <div class="case-stats">6 步 · <span class="ok-cell">PASS 1</span> · <span class="bad-cell">FAIL 5</span> · SKIP 0</div>
+    </header>
+    <div class="steps"><div class="step failed"><div class="step-head">
+    <span class="step-no">1</span>
+    <code class="step-id">s1</code>
+    <span class="step-type t-action">action</span>
+    <span class="step-name">解包当次 APK 清单（主机侧 unzip -l，查 assets/engine.zip 与 lib/&lt;abi&gt;/libnode.so）</span>
+    <span class="badge failed">FAIL</span>
+    <span class="step-meta">0ms · 超时 30s</span>
+  </div><div class="step-body"></div></div><div class="step failed"><div class="step-head">
+    <span class="step-no">2</span>
+    <code class="step-id">s2</code>
+    <span class="step-type t-assert">assert</span>
+    <span class="step-name">出厂 engine.zip 在位（assets/engine/engine.zip，尺寸下限 sanity，sha 从当次清单读不硬编码版本）</span>
+    <span class="badge failed">FAIL</span>
+    <span class="step-meta">0ms · 超时 30s</span>
+  </div><div class="step-body"><table class="asserts"><thead><tr><th>断言键</th><th>期望</th><th>实际</th><th>判定</th></tr></thead><tbody><tr class="bad">
+      <td><code>apk_engine_zip_present</code></td>
+      <td>true</td>
+      <td>(无)</td>
+      <td class="bad-cell">✗ 驱动未实现该断言键（键名未收录）</td>
+    </tr><tr class="bad">
+      <td><code>engine_zip_size_min</code></td>
+      <td>1000000</td>
+      <td>(无)</td>
+      <td class="bad-cell">✗ 驱动未实现该断言键（键名未收录）</td>
+    </tr><tr class="bad">
+      <td><code>engine_zip_sha_recorded</code></td>
+      <td>true</td>
+      <td>(无)</td>
+      <td class="bad-cell">✗ 驱动未实现该断言键（键名未收录）</td>
+    </tr></tbody></table></div></div><div class="step failed"><div class="step-head">
+    <span class="step-no">3</span>
+    <code class="step-id">s3</code>
+    <span class="step-type t-assert">assert</span>
+    <span class="step-name">libnode.so 双 ABI 在位（arm64-v8a + x86_64，ELF 机器字长可机检）</span>
+    <span class="badge failed">FAIL</span>
+    <span class="step-meta">0ms · 超时 30s</span>
+  </div><div class="step-body"><table class="asserts"><thead><tr><th>断言键</th><th>期望</th><th>实际</th><th>判定</th></tr></thead><tbody><tr class="bad">
+      <td><code>libnode_abi_count</code></td>
+      <td>2</td>
+      <td>(无)</td>
+      <td class="bad-cell">✗ 驱动未实现该断言键（键名未收录）</td>
+    </tr><tr class="bad">
+      <td><code>libnode_arm64_v8a_present</code></td>
+      <td>true</td>
+      <td>(无)</td>
+      <td class="bad-cell">✗ 驱动未实现该断言键（键名未收录）</td>
+    </tr><tr class="bad">
+      <td><code>libnode_x86_64_present</code></td>
+      <td>true</td>
+      <td>(无)</td>
+      <td class="bad-cell">✗ 驱动未实现该断言键（键名未收录）</td>
+    </tr><tr class="bad">
+      <td><code>libnode_arm64_elf_machine</code></td>
+      <td>aarch64</td>
+      <td>(无)</td>
+      <td class="bad-cell">✗ 驱动未实现该断言键（键名未收录）</td>
+    </tr><tr class="bad">
+      <td><code>libnode_x64_elf_machine</code></td>
+      <td>x86-64</td>
+      <td>(无)</td>
+      <td class="bad-cell">✗ 驱动未实现该断言键（键名未收录）</td>
+    </tr></tbody></table></div></div><div class="step failed"><div class="step-head">
+    <span class="step-no">4</span>
+    <code class="step-id">s4</code>
+    <span class="step-type t-assert">assert</span>
+    <span class="step-name">libc++_shared.so 随原生库通道内嵌（libnode DT_NEEDED 依赖，R4 硬规范）</span>
+    <span class="badge failed">FAIL</span>
+    <span class="step-meta">0ms · 超时 30s</span>
+  </div><div class="step-body"><table class="asserts"><thead><tr><th>断言键</th><th>期望</th><th>实际</th><th>判定</th></tr></thead><tbody><tr class="bad">
+      <td><code>libcxx_shared_arm64_present</code></td>
+      <td>true</td>
+      <td>(无)</td>
+      <td class="bad-cell">✗ 驱动未实现该断言键（键名未收录）</td>
+    </tr><tr class="bad">
+      <td><code>libcxx_shared_x64_present</code></td>
+      <td>true</td>
+      <td>(无)</td>
+      <td class="bad-cell">✗ 驱动未实现该断言键（键名未收录）</td>
+    </tr></tbody></table></div></div><div class="step failed"><div class="step-head">
+    <span class="step-no">5</span>
+    <code class="step-id">s5</code>
+    <span class="step-type t-assert">assert</span>
+    <span class="step-name">壳更新联动（新 APK sha ↔ engine.zip sha 记录联动，取可机检子集：装配清单记录存在且对应）</span>
+    <span class="badge failed">FAIL</span>
+    <span class="step-meta">0ms · 超时 30s</span>
+  </div><div class="step-body"><table class="asserts"><thead><tr><th>断言键</th><th>期望</th><th>实际</th><th>判定</th></tr></thead><tbody><tr class="bad">
+      <td><code>apk_sha_recorded</code></td>
+      <td>true</td>
+      <td>(无)</td>
+      <td class="bad-cell">✗ 驱动未实现该断言键（键名未收录）</td>
+    </tr><tr class="bad">
+      <td><code>engine_zip_sha_in_apk_manifest</code></td>
+      <td>true</td>
+      <td>(无)</td>
+      <td class="bad-cell">✗ 驱动未实现该断言键（键名未收录）</td>
+    </tr><tr class="bad">
+      <td><code>engine_sha_matches_apk_fingerprint</code></td>
+      <td>true</td>
+      <td>(无)</td>
+      <td class="bad-cell">✗ 驱动未实现该断言键（键名未收录）</td>
+    </tr></tbody></table></div></div><div class="step passed"><div class="step-head">
+    <span class="step-no">6</span>
+    <code class="step-id">s6</code>
+    <span class="step-type t-shot">shot</span>
+    <span class="step-name">APK 资产清单取证（unzip -l 输出摘录；非判定）</span>
+    <span class="badge passed">PASS</span>
+    <span class="step-meta">243ms · 超时 30s</span>
+  </div><div class="step-body"><div class="shot">
+      <img src="C:\LOCAL\DSHA\repo\qa\reports\20261230-222347-i01rjy\shots\onb-assets-001-s6.png" alt="步骤 s6 截图（mock 占位）">
+      <div class="shot-note">📷 C:\LOCAL\DSHA\repo\qa\reports\20261230-222347-i01rjy\shots\onb-assets-001-s6.png · 160842 字节 · 截图是人审取证，<b>不是判定依据</b>（R3）</div>
+    </div></div></div></div>
+  </section>
+
+  <footer>
+    判定口径：R3 —— 判定一律走机器可检断言（DOM 状态/API 响应/…），截图供人审，不作为 PASS 依据；
+    R6 —— SKIP/blocked 如实标注，设备忙 = SKIP 不是 FAIL；R8 —— quarantined 用例显示「隔离中」，不静默删除。
+    退出码：0 = 全绿（或纯 SKIP）· 1 = 存在 FAIL · 2 = 用法/结构错误。
+  </footer>
+</div>
+</body>
+</html>

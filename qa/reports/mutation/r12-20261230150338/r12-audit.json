@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "tool": "r12-audit",
+  "run_id": "r12-20261230150338",
+  "generated_at": "2026-12-30T15:03:38.560Z",
+  "real_only_cases": 6,
+  "findings": 0,
+  "substitution": 0,
+  "drift": 45,
+  "audited": [
+    {
+      "id": "ONB-FIRST-001",
+      "layer": "L5",
+      "fr": [
+        "FR-ONB-1"
+      ],
+      "device": [
+        "real"
+      ],
+      "last_run": null,
+      "runs": [
+        {
+          "device": "real",
+          "run_id": "t6-real-autoserial-final",
+          "verdict": "failed",
+          "path": "C:/LOCAL/DSHA/repo/qa/reports/t6-real-autoserial-final/result.json"
+        },
+        {
+          "device": "real",
+          "run_id": "t6-real-smoke",
+          "verdict": "failed",
+          "path": "C:/LOCAL/DSHA/repo/qa/reports/t6-real-smoke/result.json"
+        },
+        {
+          "device": "real",
+          "run_id": "t6-real-smoke2",
+          "verdict": "failed",
+          "path": "C:/LOCAL/DSHA/repo/qa/reports/t6-real-smoke2/result.json"
+        }
+      ]
+    },
+    {
+      "id": "UPGCHECK-001",
+      "layer": "L5",
+      "fr": [
+        "FR-UPG-1"
+      ],
+      "device": [
+        "real"
+      ],
+      "last_run": null,
+      "runs": [],
+      "note": "从未执行（无顶替，但真机验证欠账——R12 关注项）"
+    },
+    {
+      "id": "SHKADB-001",
+      "layer": "L5",
+      "fr": [
+        "FR-SHK-3"
+      ],
+      "device": [
+        "real"
+      ],
+      "last_run": null,
+      "runs": [],
+      "note": "从未执行（无顶替，但真机验证欠账——R12 关注项）"
+    },
+    {
+      "id": "UPGCOMPAT-001",
+      "layer": "L5",
+      "fr": [
+        "FR-UPG-4"
+      ],
+      "device": [
+        "real"
+      ],
+      "last_run": null,
+      "runs": [],
+      "note": "从未执行（无顶替，但真机验证欠账——R12 关注项）"
+    },
+    {
+      "id": "AUTOCHARGE-001",
+      "layer": "L5",
+      "fr": [
+        "FR-AUTO-4"
+      ],
+      "device": [
+        "real"
+      ],
+      "last_run": null,
+      "runs": [],
+      "note": "从未执行（无顶替，但真机验证欠账——R12 关注项）"
+    },
+    {
+      "id": "AUTOAGENT-001",
+      "layer": "L5",
+      "fr": [
+        "FR-AUTO-6"
+      ],
+      "device": [
+        "real"
+      ],
+      "last_run": null,
+      "runs": [],
+      "note": "从未执行（无顶替，但真机验证欠账——R12 关注项）"
+    }
+  ],
+  "substitution_findings": [],
+  "device_drift": [
+    {
+      "id": "ONB-FIRST-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "ONB-ASSETS-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "UI-WEB-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "UI-SET-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "ENTRY-NATIVE-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "ENTRY-WEB-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "ENG-PLUG-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "SHK-GUIDE-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "SHK-CARD-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "UPGSIGN-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "UPGCHECK-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "DIAGDOCTOR-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "DIAGMGMT-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "PERM-ZONE-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "PERMCOPY-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "PERMAUTOSTART-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "PERMDEEP-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "PERMDEV-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "CAPBRIDGE-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "CAPTOOLS-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "CAPCARD-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "CAPBG-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "CAPWORKDIR-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "CAPVIA-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "CAPACCESS-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "SHKINSTALL-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "SHKADB-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "UPGROLL-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "UPGCOMPAT-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "UPGADV-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "UPGCACHE-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "UPGINDEP-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "UPGJOURNAL-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "DIAGLOG-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "AUTOTRIG-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "AUTOALARM-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "AUTONOTIFY-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "AUTOCHARGE-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "AUTOSTEPS-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "AUTOAGENT-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "AUTOMGT-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "AUTONATIVE-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "COMPATALIAS-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "COMPATSCAN-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    },
+    {
+      "id": "COMPATGUARD-001",
+      "kind": "spec_missing",
+      "detail": "矩阵有条目但 specs/ 下未找到对应文件"
+    }
+  ]
+}

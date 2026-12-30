@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "run_id": "t19-emulator",
+  "generated_at": "2026-12-30T15:16:30.943Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\eng\\eng-plug-002.yml",
+      "id": "ENG-PLUG-002",
+      "title": "构建清单 8+4 预装插件装机核对（FR-ENG-2，D-1/D-5 待裁决）",
+      "layer": "L3",
+      "surface": "device",
+      "fr": [
+        "FR-ENG-2"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "首启装载并枚举已装插件（对照 preinstalled-plugins.json）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": false,
+          "error": "无法识别的 action 参数：{\"enumerate_plugins\":true}",
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "构建清单 8 npm + 4 @dsh-android 内置全部装载（dshmarket 1.89.3 口径）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "npm_plugins_loaded",
+              "expect": 8,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "android_builtin_plugins",
+              "expect": 4,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "dshmarket_version",
+              "expect": "1.89.3",
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "npm_plugins_loaded": 8,
+            "android_builtin_plugins": 4,
+            "dshmarket_version": "1.89.3"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "PRD 9 清单中 agent-teams / help-me-to-ask 不在构建清单（装机 FAIL=真实发现，D-1）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "agent_teams_in_manifest",
+              "expect": false,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "help_me_to_ask_in_manifest",
+              "expect": false,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "extra_plugin_dsh_context",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "agent_teams_in_manifest": false,
+            "help_me_to_ask_in_manifest": false,
+            "extra_plugin_dsh_context": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "首次装载落种子且运行时保留用户状态（profile 不随引擎目录替换）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "seed_applied",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "user_state_retained",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "seed_applied": true,
+            "user_state_retained": true
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shot",
+          "name": "装机清单核对截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 254,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\eng-plug-002\\shots\\eng-plug-002-s5.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\eng-plug-002\\shots\\eng-plug-002-s5.png",
+            "bytes": 94149
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 5,
+    "steps_passed": 1,
+    "steps_failed": 4,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 256
+  }
+}

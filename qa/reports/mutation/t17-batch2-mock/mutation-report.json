@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "tool": "mutate-check",
+  "run_id": "t17-batch2-mock",
+  "generated_at": "2026-12-30T15:09:47.035Z",
+  "mode": "run",
+  "device": "mock",
+  "cases": [
+    {
+      "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\eng\\eng-plugins-001.yml",
+      "id": "ENG-PLUG-001",
+      "layer": "L3",
+      "surface": "device",
+      "device": "mock",
+      "mode": "run",
+      "baseline": {
+        "exit_code": 1,
+        "verdict": "failed"
+      },
+      "mutations": [],
+      "sampled": 0,
+      "caught": 0,
+      "survived": 0,
+      "not_mutable": 0,
+      "baseline_red": 14,
+      "deferred": 0
+    },
+    {
+      "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\ui\\ui-web-001.yml",
+      "id": "UI-WEB-001",
+      "layer": "L4",
+      "surface": "webview",
+      "device": "mock",
+      "mode": "run",
+      "baseline": {
+        "exit_code": 1,
+        "verdict": "failed"
+      },
+      "mutations": [
+        {
+          "step": "s3",
+          "key": "console_errors",
+          "original": 0,
+          "mutated": 1,
+          "baseline_actual": 0,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=0 ok=false"
+        }
+      ],
+      "sampled": 1,
+      "caught": 1,
+      "survived": 0,
+      "not_mutable": 0,
+      "baseline_red": 7,
+      "deferred": 0
+    },
+    {
+      "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\cap\\capbridge-001.yml",
+      "id": "CAPBRIDGE-001",
+      "layer": "L2",
+      "surface": "bridge",
+      "device": "mock",
+      "mode": "run",
+      "baseline": {
+        "exit_code": 1,
+        "verdict": "failed"
+      },
+      "mutations": [],
+      "sampled": 0,
+      "caught": 0,
+      "survived": 0,
+      "not_mutable": 0,
+      "baseline_red": 4,
+      "deferred": 0
+    }
+  ]
+}

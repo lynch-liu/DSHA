@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "run_id": "t19-emulator",
+  "generated_at": "2026-12-30T15:20:20.662Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\ui\\ui-set-002.yml",
+      "id": "UI-SET-002",
+      "title": "设置页六组布局实证锚定（FR-UI-3，D-2 待裁决）",
+      "layer": "L4",
+      "surface": "native",
+      "fr": [
+        "FR-UI-3"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "深链唤起原生设置页",
+          "status": "passed",
+          "duration_ms": 4612,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "SettingsActivity 前台且六组标题在位（①权限 ②手机能力 ③Shizuku·ADB ④引擎 ⑤自动化 ⑥诊断）",
+          "status": "failed",
+          "duration_ms": 1,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "activity",
+              "expect": "com.dsh.shell/.SettingsActivity",
+              "actual": "com.dsh.shell/.SettingsActivity",
+              "ok": true,
+              "detail": "前台 activity 实测 com.dsh.shell/.SettingsActivity"
+            },
+            {
+              "key": "sections",
+              "expect": 6,
+              "actual": 7,
+              "ok": false,
+              "detail": "uiautomator 实测 7 行"
+            },
+            {
+              "key": "section_titles_non_empty",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "页面文本节点 9 个"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.shell/.SettingsActivity",
+            "sections": 6,
+            "section_titles_non_empty": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "手机能力区五组开关在位（②，PRD 未描述，G-6 口径）且 LAN 在 Shizuku·ADB 子页、自启在权限页",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "phone_capability_zone_present",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "capability_switches",
+              "expect": 5,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "lan_in_shizuku_subpage",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "boot_autostart_in_permission_page",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "phone_capability_zone_present": true,
+            "capability_switches": 5,
+            "lan_in_shizuku_subpage": true,
+            "boot_autostart_in_permission_page": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "设置页六组整页截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 247,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\ui-set-002\\shots\\ui-set-002-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\ui-set-002\\shots\\ui-set-002-s4.png",
+            "bytes": 94583
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 4,
+    "steps_passed": 2,
+    "steps_failed": 2,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 4862
+  }
+}

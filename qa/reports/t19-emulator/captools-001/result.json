@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "run_id": "t19-emulator",
+  "generated_at": "2026-12-30T15:16:22.852Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\cap\\captools-001.yml",
+      "id": "CAPTOOLS-001",
+      "title": "14 项设备工具经 RPC 逐一可调（FR-CAP-2）",
+      "layer": "L2",
+      "surface": "bridge",
+      "fr": [
+        "FR-CAP-2"
+      ],
+      "device": [],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "能力桥 list 枚举工具清单",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": false,
+          "error": "无法识别的 action 参数：{\"rpc_method\":\"capability_list\"}",
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "工具数 14 且白名单工具逐一 invoke 返回结构化结果",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "tool_count",
+              "expect": 14,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "whitelist_tools_invoke_ok",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "tools",
+              "expect": [
+                "app_list",
+                "app_launch",
+                "contacts_search",
+                "screen_capture",
+                "notification_list"
+              ],
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "tool_count": 14,
+            "whitelist_tools_invoke_ok": true,
+            "tools": [
+              "app_list",
+              "app_launch",
+              "contacts_search",
+              "screen_capture",
+              "notification_list"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "type": "shot",
+          "name": "工具调用报告截图（证据非判定）",
+          "status": "passed",
+          "duration_ms": 232,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\captools-001\\shots\\captools-001-s3.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\captools-001\\shots\\captools-001-s3.png",
+            "bytes": 25420
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 3,
+    "steps_passed": 1,
+    "steps_failed": 2,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 234
+  }
+}

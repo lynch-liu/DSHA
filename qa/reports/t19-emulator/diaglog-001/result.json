@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "run_id": "t19-emulator",
+  "generated_at": "2026-12-30T15:16:29.637Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\diag\\diaglog-001.yml",
+      "id": "DIAGLOG-001",
+      "title": "崩溃取证四路在位（exit-*.txt/tombstone/logcat/engine-stdout.log）（FR-DIAG-1）",
+      "layer": "L3",
+      "surface": "device",
+      "fr": [
+        "FR-DIAG-1"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "触发引擎崩溃（或读取最近一次 ApplicationExitInfo）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": false,
+          "error": "无法识别的 action 参数：{\"trigger\":\"engine_crash\"}",
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "ApplicationExitInfo → exit-*.txt 与 tombstone 取证文件落盘",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "exit_info_txt_present",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "tombstone_present",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "exit_info_txt_present": true,
+            "tombstone_present": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "logcat DSH-ENGINE 与 engine-stdout.log 追加写在位",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "logcat_dsh_engine_tag",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "stdout_log_appended",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "logcat_dsh_engine_tag": true,
+            "stdout_log_appended": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "取证文件清单截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 242,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\diaglog-001\\shots\\diaglog-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\diaglog-001\\shots\\diaglog-001-s4.png",
+            "bytes": 94149
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 4,
+    "steps_passed": 1,
+    "steps_failed": 3,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 244
+  }
+}

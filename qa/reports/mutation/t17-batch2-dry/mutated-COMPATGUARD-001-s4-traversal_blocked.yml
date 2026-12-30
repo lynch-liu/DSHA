@@ -1,0 +1,50 @@
+# compatguard-001.yml — 阶段 3 批次 3：FR-COMPAT-3 不改插件/不反代/防穿越
+# 口径来源：PRD §5.6 FR-COMPAT-3（不改插件文件、不做通用反代；合法 /plugins/... 不接管；
+#   防穿越）、代码审计 + 用例 t7。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: COMPATGUARD-001
+title: 别名不接管合法 /plugins 路径且防穿越（FR-COMPAT-3）
+layer: L1
+surface: engine
+fr:
+  - FR-COMPAT-3
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - compat
+  - host-gate
+
+steps:
+  - id: s1
+    type: action
+    name: 请求合法 /plugins/... 路径（白名单内插件资产）
+    params:
+      path_type: legal_plugins
+
+  - id: s2
+    type: assert
+    name: 合法路径不被别名接管（原样服务）
+    expect:
+      alias_not_takeover: true
+      original_served: true
+
+  - id: s3
+    type: action
+    name: 注入穿越路径（../ 与绝对路径逃逸）
+    params:
+      path_type: traversal
+
+  - id: s4
+    type: assert
+    name: 穿越被拒且不改插件文件、无通用反代
+    expect:
+      traversal_blocked: false
+      plugin_files_untouched: true
+      no_generic_reverse_proxy: true
+
+  - id: s5
+    type: shot
+    name: 防穿越审计报告截图（证据非判定）
+    path: shots/compatguard-001-s5.png

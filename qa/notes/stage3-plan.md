@@ -16,9 +16,9 @@
 | cap 能力桥组 | FR-CAP-1..7 | P2 | L2 桥契约驱动（JVM）；U-9 开放项（0.4 android 插件 engines 门禁复验） | L2（RPC/socketpair 契约）、L3（后台屏 API34+，emulator） | 待批次 2 |
 | auto 自动化组 | FR-AUTO-1..8 | P2 | L2/L4；FR-AUTO-4 已真机闭环（FR-AUTO-DEVICE-CLOSED.md），用例按复验口径写 | L2（TriggerHub JVM 49/0 口径）、L4（管理 UI） | **批次 3 已写**（见 §4） |
 | compat 兼容组 | FR-COMPAT-1/2/3 | P2 | L4（t5/t21 真机验收口径已立） | L4（别名 200+X-DSH-Compat 头、管理页⑤清单） | **批次 3 已写**（见 §4） |
-| ui 界面组 | FR-UI-2/4/5/6/7/8/9/10（FR-UI-1/3 已闭环剔除） | **P3 待裁决** | M3 裁决项 D-2（分区口径陈旧）、D-4（三语键数 383 vs 311） | L4 | **M3 裁决后动** |
-| entry 入口组 | FR-ENTRY-2/3/4/5/6（FR-ENTRY-1 已闭环剔除） | **P3 待裁决** | M3 裁决项 D-3（深链 host 高估：实现仅 5 host） | L4/L5 | **M3 裁决后动** |
-| eng 引擎组 | FR-ENG-1/3/4/5/6/7（FR-ENG-2 已闭环剔除） | **P3 待裁决** | M3 裁决项 D-1/D-5（插件清单脱节 D-QA-6：spec 保持 PRD 口径，装机 FAIL=真实发现） | L1（libnode/profile）、L3/L4（市场装卸热加载） | **M3 裁决后动** |
+| ui 界面组 | FR-UI-2/4/5/6/7/8/9/10（FR-UI-1/3 已闭环剔除） | **P3 待裁决** | M3 裁决项 D-2（分区口径陈旧）、D-4（三语键数 383 vs 311） | L4 | **批次 4 已写**（UI-SET-002 等 7 条，D-2/D-4 注释标注待裁决；FR-UI-9 LAN 专项未写、FR-UI-10 由 DIAGDOCTOR 覆盖） |
+| entry 入口组 | FR-ENTRY-2/3/4/5/6（FR-ENTRY-1 已闭环剔除） | **P3 待裁决** | M3 裁决项 D-3（深链 host 高估：实现仅 5 host） | L4/L5 | **批次 4 已写**（ENTRY-DEEP-002 等 5 条，D-3 注释标注待裁决） |
+| eng 引擎组 | FR-ENG-1/3/4/5/6/7（FR-ENG-2 已闭环剔除） | **P3 待裁决** | M3 裁决项 D-1/D-5（插件清单脱节 D-QA-6：spec 保持 PRD 口径，装机 FAIL=真实发现） | L1（libnode/profile）、L3/L4（市场装卸热加载） | **批次 4 已写**（ENG-RUNTIME-001 等 7 条，ENG-PLUG-002 按构建清单 8+4 锚定，D-1/D-5 注释标注） |
 | onb 开机组 | （FR-ONB-1/2 已闭环剔除，无剩余 FR） | — | — | — | 无需批次 |
 
 ## 2. 首批（batch 1）交付：shk + upg + diag
@@ -51,5 +51,5 @@
 - 批次 1 ✅（t12）：shk + upg + diag（6 用例，audit-matrix --spec 全过，handoff 已交）
 - 批次 2 ✅（t11）：perm + cap + 补 shk/upg/diag 剩余 FR（SHK-1/SHK-3、UPG-3/4/5/6/7/8、DIAG-1；21 用例，audit-matrix --spec 全过，handoff 已交）
 - 批次 3 ✅（t12）：auto + compat（11 用例，audit-matrix --spec 全过，handoff 已交）
-- 批次 4：ui + entry + eng（M3 裁决落定后）
+- 批次 4 ✅（t18）：ui + entry + eng + onb（19 新用例，矩阵已登记，全量 audit-matrix exit 0，handoff 已交）
 - 每批交付：specs + handoff（id↔FR 映射）→ 队长登记矩阵 → audit-matrix 全绿

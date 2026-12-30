@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "run_id": "t5b-real-rpc-e2e2",
+  "generated_at": "2026-12-30T14:24:14.508Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "real",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\eng\\eng-plugins-001.yml",
+      "id": "ENG-PLUG-001",
+      "title": "预装 9 插件在位且用户状态保留（FR-ENG-2）",
+      "layer": "L3",
+      "surface": "device",
+      "fr": [
+        "FR-ENG-2"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "等待引擎 listening（端口从当次 logcat entryUrl 取，§6 轮换口径）",
+          "status": "passed",
+          "duration_ms": 317,
+          "timeout_s": 120,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "9 个预装插件目录在位（PRD FR-ENG-2 清单口径）",
+          "status": "failed",
+          "duration_ms": 1012,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "plugin_count",
+              "expect": 9,
+              "actual": 0,
+              "ok": false,
+              "detail": "profile node_modules 实测 0 个 manifest 插件（明细 ）"
+            },
+            {
+              "key": "plugin_dshmarket_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "node_modules/dshmarket=false"
+            },
+            {
+              "key": "plugin_dsh_skin_market_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "node_modules/dsh_skin_market=false"
+            },
+            {
+              "key": "plugin_dsh_agent_teams_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "node_modules/dsh_agent_teams=false"
+            },
+            {
+              "key": "plugin_dsh_claude_style_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "node_modules/dsh_claude_style=false"
+            },
+            {
+              "key": "plugin_dsh_session_archive_delete_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "node_modules/dsh_session_archive_delete=false"
+            },
+            {
+              "key": "plugin_dsh_better_sidebar_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "node_modules/dsh_better_sidebar=false"
+            },
+            {
+              "key": "plugin_billion_context_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "node_modules/billion_context=false"
+            },
+            {
+              "key": "plugin_dsh_help_me_to_ask_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "node_modules/dsh_help_me_to_ask=false"
+            },
+            {
+              "key": "plugin_dsh_subagent_models_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "node_modules/dsh_subagent_models=false"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "plugin_count": 9,
+            "plugin_dshmarket_present": true,
+            "plugin_dsh_skin_market_present": true,
+            "plugin_dsh_agent_teams_present": true,
+            "plugin_dsh_claude_style_present": true,
+            "plugin_dsh_session_archive_delete_present": true,
+            "plugin_dsh_better_sidebar_present": true,
+            "plugin_billion_context_present": true,
+            "plugin_dsh_help_me_to_ask_present": true,
+            "plugin_dsh_subagent_models_present": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "用户状态保留（profile cordis.patch.yml 在位，t65 口径）",
+          "status": "failed",
+          "duration_ms": 216,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "profile_cordis_patch_present",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "run-as ls cordis.patch.yml → (空)"
+            },
+            {
+              "key": "user_state_preserved",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "run-as ls cordis.patch.yml → (空)"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "profile_cordis_patch_present": true,
+            "user_state_preserved": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "action",
+          "name": "RPC 鉴权流（§6：GET /?token= → Set-Cookie → 带 Cookie POST /api 两段式）",
+          "status": "passed",
+          "duration_ms": 452,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s5",
+          "type": "assert",
+          "name": "RPC 鉴权通过（cookie 落地且 POST /api/pluginInventory/list 200）",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "cookie_set",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "entryUrl GET set-cookie=dsh-auth-2mHvpEN3a00PCSEqWqS-D1FSL89HOMILPOcVJXC4xT8=v1.eyJ2ZXJzaW9uIjoxLCJkZXZpY2VLaW5kIjoidW5rbm93biIsIm5vbmNlIjoiaGVmYmJWZEJvQkVpb2VwcXdHWDg0USIsImxvZ2luQXQiOjE3OTg2NDA2NTQ0MDQsImF1dGhvcml0eSI6IjEyNy4wLjAuMTo0OTM4MiIsImlzc3VlZEF0IjoxNzk4NjQwNjU0NDA0LCJleHBpcmVzQXQiOjE4MDEyMzI2NTQ0MDR9.qj1oSNJ7pQbLVXizeufEcKInBlazvG1mHMJd01BQWR0"
+            },
+            {
+              "key": "rpc_status",
+              "expect": 200,
+              "actual": 200,
+              "ok": true,
+              "detail": "POST /api/pluginInventory/list → HTTP 200"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "cookie_set": true,
+            "rpc_status": 200
+          }
+        },
+        {
+          "id": "s6",
+          "type": "shot",
+          "name": "引擎管理页截图（插件在位取证；非判定）",
+          "status": "passed",
+          "duration_ms": 643,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t5b-real-rpc-e2e2\\shots\\eng-plugins-001-s6.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t5b-real-rpc-e2e2\\shots\\eng-plugins-001-s6.png",
+            "bytes": 339472
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 6,
+    "steps_passed": 4,
+    "steps_failed": 2,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "duration_ms": 2640
+  }
+}

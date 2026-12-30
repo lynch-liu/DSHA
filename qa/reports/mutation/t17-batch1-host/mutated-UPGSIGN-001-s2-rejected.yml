@@ -1,0 +1,56 @@
+# upgsign-001.yml — 阶段 3 首批：FR-UPG-2 验签拒装（主机门禁，零设备）
+# 口径来源：PRD §5.6 FR-UPG-2（sha256/Ed25519 不符拒装并删文件，不切 current；只升不降）、
+#   §4.3 升级链（壳校验顺序：format → abi/minSdk → minShellVersionCode → keyId → 签名 → SHA-256）、
+#   EngineManifest.kt:130-136,189-193（Ed25519 over 规范化 JSON，trusted-keys/dsh-prod-20261228.json）、
+#   UpdateCheck 105/105 主机门禁。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：主机侧只读 fixture，不碰设备。
+id: UPGSIGN-001
+title: 清单 sha256/Ed25519 不符拒装且不切 current（FR-UPG-2）
+layer: L1
+surface: engine
+fr:
+  - FR-UPG-2
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - upgrade
+  - host-gate
+
+steps:
+  - id: s1
+    type: action
+    name: 加载 sha256 不符的 engine-latest.json fixture
+    params:
+      manifest_path: fixtures/engine-latest-badsha.json
+      check: sha256
+
+  - id: s2
+    type: assert
+    name: sha256 不符拒装：rejected 且 current 未切换、坏文件删除
+    expect:
+      rejected: false
+      reject_reason: sha256_mismatch
+      current_unchanged: true
+      bad_files_removed: true
+
+  - id: s3
+    type: action
+    name: 加载 Ed25519 签名不符的 engine-latest.json fixture
+    params:
+      manifest_path: fixtures/engine-latest-badsig.json
+      check: ed25519
+
+  - id: s4
+    type: assert
+    name: 签名不符拒装：rejected 且 current 未切换
+    expect:
+      rejected: true
+      reject_reason: signature_invalid
+      current_unchanged: true
+
+  - id: s5
+    type: shot
+    name: 验签拒装报告截图（证据非判定）
+    path: shots/upgsign-001-s5.png

@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "tool": "mutate-check",
+  "run_id": "t17-batch1-host",
+  "generated_at": "2026-12-30T15:07:58.215Z",
+  "mode": "run",
+  "device": "host-engine",
+  "cases": [
+    {
+      "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\onb\\onb-assets-001.yml",
+      "id": "ONB-ASSETS-001",
+      "layer": "L1",
+      "surface": "engine",
+      "device": "host-engine",
+      "mode": "run",
+      "baseline": {
+        "exit_code": 1,
+        "verdict": "failed"
+      },
+      "mutations": [
+        {
+          "step": "s2",
+          "key": "engine_zip_size_min",
+          "original": 1000000,
+          "mutated": 358154496,
+          "baseline_actual": 358154495,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=358154495 ok=false"
+        },
+        {
+          "step": "s2",
+          "key": "engine_zip_sha_recorded",
+          "original": true,
+          "mutated": false,
+          "baseline_actual": true,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=true ok=true"
+        },
+        {
+          "step": "s3",
+          "key": "libnode_abi_count",
+          "original": 2,
+          "mutated": 3,
+          "baseline_actual": 2,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=2 ok=false"
+        },
+        {
+          "step": "s3",
+          "key": "libnode_arm64_elf_machine",
+          "original": "aarch64",
+          "mutated": "aarch64_MUTATED",
+          "baseline_actual": "aarch64",
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=\"aarch64\" ok=false"
+        },
+        {
+          "step": "s5",
+          "key": "apk_sha_recorded",
+          "original": true,
+          "mutated": false,
+          "baseline_actual": true,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=true ok=true"
+        },
+        {
+          "step": "s5",
+          "key": "engine_zip_sha_in_apk_manifest",
+          "original": true,
+          "mutated": false,
+          "baseline_actual": true,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=true ok=true"
+        }
+      ],
+      "sampled": 6,
+      "caught": 6,
+      "survived": 0,
+      "not_mutable": 5,
+      "baseline_red": 2,
+      "deferred": 0
+    },
+    {
+      "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\upg\\upgsign-001.yml",
+      "id": "UPGSIGN-001",
+      "layer": "L1",
+      "surface": "engine",
+      "device": "host-engine",
+      "mode": "run",
+      "baseline": {
+        "exit_code": 0,
+        "verdict": "passed"
+      },
+      "mutations": [
+        {
+          "step": "s2",
+          "key": "rejected",
+          "original": true,
+          "mutated": false,
+          "baseline_actual": true,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=true ok=false"
+        },
+        {
+          "step": "s2",
+          "key": "reject_reason",
+          "original": "sha256_mismatch",
+          "mutated": "sha256_mismatch_MUTATED",
+          "baseline_actual": "sha256_mismatch",
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=\"sha256_mismatch\" ok=false"
+        },
+        {
+          "step": "s2",
+          "key": "current_unchanged",
+          "original": true,
+          "mutated": false,
+          "baseline_actual": true,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=true ok=false"
+        },
+        {
+          "step": "s2",
+          "key": "bad_files_removed",
+          "original": true,
+          "mutated": false,
+          "baseline_actual": true,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=true ok=false"
+        },
+        {
+          "step": "s4",
+          "key": "rejected",
+          "original": true,
+          "mutated": false,
+          "baseline_actual": true,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=true ok=false"
+        },
+        {
+          "step": "s4",
+          "key": "reject_reason",
+          "original": "signature_invalid",
+          "mutated": "signature_invalid_MUTATED",
+          "baseline_actual": "signature_invalid",
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=\"signature_invalid\" ok=false"
+        },
+        {
+          "step": "s4",
+          "key": "current_unchanged",
+          "original": true,
+          "mutated": false,
+          "baseline_actual": true,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=true ok=false"
+        }
+      ],
+      "sampled": 7,
+      "caught": 7,
+      "survived": 0,
+      "not_mutable": 0,
+      "baseline_red": 0,
+      "deferred": 0
+    },
+    {
+      "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\upg\\upgindep-001.yml",
+      "id": "UPGINDEP-001",
+      "layer": "L1",
+      "surface": "engine",
+      "device": "host-engine",
+      "mode": "run",
+      "baseline": {
+        "exit_code": 0,
+        "verdict": "passed"
+      },
+      "mutations": [
+        {
+          "step": "s2",
+          "key": "blocked",
+          "original": true,
+          "mutated": false,
+          "baseline_actual": true,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=true ok=false"
+        },
+        {
+          "step": "s2",
+          "key": "block_reason",
+          "original": "min_shell_version_code",
+          "mutated": "min_shell_version_code_MUTATED",
+          "baseline_actual": "min_shell_version_code",
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=\"min_shell_version_code\" ok=false"
+        },
+        {
+          "step": "s2",
+          "key": "no_silent_downgrade",
+          "original": true,
+          "mutated": false,
+          "baseline_actual": true,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=true ok=false"
+        },
+        {
+          "step": "s3",
+          "key": "apk_update_independent",
+          "original": true,
+          "mutated": false,
+          "baseline_actual": true,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=true ok=false"
+        },
+        {
+          "step": "s3",
+          "key": "engine_update_independent",
+          "original": true,
+          "mutated": false,
+          "baseline_actual": true,
+          "caught": true,
+          "verdict": "caught",
+          "detail": "变异后 actual=true ok=false"
+        }
+      ],
+      "sampled": 5,
+      "caught": 5,
+      "survived": 0,
+      "not_mutable": 0,
+      "baseline_red": 0,
+      "deferred": 0
+    },
+    {
+      "spec": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\compat\\compatguard-001.yml",
+      "id": "COMPATGUARD-001",
+      "layer": "L1",
+      "surface": "engine",
+      "device": "host-engine",
+      "mode": "run",
+      "baseline": {
+        "exit_code": 0,
+        "verdict": "passed"
+      },
+      "mutations": [],
+      "sampled": 0,
+      "caught": 0,
+      "survived": 0,
+      "not_mutable": 0,
+      "baseline_red": 5,
+      "deferred": 0
+    }
+  ]
+}

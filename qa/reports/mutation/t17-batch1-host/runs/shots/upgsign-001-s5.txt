@@ -1,0 +1,5 @@
+# 升级清单门禁报告（UPGSIGN-001 s5 · 证据非判定）
+manifest: C:\LOCAL\DSHA\repo\qa\fixtures\engine-latest-badsha.json | C:\LOCAL\DSHA\repo\qa\fixtures\engine-latest-badsig.json
+rejected: true · reject_reason: signature_invalid
+current_unchanged: true · bad_files_removed: false
+detail: Ed25519 验签失败（canonical 去 sig 规范化 JSON）（Kotlin 码见 detail 段）

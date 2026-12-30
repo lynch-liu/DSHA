@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "run_id": "t19-emulator",
+  "generated_at": "2026-12-30T15:19:59.485Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\shk\\shk-card-001.yml",
+      "id": "SHK-CARD-001",
+      "title": "Shizuku 未就绪卡片在位且双通道探针口径成立（FR-SHK-4）",
+      "layer": "L4",
+      "surface": "native",
+      "fr": [
+        "FR-SHK-4"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "打开设置页 Shizuku 区（未就绪态观察卡片）",
+          "status": "passed",
+          "duration_ms": 4598,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "未就绪卡片节点在位（Shizuku 未就绪时；就绪后卡片消失并自动继续）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "activity",
+              "expect": "com.dsh.shell/.SettingsActivity",
+              "actual": "com.dsh.shell/.SettingsActivity",
+              "ok": true,
+              "detail": "前台 activity 实测 com.dsh.shell/.SettingsActivity"
+            },
+            {
+              "key": "shizuku_not_ready_card_present",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "shell_channel",
+              "expect": "dual",
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.shell/.SettingsActivity",
+            "shizuku_not_ready_card_present": true,
+            "shell_channel": "dual"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "shot",
+          "name": "未就绪卡片截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 248,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\shk-card-001\\shots\\shk-card-001-s3.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\shk-card-001\\shots\\shk-card-001-s3.png",
+            "bytes": 94190
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 3,
+    "steps_passed": 2,
+    "steps_failed": 1,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 4848
+  }
+}

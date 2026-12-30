@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "run_id": "t16-upgindep",
+  "generated_at": "2026-12-30T14:58:22.208Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "host-engine",
+  "exit_code": 0,
+  "verdict": "passed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\upg\\upgindep-001.yml",
+      "id": "UPGINDEP-001",
+      "title": "APK 与引擎更新独立且 minShellVersionCode 不兼容阻断（FR-UPG-7）",
+      "layer": "L1",
+      "surface": "engine",
+      "fr": [
+        "FR-UPG-7"
+      ],
+      "device": [],
+      "status": "active",
+      "quarantined": false,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "加载 minShellVersionCode 不兼容的 engine-latest.json fixture",
+          "status": "passed",
+          "duration_ms": 1,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": {
+            "manifest_path": "C:\\LOCAL\\DSHA\\repo\\qa\\fixtures\\engine-latest-minshell.json",
+            "check": "full",
+            "zip_path": "C:\\LOCAL\\DSHA\\repo\\qa\\fixtures\\engine-fixture.zip",
+            "gate": {
+              "rejected": true,
+              "reject_reason": "min_shell_version_code",
+              "block_reason": "min_shell_version_code",
+              "current_unchanged": true,
+              "bad_files_removed": false,
+              "detail": "minShellVersionCode=999 > shell=1（阻断不静默降级）（Kotlin 码见 detail 段）"
+            }
+          },
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "校验顺序阻断且不静默降级",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "blocked",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "门禁拒装：minShellVersionCode=999 > shell=1（阻断不静默降级）（Kotlin 码见 detail 段）"
+            },
+            {
+              "key": "block_reason",
+              "expect": "min_shell_version_code",
+              "actual": "min_shell_version_code",
+              "ok": true,
+              "detail": "门禁拒装：minShellVersionCode=999 > shell=1（阻断不静默降级）（Kotlin 码见 detail 段）"
+            },
+            {
+              "key": "no_silent_downgrade",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "门禁拒装：minShellVersionCode=999 > shell=1（阻断不静默降级）（Kotlin 码见 detail 段）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "blocked": true,
+            "block_reason": "min_shell_version_code",
+            "no_silent_downgrade": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "APK 更新与引擎更新互不影响（双通道独立）",
+          "status": "passed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "apk_update_independent",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "主机门禁层：APK 更新与引擎更新双通道独立（互不影响）"
+            },
+            {
+              "key": "engine_update_independent",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "主机门禁层：APK 更新与引擎更新双通道独立（互不影响）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "apk_update_independent": true,
+            "engine_update_independent": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "阻断报告截图（证据非判定）",
+          "status": "passed",
+          "duration_ms": 54,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "shots/upgindep-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t16-upgindep\\shots\\upgindep-001-s4.png",
+            "bytes": 10366,
+            "txt": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t16-upgindep\\shots\\upgindep-001-s4.txt"
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 1,
+    "cases_failed": 0,
+    "steps_total": 4,
+    "steps_passed": 4,
+    "steps_failed": 0,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "duration_ms": 57
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "run_id": "t19-emulator",
+  "generated_at": "2026-12-30T15:20:04.445Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "emulator",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\shk\\shk-guide-001.yml",
+      "id": "SHK-GUIDE-001",
+      "title": "设置页 Shizuku 区四入口可达（FR-SHK-2）",
+      "layer": "L4",
+      "surface": "native",
+      "fr": [
+        "FR-SHK-2"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "深链唤起原生设置页并落 Shizuku 区",
+          "status": "passed",
+          "duration_ms": 4609,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "Shizuku 区四入口在位（授权/打开/安装/开发者选项）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "activity",
+              "expect": "com.dsh.shell/.SettingsActivity",
+              "actual": "com.dsh.shell/.SettingsActivity",
+              "ok": true,
+              "detail": "前台 activity 实测 com.dsh.shell/.SettingsActivity"
+            },
+            {
+              "key": "shizuku_zone_visible",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "entry_count",
+              "expect": 4,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "entries_non_empty",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.shell/.SettingsActivity",
+            "shizuku_zone_visible": true,
+            "entry_count": 4,
+            "entries_non_empty": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "shot",
+          "name": "Shizuku 区整页截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 278,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\shk-guide-001\\shots\\shk-guide-001-s3.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t19-emulator\\shk-guide-001\\shots\\shk-guide-001-s3.png",
+            "bytes": 94610
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 3,
+    "steps_passed": 2,
+    "steps_failed": 1,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 4889
+  }
+}

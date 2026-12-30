@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "run_id": "t6-real-autoserial9",
+  "generated_at": "2026-12-30T14:19:25.994Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "real",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\example\\example-001.yml",
+      "id": "EX-SET-001",
+      "title": "示例：设置页可达（schema 校验样例）",
+      "layer": "L4",
+      "surface": "webview",
+      "fr": [
+        "FR-UI-3"
+      ],
+      "device": [
+        "emulator",
+        "real"
+      ],
+      "status": "draft",
+      "quarantined": false,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "深链唤起原生设置页",
+          "status": "passed",
+          "duration_ms": 2944,
+          "timeout_s": 15,
+          "assertions": [],
+          "applied": true,
+          "error": null,
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "设置页 Activity 前台且七区标题在位",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "activity",
+              "expect": "com.dsh.app/.SettingsActivity",
+              "actual": "com.dsh.shell",
+              "ok": false,
+              "detail": "前台 activity 实测 com.dsh.shell"
+            },
+            {
+              "key": "sections",
+              "expect": 7,
+              "actual": null,
+              "ok": false,
+              "detail": "uiautomator dump 失败：adb.exe: more than one device/emulator"
+            },
+            {
+              "key": "section_titles_non_empty",
+              "expect": true,
+              "actual": false,
+              "ok": false,
+              "detail": "uiautomator dump 失败：adb.exe: more than one device/emulator"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "activity": "com.dsh.app/.SettingsActivity",
+            "sections": 7,
+            "section_titles_non_empty": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "WebView 加载完成且 console 无错误（§6 像素面验收：非零高度）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "webview_height_px_min",
+              "expect": 100,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "console_errors",
+              "expect": 0,
+              "actual": 0,
+              "ok": true,
+              "detail": "CDP console error 计数=0"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "webview_height_px_min": 100,
+            "console_errors": 0
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "设置页整页截图（人审取证，非判定）",
+          "status": "passed",
+          "duration_ms": 519,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t6-real-autoserial9\\shots\\example-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t6-real-autoserial9\\shots\\example-001-s4.png",
+            "bytes": 117883
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 4,
+    "steps_passed": 2,
+    "steps_failed": 2,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "duration_ms": 3465
+  }
+}

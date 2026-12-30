@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "tool": "r12-audit",
+  "run_id": "r12-captain-fix",
+  "generated_at": "2026-12-30T15:13:44.142Z",
+  "real_only_cases": 7,
+  "findings": 0,
+  "substitution": 0,
+  "drift": 15,
+  "audited": [
+    {
+      "id": "ONB-FIRST-001",
+      "layer": "L5",
+      "fr": [
+        "FR-ONB-1"
+      ],
+      "device": [
+        "real"
+      ],
+      "last_run": null,
+      "runs": [
+        {
+          "device": "real",
+          "run_id": "t6-real-autoserial-final",
+          "verdict": "failed",
+          "path": "C:/LOCAL/DSHA/repo/qa/reports/t6-real-autoserial-final/result.json"
+        },
+        {
+          "device": "real",
+          "run_id": "t6-real-smoke",
+          "verdict": "failed",
+          "path": "C:/LOCAL/DSHA/repo/qa/reports/t6-real-smoke/result.json"
+        },
+        {
+          "device": "real",
+          "run_id": "t6-real-smoke2",
+          "verdict": "failed",
+          "path": "C:/LOCAL/DSHA/repo/qa/reports/t6-real-smoke2/result.json"
+        }
+      ]
+    },
+    {
+      "id": "UPGCHECK-001",
+      "layer": "L5",
+      "fr": [
+        "FR-UPG-1"
+      ],
+      "device": [
+        "real"
+      ],
+      "last_run": null,
+      "runs": [],
+      "note": "从未执行（无顶替，但真机验证欠账——R12 关注项）"
+    },
+    {
+      "id": "SHKADB-001",
+      "layer": "L5",
+      "fr": [
+        "FR-SHK-3"
+      ],
+      "device": [
+        "real"
+      ],
+      "last_run": null,
+      "runs": [],
+      "note": "从未执行（无顶替，但真机验证欠账——R12 关注项）"
+    },
+    {
+      "id": "UPGCOMPAT-001",
+      "layer": "L5",
+      "fr": [
+        "FR-UPG-4"
+      ],
+      "device": [
+        "real"
+      ],
+      "last_run": null,
+      "runs": [],
+      "note": "从未执行（无顶替，但真机验证欠账——R12 关注项）"
+    },
+    {
+      "id": "AUTOCHARGE-001",
+      "layer": "L5",
+      "fr": [
+        "FR-AUTO-4"
+      ],
+      "device": [
+        "real"
+      ],
+      "last_run": null,
+      "runs": [],
+      "note": "从未执行（无顶替，但真机验证欠账——R12 关注项）"
+    },
+    {
+      "id": "AUTOAGENT-001",
+      "layer": "L5",
+      "fr": [
+        "FR-AUTO-6"
+      ],
+      "device": [
+        "real"
+      ],
+      "last_run": null,
+      "runs": [],
+      "note": "从未执行（无顶替，但真机验证欠账——R12 关注项）"
+    },
+    {
+      "id": "UI-RU-001",
+      "layer": "L5",
+      "fr": [
+        "FR-UI-6"
+      ],
+      "device": [
+        "real"
+      ],
+      "last_run": null,
+      "runs": [],
+      "note": "从未执行（无顶替，但真机验证欠账——R12 关注项）"
+    }
+  ],
+  "substitution_findings": [],
+  "device_drift": [
+    {
+      "id": "ONB-ASSETS-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"emulator\",\"real\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    },
+    {
+      "id": "UPGSIGN-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"host-engine\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    },
+    {
+      "id": "CAPBRIDGE-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"host-engine\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    },
+    {
+      "id": "CAPTOOLS-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"host-engine\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    },
+    {
+      "id": "UPGROLL-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"emulator\",\"real\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    },
+    {
+      "id": "UPGCACHE-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"emulator\",\"real\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    },
+    {
+      "id": "UPGINDEP-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"emulator\",\"real\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    },
+    {
+      "id": "UPGJOURNAL-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"emulator\",\"real\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    },
+    {
+      "id": "AUTOTRIG-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"host-engine\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    },
+    {
+      "id": "AUTOSTEPS-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"host-engine\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    },
+    {
+      "id": "COMPATGUARD-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"host-engine\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    },
+    {
+      "id": "UI-LANG-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"host-engine\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    },
+    {
+      "id": "ENG-RUNTIME-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"host-engine\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    },
+    {
+      "id": "ENG-OTA-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"host-engine\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    },
+    {
+      "id": "ENG-PTY-001",
+      "kind": "device_drift",
+      "detail": "spec 未声明 device 字段（矩阵：[\"host-engine\"]）——驱动选择靠 CLI --device，口径以矩阵为准（建议 spec 补 device 字段）"
+    }
+  ]
+}
