@@ -57,7 +57,7 @@
 - 阶段 1 · 闭环切片（~3 天）：🔄 spec ✅（T4/T4b/T4c）· 驱动 ✅（T5 emulator / T6 real，验收②挂起 D-QA-7）· QA-T5b ✅ RPC 两段式（真机信封流 PASS）· QA-T5c ✅ 插件键映射修复（真机只读复跑 s2：9 键逐一有 actual，6 true+3 false 如实报）· QA-T8 ✅ L1 主机侧驱动（构建侧真实发现 D-QA-10） · **设备验证整体挂起待用户放行（只读诊断除外）**
 - 阶段 2 · PRD 完整度审计（~2 天）：✅ **完成收口**——QA-T7 报告落盘 `repo/qa/notes/prd-audit/`（prd-audit-report.md + fr-matrix.md）：66 FR 条目 = 实证完全覆盖 52 / 部分·代码级 8 / 实证偏差 3 / 缺失 3（PRD 自标 ❌ 无隐瞒）/ 登记项 4；偏差 D-1..D-5 与反向缺口 G-1..G-6 已列，**M3 裁决项报用户**（D-QA-9）
 - 阶段 3 · 按 FR 组铺开：🔄 批次 1+2+3 完成——QA-T9 ✅（stage3-plan.md 11 组计划 + 首批 6 用例）；QA-T11 ✅ 批次 2（21 用例）；QA-T12 ✅ 批次 3（11 用例：auto 8 + compat 3，G-5 报 M3/G-6 随 D-2 裁决）；QA-T10 ✅（CI 工作流：gate 三门禁实测；设备作业默认 skip 待用户放行）。**队长改进**：gate ① 动态发现 qa/specs/**。**体系现状：45 条用例 / 44 个 FR 映射**，audit-matrix exit=0 零孤儿。遗留=self-hosted runner 注册（阶段 5）+ mock 全量词面待评审 + QA-T13（UPGSIGN fixture 实跑）进行中 + **批次 4（ui+entry+eng）等用户 M3 裁决（D-1..D-5）**
-- 阶段 4 · 防回归加固（~2 天）：未开始
+- 阶段 4 · 防回归加固（~2 天）：🔄 已开工——QA-T14（framework-engineer：变异抽检工具+首批 ≥5 用例抽检+R11 截图链检查+R12 顶替审计，主机侧不碰设备），依赖 QA-T13 完成后接续
 - 阶段 5 · CI 集成 + MAINTENANCE.md（~2 天）：未开始
 
 ## §4 决策日志
