@@ -112,6 +112,20 @@
 | 驱动缺实现空跑 | 用例"跑过"但断言键全空 | 首跑必须核 assertions 非空；空跑=未完成 |
 | 设备挂起期冒充验证 | 编写完成当验证完成 | 交付标注「未实跑（D-QA-7）」；只读诊断可作编写期证据 |
 | 矩阵误覆盖 | 队长登记时整段重写丢失决策日志 | 决策日志只增不改；登记用追加式编辑 |
+| CI runs-on 标签大小写 | 作业 queued 卡死 20+ 分钟，runner 在线 busy=False | GitHub 内置标签大写：`[self-hosted, Windows, X64, adb]`（runner 实际标签 self-hosted/Windows/X64/adb），小写 windows 永不匹配 |
+| runner 会话冲突 | 重复启动报 "A session for this runner already exists" | 30s 自动重试自愈；仍冲突则杀旧进程（Get-Process Runner.Listener）后重启 run.cmd |
+| 仓库变量 404 | PUT /actions/variables/{name} 404 | 创建须 POST 集合端点（body name+value→201）；PUT 是更新端点，变量不存在即 404 |
+| runner 代理环境 | git push Connection reset | git 需 `-c http.proxy=http://127.0.0.1:15715`（系统代理）；runner 进程勿继承代理 env（NO_PROXY='*' 启动） |
+
+---
+
+## §6.1 CI runner 运维速查（QA-T10/QA-T18c 实测）
+
+- **注册**：`config.cmd` 交互式打标签 `self-hosted,Windows,X64,adb`（内置标签大写）；runner 装 `C:\actions-runner`，分离进程 `cmd /c run.cmd` 运行（新版无 svc.cmd，服务模式未装）。
+- **放行设备作业**：仓库变量 `QA_DEVICE_JOBS=true` + `QA_EMULATOR_SERIAL=emulator-5554` + `QA_REAL_SERIAL=<usb-serial>`（创建走 POST 集合端点）。
+- **触发**：push 自动跑 gate；手动 `POST /repos/{owner}/{repo}/actions/workflows/ci.yml/dispatches {"ref":"main"}`（PAT header）。
+- **观察**：`GET /actions/runs/{id}/jobs` 看派发；runner 日志 `C:\actions-runner\_diag\Runner_*.log`（"Listening for Jobs" 后无新行=未派发，查标签大小写）。
+- **首跑口径**：gate 作业=audit-matrix（全量动态发现）+ mock 回归 + host-engine L1；设备作业=emulator/real 集；host-engine L1 在构建修复前如实红（D-QA-10），不放宽。
 
 ---
 
