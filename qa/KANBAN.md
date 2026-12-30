@@ -67,6 +67,7 @@
 - **D-QA-3**（2026-12-30，用户要求）：测试体系维护迭代标准工作指南 `repo/qa/MAINTENANCE.md`（M1–M7 场景路由 + 用例生命周期 + 职责矩阵 + 评审节奏 + 版本管理），阶段 5 落仓并经一次真实 M1 场景演练验证。
 - **D-QA-4**（2026-12-30，队长）：QA-T4 签收口径——① 矩阵登记待 QA-T4b（FR-ONB-2 资产用例）完成后一次性登记，登记后 audit-matrix 转绿（orphan_fr=0）；② EX-SET-001 矩阵条目删除（真实用例 UI-SET-001 替代），example 文件保留作 schema 冒烟样例；已知瑕疵：example-001.yml 的 `com.dsh.app` 包名与真机 `com.dsh.shell` 不符（schema 样例不落设备，不阻塞，标记备查）；③ engine/diagnostics 深链落点按「MainActivity 前台+页面可见」断言，实测不同按 R6 如实 FAIL（可能为真实发现）。
 - **D-QA-5**（2026-12-30，队长）：MAINTENANCE.md 提前落仓（用户维护指南要求，不等阶段 5）——M1–M7 场景路由 + 用例生命周期 + 防回归门禁 + 职责矩阵 + 评审节奏 + 版本管理；阶段 1 验收时用一次真实 M1 场景演练验证指南可用性。
+- **M3 裁决简报**：`notes/m3-ruling-brief.md`（v2，23:47）——D-1..D-5（PRD 偏差）+ D-QA-10①②（构建侧）+ R1（冷启超时）+ SHK-CARD 补验 + CI runner 注册，用户醒后一次性裁决。
 - **M3 补充**（t20 收口，23:46 升级为真实发现）：**R1（产品侧）**：真机冷启 listening 实测 85-200s 波动，击穿 onb-first-001 s1 timeout_ms=180s 预算（引擎随后照常拉起，ShellActivity 5×45s=225s 重试窗口说明慢冷启在设计预期内）→ spec timeout_ms→300（QA-T21⑤）。**R2（构建侧，扩展 D-QA-10②）**：真机 engine-811013fbaa84ad08 在 repo/out 全部 6 份装配清单无匹配（t27=22ada28d…）——装机 APK 内嵌引擎无对应清单，构建管线缺口真机侧二次证实。**SHK-CARD-001 未就绪分支**：真机 Shizuku 实测就绪（API 13），未就绪分支需停 Shizuku server（用户环境态变更超写域），补验条件已记录。R1/R2 与 D-1..D-5 一并醒后裁决。
 - **D-QA-12**（2026-12-30，队长口径）：CI runner 注册 blocked（github.com 网络不可达+无 token，用户醒后执行 notes/t18-ci-runner-and-mock-gap-handoff.md 六步清单）；mock 词面差异 W-1..W-5 待修补（随驱动/spec 修订批处理）。
 - **D-QA-11**（2026-12-30 23:05，用户指令，**解除 D-QA-7**）：用户睡眠约 7 小时、M4 开发暂停——授权设备验证全面恢复 + 满负荷排程。**t20 收口实证（23:46）**：pm clear 冷首启闭环（QA_ALLOW_PM_CLEAR=1 门控留痕）、UI-SET-001 真机 4/4 PASS、R1/R2 真实发现。后续 t23/t24/t22 满负荷推进。
