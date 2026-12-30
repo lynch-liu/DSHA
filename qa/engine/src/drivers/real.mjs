@@ -7,6 +7,7 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { createEmulatorDriver, parseForwardPort } from './emulator.mjs'
 
 const PACKAGE = 'com.dsh.shell'
@@ -60,7 +61,10 @@ function findApkManifest(explicitPath) {
     return { manifest: JSON.parse(fs.readFileSync(envPath, 'utf8')), path: envPath }
   }
   // 兜底：repo/out 下最新一份 apk-embed-manifest.json（按写入时间取最新，如实报路径）
-  const root = path.resolve('repo/out')
+  // 路径锚定：repo 根 = engine/src/drivers 上溯四级（qa/engine/src/drivers → qa/engine/src → qa/engine → qa → repo），
+  //   不随 cwd 漂移（此前 path.resolve('repo/out') 在 cwd=repo/qa 时解析成 repo/qa/repo/out 落空）。
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..')
+  const root = path.join(repoRoot, 'out')
   if (!fs.existsSync(root)) return { error: `未找到 repo/out（主机侧装配清单目录）；请 params.apk_manifest 或 QA_APK_EMBED_MANIFEST 显式指定` }
   let best = null
   const walk = (dir) => {
@@ -102,15 +106,31 @@ export function createRealDriver({ serial } = {}) {
     state.pm_cleared = true
     const launch = adb(['-s', serialValue, 'shell', 'am', 'start', '-n', `${pkg}/.MainActivity`])
     if (launch.code !== 0) return { ok: false, applied: false, error: `am start 失败：${launch.err || launch.out}` }
+    // 自适应等待（t20 实测校准）：冷首启后引擎解压+listening 实测 ~85-200s 不等
+    //   （libnode 140MB 解包 ~51s + node 启动 ~34s，ShellActivity 自身 5 次重试 45s 窗口；
+    //   v3 实测 listening 出现在 182s 之后——固定 5s settle 或 180s 内部上限都会假红）。
+    //   轮询 'dsh web listening' logcat 出现即视为冷首启闭环；外层 step 超时（case timeout）
+    //   由 cli withTimeout 统一裁决，驱动不自行设内部上限。
+    let engineUp = null
+    while (true) {
+      if (/dsh web listening/.test(logcatText())) { engineUp = 'logcat dsh web listening'; break }
+      await sleep(5000)
+    }
     await sleep(p.settle_ms ?? 5000)
-    return { ok: true, applied: true }
+    return { ok: true, applied: true, engineUp: engineUp || `等待超时（${p.timeout_ms ?? 180000}ms）未见 engine 目录/listening` }
   }
 
   // ---- L5 测量原语 ----
+  // engineDirs：files/ 下 engine-* 条目全集 + 其中 sha16 形态（engine-[0-9a-f]{16}）子集。
+  //   口径修正（t20 实测）：files/ 常态含 engine、engine-current、engine-baseline-sha16、
+  //   engine-staging、engine-trusted-keys.json 等运维条目——engine_dir_count/name_regex
+  //   的语义是「engine.zip 解压落点」，只应数 sha16 形态目录，否则恒 FAIL（假红）。
   function engineDirs() {
     const { out, err } = adb(['-s', serialValue, 'shell', 'run-as', PACKAGE, 'ls', 'files'])
-    if (out.includes('Permission denied')) return { error: `run-as ls files 失败：${err || out}`, dirs: [] }
-    return { dirs: out.split('\n').map((l) => l.trim()).filter((d) => /^engine-/.test(d)), error: null }
+    if (out.includes('Permission denied')) return { error: `run-as ls files 失败：${err || out}`, dirs: [], sha16Dirs: [] }
+    const all = out.split('\n').map((l) => l.trim()).filter((d) => /^engine-/.test(d))
+    const sha16Re = /^engine-[0-9a-f]{16}$/
+    return { dirs: all, sha16Dirs: all.filter((d) => sha16Re.test(d)), error: null }
   }
 
   function logcatText() {
@@ -146,24 +166,24 @@ export function createRealDriver({ serial } = {}) {
     for (const [key, expect] of Object.entries(ex)) {
       switch (key) {
         case 'engine_dir_count': {
-          const { dirs, error } = engineDirs()
-          push(key, expect, dirs.length, !error && dirs.length === expect, error || `files/ 下 engine-* 目录实测 ${dirs.length} 个（${dirs.join(',')}）`)
+          const { dirs, sha16Dirs, error } = engineDirs()
+          push(key, expect, sha16Dirs.length, !error && sha16Dirs.length === expect, error || `files/ 下 engine-<sha16> 目录实测 ${sha16Dirs.length} 个（${sha16Dirs.join(',')}；全集 ${dirs.join(',')}）`)
           break
         }
         case 'engine_dir_name_regex': {
-          const { dirs, error } = engineDirs()
+          const { sha16Dirs, error } = engineDirs()
           const re = new RegExp(expect)
-          const ok = !error && dirs.length > 0 && dirs.every((d) => re.test(d))
-          push(key, expect, dirs, ok, error || `目录名 ${dirs.join(',')} vs 正则 ${expect}`)
+          const ok = !error && sha16Dirs.length > 0 && sha16Dirs.every((d) => re.test(d))
+          push(key, expect, sha16Dirs, ok, error || `目录名 ${sha16Dirs.join(',')} vs 正则 ${expect}`)
           break
         }
         case 'engine_dir_sha_matches_assets': {
-          const { dirs, error } = engineDirs()
+          const { dirs, sha16Dirs, error } = engineDirs()
           const found = findApkManifest(state.apkManifestPath || null)
           if (found.error) { push(key, expect, null, false, found.error); break }
           state.apkManifestPath = found.path
           const want = found.manifest.archive?.sha16 || found.manifest.archive?.sha256?.slice(0, 16)
-          const hit = dirs.find((d) => d.replace(/^engine-/, '') === want) || null
+          const hit = sha16Dirs.find((d) => d.replace(/^engine-/, '') === want) || null
           push(key, expect, hit ? hit.replace(/^engine-/, '') : null, hit !== null, `设备 engine 目录命中清单 sha16=${hit ? hit.replace(/^engine-/, '') : '无'} vs 装配清单 archive.sha16=${want}（清单 ${found.path}；目录全集 ${dirs.join(',')}）`)
           break
         }

@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "run_id": "20261230-234307-tluuja",
+  "generated_at": "2026-12-30T15:43:07.879Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "real",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\auto\\autoagent-001.yml",
+      "id": "AUTOAGENT-001",
+      "title": "Agent 动作腿起会话带认证 Cookie 且 LAN 不误杀（FR-AUTO-6）",
+      "layer": "L5",
+      "surface": "device",
+      "fr": [
+        "FR-AUTO-6"
+      ],
+      "device": [
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "触发 Agent 腿规则（auto_<ruleId>_<uuid> 会话）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": false,
+          "error": "无法识别的 action 参数：{\"trigger\":\"agent\",\"lan_mode\":true}",
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "壳 session.create 200 + rule_runs started + automation 通知（cookie 认证同源）",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "session_create_200",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "session_id_pattern",
+              "expect": "auto_rule_uuid",
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "cookie_authenticated",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "same_origin",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "rule_runs_started",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            },
+            {
+              "key": "automation_notification",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "session_create_200": true,
+            "session_id_pattern": "auto_rule_uuid",
+            "cookie_authenticated": true,
+            "same_origin": true,
+            "rule_runs_started": true,
+            "automation_notification": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "LAN 下 watchdog 探活不误杀离线",
+          "status": "failed",
+          "duration_ms": 0,
+          "timeout_s": 30,
+          "assertions": [
+            {
+              "key": "watchdog_no_false_kill",
+              "expect": true,
+              "ok": false,
+              "detail": "驱动未实现该断言键（键名未收录）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "watchdog_no_false_kill": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shot",
+          "name": "Agent 腿 LAN 报告截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 724,
+          "timeout_s": 30,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t20-autoagent-001\\shots\\autoagent-001-s4.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t20-autoagent-001\\shots\\autoagent-001-s4.png",
+            "bytes": 733326
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 4,
+    "steps_passed": 1,
+    "steps_failed": 3,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 727
+  }
+}

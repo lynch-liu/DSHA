@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "run_id": "20261230-233559-asi1nc",
+  "generated_at": "2026-12-30T15:39:04.566Z",
+  "engine": {
+    "name": "qa-engine",
+    "version": "0.1.0",
+    "node": "v24.22.3"
+  },
+  "device": "real",
+  "exit_code": 1,
+  "verdict": "failed",
+  "cases": [
+    {
+      "spec_path": "C:\\LOCAL\\DSHA\\repo\\qa\\specs\\onb\\onb-first-001.yml",
+      "id": "ONB-FIRST-001",
+      "title": "首启校验解压内嵌引擎并启动 listening（FR-ONB-1）",
+      "layer": "L5",
+      "surface": "device",
+      "fr": [
+        "FR-ONB-1"
+      ],
+      "device": [
+        "real"
+      ],
+      "status": "active",
+      "quarantined": false,
+      "complete": true,
+      "shots_missing": 0,
+      "steps": [
+        {
+          "id": "s1",
+          "type": "action",
+          "name": "冷首启（pm clear 后启动 MainActivity；R7：真机首启方案需队长向用户确认）",
+          "status": "failed",
+          "duration_ms": 182667,
+          "timeout_s": 180,
+          "assertions": [],
+          "applied": null,
+          "error": "步骤超时（180s）",
+          "skip_reason": null,
+          "shot": null
+        },
+        {
+          "id": "s2",
+          "type": "assert",
+          "name": "engine.zip 校验解压落 files/engine-<sha16>/（sha16 = zip sha256 前 16 位）",
+          "status": "failed",
+          "duration_ms": 308,
+          "timeout_s": 240,
+          "assertions": [
+            {
+              "key": "engine_dir_count",
+              "expect": 1,
+              "actual": 1,
+              "ok": true,
+              "detail": "files/ 下 engine-<sha16> 目录实测 1 个（engine-811013fbaa84ad08；全集 engine-811013fbaa84ad08,engine-baseline-sha16,engine-current,engine-staging,engine-trusted-keys.json,engine-update-scheduler.json,engine-update-scheduler.json.tmp）"
+            },
+            {
+              "key": "engine_dir_name_regex",
+              "expect": "^engine-[0-9a-f]{16}$",
+              "actual": [
+                "engine-811013fbaa84ad08"
+              ],
+              "ok": true,
+              "detail": "目录名 engine-811013fbaa84ad08 vs 正则 ^engine-[0-9a-f]{16}$"
+            },
+            {
+              "key": "engine_dir_sha_matches_assets",
+              "expect": true,
+              "actual": null,
+              "ok": false,
+              "detail": "设备 engine 目录命中清单 sha16=无 vs 装配清单 archive.sha16=22ada28d0f500f2b（清单 C:\\LOCAL\\DSHA\\repo\\out\\t27\\apk-embed-dual\\apk-embed-manifest.json；目录全集 engine-811013fbaa84ad08,engine-baseline-sha16,engine-current,engine-staging,engine-trusted-keys.json,engine-update-scheduler.json,engine-update-scheduler.json.tmp）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "engine_dir_count": 1,
+            "engine_dir_name_regex": "^engine-[0-9a-f]{16}$",
+            "engine_dir_sha_matches_assets": true
+          }
+        },
+        {
+          "id": "s3",
+          "type": "assert",
+          "name": "引擎 listening 且入口回传（端口/token 从当次 logcat entryUrl 取，§6 轮换口径）",
+          "status": "failed",
+          "duration_ms": 963,
+          "timeout_s": 240,
+          "assertions": [
+            {
+              "key": "logcat_contains",
+              "expect": "dsh web listening",
+              "actual": false,
+              "ok": false,
+              "detail": "logcat 含 \"dsh web listening\"=false"
+            },
+            {
+              "key": "entry_url_present",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "entryUrl=http://127.0.0.1:42437/?token=pku6FnVuNzzk5pISfbrSbuSD45EV2fwvmE7CYhLNgQA"
+            },
+            {
+              "key": "entry_url_port_nonzero",
+              "expect": true,
+              "actual": "42437",
+              "ok": true,
+              "detail": "entryUrl 端口=42437"
+            },
+            {
+              "key": "entry_url_token_present",
+              "expect": true,
+              "actual": true,
+              "ok": true,
+              "detail": "entryUrl token 参数=true（http://127.0.0.1:42437/?token=pku6FnVuNzzk5pISfbrSbuSD45EV2fwvmE7CYhLNgQA）"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "logcat_contains": "dsh web listening",
+            "entry_url_present": true,
+            "entry_url_port_nonzero": true,
+            "entry_url_token_present": true
+          }
+        },
+        {
+          "id": "s4",
+          "type": "assert",
+          "name": "引擎 HTTP 面就绪（未鉴权探活 401 属 listening 证据，RUNBOOK 口径）",
+          "status": "passed",
+          "duration_ms": 357,
+          "timeout_s": 240,
+          "assertions": [
+            {
+              "key": "http_status",
+              "expect": 401,
+              "actual": 401,
+              "ok": true,
+              "detail": "GET / → HTTP 401"
+            }
+          ],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": null,
+          "expect": {
+            "http_status": 401
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shot",
+          "name": "首启后应用前台截图（像素面人审取证：截屏非黑；非判定）",
+          "status": "passed",
+          "duration_ms": 771,
+          "timeout_s": 240,
+          "assertions": [],
+          "applied": null,
+          "error": null,
+          "skip_reason": null,
+          "shot": {
+            "path": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t20-onb-first-v3\\shots\\onb-first-001-s5.png",
+            "abs": "C:\\LOCAL\\DSHA\\repo\\qa\\reports\\t20-onb-first-v3\\shots\\onb-first-001-s5.png",
+            "bytes": 745913
+          },
+          "shot_ok": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "steps_total": 5,
+    "steps_passed": 2,
+    "steps_failed": 3,
+    "steps_skipped": 0,
+    "shots_total": 1,
+    "shots_missing": 0,
+    "cases_incomplete": 0,
+    "duration_ms": 185067
+  }
+}

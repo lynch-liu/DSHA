@@ -9,8 +9,8 @@
       "surface": "device",
       "device": ["real"],
       "status": "active",
-      "last_run": null,
-      "evidence": null
+      "last_run": "2026-12-30",
+      "evidence": "reports/t20-onb-first-v4（device real，QA_ALLOW_PM_CLEAR=1 门控留痕）：s2/s3/s4 PASS——engine-811013fbaa84ad08 落位、entryUrl 取到、HTTP 401；R1 冷启 listening 85-200s 击穿 180s 预算（timeout 修订待 QA-T21⑤）；R2 装机引擎无装配清单（构建侧）"
     },
     "ONB-ASSETS-001": {
       "fr": ["FR-ONB-2"],
@@ -644,7 +644,7 @@
     }
   },
   "frs": {
-    "FR-ONB-1": { "title": "首启解压引擎并启动 listening", "cases": ["ONB-FIRST-001"], "status": "active", "last_run": null },
+    "FR-ONB-1": { "title": "首启解压引擎并启动 listening", "cases": ["ONB-FIRST-001"], "status": "active", "last_run": "2026-12-30" },
     "FR-ONB-2": { "title": "内嵌 Node 运行时 + dsh 引擎，壳更新自带新出厂包", "cases": ["ONB-ASSETS-001"], "status": "active", "last_run": null },
     "FR-UI-1": { "title": "WebView 加载官方 Web UI 并完成 mock 登录", "cases": ["UI-WEB-001"], "status": "active", "last_run": null },
     "FR-UI-3": { "title": "设置页分区（旧七区 UI-SET-001 + 六组实证 UI-SET-002，D-2 待裁决）", "cases": ["UI-SET-001", "UI-SET-002"], "status": "active", "last_run": null },

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DSHA QA 报告 · 20261230-233559-asi1nc</title>
+<style>
+  :root { --bg:#0f1420; --panel:#171e2e; --line:#2a3550; --fg:#e7ecf5; --muted:#93a0b8; --ok:#3ddc84; --bad:#ff6b6b; --skip:#f5c451; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.6 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+  .wrap { max-width:980px; margin:0 auto; padding:24px 20px 60px; }
+  header.report { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+  h1 { margin:0 0 6px; font-size:20px; }
+  .meta { color:var(--muted); font-size:13px; }
+  .badges { margin:10px 0 0; display:flex; gap:8px; flex-wrap:wrap; }
+  .badge { padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid var(--line); }
+  .badge.passed { color:var(--ok); border-color:var(--ok); }
+  .badge.failed { color:var(--bad); border-color:var(--bad); }
+  .badge.skipped { color:var(--skip); border-color:var(--skip); }
+  .badge.incomplete { color:#ff9f43; border-color:#ff9f43; }
+  .stats { display:flex; gap:18px; flex-wrap:wrap; margin:14px 0 0; color:var(--muted); font-size:13px; }
+  .stats b { color:var(--fg); }
+  .case { margin-top:22px; }
+  .case-head { border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:12px; }
+  .case-head h2 { margin:0; font-size:16px; }
+  .case-meta { color:var(--muted); font-size:12.5px; margin-top:4px; }
+  .case-meta code { background:#0b101b; border:1px solid var(--line); border-radius:4px; padding:1px 6px; }
+  .case-stats { margin-top:6px; font-size:13px; }
+  .step { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--line); border-radius:8px; padding:10px 14px; margin-bottom:10px; }
+  .step.passed { border-left-color:var(--ok); }
+  .step.failed { border-left-color:var(--bad); }
+  .step.skipped { border-left-color:var(--skip); }
+  .step-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .step-no { color:var(--muted); min-width:18px; }
+  .step-id { background:#0b101b; border:1px solid var(--line); border-radius:4px; padding:1px 6px; color:#9fc3ff; }
+  .step-type { font-size:11px; padding:1px 8px; border-radius:4px; border:1px solid var(--line); color:var(--muted); text-transform:uppercase; }
+  .step-name { flex:1; min-width:200px; }
+  .step-meta { color:var(--muted); font-size:12px; }
+  .step-body { margin-top:8px; }
+  pre { background:#0b101b; border:1px solid var(--line); border-radius:6px; padding:10px; overflow:auto; font-size:12.5px; }
+  table.asserts { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px; }
+  table.asserts th, table.asserts td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  table.asserts th { background:#0b101b; color:var(--muted); font-weight:600; }
+  table.asserts code { color:#9fc3ff; }
+  .ok-cell { color:var(--ok); }
+  .bad-cell { color:var(--bad); }
+  tr.bad { background:rgba(255,107,107,.07); }
+  .detail { border-radius:6px; padding:8px 10px; font-size:13px; }
+  .detail.skip { background:rgba(245,196,81,.09); color:var(--skip); }
+  .detail.fail { background:rgba(255,107,107,.09); color:var(--bad); margin-top:6px; }
+  .shot { margin-top:8px; }
+  .shot img { max-width:320px; border:1px solid var(--line); border-radius:6px; display:block; }
+  .shot-note { color:var(--muted); font-size:12px; margin-top:6px; }
+  footer { margin-top:28px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="report">
+    <h1>DSHA QA 运行报告 <span class="meta">· 20261230-233559-asi1nc</span></h1>
+    <div class="meta">设备 <b>real</b> · 引擎 qa-engine 0.1.0 · Node v24.22.3 · 生成于 2026-12-30T15:39:04.566Z</div>
+    <div class="badges"><span class="badge failed">FAILED</span><span class="badge">退出码 1</span></div>
+    <div class="stats">
+      <span>用例 <b>1</b>（PASS 0 / FAIL 1）</span>
+      <span>步骤 <b>5</b></span>
+      <span class="ok-cell">PASS <b>2</b></span>
+      <span class="bad-cell">FAIL <b>3</b></span>
+      <span class="badge skipped" style="color:var(--skip)">SKIP <b>0</b>（不算失败，R6）</span>
+      <span>截图 <b>1</b></span>
+      <span>用时 <b>185067ms</b></span>
+    </div>
+  </header>
+
+  <section class="case">
+    <header class="case-head">
+      <h2>1. 首启校验解压内嵌引擎并启动 listening（FR-ONB-1）</h2>
+      <div class="case-meta">
+        <code>ONB-FIRST-001</code> · layer <code>L5</code> · surface <code>device</code>
+        · FR FR-ONB-1 · 设备 <code>real</code>
+        · 状态 <code>active</code>
+        · 截图链 <b class="ok-cell">完整</b>
+      </div>
+      <div class="case-stats">5 步 · <span class="ok-cell">PASS 2</span> · <span class="bad-cell">FAIL 3</span> · SKIP 0</div>
+    </header>
+    <div class="steps"><div class="step failed"><div class="step-head">
+    <span class="step-no">1</span>
+    <code class="step-id">s1</code>
+    <span class="step-type t-action">action</span>
+    <span class="step-name">冷首启（pm clear 后启动 MainActivity；R7：真机首启方案需队长向用户确认）</span>
+    <span class="badge failed">FAIL</span>
+    <span class="step-meta">182667ms · 超时 180s</span>
+  </div><div class="step-body"></div></div><div class="step failed"><div class="step-head">
+    <span class="step-no">2</span>
+    <code class="step-id">s2</code>
+    <span class="step-type t-assert">assert</span>
+    <span class="step-name">engine.zip 校验解压落 files/engine-&lt;sha16&gt;/（sha16 = zip sha256 前 16 位）</span>
+    <span class="badge failed">FAIL</span>
+    <span class="step-meta">308ms · 超时 240s</span>
+  </div><div class="step-body"><table class="asserts"><thead><tr><th>断言键</th><th>期望</th><th>实际</th><th>判定</th></tr></thead><tbody><tr class="">
+      <td><code>engine_dir_count</code></td>
+      <td>1</td>
+      <td>1</td>
+      <td class="ok-cell">✓ files/ 下 engine-&lt;sha16&gt; 目录实测 1 个（engine-811013fbaa84ad08；全集 engine-811013fbaa84ad08,engine-baseline-sha16,engine-current,engine-staging,engine-trusted-keys.json,engine-update-scheduler.json,engine-update-scheduler.json.tmp）</td>
+    </tr><tr class="">
+      <td><code>engine_dir_name_regex</code></td>
+      <td>^engine-[0-9a-f]{16}$</td>
+      <td>[&quot;engine-811013fbaa84ad08&quot;]</td>
+      <td class="ok-cell">✓ 目录名 engine-811013fbaa84ad08 vs 正则 ^engine-[0-9a-f]{16}$</td>
+    </tr><tr class="bad">
+      <td><code>engine_dir_sha_matches_assets</code></td>
+      <td>true</td>
+      <td>null</td>
+      <td class="bad-cell">✗ 设备 engine 目录命中清单 sha16=无 vs 装配清单 archive.sha16=22ada28d0f500f2b（清单 C:\LOCAL\DSHA\repo\out\t27\apk-embed-dual\apk-embed-manifest.json；目录全集 engine-811013fbaa84ad08,engine-baseline-sha16,engine-current,engine-staging,engine-trusted-keys.json,engine-update-scheduler.json,engine-update-scheduler.json.tmp）</td>
+    </tr></tbody></table></div></div><div class="step failed"><div class="step-head">
+    <span class="step-no">3</span>
+    <code class="step-id">s3</code>
+    <span class="step-type t-assert">assert</span>
+    <span class="step-name">引擎 listening 且入口回传（端口/token 从当次 logcat entryUrl 取，§6 轮换口径）</span>
+    <span class="badge failed">FAIL</span>
+    <span class="step-meta">963ms · 超时 240s</span>
+  </div><div class="step-body"><table class="asserts"><thead><tr><th>断言键</th><th>期望</th><th>实际</th><th>判定</th></tr></thead><tbody><tr class="bad">
+      <td><code>logcat_contains</code></td>
+      <td>dsh web listening</td>
+      <td>false</td>
+      <td class="bad-cell">✗ logcat 含 &quot;dsh web listening&quot;=false</td>
+    </tr><tr class="">
+      <td><code>entry_url_present</code></td>
+      <td>true</td>
+      <td>true</td>
+      <td class="ok-cell">✓ entryUrl=http://127.0.0.1:42437/?token=pku6FnVuNzzk5pISfbrSbuSD45EV2fwvmE7CYhLNgQA</td>
+    </tr><tr class="">
+      <td><code>entry_url_port_nonzero</code></td>
+      <td>true</td>
+      <td>42437</td>
+      <td class="ok-cell">✓ entryUrl 端口=42437</td>
+    </tr><tr class="">
+      <td><code>entry_url_token_present</code></td>
+      <td>true</td>
+      <td>true</td>
+      <td class="ok-cell">✓ entryUrl token 参数=true（http://127.0.0.1:42437/?token=pku6FnVuNzzk5pISfbrSbuSD45EV2fwvmE7CYhLNgQA）</td>
+    </tr></tbody></table></div></div><div class="step passed"><div class="step-head">
+    <span class="step-no">4</span>
+    <code class="step-id">s4</code>
+    <span class="step-type t-assert">assert</span>
+    <span class="step-name">引擎 HTTP 面就绪（未鉴权探活 401 属 listening 证据，RUNBOOK 口径）</span>
+    <span class="badge passed">PASS</span>
+    <span class="step-meta">357ms · 超时 240s</span>
+  </div><div class="step-body"><table class="asserts"><thead><tr><th>断言键</th><th>期望</th><th>实际</th><th>判定</th></tr></thead><tbody><tr class="">
+      <td><code>http_status</code></td>
+      <td>401</td>
+      <td>401</td>
+      <td class="ok-cell">✓ GET / → HTTP 401</td>
+    </tr></tbody></table></div></div><div class="step passed"><div class="step-head">
+    <span class="step-no">5</span>
+    <code class="step-id">s5</code>
+    <span class="step-type t-shot">shot</span>
+    <span class="step-name">首启后应用前台截图（像素面人审取证：截屏非黑；非判定）</span>
+    <span class="badge passed">PASS</span>
+    <span class="step-meta">771ms · 超时 240s</span>
+  </div><div class="step-body"><div class="shot">
+      <img src="C:\LOCAL\DSHA\repo\qa\reports\t20-onb-first-v3\shots\onb-first-001-s5.png" alt="步骤 s5 截图（mock 占位）">
+      <div class="shot-note">📷 C:\LOCAL\DSHA\repo\qa\reports\t20-onb-first-v3\shots\onb-first-001-s5.png · 745913 字节 · 截图是人审取证，<b>不是判定依据</b>（R3）</div>
+      
+    </div></div></div></div>
+  </section>
+
+  <footer>
+    判定口径：R3 —— 判定一律走机器可检断言（DOM 状态/API 响应/…），截图供人审，不作为 PASS 依据；
+    R6 —— SKIP/blocked 如实标注，设备忙 = SKIP 不是 FAIL；R8 —— quarantined 用例显示「隔离中」，不静默删除；
+    R11 —— shot 步不判 pass/fail，但报告必须含截图链：截图文件缺失/空/非 PNG ⇒ 报告判 incomplete（产品判定不受影响）。
+    退出码：0 = 全绿（或纯 SKIP；incomplete 不改退出码契约）· 1 = 存在 FAIL · 2 = 用法/结构错误。
+  </footer>
+</div>
+</body>
+</html>
