@@ -18,7 +18,11 @@ function stripComment(line) {
 
 function parseScalar(raw) {
   if (raw === '') return null;
-  if (raw.length >= 2 && ((raw[0] === "'" && raw.endsWith("'")) || (raw[0] === '"' && raw.endsWith('"')))) {
+  if (raw.length >= 2 && raw[0] === "'" && raw.endsWith("'")) {
+    // YAML 单引号标量：字面量——反斜杠原样保留（webview_url_regex 等正则 expect 依赖此口径），仅 '' 转义为 '
+    return raw.slice(1, -1).replace(/''/g, "'");
+  }
+  if (raw.length >= 2 && raw[0] === '"' && raw.endsWith('"')) {
     return raw.slice(1, -1).replace(/\\(.)/g, (_, c) => (c === 'n' ? '\n' : c));
   }
   if (raw === 'true') return true;
