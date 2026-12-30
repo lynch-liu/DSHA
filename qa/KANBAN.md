@@ -53,8 +53,7 @@
 
 - **阶段 0 · 地基**（~2 天）：✅ **完成收口**（21:52）。QA-T1 ✅ schema+审计工具（队长核验签收）；QA-T2 ✅ 执行引擎+报告器（队长实跑四条退出码路径+产物核验签收）；QA-T3 ✅ 矩阵骨架（队长自核）。引擎 CLI `qa run` 可用，退出码契约 0/1/2 冻结。
 - 阶段 1 · 闭环切片（~3 天）：🔄 spec ✅（T4/T4b/T4c）· 驱动 ✅（T5 emulator / T6 real，验收②挂起 D-QA-7）· QA-T5b ✅ RPC 两段式（真机信封流 PASS）· QA-T5c 插件键映射修复 + QA-T8 L1 主机侧驱动编写中 · **设备验证整体挂起待用户放行（只读诊断除外）**
-- 阶段 2 · PRD 完整度审计（~2 天）：🔄 开工（纯文档调研，不受 D-QA-7 限制）——QA-T7 派 test-architect
-- 阶段 2 · PRD 完整度审计（~2 天）：未开始
+- 阶段 2 · PRD 完整度审计（~2 天）：✅ **完成收口**——QA-T7 报告落盘 `repo/qa/notes/prd-audit/`（prd-audit-report.md + fr-matrix.md）：66 FR 条目 = 实证完全覆盖 52 / 部分·代码级 8 / 实证偏差 3 / 缺失 3（PRD 自标 ❌ 无隐瞒）/ 登记项 4；偏差 D-1..D-5 与反向缺口 G-1..G-6 已列，**M3 裁决项报用户**（D-QA-9）
 - 阶段 3 · 按 FR 组铺开（spec-writers×6 并行）：未开始
 - 阶段 4 · 防回归加固（~2 天）：未开始
 - 阶段 5 · CI 集成 + MAINTENANCE.md（~2 天）：未开始
@@ -68,6 +67,7 @@
 - **D-QA-5**（2026-12-30，队长）：MAINTENANCE.md 提前落仓（用户维护指南要求，不等阶段 5）——M1–M7 场景路由 + 用例生命周期 + 防回归门禁 + 职责矩阵 + 评审节奏 + 版本管理；阶段 1 验收时用一次真实 M1 场景演练验证指南可用性。
 - **D-QA-7**（2026-12-30，用户指令，覆盖 R7 节奏）：pm clear com.dsh.shell 方案**同意**，但**真机/模拟器实际验证整体延后**——用户 M4 收尾开发中正在使用开发环境（真机 192.168.31.157 与模拟器 emulator-5554 均属共享资源）。调整：① QA-T6 验收②（pm clear 冷首启闭环）挂起，待用户通知恢复；② emulator 装机复跑挂起；③ 所有设备触碰型执行一律等待用户放行；④ 编写/调研/计划类工作（spec、驱动、PRD 审计、CI 配置）继续推进。**澄清（队长，22:26）**：只读诊断（adb forward HTTP 探针、run-as ls、logcat 读取）不改动应用状态，属编写期验证允许；挂起范围=pm clear / 装机安装 / UI 交互流 / 任何写设备数据的操作。
 - **D-QA-8**（2026-12-30，队长裁决，源自 QA-T5b s2 FAIL 归因）：驱动插件目录键映射 bug——spec 注释已写明映射规则（去 @scope 前缀 + 连字符转下划线），驱动漏非 scope 名连字符转换，实测 7/9（漏 dsh-skin-market、billion-context）→ QA-T5c 修复。**真实发现不受影响**：真机 profile node_modules 仅 7 个 manifest 插件（缺 dsh-agent-teams、dsh-help-me-to-ask），与构建清单 8+4 一致、与 PRD §5.2 的 9 脱节——M3 裁决项（PRD 更新 vs 构建修复）报用户；真机 engine 目录 sha16=3d9ebfe2adb8aa83 ≠ t27 清单 22ada28d0f500f2b，历史安装态非冷启动构建。
+- **D-QA-9**（2026-12-30，QA-T7 PRD 审计结论，队长登记；**M3 裁决项待用户**）：① **D-1 插件清单脱节证实 D-QA-6**——构建清单 generatedAt 2026-12-30T14:04:20Z = 8 插件+4 内置（缺 @nanmicoder/dsh-agent-teams、dsh-help-me-to-ask，多出 dsh-context，dshmarket 1.89.1→1.89.3，树 17,827 文件/138,979,343 B vs PRD 17,149/138,026,061）→ 用户裁决：更新 PRD §5.2 或修构建；② **D-2 PRD 描述陈旧**——FR-UI-3 实现为六组（t71 重做：LAN 移入 Shizuku 页 SettingsActivity.kt:541、自启移入权限页 :236、新增手机能力区 :33-34）→ 建议回写 PRD（成本低）；③ **D-3 FR-ENTRY-1 高估**——DeepLink.kt:68-74 仅 5 host（session/page/settings/share/open），permissions/engine/diagnostics/web 未实现、engine 走 Activity extra → 回写 PRD 或补实现；④ **D-4 FR-UI-5**——三语键数实测 383×3（PRD 写 311）→ 回写 PRD；⑤ **D-5 与 D-1 同源**。反向缺口 G-1..G-6（App 经验记忆 AppNotesStore+/app-notes、allow-version 豁免开关、LAN 回环中继、引擎更新检查节奏改版 EngineUpdateScheduler、Geofence 触发、手机能力五组开关区+磁贴状态刷新）→ 下版补登记 PRD。审计全程纯文档调研（D-QA-7），矩阵 JSON 未动（队长域）。
 - **D-QA-6**（2026-12-30，队长裁决，源自 QA-T5 待裁决三项）：① **plugin_count 口径**：今日构建清单 `android/build/preinstalled-plugins.json` = 8 预装（dshmarket/dsh-skin-market/dsh-claude-style/@device1999/dsh-session-archive-delete/dsh-better-sidebar/billion-context/dsh-subagent-models/dsh-context）+ 4 内置，**与 PRD §5.2 的 9 插件清单脱节**（缺 dsh-agent-teams、dsh-help-me-to-ask，多出 dsh-context）→ spec 保持 PRD 口径不迁就构建物，装机 FAIL 即真实发现，报用户走 M3 裁决（更新 PRD 或修构建）；② permission_summary_present → permission_zone_present（可测量口径）；③ RPC 端点两段式 `<service>/<method>` + client-request 信封（t65 §7 推翻结论 + S-1 真实 WebView 流量 + TriggerHub.kt:466 实证），单段 POST /api/plugins 必然 404。
 
 ## §5 变更流程
