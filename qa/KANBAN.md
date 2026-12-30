@@ -55,7 +55,7 @@
 - **阶段 0 · 地基**（~2 天）：✅ **完成收口**（21:52）。QA-T1 ✅ schema+审计工具（队长核验签收）；QA-T2 ✅ 执行引擎+报告器（队长实跑四条退出码路径+产物核验签收）；QA-T3 ✅ 矩阵骨架（队长自核）。引擎 CLI `qa run` 可用，退出码契约 0/1/2 冻结。
 - 阶段 1 · 闭环切片（~3 天）：🔄 spec ✅（T4/T4b/T4c）· 驱动 ✅（T5 emulator / T6 real，验收②挂起 D-QA-7）· QA-T5b ✅ RPC 两段式（真机信封流 PASS）· QA-T5c ✅ 插件键映射修复（真机只读复跑 s2：9 键逐一有 actual，6 true+3 false 如实报）· QA-T8 ✅ L1 主机侧驱动（构建侧真实发现 D-QA-10） · **设备验证整体挂起待用户放行（只读诊断除外）**
 - 阶段 2 · PRD 完整度审计（~2 天）：✅ **完成收口**——QA-T7 报告落盘 `repo/qa/notes/prd-audit/`（prd-audit-report.md + fr-matrix.md）：66 FR 条目 = 实证完全覆盖 52 / 部分·代码级 8 / 实证偏差 3 / 缺失 3（PRD 自标 ❌ 无隐瞒）/ 登记项 4；偏差 D-1..D-5 与反向缺口 G-1..G-6 已列，**M3 裁决项报用户**（D-QA-9）
-- 阶段 3 · 按 FR 组铺开：🔄 已开工——QA-T9（spec-writer：stage3-plan.md 分组计划 + 首批不受 M3 裁决影响的组 spec：shk/upg/diag）；QA-T10（framework-engineer：CI 工作流 PR 门禁 + 设备作业门控，D-QA-7 兼容）
+- 阶段 3 · 按 FR 组铺开：🔄 首批完成——QA-T9 ✅（stage3-plan.md 11 组计划 + 首批 6 用例 shk/upg/diag：矩阵已登记，audit-matrix exit=0 零孤儿）；QA-T10（framework-engineer：CI 工作流 PR 门禁 + 设备作业门控，D-QA-7 兼容）进行中
 - 阶段 4 · 防回归加固（~2 天）：未开始
 - 阶段 5 · CI 集成 + MAINTENANCE.md（~2 天）：未开始
 

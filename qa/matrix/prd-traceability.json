@@ -71,6 +71,66 @@
       "status": "active",
       "last_run": null,
       "evidence": null
+    },
+    "SHK-GUIDE-001": {
+      "fr": ["FR-SHK-2"],
+      "title": "Shizuku 区四入口可达（FR-SHK-2）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "SHK-CARD-001": {
+      "fr": ["FR-SHK-4"],
+      "title": "未就绪卡片 + 双通道探针（FR-SHK-4）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "UPGSIGN-001": {
+      "fr": ["FR-UPG-2"],
+      "title": "sha256/Ed25519 拒装主机门禁（FR-UPG-2，零设备）",
+      "layer": "L1",
+      "surface": "engine",
+      "device": ["host-engine"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "UPGCHECK-001": {
+      "fr": ["FR-UPG-1"],
+      "title": "升级全链（FR-UPG-1，real-only，D-QA-7 挂起）",
+      "layer": "L5",
+      "surface": "device",
+      "device": ["real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "DIAGDOCTOR-001": {
+      "fr": ["FR-DIAG-2"],
+      "title": "一键体检入口（FR-DIAG-2）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
+    },
+    "DIAGMGMT-001": {
+      "fr": ["FR-DIAG-3"],
+      "title": "引擎管理页状态卡/检查更新/高级区（FR-DIAG-3）",
+      "layer": "L4",
+      "surface": "native",
+      "device": ["emulator", "real"],
+      "status": "active",
+      "last_run": null,
+      "evidence": null
     }
   },
   "frs": {
@@ -79,7 +139,13 @@
     "FR-UI-1": { "title": "WebView 加载官方 Web UI 并完成 mock 登录", "cases": ["UI-WEB-001"], "status": "active", "last_run": null },
     "FR-UI-3": { "title": "设置页七区可达且逐项可操作", "cases": ["UI-SET-001"], "status": "active", "last_run": null },
     "FR-ENTRY-1": { "title": "深链唤起", "cases": ["ENTRY-NATIVE-001", "ENTRY-WEB-001"], "status": "active", "last_run": null },
-    "FR-ENG-2": { "title": "9 插件预装载", "cases": ["ENG-PLUG-001"], "status": "active", "last_run": null }
+    "FR-ENG-2": { "title": "9 插件预装载", "cases": ["ENG-PLUG-001"], "status": "active", "last_run": null },
+    "FR-SHK-2": { "title": "Shizuku 区四入口可达", "cases": ["SHK-GUIDE-001"], "status": "active", "last_run": null },
+    "FR-SHK-4": { "title": "未就绪卡片+双通道探针", "cases": ["SHK-CARD-001"], "status": "active", "last_run": null },
+    "FR-UPG-1": { "title": "升级全链", "cases": ["UPGCHECK-001"], "status": "active", "last_run": null },
+    "FR-UPG-2": { "title": "sha256/Ed25519 拒装主机门禁", "cases": ["UPGSIGN-001"], "status": "active", "last_run": null },
+    "FR-DIAG-2": { "title": "一键体检入口", "cases": ["DIAGDOCTOR-001"], "status": "active", "last_run": null },
+    "FR-DIAG-3": { "title": "引擎管理页状态卡/检查更新/高级区", "cases": ["DIAGMGMT-001"], "status": "active", "last_run": null }
   },
   "deferrals": []
 }
