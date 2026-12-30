@@ -171,7 +171,9 @@ function main(argv) {
   return findings.length || drift.length ? 1 : 0;
 }
 
-Promise.resolve(main(process.argv.slice(2))).catch((e) => {
+// main() 已返回正确退出码（findings/drift → 1，无 → 0）；此前返回值被丢弃、进程恒 exit 0，
+// 「exit 0」验收项空转（QA-T19 发现，队长确认）。此处兑现返回值。
+Promise.resolve(main(process.argv.slice(2))).then((code) => process.exit(code)).catch((e) => {
   console.error(`[结构错误] ${e.message}`);
   process.exit(2);
 });

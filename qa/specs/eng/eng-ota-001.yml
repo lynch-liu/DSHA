@@ -1,17 +1,11 @@
-# eng-ota-001.yml — 阶段 3 批次 4：FR-ENG-5 纯 JS 引擎 OTA 与壳解耦
-# 口径来源：PRD §5.2 FR-ENG-5（纯 JS 引擎 OTA 与壳解耦；原生库只随 APK，AD-7）、
-#   M3；t6 升级证据（0.3.0-rc.4→0.4.0-rc.1 全链 PASS，引擎目录替换而 profile 保留）。
-# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
-# D-QA-7：纯编写，零设备（主机门禁口径：引擎目录可替换、profile 不动）。
-id: ENG-OTA-001
-title: 引擎目录替换而 profile 保留（FR-ENG-5，主机门禁）
+﻿# eng-ota-001.yml 鈥?闃舵 3 鎵规 4锛欶R-ENG-5 绾?JS 寮曟搸 OTA 涓庡３瑙ｈ€?# 鍙ｅ緞鏉ユ簮锛歅RD 搂5.2 FR-ENG-5锛堢函 JS 寮曟搸 OTA 涓庡３瑙ｈ€︼紱鍘熺敓搴撳彧闅?APK锛孉D-7锛夈€?#   M3锛泃6 鍗囩骇璇佹嵁锛?.3.0-rc.4鈫?.4.0-rc.1 鍏ㄩ摼 PASS锛屽紩鎿庣洰褰曟浛鎹㈣€?profile 淇濈暀锛夈€?# R1锛氬０鏄庡紡鏁版嵁锛屾棤鑴氭湰閫昏緫锛汻3锛氬垽瀹氳蛋 assert锛宻hot 浠呭彇璇併€?# D-QA-7锛氱函缂栧啓锛岄浂璁惧锛堜富鏈洪棬绂佸彛寰勶細寮曟搸鐩綍鍙浛鎹€乸rofile 涓嶅姩锛夈€?id: ENG-OTA-001
+title: 寮曟搸鐩綍鏇挎崲鑰?profile 淇濈暀锛團R-ENG-5锛屼富鏈洪棬绂侊級
 layer: L1
 surface: engine
 fr:
   - FR-ENG-5
 device:
-  - emulator
-  - real
+  - host-engine
 status: active
 owner: spec-writer
 tags:
@@ -21,26 +15,24 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 解包引擎包 fixture 并定位 profile（解耦口径：引擎目录可替换、profile 不动）
-    params:
+    name: 瑙ｅ寘寮曟搸鍖?fixture 骞跺畾浣?profile锛堣В鑰﹀彛寰勶細寮曟搸鐩綍鍙浛鎹€乸rofile 涓嶅姩锛?    params:
       action: unpack_engine_fixture
       engine_dir: files/engine-current
       profile_dir: files/dsh-home/profiles/dsh-mobile
 
   - id: s2
     type: assert
-    name: 引擎 OTA 为纯 JS（原生库只随 APK，无 so 随引擎包）
-    expect:
+    name: 寮曟搸 OTA 涓虹函 JS锛堝師鐢熷簱鍙殢 APK锛屾棤 so 闅忓紩鎿庡寘锛?    expect:
       engine_payload_js_only: true
       native_libs_apk_only: true
 
   - id: s3
     type: assert
-    name: 引擎目录替换后 profile dsh-mobile 不被替换（解耦成立）
+    name: 寮曟搸鐩綍鏇挎崲鍚?profile dsh-mobile 涓嶈鏇挎崲锛堣В鑰︽垚绔嬶級
     expect:
       profile_survives_engine_swap: true
 
   - id: s4
     type: shot
-    name: 解耦审计报告截图（证据非判定）
+    name: 瑙ｈ€﹀璁℃姤鍛婃埅鍥撅紙璇佹嵁闈炲垽瀹氾級
     path: shots/eng-ota-001-s4.png

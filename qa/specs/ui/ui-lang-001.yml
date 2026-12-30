@@ -1,19 +1,13 @@
-# ui-lang-001.yml — 阶段 3 批次 4：FR-UI-5 壳 UI 三语资源化
-# 口径来源：PRD §5.1 FR-UI-5（en/zh/ru 三语全量资源化）。审计 D-4：三语键数 PRD 写
-#   「307→311」，实测 values/values-zh/values-ru 各 **383 键**（三 locale 对齐；t18 基线
-#   307 → 后续新增 76）。方向一致（zh 已不再是 en 回落），数值陈旧——**D-4 待裁决**
-#   （回写 PRD）。本用例按实测 383 键锚定。
-# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
-# D-QA-7：纯编写，零设备（主机字符串表门禁）。
-id: UI-LANG-001
-title: 三语键数对齐 383 且 zh 非回落（FR-UI-5，D-4 待裁决）
+﻿# ui-lang-001.yml 鈥?闃舵 3 鎵规 4锛欶R-UI-5 澹?UI 涓夎璧勬簮鍖?# 鍙ｅ緞鏉ユ簮锛歅RD 搂5.1 FR-UI-5锛坋n/zh/ru 涓夎鍏ㄩ噺璧勬簮鍖栵級銆傚璁?D-4锛氫笁璇敭鏁?PRD 鍐?#   銆?07鈫?11銆嶏紝瀹炴祴 values/values-zh/values-ru 鍚?**383 閿?*锛堜笁 locale 瀵归綈锛泃18 鍩虹嚎
+#   307 鈫?鍚庣画鏂板 76锛夈€傛柟鍚戜竴鑷达紙zh 宸蹭笉鍐嶆槸 en 鍥炶惤锛夛紝鏁板€奸檲鏃р€斺€?*D-4 寰呰鍐?*
+#   锛堝洖鍐?PRD锛夈€傛湰鐢ㄤ緥鎸夊疄娴?383 閿敋瀹氥€?# R1锛氬０鏄庡紡鏁版嵁锛屾棤鑴氭湰閫昏緫锛汻3锛氬垽瀹氳蛋 assert锛宻hot 浠呭彇璇併€?# D-QA-7锛氱函缂栧啓锛岄浂璁惧锛堜富鏈哄瓧绗︿覆琛ㄩ棬绂侊級銆?id: UI-LANG-001
+title: 涓夎閿暟瀵归綈 383 涓?zh 闈炲洖钀斤紙FR-UI-5锛孌-4 寰呰鍐筹級
 layer: L1
 surface: engine
 fr:
   - FR-UI-5
 device:
-  - emulator
-  - real
+  - host-engine
 status: active
 owner: spec-writer
 tags:
@@ -24,8 +18,7 @@ tags:
 steps:
   - id: s1
     type: action
-    name: 解包三语字符串表（values/values-zh/values-ru）
-    params:
+    name: 瑙ｅ寘涓夎瀛楃涓茶〃锛坴alues/values-zh/values-ru锛?    params:
       action: load_string_tables
       locales:
         - en
@@ -34,7 +27,7 @@ steps:
 
   - id: s2
     type: assert
-    name: values/values-zh/values-ru 三 locale 键数对齐且＝383
+    name: values/values-zh/values-ru 涓?locale 閿暟瀵归綈涓旓紳383
     expect:
       locales: 3
       key_count_each: 383
@@ -42,12 +35,11 @@ steps:
 
   - id: s3
     type: assert
-    name: zh 非空回落（zh 键为真实译文非 en 拷贝）；ru 零 CJK
+    name: zh 闈炵┖鍥炶惤锛坺h 閿负鐪熷疄璇戞枃闈?en 鎷疯礉锛夛紱ru 闆?CJK
     expect:
       zh_not_fallback_to_en: true
       ru_zero_cjk: true
 
   - id: s4
     type: shot
-    name: 字符串表审计报告截图（证据非判定）
-    path: shots/ui-lang-001-s4.png
+    name: 瀛楃涓茶〃瀹¤鎶ュ憡鎴浘锛堣瘉鎹潪鍒ゅ畾锛?    path: shots/ui-lang-001-s4.png

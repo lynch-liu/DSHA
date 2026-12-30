@@ -9,7 +9,7 @@
 |---|---|---|
 | **D-1**（已裁决=D-QA-6，备案） | FR-ENG-2 预装插件清单脱节：构建清单 8+4 vs PRD §5.2 的 9 | 已在 KANBAN 裁决，随下方构建侧一并处理 |
 | **D-2** | FR-UI-3 设置页分区口径陈旧（PRD 描述高于实现） | 回写 PRD（成本低于补实现） |
-| **D-3** | FR-ENTRY-1 深链 host 覆盖被 PRD 高估（DeepLink.kt 只按 host 解析，`?page=` 不支持——QA 实测冷启热发均落顶层设置页） | 回写 PRD 或补齐实现 |
+| **D-3** | FR-ENTRY-1 深链 host 覆盖被 PRD 高估（DeepLink.kt 只按 host 解析，`?page=` 不支持——QA 实测冷启热发均落顶层设置页；QA-T21 已按 host 锚定修订 10 个用例 expect，ui-page-002/automgt-001 原误锚 MainActivity 已修正） | 回写 PRD 或补齐实现 |
 | **D-4** | FR-UI-5 三语键数陈旧 | 回写 PRD |
 | **D-5** | FR-ENG-7 工具面部分缺失（dsh-help-me-to-ask 未入 0.4 构建清单；同 D-1 根因） | 随构建侧一并裁决 |
 
@@ -25,7 +25,7 @@
 
 | 编号 | 事实 | 建议 |
 |---|---|---|
-| **R1** | 冷启 listening 实测 85–200s 波动，击穿 onb-first-001 的 180s 步骤预算（引擎随后照常拉起；ShellActivity 5×45s=225s 重试窗口说明慢冷启在设计预期内） | spec timeout_ms→300（QA-T21⑤ 已在办）；或引擎侧优化冷启（产品决策） |
+| **R1** | 冷启 listening 实测 85–200s 波动，击穿 onb-first-001 的 180s 步骤预算（引擎随后照常拉起；ShellActivity 5×45s=225s 重试窗口说明慢冷启在设计预期内） | **QA 侧已处理**：timeout_ms 180→300s（QA-T21⑤）；引擎侧优化冷启仍属产品决策 |
 
 ## D. 环境态补验（需要你操作一次）
 
