@@ -1,0 +1,40 @@
+# ui-lang-001.yml — 阶段 3 批次 4：FR-UI-5 壳 UI 三语资源化
+# 口径来源：PRD §5.1 FR-UI-5（en/zh/ru 三语全量资源化）。审计 D-4：三语键数 PRD 写
+#   「307→311」，实测 values/values-zh/values-ru 各 **383 键**（三 locale 对齐；t18 基线
+#   307 → 后续新增 76）。方向一致（zh 已不再是 en 回落），数值陈旧——**D-4 待裁决**
+#   （回写 PRD）。本用例按实测 383 键锚定。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，零设备（主机字符串表门禁）。
+id: UI-LANG-001
+title: 三语键数对齐 383 且 zh 非回落（FR-UI-5，D-4 待裁决）
+layer: L1
+surface: engine
+fr:
+  - FR-UI-5
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - i18n
+  - host-gate
+
+steps:
+  - id: s1
+    type: assert
+    name: values/values-zh/values-ru 三 locale 键数对齐且＝383
+    expect:
+      locales: 3
+      key_count_each: 383
+      locales_aligned: true
+
+  - id: s2
+    type: assert
+    name: zh 非空回落（zh 键为真实译文非 en 拷贝）；ru 零 CJK
+    expect:
+      zh_not_fallback_to_en: true
+      ru_zero_cjk: true
+
+  - id: s3
+    type: shot
+    name: 字符串表审计报告截图（证据非判定）
+    path: shots/ui-lang-001-s3.png

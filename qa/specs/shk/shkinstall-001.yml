@@ -1,0 +1,54 @@
+# shkinstall-001.yml — 阶段 3 批次 2：FR-SHK-1 内置 Shizuku APK 一键装/升
+# 口径来源：PRD §5.4 FR-SHK-1（内置官方 Shizuku APK 一键装/升，构建期哈希+签名校验）、
+#   ShizukuInstaller.kt:20（assets/shizuku/shizuku.apk，hash+签名校验）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；安装动作执行等用户放行。
+id: SHKINSTALL-001
+title: Shizuku APK 一键装/升且构建期哈希+签名校验（FR-SHK-1）
+layer: L4
+surface: native
+fr:
+  - FR-SHK-1
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - shizuku
+
+steps:
+  - id: s1
+    type: action
+    name: 打开设置页 Shizuku 区安装入口
+    params:
+      deep_link: 'dshdroid://settings'
+      page: shizuku
+      timeout_ms: 30000
+
+  - id: s2
+    type: assert
+    name: 内置 Shizuku APK 资产在位且构建期哈希+签名校验通过
+    expect:
+      shizuku_apk_embedded: true
+      hash_verified: true
+      signature_verified: true
+
+  - id: s3
+    type: action
+    name: 一键安装/升级 Shizuku APK
+    params:
+      action: install_shizuku
+
+  - id: s4
+    type: assert
+    name: 安装完成且版本为官方最新
+    expect:
+      install_completed: true
+      version_current: true
+
+  - id: s5
+    type: shot
+    name: Shizuku 安装页截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/shkinstall-001-s5.png

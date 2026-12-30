@@ -1,0 +1,39 @@
+# permdev-001.yml — 阶段 3 批次 2：FR-PERM-5 dev 口径 adb am start
+# 口径来源：PRD §5.4 FR-PERM-5（dev 口径 adb am start 直接唤起权限页）、
+#   PermissionActivity.kt:33（exported，dev 直起）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等放行。
+id: PERMDEV-001
+title: dev 口径 adb am start 唤起权限页（FR-PERM-5）
+layer: L3
+surface: device
+fr:
+  - FR-PERM-5
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - permissions
+  - dev
+
+steps:
+  - id: s1
+    type: action
+    name: adb am start 直起 PermissionActivity（dev 口径）
+    params:
+      am_start: 'com.dsh.shell/.PermissionActivity'
+
+  - id: s2
+    type: assert
+    name: 权限页前台且 15 项目录在位
+    expect:
+      activity: com.dsh.shell/.PermissionActivity
+      permission_item_count: 15
+
+  - id: s3
+    type: shot
+    name: dev 直起权限页截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/permdev-001-s3.png

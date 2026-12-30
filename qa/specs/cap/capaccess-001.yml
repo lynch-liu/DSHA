@@ -1,0 +1,40 @@
+# capaccess-001.yml — 阶段 3 批次 2：FR-CAP-7 无障碍手机操作
+# 口径来源：PRD §5.3 FR-CAP-7（无障碍授权后的手机操作，D-8 新增目标）、
+#   CapabilityScreenTools.kt:132（contentDescription 读取）、M2b 能力集真机通过；
+#   注记：Xiaomi/ColorOS 等 ROM 未测，执行时按真机 ROM 如实标注。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: CAPACCESS-001
+title: 无障碍授权后手机操作可用（FR-CAP-7）
+layer: L3
+surface: device
+fr:
+  - FR-CAP-7
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - accessibility
+
+steps:
+  - id: s1
+    type: action
+    name: 无障碍服务授权后发起手机操作（点击 contentDescription 目标）
+    params:
+      action: click_by_description
+
+  - id: s2
+    type: assert
+    name: contentDescription 读取与点击落点一致
+    expect:
+      accessibility_granted: true
+      content_description_resolved: true
+      click_landed: true
+
+  - id: s3
+    type: shot
+    name: 无障碍操作截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/capaccess-001-s3.png

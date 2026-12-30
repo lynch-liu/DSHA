@@ -1,0 +1,46 @@
+# upgstream-001.yml — 阶段 3 批次 2：FR-UPG-6 卷下载健壮性
+# 口径来源：PRD §5.6 FR-UPG-6（流式校验避免大包 OOM；kill/断网/低电不损坏现有版本；
+#   断点续传）、EngineDownloader.kt:29（BUFFER=64*1024）、:144-157（sha256 边下边算）、
+#   t6 OOM 修复真机全流程 PASS。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：主机侧只读驱动，不碰设备。
+id: UPGCACHE-001
+title: 流式 64KB 下载与 kill/断网不损坏现有版本（FR-UPG-6）
+layer: L1
+surface: engine
+fr:
+  - FR-UPG-6
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - upgrade
+  - host-gate
+
+steps:
+  - id: s1
+    type: action
+    name: 大包流式下载（64KB 缓冲，边下边算 sha256）
+    params:
+      buffer_kb: 64
+      size_min: 300000000
+
+  - id: s2
+    type: assert
+    name: 下载中 kill 不损坏现有版本（current 指针不动）
+    expect:
+      streaming_sha256_ok: true
+      kill_safe: true
+      current_unchanged: true
+
+  - id: s3
+    type: assert
+    name: 断网重试与断点续传口径成立
+    expect:
+      resume_supported: true
+      network_retry_backoff: true
+
+  - id: s4
+    type: shot
+    name: 流式下载报告截图（证据非判定）
+    path: shots/upgcache-001-s4.png

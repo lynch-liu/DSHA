@@ -1,0 +1,51 @@
+# autoagent-001.yml — 阶段 3 批次 3：FR-AUTO-6 Agent 动作腿
+# 口径来源：PRD §5.5 FR-AUTO-6（Agent 动作腿：起 auto_<ruleId>_<uuid> 会话，带引擎认证
+#   Cookie 且同源 origin；LAN 下不因 watchdog 误杀离线）、t31 真机 agent 腿端到端 PASS
+#   （t38 壳 session.create 200 + rule_runs started + automation 通知，证据
+#   t31-lan-agent/RESULT.md）、t20 cookie 修 / t22 origin 修 / t24 watchdog 修。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；LAN 真机执行等用户放行（real only）。
+id: AUTOAGENT-001
+title: Agent 动作腿起会话带认证 Cookie 且 LAN 不误杀（FR-AUTO-6）
+layer: L5
+surface: device
+fr:
+  - FR-AUTO-6
+device:
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - automation
+  - real-device
+
+steps:
+  - id: s1
+    type: action
+    name: 触发 Agent 腿规则（auto_<ruleId>_<uuid> 会话）
+    params:
+      trigger: agent
+      lan_mode: true
+
+  - id: s2
+    type: assert
+    name: 壳 session.create 200 + rule_runs started + automation 通知（cookie 认证同源）
+    expect:
+      session_create_200: true
+      session_id_pattern: auto_rule_uuid
+      cookie_authenticated: true
+      same_origin: true
+      rule_runs_started: true
+      automation_notification: true
+
+  - id: s3
+    type: assert
+    name: LAN 下 watchdog 探活不误杀离线
+    expect:
+      watchdog_no_false_kill: true
+
+  - id: s4
+    type: shot
+    name: Agent 腿 LAN 报告截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/autoagent-001-s4.png

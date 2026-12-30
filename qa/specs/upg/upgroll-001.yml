@@ -1,0 +1,45 @@
+# upgroll-001.yml — 阶段 3 批次 2：FR-UPG-3 探针失败自动回滚
+# 口径来源：PRD §5.6 FR-UPG-3（新版本探针失败自动回滚旧版可用 + 失败日志入口）、
+#   EngineUpdater.kt:254,296（探针失败回滚：删新目录+current 指回旧 sha16）。
+# 注记（U-3）：真机未触发失败探针报告——主机侧回滚状态机可验，回滚按钮实弹目检待用户。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: UPGROLL-001
+title: 探针失败自动回滚旧版可用且失败日志入口在位（FR-UPG-3）
+layer: L1
+surface: engine
+fr:
+  - FR-UPG-3
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - upgrade
+  - host-gate
+
+steps:
+  - id: s1
+    type: action
+    name: 注入探针失败（新版本 engine/<sha16> 就位后探针超时）
+    params:
+      probe_result: failed
+
+  - id: s2
+    type: assert
+    name: 自动回滚：current 指回旧 sha16、新目录删除、旧版可用
+    expect:
+      rolled_back: true
+      current_points_old_sha16: true
+      new_dir_removed: true
+      old_version_usable: true
+
+  - id: s3
+    type: assert
+    name: 失败日志入口在位（engine-update journal 记失败操作）
+    expect:
+      failure_log_entry_present: true
+
+  - id: s4
+    type: shot
+    name: 回滚状态机报告截图（证据非判定）
+    path: shots/upgroll-001-s4.png

@@ -1,0 +1,59 @@
+# shkadb-001.yml — 阶段 3 批次 2：FR-SHK-3 自连 ADB
+# 口径来源：PRD §5.4 FR-SHK-3（自连 ADB：mDNS 发现、SPAKE2 配对、通知 RemoteInput 输码、
+#   pm grant 取 WRITE_SECURE_SETTINGS、空闲 3 分钟断开）、LocalAdb.kt:18（mDNS+SPAKE2 配对）、
+#   AdbPairingReceiver.kt:9、AdbMdns.kt；注记：本轮真机仅验证 Shizuku 路径，自连 ADB 未做
+#   真机主验证（🟡），本用例为该 FR 首条真机主验证用例。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: SHKADB-001
+title: 自连 ADB：mDNS 发现→SPAKE2 配对→授权→空闲断开（FR-SHK-3）
+layer: L5
+surface: device
+fr:
+  - FR-SHK-3
+device:
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - shizuku
+  - real-device
+
+steps:
+  - id: s1
+    type: action
+    name: 发起自连 ADB（mDNS 发现）
+    params:
+      adb_mode: self_connect
+
+  - id: s2
+    type: assert
+    name: mDNS 发现到对端且 SPAKE2 配对发起
+    expect:
+      mdns_discovered: true
+      spake2_pairing_started: true
+
+  - id: s3
+    type: action
+    name: 通知 RemoteInput 输配对码
+    params:
+      input_via: remote_input
+
+  - id: s4
+    type: assert
+    name: 配对成功且 pm grant WRITE_SECURE_SETTINGS 生效
+    expect:
+      pairing_completed: true
+      write_secure_settings_granted: true
+
+  - id: s5
+    type: assert
+    name: 空闲 3 分钟自动断开
+    expect:
+      idle_disconnect_after_sec: 180
+
+  - id: s6
+    type: shot
+    name: 自连 ADB 全流程截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/shkadb-001-s6.png

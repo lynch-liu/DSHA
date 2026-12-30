@@ -1,0 +1,51 @@
+# compatalias-001.yml — 阶段 3 批次 3：FR-COMPAT-1 请求期插件资产别名
+# 口径来源：PRD §5.6 FR-COMPAT-1（别名：loopback + 裸根路径 + 白名单扩展 + 两处 node_modules
+#   + MIME + X-DSH-Compat: plugin-asset-alias）、t5 终验 PASS（200 + Content-Type WOFF2 +
+#   X-DSH-Compat 头 + cache-control: no-store + client-via: shouldInterceptRequest、
+#   FONTS 31/31 loaded、4 位图 OK、logcat 13 条 serve）、t21 0.4.0-rc.1 复验 PASS
+#   （CDP fetch 3 字体 200 + x-dsh-compat 头、logcat 6 条 serve）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: COMPATALIAS-001
+title: 插件资产别名 200 + X-DSH-Compat 头 + 字体全 loaded（FR-COMPAT-1）
+layer: L4
+surface: device
+fr:
+  - FR-COMPAT-1
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - compat
+
+steps:
+  - id: s1
+    type: action
+    name: CDP fetch 插件资产别名 URL（loopback + 裸根路径）
+    params:
+      fetch_url_type: plugin_asset_alias
+
+  - id: s2
+    type: assert
+    name: 200 + Content-Type WOFF2 + X-DSH-Compat: plugin-asset-alias + no-store
+    expect:
+      status_200: true
+      content_type_woff2: true
+      compat_header: plugin-asset-alias
+      cache_control_no_store: true
+      client_via: shouldInterceptRequest
+
+  - id: s3
+    type: assert
+    name: FONTS 31/31 loaded 且 4 位图 OK
+    expect:
+      fonts_loaded: 31
+      bitmaps_ok: 4
+
+  - id: s4
+    type: shot
+    name: 别名请求头报告截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/compatalias-001-s4.png

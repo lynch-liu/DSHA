@@ -1,0 +1,38 @@
+# eng-skin-001.yml — 阶段 3 批次 4：FR-ENG-4 插件/皮肤像桌面端一样安装
+# 口径来源：PRD §5.2 FR-ENG-4（插件/皮肤像桌面端一样安装）、同上（9 预装含皮肤市场
+#   与侧栏/团队/记忆等第三方插件）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: ENG-SKIN-001
+title: 皮肤市场安装与第三方插件可用（FR-ENG-4）
+layer: L4
+surface: device
+fr:
+  - FR-ENG-4
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - skin
+
+steps:
+  - id: s1
+    type: action
+    name: 打开皮肤市场安装一款皮肤
+    params:
+      market: skin
+
+  - id: s2
+    type: assert
+    name: 皮肤安装生效且第三方插件（侧栏/团队/记忆）可装可用
+    expect:
+      skin_install_applied: true
+      third_party_plugins_available: true
+
+  - id: s3
+    type: shot
+    name: 皮肤安装后界面截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/eng-skin-001-s3.png

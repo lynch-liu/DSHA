@@ -1,0 +1,51 @@
+# autonotify-001.yml — 阶段 3 批次 3：FR-AUTO-3 通知触发
+# 口径来源：PRD §5.5 FR-AUTO-3（通知使用权授予 + 通知到达驱动）、t14 通知使用权已授予 PASS、
+#   通知监听服务 BIND_NOTIFICATION_LISTENER 在 manifest。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: AUTONOTIFY-001
+title: 通知使用权授予后通知到达驱动规则（FR-AUTO-3）
+layer: L4
+surface: device
+fr:
+  - FR-AUTO-3
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - automation
+
+steps:
+  - id: s1
+    type: action
+    name: 授予通知使用权并确认监听服务绑定
+    params:
+      permission: notification_listener
+
+  - id: s2
+    type: assert
+    name: BIND_NOTIFICATION_LISTENER 在 manifest 且服务绑定在位
+    expect:
+      manifest_declared: true
+      service_bound: true
+
+  - id: s3
+    type: action
+    name: 注入目标通知到达
+    params:
+      inject_notification: true
+
+  - id: s4
+    type: assert
+    name: 通知到达驱动规则触发且 rule_runs 落库
+    expect:
+      notification_arrival_driven: true
+      rule_runs_written: true
+
+  - id: s5
+    type: shot
+    name: 通知触发报告截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/autonotify-001-s5.png

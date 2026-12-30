@@ -1,0 +1,44 @@
+# captools-001.yml — 阶段 3 批次 2：FR-CAP-2 14 项设备工具 RPC 可调
+# 口径来源：PRD §5.3 FR-CAP-2（14 项设备工具从桩转真并经 RPC 真机可调）、
+#   docs/T104-tools-14.md、CapabilityDeviceTools.kt:19-60 / CapabilityFileTools.kt /
+#   CapabilityScreenTools.kt / CapabilityNotificationTools.kt。
+# 注记（U-9）：0.4 构建下 android 插件 engines 门禁未复验——执行时如门禁拦工具调用，
+#   如实 FAIL 报 U-9，不改 expect。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: CAPTOOLS-001
+title: 14 项设备工具经 RPC 逐一可调（FR-CAP-2）
+layer: L2
+surface: bridge
+fr:
+  - FR-CAP-2
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - device-tools
+
+steps:
+  - id: s1
+    type: action
+    name: 能力桥 list 枚举工具清单
+    params:
+      rpc_method: capability_list
+
+  - id: s2
+    type: assert
+    name: 工具数 14 且白名单工具逐一 invoke 返回结构化结果
+    expect:
+      tool_count: 14
+      whitelist_tools_invoke_ok: true
+      tools:
+        - app_list
+        - app_launch
+        - contacts_search
+        - screen_capture
+        - notification_list
+
+  - id: s3
+    type: shot
+    name: 工具调用报告截图（证据非判定）
+    path: shots/captools-001-s3.png

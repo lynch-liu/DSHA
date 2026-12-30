@@ -1,0 +1,37 @@
+# autosteps-001.yml — 阶段 3 批次 3：FR-AUTO-5 steps 直调 CapabilityHub
+# 口径来源：PRD §5.5 FR-AUTO-5（steps 直调 CapabilityHub，不启引擎不调模型）、
+#   t14 触发→门禁→执行→落库→通知链路通；Steps 不受 Agent 腿 401 影响。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: AUTOSTEPS-001
+title: steps 直调 CapabilityHub 链路（FR-AUTO-5）
+layer: L2
+surface: bridge
+fr:
+  - FR-AUTO-5
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - automation
+
+steps:
+  - id: s1
+    type: action
+    name: 触发规则并执行 steps（直调 CapabilityHub，不启引擎不调模型）
+    params:
+      steps_direct_hub: true
+
+  - id: s2
+    type: assert
+    name: 触发→门禁→执行→落库→通知链路通且 Steps 不受 Agent 腿 401 影响
+    expect:
+      chain_reachable: true
+      no_engine_start: true
+      no_model_call: true
+      agent_leg_401_immune: true
+
+  - id: s3
+    type: shot
+    name: steps 链路报告截图（证据非判定）
+    path: shots/autosteps-001-s3.png

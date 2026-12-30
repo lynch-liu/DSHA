@@ -1,0 +1,54 @@
+# entry-notify-001.yml — 阶段 3 批次 4：FR-ENTRY-2 通知入口
+# 口径来源：PRD §4.5/§5.5 FR-ENTRY-2（有任务在跑/待审批/待解锁通知，点击回对应
+#   WebUI 视图；通知不因 WebView 未启动而失败）、t11 通知渠道与深链主机测试通过。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: ENTRY-NOTIFY-001
+title: 通知点击回对应视图且不依赖 WebView 已启动（FR-ENTRY-2）
+layer: L4
+surface: device
+fr:
+  - FR-ENTRY-2
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - notification
+
+steps:
+  - id: s1
+    type: action
+    name: WebView 未启动态下发三类通知（在跑/待审批/待解锁）
+    params:
+      webview_not_started: true
+      notification_types:
+        - running
+        - pending_approval
+        - pending_unlock
+
+  - id: s2
+    type: assert
+    name: 通知发送不失败（不依赖 WebView 已启动）
+    expect:
+      notification_delivered: 3
+
+  - id: s3
+    type: action
+    name: 依次点击三类通知
+    params:
+      click_each: true
+
+  - id: s4
+    type: assert
+    name: 点击回对应 WebUI 视图（session/page 路由）
+    expect:
+      view_reached_per_type: true
+      routing_correct: true
+
+  - id: s5
+    type: shot
+    name: 通知点击落点截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/entry-notify-001-s5.png

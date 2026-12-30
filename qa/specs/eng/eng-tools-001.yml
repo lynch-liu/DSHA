@@ -1,0 +1,49 @@
+# eng-tools-001.yml — 阶段 3 批次 4：FR-ENG-7 其余工具面
+# 口径来源：PRD §5.2 FR-ENG-7（其余工具面：billion-context（libbili_node.so，
+#   127.0.0.1:18787）、dsh-help-me-to-ask、subagent-models 等预装插件可用）。
+#   审计 D-5：**dsh-help-me-to-ask 不在 0.4 构建清单**（与 D-1 同源）→ 按构建清单
+#   锚定写，help-me-to-ask 期望位 false＝真实发现（装机核对见 ENG-PLUG2-001）；
+#   **D-5 待裁决**（随 D-1 合并处理）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: ENG-TOOLS-001
+title: 工具面插件可用性（FR-ENG-7，D-5 待裁决）
+layer: L3
+surface: device
+fr:
+  - FR-ENG-7
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - plugins
+  - pending_adjudication
+
+steps:
+  - id: s1
+    type: assert
+    name: billion-context ACP 代理 127.0.0.1:18787 就绪（docs/ARCHITECTURE.md:168）
+    expect:
+      acp_proxy_ready: true
+      acp_endpoint: 127.0.0.1:18787
+
+  - id: s2
+    type: assert
+    name: subagent-models 在构建清单且可用
+    expect:
+      subagent_models_in_manifest: true
+      subagent_models_loaded: true
+
+  - id: s3
+    type: assert
+    name: dsh-help-me-to-ask 不在 0.4 构建清单（D-5 真实发现，非用例缺陷）
+    expect:
+      help_me_to_ask_in_manifest: false
+
+  - id: s4
+    type: shot
+    name: 工具面核对截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/eng-tools-001-s4.png

@@ -1,0 +1,62 @@
+# upgcheck-001.yml — 阶段 3 首批：FR-UPG-1 引擎升级全链（真机专项）
+# 口径来源：PRD §5.6 FR-UPG-1（检查更新→下载→验签→暂存→空闲重启→提交 全链；stable/beta 通道、
+#   自动检查开关、双确认）、§4.3 状态机（Unknown→…→Committed）、硬规则①只升不降、
+#   t6 真机 0.3.0-rc.4→0.4.0-rc.1 PASS 口径（下载 361,425,766 B→探针 ENGINE_LISTEN+HTTP 401→
+#   冷重启 engine dir=engine-<sha16>）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：真机执行挂起待用户放行（本用例仅编写，执行以放行后为准）。
+id: UPGCHECK-001
+title: 引擎升级全链：检查→下载→验签→暂存→重启→提交（FR-UPG-1）
+layer: L5
+surface: device
+fr:
+  - FR-UPG-1
+device:
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - upgrade
+  - real-device
+
+steps:
+  - id: s1
+    type: action
+    name: 打开原生引擎管理页
+    params:
+      page: engine_mgmt
+      timeout_ms: 30000
+
+  - id: s2
+    type: assert
+    name: 当前状态卡与当前版本标签在位
+    expect:
+      activity: com.dsh.shell/.MainActivity
+      status_card_present: true
+      current_version_label_present: true
+
+  - id: s3
+    type: action
+    name: 检查更新（stable 通道，双确认口径）
+    params:
+      channel: stable
+      confirm: dual
+
+  - id: s4
+    type: assert
+    name: 更新状态机落终态（up_to_date 或 available→…→committed，只升不降）
+    expect:
+      state_in:
+        - up_to_date
+        - available
+        - downloading
+        - verifying
+        - staged
+        - committed
+      monotonic_upgrade_only: true
+
+  - id: s5
+    type: shot
+    name: 引擎管理页/升级结果截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/upgcheck-001-s5.png

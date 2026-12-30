@@ -1,0 +1,53 @@
+# entry-shortcut-001.yml — 阶段 3 批次 4：FR-ENTRY-5 快捷方式 + requestPinShortcut + 侧键
+# 口径来源：PRD §4.5/§5.5 FR-ENTRY-5（静态/动态快捷方式 + requestPinShortcut；
+#   可绑侧键）、t11/EntryCheck。**部分覆盖标注**：真机是否绑定侧键未记（PRD 自标），
+#   侧键绑定验证列为待补项。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: ENTRY-SHORTCUT-001
+title: 快捷方式与 requestPinShortcut（FR-ENTRY-5，侧键待补）
+layer: L4
+surface: device
+fr:
+  - FR-ENTRY-5
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - shortcut
+  - partial
+
+steps:
+  - id: s1
+    type: action
+    name: 长按应用图标观察静态/动态快捷方式
+    params:
+      launcher: long_press
+
+  - id: s2
+    type: assert
+    name: 静态/动态快捷方式发布在位
+    expect:
+      static_shortcuts_present: true
+      dynamic_shortcuts_present: true
+
+  - id: s3
+    type: action
+    name: requestPinShortcut 钉一张快捷方式
+    params:
+      pin_shortcut: true
+
+  - id: s4
+    type: assert
+    name: 钉快捷方式成功；侧键绑定验证列为待补（真机未记）
+    expect:
+      pin_shortcut_ok: true
+      side_key_binding_status: pending_evidence
+
+  - id: s5
+    type: shot
+    name: 快捷方式菜单截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/entry-shortcut-001-s5.png

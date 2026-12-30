@@ -4,7 +4,7 @@
 // → 逐步执行（action/assert/shot）→ 汇总 → 写 result.json + report.html + shots/*.png。
 //
 // 退出码：0 = 全绿（或纯 SKIP，SKIP 不算失败）· 1 = 存在 FAIL · 2 = 用法/结构错误。
-import { readFileSync } from 'node:fs';
+import { readFileSync, rmSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { UsageError, SpecError, loadSpecFile, stepTimeout } from './spec.mjs';
@@ -31,9 +31,11 @@ function printUsage() {
 选项：
   --spec <path>     用例 YAML（可重复；按 spec-schema.json 校验）
   --device <name>   设备/驱动（默认 mock；已实现：${AVAILABLE_DEVICES.join(', ')}）
+  --serial <serial> emulator 驱动设备 serial（缺省取唯一 emulator-*；多台须显式）
   --out <dir>       产物目录（默认 repo/qa/reports/<run-id>）
   --run-id <id>     运行 ID（默认 <时间戳>-<随机>）
   --schema <path>   JSON Schema（默认 repo/qa/tools/spec-schema.json）
+  --reporter <name> 报告器（json|html|both，默认 both；CI 可只留 json 产物）
   --mock-fail <sN>  mock 故障注入：该步强制 FAIL（演练退出码语义，可重复）
   --mock-skip <sN>  mock 故障注入：该步 SKIP（模拟设备忙，R6，可重复）
   -h, --help        本帮助
@@ -45,16 +47,22 @@ function printUsage() {
 function parseArgs(argv) {
   const opts = {
     command: null, specs: [], device: 'mock', out: null, runId: null,
-    schema: DEFAULT_SCHEMA, mockFail: [], mockSkip: [],
+    schema: DEFAULT_SCHEMA, reporter: 'both', mockFail: [], mockSkip: [], serial: null,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === 'run') opts.command = 'run';
     else if (a === '--spec') opts.specs.push(argv[++i]);
     else if (a === '--device') opts.device = argv[++i];
+    else if (a === '--serial') opts.serial = argv[++i];
     else if (a === '--out') opts.out = argv[++i];
     else if (a === '--run-id') opts.runId = argv[++i];
     else if (a === '--schema') opts.schema = argv[++i];
+    else if (a === '--reporter') {
+      const v = argv[++i];
+      if (!['json', 'html', 'both'].includes(v)) throw new UsageError(`--reporter 取值须为 json|html|both（收到 ${v}）`);
+      opts.reporter = v;
+    }
     else if (a === '--mock-fail') opts.mockFail.push(argv[++i]);
     else if (a === '--mock-skip') opts.mockSkip.push(argv[++i]);
     else if (a === '--help' || a === '-h') { printUsage(); return null; }
@@ -71,6 +79,20 @@ function withTimeout(promise, seconds, label) {
     timer = setTimeout(() => reject(new Error(`步骤超时（${seconds}s）`)), seconds * 1000);
   });
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+// R11 截图链校验：shot 产物必须落盘、非空、PNG 魔数（\x89PNG\r\n\x1a\n）
+export function verifyShotChain(shot) {
+  if (!shot || !shot.abs) return false;
+  try {
+    if (!existsSync(shot.abs)) return false;
+    const st = statSync(shot.abs);
+    if (st.size === 0) return false;
+    const head = readFileSync(shot.abs);
+    return head.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  } catch {
+    return false;
+  }
 }
 
 async function runCase(specFile, device, outDir) {
@@ -107,7 +129,7 @@ async function runCase(specFile, device, outDir) {
             else rec.status = 'passed';
           } else if (step.type === 'assert') {
             rec.expect = step.expect;
-            rec.assertions = device.evaluateAssert(step.expect);
+            rec.assertions = await withTimeout(Promise.resolve(device.evaluateAssert(step.expect)), rec.timeout_s, step.id);
             const failReason = device.isFailed(step.id);
             if (failReason) {
               rec.status = 'failed';
@@ -120,6 +142,9 @@ async function runCase(specFile, device, outDir) {
             const failReason = device.isFailed(step.id);
             rec.status = failReason ? 'failed' : 'passed';
             if (failReason) rec.error = failReason;
+            // R11 截图取证：shot 步不判 pass/fail，但报告必须含截图链——
+            // 落盘文件缺失/空/非 PNG ⇒ 截图链断裂，判 incomplete（报告完整性问题，非产品 FAIL）
+            rec.shot_ok = verifyShotChain(rec.shot);
           } else {
             rec.status = 'failed';
             rec.error = `未知步骤类型 ${step.type}（schema 枚举应为 action/assert/shot）`;
@@ -133,6 +158,10 @@ async function runCase(specFile, device, outDir) {
     rec.duration_ms = elapsedMs(t0);
     caseResult.steps.push(rec);
   }
+  // R11：截图链完整性（shot 步全部 shot_ok 才算报告完整；断裂 ⇒ incomplete，不影响产品判定）
+  const shotSteps = caseResult.steps.filter((s) => s.type === 'shot');
+  caseResult.complete = shotSteps.length === 0 || shotSteps.every((s) => s.shot_ok === true);
+  caseResult.shots_missing = shotSteps.filter((s) => s.shot_ok !== true).length;
   return caseResult;
 }
 
@@ -169,6 +198,7 @@ export async function main(argv) {
     device = createDevice(opts.device, {
       failSteps: new Set(opts.mockFail),
       skipSteps: new Set(opts.mockSkip),
+      serial: opts.serial,
     });
   } catch (e) {
     console.error(`[结构错误] ${e.message}`);
@@ -200,22 +230,33 @@ export async function main(argv) {
   const skippedCount = steps.filter((s) => s.status === 'skipped').length;
   const passedCount = steps.length - failedCount - skippedCount;
   const allSkipped = steps.length > 0 && failedCount === 0 && passedCount === 0;
-  const exitCode = failedCount > 0 ? 1 : 0; // 纯 SKIP 不算失败（R6）
-  const verdict = failedCount > 0 ? 'failed' : allSkipped ? 'skipped' : 'passed';
+  const incompleteCases = cases.filter((c) => !c.complete).length; // R11 截图链断裂
+  const exitCode = failedCount > 0 ? 1 : 0; // 纯 SKIP 不算失败（R6）；incomplete 是报告完整性问题，不改退出码契约
+  const verdict = failedCount > 0 ? 'failed' : incompleteCases > 0 ? 'incomplete' : allSkipped ? 'skipped' : 'passed';
 
   const result = buildResult({
     runId, generatedAt: nowIso(), device: opts.device, exitCode, verdict,
     cases, durationMs, engineVersion: ENGINE_VERSION,
   });
 
-  // 5. 产物
+  // 5. 产物（--reporter json|html|both，CI 可只要 json 产物）
   const resultPath = writeResult(result, outDir);
   const htmlPath = `${outDir}/report.html`;
-  writeText(htmlPath, renderReport(result));
+  if (opts.reporter === 'html' || opts.reporter === 'both') writeText(htmlPath, renderReport(result));
+  if (opts.reporter === 'html') {
+    // html-only 模式：result.json 不落盘（CI 只验渲染管线时可用）
+    rmSync(resultPath, { force: true });
+  }
 
-  console.log(`\n汇总：${cases.length} 用例 · ${steps.length} 步 · PASS ${passedCount} · FAIL ${failedCount} · SKIP ${skippedCount} · 截图 ${result.summary.shots_total} · 用时 ${durationMs}ms`);
-  console.log(`result.json → ${resultPath}`);
-  console.log(`report.html → ${htmlPath}`);
-  console.log(`退出码 ${exitCode}（${verdict === 'failed' ? '存在 FAIL' : verdict === 'skipped' ? '纯 SKIP，不算失败' : '全绿'}）`);
+  console.log(`\n汇总：${cases.length} 用例 · ${steps.length} 步 · PASS ${passedCount} · FAIL ${failedCount} · SKIP ${skippedCount} · 截图 ${result.summary.shots_total} · 截图链断裂用例 ${incompleteCases}${incompleteCases ? '（R11：报告 incomplete）' : ''} · 用时 ${durationMs}ms`);
+  console.log(`reporter=${opts.reporter} · result.json → ${resultPath} · report.html → ${htmlPath}`);
+  console.log(`退出码 ${exitCode}（${verdict === 'failed' ? '存在 FAIL' : verdict === 'incomplete' ? '截图链断裂：报告 incomplete（产品判定不受影响，R11）' : verdict === 'skipped' ? '纯 SKIP，不算失败' : '全绿'}）`);
   return exitCode;
+}
+
+// 直接执行入口：node cli.mjs run --spec <用例.yml> --device <driver> [--out <dir>]
+// （此前缺失该守卫：直接 node cli.mjs run … 会静默 exit 0——main 只被导出无人调用，
+//  t8-host-e2e 首跑即踩到；补上后 `qa run` 命令行形态才真正端到端。）
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main(process.argv.slice(2)).then((code) => process.exit(code));
 }

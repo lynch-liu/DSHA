@@ -1,0 +1,51 @@
+# autotrig-001.yml — 阶段 3 批次 3：FR-AUTO-1 TriggerHub 规则核心迁移
+# 口径来源：PRD §5.5 FR-AUTO-1（四类触发器：定时/通知/充电/区域；条件；
+#   cooldownSeconds/dailyLimit/不重叠；同规则模型与 DB）、t10 JVM 单测 49/0 全绿、
+#   t14 实库 DDL 与 RuleSchema 一致 PASS。
+# 注记（G-5）：PRD FR-AUTO-1 需求文本含「区域」触发器（Geofence），审计 G-5 指出 FR-AUTO
+#   表枚举只列 TIME/NOTIFICATION/CHARGING——按需求文本四类口径写，区域触发器用例
+#   覆盖围栏进入/离开事件（TriggerReceiver.kt:31、TriggerHub.kt:196,412-413）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: AUTOTRIG-001
+title: TriggerHub 四类触发器与冷却/限额/不重叠约束（FR-AUTO-1）
+layer: L2
+surface: bridge
+fr:
+  - FR-AUTO-1
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - automation
+
+steps:
+  - id: s1
+    type: action
+    name: 加载规则模型并跑 TriggerHub JVM 口径（49/0 基线）
+    params:
+      suite: TriggerHubTest
+
+  - id: s2
+    type: assert
+    name: 四类触发器注册（定时/通知/充电/区域 Geofence）与条件求值
+    expect:
+      trigger_types:
+        - time
+        - notification
+        - charging
+        - geofence
+      condition_eval: true
+
+  - id: s3
+    type: assert
+    name: cooldownSeconds/dailyLimit/不重叠约束生效
+    expect:
+      cooldown_enforced: true
+      daily_limit_enforced: true
+      no_overlap: true
+
+  - id: s4
+    type: shot
+    name: 规则模型报告截图（证据非判定）
+    path: shots/autotrig-001-s4.png

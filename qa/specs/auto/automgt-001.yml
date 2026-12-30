@@ -1,0 +1,59 @@
+# autoui-001.yml — 阶段 3 批次 3：FR-AUTO-7 自动化管理 UI
+# 口径来源：PRD §5.5 FR-AUTO-7（自动化管理 UI：列表、新建/编辑/启停、保存落库）、
+#   AutomationActivity 存在；t19 设置页⑦自动化规则区（已启用规则数摘要，读失败回落 0，
+#   onCreate/onResume 双调用）；t32 表单保存落库 PASS（rules 表行+spec 正确+引擎采纳排程）；
+#   t35/t36② UI 可见性复验 PASS。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: AUTOMGT-001
+title: 自动化管理 UI 列表/新建/启停与保存落库（FR-AUTO-7）
+layer: L4
+surface: native
+fr:
+  - FR-AUTO-7
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - automation
+
+steps:
+  - id: s1
+    type: action
+    name: 打开设置页⑦自动化规则区
+    params:
+      deep_link: 'dshdroid://settings'
+      page: automation
+      timeout_ms: 30000
+
+  - id: s2
+    type: assert
+    name: 规则列表与已启用规则数摘要在位（读失败回落 0）
+    expect:
+      activity: com.dsh.shell/.MainActivity
+      rule_list_present: true
+      enabled_count_summary: true
+      read_fail_fallback_zero: true
+
+  - id: s3
+    type: action
+    name: 新建规则并保存（保存前 hideIme，成功显式 dismiss）
+    params:
+      form_action: create_rule
+      ime_handling: hide_before_save
+
+  - id: s4
+    type: assert
+    name: 保存落库：rules 表行 + spec 正确 + 引擎采纳排程
+    expect:
+      rules_row_written: true
+      spec_correct: true
+      engine_schedules: true
+
+  - id: s5
+    type: shot
+    name: 自动化管理页截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/automgt-001-s5.png

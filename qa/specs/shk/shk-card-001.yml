@@ -1,0 +1,42 @@
+# shk-card-001.yml — 阶段 3 首批：FR-SHK-4 Shizuku 未就绪卡片
+# 口径来源：PRD §5.4 FR-SHK-4（Shizuku 未就绪时显示卡片、就绪后自动继续）、
+#   DeviceShell.kt:4-5（双通道皆无抛 ShellUnavailableException）、ShellResult.kt:15（卡片 what 值）、
+#   ShellAccess.kt:143（开机启动提示）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: SHK-CARD-001
+title: Shizuku 未就绪卡片在位且双通道探针口径成立（FR-SHK-4）
+layer: L4
+surface: native
+fr:
+  - FR-SHK-4
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - shizuku
+
+steps:
+  - id: s1
+    type: action
+    name: 打开设置页 Shizuku 区（未就绪态观察卡片）
+    params:
+      deep_link: 'dshdroid://settings'
+      page: shizuku
+      timeout_ms: 30000
+
+  - id: s2
+    type: assert
+    name: 未就绪卡片节点在位（Shizuku 未就绪时；就绪后卡片消失并自动继续）
+    expect:
+      activity: com.dsh.shell/.SettingsActivity
+      shizuku_not_ready_card_present: true
+      shell_channel: dual
+
+  - id: s3
+    type: shot
+    name: 未就绪卡片截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/shk-card-001-s3.png

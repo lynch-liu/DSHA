@@ -1,0 +1,47 @@
+# capbg-001.yml — 阶段 3 批次 2：FR-CAP-4 后台屏（虚拟屏）
+# 口径来源：PRD §5.3 FR-CAP-4（后台屏虚拟屏：Android 14+ 门控，D-11 后全量基线可用；
+#   含按应用静音等）、BackgroundScreen.kt:16-18（虚拟显示+M2a/M2b）、
+#   DisplayOps.kt:6-16（am start --display、appops mute 台账）、
+#   CapabilityDeviceTools.kt:47-56（降级不阻断）、M2B-PLUS 六门真机 PASS。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: CAPBG-001
+title: 后台屏虚拟显示可用且按应用静音台账在位（FR-CAP-4）
+layer: L3
+surface: device
+fr:
+  - FR-CAP-4
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - background-screen
+
+steps:
+  - id: s1
+    type: action
+    name: 拉起后台屏（虚拟显示）
+    params:
+      display_mode: virtual
+
+  - id: s2
+    type: assert
+    name: 虚拟显示在位且目标应用可 --display 拉起
+    expect:
+      virtual_display_present: true
+      am_start_display_ok: true
+
+  - id: s3
+    type: assert
+    name: 按应用静音 appops 台账在位且降级不阻断
+    expect:
+      mute_ledger_present: true
+      degrade_non_blocking: true
+
+  - id: s4
+    type: shot
+    name: 后台屏截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/capbg-001-s4.png

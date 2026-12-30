@@ -1,0 +1,55 @@
+# entry-deep-002.yml — 阶段 3 批次 4：FR-ENTRY-1 深链按 5 host 实证锚定
+# 口径来源：QA-T7 审计 D-3（DeepLink.kt:68-74 实证）：实际仅解析 **session / page /
+#   settings / share / open** 5 个 host，未知 host 返回 null（不猜）。PRD §4.5/§5.5
+#   FR-ENTRY-1 声称的 permissions / engine / diagnostics / web/settings / web/session/<id>
+#   五类 host + settings 中：**permissions 仓库内无任何解析点**；engine 管理页与诊断页
+#   经 **Activity extra**（MainActivity.kt:63-64 EXTRA_SHOW_ENGINE_PAGE /
+#   EXTRA_SHOW_DOCTOR，:181-182 分发）而非深链 host 到达。**D-3 待裁决**（回写 PRD
+#   或补实现）；旧口径用例 ENTRY-NATIVE-001/ENTRY-WEB-001 保留（PRD 口径）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: ENTRY-DEEP-002
+title: 深链 5 host 实证锚定（FR-ENTRY-1，D-3 待裁决）
+layer: L3
+surface: native
+fr:
+  - FR-ENTRY-1
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - deep-link
+
+steps:
+  - id: s1
+    type: action
+    name: 依次唤起 5 个实证 host（session/page/settings/share/open）
+    params:
+      hosts:
+        - session
+        - page
+        - settings
+        - share
+        - open
+
+  - id: s2
+    type: assert
+    name: 5 host 各有落点且未知 host 返回 null 不猜
+    expect:
+      hosts_resolved: 5
+      unknown_host_returns_null: true
+
+  - id: s3
+    type: assert
+    name: engine/诊断页经 Activity extra 到达（EXTRA_SHOW_ENGINE_PAGE / EXTRA_SHOW_DOCTOR）
+    expect:
+      engine_page_via_extra: true
+      doctor_page_via_extra: true
+
+  - id: s4
+    type: shot
+    name: 深链落点截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/entry-deep-002-s4.png

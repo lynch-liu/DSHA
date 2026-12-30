@@ -1,0 +1,51 @@
+# ui-inject-001.yml — 阶段 3 批次 4：FR-UI-4 dsh Web 设置页注入 Android 设备区块
+# 口径来源：PRD §4.5/§5.1 FR-UI-4（种子插件 @dsh-android/plugin-android-settings：
+#   客户端半 ctx.slots.inject('settings.section')，id=android-settings，order=90：
+#   只读状态行 + 跳 dshdroid://settings 按钮；locale en/zh/ja/ru 七键；主机半注入
+#   __DSH_DSHA_DEVICE__ 引擎真实版本；cordis.patch.yml 挂载，删块即关）、
+#   t17 host-check 45/45 + M4SettingsEntryCheck 10/10，四语。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: UI-INJECT-001
+title: Web 设置页注入 Android 设备区块（FR-UI-4）
+layer: L4
+surface: webview
+fr:
+  - FR-UI-4
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - webview
+
+steps:
+  - id: s1
+    type: action
+    name: WebView 打开 dsh 设置页（settings.section 插槽）
+    params:
+      route: settings
+
+  - id: s2
+    type: assert
+    name: android-settings 区块注入在位（order=90，只读状态行 + 跳原生按钮）
+    expect:
+      slot_injected: settings.section
+      plugin_id: android-settings
+      order: 90
+      status_line_read_only: true
+      jump_to_native_button: true
+
+  - id: s3
+    type: assert
+    name: 主机半 __DSH_DSHA_DEVICE__ 注入引擎真实版本；四语文案在位
+    expect:
+      engine_device_version_injected: true
+      locales: 4
+
+  - id: s4
+    type: shot
+    name: Web 设置页 Android 设备区块截图（像素面人审取证：WebView 非零高度；非判定）
+    path: shots/ui-inject-001-s4.png

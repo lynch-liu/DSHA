@@ -1,0 +1,47 @@
+# upgcompat-001.yml — 阶段 3 批次 2：FR-UPG-4 升级后数据完整
+# 口径来源：PRD §5.6 FR-UPG-4（升级后会话数据/三方插件/工作区完整）、
+#   t6：升级后 9 插件预装 + SPA 正常；profile 在 DSH_HOME 不随引擎目录替换。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: UPGCOMPAT-001
+title: 升级后会话数据/三方插件/工作区完整（FR-UPG-4）
+layer: L5
+surface: device
+fr:
+  - FR-UPG-4
+device:
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - upgrade
+  - real-device
+
+steps:
+  - id: s1
+    type: action
+    name: 升级前快照（会话列表/三方插件清单/工作区清单）
+    params:
+      snapshot: pre_upgrade
+
+  - id: s2
+    type: action
+    name: 执行引擎升级全链（FR-UPG-1 口径）
+    params:
+      channel: stable
+      confirm: dual
+
+  - id: s3
+    type: assert
+    name: 升级后逐项对照：会话/三方插件/工作区完整，DSH_HOME profile 不随引擎目录替换
+    expect:
+      sessions_intact: true
+      third_party_plugins_intact: true
+      workspace_intact: true
+      profile_preserved: true
+
+  - id: s4
+    type: shot
+    name: 升级前后对照截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/upgcompat-001-s4.png

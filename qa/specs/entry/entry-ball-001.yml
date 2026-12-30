@@ -1,0 +1,55 @@
+# entry-ball-001.yml — 阶段 3 批次 4：FR-ENTRY-4 悬浮球
+# 口径来源：PRD §4.5/§5.5 FR-ENTRY-4（悬浮球 52dp，可关；主界面前台自动隐藏；
+#   点按/长按拖动/发送当前屏）、t21③ 悬浮球 182 px 点按移除、长按拖动 PASS。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: ENTRY-BALL-001
+title: 悬浮球 52dp 点按/长按拖动/发送当前屏（FR-ENTRY-4）
+layer: L4
+surface: device
+fr:
+  - FR-ENTRY-4
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - floating-ball
+
+steps:
+  - id: s1
+    type: action
+    name: 唤起悬浮球并观察尺寸
+    params:
+      overlay: floating_ball
+
+  - id: s2
+    type: assert
+    name: 悬浮球 52dp 在位且主界面前台自动隐藏
+    expect:
+      ball_size_dp: 52
+      auto_hide_on_foreground: true
+
+  - id: s3
+    type: action
+    name: 点按移除 + 长按拖动 + 发送当前屏
+    params:
+      gestures:
+        - tap_remove
+        - long_press_drag
+        - send_current_screen
+
+  - id: s4
+    type: assert
+    name: 三手势各自生效（t21③ 口径：点按移除、长按拖动 PASS）
+    expect:
+      tap_removes: true
+      long_press_drags: true
+      send_screen_works: true
+
+  - id: s5
+    type: shot
+    name: 悬浮球手势截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/entry-ball-001-s5.png

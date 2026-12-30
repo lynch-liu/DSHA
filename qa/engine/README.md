@@ -21,7 +21,8 @@ node repo/qa/engine/bin/qa.mjs run --spec repo/qa/specs/example/example-001.yml 
 | 选项 | 说明 |
 |---|---|
 | `--spec <path>` | 用例 YAML，可重复（多用例一次跑） |
-| `--device <name>` | 驱动名，默认 `mock`；其余设备驱动阶段 1 落地（显式报错，不静默） |
+| `--device <name>` | 驱动名，默认 `mock`；`emulator` = 模拟器 adb 驱动（QA-T4）；`real` = 真机驱动 OnePlus 7T Pro（QA-T6，复用 emulator 基座 + L5 专项）；其余驱动显式报错，不静默 |
+| `--serial <serial>` | emulator/real 驱动设备 serial（emulator 缺省取唯一 `emulator-*`；real 缺省取唯一非模拟器 device；多台时须显式传） |
 | `--out <dir>` | 产物目录，默认 `repo/qa/reports/<run-id>` |
 | `--run-id <id>` | 运行 ID，默认 `<时间戳>-<随机>` |
 | `--schema <path>` | JSON Schema，默认 `repo/qa/tools/spec-schema.json` |
@@ -46,6 +47,8 @@ src/schema.mjs        JSON Schema 子集校验器（同口径；不支持的关�
 src/spec.mjs          用例加载 + schema 校验 + 步骤超时解析
 src/png.mjs           占位截图 PNG 编码器（零依赖，CRC32 + deflate）
 src/drivers/mock.mjs  mock 设备驱动：模拟状态机 + 断言求值 + 故障注入
+src/drivers/emulator.mjs  emulator 设备驱动（QA-T4）：adb + uiautomator + CDP + run-as
+src/drivers/real.mjs  real 设备驱动（QA-T6）：复用 emulator 基座 + L5 首启专项（R7 pm clear 门控）
 src/drivers/registry.mjs  驱动注册表
 src/report/json.mjs   result.json 报告器
 src/report/html.mjs   report.html 报告器（步骤回放）

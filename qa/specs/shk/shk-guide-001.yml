@@ -1,0 +1,42 @@
+# shk-guide-001.yml — 阶段 3 首批：FR-SHK-2 Shizuku 引导四入口可达
+# 口径来源：PRD §5.4 FR-SHK-2（设置页② Shizuku 区四入口：授权/打开/安装/开发者选项）、
+#   SettingsActivity.kt（Shizuku 页）、EngineService.kt:88,133（授权窗自动弹）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: SHK-GUIDE-001
+title: 设置页 Shizuku 区四入口可达（FR-SHK-2）
+layer: L4
+surface: native
+fr:
+  - FR-SHK-2
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - shizuku
+
+steps:
+  - id: s1
+    type: action
+    name: 深链唤起原生设置页并落 Shizuku 区
+    params:
+      deep_link: 'dshdroid://settings'
+      page: shizuku
+      timeout_ms: 30000
+
+  - id: s2
+    type: assert
+    name: Shizuku 区四入口在位（授权/打开/安装/开发者选项）
+    expect:
+      activity: com.dsh.shell/.SettingsActivity
+      shizuku_zone_visible: true
+      entry_count: 4
+      entries_non_empty: true
+
+  - id: s3
+    type: shot
+    name: Shizuku 区整页截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/shk-guide-001-s3.png

@@ -27,6 +27,8 @@ export function buildResult({ runId, generatedAt, device, exitCode, verdict, cas
       device: c.device,
       status: c.status,
       quarantined: c.quarantined ?? false,
+      complete: c.complete ?? true, // R11：截图链完整性（shot 步全部落盘且为 PNG）
+      shots_missing: c.shots_missing ?? 0,
       steps: c.steps,
     })),
     summary: {
@@ -38,6 +40,8 @@ export function buildResult({ runId, generatedAt, device, exitCode, verdict, cas
       steps_failed: stepsFailed,
       steps_skipped: stepsSkipped,
       shots_total: steps.filter((s) => s.shot).length,
+      shots_missing: steps.filter((s) => s.type === 'shot' && s.shot_ok !== true).length, // R11 截图链断裂步数
+      cases_incomplete: cases.filter((c) => c.complete === false).length, // R11 截图链断裂用例数
       duration_ms: durationMs,
     },
   };

@@ -1,0 +1,52 @@
+# autonative-001.yml — 阶段 3 批次 3：FR-AUTO-8 不用 dsh-schedule
+# 口径来源：PRD §5.5 FR-AUTO-8（管理 UI 不用 dsh-schedule，沿用原生自动化页 +
+#   跳 Web 会话深链）、t19/t24；AutomationActivity 由设置页⑦同应用 startActivity 启动
+#   （exported=false 不受影响）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: AUTONATIVE-001
+title: 管理页原生启动且跳 Web 会话深链（FR-AUTO-8）
+layer: L4
+surface: native
+fr:
+  - FR-AUTO-8
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - automation
+
+steps:
+  - id: s1
+    type: action
+    name: 从设置页⑦同应用启动 AutomationActivity
+    params:
+      launch: same_app_start_activity
+
+  - id: s2
+    type: assert
+    name: exported=false 且同应用启动不受影响；无 dsh-schedule 依赖
+    expect:
+      activity: com.dsh.shell/.AutomationActivity
+      exported_false: true
+      no_dsh_schedule_dependency: true
+
+  - id: s3
+    type: action
+    name: 跳 Web 会话深链（web/session/<id>）
+    params:
+      deep_link: 'dshdroid://web/session/1'
+
+  - id: s4
+    type: assert
+    name: 深链落对应 Web 会话视图
+    expect:
+      web_session_view_reached: true
+
+  - id: s5
+    type: shot
+    name: 原生管理页截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/autonative-001-s5.png

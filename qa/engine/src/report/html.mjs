@@ -8,7 +8,7 @@ function esc(s) {
     .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
-const STATUS_LABEL = { passed: 'PASS', failed: 'FAIL', skipped: 'SKIP' };
+const STATUS_LABEL = { passed: 'PASS', failed: 'FAIL', skipped: 'SKIP', incomplete: 'INCOMPLETE' };
 
 function stepCard(step, index) {
   const badge = `<span class="badge ${step.status}">${STATUS_LABEL[step.status] ?? step.status}</span>`;
@@ -42,6 +42,7 @@ function stepCard(step, index) {
     body += `<div class="shot">
       <img src="${esc(step.shot.path)}" alt="步骤 ${esc(step.id)} 截图（mock 占位）">
       <div class="shot-note">📷 ${esc(step.shot.path)} · ${step.shot.bytes} 字节 · 截图是人审取证，<b>不是判定依据</b>（R3）</div>
+      ${step.shot_ok === false ? '<div class="detail fail">⚠ 截图链断裂：文件缺失/空/非 PNG（R11：报告判 incomplete）</div>' : ''}
     </div>`;
   }
   return `<div class="step ${step.status}">${head}<div class="step-body">${body}</div></div>`;
@@ -59,6 +60,7 @@ function caseBlock(c, index) {
         <code>${esc(c.id)}</code> · layer <code>${esc(c.layer)}</code> · surface <code>${esc(c.surface)}</code>
         · FR ${esc((c.fr ?? []).join(', '))} · 设备 <code>${esc((c.device ?? []).join('+') || '任意')}</code>
         · 状态 <code>${esc(c.status)}</code>${c.quarantined ? ' · <span class="badge failed">隔离中（R8）</span>' : ''}
+        · 截图链 <b class="${c.complete === false ? 'bad-cell' : 'ok-cell'}">${c.complete === false ? `断裂 ${c.shots_missing} 步（R11：报告 incomplete）` : '完整'}</b>
       </div>
       <div class="case-stats">${c.steps.length} 步 · <span class="ok-cell">PASS ${passed}</span> · <span class="bad-cell">FAIL ${failed}</span> · SKIP ${skipped}</div>
     </header>
@@ -68,7 +70,7 @@ function caseBlock(c, index) {
 
 export function renderReport(result) {
   const s = result.summary;
-  const verdictBadge = `<span class="badge ${result.verdict === 'failed' ? 'failed' : result.verdict === 'skipped' ? 'skipped' : 'passed'}">${result.verdict.toUpperCase()}</span>`;
+  const verdictBadge = `<span class="badge ${result.verdict === 'failed' ? 'failed' : result.verdict === 'skipped' ? 'skipped' : result.verdict === 'incomplete' ? 'incomplete' : 'passed'}">${result.verdict.toUpperCase()}</span>`;
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -87,6 +89,7 @@ export function renderReport(result) {
   .badge.passed { color:var(--ok); border-color:var(--ok); }
   .badge.failed { color:var(--bad); border-color:var(--bad); }
   .badge.skipped { color:var(--skip); border-color:var(--skip); }
+  .badge.incomplete { color:#ff9f43; border-color:#ff9f43; }
   .stats { display:flex; gap:18px; flex-wrap:wrap; margin:14px 0 0; color:var(--muted); font-size:13px; }
   .stats b { color:var(--fg); }
   .case { margin-top:22px; }
@@ -135,7 +138,7 @@ export function renderReport(result) {
       <span class="ok-cell">PASS <b>${s.steps_passed}</b></span>
       <span class="bad-cell">FAIL <b>${s.steps_failed}</b></span>
       <span class="badge skipped" style="color:var(--skip)">SKIP <b>${s.steps_skipped}</b>（不算失败，R6）</span>
-      <span>截图 <b>${s.shots_total}</b></span>
+      <span>截图 <b>${s.shots_total}</b>${s.shots_missing ? ` · <span class="bad-cell">截图链断裂 ${s.shots_missing} 步</span>` : ''}</span>
       <span>用时 <b>${s.duration_ms}ms</b></span>
     </div>
   </header>
@@ -144,8 +147,9 @@ export function renderReport(result) {
 
   <footer>
     判定口径：R3 —— 判定一律走机器可检断言（DOM 状态/API 响应/…），截图供人审，不作为 PASS 依据；
-    R6 —— SKIP/blocked 如实标注，设备忙 = SKIP 不是 FAIL；R8 —— quarantined 用例显示「隔离中」，不静默删除。
-    退出码：0 = 全绿（或纯 SKIP）· 1 = 存在 FAIL · 2 = 用法/结构错误。
+    R6 —— SKIP/blocked 如实标注，设备忙 = SKIP 不是 FAIL；R8 —— quarantined 用例显示「隔离中」，不静默删除；
+    R11 —— shot 步不判 pass/fail，但报告必须含截图链：截图文件缺失/空/非 PNG ⇒ 报告判 incomplete（产品判定不受影响）。
+    退出码：0 = 全绿（或纯 SKIP；incomplete 不改退出码契约）· 1 = 存在 FAIL · 2 = 用法/结构错误。
   </footer>
 </div>
 </body>

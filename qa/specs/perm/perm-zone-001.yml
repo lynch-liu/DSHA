@@ -1,0 +1,53 @@
+# perm-zone-001.yml — 阶段 3 批次 2：FR-PERM-1 权限页 15 项目录
+# 口径来源：PRD §5.4 FR-PERM-1（15 项权限目录、逐项状态 ✓/○、跳系统授权页、运行时授权后返页不丢
+#   上下文）、PermissionCatalog.kt:57（14 语义项）+ :34（第 15 项 boot_autostart）、t36 真机 14 项冒烟。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: PERM-ZONE-001
+title: 权限页 15 项目录逐项状态与跳系统授权页（FR-PERM-1）
+layer: L4
+surface: native
+fr:
+  - FR-PERM-1
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - permissions
+
+steps:
+  - id: s1
+    type: action
+    name: 深链唤起原生权限页
+    params:
+      deep_link: 'dshdroid://permissions'
+      timeout_ms: 30000
+
+  - id: s2
+    type: assert
+    name: 权限目录 15 项在位且逐项状态（✓/○）非空
+    expect:
+      activity: com.dsh.shell/.PermissionActivity
+      permission_item_count: 15
+      item_status_non_empty: true
+
+  - id: s3
+    type: action
+    name: 点首项跳系统授权页
+    params:
+      item_index: 0
+
+  - id: s4
+    type: assert
+    name: 落系统授权页且授权返回后权限页上下文不丢
+    expect:
+      system_permission_page_reached: true
+      return_context_preserved: true
+
+  - id: s5
+    type: shot
+    name: 权限页截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/perm-zone-001-s5.png

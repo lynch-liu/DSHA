@@ -1,0 +1,54 @@
+# compatscan-001.yml — 阶段 3 批次 3：FR-COMPAT-2 兼容扫描与清单
+# 口径来源：PRD §5.6 FR-COMPAT-2（exports 缺 ./assets/* 或 client.js 裸根引用 → 管理页⑤；
+#   onResume 重扫）、t5/t6（⑤清单列 dsh-claude-style 缺 ./assets/* export、
+#   裸根相对引用 8 条；sec5-compat-list.txt、mgmt-05-compat-list.png）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: COMPATSCAN-001
+title: 兼容扫描清单入管理页⑤且 onResume 重扫（FR-COMPAT-2）
+layer: L4
+surface: native
+fr:
+  - FR-COMPAT-2
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - compat
+
+steps:
+  - id: s1
+    type: action
+    name: 打开引擎管理页⑤兼容清单区
+    params:
+      page: engine_mgmt
+      area: compat_list
+      timeout_ms: 30000
+
+  - id: s2
+    type: assert
+    name: ⑤清单列缺 ./assets/* export 与裸根相对引用（dsh-claude-style 口径）
+    expect:
+      activity: com.dsh.shell/.MainActivity
+      missing_assets_export_listed: true
+      bare_root_refs_count: 8
+
+  - id: s3
+    type: action
+    name: onResume 重扫（页面切回前台）
+    params:
+      trigger: on_resume
+
+  - id: s4
+    type: assert
+    name: 重扫后清单刷新
+    expect:
+      rescan_refreshed: true
+
+  - id: s5
+    type: shot
+    name: 管理页⑤兼容清单截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/compatscan-001-s5.png

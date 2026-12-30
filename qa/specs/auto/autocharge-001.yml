@@ -1,0 +1,50 @@
+# autocharge-001.yml — 阶段 3 批次 3：FR-AUTO-4 充电触发
+# 口径来源：PRD §5.5 FR-AUTO-4（充电触发）、FR-AUTO-DEVICE-CLOSED.md（ROUND9/10 真机
+#   物理拔插 rule 11/12 各 fired started + rule_runs + 通知，用户确认；t49 复验 PASS：
+#   3 分钟插线零通知；daily_limit→1 直测 30+ 次拒绝且 dumpsys 通知计数＝零）、
+#   TriggerReceiver BATTERY_CHANGED 分支（t43/t46 修复后）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；物理拔插执行等用户放行（real only）。
+id: AUTOCHARGE-001
+title: 充电物理插拔触发与 daily_limit 门禁静默（FR-AUTO-4）
+layer: L5
+surface: device
+fr:
+  - FR-AUTO-4
+device:
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - automation
+  - real-device
+
+steps:
+  - id: s1
+    type: action
+    name: 建充电规则（rule 11/12 口径）并物理插线
+    params:
+      trigger: charging
+      physical_unplug_plug: true
+
+  - id: s2
+    type: assert
+    name: 插拔各 fired started + rule_runs 落库 + automation 通知
+    expect:
+      fired_on_plug: true
+      fired_on_unplug: true
+      rule_runs_written: true
+      automation_notification: true
+
+  - id: s3
+    type: assert
+    name: daily_limit→1 直测 30+ 次拒绝且 dumpsys 通知计数＝零（门禁静默）
+    expect:
+      daily_limit_rejects: 30
+      notification_count_zero: true
+
+  - id: s4
+    type: shot
+    name: 充电触发闭环报告截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/autocharge-001-s4.png

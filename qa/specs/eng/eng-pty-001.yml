@@ -1,0 +1,39 @@
+# eng-pty-001.yml — 阶段 3 批次 4：FR-ENG-6 node-pty 降级口径
+# 口径来源：PRD §5.2 FR-ENG-6（远端 host（SSH）/终端面板等保留 M4 范围内；node-pty
+#   不可加载时以 JS 替代或降级 D-6/D-9）、🟡 node-pty glibc 依赖 ERR_DLOPEN_FAILED
+#   复验两次，真机不可加载；功能以降级/替代为前提，未在 0.4 下重新逐项确认终端面板
+#   可用性（U-9 相关）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: ENG-PTY-001
+title: node-pty ERR_DLOPEN_FAILED 降级口径（FR-ENG-6）
+layer: L1
+surface: engine
+fr:
+  - FR-ENG-6
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - host-gate
+  - partial
+
+steps:
+  - id: s1
+    type: assert
+    name: node-pty 在 glibc 缺失环境复现 ERR_DLOPEN_FAILED（library libutil.so.1 not found）
+    expect:
+      dlopen_error_reproduced: true
+      error_signature: 'ERR_DLOPEN_FAILED: library "libutil.so.1" not found'
+
+  - id: s2
+    type: assert
+    name: 降级/替代路径生效（terminal 禁用注释口径 cordis.patch.yml:44）
+    expect:
+      fallback_active: true
+      terminal_panel_degraded_not_fatal: true
+
+  - id: s3
+    type: shot
+    name: 降级审计报告截图（证据非判定）
+    path: shots/eng-pty-001-s3.png

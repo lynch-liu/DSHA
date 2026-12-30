@@ -1,0 +1,53 @@
+# ui-set-002.yml — 阶段 3 批次 4：FR-UI-3 设置页六组布局（锚定实现现状）
+# 口径来源：QA-T7 审计 D-2（SettingsActivity.kt:23-39 实证）：t71 壳 UI 2.1 重做后为
+#   **六组**——①权限 ②手机能力（五组开关，接 CapabilityStore）③Shizuku·ADB ④引擎 ⑤自动化
+#   ⑥诊断；LAN 开关移入 Shizuku·ADB 子页（:541 showShizukuPage 含 LAN）、开机自启移入
+#   权限页（:236 BootAccess 行）。PRD §5.1 FR-UI-3 旧「七区平铺」口径（①权限 ②Shizuku
+#   ③引擎更新 ④LAN ⑤开机自启 ⑥诊断 ⑦自动化）在注释标注 **D-2 待裁决**（回写 PRD 或补实现）。
+#   旧七区口径用例 UI-SET-001 保留（PRD 口径），本用例按实现现状锚定。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: UI-SET-002
+title: 设置页六组布局实证锚定（FR-UI-3，D-2 待裁决）
+layer: L4
+surface: native
+fr:
+  - FR-UI-3
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - native-settings
+
+steps:
+  - id: s1
+    type: action
+    name: 深链唤起原生设置页
+    params:
+      deep_link: 'dshdroid://settings'
+      timeout_ms: 30000
+
+  - id: s2
+    type: assert
+    name: SettingsActivity 前台且六组标题在位（①权限 ②手机能力 ③Shizuku·ADB ④引擎 ⑤自动化 ⑥诊断）
+    expect:
+      activity: com.dsh.shell/.SettingsActivity
+      sections: 6
+      section_titles_non_empty: true
+
+  - id: s3
+    type: assert
+    name: 手机能力区五组开关在位（②，PRD 未描述，G-6 口径）且 LAN 在 Shizuku·ADB 子页、自启在权限页
+    expect:
+      phone_capability_zone_present: true
+      capability_switches: 5
+      lan_in_shizuku_subpage: true
+      boot_autostart_in_permission_page: true
+
+  - id: s4
+    type: shot
+    name: 设置页六组整页截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/ui-set-002-s4.png

@@ -1,0 +1,49 @@
+# ui-ru-001.yml — 阶段 3 批次 4：FR-UI-6 ru-RU 冷启动设置页可用（部分覆盖如实标注）
+# 口径来源：PRD §5.1 FR-UI-6（ru-RU 冷启动设置页可用）。审计覆盖度：🟡 部分覆盖——
+#   t21 发现崩溃 IllegalStateException: no app context（AppContext 仅 EngineService.kt:131
+#   注入）→ t22 在 SettingsActivity.onCreate 开头加 Application 级兜底注入修复；
+#   t23 复验 PARTIAL（**无 root 无法切应用 locale**，三次冷启动无 FATAL）→ 完整验证
+#   待补（U-6）。本用例按修复后口径写；locale 切换验证受环境限制，如实标注部分覆盖。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行（locale 切换验证需 root 或系统语言切换）。
+id: UI-RU-001
+title: ru-RU 冷启动设置页无 FATAL（FR-UI-6，U-6 部分覆盖）
+layer: L5
+surface: device
+fr:
+  - FR-UI-6
+device:
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - i18n
+  - partial
+
+steps:
+  - id: s1
+    type: action
+    name: 切应用 locale 为 ru-RU 后冷启动设置页（t22 修复口径：Application 级兜底注入）
+    params:
+      locale: ru-RU
+      cold_start: true
+
+  - id: s2
+    type: assert
+    name: 三次冷启动无 FATAL（logcat 无 IllegalStateException / no app context）
+    expect:
+      cold_start_count: 3
+      fatal_free: true
+      no_app_context_crash: true
+
+  - id: s3
+    type: assert
+    name: 设置页俄文文案渲染（ru 热路径俄文正常，t21⑤ 口径）
+    expect:
+      ru_strings_rendered: true
+
+  - id: s4
+    type: shot
+    name: ru-RU 设置页截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/ui-ru-001-s4.png

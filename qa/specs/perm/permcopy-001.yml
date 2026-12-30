@@ -1,0 +1,45 @@
+# permcopy-001.yml — 阶段 3 批次 2：FR-PERM-2 权限说明与用途文案三语资源化
+# 口径来源：PRD §5.4 FR-PERM-2（权限说明与用途文案、三语资源化）、t18/t19
+#   （PermissionCatalog title/purpose strKey 化，values/values-zh/values-ru 各 307→311 键）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: PERMCOPY-001
+title: 权限说明三语文案在位（FR-PERM-2）
+layer: L4
+surface: native
+fr:
+  - FR-PERM-2
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - permissions
+  - i18n
+
+steps:
+  - id: s1
+    type: action
+    name: 深链唤起原生权限页
+    params:
+      deep_link: 'dshdroid://permissions'
+      timeout_ms: 30000
+
+  - id: s2
+    type: assert
+    name: 权限标题+用途文案三语（zh/en/ru）齐位且非空
+    expect:
+      activity: com.dsh.shell/.PermissionActivity
+      trilingual_copy_present: true
+      locales:
+        - zh
+        - en
+        - ru
+      purpose_copy_non_empty: true
+
+  - id: s3
+    type: shot
+    name: 权限页文案截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/permcopy-001-s3.png

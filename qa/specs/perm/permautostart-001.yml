@@ -1,0 +1,56 @@
+# permautostart-001.yml — 阶段 3 批次 2：FR-PERM-3 开机自启开关
+# 口径来源：PRD §5.4 FR-PERM-3（开机自启开关默认关，放权限页；设置页⑤也可达，幂等注册
+#   BootReceiver）、BootAccess.kt:8-11（SP+组件注册双写）、PermissionActivity.kt:111,194
+#   （Switch 直读直写，默认关）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；开关写动作执行等放行。
+id: PERMAUTOSTART-001
+title: 开机自启开关默认关且幂等注册 BootReceiver（FR-PERM-3）
+layer: L4
+surface: native
+fr:
+  - FR-PERM-3
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - permissions
+  - boot
+
+steps:
+  - id: s1
+    type: action
+    name: 深链唤起原生权限页（自启开关在本页）
+    params:
+      deep_link: 'dshdroid://permissions'
+      timeout_ms: 30000
+
+  - id: s2
+    type: assert
+    name: 自启开关在位且默认关
+    expect:
+      activity: com.dsh.shell/.PermissionActivity
+      autostart_switch_present: true
+      autostart_default_off: true
+
+  - id: s3
+    type: action
+    name: 翻转自启开关（SP+组件注册双写）
+    params:
+      switch: boot_autostart
+      target_state: on
+
+  - id: s4
+    type: assert
+    name: 开关状态与 BootReceiver 注册一致（幂等）
+    expect:
+      switch_state: on
+      boot_receiver_enabled: true
+
+  - id: s5
+    type: shot
+    name: 自启开关截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/permautostart-001-s5.png

@@ -1,0 +1,55 @@
+# eng-market-001.yml — 阶段 3 批次 4：FR-ENG-3 插件市场装卸热加载
+# 口径来源：PRD §5.2 FR-ENG-3（插件市场可安装/卸载/热加载；pnpm 经 libbili_node.so
+#   运行并写 DSH_HOME/profiles/dsh-mobile）、ARCHITECTURE §7.5：t88 实测临时装
+#   dsh-plugin-save-token@2.4.1 8→9 热加载、卸载回 8 无残留；M4 未重做真机安装复验。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: ENG-MARKET-001
+title: 市场装/卸/热加载与卸载无残留（FR-ENG-3）
+layer: L4
+surface: device
+fr:
+  - FR-ENG-3
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - plugins
+
+steps:
+  - id: s1
+    type: action
+    name: 市场安装 dsh-plugin-save-token@2.4.1（t88 口径）
+    params:
+      plugin: dsh-plugin-save-token
+      version: 2.4.1
+
+  - id: s2
+    type: assert
+    name: 8→9 热加载（pnpm 经 libbili_node.so 写 DSH_HOME/profiles/dsh-mobile）
+    expect:
+      plugin_count_before: 8
+      plugin_count_after: 9
+      hot_load: true
+      pnpm_writes_profile: true
+
+  - id: s3
+    type: action
+    name: 卸载该插件
+    params:
+      uninstall: true
+
+  - id: s4
+    type: assert
+    name: 卸载回 8 无残留
+    expect:
+      plugin_count_after_uninstall: 8
+      no_residue: true
+
+  - id: s5
+    type: shot
+    name: 装卸热加载报告截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/eng-market-001-s5.png

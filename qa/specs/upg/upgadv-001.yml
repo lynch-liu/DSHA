@@ -1,0 +1,54 @@
+# upgadv-001.yml — 阶段 3 批次 2：FR-UPG-5 高级项
+# 口径来源：PRD §5.6 FR-UPG-5（回滚上一版、清下载缓存、自定义源、本地导入、启动参数、
+#   常驻开关等高级项）、EngineUi.kt（状态机/风险判定）。
+# 注记（U-3）：回滚按钮实弹触发未验——本用例验入口/状态机口径，实弹目检待用户。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: UPGADV-001
+title: 引擎管理页高级区六项入口与风险判定（FR-UPG-5）
+layer: L4
+surface: native
+fr:
+  - FR-UPG-5
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - upgrade
+
+steps:
+  - id: s1
+    type: action
+    name: 打开引擎管理页高级区
+    params:
+      page: engine_mgmt
+      area: advanced
+      timeout_ms: 30000
+
+  - id: s2
+    type: assert
+    name: 高级区六项入口在位（回滚/清缓存/自定义源/本地导入/启动参数/常驻开关）
+    expect:
+      activity: com.dsh.shell/.MainActivity
+      advanced_entries_count: 6
+      entries:
+        - rollback
+        - clear_cache
+        - custom_source
+        - local_import
+        - launch_args
+        - resident_switch
+
+  - id: s3
+    type: assert
+    name: 回滚入口风险判定文案在位（实弹触发未验，U-3）
+    expect:
+      rollback_risk_notice_present: true
+
+  - id: s4
+    type: shot
+    name: 高级区截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/upgadv-001-s4.png

@@ -1,0 +1,49 @@
+# ui-brand-001.yml — 阶段 3 批次 4：FR-UI-8 品牌图标与开屏
+# 口径来源：PRD §5.1 FR-UI-8（自适应图标：前景层 logo 66% 居中 + 品牌黑底 + monochrome
+#   + legacy 兜底；通知小图标/快捷方式图标复用；开屏不缩放 1:1 叠层）、t5 实测开屏实际
+#   约 **0.703× 等比缩放**（1440/2048）、黑底满屏；**用户 2026-12-29 09:03 拍板「可以的」
+#   = 保持当前品牌图标与开屏**（U-2 关闭）。本用例按拍板口径锚定（保持现状验收，
+#   非缺陷）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: UI-BRAND-001
+title: 品牌图标与开屏保持现状验收（FR-UI-8，U-2 已拍板）
+layer: L4
+surface: device
+fr:
+  - FR-UI-8
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - brand
+
+steps:
+  - id: s1
+    type: action
+    name: 冷启动抓开屏（1:1 叠层口径）
+    params:
+      cold_start: true
+
+  - id: s2
+    type: assert
+    name: 开屏 0.703× 等比缩放且黑底满屏（t5 实测口径，用户拍板保持）
+    expect:
+      splash_scale: 0.703
+      black_background_fullscreen: true
+      user_approved_status: kept
+
+  - id: s3
+    type: assert
+    name: 自适应图标四层在位（前景 66% 居中 + 品牌黑底 + monochrome + legacy 兜底）
+    expect:
+      adaptive_icon_layers: 4
+      foreground_logo_centered: true
+
+  - id: s4
+    type: shot
+    name: 开屏截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/ui-brand-001-s4.png

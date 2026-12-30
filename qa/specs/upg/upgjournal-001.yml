@@ -1,0 +1,49 @@
+# upgjournal-001.yml — 阶段 3 批次 2：FR-UPG-8 白名单 JSONL 更新日志
+# 口径来源：PRD §5.6 FR-UPG-8（白名单纯 JSONL 更新日志）、§4.3 硬规则④
+#   （只记阶段/目标版本/整数进度/固定错误码/失败操作；认不出记 UNCLASSIFIED；
+#   原始报错/URL/请求数据不落盘）、EngineUpdateJournal.kt:9,52、t6 journal seq57–67。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：主机侧只读驱动，不碰设备。
+id: UPGJOURNAL-001
+title: 更新 journal 白名单字段且敏感数据不落盘（FR-UPG-8）
+layer: L1
+surface: engine
+fr:
+  - FR-UPG-8
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - upgrade
+  - host-gate
+
+steps:
+  - id: s1
+    type: action
+    name: 触发一次更新全流程并落 journal
+    params:
+      flow: full_chain
+
+  - id: s2
+    type: assert
+    name: journal 为纯 JSONL 且字段在白名单内（阶段/版本/整数进度/错误码）
+    expect:
+      journal_pure_jsonl: true
+      whitelist_fields_only: true
+      fields:
+        - phase
+        - target_version
+        - progress_int
+        - error_code
+
+  - id: s3
+    type: assert
+    name: 认不出的失败记 UNCLASSIFIED，原始报错/URL/请求数据不落盘
+    expect:
+      unclassified_on_unknown: true
+      sensitive_data_absent: true
+
+  - id: s4
+    type: shot
+    name: journal 报告截图（证据非判定）
+    path: shots/upgjournal-001-s4.png

@@ -1,0 +1,44 @@
+# capvia-001.yml — 阶段 3 批次 2：FR-CAP-6 DeviceShell Shizuku 优先 via 标注
+# 口径来源：PRD §5.3 FR-CAP-6（Shizuku 优先、否则自连 ADB 的 DeviceShell 统一入口，
+#   结果标注 via；仅 Shizuku binder 可做的能力（后台屏/ShellFiles）单列）、
+#   DeviceShell.kt:4-5（Shizuku 优先降级 ADB）、ShellResult.kt:4（via=Shizuku/ADB）、
+#   t34 真机 via=shizuku uid=2000。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert， shot 仅取证。
+# D-QA-7：纯编写，不碰设备。
+id: CAPVIA-001
+title: DeviceShell 统一入口 Shizuku 优先且结果标注 via（FR-CAP-6）
+layer: L3
+surface: device
+fr:
+  - FR-CAP-6
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - device-shell
+
+steps:
+  - id: s1
+    type: action
+    name: 解析 DeviceShell 通道（Shizuku 优先降级 ADB）
+    params:
+      shell_entry: DeviceShell
+
+  - id: s2
+    type: assert
+    name: via 标注为 Shizuku（就绪时）或 ADB（降级）且 Shizuku-only 能力单列
+    expect:
+      via_in:
+        - Shizuku
+        - ADB
+      shizuku_only_capabilities_listed:
+        - background_screen
+        - shell_files
+
+  - id: s3
+    type: shot
+    name: DeviceShell 解析报告截图（证据非判定）
+    path: shots/capvia-001-s3.png

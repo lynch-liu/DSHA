@@ -1,0 +1,51 @@
+# ui-access-001.yml — 阶段 3 批次 4：FR-UI-7 无障碍（部分覆盖如实标注）
+# 口径来源：PRD §5.1 FR-UI-7（可点控件/图标有 TalkBack contentDescription，触摸目标
+#   ≥48dp）。审计覆盖度：🟡 部分覆盖——UiCheck 41/41；t21 发现 TalkBack 图标节点
+#   contentDescription 全 0 → t22 给 SettingsActivity/EngineManagementScreen 的
+#   Switch 与 PermissionActivity 自启开关补 contentDescription=label → t23 PASS
+#   （开关播报在位）；**其余图标节点全量审计未做**（U-5）。本用例按修复后口径写，
+#   全量图标审计列为待补项。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: UI-ACCESS-001
+title: TalkBack 开关播报在位 + 触摸目标 ≥48dp（FR-UI-7，U-5 部分覆盖）
+layer: L4
+surface: native
+fr:
+  - FR-UI-7
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - a11y
+  - partial
+
+steps:
+  - id: s1
+    type: action
+    name: TalkBack 开启后遍历设置页控件
+    params:
+      talkback_enabled: true
+      traverse: settings_page
+
+  - id: s2
+    type: assert
+    name: Switch/自启开关 contentDescription=label 播报在位（t22/t23 修复口径）
+    expect:
+      switch_announcements_present: true
+      content_description_matches_label: true
+
+  - id: s3
+    type: assert
+    name: 可点控件触摸目标 ≥48dp；全量图标 contentDescription 审计列为 U-5 待补
+    expect:
+      touch_target_min_dp: 48
+      icon_audit_status: pending_u5
+
+  - id: s4
+    type: shot
+    name: TalkBack 焦点截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/ui-access-001-s4.png

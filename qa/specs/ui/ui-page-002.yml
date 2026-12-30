@@ -1,0 +1,56 @@
+# ui-page-002.yml — 阶段 3 批次 4：FR-UI-2 原生权限页运行时计数/跳系统页/重算/体检
+# 口径来源：PRD §5.1 FR-UI-2（原生权限页 15 项、运行时计数、跳系统授权页、onResume
+#   重算、一键体检）、t36 真机 14 项机器项全过（write_settings 等目检 5 项）。
+#   注：15 项目录与逐项状态由 PERM-ZONE-001（FR-PERM-1）覆盖，本用例覆盖互补面
+#   （运行时计数/跳系统页/onResume 重算/一键体检）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: UI-PAGE-002
+title: 权限页运行时计数/跳系统授权页/onResume 重算/一键体检（FR-UI-2）
+layer: L4
+surface: native
+fr:
+  - FR-UI-2
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - native-settings
+
+steps:
+  - id: s1
+    type: action
+    name: 打开设置页①权限区
+    params:
+      deep_link: 'dshdroid://settings'
+      page: permission_zone
+      timeout_ms: 30000
+
+  - id: s2
+    type: assert
+    name: 运行时授权计数在位（与 15 项目录联动）
+    expect:
+      activity: com.dsh.shell/.MainActivity
+      runtime_grant_counter_present: true
+
+  - id: s3
+    type: action
+    name: 跳系统授权页再返页（onResume 重算）
+    params:
+      jump_to_system_settings: true
+
+  - id: s4
+    type: assert
+    name: 返页后逐项状态重算不丢上下文；一键体检入口在位
+    expect:
+      state_recomputed_on_resume: true
+      context_preserved: true
+      doctor_entry_present: true
+
+  - id: s5
+    type: shot
+    name: 权限区截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/ui-page-002-s5.png

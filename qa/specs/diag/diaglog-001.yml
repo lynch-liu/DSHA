@@ -1,0 +1,46 @@
+# diaglog-001.yml — 阶段 3 批次 2：FR-DIAG-1 日志轮转与崩溃取证
+# 口径来源：PRD §5.6 FR-DIAG-1（引擎日志轮转与崩溃取证：ApplicationExitInfo → exit-*.txt、
+#   tombstone、logcat DSH-ENGINE、engine-stdout.log、更新 journal）、
+#   android/evidence/t70-stdout-tee（engine-stdout.log 追加写）、EngineService watchdog 日志。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: DIAGLOG-001
+title: 崩溃取证四路在位（exit-*.txt/tombstone/logcat/engine-stdout.log）（FR-DIAG-1）
+layer: L3
+surface: device
+fr:
+  - FR-DIAG-1
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - diagnostics
+
+steps:
+  - id: s1
+    type: action
+    name: 触发引擎崩溃（或读取最近一次 ApplicationExitInfo）
+    params:
+      trigger: engine_crash
+
+  - id: s2
+    type: assert
+    name: ApplicationExitInfo → exit-*.txt 与 tombstone 取证文件落盘
+    expect:
+      exit_info_txt_present: true
+      tombstone_present: true
+
+  - id: s3
+    type: assert
+    name: logcat DSH-ENGINE 与 engine-stdout.log 追加写在位
+    expect:
+      logcat_dsh_engine_tag: true
+      stdout_log_appended: true
+
+  - id: s4
+    type: shot
+    name: 取证文件清单截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/diaglog-001-s4.png

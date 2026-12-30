@@ -35,10 +35,13 @@ steps:
 
   - id: s3
     type: assert
-    name: 设置页壳层节点可见（uiautomator 只见壳层节点，§6 tap 口径）且权限区摘要在位
+    # 口径（D-QA-6②）：设置 index 页无 tvPermissionSummary 节点（原 permission_summary_present
+    #   不可测量），驱动按「权限区条目在位」测量：uiautomator 只见壳层节点（§6 tap 口径），
+    #   权限区标题条目 + 区内容条目在位即 PASS。
+    name: 设置页壳层节点可见（uiautomator 只见壳层节点，§6 tap 口径）且权限区条目在位
     expect:
       settings_index_visible: true
-      permission_summary_present: true
+      permission_zone_present: true
 
   - id: s4
     type: shot

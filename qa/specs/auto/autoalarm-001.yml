@@ -1,0 +1,50 @@
+# autoalarm-001.yml — 阶段 3 批次 3：FR-AUTO-2 定时触发
+# 口径来源：PRD §5.5 FR-AUTO-2（AlarmManager 精确闹钟，无权限走非精确降级并在 UI 说明）、
+#   t14 真机 PASS：探针规则 Time onceAtEpochMs=now+100s，armed=1，
+#   dumpsys alarm RTC_WAKEUP *walarm*:com.dsh.shell.trigger.TIME 窗口内投递，
+#   rule_runs 落库 + automation 通知；设备未授 SCHEDULE_EXACT_ALARM 非精确降级成立。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，不碰设备；执行等用户放行。
+id: AUTOALARM-001
+title: 定时触发精确闹钟投递与非精确降级说明（FR-AUTO-2）
+layer: L4
+surface: device
+fr:
+  - FR-AUTO-2
+device:
+  - emulator
+  - real
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - automation
+
+steps:
+  - id: s1
+    type: action
+    name: 建探针规则（Time onceAtEpochMs=now+100s）并武装
+    params:
+      trigger: time
+      once_at_epoch_ms_offset: 100
+
+  - id: s2
+    type: assert
+    name: dumpsys alarm 见 RTC_WAKEUP *walarm*:com.dsh.shell.trigger.TIME 窗口内投递
+    expect:
+      alarm_armed: true
+      alarm_type: RTC_WAKEUP
+      window_delivery: true
+
+  - id: s3
+    type: assert
+    name: rule_runs 落库且 automation 通知到达；未授精确权限时非精确降级并在 UI 说明
+    expect:
+      rule_runs_written: true
+      automation_notification: true
+      inexact_fallback_ui_notice: true
+
+  - id: s4
+    type: shot
+    name: 定时触发报告截图（像素面人审取证：截屏非黑；非判定）
+    path: shots/autoalarm-001-s4.png

@@ -1,0 +1,35 @@
+# eng-ota-001.yml — 阶段 3 批次 4：FR-ENG-5 纯 JS 引擎 OTA 与壳解耦
+# 口径来源：PRD §5.2 FR-ENG-5（纯 JS 引擎 OTA 与壳解耦；原生库只随 APK，AD-7）、
+#   M3；t6 升级证据（0.3.0-rc.4→0.4.0-rc.1 全链 PASS，引擎目录替换而 profile 保留）。
+# R1：声明式数据，无脚本逻辑；R3：判定走 assert，shot 仅取证。
+# D-QA-7：纯编写，零设备（主机门禁口径：引擎目录可替换、profile 不动）。
+id: ENG-OTA-001
+title: 引擎目录替换而 profile 保留（FR-ENG-5，主机门禁）
+layer: L1
+surface: engine
+fr:
+  - FR-ENG-5
+status: active
+owner: spec-writer
+tags:
+  - stage3
+  - host-gate
+
+steps:
+  - id: s1
+    type: assert
+    name: 引擎 OTA 为纯 JS（原生库只随 APK，无 so 随引擎包）
+    expect:
+      engine_payload_js_only: true
+      native_libs_apk_only: true
+
+  - id: s2
+    type: assert
+    name: 引擎目录替换后 profile dsh-mobile 不被替换（解耦成立）
+    expect:
+      profile_survives_engine_swap: true
+
+  - id: s3
+    type: shot
+    name: 解耦审计报告截图（证据非判定）
+    path: shots/eng-ota-001-s3.png
