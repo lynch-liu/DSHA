@@ -85,9 +85,12 @@ check_yml() {
 
 run_all() {
   # core.quotepath=false：非 ASCII 文件名不被 git 加引号转义（否则 ast.parse 收到带引号的假路径）
-  while IFS= read -r f; do [ -n "$f" ] && check_sh "$f"; done < <(git -c core.quotepath=false ls-files '*.sh')
-  while IFS= read -r f; do [ -n "$f" ] && check_py "$f"; done < <(git -c core.quotepath=false ls-files '*.py')
-  while IFS= read -r f; do [ -n "$f" ] && check_js "$f"; done < <(git -c core.quotepath=false ls-files '*.mjs' '*.js')
+  # 检查面排除 spike/：实验与证据区（历史记录 + 一次性脚本），不是维护中的仓库脚本；
+  # 证据件按惯例保持入库原样（不许为过 lint 改写历史记录）。2027-01-01 队长（D-QA-27）。
+  EXCL=':(exclude)spike/*'
+  while IFS= read -r f; do [ -n "$f" ] && check_sh "$f"; done < <(git -c core.quotepath=false ls-files '*.sh' $EXCL)
+  while IFS= read -r f; do [ -n "$f" ] && check_py "$f"; done < <(git -c core.quotepath=false ls-files '*.py' $EXCL)
+  while IFS= read -r f; do [ -n "$f" ] && check_js "$f"; done < <(git -c core.quotepath=false ls-files '*.mjs' '*.js' $EXCL)
   while IFS= read -r f; do [ -n "$f" ] && check_yml "$f"; done < <(git -c core.quotepath=false ls-files '.github/workflows/*.yml')
 }
 
