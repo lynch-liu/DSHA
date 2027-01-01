@@ -10,8 +10,9 @@
 #
 # Runner 约定（D-QA-1）：self-hosted runner 挂本机，runs-on 标签 = [self-hosted, Windows, X64, adb]
 #   （GitHub 内置标签大小写敏感：Windows/X64 大写；注册 runner 时须打齐标签：self-hosted / Windows / X64 / adb），设备作业另需设备可达
-#   （USB 或 WiFi adb，serial 经仓库变量 QA_EMULATOR_SERIAL / QA_REAL_SERIAL 注入，缺省取唯一设备）。
+#   （USB 或 WiFi adb，serial 经仓库变量 QA_EMULATOR_SERIAL / QA_REAL_SERIAL 注入，空值驱动缺省取唯一设备）。
 # 引擎零依赖（Node 内置模块），无需 npm install；Node >= 18（engines 口径）。
+# 全部步骤 shell: cmd —— runner 会话 PATH 无 pwsh 且 PowerShell 执行策略拦截临时脚本（D-QA-26）。
 
 name: QA CI
 
@@ -32,23 +33,19 @@ jobs:
         uses: actions/checkout@v4
 
       - name: 矩阵审计 + 全量用例 schema 校验（孤儿/失效/断链门禁，R9）
-        shell: pwsh
+        shell: cmd
         run: |
-          # 全量用例动态发现（qa/specs/** 递归，新增用例自动纳入门禁——M1/M3 无需改本文件）
-          $specArgs = @()
-          Get-ChildItem -Path qa/specs -Recurse -Filter *.yml |
-            Where-Object { $_.Name -notlike 'example*' } |
-            ForEach-Object { $specArgs += @('--spec', $_.FullName.Substring($PWD.Path.Length + 1)) }
-          if ($specArgs.Count -eq 0) { Write-Error "未发现任何用例 spec——体系异常，门禁红"; exit 1 }
-          node qa/tools/audit-matrix.mjs @specArgs
+          node -e "const fs=require('fs'),path=require('path'),cp=require('child_process');const specs=[];(function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name).split(path.sep).join('/');if(e.isDirectory())walk(p);else if(e.name.endsWith('.yml')&&!e.name.startsWith('example'))specs.push(p)}})('qa/specs');if(specs.length===0){console.error('未发现任何用例 spec——体系异常，门禁红');process.exit(1)}const args=specs.flatMap(p=>['--spec',p]);cp.execFileSync(process.execPath,['qa/tools/audit-matrix.mjs',...args],{stdio:'inherit'})"
         # 退出码 1 = 孤儿 FR/孤儿用例/断链/schema 失败 → 门禁红（R6 如实 FAIL，不放宽）
 
       - name: mock 回归（引擎管线端到端冒烟，example-001 为 mock 设计样例）
+        shell: cmd
         run: node qa/engine/src/cli.mjs run --spec qa/specs/example/example-001.yml --device mock --reporter json --run-id ci-gate-mock
         # 说明：mock 驱动只评估 mock 状态内键；设备侧断言键（emulator/real/host-engine 域）
         #   不在 mock 回归范围（全量数据面覆盖由 audit-matrix --spec 承担），避免设备键误红门禁
 
       - name: host-engine L1 资产用例（只读解包，不碰设备，D-QA-7 兼容）
+        shell: cmd
         run: node qa/engine/src/cli.mjs run --spec qa/specs/onb/onb-assets-001.yml --device host-engine --reporter json --run-id ci-gate-host-engine
         # 注意（D-QA-10，构建侧裁决项待用户）：当前构建态本用例 s3/s5 预期红
         #   （x86_64/libnode.so 装 AArch64 二进制 + apk-embed-manifest 未再生效）；
@@ -64,16 +61,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: emulator 用例集（serial 取 QA_EMULATOR_SERIAL，缺省取唯一 emulator-*）
-        run: |
-          SERIAL="${{ vars.QA_EMULATOR_SERIAL }}"
-          node qa/engine/src/cli.mjs run \
-            --spec qa/specs/example/example-001.yml \
-            --spec qa/specs/ui/ui-settings-001.yml \
-            --spec qa/specs/ui/ui-web-001.yml \
-            --spec qa/specs/entry/entry-native-001.yml \
-            --spec qa/specs/entry/entry-web-001.yml \
-            --spec qa/specs/eng/eng-plugins-001.yml \
-            --device emulator --serial "${SERIAL}" --reporter json --run-id ci-emulator
+        shell: cmd
+        run: node qa/engine/src/cli.mjs run --spec qa/specs/example/example-001.yml --spec qa/specs/ui/ui-settings-001.yml --spec qa/specs/ui/ui-web-001.yml --spec qa/specs/entry/entry-native-001.yml --spec qa/specs/entry/entry-web-001.yml --spec qa/specs/eng/eng-plugins-001.yml --device emulator --serial "${{ vars.QA_EMULATOR_SERIAL }}" --reporter json --run-id ci-emulator
         # 设备验证挂起待用户放行（D-QA-7）；多台模拟器须显式传 serial
 
   # ---- 设备作业：real（L5 真机）——默认 skip，放行后启用 ----
@@ -82,16 +71,11 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' && vars.QA_DEVICE_JOBS == 'true' }}
     runs-on: [self-hosted, Windows, X64, adb]
     steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
       - name: real 用例集（serial 取 QA_REAL_SERIAL，缺省取唯一真机）
-        run: |
-          SERIAL="${{ vars.QA_REAL_SERIAL }}"
-          node qa/engine/src/cli.mjs run \
-            --spec qa/specs/onb/onb-first-001.yml \
-            --spec qa/specs/ui/ui-settings-001.yml \
-            --spec qa/specs/ui/ui-web-001.yml \
-            --spec qa/specs/entry/entry-native-001.yml \
-            --spec qa/specs/entry/entry-web-001.yml \
-            --spec qa/specs/eng/eng-plugins-001.yml \
-            --device real --serial "${SERIAL}" --reporter json --run-id ci-real
+        shell: cmd
+        run: node qa/engine/src/cli.mjs run --spec qa/specs/onb/onb-first-001.yml --spec qa/specs/ui/ui-settings-001.yml --spec qa/specs/ui/ui-web-001.yml --spec qa/specs/entry/entry-native-001.yml --spec qa/specs/entry/entry-web-001.yml --spec qa/specs/eng/eng-plugins-001.yml --device real --serial "${{ vars.QA_REAL_SERIAL }}" --reporter json --run-id ci-real
         # R7 真机纪律：pm clear 等危险操作需队长向用户确认后以 params.confirm_pm_clear=true 执行；
         #   本作业默认只跑只读诊断口径（D-QA-7 澄清）
