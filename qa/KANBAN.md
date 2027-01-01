@@ -116,3 +116,5 @@
 - **16KB 页边界**：arm64 真机 16KB 加载未测，不得读作已了结。
 
 - **D-QA-25**（2027-01-01，队长，M4.3 收口留痕）：**M4.3 proot 运行时集成 merge 完成**——真机 RUNTIME-001 8/8 + ROOTFS-001 9/9 PASS（bionic 库进 rootfs + PROOT_TMP_DIR 自备 + 驱动部署口径对齐三处修复）；模拟器 proot 断言全绿（x86_64 ABI 重解压修复，s2 listening 超时归因队长调试期 adb reboot 扰动）；本地 CI gate 全绿（audit-matrix 0 孤儿、example-001 mock exit 0、proot 双 spec mock 车道 exit 0）。merge 方式：origin/main 已含 PR#1 合并（3c285a5），本地 main 历史分叉 → 以独立 worktree cherry-pick（ff08d30 审计修正 + 79a3375 M4.3）fast-forward 推送（82c8486），主工作树因 em3.out/em3.err 被遗留 harness shell 锁定无法写树故绕行（教训：跑批产物目录须纳入 .gitignore 或跑完即清）。遗留：主工作树 1520 个在飞未提交改动已还原（stash 3 条留档）；真 debootstrap rootfs 与真 app-uid ptrace 边界维持 D-QA-23。
+
+- **D-QA-26**（2027-01-01，队长，CI 红因环境修复）：首次 dispatch（run 53157535353）三 job 全红但均为环境问题非用例问题——① 门禁 job：shell: pwsh 在 runner 会话 PATH 不可得（pwsh: command not found），门禁第一步即挂，audit-matrix 实际未跑；② 设备两 job：PowerShell 执行策略拦截临时脚本（UnauthorizedAccess）。修复：ci.yml 全部步骤改 shell: cmd 单行 node 命令；audit 动态发现改 node -e 一行式（路径分隔符归一正斜杠 + --spec 参数成对构造——此前裸路径被 audit-matrix 判未知参数 exit 2）。本地验证一行式 exit 0（矩阵审计 0 孤儿 + 全量 schema 通过）。重 dispatch run 53158065061。
