@@ -121,3 +121,5 @@
 
 - **D-QA-27**（2027-01-01，队长，lint 门禁范围修正）：ci-lint 在 main 自 PR#1（12-30）起红——3 个坏件全在 spike/（证据脚本 fixnew2.sh 语法坏、analyze-captures.py 路径反斜杠被吃、fresh.js GBK 乱码），实验/证据区非维护脚本。修复：ci-lint.sh 检查面排除 spike/*（证据件保持入库原样，不为过 lint 改写历史）。本地 lint exit 0。
 - **R9 补登**（2027-01-01，队长）：矩阵新增 FR-PROOT-1（RUNTIME-001）/ FR-PROOT-2（ROOTFS-001）+ 两 specs 条目，audit-matrix 全量 exit 0（0 孤儿/0 失效引用）。
+
+- **D-QA-28**（2027-01-01，队长，CI 门禁结构修正）：① ci-lint workflow 	ee out/ci-lint.txt 目录不存在致 job 红（检查本身 pass=97 fail=0）→ mkdir -p out 修复，lint workflow 转绿（run 53159007860 success）。② QA CI gate 的 host-engine L1 步（ONB-ASSETS-001）依赖 uild_apk_artifact（repo/android/build 下当次 shell*.apk）——gradle 工程文件不入仓（本地 build.ps1 生成），runner 检出无 APK 可解包，该步从 gate 移除；主机侧 L1 资产校验属构建现场门禁（本机构建后跑）。③ 设备作业（emulator/real）QA_DEVICE_JOBS 临时置 false（真机在用户处、模拟器 x86_64 引擎 ABI 缺陷 D-QA-10 未修），门禁验证跑批只验 gate；验证后恢复 true。
