@@ -123,3 +123,5 @@
 - **R9 补登**（2027-01-01，队长）：矩阵新增 FR-PROOT-1（RUNTIME-001）/ FR-PROOT-2（ROOTFS-001）+ 两 specs 条目，audit-matrix 全量 exit 0（0 孤儿/0 失效引用）。
 
 - **D-QA-28**（2027-01-01，队长，CI 门禁结构修正）：① ci-lint workflow 	ee out/ci-lint.txt 目录不存在致 job 红（检查本身 pass=97 fail=0）→ mkdir -p out 修复，lint workflow 转绿（run 53159007860 success）。② QA CI gate 的 host-engine L1 步（ONB-ASSETS-001）依赖 uild_apk_artifact（repo/android/build 下当次 shell*.apk）——gradle 工程文件不入仓（本地 build.ps1 生成），runner 检出无 APK 可解包，该步从 gate 移除；主机侧 L1 资产校验属构建现场门禁（本机构建后跑）。③ 设备作业（emulator/real）QA_DEVICE_JOBS 临时置 false（真机在用户处、模拟器 x86_64 引擎 ABI 缺陷 D-QA-10 未修），门禁验证跑批只验 gate；验证后恢复 true。
+
+- **M4.3 merge 门禁达成（2027-01-01 23:43，队长）**：QA CI gate run 53160464104 success（audit-matrix 0 孤儿 + 全量 schema + mock 回归），ci-lint run 53159007860 success；设备作业按设计 skipped（QA_DEVICE_JOBS 验证期临时 false，已恢复 true——真机在用户处，模拟器 D-QA-10 构建侧缺陷待用户裁决）。D-QA-22 门禁满足，M4.3 出口关闭。
