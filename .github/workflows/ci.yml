@@ -44,12 +44,11 @@ jobs:
         # 说明：mock 驱动只评估 mock 状态内键；设备侧断言键（emulator/real/host-engine 域）
         #   不在 mock 回归范围（全量数据面覆盖由 audit-matrix --spec 承担），避免设备键误红门禁
 
-      - name: host-engine L1 资产用例（只读解包，不碰设备，D-QA-7 兼容）
-        shell: cmd
-        run: node qa/engine/src/cli.mjs run --spec qa/specs/onb/onb-assets-001.yml --device host-engine --reporter json --run-id ci-gate-host-engine
-        # 注意（D-QA-10，构建侧裁决项待用户）：当前构建态本用例 s3/s5 预期红
-        #   （x86_64/libnode.so 装 AArch64 二进制 + apk-embed-manifest 未再生效）；
-        #   构建修复后本门禁自动转绿——如实红，不放宽断言
+      # host-engine L1（ONB-ASSETS-001）不入 CI 门禁（D-QA-28，2027-01-01 队长）：
+      #   其 apk_source=build_apk_artifact 口径要求 repo/android/build 下存在当次 shell*.apk，
+      #   而 gradle 构建工程文件不入仓（本地 build.ps1 生成），runner 检出无 APK 可解包——
+      #   主机侧 L1 资产校验属「构建现场」门禁（本机构建后跑），CI 门禁不承担；
+      #   另 D-QA-10（x86_64 libnode ABI + apk-embed-manifest 再生效）构建修复后本机复跑转绿。
 
   # ---- 设备作业：emulator（L3/L4）——默认 skip，放行后启用 ----
   emulator:
