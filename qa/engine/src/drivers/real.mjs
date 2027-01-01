@@ -24,6 +24,12 @@ const L5_KEYS = new Set([
   'session_create_200', 'session_id_pattern', 'cookie_authenticated', 'same_origin',
   'rule_runs_started', 'watchdog_no_false_kill', 'sessions_intact', 'third_party_plugins_intact',
   'workspace_intact', 'profile_preserved',
+  // T-M41-5 execwall 专项键（linker64 直跑 + 透明层受益执行）
+  'exit_code', 'args_passthrough', 'caller_unmodified',
+  'logcat_no_eacces', 'logcat_no_permission_denied',
+  // T-M43-1/2 proot 组专项键（rootfs 就绪 + guest argv/输出/env 透传）
+  'rootfs_bin_dash', 'rootfs_etc_skeleton', 'rootfs_ready',
+  'guest_argv_complete', 'guest_output', 'env_passthrough',
 ])
 
 // ---- 真机 serial 解析：缺省取唯一非模拟器设备（真机常以 IP:port 形态出现） ----
@@ -120,7 +126,12 @@ export function createRealDriver({ serial } = {}) {
     //   由 cli withTimeout 统一裁决，驱动不自行设内部上限。
     let engineUp = null
     while (true) {
-      if (/dsh web listening/.test(logcatText())) { engineUp = 'logcat dsh web listening'; break }
+      const text = logcatText()
+      if (/dsh web listening/.test(text)) { engineUp = 'logcat dsh web listening'; break }
+      // T-M41-5 fallback：真机（API37 OnePlus 7T Pro）引擎 listening 不打 'dsh web listening' 行，
+      //   以 EngineService watchdog 'engine alive :<port>' 为 listening 证据（端口即 entryUrl 端口）
+      const m = text.match(/engine alive :(\d+)/)
+      if (m) { state.entryUrl = `http://127.0.0.1:${m[1]}`; engineUp = `logcat engine alive :${m[1]}`; break }
       await sleep(5000)
     }
     await sleep(p.settle_ms ?? 5000)
@@ -240,6 +251,108 @@ export function createRealDriver({ serial } = {}) {
         case 'logcat_contains': {
           const text = logcatText()
           push(key, expect, text.includes(expect), text.includes(expect), `logcat 含 "${expect}"=${text.includes(expect)}`)
+          break
+        }
+        // T-M41-5：grep 无匹配语义（与 logcat_contains 命中语义相反）
+        case 'logcat_no_eacces': {
+          const text = logcatText()
+          const hits = (text.match(/EACCES/g) || []).length
+          push(key, expect, hits, hits === 0, `近 4000 行 logcat EACCES 命中=${hits}（无匹配语义：0 命中才通过）`)
+          break
+        }
+        case 'logcat_no_permission_denied': {
+          const text = logcatText()
+          const hits = (text.match(/Permission denied/g) || []).length
+          push(key, expect, hits, hits === 0, `近 4000 行 logcat Permission denied 命中=${hits}（无匹配语义：0 命中才通过）`)
+          break
+        }
+        case 'exit_code': {
+          // execwall 走 l5Exec/l5Transparent；proot 组走 prootL5（各自 spec 顺序断言）
+          const v = state.l5Exec?.exit_code ?? state.l5Transparent?.exit_code ?? state.prootL5?.last?.exitCode ?? state.prootL5?.exit_code
+          const src = state.l5Exec ? 'linker64 直跑' : state.l5Transparent ? '透明层执行' : state.prootL5 ? 'prootLaunch' : '(未采集)'
+          push(key, expect, v, v === expect, `exit code=${v}（期望 ${expect}；来源 ${src}）`)
+          break
+        }
+        case 'args_passthrough': {
+          // testbin EXECWALL_OUT 只记 argv0/argc（不记 args 内容）：透传证据 =
+          //   argc === args.length+1（linker64 把命令行 args 原样递到二进制）+ argv0 是二进制本身
+          const argv = String(state.l5Exec?.argv_line || '')
+          const argc = Number(/argc=(\d+)/.exec(argv)?.[1] ?? -1)
+          const argv0 = /argv0=(\S+)/.exec(argv)?.[1] || ''
+          const args = state.l5Exec?.args || []
+          const ok = argc === args.length + 1 && /testbin/.test(argv0) && !/linker64/.test(argv0)
+          push(key, expect, ok, ok === true, `linker64 argv 透传：argc=${argc}（期望 ${args.length + 1}）argv0=${argv0}；驱动传入 args=[${args.join(' ')}]`)
+          break
+        }
+        case 'caller_unmodified': {
+          const v = state.l5Transparent?.caller_unmodified
+          const argv = state.l5Transparent?.argv_line || '(未采集)'
+          push(key, expect, v, v === true, `子进程 cmdline 直接是二进制=${v}（EXECWALL_OUT 证据：${argv}）`)
+          break
+        }
+        // T-M43-1/2 proot 组：基座 emulator 实现动作 + 采集，real 读基座 state 完成断言
+        case 'rootfs_bin_dash':
+        case 'rootfs_etc_skeleton':
+        case 'rootfs_ready': {
+          const rootfsDir = String(state.prootRootfs?.rootfsDir || 'files/dsh-home/rootfs')
+          // 真机实测（2027-01-01 OnePlus 7T Pro）：sh -c 内 && 链经 adb 引号处理不可靠
+          // （emulator.mjs:565 同款实证），拆成无 && 的 ls 探测；壳层解压与 listening 存在
+          // 竞态（listening 先于解压完成）→ 轮询至就绪（15×2s）。
+          const needs = {
+            rootfs_bin_dash: [`${rootfsDir}/bin/dash`],
+            rootfs_etc_skeleton: [`${rootfsDir}/etc/passwd`, `${rootfsDir}/etc/group`],
+            rootfs_ready: [`${rootfsDir}/bin/dash`, `${rootfsDir}/etc/passwd`, `${rootfsDir}/etc/group`],
+          }[key]
+          let ok = false
+          for (let i = 0; i < 15 && !ok; i++) {
+            ok = needs.every((p) => adb(['-s', serialValue, 'shell', 'run-as', PACKAGE, 'ls', p]).out.trim().endsWith(p.split('/').pop()))
+            if (!ok) await new Promise((r) => setTimeout(r, 2000))
+          }
+          push(key, expect, ok, ok, `rootfs 探测 rootfsDir=${rootfsDir} 命中=${ok}`)
+          break
+        }
+        case 'guest_argv_complete': {
+          // argvprinter 实测输出口径：argc=N / argv[i]=[value]（rootfs-src*/argvprinter.c）
+          const out = String(state.prootL5?.last?.guestOutput ?? '')
+          const argc = Number(/^argc=(\d+)$/m.exec(out)?.[1] ?? -1)
+          const argvN = (i) => (new RegExp(`^argv\\[${i}\\]=\\[([^\\]]*)\\]$`, 'm').exec(out) || [])[1] ?? ''
+          const argv0 = argvN(0)
+          const argv1 = argvN(1)
+          const argv2 = argvN(2)
+          const ok = argc === 3 && argv0 === '/bin/argvprinter' && argv1 === 'one' && argv2 === 'two'
+          push(key, expect, { argc, argv0, argv1, argv2 }, ok, `argvprinter 实测 argc=${argc} argv0=${argv0} argv1=${argv1} argv2=${argv2}（原始输出：${out.split('\n').slice(0, 4).join(' | ').slice(0, 160)}）`)
+          break
+        }
+        case 'guest_output': {
+          const out = String(state.prootL5?.last?.guestOutput ?? state.prootL5?.guest_output ?? '')
+          const ok = out.includes(String(expect))
+          push(key, expect, out.slice(0, 160), ok, `guest 输出口径命中=${ok}（expect=${String(expect)}）`)
+          break
+        }
+        case 'env_passthrough': {
+          const last = state.prootL5?.last
+          const ok = !!last?.envOk
+          push(key, expect, ok, ok, `env 透传口径=${ok}（envKeys=${JSON.stringify(last?.envKeys || [])}）`)
+          break
+        }
+        // argvprinter 原始口径（spec s4 的 argc/argv0 独立断言键）
+        case 'argc':
+        case 'argv0': {
+          const last = state.prootL5?.last
+          const line = String(last?.guestOutput || '').split('\n').filter((l) => l.includes('ran argv')).pop() || ''
+          const argc = Number(/argc=(\d+)/.exec(line)?.[1] ?? -1)
+          const argv0 = /argv0=(\S+)/.exec(line)?.[1] || ''
+          if (key === 'argc') push(key, expect, argc, argc === expect, `argvprinter 实测 argc=${argc}`)
+          else push(key, expect, argv0, argv0 === String(expect), `argvprinter 实测 argv0=${argv0}`)
+          break
+        }
+        // env 变量名/值独立口径（spec s8 的 env_var/env_value）
+        case 'env_var':
+        case 'env_value': {
+          const envVars = state.prootL5?.last?.envVars || []
+          const first = envVars[0] || ['', '']
+          if (key === 'env_var') push(key, expect, first[0], String(first[0]) === String(expect), `env 首键=${first[0]}`)
+          else push(key, expect, first[1], String(first[1]) === String(expect), `env 首值=${first[1]}`)
           break
         }
         case 'entry_url_present': {
@@ -364,7 +477,38 @@ export function createRealDriver({ serial } = {}) {
     if (p && p.action === 'pm_clear_then_launch') return pmClearThenLaunch(p)
     const t23 = await t23Action(p)
     if (t23) return t23
-    return base.applyAction(p)
+    const res = await base.applyAction(p)
+    // T-M41-5：execwall 动作结果落 real state（基座写基座 state，evalL5 读 real state）
+    if (res && res.ok && p) {
+      if (p.action === 'exec_via_linker64' && res.data) {
+        const argv = String(res.data.argv_line || '')
+        const args = Array.isArray(p.args) ? p.args.map(String) : []
+        state.l5Exec = {
+          exit_code: res.data.exit_code ?? null,
+          argv_line: argv,
+          args,
+          args_passthrough: args.length > 0 && args.every((a) => argv.includes(a)) && !/linker64/.test(argv),
+          cmd: res.detail,
+        }
+      }
+      if (p.action === 'env_transparent_exec' && res.data) {
+        state.l5Transparent = { ...(state.l5Transparent || {}), ...res.data }
+      }
+      // T-M43-1/2：proot 组动作结果落 real state（基座 emulator 实现 + 采集）
+      if (p.action === 'proot_launch' && res.data) {
+        const env = (p.env && typeof p.env === 'object') ? p.env : {}
+        const guestOutput = String(res.data.guest_output || '')
+        const envOk = Object.keys(env).length > 0 && Object.values(env).every((v) => guestOutput.includes(String(v)))
+        state.prootL5 = {
+          ...(state.prootL5 || {}), ...res.data,
+          last: { argvLine: res.data.argv_line, guestOutput, exitCode: res.data.exit_code, envOk, envKeys: Object.keys(env), envVars: Object.entries(env) },
+        }
+      }
+      if (p.action === 'proot_rootfs_extract' && res.data) {
+        state.prootRootfs = { ...(state.prootRootfs || {}), ...res.data }
+      }
+    }
+    return res
   }
 
   async function evaluateAssert(ex) {

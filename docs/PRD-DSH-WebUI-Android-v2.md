@@ -174,6 +174,13 @@
 | FR-ENG-6 | 远端 host（SSH）/终端面板等保留 M4 范围内；node-pty 不可加载时以 JS 替代或降级（D-6/D-9） | 🟡 | node-pty glibc 依赖 `ERR_DLOPEN_FAILED` 复验两次，真机不可加载；功能以降级/替代为前提，未在 0.4 下重新逐项确认终端面板可用性 |
 | FR-ENG-7 | 其余工具面：billion-context（libbili_node.so，127.0.0.1:18787）、dsh-context、subagent-models 等预装插件可用（v2.1 移除 dsh-help-me-to-ask） | ✅ | 8 插件真机加载正常（t6）；单插件功能深度复验不在本轮范围 |
 
+### 5.2b 穿墙执行与运行环境（FR-EXEC / FR-ENV，M4.1）
+
+| ID | 需求 | 状态 | 证据/说明 |
+|---|---|---|---|
+| FR-EXEC-1 | 壳层 exec 穿墙：`execViaLinker64(binaryPath, args)` = `exec /system/bin/linker64 <私有目录动态二进制> <args>`，args 透传、exit code 回传（targetSdk 36 下获得 target 28 自由度，D-12） | ✅ | M4.1 交付：真机 API37 PASS 6/6（exit_code=42、args 透传、logcat 无 EACCES，reports/20261231-183843-cqtrks）；API35 模拟器口径由 spike T2/T3 覆盖；用例 ONB-EXEC-001 |
+| FR-ENV-1 | android-env.cjs PATH 透明层：`DSH_HOME/bin/` 下动态二进制经 linker64 运行，node child_process 与插件裸 exec 透明受益（不改调用方）；静态与 nativeLibraryDir 二进制行为不变 | ✅ | M4.1 交付：真机 API37 PASS 5/5（exit_code=42、caller_unmodified=true，reports/20261231-183824-ghqxdd）；装机 APK 内透明层与 repo 源逐行一致；用例 ANDROID-ENV-001 |
+
 ### 5.3 设备能力（FR-CAP）
 
 | ID | 需求 | 状态 | 证据/说明 |
@@ -341,6 +348,10 @@
 | **M2b Shizuku/ADB 增强 + 后台屏** | FR-SHK-1..5、后台屏、按应用静音等 | ✅ 已交付（beta-1） | t34 via=shizuku uid=2000；M2b-plus 按应用静音真机六门 PASS；后台屏（D-11 后全基线） |
 | **M3 引擎升级** | 引擎清单/签名/下载/验签/暂存/探针/提交/回滚、管理页；发布 0.4.0-rc.1 | ✅ 已交付 | t4 生产密钥签名；t6 真机 0.3.0-rc.4→0.4.0-rc.1 全流程 PASS，OOM 修复后激活 engine-9f862ad1aaa4f417；0.4 下 FR-COMPAT-1 PASS |
 | **M4 入口·自动化·打磨** | FR-AUTO、FR-ENTRY、原生设置页收纳、i18n/无障碍、性能基线、真机总验收 | 🟡 **功能基本交付，出口未关闭** | 壳侧：t10 TriggerHub ✅、t11 入口 ✅、t12 性能基线（冷启首屏 FAIL、桥延 N/A、回滚 BLOCKED）、t13 设置页六区 ✅、t15/t18/t19/t20/t22/t24 修复 ✅；真机总验收 t21 **6/9 PASS**（⑥ TalkBack、⑦ Agent 腿未过；ui 缺陷 ru 冷启崩）→ t23 复验（TalkBack PASS；ru 冷启 PARTIAL；LAN Agent 腿 FAIL + 表单保存缺陷）→ t24 两修 → t25 拆分 t31/t32/t33 全收（agent 腿端到端 PASS、表单保存落库 PASS、U-9 核查完成）；**FR-AUTO 充电触发全链真机验收完成**（t48 门禁拒绝全静默 + t49 复验 PASS，最终壳 E4938DA2…7F289A，闭合记录 FR-AUTO-DEVICE-CLOSED.md）。t21 九项中：①设置七区 ✅ ②⑦入口 ✅ ③FR-ENTRY 四件 ✅ ④FR-COMPAT-1 ✅ ⑤ru 热路径 ✅ ⑧冷启无劣化（1071ms/7577ms）✅ ⑨Soak ✅；⑥⑦ 经 t31/t32 修复确认 |
+| **M4.1 linker64 穿墙** | 壳层 exec 穿墙能力（targetSdk 36 下获得 target 28 自由度）：execViaLinker64 包装函数、android-env.cjs PATH 透明层、node_runner.c 生态适配 | ✅ **已交付出口关闭**（2027-01-01：真机 API37 双用例 PASS 6/6 + 5/5，audit-matrix exit 0，见 `docs/M4.1-linker64-plan.md` 与 D-12） | 出口=内部 nightly 包达成：穿墙 exec 用例真机 PASS + audit-matrix gate 绿；不改变引擎进程内托管架构与 nativeLibraryDir 出口 |
+| **M4.2 proot 链路 Spike** | proot 经 linker64 完整链路可行性：静态/动态 proot 经 linker64、ptrace 拦截、sysroot/ld.so 伪造、execve 重定向链、apt/dash 生态端到端 | ✅ **出口关闭（2027-01-01）**：REPORT 定案（`repo/spike/proot/build/notes/REPORT.md`）——**可行，但必须走「真实解释器 execve」路线（FORCE_INTERP）**：动态 guest 直接 execve 真实 linker64（argv=[interp, guest argv...]，内核在 tracee 主栈构造栈，API37 安全），静态 guest 走 SKIP_LOADER 直 execve。五格实测：T2/T4/T5 可行、T1 部分可行（stock built-in loader 在 API37 对任何 guest 全灭——MAKE_STACK_EXEC fresh-mmap 栈被 API37 bionic execve 拒绝）、T3 shell uid 可行（真 app-uid 验证待 app 侧 harness，登记边界）；apt-stub 端到端验证（真 debootstrap rootfs 未覆盖，登记边界）。**实施里程碑待用户批准**（merge 门禁=CI 全绿+全量测试） |
+| **M4.3 proot 运行时集成** | 把 M4.2 证明可行的 proot FORCE_INTERP 路线集成进产品：proot 动态形态打包进 APK + 最小 rootfs 首次解压 + DeviceShell.prootLaunch + android-env 透明层扩展（rootfs 内请求改写）+ QA proot 组 + 真机验证 + 新架构 APK | 🟡 **实施中（2027-01-01 用户批准开工，AgentTeams 队）** | 出口=interim APK（t2 后尽早）→ CI gate 全绿+全量测试 → merge main（D-QA-22）；interim APK 仅预览不 merge；边界维持 D-QA-23（真 debootstrap rootfs、真 app-uid ptrace）。**进展（19:00）**：interim APK 已构建并装机 OnePlus 7T Pro 验证——发现并修复 t2 资产路径 bug（ProotRuntime.kt 常量缺 `engine/` 前缀，构建脚本落 assets/engine/proot/ 而代码找 proot/，装机实测 extraction FAILED），修复后 proot 9 条目解压成功、proot 运行时干净启动 |
+| **M4.4 数据持久化主存储** | 文档级数据（会话/设置/账号）持久化到共享存储：Documents/DSHA 为 master + 内置 dsh-home 为运行缓存（壳层导入/导出，引擎零改动），解决卸载重装丢数据（Find N3 崩溃暴露）+ ColorOS 存储拒绝场景 | ⚪ **已立项待开工（2027-01-01 用户指示「先按这个方案记下来」）** | 方案细节与待探索项见 `docs/M4.4-documents-master-plan.md`；用户提示「今后得找到更好的解决方案」——引擎原生外部存储路径/云同步/FUSE 等方向待评估；merge 门禁同 D-QA-22 |
 | **M5 发布** | 正式发布（v1.0 GA）：release 资产与签名清单终稿、体积定稿、文档齐全、合规声明、用户侧验收 | ❌ 未开始/未定稿 | 发布资产仍是 361,425,766 B 的原 OTA 包（t26 安卓剪枝首次尝试 failed、任务回到 pending，无成品）；ARCHITECTURE/SECURITY 待回写；RUNBOOK/产品介绍在办（t29/t30）；正式验收范本见 `docs/RUNBOOK-device.md` |
 
 **M4 出口清单（还差什么）**
@@ -447,6 +458,11 @@
 | v2.0 | 2026-12-29 | 按实现态重做的完整 PRD：取代旧版 v0.17；重写架构（含 M3/M4 实物）、功能需求逐项标注 M0–M4 实测状态与证据、刷新 NFR 实测（性能/内存/体积/安全）、保留并刷新 D-3…D-11 与最新用户拍板理由、M0–M5 里程碑现状（M4 出口未关闭、t25 进行中）、未决项 U-1…U-14（含 logo 已拍板保持、体积确认、回滚按钮目检、充电触发补测、t25、0.4 android 插件门禁核实等）、风险 R-1…R-14 |
 | v2.1 | 2026-12-29 | FR-AUTO 真机验收链闭合回写（docs-writer，t50）：FR-AUTO-4 充电触发 ⛔→✅（t14→t19→t46→t47→t48→t49 全链，最终壳 E4938DA2…7F289A，闭合记录 FR-AUTO-DEVICE-CLOSED.md）；FR-AUTO-6/7 ⏳→✅（t25 拆 t31/t32/t33 全收）；U-4 核心闭环（留 t48 壳机会性复确认）、U-7 关闭；M4 出口清单第 1/3 项同步勾销 |
 | v2.2 | 2026-12-31 | M3 裁决回写（QA 侧，2026-12-31 用户逐项拍板）：①预装插件 9→8（承认 M4 用户裁决：移除 dsh-agent-teams、dsh-help-me-to-ask，新增 dsh-context@0.101.3；dshmarket 版本漂移 1.89.1→1.89.3 以构建清单为准）；②设置页承认六组实测口径（旧七区平铺作废）；④三语键数 311→383（t29 实测锚）；⑤冷启预算 300s 保持（t24 已落）+ 新增要求：开屏对首次开启用户提示「首次引擎开启最长约需 5 分钟」（壳侧文案，随构建侧页面内容缺口排查一并落地）；③深链 `dshdroid://` 进入最终形态：补实现 `permissions` host（现装机仅 webui/settings/workspaces/files 四 host，ENTRY-NATIVE 如实 FAIL 待实现后复验）——产品最终形态需求，移交构建侧排期；⑥⑦构建侧资产与版本漂移按新构建锚定（已落） |
+| v2.3 | 2027-01-01 | M4.1 立项（队长）：新增里程碑 M4.1 linker64 穿墙（targetSdk 36 下获得 target 28 自由度）——依据 execwall spike 定案（T1/T4 撞墙 error=13、T2 linker64 降级全绿，模拟器 API35 + 真机 API37 双验证）与用户 2026-12-31 拍板维持 target 36；任务卡 T-M41-1..6（壳层 execViaLinker64 包装、android-env.cjs PATH 透明层、node_runner.c 生态适配、QA spec execwall 组、真机验证、文档留痕）；不改变引擎进程内托管架构、nativeLibraryDir 出口、Shizuku shell 域与 24 个补丁；proot 完整链路不在本里程碑（后续 spike） |
+| v2.4 | 2027-01-01 | M4.2 立项开工（用户批准，AgentTeams 队）：新增里程碑 M4.2 proot 链路 Spike——proot 经 linker64 完整链路可行性（静态/动态 proot、ptrace 拦截、sysroot/ld.so 伪造、execve 重定向链、apt/dash 生态端到端）；出口=REPORT 定案，并入 D-QA-22 merge 门禁（实施代码 CI 全绿+全量测试后方可 merge main） |
+| v2.5 | 2027-01-01 | M4.2 Spike 出口关闭（队长）：REPORT 定案——proot 经 linker64 在 targetSdk 36/API37/arm64 真机可行，必须走 FORCE_INTERP（真实解释器 execve）路线；stock built-in loader 在 API37 对任何 guest 全灭（MAKE_STACK_EXEC 栈被 bionic execve 拒绝）；T2/T4/T5 可行、T1 部分可行、T3 shell uid 可行；边界登记（真 app-uid ptrace 待 app 侧 harness、真 debootstrap rootfs 未覆盖）；实施里程碑待用户批准 |
+| v2.6 | 2027-01-01 | M4.3 立项开工（用户批准）：新增里程碑 M4.3 proot 运行时集成——把 FORCE_INTERP 路线集成进产品（proot 动态形态打包 APK、最小 rootfs 首次解压、DeviceShell.prootLaunch、android-env 透明层扩展、QA proot 组、真机验证、新架构 APK）；出口=interim APK 预览 → CI gate 全绿+全量测试 → merge main（D-QA-22）；工作进展留档 `docs/PROGRESS-2027-01-01.md`；计划文档 `docs/M4.3-proot-runtime-plan.md` |
+| v2.7 | 2027-01-01 | ① M4.3 interim APK 装机验证：发现并修复 t2 资产路径 bug（ProotRuntime.kt 常量缺 `engine/` 前缀，OnePlus 7T Pro 实测 extraction FAILED→修复后 proot 9 条目解压成功）；② Find N3（ColorOS 17）EACCES 崩溃归因中（硬链接原子保存被拒+设置回退，run-as 检查待用户无线调试）；③ 新增里程碑 M4.4 数据持久化主存储（Documents/DSHA master + 内置缓存，壳层导入/导出，引擎零改动；用户指示先按此方案记录，更好的方案待探索）——计划 `docs/M4.4-documents-master-plan.md`，见 D-QA-25 |
 
 ---
 

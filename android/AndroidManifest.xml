@@ -29,6 +29,12 @@
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- M4 FR-ENTRY（P1）：悬浮球 overlay 窗口（SYSTEM_ALERT_WINDOW，运行时经「显示在其他应用上层」授予）。 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- t4（用户真机验收）：文件访问授权（「所有文件访问」面板）前提是声明
+         MANAGE_EXTERNAL_STORAGE——此前未声明，系统页不给授予，授权必失败。API 30+ 生效；
+         低版本安装时忽略该权限声明，不影响旧口径。 -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <!-- t77：notification_list / dismiss / reply 的真路径前提（NotificationListenerService，
          system-only 绑定权限；运行时经「通知使用权」授予，dev 冒烟 adb settings put 直开）。 -->
@@ -47,6 +53,8 @@
 
     <application
         android:label="DSHA"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:debuggable="true"
         android:usesCleartextTraffic="false"
         android:networkSecurityConfig="@xml/network_security_config"
@@ -63,9 +71,11 @@
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
         <!-- T110 引导 + T107 WebView 壳：一次性 Activity，引擎起来后加载真实产品首屏 -->
+        <!-- M4 FR-ENTRY（P0/P1）：dshdroid:// 深链（通知点击/磁贴/快捷方式统一入口）+
+             ACTION_SEND 分享目标（文本分享进 DSHA 会话）。 -->
         <activity
             android:name=".MainActivity"
-            android:theme="@android:style/Theme.Material.Light.NoActionBar"
+            android:theme="@style/Theme.DSHA"
             android:exported="true"
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|keyboardHidden">
@@ -73,6 +83,21 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <intent-filter android:label="@string/dsh_share_catch_title">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="dshdroid" />
+            </intent-filter>
+            <!-- M4 FR-ENTRY（P2）：静态桌面快捷方式（打开/新会话/设置）。 -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
 
         <!-- T109 权限页（PRD §6.5；exported=true：dev 冒烟 adb am start 可达，
@@ -132,6 +157,58 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_service_config" />
         </service>
+        <!-- M4 FR-ENTRY（P1）：悬浮球（overlay）。specialUse FGS：常驻球需要前台态
+             保活（点按唤出主界面、长按关闭）。API 34 要求 PROPERTY_SPECIAL_USE_FGS_SUBTYPE。 -->
+        <service
+            android:name=".FloatingBallService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="DSHA floating ball entry (M4 FR-ENTRY P1): overlay shortcut to surface the main screen" />
+        </service>
+
+        <!-- M4 FR-ENTRY（P1）：主屏磁贴（AppWidget）。exported=true：系统按
+             BIND_APPWIDGET 投递 APPWIDGET_UPDATE；updatePermission 缺省即系统级保护。 -->
+        <receiver
+            android:name=".DshWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/dsh_widget_info" />
+        </receiver>
+        <!-- M4 FR-AUTO：自动化规则设置页（代码构建视图，adb am start 直达）。 -->
+        <activity
+            android:name=".AutomationActivity"
+            android:exported="false"
+            android:label="自动化"
+            android:theme="@style/Theme.DSHA" />
+
+        <!-- M4 原生设置页（t13 / 用户 m00074 核心需求）：必须在 DSH 环境外达成的配置
+             全部收纳进这一个原生页（权限 / Shizuku / 引擎更新 / LAN / 自启 / 诊断）。
+             入口契约：dshdroid://settings 深链由 MainActivity 解析后 startActivity 本页；
+             引擎更新区跳既有原生「引擎」管理页（EXTRA_SHOW_ENGINE_PAGE）、诊断区跳自检页
+             （EXTRA_SHOW_DOCTOR）。exported=true：dev 冒烟 adb am start 可达。 -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="设置"
+            android:theme="@style/Theme.DSHA"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- M4 FR-AUTO：触发事件总入口（闹钟 TIME / 围栏 GEOFENCE；充电 POWER 动态注册）。
+             exported=false：仅由本应用 PendingIntent/动态注册触发。 -->
+        <receiver
+            android:name=".trigger.TriggerReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.dsh.shell.trigger.TIME" />
+                <action android:name="com.dsh.shell.trigger.GEOFENCE" />
+            </intent-filter>
+        </receiver>
     </application>
 
     <!-- FR-SHK-1/2：安装目标包可见性（API 30+ 包可见性声明） -->

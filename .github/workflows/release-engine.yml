@@ -1,7 +1,8 @@
 # T102-PREP · 引擎发布流水线【骨架草案】，依据 engine/dist-payload-plan.md 定稿 v1.0 §5.2–§5.3。
-# 状态：job 划分、needs 依赖、artifact 命名与 outputs 传递已落位；build-engine 的“真实引擎装配”和
-#       publish 的 T501 动作尚未接线，对应步骤故意硬失败（exit 1），不会产出或发布任何“假正式件”。
-# 当前可直接跑通的部分：ledger 门禁（真实）、build-dsh-web-dist（Linux 首次实跑尚待验证，见该 job 注释）。
+# 状态：job 划分、needs 依赖、artifact 命名与 outputs 传递已落位；build-engine 的“真实引擎装配”已接线（t2）；
+#       publish 的 T501 动作已接线（t3，engine/tools/publish-engine.mjs）：持久归档 / engine-latest.json
+#       生成与 Ed25519 签名 / GitHub Releases 上传。签名私钥托管方式待用户拍板：secrets.ENGINE_SIGN_PRIVATE_KEY
+#       未配置时 sign 步明确失败（暂停点），不生成、不存放任何密钥。
 # 权限：默认仅 contents:read；只有 publish 提单 job 在 environment: release 下提权到 contents:write。
 
 name: release-engine
@@ -31,10 +32,25 @@ on:
         type: string
         default: 0.0.0-dev
       publish:
-        description: 是否进入 publish(T501)；默认 false。T501 未接线前即使为 true 也会明确失败，不会发布
+        description: 是否进入 publish(T501)；默认 false。
         required: true
         type: boolean
         default: false
+      tag:
+        description: 发布 tag（必须已推送到远端；流水线从不创建 tag）
+        required: true
+        type: string
+        default: engine-v0.3.0-rc.4
+      channel:
+        description: 发布通道（stable=正式 release；beta=prerelease）
+        required: true
+        type: string
+        default: stable
+      min_shell_version_code:
+        description: 最低兼容 shell versionCode（写入 engine-latest.json compat.minShellVersionCode）
+        required: true
+        type: number
+        default: 30
 
 permissions:
   contents: read
@@ -342,17 +358,20 @@ jobs:
           retention-days: 90
 
   # ============================================================================================
-  # 4) publish：T501 持久归档 / 签名 / 通道切换。仅 publish=true 且前三 job 全绿才进入。
-  #    必须在 environment: release（人工审批）下运行，并且只有本 job 提权 contents:write。
-  #    ✅ 当前未接线：下方步骤故意硬失败；不会移动 latest、不会上传/签名/发布任何东西。
-  #    将来 T501 要在此完成（详见 engine/README.md 与定稿 §5.4/§5.5）：
-  #      a. 把 web-dist bundle 打成持久归档 web-dist-<dshVersion>-<sha8>.tar.gz（发布清单要长期重下）；
-  #      b. 持久保存 engine.zip / engine-manifest.json / engine-size-report.*（release 通道，保留策略 ≥ 最近 4 版）；
-  #      c. 生成 engine-latest.json（format 1：version/sha16/urls/sigs 等，T501 定 schema）并用 ed25519 私钥签名；
-  #      d. 签名私钥只从 environment: release 的受保护 secret 读取，绝不打印，绝不放进 artifact；T501 还需轮换/公钥分发方案。
+  # 4) publish：T501 持久归档 / engine-latest.json 生成与 Ed25519 签名 / GitHub Releases 上传。
+  #    仅 publish=true 且前三 job 全绿才进入；environment: release 人工审批；只有本 job 提权 contents:write。
+  #    接线（engine/tools/publish-engine.mjs，2026-12-28 t3）：
+  #      a. archive：engine.zip + manifest + 摘要 + 体积报告持久归档到 out/release/archive/<ver>-<sha16>/；
+  #         dist 载荷打成 web-dist-<dshVersion>-<sha8>.tar.gz 持久归档（保留最近 4 版）；
+  #      b. manifest：按 PRD §7.3 生成 engine-latest.json（sig 留空）；
+  #      c. sign：Ed25519 私钥只从 environment: release 的受保护 secret ENGINE_SIGN_PRIVATE_KEY 读取，
+  #         绝不打印、绝不落盘、绝不进 artifact。⚠️ 私钥托管方式待用户拍板：secret 未配置时本步明确失败
+  #         （暂停点），不生成、不存放任何密钥；
+  #      d. upload：GitHub Releases 上传（zip / engine-latest.json / engine.zip.sha256 sidecar / dist tar.gz），
+  #         tag 必须已存在于远端；上传后 GET 核验资产名/大小/state。
   # ============================================================================================
   publish:
-    name: publish · T501 持久归档与发布（占位）
+    name: publish · T501 持久归档与发布
     needs: [ledger, build-dsh-web-dist, build-engine]
     if: ${{ inputs.publish == true }}
     runs-on: ubuntu-24.04
@@ -366,6 +385,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: 安装 Node（publish-engine.mjs 运行环境）
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
       - name: 下载 engine bundle（artifact-name 来自 build-engine outputs）
         uses: actions/download-artifact@v4
         with:
@@ -378,19 +402,44 @@ jobs:
           name: ${{ needs['build-dsh-web-dist'].outputs['artifact-name'] }}
           path: out/release/web-dist
 
-      - name: 'TODO(T501)：持久归档 + engine-latest.json 生成与 ed25519 签名 + 通道切换（当前故意硬失败）'
+      - name: 持久归档（engine.zip 证据文件 + dist tar.gz，保留最近 4 版）
+        shell: bash
+        run: |
+          node engine/tools/publish-engine.mjs archive \
+            --engine-dir out/release/engine \
+            --dist-bundle out/release/web-dist \
+            --out out/release
+
+      - name: 生成 engine-latest.json（PRD §7.3；sig 待下一步填写）
+        shell: bash
+        run: |
+          node engine/tools/publish-engine.mjs manifest \
+            --engine-dir out/release/engine \
+            --out out/release/engine-latest.json \
+            --tag '${{ inputs.tag }}' \
+            --repo '${{ github.repository }}' \
+            --channel '${{ inputs.channel }}' \
+            --min-shell-version-code ${{ inputs.min_shell_version_code }}
+
+      - name: Ed25519 签名（私钥只读受保护 secret；未配置即失败=暂停点，绝不生成密钥）
         shell: bash
         env:
-          ENGINE_VERSION: ${{ needs['build-engine'].outputs['engine-version'] }}
-          ENGINE_ARTIFACT: ${{ needs['build-engine'].outputs['artifact-name'] }}
-          ENGINE_SHA256: ${{ needs['build-engine'].outputs['engine-sha256'] }}
-          ENGINE_SHA16: ${{ needs['build-engine'].outputs['engine-sha16'] }}
-          DIST_DIGEST: ${{ needs['build-dsh-web-dist'].outputs['dist-digest'] }}
-          DIST_SHA8: ${{ needs['build-dsh-web-dist'].outputs['dist-sha8'] }}
-          DIST_ARTIFACT: ${{ needs['build-dsh-web-dist'].outputs['artifact-name'] }}
+          ENGINE_SIGN_PRIVATE_KEY: ${{ secrets.ENGINE_SIGN_PRIVATE_KEY }}
         run: |
-          echo "待发布输入（仅打印，不做任何写入）："
-          echo "  engine: artifact=$ENGINE_ARTIFACT version=$ENGINE_VERSION sha256=$ENGINE_SHA256 sha16=$ENGINE_SHA16"
-          echo "  dist:   artifact=$DIST_ARTIFACT digest=$DIST_DIGEST sha8=$DIST_SHA8"
-          echo "::error title=publish 未接线（T501）::持久归档、签名公钥/私钥管理与通道切换由 T501 实现；当前故意硬失败，未发布任何内容。"
-          exit 1
+          node engine/tools/publish-engine.mjs sign \
+            --manifest out/release/engine-latest.json \
+            --key-id release-engine-v1
+
+      - name: 上传 GitHub Releases（zip / engine-latest.json / sha256 sidecar / dist tar.gz）
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DIST_TAR="$(ls out/release/dist-archive/web-dist-*.tar.gz | head -1)"
+          node engine/tools/publish-engine.mjs upload \
+            --release-dir out/release \
+            --tag '${{ inputs.tag }}' \
+            --repo '${{ github.repository }}' \
+            --channel '${{ inputs.channel }}' \
+            --dist-tar "$DIST_TAR" \
+            --upload

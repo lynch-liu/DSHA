@@ -96,6 +96,11 @@
 
 - **D-QA-22**（2027-01-01，用户指令，M4.2 开工留痕）：**M4.2 proot 链路 Spike 立项并开工**——proot 经 linker64 完整链路可行性（静态/动态 proot、ptrace、sysroot/ld.so 伪造、execve 重定向链、apt/dash 端到端）。**用户新增 merge 门禁**：一切实施代码按 QA 规章通过 CI（ci.yml gate：audit-matrix 全量+mock 回归+host-engine）与全量测试后方可 merge 到 main；spike 产物落 `repo/spike/proot/` 不直接 merge，实施 PR 由队长统一执行 git（R10）。团队走 AgentTeams（D-QA-21）。
 
+- **D-QA-23**（2027-01-01，M4.2 spike 定案留痕）：M4.2 proot 链路 Spike 出口关闭——REPORT 定案（`repo/spike/proot/build/notes/REPORT.md`）：proot 经 linker64 在 targetSdk 36/API37/arm64 真机可行，必须走 **FORCE_INTERP（真实解释器 execve）** 路线；stock built-in loader 在 API37 对任何 guest 全灭（根因：MAKE_STACK_EXEC fresh-mmap 栈被 API37 bionic execve 拒绝）。边界登记：①真 app-uid ptrace 验证需 app 侧 harness（队长域）；②真 debootstrap rootfs 未覆盖（apt-stub 代真 apt）。实施里程碑（proot 作为插件生态运行时）待用户批准后另立，届时按 merge 门禁执行。
+
+- **D-QA-24**（2027-01-01，用户指令，M4.3 开工留痕）：**M4.3 proot 运行时集成立项开工**——把 M4.2 证明可行的 FORCE_INTERP 路线集成进产品（proot 动态形态打包 APK、最小 rootfs 首次解压、DeviceShell.prootLaunch、android-env 透明层扩展、QA proot 组、真机验证、新架构 APK）。用户要求尽早看到新架构 APK：t2 代码落地后队长先出 interim APK 预览（不 merge），正式 merge 走 D-QA-22 门禁（CI 全绿+全量测试）。工作进展留档 `docs/PROGRESS-2027-01-01.md`；计划 `docs/M4.3-proot-runtime-plan.md`；AgentTeams 队执行。
+- **D-QA-25**（2027-01-01 19:00，队长，Find N3 EACCES 崩溃 + t2 资产路径修复 + M4.4 立项）：① **Find N3（OPPO，ColorOS 17，targetSdk 36/API37）EACCES 崩溃**：登录+授权+主题后首条消息失败——`EACCES: permission denied, link '...session.v4.jsonl.zstd.a7d6a1b41c8e.tmp' -> '...session.v4.jsonl.zstd'`（硬链接原子保存被拒）；force-stop 重开→设置全回退（claude 主题/浅色）、用户名与会话清空、仅 workspace 幸存。归因待 run-as 检查（ColorOS 存储拒绝+应用域写私有目录假设）；用户在家用无线调试复测。② **t2 资产路径 bug 修复**：ProotRuntime.kt 常量缺 `engine/` 前缀（构建脚本落 assets/engine/proot/，代码找 proot/）→ OnePlus 7T Pro 装机实测 extraction FAILED → 修三常量（rootfs.zip/proot_dynamic/libtalloc.so）→ 重建+装机验证 proot 9 条目解压成功。③ **M4.4 立项（用户指示）**：数据持久化主存储方案——Documents/DSHA master + 内置 dsh-home 缓存（壳层导入/导出，引擎零改动），解决卸载丢数据；用户提示「今后得找到更好的解决方案」待探索。计划 `docs/M4.4-documents-master-plan.md` |
+
 ## §5 变更流程
 
 - 代理只改自己任务卡的状态与备注行；结构性移动（分配/验收/签收）由队长统一执行。

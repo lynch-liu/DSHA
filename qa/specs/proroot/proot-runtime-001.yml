@@ -1,0 +1,85 @@
+# PROOT-RUNTIME-001 · proot 运行时启动（proroot 组 · M4.3/T-M43-1）
+# 口径来源：docs/M4.3-proot-runtime-plan.md T-M43-1（DeviceShell.prootLaunch FORCE_INTERP 包装 + exit code 透传）、
+#   spike/proot/build/notes/REPORT.md（M4.2 定案：动态 proot 必须走 FORCE_INTERP 真实解释器 execve；
+#   证据 #5 argvprinter one two → argc=3 argv intact；证据 #8 dash -c 'exit 42' → proot rc=42）。
+# R7：真机 pm clear 需队长向用户确认；模拟器 pm clear 为常规测试操作。
+# R12：真机优先，device 列 real 在前，模拟器结果不得顶替真机判定。
+# R3：截图仅作证据，判定全部走结构化 expect 键。
+# FR 登记：本用例引 FR-PROOT-1（DeviceShell.prootLaunch FORCE_INTERP 包装启动动态 proot），矩阵登记由队长完成（R9）。
+id: PROOT-RUNTIME-001
+title: proot 运行时启动：FORCE_INTERP 包装启动动态 proot，guest argv 完整 + exit code 透传（M4.2 spike 定案 exit=42 口径）
+layer: L4
+surface: device
+fr:
+  - FR-PROOT-1
+device:
+  - real
+  - emulator
+status: draft
+owner: spec-writer
+timeout: 420
+tags:
+  - proroot
+  - force-interp
+  - m4.3
+steps:
+  - id: s1
+    type: action
+    name: pm clear 冷启应用（R7 门控）
+    params:
+      package: com.dsh.shell
+      action: pm_clear_then_launch
+      timeout_ms: 300000
+  - id: s2
+    type: action
+    name: 等待引擎 listening（R1 冷启 85-200s 口径）
+    params:
+      action: wait_for
+      wait_for: engine_listening
+      timeout_ms: 300000
+  - id: s3
+    type: action
+    name: DeviceShell.prootLaunch FORCE_INTERP 启动动态 proot 运行 rootfs 内 argvprinter（guest argv 完整口径：argc=3 argv 保真，REPORT 证据 #5）
+    params:
+      action: proot_launch
+      binary: proot_dynamic
+      guest_cmd: /bin/argvprinter
+      args:
+        - one
+        - two
+      rootfs_dir: files/dsh-home/rootfs
+      timeout_ms: 60000
+  - id: s4
+    type: assert
+    name: guest argv 完整（argc=3，argv[0]=/bin/argvprinter，argv[1]=one argv[2]=two；驱动按 guest_argv_complete 键实现）
+    expect:
+      guest_argv_complete: true
+      argc: 3
+      argv0: /bin/argvprinter
+  - id: s5
+    type: action
+    name: prootLaunch 运行 dash -c 'exit 42'（exit code 透传口径，REPORT 证据 #8：proot rc=42）
+    params:
+      action: proot_launch
+      binary: proot_dynamic
+      guest_cmd: /bin/dash
+      args:
+        - -c
+        - exit 42
+      rootfs_dir: files/dsh-home/rootfs
+      timeout_ms: 60000
+  - id: s6
+    type: assert
+    name: exit code 正确（M4.2 spike 定案 exit=42 口径，proot rc 透传 guest dash exit）
+    expect:
+      exit_code: 42
+  - id: s7
+    type: assert
+    name: logcat 无 EACCES / Permission denied（FORCE_INTERP 路线成功证据；驱动按 grep 无匹配语义实现）
+    expect:
+      logcat_no_eacces: true
+      logcat_no_permission_denied: true
+  - id: s8
+    type: shot
+    name: 设备前台截图（证据，非判定）
+    path: qa/shots/proot-runtime-001.png

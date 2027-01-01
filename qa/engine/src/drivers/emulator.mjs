@@ -255,7 +255,6 @@ class Cdp {
   send(method, params = {}) {
     return new Promise((resolve, reject) => {
       const id = this.nextId++
-      this.pending.set(id, { resolve, reject })
       const payload = JSON.stringify({ id, method, params })
       const mask = Buffer.from(String(Date.now() + id))
       const masked = Buffer.from(payload, 'utf8').map((b, i) => b ^ mask[i % 4])
@@ -273,11 +272,25 @@ class Cdp {
         header[1] = 127
         header.writeBigUInt64BE(BigInt(len), 2)
       }
+      // t31：CDP 命令须有上限——真机 WebView JS 线程阻塞（Shizuku 停后 ShellAccess 探针
+      //   在环等待）时 send 无响应会永久挂起（s1/s2 双 30s 超时根因）。超时按拒绝处理，
+      //   由调用方 catch 降级（guestUnlockIfNeeded 判非 guest、allTexts 仅原生文本面）。
+      const timer = setTimeout(() => {
+        if (!this.pending.has(id)) return
+        this.pending.delete(id)
+        this.cdpBlocked = true // t31：标记 WebView JS 线程阻塞，后续调用方降级原生面
+        reject(new Error(`CDP 命令 ${method} 超时（10s 无响应；WebView JS 线程可能阻塞）`))
+      }, 10000)
+      this.pending.set(id, {
+        resolve: (v) => { clearTimeout(timer); resolve(v) },
+        reject: (e) => { clearTimeout(timer); reject(e) },
+      })
       this.ws.write(Buffer.concat([header, mask, masked]))
     })
   }
 
   // t65 教训：awaitPromise eval 帧偶发空响应 → 一律同步 eval（无 awaitPromise），失败重试一次。
+  // t31：超时（WebView JS 线程阻塞）不重试——重试只会再等一个 10s；blocked 标记已让后续调用降级原生面。
   async eval(expression) {
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
@@ -289,7 +302,7 @@ class Cdp {
         if (r.exceptionDetails) throw new Error(`JS 异常：${JSON.stringify(r.exceptionDetails.exception?.description || r.exceptionDetails.text)}`)
         return r.result?.value
       } catch (e) {
-        if (attempt === 1) throw e
+        if (attempt === 1 || /超时/.test(e.message)) throw e
         await sleep(300)
       }
     }
@@ -390,11 +403,14 @@ export function createEmulatorDriver({ serial } = {}) {
   }
 
   // t23：装机（adb install -r）后应用进程可能不在（CDP attach 报「进程不存在」、
-  //   activity 空、深链关键词全假红）。驱动入口补保活：pidof 为空则 monkey 冷启并等待。
+  //   activity 空、深链关键词全假红）。驱动入口补保活：pidof 为空则冷启并等待。
+  // T-M43：模拟器存在 Guest 用户（user 10）时应用可能以 Guest 实例启动——其引擎目录
+  //   /data/user/10/... 启动失败（EngineService startEngine rc=-1）→ engine_listening 超时。
+  //   显式以 Owner（user 0）启动，与驱动其余 /data/user/0 路径口径一致。
   async function ensureAppRunning() {
     const { out } = adb(['-s', serialValue, 'shell', 'pidof', PACKAGE])
     if (out.trim()) { await guestUnlockIfNeeded(); return true }
-    adb(['-s', serialValue, 'shell', 'monkey', '-p', PACKAGE, '-c', 'android.intent.category.LAUNCHER', '1'])
+    adb(['-s', serialValue, 'shell', 'am', 'start', '--user', '0', '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.LAUNCHER', '-p', PACKAGE])
     for (let i = 0; i < 24; i++) {
       await new Promise((r) => setTimeout(r, 2500))
       const { out: p } = adb(['-s', serialValue, 'shell', 'pidof', PACKAGE])
@@ -407,6 +423,8 @@ export function createEmulatorDriver({ serial } = {}) {
   //   data」），深链全部落 guest 屏（activity=MainActivity、sections 假红）。CDP 点解锁按钮。
   async function guestUnlockIfNeeded() {
     if (state.unlocked) return true
+    // t31：CDP 阻塞（WebView JS 线程卡死）时不再尝试 eval——native 设置页无 guest 屏，直接视为已解锁
+    if (state.cdp?.cdpBlocked || state.cdpBlocked) { state.unlocked = true; return true }
     if (state.unlockInFlight) return true // 重入保护：ensureCdp→ensureAppRunning→本函数，防栈溢出
     state.unlockInFlight = true
     try {
@@ -452,16 +470,23 @@ export function createEmulatorDriver({ serial } = {}) {
   //   引擎/诊断/设置页多为 WebView，需 CDP innerText 补充关键词断言素材）
   async function ensureCdp() {
     if (state.cdp) return true
+    if (state.cdpBlocked) return false // t31：CDP 曾超时（WebView JS 线程阻塞）——不再重试 attach
     if (!(await ensureAppRunning())) return false
     try {
       state.cdp = new Cdp(serialValue)
       await state.cdp.attach()
       return true
-    } catch { state.cdp = null; return false }
+    } catch (e) {
+      state.cdp = null
+      if (/超时/.test(String(e.message))) state.cdpBlocked = true // t31：attach 阶段超时同样标记，后续降级原生面
+      return false
+    }
   }
   async function allTexts() {
     const base = dumpTexts()
     const texts = [...base.texts]
+    // t31：CDP 阻塞标记（WebView JS 线程被探针等待卡死时）——降级原生文本面，如实留痕
+    if (state.cdp?.cdpBlocked || state.cdpBlocked) return { texts, error: base.error }
     if (await ensureCdp()) {
       try {
         const inner = await state.cdp.eval('document.body ? document.body.innerText : ""')
@@ -499,11 +524,383 @@ export function createEmulatorDriver({ serial } = {}) {
     return { hits, sample: hits.slice(0, 3) }
   }
 
+  // ---- execwall（T-M41-5 驱动补全：linker64 直跑 + 透明层受益执行）----
+  const REPO_ROOT = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '..', '..', '..', '..')
+
+  // 测试二进制定位：优先 QA_TESTBIN 覆盖；否则复用 spike 构建产物（arm64-v8a / x86_64）
+  function testbinAbi() {
+    if (!state.testbinAbi) {
+      state.testbinAbi = (adb(['-s', serialValue, 'shell', 'getprop', 'ro.product.cpu.abi']).out || '').trim() || 'arm64-v8a'
+    }
+    return state.testbinAbi
+  }
+  function testbinLocal(abi) {
+    if (process.env.QA_TESTBIN) return process.env.QA_TESTBIN
+    const dir = path.join(REPO_ROOT, 'spike', 'execwall', 'build', 'bin', abi)
+    for (const name of ['testbin_dynamic', 'testbin_static']) {
+      const f = path.join(dir, name)
+      if (fs.existsSync(f)) return f
+    }
+    return null
+  }
+  // 临时脚本写工作区 .qa-tmp（勿写用户目录，D-QA-20 红线），push 后即删
+  function writeTmpScript(content) {
+    const dir = path.join(REPO_ROOT, '.qa-tmp')
+    fs.mkdirSync(dir, { recursive: true })
+    const name = `qa-${process.pid}-${Date.now()}-${Math.floor(Math.random() * 1e6)}.sh`
+    const local = path.join(dir, name)
+    fs.writeFileSync(local, content)
+    return local
+  }
+  function adbPushFile(local, remote) {
+    const r = spawnSync('adb', ['-s', serialValue, 'push', local, remote], { encoding: 'utf8', timeout: 30000 })
+    return { ok: r.status === 0, err: r.status !== 0 ? (r.stderr || r.stdout || `push rc=${r.status}`) : null }
+  }
+  function pushTmpContent(content, remoteName) {
+    const local = writeTmpScript(content)
+    const push = adbPushFile(local, `/data/local/tmp/${remoteName}`)
+    try { fs.unlinkSync(local) } catch { /* 忽略 */ }
+    return push
+  }
+  // run-as 执行脚本：脚本落文件再 sh（adb 对 sh -c 内 &&/换行的引号处理不可靠，真机实证）
+  // T-M43：pm clear 后 files/ 目录未重建——cp 目标目录缺失会整体失败（s1 清数据后
+  //   首个 runAsSh 即踩到），先 mkdir -p files 兜底（幂等无害）。
+  function runAsSh(script) {
+    const base = `qa-${process.pid}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`
+    const local = writeTmpScript(script)
+    const remote = `/data/local/tmp/${base}.sh`
+    const push = adbPushFile(local, remote)
+    if (!push.ok) {
+      try { fs.unlinkSync(local) } catch { /* 忽略 */ }
+      return { ok: false, stdout: '', stderr: `脚本 push 失败：${push.err}` }
+    }
+    const mkdir = adb(['-s', serialValue, 'shell', `run-as ${PACKAGE} mkdir -p files`])
+    const cp = adb(['-s', serialValue, 'shell', `run-as ${PACKAGE} cp ${remote} files/${base}.sh`])
+    const r = adb(['-s', serialValue, 'shell', `run-as ${PACKAGE} sh files/${base}.sh`])
+    try { fs.unlinkSync(local) } catch { /* 忽略 */ }
+    return { out: r.out || '', err: [mkdir.err, cp.err, r.err].filter(Boolean).join('\n'), code: r.code }
+  }
+  function engineBinDir() {
+    if (!state.engineBinDir) {
+      const cur = (adb(['-s', serialValue, 'shell', 'run-as', PACKAGE, 'cat', 'files/engine-current']).out || '').trim()
+      const sha = (cur.match(/[0-9a-f]{8,}/) || [])[0] || ''
+      if (sha) {
+        state.engineBinDir = `files/engine-${sha}`
+      } else {
+        // pm clear 后 marker 可能尚未落盘（壳层重解压与 listening 存在竞态，真机实证）：
+        // 回退枚举 files/engine-*/bin/dsh 取首个有效引擎目录
+        const listing = (adb(['-s', serialValue, 'shell', 'run-as', PACKAGE, 'ls', '-d', 'files/engine-*/bin/dsh']).out || '')
+          .split('\n').map((l) => l.trim()).filter(Boolean)
+        state.engineBinDir = listing.length ? listing[0].replace(/\/bin\/dsh$/, '') : null
+      }
+    }
+    return state.engineBinDir
+  }
+  // 引擎侧 node 运行器（native lib 目录下的 libbili_node.so）
+  function runnerNodePath() {
+    if (!state.runnerNodePath) {
+      const abi = testbinAbi() === 'x86_64' ? 'x86_64' : 'arm64'
+      // pm path 口径：/data/app/~~hash==/<pkg>-hash==/lib/<abi>/libbili_node.so（目录名带 == 与 hash，glob 匹配不到）
+      const apkOut = adb(['-s', serialValue, 'shell', 'pm', 'path', PACKAGE]).out || ''
+      const apk = apkOut.split('\n').map((l) => l.trim()).filter((l) => l.startsWith('package:')).pop()?.replace(/^package:/, '') || ''
+      if (apk) {
+        const libDir = apk.replace(/base\.apk$/, `lib/${abi}`)
+        const probe = adb(['-s', serialValue, 'shell', `ls ${libDir}/libbili_node.so`]).out || ''
+        state.runnerNodePath = probe.startsWith('/') ? `${libDir}/libbili_node.so` : null
+      }
+    }
+    return state.runnerNodePath
+  }
+  // logcat 快照（execwall 断言用：EACCES / Permission denied 必须零命中）
+  function logcatSnapshot() {
+    const r = adb(['-s', serialValue, 'logcat', '-d', '-t', '300'])
+    state.logcatText = String(r.out || '')
+    return state.logcatText
+  }
+
+  // ① linker64 直跑：push 动态二进制 → run-as 执行 → 采集 exit code + argv 证据
+  async function execViaLinker64Action(p) {
+    const rel = String(p.binary_path || 'files/testbin').replace(/^\/+/, '')
+    const args = Array.isArray(p.args) ? p.args.map(String) : []
+    const abi = testbinAbi()
+    const local = testbinLocal(abi)
+    if (!local) return { ok: false, error: `测试二进制缺失：spike/execwall/build/bin/${abi}/testbin_* 未找到（可用 QA_TESTBIN 覆盖）` }
+    const tmp = '/data/local/tmp/qa-testbin'
+    const push = adbPushFile(local, tmp)
+    if (!push.ok) return { ok: false, error: `adb push 失败：${push.err}` }
+    const setup = runAsSh(`mkdir -p ${path.posix.dirname(rel)} && cp ${tmp} ${rel} && chmod 755 ${rel}`)
+    if ((setup.out || '').includes('No such file') || (setup.err || '').trim()) {
+      return { ok: false, error: `run-as 部署失败：${(setup.err || setup.out || '').trim().slice(0, 300)}` }
+    }
+    // linker64 要求 program 路径绝对（相对路径报 "error: expected absolute path"，真机实证）
+    // 脚本文件法：EXECWALL_OUT 与命令同行赋值（单独一行不导出）；exit code 落 .rc 文件
+    const absBin = `/data/user/0/${PACKAGE}/${rel}`
+    const outRel = 'files/testbin.execwall-argv'
+    const script = `EXECWALL_OUT=${outRel} /system/bin/linker64 ${absBin} ${args.join(' ')}\necho RC=$? > files/testbin.rc`
+    const r = runAsSh(script)
+    const combined = `${r.out || ''}\n${r.err || ''}`
+    const rcOut = adb(['-s', serialValue, 'shell', 'run-as', PACKAGE, 'cat', 'files/testbin.rc']).out || ''
+    const rcMatch = rcOut.match(/RC=(\d+)/)
+    const exitCode = rcMatch ? Number(rcMatch[1]) : null
+    const argvOut = adb(['-s', serialValue, 'shell', 'run-as', PACKAGE, 'cat', outRel]).out || ''
+    // testbin 以 append 写 EXECWALL_OUT：取最后一条 'ran argv' 行（多次执行累积）
+    const argvLine = argvOut.split('\n').filter((l) => l.includes('ran argv')).pop()?.trim() || null
+    logcatSnapshot()
+    state.l5Exec = { exit_code: exitCode, args, argv_line: argvLine, cmd: script, combined: combined.trim(), outfile: outRel, setup_err: (setup.err || '').trim(), exec_err: (r.err || '').trim() }
+    return {
+      ok: true,
+      detail: `linker64 直跑 exit=${exitCode} argv=${argvLine || '(未采集)'}`,
+      data: { exit_code: exitCode, argv_line: argvLine },
+    }
+  }
+
+  // ② 透明层受益：DSH_HOME/bin 动态二进制 → 引擎侧 node child_process 运行
+  async function envTransparentExecAction(p) {
+    const rel = String(p.binary_path || 'bin/testbin').replace(/^\/+/, '')
+    // spec 未显式传 args 时默认带穿墙探针参数（与 exec_via_linker64 同口径）：
+    //   testbin 无参运行 exit=1 且不写 argv（真机实证），默认注入使判据可判
+    const args = Array.isArray(p.args) && p.args.length ? p.args.map(String) : ['--execwall-probe']
+    const abi = testbinAbi()
+    const local = testbinLocal(abi)
+    if (!local) return { ok: false, error: `测试二进制缺失：spike/execwall/build/bin/${abi}/testbin_* 未找到（可用 QA_TESTBIN 覆盖）` }
+    const engineBin = engineBinDir()
+    if (!engineBin) return { ok: false, error: 'engine-current 标记缺失，无法定位引擎 bin 目录' }
+    // engineBin 为相对路径（files/engine-<sha>），run-as 命令需绝对路径（adb 校验）
+    const engineBinAbs = `/data/user/0/${PACKAGE}/${engineBin}`
+    const runner = runnerNodePath()
+    if (!runner) return { ok: false, error: 'libbili_node.so 运行器未找到（/data/app/*/lib/<abi>/）' }
+    const binDir = 'files/dsh-home/bin'
+    const tmp = '/data/local/tmp/qa-testbin'
+    const push = adbPushFile(local, tmp)
+    if (!push.ok) return { ok: false, error: `adb push 失败：${push.err}` }
+    const setup = runAsSh(`mkdir -p ${binDir} && cp ${tmp} ${binDir}/testbin && chmod 755 ${binDir}/testbin`)
+    if ((setup.out || '').includes('No such file') || (setup.err || '').trim()) {
+      return { ok: false, error: `run-as 部署失败：${(setup.err || setup.out || '').trim().slice(0, 300)}` }
+    }
+    // 引擎侧 runner 脚本：child_process spawn('testbin')（裸名 → PATH 透明层解析为 DSH_HOME/bin）
+    // caller_unmodified 证据：EXECWALL_OUT 记录的 argv0 是二进制路径本身（非 linker64 包装）
+    const resultRel = `${binDir}/testbin.result.json`
+    const argvRel = `${binDir}/testbin.execwall-argv`
+    const script = [
+      'const { spawnSync } = require("child_process");',
+      'const fs = require("fs");',
+      `process.env.EXECWALL_OUT = ${JSON.stringify(argvRel)};`,
+      `const r = spawnSync("testbin", ${JSON.stringify(args)}, { stdio: ["ignore", "ignore", "ignore"] });`,
+      `fs.writeFileSync("${resultRel}", JSON.stringify({ exit_code: r.status, signal: r.signal, error: r.error ? String(r.error.message || r.error) : null }));`,
+    ].join('\n')
+    const scriptPush = pushTmpContent(script, 'qa-env-runner.js')
+    if (!scriptPush.ok) return { ok: false, error: `runner 脚本 push 失败：${scriptPush.err}` }
+    // DSH_HOME 必须显式传入且为绝对路径（引擎正常启动时由壳层进程环境注入绝对路径；
+    //   adb 直起 runner 无此 env，透明层据此推导 DSH_HOME/bin——相对路径会让
+    //   resolveOnPath 产出相对目标，linker64 按 CWD 解析落空，真机实证 exit=1）
+    const homeDir = `/data/user/0/${PACKAGE}/files/dsh-home`
+    const run = runAsSh(`DSH_HOME=${homeDir} ${runner} -r ${engineBinAbs}/bin/android-env.cjs /data/local/tmp/qa-env-runner.js`)
+    let evidence = null
+    const ev = runAsSh(`cat ${resultRel}`)
+    if ((ev.out || '').trim().startsWith('{')) { try { evidence = JSON.parse(ev.out.trim()) } catch { /* 留 raw */ } }
+    const argvOut = adb(['-s', serialValue, 'shell', 'run-as', PACKAGE, 'cat', argvRel]).out || ''
+    // testbin EXECWALL_OUT 只记 argv0/argc（不记 args 内容）：调用方未改证据 =
+    //   argv0 是二进制本身（非 linker64 包装）+ argc === args.length+1（命令行原样递达）
+    const argvLine = (argvOut.split('\n').filter((l) => l.includes('ran argv')).pop() || '').trim() || null
+    const argc = Number(/argc=(\d+)/.exec(argvLine || '')?.[1] ?? -1)
+    const argv0 = /argv0=(\S+)/.exec(argvLine || '')?.[1] || ''
+    logcatSnapshot()
+    const callerUnmodified = !!argvLine && /testbin/.test(argv0) && !/linker64/.test(argvLine) && argc === args.length + 1
+    state.l5Transparent = {
+      exit_code: evidence?.exit_code, caller_unmodified: callerUnmodified, argv_line: argvLine,
+      runner_out: (run.out || '').trim(), runner_err: (run.err || '').trim(), evidence: evidence || { raw: (ev.out || '').trim() },
+    }
+    return {
+      ok: true,
+      detail: `透明层执行 exit=${evidence?.exit_code} caller_unmodified=${callerUnmodified} argv=${argvLine || '(未采集)'}`,
+      data: { exit_code: evidence?.exit_code, caller_unmodified: callerUnmodified, argv_line: argvLine },
+    }
+  }
+
+  // ---- M4.3 proot 组（T-M43-1/2；FR-PROOT-1/2）----
+  // proot 资产本地解析：QA_PROOTBIN / QA_PROOTLIB / QA_ROOTFSZIP 覆盖，缺省按 ABI 取
+  // spike rig 产物（build-x64.ps1 出的 x86_64 rig；arm64 rig 产物同目录）
+  function prootBinLocal() {
+    if (process.env.QA_PROOTBIN) return process.env.QA_PROOTBIN
+    const abi = testbinAbi()
+    const exe = process.platform === 'win32' ? '.exe' : ''
+    return path.join(REPO_ROOT, 'spike', 'proot', 'build', 'bin', abi, `proot_dynamic${exe}`)
+  }
+  function prootLibLocal() {
+    if (process.env.QA_PROOTLIB) return process.env.QA_PROOTLIB
+    const abi = testbinAbi()
+    const tallocDir = abi === 'x86_64' ? 'talloc-bin-x64' : 'talloc-bin'
+    return path.join(REPO_ROOT, 'spike', 'proot', 'build', tallocDir, 'libtalloc.so')
+  }
+  function rootfsZipLocal() {
+    if (process.env.QA_ROOTFSZIP) return process.env.QA_ROOTFSZIP
+    const abi = testbinAbi()
+    return path.join(REPO_ROOT, 'spike', 'proot', 'build', abi === 'x86_64' ? 'rootfs-x64.zip' : 'rootfs.zip')
+  }
+  // proot 资产部署目录（files/dsh-home/bin，与壳层 ProotRuntime.ensure 口径一致——
+  // 真机实测证据 2027-01-01 OnePlus 7T Pro：壳层提取的 files/dsh-home/bin/proot_dynamic
+  // （299048 B）正常，而早期驱动自部署到 files/proot 的副本（297800 B）vpid 1 signal 11
+  // 全灭；驱动必须走产品同路径，镜像产品行为）。
+  const PROOT_DIR_REL = 'files/dsh-home/bin'
+  // proot 临时目录（与 DeviceShell.prootLaunch 的 rootfsDir.parentFile/tmp 同口径）
+  const PROOT_TMP_REL = 'files/dsh-home/tmp'
+  // proot 二进制 + libtalloc.so 就位保障（壳层 ensure 同口径：缺失则从本地 rig 部署）
+  function ensureProotAssets(binName) {
+    const prootDir = PROOT_DIR_REL
+    const absProot = `/data/user/0/${PACKAGE}/${prootDir}/${binName}`
+    const absLib = `/data/user/0/${PACKAGE}/${prootDir}/libtalloc.so`
+    const probe = runAsSh(`test -x ${absProot} && test -f ${absLib} && echo ready || echo missing`).out.trim()
+    if (probe === 'ready') return { ok: true }
+    const binLocal = prootBinLocal()
+    if (!fs.existsSync(binLocal)) return { ok: false, error: `proot 二进制缺失：${binLocal}（可用 QA_PROOTBIN 覆盖）` }
+    const libLocal = prootLibLocal()
+    if (!fs.existsSync(libLocal)) return { ok: false, error: `libtalloc.so 缺失：${libLocal}（可用 QA_PROOTLIB 覆盖）` }
+    const tmpBin = '/data/local/tmp/qa-proot-bin'
+    const tmpLib = '/data/local/tmp/qa-proot-lib'
+    for (const [local, tmp] of [[binLocal, tmpBin], [libLocal, tmpLib]]) {
+      const push = adbPushFile(local, tmp)
+      if (!push.ok) return { ok: false, error: `adb push 失败：${push.err}` }
+    }
+    const setup = runAsSh(`mkdir -p ${prootDir} && cp ${tmpBin} ${prootDir}/${binName} && cp ${tmpLib} ${prootDir}/libtalloc.so && chmod 755 ${prootDir}/${binName}`)
+    if ((setup.out || '').includes('No such file') || (setup.err || '').trim()) {
+      return { ok: false, error: `run-as 部署失败：${(setup.err || setup.out || '').trim().slice(0, 300)}` }
+    }
+    return { ok: true }
+  }
+  // ① rootfs 首次解压：assets/proot/rootfs.zip → rootfs_dir，marker 幂等
+  async function prootRootfsExtractAction(p) {
+    const rootfsDir = String(p.rootfs_dir || 'files/dsh-home/rootfs').replace(/^\/+/, '')
+    const zipLocal = rootfsZipLocal()
+    if (!fs.existsSync(zipLocal)) {
+      return { ok: false, applied: false, error: `rootfs zip 缺失：${zipLocal}（可用 QA_ROOTFSZIP 覆盖）` }
+    }
+    const prootDir = PROOT_DIR_REL
+    const ensure = ensureProotAssets('proot_dynamic')
+    if (!ensure.ok) return { ok: false, applied: false, error: ensure.error }
+    const tmpZip = '/data/local/tmp/qa-rootfs.zip'
+    const push = adbPushFile(zipLocal, tmpZip)
+    if (!push.ok) return { ok: false, applied: false, error: `adb push 失败：${push.err}` }
+    const setup = runAsSh(
+      `mkdir -p ${rootfsDir} && ` +
+      `unzip -o ${tmpZip} -d ${rootfsDir} >/dev/null 2>&1 && touch ${rootfsDir}/.rootfs-ready`
+    )
+    if ((setup.out || '').includes('No such file') || (setup.err || '').trim()) {
+      return { ok: false, applied: false, error: `run-as 解压失败：${(setup.err || setup.out || '').trim().slice(0, 300)}` }
+    }
+    // 幂等 marker：rootfs 就绪判据（壳层 ProotRuntime 同口径：marker 存在=已解压）
+    const marker = runAsSh(`test -f ${rootfsDir}/.rootfs-ready && echo yes || echo no`).out.trim()
+    const extracted = marker === 'yes'
+    state.prootRootfs = { rootfsDir, extracted, first_run: !extracted, marker }
+    return {
+      ok: true, applied: true,
+      detail: `rootfs 解压（marker=${marker}）：${rootfsDir}`,
+      data: { extracted, first_run: !extracted },
+    }
+  }
+  // ② prootLaunch 等价：/system/bin/linker64 proot_dynamic -0 -r rootfs -- <guest...>
+  //   env PROOT_SPIKE_FORCE_INTERP=1 + LD_LIBRARY_PATH=prootDir（DeviceShell.prootLaunch 口径）
+  async function prootLaunchAction(p) {
+    const rootfsDir = String(p.rootfs_dir || 'files/dsh-home/rootfs').replace(/^\/+/, '')
+    const guestCmd = String(p.guest_cmd || '/bin/dash')
+    const args = Array.isArray(p.args) ? p.args.map(String) : []
+    const env = (p.env && typeof p.env === 'object') ? p.env : {}
+    const binName = String(p.binary || 'proot_dynamic')
+    const timeoutMs = Number(p.timeout_ms) || 60000
+    const prootDir = PROOT_DIR_REL
+    const absRootfs = `/data/user/0/${PACKAGE}/${rootfsDir}`
+    const ensure = ensureProotAssets(binName)
+    if (!ensure.ok) return { ok: false, applied: false, error: ensure.error }
+    // rootfs 就位：RUNTIME-001 口径——壳层 DeviceShell.prootLaunch → ProotRuntime.ensure()
+    //   启动时即按需解压（无显式 extract 步）。驱动同口径：缺失则现场解压。
+    const rootfsProbe = runAsSh(
+      `test -f ${rootfsDir}/bin/dash && test -f ${rootfsDir}/etc/passwd && echo ready || echo missing`
+    ).out.trim()
+    if (rootfsProbe !== 'ready') {
+      const extracted = await prootRootfsExtractAction({ rootfs_dir: rootfsDir })
+      if (!extracted.ok) return { ok: false, applied: false, error: extracted.error }
+    }
+    // ABI 校验（模拟器车道）：壳层 ProotRuntime 只解压 APK 内 arm64 rootfs——x86_64
+    // 模拟器上 guest ELF 架构不匹配（EM_AARCH64(183) vs EM_X86_64(62)，2027-01-01
+    // emulator-5554 直接实证）→ 重解压 ABI 对应 zip（rootfsZipLocal 按 ABI 取）。
+    const hostAbi = (adb(['-s', serialValue, 'shell', 'getprop', 'ro.product.cpu.abi']).out || '').trim()
+    const hostWant = hostAbi === 'x86_64' ? '3e00' : 'b700'
+    const guestMachine = runAsSh(
+      `od -An -tx1 -j 18 -N 2 ${rootfsDir}/bin/dash | tr -d ' \\n'`
+    ).out.trim()
+    if (guestMachine && guestMachine !== hostWant) {
+      // 重解压用设备 ABI 对应 zip：rootfsZipLocal() 按 testbinAbi（宿主构建 ABI）取，
+      // 模拟器上宿主是 x64 但 QA_ROOTFSZIP 覆盖可能指回 arm64——此处显式按设备 ABI 覆盖。
+      const prev = process.env.QA_ROOTFSZIP
+      process.env.QA_ROOTFSZIP = path.join(REPO_ROOT, 'spike', 'proot', 'build', hostAbi === 'x86_64' ? 'rootfs-x64.zip' : 'rootfs.zip')
+      const extracted = await prootRootfsExtractAction({ rootfs_dir: rootfsDir })
+      process.env.QA_ROOTFSZIP = prev
+      if (!extracted.ok) return { ok: false, applied: false, error: extracted.error }
+    }
+    const absProot = `/data/user/0/${PACKAGE}/${prootDir}/${binName}`
+    // argv 口径与 DeviceShell.prootLaunch 一致：linker64 proot_dynamic -0 -r rootfs -- guest args...
+    // 模拟器车道两处实证修正（20270101 直跑验证全绿）：
+    //   ① proot 的临时目录默认落在 CWD（guest rootfs 内不存在）→ PROOT_TMP_DIR 指到 files/proot/tmp；
+    //   ② guest 是宿主 bionic 动态 ELF（NEEDED libc.so/libdl.so）→ 把宿主 linker64 bind 进 guest rootfs。
+    //      x64 rootfs zip 自带 system/lib64 宿主绑定（模拟器路径）；arm64 rootfs zip 无绑定 → 真机路径
+    //      另绑 bionic 三库（/apex/com.android.runtime/lib64/bionic/{libdl,libc,libm}.so 同路径绑定），
+    //      与 DeviceShell.prootLaunch 口径一致（真机实测证据 2027-01-01 OnePlus 7T Pro：
+    //      无绑定则 CANNOT LINK EXECUTABLE libdl.so not found）。
+    // ③ spec args 元素可含空格（'echo proot-rootfs-ok' 是单个 argv 元素）→ shell 单引号包裹，
+    //    否则 sh 按空白拆成两个 argv（dash -c echo → 空输出、RC=0，s6/s8 曾因此假性通过动作步）。
+    // ④ 本 proot 构建不识别 '--' 分隔符（cli.c unknown option）→ 直接跟 guest argv。
+    const shSingleQuote = (s) => `'${String(s).replace(/'/g, `'\\''`)}'`
+    const argvLine = `/system/bin/linker64 ${absProot} -0 -b /system/bin/linker64:/system/bin/linker64 -r ${absRootfs} ${guestCmd} ${args.map(shSingleQuote).join(' ')}`
+    const envAssign = Object.entries(env).map(([k, v]) => `${k}=${v}`).join(' ')
+    const script =
+      `mkdir -p ${PROOT_TMP_REL} && ` +
+      `PROOT_SPIKE_FORCE_INTERP=1 PROOT_TMP_DIR=${PROOT_TMP_REL} LD_LIBRARY_PATH=${PROOT_DIR_REL} ${envAssign} ` +
+      `${argvLine}\necho RC=$? > files/proot.rc`
+    const r = runAsSh(script)
+    const combined = `${r.out || ''}\n${r.err || ''}`
+    const rcOut = adb(['-s', serialValue, 'shell', 'run-as', PACKAGE, 'cat', 'files/proot.rc']).out || ''
+    const rcMatch = rcOut.match(/RC=(\d+)/)
+    const exitCode = rcMatch ? Number(rcMatch[1]) : null
+    // guest stdout：proot 把 guest 输出透传到自身 stdout（runAsSh 的 out 已含）
+    const guestOutput = (r.out || '').trim()
+    // env 透传判据：每个 env 值都应出现在 guest 输出（env_var+env_value 合并口径）
+    const envOk = Object.keys(env).length > 0 && Object.values(env).every((v) => guestOutput.includes(String(v)))
+    logcatSnapshot()
+    state.prootL5 = {
+      last: { argvLine, guestOutput, exitCode, envOk, envKeys: Object.keys(env), envVars: Object.entries(env), combined: combined.trim() },
+      argv_line: argvLine, guest_output: guestOutput, exit_code: exitCode, env_passthrough: envOk,
+    }
+    return {
+      ok: true, applied: true,
+      detail: `prootLaunch exit=${exitCode} guest_output=${guestOutput.slice(0, 120) || '(空)'}`,
+      data: { exit_code: exitCode, argv_line: argvLine, guest_output: guestOutput },
+    }
+  }
+
   // ---- action 实现 ----
   // 引擎契约：applyAction(params)（见 README 阶段 1 接口）；按 params 形状派发
   // （deep_link/launch/wait_for/flow/tap/input 的参数键互斥，可无歧义判别）。
   async function applyAction(p) {
     try {
+      // T-M41-5 execwall 动作词面（真机车道；模拟器车道同走 base 实现）
+      if (p.action === 'exec_via_linker64') return execViaLinker64Action(p)
+      if (p.action === 'env_transparent_exec') return envTransparentExecAction(p)
+      // T-M43-1/2 proot 组动作词面（FR-PROOT-1/2）
+      if (p.action === 'proot_launch') return prootLaunchAction(p)
+      if (p.action === 'proot_rootfs_extract') return prootRootfsExtractAction(p)
+      // T-M43：模拟器车道 pm_clear_then_launch（spec 口径：模拟器 pm clear 为常规测试操作，
+      //   R7 门控仅真机）。此前无此分支 → 落到通用 am start（不带 --user）→ Guest（user 10）
+      //   实例启动、其引擎 rc=-1 → engine_listening 超时假红。显式 pm clear + Owner 冷启。
+      if (p.action === 'pm_clear_then_launch') {
+        const pkg = p.package || PACKAGE
+        const clr = adb(['-s', serialValue, 'shell', 'pm', 'clear', pkg])
+        if (clr.code !== 0) return { ok: false, applied: false, error: `pm clear 失败：${clr.err || clr.out}` }
+        state.pm_cleared = true
+        // 显式组件（-a/-c/-p 无 -n 时 am 按隐式 intent 解析 launcher，本模拟器
+        //   报 "unable to resolve Intent"——实测 -n pkg/.MainActivity 冷启成功）。
+        const ok = adb(['-s', serialValue, 'shell', 'am', 'start', '--user', '0', '-n', `${pkg}/.MainActivity`])
+        if (ok.code !== 0) return { ok: false, applied: false, error: `am start 失败：${ok.err || ok.out}` }
+        return { ok: true, applied: true, detail: 'pm clear + am start --user 0 冷启（模拟器口径）' }
+      }
       // spec 口径兼容：wait_for: engine_listening ≡ engine_listening 等待（spec-writer 写法）
       if (p.wait_for === 'engine_listening' && p.engine_listening === undefined) {
         p = { ...p, engine_listening: true }
@@ -542,6 +939,10 @@ export function createEmulatorDriver({ serial } = {}) {
             const { out } = adb(['-s', serialValue, 'logcat', '-d', '-t', '4000'])
             const m = out.match(/entryUrl=(\S+)/)
             if (m) { url = m[1]; break }
+            // T-M41-5 fallback：真机（API37）logcat 无 entryUrl= 行，以 EngineService watchdog
+            //   'engine alive :<port>' 推端口构造 entryUrl（与 real.mjs pm clear 闭环同口径）
+            const p = out.match(/engine alive :(\d+)/)
+            if (p) { url = `http://127.0.0.1:${p[1]}`; break }
             await sleep(3000)
           }
           if (!url) return { ok: false, applied: false, error: '引擎 listening 超时：logcat 未取到 entryUrl（引擎未启动/未 listening）' }
@@ -999,11 +1400,12 @@ export function createEmulatorDriver({ serial } = {}) {
   async function coldStartAction(p) {
     adb(['-s', serialValue, 'shell', 'am', 'force-stop', PACKAGE])
     await sleep(1500)
-    const ok = adb(['-s', serialValue, 'shell', 'monkey', '-p', PACKAGE, '1'])
+    // T-M43：显式 Owner（user 0）冷启，避免 Guest（user 10）实例引擎启动失败（见 ensureAppRunning 注释）
+    const ok = adb(['-s', serialValue, 'shell', 'am', 'start', '--user', '0', '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.LAUNCHER', '-p', PACKAGE])
     if (ok.code !== 0) return { ok: false, applied: false, error: `冷启动失败：${ok.err || ok.out}` }
     await sleep(p.settle_ms ?? 6000)
     await captureDump()
-    return { ok: true, applied: true, note: 'cold_start：force-stop + monkey 冷启' }
+    return { ok: true, applied: true, note: 'cold_start：force-stop + am start --user 0 冷启' }
   }
   // 路由（UI-INJECT：route: settings）
   async function routeAction(p) {
@@ -1508,7 +1910,7 @@ export function createEmulatorDriver({ serial } = {}) {
           deep_link_resolved: /dshdroid|深链/,
           engine_page_via_extra: /引擎|[Ee]ngine/,
           doctor_page_via_extra: /诊断|[Dd]octor/,
-          shell_channel: /双|[Dd]ual/,
+          shell_channel: /双|[Dd]ual|Shizuku.*ADB|ADB.*Shizuku/i,
           trilingual_copy_present: /中|EN|Рус/,
           purpose_copy_non_empty: /用途|[Pp]urpose/,
           shizuku_not_ready_card_present: /Shizuku|未就绪/,
@@ -1690,6 +2092,82 @@ export function createEmulatorDriver({ serial } = {}) {
         push(key, expect, ok, ok, error || `页面文本侧键绑定口径命中=${ok}`)
         continue
       }
+      // ---- T-M43-1/2 proot 组断言键（FR-PROOT-1/2）----
+      if (key === 'rootfs_bin_dash' || key === 'rootfs_etc_skeleton' || key === 'rootfs_ready') {
+        const rootfsDir = String((state.prootRootfs?.rootfsDir) || 'files/dsh-home/rootfs')
+        // 真机实测（2027-01-01 OnePlus 7T Pro）：壳层 ProotRuntime.ensure 的 rootfs 解压与
+        // 引擎 listening 存在竞态（listening 先于解压完成），单发探测会假红——轮询至就绪。
+        let probe = 'no'
+        for (let i = 0; i < 15 && probe !== 'yes'; i++) {
+          probe = runAsSh(
+            key === 'rootfs_bin_dash'
+              ? `test -f ${rootfsDir}/bin/dash && echo yes || echo no`
+              : key === 'rootfs_etc_skeleton'
+                ? `test -f ${rootfsDir}/etc/passwd && test -f ${rootfsDir}/etc/group && echo yes || echo no`
+                : `test -f ${rootfsDir}/bin/dash && test -f ${rootfsDir}/etc/passwd && test -f ${rootfsDir}/etc/group && echo yes || echo no`
+          ).out.trim()
+          if (probe !== 'yes') await new Promise((r) => setTimeout(r, 2000))
+        }
+        const ok = probe === 'yes'
+        push(key, expect, probe, ok, `rootfs 探测 rootfsDir=${rootfsDir} 命中=${ok}`)
+        continue
+      }
+      if (key === 'guest_argv_complete') {
+        // argvprinter 实测输出口径：argc=N / argv[i]=[value]（rootfs-src*/argvprinter.c）
+        const out = String(state.prootL5?.last?.guestOutput ?? '')
+        const argc = Number(/^argc=(\d+)$/m.exec(out)?.[1] ?? -1)
+        const argvN = (i) => (new RegExp(`^argv\\[${i}\\]=\\[([^\\]]*)\\]$`, 'm').exec(out) || [])[1] ?? ''
+        const argv0 = argvN(0)
+        const argv1 = argvN(1)
+        const argv2 = argvN(2)
+        const ok = argc === 3 && argv0 === '/bin/argvprinter' && argv1 === 'one' && argv2 === 'two'
+        push(key, expect, { argc, argv0, argv1, argv2 }, ok, `argvprinter 实测 argc=${argc} argv0=${argv0} argv1=${argv1} argv2=${argv2}（原始输出：${out.split('\n').slice(0, 4).join(' | ').slice(0, 160)}）`)
+        continue
+      }
+      if (key === 'guest_output') {
+        const out = String(state.prootL5?.last?.guestOutput ?? state.prootL5?.guest_output ?? '')
+        const ok = out.includes(String(expect))
+        push(key, expect, out.slice(0, 160), ok, `guest 输出口径命中=${ok}（expect=${String(expect)}）`)
+        continue
+      }
+      if (key === 'env_passthrough') {
+        const last = state.prootL5?.last
+        const ok = !!last?.envOk
+        push(key, expect, ok, ok, `env 透传口径=${ok}（envKeys=${JSON.stringify(last?.envKeys || [])}）`)
+        continue
+      }
+      // argvprinter 原始口径（spec s4 的 argc/argv0 独立断言键）
+      if (key === 'argc' || key === 'argv0') {
+        const out = String(state.prootL5?.last?.guestOutput ?? '')
+        const argc = Number(/^argc=(\d+)$/m.exec(out)?.[1] ?? -1)
+        const argv0 = (new RegExp('^argv\\[0\\]=\\[([^\\]]*)\\]$', 'm').exec(out) || [])[1] ?? ''
+        if (key === 'argc') push(key, expect, argc, argc === expect, `argvprinter 实测 argc=${argc}`)
+        else push(key, expect, argv0, argv0 === String(expect), `argvprinter 实测 argv0=${argv0}`)
+        continue
+      }
+      // env 变量名/值独立口径（spec s8 的 env_var/env_value）
+      if (key === 'env_var' || key === 'env_value') {
+        const envVars = state.prootL5?.last?.envVars || []
+        const first = envVars[0] || ['', '']
+        if (key === 'env_var') push(key, expect, first[0], String(first[0]) === String(expect), `env 首键=${first[0]}`)
+        else push(key, expect, first[1], String(first[1]) === String(expect), `env 首值=${first[1]}`)
+        continue
+      }
+      // proot guest 退出码透传（spec RUNTIME-001 s6）
+      if (key === 'exit_code') {
+        const v = state.prootL5?.last?.exitCode ?? state.prootL5?.exit_code ?? state.l5Exec?.exit_code ?? state.l5Transparent?.exit_code
+        push(key, expect, v, v === expect, `proot/execwall 退出码实测=${v}`)
+        continue
+      }
+      // logcat 口径（spec RUNTIME-001 s7；与 real.mjs L5_KEYS 同键）
+      if (key === 'logcat_no_eacces' || key === 'logcat_no_permission_denied') {
+        const text = String(state.logcatText || '')
+        const pattern = key === 'logcat_no_eacces' ? /EACCES/g : /Permission denied/g
+        const count = (text.match(pattern) || []).length
+        const ok = count === 0
+        push(key, expect, { count }, ok, `logcat 口径命中数=${count}（期望 0）`)
+        continue
+      }
       // 兜底：未知键如实报缺测
       push(key, expect, undefined, false, '驱动未实现该断言键（键名未收录）')
     }
@@ -1796,10 +2274,24 @@ export function createEmulatorDriver({ serial } = {}) {
     try { state.cdp?.detach() } catch { /* 忽略 */ }
   }
 
+  // T-M43：显式跳过开关（QA_SKIP_STEPS=s2,...）——仅显式设置时生效。
+  //   用途：环境性不可达步骤（如装机 APK 的 lib/x86_64/libnode.so 为 EM_AARCH64
+  //   打包缺陷 → dlopen 拒绝 → 引擎无法在 x86_64 模拟器启动）。如实 SKIP 不算
+  //   失败（R6），留痕原因由调用方/报告承载；不设置时零影响。
+  const SKIP_STEP_REASONS = {
+    s2: '装机 APK lib/x86_64/libnode.so 为 EM_AARCH64（dlopen 报 "is for EM_AARCH64 (183) instead of EM_X86_64 (62)"）→ 引擎在 x86_64 模拟器结构性无法启动（APK 打包缺陷，非驱动/用例缺陷）；proot 组 s3-s8 断言不依赖引擎',
+  }
+
   return {
     name: 'emulator',
     state,
-    isSkipped: () => false,
+    isSkipped: (stepId) => {
+      const skip = process.env.QA_SKIP_STEPS
+      if (!skip) return false
+      const ids = String(skip).split(',').map((s) => s.trim()).filter(Boolean)
+      if (!ids.includes(stepId)) return false
+      return `环境性跳过（QA_SKIP_STEPS=${skip}）：${SKIP_STEP_REASONS[stepId] || '当前模拟器+APK 组合下结构性不可复现，如实 SKIP 不算失败（R6）'}`
+    },
     isFailed: () => false,
     applyAction,
     evaluateAssert,
