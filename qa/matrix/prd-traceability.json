@@ -1,709 +1,1483 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-30",
+  "updated": "2027-01-01",
   "specs": {
     "ONB-FIRST-001": {
-      "fr": ["FR-ONB-1"],
+      "fr": [
+        "FR-ONB-1"
+      ],
       "title": "首启校验解压内嵌引擎并启动 listening（FR-ONB-1）",
       "layer": "L5",
       "surface": "device",
-      "device": ["real"],
+      "device": [
+        "real"
+      ],
       "status": "active",
       "last_run": "2026-12-30",
       "evidence": "reports/t20-onb-first-v4（device real，QA_ALLOW_PM_CLEAR=1 门控留痕）：s2/s3/s4 PASS——engine-811013fbaa84ad08 落位、entryUrl 取到、HTTP 401；R1 冷启 listening 85-200s 击穿 180s 预算（timeout 修订待 QA-T21⑤）；R2 装机引擎无装配清单（构建侧）"
     },
     "ONB-ASSETS-001": {
-      "fr": ["FR-ONB-2"],
+      "fr": [
+        "FR-ONB-2"
+      ],
       "title": "APK 内嵌 engine.zip + libnode.so 双 ABI 资产在位（FR-ONB-2）",
       "layer": "L1",
       "surface": "engine",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UI-WEB-001": {
-      "fr": ["FR-UI-1"],
+      "fr": [
+        "FR-UI-1"
+      ],
       "title": "WebView 加载官方 Web UI 并完成 mock 登录（FR-UI-1）",
       "layer": "L4",
       "surface": "webview",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UI-SET-001": {
-      "fr": ["FR-UI-3"],
+      "fr": [
+        "FR-UI-3"
+      ],
       "title": "设置页七区可达且逐项可操作（FR-UI-3）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENTRY-NATIVE-001": {
-      "fr": ["FR-ENTRY-1"],
+      "fr": [
+        "FR-ENTRY-1"
+      ],
       "title": "深链唤起（native 面：permissions/settings/engine/diagnostics 四落点）",
       "layer": "L3",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENTRY-WEB-001": {
-      "fr": ["FR-ENTRY-1"],
+      "fr": [
+        "FR-ENTRY-1"
+      ],
       "title": "深链唤起（webview 面：session/page/settings 路由 + 未知 host 拦截）",
       "layer": "L3",
       "surface": "webview",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENG-PLUG-001": {
-      "fr": ["FR-ENG-2"],
+      "fr": [
+        "FR-ENG-2"
+      ],
       "title": "9 插件预装载 + profile 状态保留（FR-ENG-2）",
       "layer": "L3",
       "surface": "device",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "SHK-GUIDE-001": {
-      "fr": ["FR-SHK-2"],
+      "fr": [
+        "FR-SHK-2"
+      ],
       "title": "Shizuku 区四入口可达（FR-SHK-2）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "SHK-CARD-001": {
-      "fr": ["FR-SHK-4"],
+      "fr": [
+        "FR-SHK-4"
+      ],
       "title": "未就绪卡片 + 双通道探针（FR-SHK-4）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UPGSIGN-001": {
-      "fr": ["FR-UPG-2"],
+      "fr": [
+        "FR-UPG-2"
+      ],
       "title": "sha256/Ed25519 拒装主机门禁（FR-UPG-2，零设备）",
       "layer": "L1",
       "surface": "engine",
-      "device": ["host-engine"],
+      "device": [
+        "host-engine"
+      ],
       "status": "active",
       "last_run": "2026-12-30",
       "evidence": "reports 实跑 exit 0：s2 4/4（sha256_mismatch 拒）s4 3/3（signature_invalid 拒）s5 shot+sidecar；good 对照放行；附加 UPGINDEP-001 exit 0（minShell 阻断）"
     },
     "UPGCHECK-001": {
-      "fr": ["FR-UPG-1"],
+      "fr": [
+        "FR-UPG-1"
+      ],
       "title": "升级全链（FR-UPG-1，real-only，D-QA-7 挂起）",
       "layer": "L5",
       "surface": "device",
-      "device": ["real"],
+      "device": [
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "DIAGDOCTOR-001": {
-      "fr": ["FR-DIAG-2"],
+      "fr": [
+        "FR-DIAG-2"
+      ],
       "title": "一键体检入口（FR-DIAG-2）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "DIAGMGMT-001": {
-      "fr": ["FR-DIAG-3"],
+      "fr": [
+        "FR-DIAG-3"
+      ],
       "title": "引擎管理页状态卡/检查更新/高级区（FR-DIAG-3）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "PERM-ZONE-001": {
-      "fr": ["FR-PERM-1"],
+      "fr": [
+        "FR-PERM-1"
+      ],
       "title": "权限区 15 项目录（FR-PERM-1）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "PERMCOPY-001": {
-      "fr": ["FR-PERM-2"],
+      "fr": [
+        "FR-PERM-2"
+      ],
       "title": "权限三语文案（FR-PERM-2）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "PERMAUTOSTART-001": {
-      "fr": ["FR-PERM-3"],
+      "fr": [
+        "FR-PERM-3"
+      ],
       "title": "自启开关（FR-PERM-3）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "PERMDEEP-001": {
-      "fr": ["FR-PERM-4"],
+      "fr": [
+        "FR-PERM-4"
+      ],
       "title": "permission_missing 深链（FR-PERM-4）",
       "layer": "L3",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "PERMDEV-001": {
-      "fr": ["FR-PERM-5"],
+      "fr": [
+        "FR-PERM-5"
+      ],
       "title": "dev am start（L3）",
       "layer": "L3",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "CAPBRIDGE-001": {
-      "fr": ["FR-CAP-1"],
+      "fr": [
+        "FR-CAP-1"
+      ],
       "title": "socketpair 桥（L2/bridge 零设备）",
       "layer": "L2",
       "surface": "bridge",
-      "device": ["host-engine"],
+      "device": [
+        "host-engine"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "CAPTOOLS-001": {
-      "fr": ["FR-CAP-2"],
+      "fr": [
+        "FR-CAP-2"
+      ],
       "title": "14 工具（FR-CAP-2，注 U-9）",
       "layer": "L2",
       "surface": "engine",
-      "device": ["host-engine"],
+      "device": [
+        "host-engine"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "CAPCARD-001": {
-      "fr": ["FR-CAP-3"],
+      "fr": [
+        "FR-CAP-3"
+      ],
       "title": "授权卡（FR-CAP-3）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "CAPBG-001": {
-      "fr": ["FR-CAP-4"],
+      "fr": [
+        "FR-CAP-4"
+      ],
       "title": "后台屏（FR-CAP-4）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "CAPWORKDIR-001": {
-      "fr": ["FR-CAP-5"],
+      "fr": [
+        "FR-CAP-5"
+      ],
       "title": "工作目录（FR-CAP-5）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "CAPVIA-001": {
-      "fr": ["FR-CAP-6"],
+      "fr": [
+        "FR-CAP-6"
+      ],
       "title": "via 标注（FR-CAP-6）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "CAPACCESS-001": {
-      "fr": ["FR-CAP-7"],
+      "fr": [
+        "FR-CAP-7"
+      ],
       "title": "无障碍（FR-CAP-7）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "SHKINSTALL-001": {
-      "fr": ["FR-SHK-1"],
+      "fr": [
+        "FR-SHK-1"
+      ],
       "title": "一键装（FR-SHK-1）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "SHKADB-001": {
-      "fr": ["FR-SHK-3"],
+      "fr": [
+        "FR-SHK-3"
+      ],
       "title": "自连 ADB（FR-SHK-3，L5 real-only 首条真机主验证）",
       "layer": "L5",
       "surface": "device",
-      "device": ["real"],
+      "device": [
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UPGROLL-001": {
-      "fr": ["FR-UPG-3"],
+      "fr": [
+        "FR-UPG-3"
+      ],
       "title": "回滚状态机（FR-UPG-3，注 U-3）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UPGCOMPAT-001": {
-      "fr": ["FR-UPG-4"],
+      "fr": [
+        "FR-UPG-4"
+      ],
       "title": "升级后数据完整（FR-UPG-4，L5 real）",
       "layer": "L5",
       "surface": "device",
-      "device": ["real"],
+      "device": [
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UPGADV-001": {
-      "fr": ["FR-UPG-5"],
+      "fr": [
+        "FR-UPG-5"
+      ],
       "title": "高级区六项（FR-UPG-5）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UPGCACHE-001": {
-      "fr": ["FR-UPG-6"],
+      "fr": [
+        "FR-UPG-6"
+      ],
       "title": "流式 64KB（FR-UPG-6）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UPGINDEP-001": {
-      "fr": ["FR-UPG-7"],
+      "fr": [
+        "FR-UPG-7"
+      ],
       "title": "独立+minShell 阻断（FR-UPG-7）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UPGJOURNAL-001": {
-      "fr": ["FR-UPG-8"],
+      "fr": [
+        "FR-UPG-8"
+      ],
       "title": "白名单 JSONL（FR-UPG-8）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "DIAGLOG-001": {
-      "fr": ["FR-DIAG-1"],
+      "fr": [
+        "FR-DIAG-1"
+      ],
       "title": "崩溃取证四路（FR-DIAG-1）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "AUTOTRIG-001": {
-      "fr": ["FR-AUTO-1"],
+      "fr": [
+        "FR-AUTO-1"
+      ],
       "title": "四类触发器含 Geofence 区域（FR-AUTO-1，L2/bridge 零设备；G-5 PRD 内部矛盾报 M3）",
       "layer": "L2",
       "surface": "bridge",
-      "device": ["host-engine"],
+      "device": [
+        "host-engine"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "AUTOALARM-001": {
-      "fr": ["FR-AUTO-2"],
+      "fr": [
+        "FR-AUTO-2"
+      ],
       "title": "精确闹钟+非精确降级（FR-AUTO-2）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "AUTONOTIFY-001": {
-      "fr": ["FR-AUTO-3"],
+      "fr": [
+        "FR-AUTO-3"
+      ],
       "title": "通知使用权（FR-AUTO-3）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "AUTOCHARGE-001": {
-      "fr": ["FR-AUTO-4"],
+      "fr": [
+        "FR-AUTO-4"
+      ],
       "title": "物理拔插+daily_limit 静默（FR-AUTO-4，L5 real-only）",
       "layer": "L5",
       "surface": "device",
-      "device": ["real"],
+      "device": [
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "AUTOSTEPS-001": {
-      "fr": ["FR-AUTO-5"],
+      "fr": [
+        "FR-AUTO-5"
+      ],
       "title": "steps 直调 CapabilityHub（FR-AUTO-5，L2）",
       "layer": "L2",
       "surface": "bridge",
-      "device": ["host-engine"],
+      "device": [
+        "host-engine"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "AUTOAGENT-001": {
-      "fr": ["FR-AUTO-6"],
+      "fr": [
+        "FR-AUTO-6"
+      ],
       "title": "Agent 腿 LAN cookie 同源（FR-AUTO-6，L5 real-only）",
       "layer": "L5",
       "surface": "device",
-      "device": ["real"],
+      "device": [
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "AUTOMGT-001": {
-      "fr": ["FR-AUTO-7"],
+      "fr": [
+        "FR-AUTO-7"
+      ],
       "title": "管理 UI 保存落库（FR-AUTO-7）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "AUTONATIVE-001": {
-      "fr": ["FR-AUTO-8"],
+      "fr": [
+        "FR-AUTO-8"
+      ],
       "title": "原生页+深链（FR-AUTO-8）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "COMPATALIAS-001": {
-      "fr": ["FR-COMPAT-1"],
+      "fr": [
+        "FR-COMPAT-1"
+      ],
       "title": "别名 200+X-DSH-Compat 头+FONTS 31/31（FR-COMPAT-1）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "COMPATSCAN-001": {
-      "fr": ["FR-COMPAT-2"],
+      "fr": [
+        "FR-COMPAT-2"
+      ],
       "title": "⑤清单+onResume 重扫（FR-COMPAT-2）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "COMPATGUARD-001": {
-      "fr": ["FR-COMPAT-3"],
+      "fr": [
+        "FR-COMPAT-3"
+      ],
       "title": "防穿越不接管（FR-COMPAT-3，WebView 请求面）",
       "layer": "L1",
       "surface": "engine",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UI-SET-002": {
-      "fr": ["FR-UI-3"],
+      "fr": [
+        "FR-UI-3"
+      ],
       "title": "设置页六组布局实证锚定（FR-UI-3，D-2 待裁决）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UI-PAGE-002": {
-      "fr": ["FR-UI-2"],
+      "fr": [
+        "FR-UI-2"
+      ],
       "title": "权限页运行时计数/跳系统授权页/onResume 重算/一键体检（FR-UI-2）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UI-INJECT-001": {
-      "fr": ["FR-UI-4"],
+      "fr": [
+        "FR-UI-4"
+      ],
       "title": "Web 设置页注入 Android 设备区块（FR-UI-4）",
       "layer": "L4",
       "surface": "webview",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UI-LANG-001": {
-      "fr": ["FR-UI-5"],
+      "fr": [
+        "FR-UI-5"
+      ],
       "title": "三语键数对齐 383 且 zh 非回落（FR-UI-5，D-4 待裁决）",
       "layer": "L1",
       "surface": "engine",
-      "device": ["host-engine"],
+      "device": [
+        "host-engine"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UI-RU-001": {
-      "fr": ["FR-UI-6"],
+      "fr": [
+        "FR-UI-6"
+      ],
       "title": "ru-RU 冷启动设置页无 FATAL（FR-UI-6，U-6 部分覆盖）",
       "layer": "L5",
       "surface": "device",
-      "device": ["real"],
+      "device": [
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UI-ACCESS-001": {
-      "fr": ["FR-UI-7"],
+      "fr": [
+        "FR-UI-7"
+      ],
       "title": "TalkBack 开关播报在位 + 触摸目标 ≥48dp（FR-UI-7，U-5 部分覆盖）",
       "layer": "L4",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "UI-BRAND-001": {
-      "fr": ["FR-UI-8"],
+      "fr": [
+        "FR-UI-8"
+      ],
       "title": "品牌图标与开屏保持现状验收（FR-UI-8，U-2 已拍板）",
       "layer": "L4",
       "surface": "device",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENTRY-DEEP-002": {
-      "fr": ["FR-ENTRY-1"],
+      "fr": [
+        "FR-ENTRY-1"
+      ],
       "title": "深链 5 host 实证锚定（FR-ENTRY-1，D-3 待裁决）",
       "layer": "L3",
       "surface": "native",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENTRY-NOTIFY-001": {
-      "fr": ["FR-ENTRY-2"],
+      "fr": [
+        "FR-ENTRY-2"
+      ],
       "title": "通知点击回对应视图且不依赖 WebView 已启动（FR-ENTRY-2）",
       "layer": "L4",
       "surface": "device",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENTRY-WIDGET-001": {
-      "fr": ["FR-ENTRY-3"],
+      "fr": [
+        "FR-ENTRY-3"
+      ],
       "title": "磁贴 2x1 状态刷新与分享目标 SEND/SEND_MULTIPLE（FR-ENTRY-3）",
       "layer": "L4",
       "surface": "device",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENTRY-BALL-001": {
-      "fr": ["FR-ENTRY-4"],
+      "fr": [
+        "FR-ENTRY-4"
+      ],
       "title": "悬浮球 52dp 点按/长按拖动/发送当前屏（FR-ENTRY-4）",
       "layer": "L4",
       "surface": "device",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENTRY-SHORTCUT-001": {
-      "fr": ["FR-ENTRY-5"],
+      "fr": [
+        "FR-ENTRY-5"
+      ],
       "title": "快捷方式与 requestPinShortcut（FR-ENTRY-5，侧键待补）",
       "layer": "L4",
       "surface": "device",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENG-RUNTIME-001": {
-      "fr": ["FR-ENG-1"],
+      "fr": [
+        "FR-ENG-1"
+      ],
       "title": "libnode 双 ABI + 引擎闭包 + 独立 profile dsh-mobile（FR-ENG-1）",
       "layer": "L1",
       "surface": "engine",
-      "device": ["host-engine"],
+      "device": [
+        "host-engine"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENG-PLUG-002": {
-      "fr": ["FR-ENG-2"],
+      "fr": [
+        "FR-ENG-2"
+      ],
       "title": "构建清单 8+4 预装插件装机核对（FR-ENG-2，D-1/D-5 待裁决）",
       "layer": "L3",
       "surface": "device",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENG-MARKET-001": {
-      "fr": ["FR-ENG-3"],
+      "fr": [
+        "FR-ENG-3"
+      ],
       "title": "市场装/卸/热加载与卸载无残留（FR-ENG-3）",
       "layer": "L4",
       "surface": "device",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENG-SKIN-001": {
-      "fr": ["FR-ENG-4"],
+      "fr": [
+        "FR-ENG-4"
+      ],
       "title": "皮肤市场安装与第三方插件可用（FR-ENG-4）",
       "layer": "L4",
       "surface": "device",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENG-OTA-001": {
-      "fr": ["FR-ENG-5"],
+      "fr": [
+        "FR-ENG-5"
+      ],
       "title": "引擎目录替换而 profile 保留（FR-ENG-5，主机门禁）",
       "layer": "L1",
       "surface": "engine",
-      "device": ["host-engine"],
+      "device": [
+        "host-engine"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENG-PTY-001": {
-      "fr": ["FR-ENG-6"],
+      "fr": [
+        "FR-ENG-6"
+      ],
       "title": "node-pty ERR_DLOPEN_FAILED 降级口径（FR-ENG-6）",
       "layer": "L1",
       "surface": "engine",
-      "device": ["host-engine"],
+      "device": [
+        "host-engine"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
     },
     "ENG-TOOLS-001": {
-      "fr": ["FR-ENG-7"],
+      "fr": [
+        "FR-ENG-7"
+      ],
       "title": "工具面插件可用性（FR-ENG-7，D-5 待裁决）",
       "layer": "L3",
       "surface": "device",
-      "device": ["emulator", "real"],
+      "device": [
+        "emulator",
+        "real"
+      ],
       "status": "active",
       "last_run": null,
       "evidence": null
+    },
+    "PROOT-RUNTIME-001": {
+      "fr": [
+        "FR-PROOT-1"
+      ],
+      "title": "prootLaunch FORCE_INTERP 包装启动动态 proot guest（FR-PROOT-1）",
+      "layer": "L4",
+      "surface": "device",
+      "device": [
+        "real",
+        "emulator"
+      ],
+      "status": "active",
+      "last_run": "2027-01-01",
+      "evidence": "M4.3 t3：emulator 跑批 proot 组全绿（argc/argv 保真 exit 透传）；真机 OnePlus 已跑 RUNTIME-001 8/8（v2.7 行）"
+    },
+    "PROOT-ROOTFS-001": {
+      "fr": [
+        "FR-PROOT-2"
+      ],
+      "title": "最小 rootfs 首次解压供给（arm64/x64 双 ABI，引擎零改动）（FR-PROOT-2）",
+      "layer": "L4",
+      "surface": "device",
+      "device": [
+        "real",
+        "emulator"
+      ],
+      "status": "active",
+      "last_run": "2027-01-01",
+      "evidence": "M4.3 t3：首次解压 + x64 ABI 校验重解压修复（emulator.mjs od e_machine 探测）；真机 ROOTFS-001 8/8（v2.7 行）"
     }
   },
   "frs": {
-    "FR-ONB-1": { "title": "首启解压引擎并启动 listening", "cases": ["ONB-FIRST-001"], "status": "active", "last_run": "2026-12-30" },
-    "FR-ONB-2": { "title": "内嵌 Node 运行时 + dsh 引擎，壳更新自带新出厂包", "cases": ["ONB-ASSETS-001"], "status": "active", "last_run": null },
-    "FR-UI-1": { "title": "WebView 加载官方 Web UI 并完成 mock 登录", "cases": ["UI-WEB-001"], "status": "active", "last_run": null },
-    "FR-UI-3": { "title": "设置页分区（旧七区 UI-SET-001 + 六组实证 UI-SET-002，D-2 待裁决）", "cases": ["UI-SET-001", "UI-SET-002"], "status": "active", "last_run": null },
-    "FR-UI-2": { "title": "原生权限页运行时计数/跳系统授权页/onResume 重算/一键体检", "cases": ["UI-PAGE-002"], "status": "active", "last_run": null },
-    "FR-UI-4": { "title": "Web 设置页注入 Android 设备区块", "cases": ["UI-INJECT-001"], "status": "active", "last_run": null },
-    "FR-UI-5": { "title": "三语资源化（实测 383 键，D-4 待裁决）", "cases": ["UI-LANG-001"], "status": "active", "last_run": null },
-    "FR-UI-6": { "title": "ru-RU 冷启动设置页可用（U-6 部分覆盖）", "cases": ["UI-RU-001"], "status": "active", "last_run": null },
-    "FR-UI-7": { "title": "无障碍 TalkBack/48dp（U-5 部分覆盖）", "cases": ["UI-ACCESS-001"], "status": "active", "last_run": null },
-    "FR-UI-8": { "title": "品牌图标与开屏（U-2 已拍板保持现状）", "cases": ["UI-BRAND-001"], "status": "active", "last_run": null },
-    "FR-ENTRY-1": { "title": "深链唤起（旧口径 + 5 host 实证 ENTRY-DEEP-002，D-3 待裁决）", "cases": ["ENTRY-NATIVE-001", "ENTRY-WEB-001", "ENTRY-DEEP-002"], "status": "active", "last_run": null },
-    "FR-ENTRY-2": { "title": "通知入口点击回视图", "cases": ["ENTRY-NOTIFY-001"], "status": "active", "last_run": null },
-    "FR-ENTRY-3": { "title": "磁贴 2x1 + 分享目标", "cases": ["ENTRY-WIDGET-001"], "status": "active", "last_run": null },
-    "FR-ENTRY-4": { "title": "悬浮球 52dp", "cases": ["ENTRY-BALL-001"], "status": "active", "last_run": null },
-    "FR-ENTRY-5": { "title": "快捷方式 + requestPinShortcut（侧键待补）", "cases": ["ENTRY-SHORTCUT-001"], "status": "active", "last_run": null },
-    "FR-ENG-2": { "title": "预装插件（PRD 9 口径 ENG-PLUG-001 + 构建清单 8+4 实证 ENG-PLUG-002，D-1/D-5 待裁决）", "cases": ["ENG-PLUG-001", "ENG-PLUG-002"], "status": "active", "last_run": null },
-    "FR-ENG-1": { "title": "libnode + 闭包 + 独立 profile", "cases": ["ENG-RUNTIME-001"], "status": "active", "last_run": null },
-    "FR-ENG-3": { "title": "市场装/卸/热加载", "cases": ["ENG-MARKET-001"], "status": "active", "last_run": null },
-    "FR-ENG-4": { "title": "插件/皮肤安装", "cases": ["ENG-SKIN-001"], "status": "active", "last_run": null },
-    "FR-ENG-5": { "title": "纯 JS OTA 壳解耦", "cases": ["ENG-OTA-001"], "status": "active", "last_run": null },
-    "FR-ENG-6": { "title": "node-pty 降级", "cases": ["ENG-PTY-001"], "status": "active", "last_run": null },
-    "FR-ENG-7": { "title": "工具面（help-me-to-ask 不在构建清单，D-5 真实发现）", "cases": ["ENG-TOOLS-001"], "status": "active", "last_run": null },
-    "FR-SHK-2": { "title": "Shizuku 区四入口可达", "cases": ["SHK-GUIDE-001"], "status": "active", "last_run": null },
-    "FR-SHK-4": { "title": "未就绪卡片+双通道探针", "cases": ["SHK-CARD-001"], "status": "active", "last_run": null },
-    "FR-UPG-1": { "title": "升级全链", "cases": ["UPGCHECK-001"], "status": "active", "last_run": null },
-    "FR-UPG-2": { "title": "sha256/Ed25519 拒装主机门禁", "cases": ["UPGSIGN-001"], "status": "active", "last_run": "2026-12-30" },
-    "FR-DIAG-2": { "title": "一键体检入口", "cases": ["DIAGDOCTOR-001"], "status": "active", "last_run": null },
-    "FR-DIAG-3": { "title": "引擎管理页状态卡/检查更新/高级区", "cases": ["DIAGMGMT-001"], "status": "active", "last_run": null },
-    "FR-PERM-1": { "title": "权限区 15 项目录", "cases": ["PERM-ZONE-001"], "status": "active", "last_run": null },
-    "FR-PERM-2": { "title": "权限三语文案", "cases": ["PERMCOPY-001"], "status": "active", "last_run": null },
-    "FR-PERM-3": { "title": "自启开关", "cases": ["PERMAUTOSTART-001"], "status": "active", "last_run": null },
-    "FR-PERM-4": { "title": "permission_missing 深链", "cases": ["PERMDEEP-001"], "status": "active", "last_run": null },
-    "FR-PERM-5": { "title": "dev am start", "cases": ["PERMDEV-001"], "status": "active", "last_run": null },
-    "FR-CAP-1": { "title": "socketpair 桥", "cases": ["CAPBRIDGE-001"], "status": "active", "last_run": null },
-    "FR-CAP-2": { "title": "14 工具", "cases": ["CAPTOOLS-001"], "status": "active", "last_run": null },
-    "FR-CAP-3": { "title": "授权卡", "cases": ["CAPCARD-001"], "status": "active", "last_run": null },
-    "FR-CAP-4": { "title": "后台屏", "cases": ["CAPBG-001"], "status": "active", "last_run": null },
-    "FR-CAP-5": { "title": "工作目录", "cases": ["CAPWORKDIR-001"], "status": "active", "last_run": null },
-    "FR-CAP-6": { "title": "via 标注", "cases": ["CAPVIA-001"], "status": "active", "last_run": null },
-    "FR-CAP-7": { "title": "无障碍", "cases": ["CAPACCESS-001"], "status": "active", "last_run": null },
-    "FR-SHK-1": { "title": "一键装", "cases": ["SHKINSTALL-001"], "status": "active", "last_run": null },
-    "FR-SHK-3": { "title": "自连 ADB", "cases": ["SHKADB-001"], "status": "active", "last_run": null },
-    "FR-UPG-3": { "title": "回滚状态机", "cases": ["UPGROLL-001"], "status": "active", "last_run": null },
-    "FR-UPG-4": { "title": "升级后数据完整", "cases": ["UPGCOMPAT-001"], "status": "active", "last_run": null },
-    "FR-UPG-5": { "title": "高级区六项", "cases": ["UPGADV-001"], "status": "active", "last_run": null },
-    "FR-UPG-6": { "title": "流式 64KB", "cases": ["UPGCACHE-001"], "status": "active", "last_run": null },
-    "FR-UPG-7": { "title": "独立+minShell 阻断", "cases": ["UPGINDEP-001"], "status": "active", "last_run": null },
-    "FR-UPG-8": { "title": "白名单 JSONL", "cases": ["UPGJOURNAL-001"], "status": "active", "last_run": null },
-    "FR-DIAG-1": { "title": "崩溃取证四路", "cases": ["DIAGLOG-001"], "status": "active", "last_run": null },
-    "FR-AUTO-1": { "title": "四类触发器（含 Geofence，G-5 报 M3）", "cases": ["AUTOTRIG-001"], "status": "active", "last_run": null },
-    "FR-AUTO-2": { "title": "精确闹钟+非精确降级", "cases": ["AUTOALARM-001"], "status": "active", "last_run": null },
-    "FR-AUTO-3": { "title": "通知使用权", "cases": ["AUTONOTIFY-001"], "status": "active", "last_run": null },
-    "FR-AUTO-4": { "title": "物理拔插+daily_limit 静默", "cases": ["AUTOCHARGE-001"], "status": "active", "last_run": null },
-    "FR-AUTO-5": { "title": "steps 直调 CapabilityHub", "cases": ["AUTOSTEPS-001"], "status": "active", "last_run": null },
-    "FR-AUTO-6": { "title": "Agent 腿 LAN cookie 同源", "cases": ["AUTOAGENT-001"], "status": "active", "last_run": null },
-    "FR-AUTO-7": { "title": "管理 UI 保存落库", "cases": ["AUTOMGT-001"], "status": "active", "last_run": null },
-    "FR-AUTO-8": { "title": "原生页+深链", "cases": ["AUTONATIVE-001"], "status": "active", "last_run": null },
-    "FR-COMPAT-1": { "title": "别名 200+X-DSH-Compat 头+FONTS 31/31", "cases": ["COMPATALIAS-001"], "status": "active", "last_run": null },
-    "FR-COMPAT-2": { "title": "⑤清单+onResume 重扫", "cases": ["COMPATSCAN-001"], "status": "active", "last_run": null },
-    "FR-COMPAT-3": { "title": "防穿越不接管", "cases": ["COMPATGUARD-001"], "status": "active", "last_run": null }
+    "FR-ONB-1": {
+      "title": "首启解压引擎并启动 listening",
+      "cases": [
+        "ONB-FIRST-001"
+      ],
+      "status": "active",
+      "last_run": "2026-12-30"
+    },
+    "FR-ONB-2": {
+      "title": "内嵌 Node 运行时 + dsh 引擎，壳更新自带新出厂包",
+      "cases": [
+        "ONB-ASSETS-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UI-1": {
+      "title": "WebView 加载官方 Web UI 并完成 mock 登录",
+      "cases": [
+        "UI-WEB-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UI-3": {
+      "title": "设置页分区（旧七区 UI-SET-001 + 六组实证 UI-SET-002，D-2 待裁决）",
+      "cases": [
+        "UI-SET-001",
+        "UI-SET-002"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UI-2": {
+      "title": "原生权限页运行时计数/跳系统授权页/onResume 重算/一键体检",
+      "cases": [
+        "UI-PAGE-002"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UI-4": {
+      "title": "Web 设置页注入 Android 设备区块",
+      "cases": [
+        "UI-INJECT-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UI-5": {
+      "title": "三语资源化（实测 383 键，D-4 待裁决）",
+      "cases": [
+        "UI-LANG-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UI-6": {
+      "title": "ru-RU 冷启动设置页可用（U-6 部分覆盖）",
+      "cases": [
+        "UI-RU-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UI-7": {
+      "title": "无障碍 TalkBack/48dp（U-5 部分覆盖）",
+      "cases": [
+        "UI-ACCESS-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UI-8": {
+      "title": "品牌图标与开屏（U-2 已拍板保持现状）",
+      "cases": [
+        "UI-BRAND-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-ENTRY-1": {
+      "title": "深链唤起（旧口径 + 5 host 实证 ENTRY-DEEP-002，D-3 待裁决）",
+      "cases": [
+        "ENTRY-NATIVE-001",
+        "ENTRY-WEB-001",
+        "ENTRY-DEEP-002"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-ENTRY-2": {
+      "title": "通知入口点击回视图",
+      "cases": [
+        "ENTRY-NOTIFY-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-ENTRY-3": {
+      "title": "磁贴 2x1 + 分享目标",
+      "cases": [
+        "ENTRY-WIDGET-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-ENTRY-4": {
+      "title": "悬浮球 52dp",
+      "cases": [
+        "ENTRY-BALL-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-ENTRY-5": {
+      "title": "快捷方式 + requestPinShortcut（侧键待补）",
+      "cases": [
+        "ENTRY-SHORTCUT-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-ENG-2": {
+      "title": "预装插件（PRD 9 口径 ENG-PLUG-001 + 构建清单 8+4 实证 ENG-PLUG-002，D-1/D-5 待裁决）",
+      "cases": [
+        "ENG-PLUG-001",
+        "ENG-PLUG-002"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-ENG-1": {
+      "title": "libnode + 闭包 + 独立 profile",
+      "cases": [
+        "ENG-RUNTIME-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-ENG-3": {
+      "title": "市场装/卸/热加载",
+      "cases": [
+        "ENG-MARKET-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-ENG-4": {
+      "title": "插件/皮肤安装",
+      "cases": [
+        "ENG-SKIN-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-ENG-5": {
+      "title": "纯 JS OTA 壳解耦",
+      "cases": [
+        "ENG-OTA-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-ENG-6": {
+      "title": "node-pty 降级",
+      "cases": [
+        "ENG-PTY-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-ENG-7": {
+      "title": "工具面（help-me-to-ask 不在构建清单，D-5 真实发现）",
+      "cases": [
+        "ENG-TOOLS-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-SHK-2": {
+      "title": "Shizuku 区四入口可达",
+      "cases": [
+        "SHK-GUIDE-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-SHK-4": {
+      "title": "未就绪卡片+双通道探针",
+      "cases": [
+        "SHK-CARD-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UPG-1": {
+      "title": "升级全链",
+      "cases": [
+        "UPGCHECK-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UPG-2": {
+      "title": "sha256/Ed25519 拒装主机门禁",
+      "cases": [
+        "UPGSIGN-001"
+      ],
+      "status": "active",
+      "last_run": "2026-12-30"
+    },
+    "FR-DIAG-2": {
+      "title": "一键体检入口",
+      "cases": [
+        "DIAGDOCTOR-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-DIAG-3": {
+      "title": "引擎管理页状态卡/检查更新/高级区",
+      "cases": [
+        "DIAGMGMT-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-PERM-1": {
+      "title": "权限区 15 项目录",
+      "cases": [
+        "PERM-ZONE-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-PERM-2": {
+      "title": "权限三语文案",
+      "cases": [
+        "PERMCOPY-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-PERM-3": {
+      "title": "自启开关",
+      "cases": [
+        "PERMAUTOSTART-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-PERM-4": {
+      "title": "permission_missing 深链",
+      "cases": [
+        "PERMDEEP-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-PERM-5": {
+      "title": "dev am start",
+      "cases": [
+        "PERMDEV-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-CAP-1": {
+      "title": "socketpair 桥",
+      "cases": [
+        "CAPBRIDGE-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-CAP-2": {
+      "title": "14 工具",
+      "cases": [
+        "CAPTOOLS-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-CAP-3": {
+      "title": "授权卡",
+      "cases": [
+        "CAPCARD-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-CAP-4": {
+      "title": "后台屏",
+      "cases": [
+        "CAPBG-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-CAP-5": {
+      "title": "工作目录",
+      "cases": [
+        "CAPWORKDIR-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-CAP-6": {
+      "title": "via 标注",
+      "cases": [
+        "CAPVIA-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-CAP-7": {
+      "title": "无障碍",
+      "cases": [
+        "CAPACCESS-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-SHK-1": {
+      "title": "一键装",
+      "cases": [
+        "SHKINSTALL-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-SHK-3": {
+      "title": "自连 ADB",
+      "cases": [
+        "SHKADB-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UPG-3": {
+      "title": "回滚状态机",
+      "cases": [
+        "UPGROLL-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UPG-4": {
+      "title": "升级后数据完整",
+      "cases": [
+        "UPGCOMPAT-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UPG-5": {
+      "title": "高级区六项",
+      "cases": [
+        "UPGADV-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UPG-6": {
+      "title": "流式 64KB",
+      "cases": [
+        "UPGCACHE-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UPG-7": {
+      "title": "独立+minShell 阻断",
+      "cases": [
+        "UPGINDEP-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-UPG-8": {
+      "title": "白名单 JSONL",
+      "cases": [
+        "UPGJOURNAL-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-DIAG-1": {
+      "title": "崩溃取证四路",
+      "cases": [
+        "DIAGLOG-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-AUTO-1": {
+      "title": "四类触发器（含 Geofence，G-5 报 M3）",
+      "cases": [
+        "AUTOTRIG-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-AUTO-2": {
+      "title": "精确闹钟+非精确降级",
+      "cases": [
+        "AUTOALARM-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-AUTO-3": {
+      "title": "通知使用权",
+      "cases": [
+        "AUTONOTIFY-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-AUTO-4": {
+      "title": "物理拔插+daily_limit 静默",
+      "cases": [
+        "AUTOCHARGE-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-AUTO-5": {
+      "title": "steps 直调 CapabilityHub",
+      "cases": [
+        "AUTOSTEPS-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-AUTO-6": {
+      "title": "Agent 腿 LAN cookie 同源",
+      "cases": [
+        "AUTOAGENT-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-AUTO-7": {
+      "title": "管理 UI 保存落库",
+      "cases": [
+        "AUTOMGT-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-AUTO-8": {
+      "title": "原生页+深链",
+      "cases": [
+        "AUTONATIVE-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-COMPAT-1": {
+      "title": "别名 200+X-DSH-Compat 头+FONTS 31/31",
+      "cases": [
+        "COMPATALIAS-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-COMPAT-2": {
+      "title": "⑤清单+onResume 重扫",
+      "cases": [
+        "COMPATSCAN-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-COMPAT-3": {
+      "title": "防穿越不接管",
+      "cases": [
+        "COMPATGUARD-001"
+      ],
+      "status": "active",
+      "last_run": null
+    },
+    "FR-PROOT-1": {
+      "title": "DeviceShell.prootLaunch 经 linker64 FORCE_INTERP 启动动态 proot（M4.3 集成）",
+      "cases": [
+        "PROOT-RUNTIME-001"
+      ],
+      "status": "active",
+      "last_run": "2027-01-01"
+    },
+    "FR-PROOT-2": {
+      "title": "最小 rootfs 首次解压供给（arm64/x64 双 ABI）",
+      "cases": [
+        "PROOT-ROOTFS-001"
+      ],
+      "status": "active",
+      "last_run": "2027-01-01"
+    }
   },
   "deferrals": []
 }
