@@ -24,6 +24,7 @@ jobs:
       # ubuntu runner 自带 python3（含 PyYAML）与 node —— 本地因缺 node/PyYAML 记 SKIP 的两条检查在此全开
       - name: 跑 lint runner（bash -n / ast.parse / node --check / yaml.safe_load）
         run: |
+          mkdir -p out
           bash engine/tools/ci-lint.sh | tee out/ci-lint.txt
           rc=${PIPESTATUS[0]}
           echo "rc=$rc" >> "$GITHUB_ENV"
