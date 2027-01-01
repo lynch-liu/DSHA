@@ -745,23 +745,34 @@ export function createEmulatorDriver({ serial } = {}) {
   // proot 临时目录（与 DeviceShell.prootLaunch 的 rootfsDir.parentFile/tmp 同口径）
   const PROOT_TMP_REL = 'files/dsh-home/tmp'
   // proot 二进制 + libtalloc.so 就位保障（壳层 ensure 同口径：缺失则从本地 rig 部署）
+  // 2027-01-02 真机实证修正：必须逐文件探测、缺啥补啥——壳层启动时已从 APK 资产提取
+  // 好件（299048 B），早期实现要求两文件同时在位才 skip，libtalloc 缺失时把好二进制
+  // 覆盖成 rig 坏件（297800 B）→ vpid 1 signal 11 全灭。既有文件一律不覆盖。
   function ensureProotAssets(binName) {
     const prootDir = PROOT_DIR_REL
     const absProot = `/data/user/0/${PACKAGE}/${prootDir}/${binName}`
     const absLib = `/data/user/0/${PACKAGE}/${prootDir}/libtalloc.so`
-    const probe = runAsSh(`test -x ${absProot} && test -f ${absLib} && echo ready || echo missing`).out.trim()
-    if (probe === 'ready') return { ok: true }
-    const binLocal = prootBinLocal()
-    if (!fs.existsSync(binLocal)) return { ok: false, error: `proot 二进制缺失：${binLocal}（可用 QA_PROOTBIN 覆盖）` }
-    const libLocal = prootLibLocal()
-    if (!fs.existsSync(libLocal)) return { ok: false, error: `libtalloc.so 缺失：${libLocal}（可用 QA_PROOTLIB 覆盖）` }
-    const tmpBin = '/data/local/tmp/qa-proot-bin'
-    const tmpLib = '/data/local/tmp/qa-proot-lib'
-    for (const [local, tmp] of [[binLocal, tmpBin], [libLocal, tmpLib]]) {
-      const push = adbPushFile(local, tmp)
+    const haveProot = runAsSh(`test -x ${absProot} && echo yes || echo no`).out.trim() === 'yes'
+    const haveLib = runAsSh(`test -f ${absLib} && echo yes || echo no`).out.trim() === 'yes'
+    if (haveProot && haveLib) return { ok: true }
+    const setupParts = [`mkdir -p ${prootDir}`]
+    if (!haveProot) {
+      const binLocal = prootBinLocal()
+      if (!fs.existsSync(binLocal)) return { ok: false, error: `proot 二进制缺失：${binLocal}（可用 QA_PROOTBIN 覆盖）` }
+      const tmpBin = '/data/local/tmp/qa-proot-bin'
+      const push = adbPushFile(binLocal, tmpBin)
       if (!push.ok) return { ok: false, error: `adb push 失败：${push.err}` }
+      setupParts.push(`cp ${tmpBin} ${prootDir}/${binName} && chmod 755 ${prootDir}/${binName}`)
     }
-    const setup = runAsSh(`mkdir -p ${prootDir} && cp ${tmpBin} ${prootDir}/${binName} && cp ${tmpLib} ${prootDir}/libtalloc.so && chmod 755 ${prootDir}/${binName}`)
+    if (!haveLib) {
+      const libLocal = prootLibLocal()
+      if (!fs.existsSync(libLocal)) return { ok: false, error: `libtalloc.so 缺失：${libLocal}（可用 QA_PROOTLIB 覆盖）` }
+      const tmpLib = '/data/local/tmp/qa-proot-lib'
+      const push = adbPushFile(libLocal, tmpLib)
+      if (!push.ok) return { ok: false, error: `adb push 失败：${push.err}` }
+      setupParts.push(`cp ${tmpLib} ${prootDir}/libtalloc.so`)
+    }
+    const setup = runAsSh(setupParts.join(' && '))
     if ((setup.out || '').includes('No such file') || (setup.err || '').trim()) {
       return { ok: false, error: `run-as 部署失败：${(setup.err || setup.out || '').trim().slice(0, 300)}` }
     }
