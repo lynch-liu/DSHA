@@ -114,3 +114,5 @@
 - **端口/token 轮换**：设备引擎每次启动 `--port 0` 随机端口；复测必须从当次 logcat entryUrl 取端口与 token。
 - **tap 坐标**：预览图与设备分辨率有缩放差，须先扫像素取 bbox 再 tap；uiautomator 默认只见壳层节点。
 - **16KB 页边界**：arm64 真机 16KB 加载未测，不得读作已了结。
+
+- **D-QA-25**（2027-01-01，队长，M4.3 收口留痕）：**M4.3 proot 运行时集成 merge 完成**——真机 RUNTIME-001 8/8 + ROOTFS-001 9/9 PASS（bionic 库进 rootfs + PROOT_TMP_DIR 自备 + 驱动部署口径对齐三处修复）；模拟器 proot 断言全绿（x86_64 ABI 重解压修复，s2 listening 超时归因队长调试期 adb reboot 扰动）；本地 CI gate 全绿（audit-matrix 0 孤儿、example-001 mock exit 0、proot 双 spec mock 车道 exit 0）。merge 方式：origin/main 已含 PR#1 合并（3c285a5），本地 main 历史分叉 → 以独立 worktree cherry-pick（ff08d30 审计修正 + 79a3375 M4.3）fast-forward 推送（82c8486），主工作树因 em3.out/em3.err 被遗留 harness shell 锁定无法写树故绕行（教训：跑批产物目录须纳入 .gitignore 或跑完即清）。遗留：主工作树 1520 个在飞未提交改动已还原（stash 3 条留档）；真 debootstrap rootfs 与真 app-uid ptrace 边界维持 D-QA-23。
