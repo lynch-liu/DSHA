@@ -115,12 +115,15 @@ function splitTarget(raw) {
 }
 
 /** GNU patch 的 -p1 语义 + 上游补丁的两种写法（带/不带 `node_modules/` 前缀）：
- *  统一归一化为相对 `stage/node_modules/` 的路径，写一份可直接喂给 patch 的副本。 */
+ *  统一归一化为相对 `stage/node_modules/` 的路径，写一份可直接喂给 patch 的副本。
+ *  行尾必须归一成 LF：npm tarball 内容一律 LF，而 Windows 上生成的补丁常带 CRLF；
+ *  --binary 模式下 patch 逐字节比对，CRLF 补丁打 LF 文件会全部报 "different line endings" 假失败。 */
 async function normalizePatch(file, outDir) {
   const txt = await readFile(file, 'utf8');
   const fixed = txt
     .replace(/^(---\s+a\/|\+\+\+\s+b\/)(node_modules\/)?/gm, '$1')
-    .replace(/^(@@ .* @@ )(node_modules\/)/gm, '$1');
+    .replace(/^(@@ .* @@ )(node_modules\/)/gm, '$1')
+    .replace(/\r\n/g, '\n');
   await mkdir(outDir, { recursive: true });
   const out = join(outDir, basename(file));
   await writeFile(out, fixed);
@@ -129,7 +132,7 @@ async function normalizePatch(file, outDir) {
 
 /** 从补丁头解析它改了哪些文件（`--- a/...` / `+++ b/...` 的 `&&&` 之外的行）。 */
 async function patchTargets(patchFile) {
-  const txt = await readFile(patchFile, 'utf8');
+  const txt = await readFile(patchFile, 'utf8').then(t => t.replace(/\r\n/g, '\n'));
   const files = [...txt.matchAll(/^\+\+\+ b\/(\S+)/gm), ...txt.matchAll(/^--- a\/(\S+)/gm)].map(m => m[1]);
   return { text: txt, targets: [...new Set(files)].map(splitTarget) };
 }

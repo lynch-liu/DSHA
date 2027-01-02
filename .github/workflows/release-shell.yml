@@ -88,11 +88,17 @@ jobs:
           $tag = '${{ steps.tag.outputs.tag }}'
           $repo = '${{ inputs.repo || github.repository }}'
           $artifact = '${{ inputs.artifact }}'
-          if ('$(inputs.tag)' -eq '') { $artifact = 'shell-apk-release' }
+          if (-not $artifact) { $artifact = 'shell-apk-release' }
           $apk = Join-Path (Get-Location) 'release-in\shell.apk'
           if (-not (Test-Path $apk)) {
             Write-Host "::error title=APK artifact 缺失::$artifact 中没有 shell.apk（构建机须先 upload-artifact）"
             exit 1
+          }
+          Write-Host "Running verify-apk-gate on $apk"
+          node android\ci\verify-apk-gate.mjs $apk
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "::error title=APK 门禁未通过::拒绝发布未通过 verify-apk-gate.mjs 的 APK"
+            exit $LASTEXITCODE
           }
           $args = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'android\ci\release-shell.ps1',
                     '-Tag', $tag, '-Repo', $repo, '-Apk', $apk, '-SkipBuild')

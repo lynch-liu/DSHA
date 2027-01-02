@@ -1,9 +1,9 @@
 {
   "//": "DSHA 引擎升级台账配置。配合 tools/dsh-upgrade-ledger.mjs 使用：每次要换 dsh 基线或发引擎包前必须跑一次，PASS 才允许进 stable 引擎通道（PRD §4.4 / 开发计划 §3.2 第 6 步）。",
-  "baseDshVersion": "0.2.2-rc.5",
+  "baseDshVersion": "0.3.0-rc.4",
   "patchesDir": "js/patches",
   "guideSeen": "js/ledger/guides-seen.json",
-  "registry": "https://registry.npmjs.org",
+  "registry": "https://registry.npmmirror.com",
   "//pin": "版本线不跟随 dsh 的包：原生 addon、vendored LLM 适配器、sharp。未列出的 @deepseek-ai/* 一律按候选 dsh 版本号取样。",
   "pin": {
     "@deepseek-ai/node-addon-system": "0.1.2",
@@ -133,6 +133,11 @@
       "file": "25-sdk-query-plugin-commands.patch",
       "keep": false,
       "why": "SDK session/query：不走 SDK 通道"
+    },
+    {
+      "file": "26-android-session-link-publish.patch",
+      "keep": true,
+      "why": "Android app 私有目录禁止硬链接(EACCES)：会话持久化独占发布改用 O_EXCL 占位+rename 回退"
     }
   ],
   "//expectedFailures": "已清空：T002 登记的 04/05/13/19 均已处置（04/05 disposed，13/19 重锚通过）。台账不得靠 --allow-known 把未移植补丁放行。",
@@ -636,6 +641,174 @@
       "id": "workspace-changes-timeout",
       "disposition": "needs-work",
       "note": "workspace-changes.timeoutMs 默认 30000→3000；git 慢仓库需在行上显式 timeoutMs；工作区变更卡片消费方注意空卡片"
+    },
+    {
+      "since": "v0.4.0-alpha.1",
+      "id": "agent-carrier",
+      "disposition": "not-applicable",
+      "note": "无 agentCarrier 路由；plugin-device 走 ctx.tools.register 与 tools/pre-execute，非 carrier 路由。"
+    },
+    {
+      "since": "v0.4.0-alpha.1",
+      "id": "auxiliary-models",
+      "disposition": "not-applicable",
+      "note": "无 title/timeline/translator 覆盖行；标题/时间线/翻译走 0.4 默认辅助模型。"
+    },
+    {
+      "since": "v0.4.0-alpha.1",
+      "id": "compaction-pressure-trigger",
+      "disposition": "needs-work",
+      "note": "compaction-basic 无显式配置，接受新公式默认（0.9/32768）；真机长会话需观察 compaction 日志与摘要请求。"
+    },
+    {
+      "since": "v0.4.0-alpha.1",
+      "id": "cordis-associate-colon",
+      "disposition": "not-applicable",
+      "note": "自研插件仅使用 ctx.inject(['settings']) / ctx.inject(['tools'])，无 association key 注入。"
+    },
+    {
+      "since": "v0.4.0-alpha.1",
+      "id": "cordis-event-options",
+      "disposition": "not-applicable",
+      "note": "plugin-auto-approval 与 plugin-device 的 ctx.on 回调均为 (event, next) 两参，未传 options 或 stop 布尔。"
+    },
+    {
+      "since": "v0.4.0-alpha.1",
+      "id": "job-registry-detach",
+      "disposition": "not-applicable",
+      "note": "未子类化 JobRegistry；jobs 行为由上游接管，tool-jobs 仍由 preset 挂载。"
+    },
+    {
+      "since": "v0.4.0-alpha.1",
+      "id": "new-file-preview-removal",
+      "disposition": "not-applicable",
+      "note": "dsh-mobile bundle 已 disable ui-sidebar-documentpreview，且自研代码不读该文件预览行。"
+    },
+    {
+      "since": "v0.4.0-alpha.1",
+      "id": "pi-ai-1-11-model-catalog",
+      "disposition": "not-applicable",
+      "note": "vendored @snnh/dsh-llm-service-lite 为 0.2.1 独立目录，不消费上游 pi-ai catalog；默认模型为 deepseek-official/deepseek-flash。"
+    },
+    {
+      "since": "v0.4.0-alpha.1",
+      "id": "subagent-parent-options",
+      "disposition": "not-applicable",
+      "note": "无 SubagentParentOptions 导出使用；subagent 配置由 preset tool-subagent 行管理。"
+    },
+    {
+      "since": "v0.4.0-alpha.1",
+      "id": "workspace-client-environments",
+      "disposition": "not-applicable",
+      "note": "自研插件未实现 IWorkspaces 或环境选择 UI。"
+    },
+    {
+      "since": "v0.4.0-alpha.1",
+      "id": "workspace-environment",
+      "disposition": "not-applicable",
+      "note": "自研代码不读 Workspace.path/status()；环境迁移由上游 registry 在首启完成，需真机校验 workspace.json v3。"
+    },
+    {
+      "since": "v0.4.0-alpha.1",
+      "id": "workspace-identity-by-id",
+      "disposition": "not-applicable",
+      "note": "无 schedule/webhook 代码；dsh-mobile bundle 已 disable schedule 行，无 schedule.json 消费者。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "agent-loop-create",
+      "disposition": "not-applicable",
+      "note": "自研代码不直接调用 agentLoop.create；agent-loop 行为由上游 0.4 自带。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "client-commands",
+      "disposition": "not-applicable",
+      "note": "Web 组合使用官方 web-app bundle，未自建 client composition 或注入 clientCommands。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "conversation-scroll-marks",
+      "disposition": "not-applicable",
+      "note": "自研代码不注入滚动 overlay CSS 或 scroll-mark 样式。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "cordis-std-timer",
+      "disposition": "not-applicable",
+      "note": "自研插件未注入 timer service，也未使用 ctx.timer；android-shell 仅注入 subprocess。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "cua-helper-build",
+      "disposition": "not-applicable",
+      "note": "dsh-mobile bundle 已 disable 全部 cua 行；自研代码不构建 cua helper。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "explicit-hostid-workspace-files",
+      "disposition": "not-applicable",
+      "note": "自研 device bridge 不调用 workspaceFiles RPC；exec-host 走本地进程文件语义。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "forge-service-domains",
+      "disposition": "not-applicable",
+      "note": "自研插件未使用 ctx.forge 或 forge service domains。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "input-trigger",
+      "disposition": "not-applicable",
+      "note": "官方 web-app bundle 同时挂载 input-trigger 服务与菜单；自研代码不重复注入服务。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "ptc-remove-execution-mode",
+      "disposition": "not-applicable",
+      "note": "cordis/profile 配置未设置 executionMode；bundle-mobile 的 PTC preset 不含该键。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "session-search-remote-stream",
+      "disposition": "not-applicable",
+      "note": "自研代码不调用 sessionSearchRemoteStream；官方 Web 搜索 UI 自行处理。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "session-search-service",
+      "disposition": "not-applicable",
+      "note": "profile 未挂载 openAt/模型搜索工具；session-search-sqlite 由官方 bundle 管理。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "subagent-fork-step",
+      "disposition": "not-applicable",
+      "note": "tool-subagent-fork 使用 provider fork，未在 fork 后选择 child preset；无自研 startActivation 调用。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "team-menu-default",
+      "disposition": "not-applicable",
+      "note": "自研代码不消费 TeamService；团队菜单默认行为由官方 Web UI 处理。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "transcript-width-variables",
+      "disposition": "not-applicable",
+      "note": "自研代码不设置 transcript CSS 变量或宽度样式。"
+    },
+    {
+      "since": "v0.4.0-alpha.2",
+      "id": "workspace-session-stop-session-ids",
+      "disposition": "not-applicable",
+      "note": "自研插件不监听 workspace/session-stop；jobs 工具由上游 0.4 处理。"
+    },
+    {
+      "since": "v0.4.0-alpha.3",
+      "id": "llm-type-map-declarations",
+      "disposition": "needs-work",
+      "note": "vendored llm-service-lite 从 dsh-llm 根入口导入类型；运行时不受影响，类型迁移需在升级 vendored 副本时改 /types 入口。"
     }
   ],
   "vendored": {

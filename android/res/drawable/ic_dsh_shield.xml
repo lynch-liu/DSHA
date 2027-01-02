@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- t71：Material Symbols outline（shield）——权限组。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24"
+    android:tint="#FFADB2B8">
+    <path android:fillColor="#FFADB2B8" android:pathData="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,11.95L7.5,7.7L8.3,6.63L12,9.73L15.7,6.63L16.5,7.7L12,11.95Z" />
+</vector>

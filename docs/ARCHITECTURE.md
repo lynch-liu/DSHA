@@ -97,7 +97,7 @@ EngineManager.ensure()
 
 | 组件 | 载体 | OTA | 说明 |
 |---|---|---|---|
-| dsh 本体 + Web 平面 bundle + 前端 dist + 我们的 JS 插件 + 构建期补丁 | `engine.zip`（扁平 npm 树，无符号链接）；**首发版本随 APK `assets` 内嵌出厂**（D-3 A） | ✅（仅 M3 升级链路；首启不下载） | 解压后 ≈60–90MB、zip 约 25–35MB 是 PRD **估值**，真实 `engine.zip` 尚无成品实测；T102-PREP 夹具 zip 511,321 B 不是真实引擎包。dist 仍随整个 `<sha16>` 树同源同版、整树原子切换（`engine/dist-payload-plan.md`） |
+| dsh 本体 + Web 平面 bundle + 前端 dist + 我们的 JS 插件 + 构建期补丁 | `engine.zip`（扁平 npm 树，无符号链接）；**首发版本随 APK `assets` 内嵌出厂**（D-3 A） | ✅（仅 M3 升级链路；首启不下载） | **实测（2026-12-28，Windows 树全量闭包）**：engine.zip **252,069,106 B（240.4 MiB）**，68,258 文件，原始 856,072,731 B（816.9 MiB），压缩率 0.2944，sha256 `8deef1ff…`（ZIP64 必需）。**原 PRD 估值 zip 25–35MB、解压后 60–90MB 均作废**（早前 177,886,961 B/27,170 文件为部分树测量，已被全量闭包取代）。dist 仍随整个 `<sha16>` 树同源同版、整树原子切换（`engine/dist-payload-plan.md`） |
 | 三方 dsh 插件 | profile 目录下 pnpm 安装 | ✅（dsh 插件管理器） | 装在引擎目录之外，升级不影响 |
 | **Node 运行时 / librg / libdshengine** | APK `nativeLibraryDir` | ❌ 随 APK 更新 | Android 14+ 不可从应用目录 dlopen；**t15 已在应用进程实测（模拟器，证据 `spike/evidence/S-2-EMU/APP-PROCESS-DLOPEN.md`）：`System.loadLibrary("node")` 与 DT_NEEDED libnode 插件 dlopen 全绿、无需 shim（shell 域缺陷不迁移）；libnode 的 `libc++_shared.so` 依赖 APK 必须内嵌（否则 clns-* 命名空间解析失败）；Node 大版本变更时引导升 APK |
 | profile 模板 / 能力桥协议 / 控制副通道 | APK `assets` + Kotlin | ❌ 随 APK 更新 | 清单声明 `bridgeCompat`、`minShellVersion` 版本矩阵保护 |

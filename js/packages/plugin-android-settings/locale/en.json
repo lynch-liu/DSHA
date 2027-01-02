@@ -1,0 +1,10 @@
+{
+  "nav": "Android device",
+  "statusTitle": "Device status",
+  "appVersion": "App version",
+  "engineVersion": "Engine version",
+  "buildMode": "Build mode",
+  "openNative": "Open native settings",
+  "openNativeHint": "Opens the shell's native settings page (permissions, Shizuku, LAN access, boot autostart).",
+  "deepLink": "dshdroid://settings"
+}

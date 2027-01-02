@@ -86,6 +86,18 @@ object CapabilityTools {
 
     /** 统一派发。任何异常都转成 ok:false，绝不上抛打断 bridge 线程。 */
     fun dispatch(context: Context, tool: String, args: JSONObject?, call: CallContext? = null): CapabilityFileTools.Outcome {
+        // 壳 UI 2.0 门禁：手机能力五组开关（默认全开）。组关 → capability_disabled，
+        // message 明确指出哪个组关着、去哪开（设置页「手机能力」）。五组外的工具
+        //（clipboard_get / contacts_* / adb_shell / shizuku_* / adb_pair）不受门禁。
+        val group = CapabilityStore.groupOf(tool)
+        if (group != null && !CapabilityStore.isEnabled(context, group)) {
+            return CapabilityFileTools.Outcome.err(
+                "capability_disabled",
+                "tool '$tool' needs the '$group' capability group " +
+                    "(${CapabilityStore.GROUP_DISPLAY.getValue(group)}), which is currently " +
+                    "turned off in Settings → Phone capabilities. Turn it on and retry.",
+            )
+        }
         val root = toolRoot(context)
         val map = toArgMap(args)
         val outcome = try {

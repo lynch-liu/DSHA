@@ -4,6 +4,11 @@
 through `/system/bin/sh` (toybox ash) over the `ctx.subprocess` seam, and declares
 the honest Android sandbox posture so `permission-presets` composes at boot.
 
+Engine manifest: declares `dsh 0.4.0-rc.1`; the host contract tests were re-run
+against the rc.1 engine tree on 2026-12-30 (5/5 pass). The rc.4 manifest entry
+previously caused the 0.4 engine gate to disable this provider, leaving
+`permission-presets` pending and session permission settings unavailable.
+
 ## Why
 
 t32 registered permission-presets as structurally pending with a triple root cause:

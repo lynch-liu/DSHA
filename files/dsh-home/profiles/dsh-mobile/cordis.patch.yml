@@ -23,6 +23,15 @@
 - insert:
   - id: android-shell
     name: '@dsh-android/android-shell'
+
+# t17（FR-SET-4，M4）：android-settings 种子插件挂进顶层树——浏览器半经
+# __ModuleLoader__ 惰性加载，往 settings.section 贡献「Android 设备」区块
+# （只读状态 + dshdroid://settings 深链跳原生设置页）。无 id insert 追加
+# 顶层树；关闭本插件（删本 insert 行）后区块消失，dsh 官方设置不受影响。
+- insert:
+  - id: android-settings
+    name: '@dsh-android/plugin-android-settings'
+
 - id: bash-sandbox
   name: '@deepseek-ai/dsh-bash-sandbox'
   config:

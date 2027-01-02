@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import java.io.BufferedInputStream
 import java.io.File
+import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.security.MessageDigest
 import java.util.zip.ZipInputStream
@@ -19,7 +20,7 @@ import org.json.JSONObject
  *   -> .installed 最后写 -> 整树 rename 到 files/engine-<sha16>/
  *   -> current 指针文件（tmp+fsync+rename，files/engine-current）
  *   -> symlink files/engine -> files/engine-<sha16>
- *   -> GC 保留 current + previous 两份
+ *   -> GC 保留 current + 1 份 previous + 受保护基线
  *
  * 与 t103 原型（spike/tools/t103-install）同口径：rename 失败回滚 staging；
  * 安装进程被杀（ActivityManager 自动重启）由「current 缺失但 staging 残留」自愈。
@@ -28,6 +29,9 @@ object EngineInstaller {
     private const val TAG = "EngineInstaller"
     const val ASSETS_ZIP = "engine/engine.zip"
     const val ENGINE_CURRENT = "engine-current"
+    /** t5：APK 内嵌 assets 载荷的 sha16 落盘标记（受保护基线）。GC 永不清它，
+     *  current 读失败时回落它，避免每次都重解 170MB 载荷。 */
+    const val BASELINE_SHA16_FILE = "engine-baseline-sha16"
 
     /** t74：home 模板增量同步清单（DSH_HOME 根；壳层所有，dotfile 引擎不读）。 */
     private const val HOME_SYNC_MANIFEST = ".home-sync"
@@ -53,6 +57,10 @@ object EngineInstaller {
     /** @return 已装载引擎目录 files/engine/<sha16>/（symlink 目标）；失败返回 null。 */
     fun ensure(context: Context): File? {
         val filesDir = context.filesDir
+        // M4.3 proot 运行时：首次解压 proot 二进制 + rootfs（幂等，marker 守卫）。
+        ProotRuntime.ensure(context, filesDir)
+        // 生产发布密钥种子：受信表缺失时从 APK assets 写入（清单验签按 keyId 取钥）。
+        seedTrustedKeys(context, filesDir)
         // t29 修复：必须比对 APK 内 engine.zip 的 sha16 与 current——只信 current
         // 会让新 APK 的新载荷永远不装（实测：7880d236 载荷装了却仍跑旧树 59051552）。
         val assetSha16 = try {
@@ -62,20 +70,69 @@ object EngineInstaller {
             return null
         }
         val current = readCurrent(filesDir)
-        if (current != null && current != assetSha16) {
-            Log.i(TAG, "payload changed: current=$current asset=$assetSha16 -> reinstall")
-            return install(context, filesDir, assetSha16)
+        val engineDir = current?.let { File(filesDir, "engine-$it") }
+        val currentDirOk = engineDir != null && engineDir.isDirectory && File(engineDir!!, ".installed").isFile
+        val baselineDirOk = baselineTree(filesDir, assetSha16) != null
+        when (decideEnsure(current, assetSha16, currentDirOk, baselineDirOk)) {
+            EnsureDecision.KEEP_CURRENT -> {
+                if (current != assetSha16) {
+                    // t5：App 更新与引擎更新独立——payload 变化不静默重装/降级
+                    // 已装引擎；引擎版本只由「引擎更新」通道改变。
+                    Log.i(TAG, "payload changed: current=$current asset=$assetSha16 -> keep installed engine (app/engine independent)")
+                }
+                repointSymlink(filesDir, engineDir!!)
+                seedProfilePatch(filesDir, engineDir!!)
+                refreshBundledAndroidPlugins(context, filesDir)
+                return File(filesDir, "engine").canonicalFile
+            }
+            EnsureDecision.FALLBACK_BASELINE -> {
+                val baseline = baselineTree(filesDir, assetSha16)!!
+                Log.i(TAG, "current=${current ?: "none"} -> fall back to baseline $assetSha16")
+                repointSymlink(filesDir, baseline)
+                seedProfilePatch(filesDir, baseline)
+                refreshBundledAndroidPlugins(context, filesDir)
+                writeCurrent(filesDir, assetSha16)
+                return File(filesDir, "engine").canonicalFile
+            }
+            EnsureDecision.REINSTALL_FROM_ASSETS -> {
+                Log.i(TAG, "current=$current incomplete and no baseline tree -> reinstall")
+                return install(context, filesDir, assetSha16)
+            }
         }
-        if (current == null) return install(context, filesDir, assetSha16)
-        val engineDir = File(filesDir, "engine-$current")
-        if (engineDir.isDirectory && File(engineDir, ".installed").isFile) {
-            repointSymlink(filesDir, engineDir)
-            seedProfilePatch(filesDir, engineDir)
-            return File(filesDir, "engine").canonicalFile
-        }
-        // current 指向的目录缺失/不完整：重装（幂等，staging 残留先清）
-        Log.i(TAG, "current=$current incomplete -> reinstall")
-        return install(context, filesDir, assetSha16)
+    }
+
+    /** t5：ensure 决策（纯函数，可测）。 */
+    enum class EnsureDecision { KEEP_CURRENT, FALLBACK_BASELINE, REINSTALL_FROM_ASSETS }
+
+    /** current 有效→保留（payload 变化也不重装，App/引擎独立）；current 缺失/失效→有基线树回落基线（全新安装也走这里），否则从 assets 重装。 */
+    fun decideEnsure(current: String?, assetSha16: String?, currentDirOk: Boolean, baselineDirOk: Boolean): EnsureDecision = when {
+        current != null && currentDirOk -> EnsureDecision.KEEP_CURRENT
+        baselineDirOk -> EnsureDecision.FALLBACK_BASELINE
+        else -> EnsureDecision.REINSTALL_FROM_ASSETS
+    }
+
+    /**
+     * 受信发布密钥种子（生产发布密钥 dsh-prod-20261228）：APK assets/engine-trusted-keys.json
+     * -> files/engine-trusted-keys.json（文件缺失才写；已存在的 keyId 不被覆盖）。
+     * EngineKeys.load 按 sig.keyId 取钥；缺失即 KEY_UNKNOWN 拒绝，绝不放宽。
+     */
+    fun seedTrustedKeys(context: Context, filesDir: File) {
+        val target = File(filesDir, EngineKeys.FILE_NAME)
+        if (target.isFile) return
+        runCatching {
+            val raw = context.assets.open("engine/engine-trusted-keys.json").bufferedReader().use { it.readText() }
+            val incoming = JSONObject(raw).optJSONArray("keys") ?: return
+            val byId = LinkedHashMap<String, JSONObject>()
+            for (i in 0 until incoming.length()) {
+                val e = incoming.getJSONObject(i)
+                byId.putIfAbsent(e.optString("keyId"), e)
+            }
+            val merged = JSONObject()
+            merged.put("schema", 1)
+            merged.put("keys", JSONArray(byId.values.map { it }))
+            File(filesDir, EngineKeys.FILE_NAME).writeText(merged.toString())
+            Log.i(TAG, "trusted keys seeded: ${byId.keys}")
+        }.onFailure { Log.e(TAG, "seed trusted keys FAILED: ${it.message}") }
     }
 
     /** Stream the APK asset: the bundled engine is far larger than the process heap limit. */
@@ -152,21 +209,124 @@ object EngineInstaller {
             writeCurrent(filesDir, sha16)
             repointSymlink(filesDir, finalDir)
             seedProfilePatch(filesDir, finalDir)
+            refreshBundledAndroidPlugins(context, filesDir)
             gcKeep(filesDir, sha16)
+            // t5：登记受保护基线（assets 载荷 sha16），GC 与回落都认它
+            File(filesDir, BASELINE_SHA16_FILE).writeText(sha16)
             Log.i(TAG, "installed files/engine/$sha16")
         }
         Log.i(TAG, "install wall=${t} ms")
         return File(filesDir, "engine").canonicalFile
     }
 
-    private fun writeCurrent(filesDir: File, sha16: String) {
+    /** 当前 current 指针指向的 sha16（engine-current -> engine-<sha16>）；无则 null。 */
+    fun currentSha16(filesDir: File): String? {
+        val link = File(filesDir, ENGINE_CURRENT)
+        if (!link.exists()) return null
+        val target = runCatching { java.nio.file.Files.readSymbolicLink(link.toPath()) }.getOrNull()
+        val name = target?.fileName?.toString().orEmpty()
+        return name.removePrefix("engine-").takeIf { it.isNotEmpty() && it.length >= 16 }
+    }
+
+    /**
+     * 解压升级包到 staging（升级链路专用；traversal 条目抛 [ZipPathTraversalException]）。
+     * 与 [unpack] 相同的目录逃逸防护，目标由调用方指定（engine-staging/<sha16>）。
+     */
+    fun unpackZip(zipFile: File, staging: File) {
+        if (staging.exists()) staging.deleteRecursively()
+        staging.mkdirs()
+        // 预检：解压循环前先扫一遍条目名。Android java.zip 对 "../" 条目在写出
+        // 时抛的不是 ZipPathTraversalException（主机 JDK 才抛），错误码会落成
+        // ERR_INSTALL；先扫条目名把两端口径统一为 ERR_PATH_TRAVERSAL，且一个
+        // 文件都不写。
+        ZipInputStream(FileInputStream(zipFile).buffered()).use { scan ->
+            var entry = scan.nextEntry
+            while (entry != null) {
+                if (unsafeEntryName(entry.name)) {
+                    staging.deleteRecursively()
+                    throw ZipPathTraversalException("zip entry escapes staging: ${entry.name}")
+                }
+                entry = scan.nextEntry
+            }
+        }
+        ZipInputStream(FileInputStream(zipFile).buffered()).use { zis ->
+            var entry = zis.nextEntry
+            while (entry != null) {
+                if (entry.isDirectory) {
+                    File(staging, entry.name).mkdirs()
+                } else {
+                    val outFile = File(staging, entry.name)
+                    val canonicalRoot = runCatching { staging.canonicalFile }.getOrNull()
+                    val canonicalOut = runCatching { outFile.canonicalFile }.getOrNull()
+                    if (canonicalRoot == null || canonicalOut == null ||
+                        !canonicalOut.path.startsWith(canonicalRoot.path + File.separator)
+                    ) {
+                        staging.deleteRecursively()
+                        throw ZipPathTraversalException("zip entry escapes staging: ${entry.name}")
+                    }
+                    outFile.parentFile?.mkdirs()
+                    FileOutputStream(outFile).use { fos ->
+                        val buf = ByteArray(64 * 1024)
+                        while (true) {
+                            val n = zis.read(buf)
+                            if (n < 0) break
+                            fos.write(buf, 0, n)
+                        }
+                    }
+                    outFile.setExecutable(true, false)
+                }
+                entry = zis.nextEntry
+            }
+        }
+    }
+
+    /** 条目名安全预检（解压前）：含 ".." 段或绝对路径即不安全；空名同样拒绝。 */
+    private fun unsafeEntryName(name: String): Boolean {
+        val n = name.trim()
+        if (n.isEmpty() || n.startsWith('/') || n.startsWith('\\')) return true
+        if (n.length >= 3 && n[1] == ':' && (n[2] == '/' || n[2] == '\\')) return true
+        return n.split('/', '\\').any { it == ".." }
+    }
+
+    /**
+     * 安装提交（升级链路专用）：staging -> engine-<sha16>，并写 .installed。
+     * 原子性：rename 成功才算提交；失败时 current 不动。
+     * @return 新 sha16；失败返回 null
+     */
+    fun commitEngineTree(filesDir: File, staging: File, sha16: String): String? {
+        val target = File(filesDir, "engine-$sha16")
+        if (target.exists()) target.deleteRecursively()
+        if (!staging.renameTo(target)) {
+            Log.e(TAG, "commit FAILED: staging rename -> $sha16")
+            return null
+        }
+        File(target, ".installed").writeText("$sha16 ${System.currentTimeMillis()}\n")
+        Log.i(TAG, "engine tree committed: engine-$sha16")
+        return sha16
+    }
+
+    /** 回滚：把 current 指针指回旧 sha16（旧目录仍在即恢复；指针统一走 [writeCurrent] 文本口径）。 */
+    fun restoreCurrent(filesDir: File, sha16: String) {
+        val target = File(filesDir, "engine-$sha16")
+        if (target.exists()) writeCurrent(filesDir, sha16)
+    }
+
+    fun writeCurrent(filesDir: File, sha16: String) {
         val cur = File(filesDir, ENGINE_CURRENT)
         val tmp = File(filesDir, "$ENGINE_CURRENT.tmp")
         tmp.writeText(sha16)
         java.nio.channels.FileChannel.open(
             tmp.toPath(), java.nio.file.StandardOpenOption.WRITE,
         ).use { it.force(true) }
-        if (!tmp.renameTo(cur)) { tmp.delete() }
+        // t5 实测：File.renameTo 在目标已存在时静默失败（Windows），升级链路
+        // 覆盖旧指针会丢更新——改用 Files.move(REPLACE_EXISTING)，仍失败再删旧重命名。
+        val moved = runCatching {
+            java.nio.file.Files.move(tmp.toPath(), cur.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        }.isSuccess
+        if (!moved) {
+            runCatching { cur.delete() }
+            if (!tmp.renameTo(cur)) { tmp.delete() }
+        }
     }
 
     private fun repointSymlink(filesDir: File, target: File) {
@@ -222,6 +382,54 @@ object EngineInstaller {
     private fun hasBundledProfileDependencies(engineDir: File): Boolean {
         val src = File(engineDir, "files/dsh-home/$PROFILE_REL")
         return File(src, "node_modules").isDirectory && File(src, "package.json").isFile
+    }
+
+    /**
+     * t85: the bundled @dsh-android packages live in the profile's real
+     * node_modules, which is seeded once and not replaced on reinstall. The
+     * installed engine tree is immutable and may predate the APK, so refresh only
+     * those bundled packages from the small APK asset on every start. Manifest
+     * declarations and code shipped by a new APK then take effect on upgrade.
+     * Market-installed plugins and user data are never touched.
+     */
+    private fun refreshBundledAndroidPlugins(context: Context, filesDir: File) {
+        runCatching {
+            val modules = File(File(filesDir, "dsh-home"), "$PROFILE_REL/node_modules")
+            if (!modules.isDirectory) return
+            val targetRoot = File(modules, "@dsh-android").apply { mkdirs() }
+            val targetRootPath = targetRoot.canonicalPath + File.separator
+            var copied = 0
+            context.assets.open("engine/bundled-android-plugins.zip").use { input ->
+                ZipInputStream(BufferedInputStream(input, 64 * 1024)).use { zin ->
+                    var entry = zin.nextEntry
+                    while (entry != null) {
+                        val parts = entry.name.replace('\\', '/').split('/')
+                        if (!entry.isDirectory && parts.size >= 2 && parts.none { it.isEmpty() || it == "." || it == ".." }) {
+                            val pkgDir = File(targetRoot, parts[0])
+                            val out = File(pkgDir, parts.drop(1).joinToString(File.separator))
+                            if (out.canonicalPath.startsWith(targetRootPath)) {
+                                val bytes = zin.readBytes()
+                                if (!(out.isFile && out.readBytes().contentEquals(bytes))) {
+                                    out.parentFile?.mkdirs()
+                                    val tmp = File(out.parentFile, "${out.name}.t85.tmp")
+                                    tmp.writeBytes(bytes)
+                                    if (!tmp.renameTo(out)) {
+                                        out.writeBytes(bytes)
+                                        tmp.delete()
+                                    }
+                                    copied++
+                                }
+                            } else {
+                                Log.w(TAG, "bundled plugin entry escapes target: ${entry.name}")
+                            }
+                        }
+                        zin.closeEntry()
+                        entry = zin.nextEntry
+                    }
+                }
+            }
+            Log.i(TAG, "bundled android plugins refreshed from APK: copied=$copied")
+        }.onFailure { Log.e(TAG, "bundled android plugins refresh FAILED: ${it.message}") }
     }
 
     /**
@@ -334,22 +542,43 @@ object EngineInstaller {
         }.onFailure { Log.e(TAG, "seed node_modules link FAILED: ${it.message}") }
     }
 
-    /** GC：保留 current + previous 两份，其余 engine-* 清掉。 */
-    private fun gcKeep(filesDir: File, sha16: String) {
-        val keep = mutableSetOf(sha16)
+    /** t5：受保护基线 sha16（APK 内嵌载荷；首装时落盘标记）。 */
+    fun baselineSha16(filesDir: File): String? =
+        File(filesDir, BASELINE_SHA16_FILE).takeIf { it.isFile }?.readText()?.trim()?.takeIf { it.length >= 16 }
+
+    /** current 可读则用 current；读失败回落受保护基线（升级链路取旧版用）。 */
+    fun currentOrBaselineSha16(filesDir: File): String? = readCurrent(filesDir) ?: baselineSha16(filesDir)
+
+    /** 基线树存在（engine-<baseline> 且 .installed 完整）才返回，否则 null。 */
+    private fun baselineTree(filesDir: File, baselineSha16: String?): File? {
+        if (baselineSha16 == null) return null
+        val dir = File(filesDir, "engine-$baselineSha16")
+        return if (dir.isDirectory && File(dir, ".installed").isFile) dir else null
+    }
+
+    /**
+     * GC：保留 current + 1 份 previous（最新非 current）+ 受保护基线，其余 engine-* 清掉。
+     * previous 取最新非 current 的目录（rename 提交会刷新目录 mtime），多余旧树一律删除。
+     * engine-update（下载缓存）与 engine-staging（暂存）不是引擎树，不参与 GC。
+     */
+    fun gcKeep(filesDir: File, sha16: String) {
+        val keep = sortedSetOf(sha16)
+        baselineSha16(filesDir)?.let { keep.add(it) }
         val cur = readCurrent(filesDir) ?: return
-        val engineDirs = filesDir.listFiles { f -> f.name.startsWith("engine-") && !f.name.startsWith("engine-staging") && f.isDirectory }
-        engineDirs?.forEach { d ->
-            val name = d.name.removePrefix("engine-")
-            if (name != cur) keep.add(name)
-        }
-        filesDir.listFiles { f -> f.isDirectory && f.name.startsWith("engine-") && f.name != "engine-$sha16" }
-            ?.forEach { d ->
-                if (d.name.removePrefix("engine-") !in keep) {
-                    Log.i(TAG, "gc: removing ${d.name}")
-                    d.deleteRecursively()
-                }
+        val engineDirs = filesDir.listFiles { f ->
+            f.isDirectory && f.name.startsWith("engine-") &&
+                !f.name.startsWith("engine-staging") && !f.name.startsWith("engine-update")
+        } ?: return
+        val previous = engineDirs
+            .filter { it.name.removePrefix("engine-") != cur }
+            .maxByOrNull { it.lastModified() }?.name?.removePrefix("engine-")
+        previous?.let { keep.add(it) }
+        engineDirs.forEach { d ->
+            if (d.name.removePrefix("engine-") !in keep) {
+                Log.i(TAG, "gc: removing ${d.name}")
+                d.deleteRecursively()
             }
+        }
         File(filesDir, "engine-staging").listFiles { f -> f.isDirectory }?.forEach { d ->
             if (d.name.removePrefix("engine-") != sha16) {
                 Log.i(TAG, "gc: removing staging/${d.name}")
@@ -487,3 +716,6 @@ object EngineInstaller {
         return home
     }
 }
+
+/** 解压路径越界：zip 条目逃出目标目录（升级链路据此拒绝安装，PRD §7.3 路径越界）。 */
+class ZipPathTraversalException(message: String) : RuntimeException(message)

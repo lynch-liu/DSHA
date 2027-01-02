@@ -1,0 +1,32 @@
+{
+  "name": "@dsh-android/plugin-android-settings",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "client/client.js",
+    "package.json",
+    "README.md",
+    "locale"
+  ],
+  "engines": {
+    "dsh": "0.4.0-rc.1"
+  },
+  "dsh": {
+    "client": {
+      "inject": [
+        "slots",
+        "locale"
+      ],
+      "platform": "web"
+    }
+  }
+}

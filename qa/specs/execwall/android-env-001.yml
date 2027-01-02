@@ -1,0 +1,54 @@
+# ANDROID-ENV-001 · android-env.cjs PATH 透明层（execwall 组 · M4.1/T-M41-4）
+# 口径来源：docs/M4.1-linker64-plan.md T-M41-2/T-M41-4、docs/decisions/D-12-linker64-exec-bypass.md（android-env.cjs 增 PATH 透明层）、
+#   spike/execwall/REPORT.md（私有目录直跑动态二进制 error=13 Permission denied；linker64 降级 exit=42 双验证全绿）。
+# 本用例验证透明受益——node child_process 裸调 DSH_HOME/bin 下动态二进制，调用方不改命令行也能运行。
+# R3：判定全部走结构化 expect 键，不写截图判定（L1 引擎侧用例，无截图步骤，沿用 onb-assets-001 口径）。
+# FR 登记：本用例引 FR-ENV-1（android-env.cjs PATH 透明层），矩阵登记由队长完成（R9）。
+id: ANDROID-ENV-001
+title: PATH 透明层：DSH_HOME/bin 下动态二进制经 node child_process 透明运行（调用方不改）
+layer: L1
+surface: engine
+fr:
+  - FR-ENV-1
+device:
+  - emulator
+  - real
+status: draft
+owner: spec-writer
+timeout: 360
+tags:
+  - execwall
+  - linker64
+  - m4.1
+steps:
+  - id: s1
+    type: action
+    name: 等待引擎 listening（透明层随 android-env.cjs preload 生效前提）
+    params:
+      action: wait_for
+      wait_for: engine_listening
+      timeout_ms: 300000
+  - id: s2
+    type: action
+    name: 经 node child_process 运行 DSH_HOME/bin 下动态二进制（驱动在引擎进程内以 child_process.spawn 裸调二进制，透明层负责 linker64 降级）
+    params:
+      action: env_transparent_exec
+      binary_path: bin/testbin
+      spawn_api: child_process
+      timeout_ms: 60000
+  - id: s3
+    type: assert
+    name: exit code 正确（spike 定案 exit=42 口径）
+    expect:
+      exit_code: 42
+  - id: s4
+    type: assert
+    name: 调用方未改（子进程 cmdline 直接是二进制而非 linker64 包装——透明受益的结构化证据）
+    expect:
+      caller_unmodified: true
+  - id: s5
+    type: assert
+    name: logcat 无 EACCES / Permission denied（驱动按 grep 无匹配语义实现）
+    expect:
+      logcat_no_eacces: true
+      logcat_no_permission_denied: true

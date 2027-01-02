@@ -1,4 +1,4 @@
-﻿# Built application files
+# Built application files
 *.apk
 *.ap_
 
@@ -87,4 +87,12 @@ spike/evidence/M2B-BGSCREEN/raw/*.zip
 spike/evidence/**/installed/
 spike/evidence/*.apk
 spike/evidence/**/libnode.so
+
+# QA runtime artifacts & temp dirs (never commit batch outputs)
+qa/reports/
+.qa-tmp/
+qa-tmp/
+qa/engine/.qa-tmp/
+qa/out/
+android/build-*.log
 

@@ -326,8 +326,8 @@ retired=7 指南缺判定=0`。不带 `--write-report`，不改台账、指南�
 | --- | --- | --- | --- |
 | `ledger` | — | 严格台账（无 `--allow-known`）→ artifact `ledger-report`、output `target-version` | 复用现有台账工具；本机离线已验证等价门禁 |
 | `build-dsh-web-dist` | — | 锁定 commit 构建上游 → artifact `web-dist-<ver>-<sha8>`、outputs `artifact-name` / `dist-digest` / `dist-sha8` | 命令取自 S-1a 实测顺序；**未在 Linux runner 实跑** |
-| `build-engine` | `ledger`, `build-dsh-web-dist` | 按上游 outputs 下载 dist/报告 → `--release` → artifact `engine-<ver>-<sha16>` 与 `engine-sha256` / `engine-sha16` / `engine-version` / `dist-digest` | 取回 prebuilts 与真实装配是故意硬失败的 TODO；当前不会产出 release 包 |
-| `publish` | `ledger`, `build-dsh-web-dist`, `build-engine` | 仅 `inputs.publish == true` 时进入；下载两个 artifact | **T501 未实现**：持久归档、`engine-latest.json` ed25519 签名、通道切换均故意硬失败；不发布任何东西 |
+| `build-engine` | `ledger`, `build-dsh-web-dist` | 按上游 outputs 下载 dist/报告 → `--release` → artifact `engine-<ver>-<sha16>` 与 `engine-sha256` / `engine-sha16` / `engine-version` / `dist-digest` | 已接线（t2）：T001 预编译清单门禁 + T102 真实装配实跑通过，本机产出真实 engine.zip（177,886,961 B，sha256 `a879cd3c…3ea43b`） |
+| `publish` | `ledger`, `build-dsh-web-dist`, `build-engine` | 仅 `inputs.publish == true` 时进入；下载两个 artifact | 已接线（t3，`engine/tools/publish-engine.mjs`）：持久归档（engine 证据文件 + dist tar.gz 保留最近 4 版）→ `engine-latest.json`（PRD §7.3）→ Ed25519 签名（壳口径：去 sig 规范化 JSON + epoch 毫秒 publishedAt）→ GitHub Releases 上传（zip / 清单 / sha256 sidecar / dist tar.gz，tag 必须已存在，大资产走 curl）。**2026-12-28 演练**：throwaway 密钥签名 + 真实上传 release `engine-v0.3.0-rc.4`（id=500609650）四资产 state=uploaded，上传后清单按壳口径独立验签 PASS；仓库已按用户拍板转 public（未认证下载 URL 302→200，release 页面 200，D-7 分发口径成立）。生产私钥托管待用户拍板（Q-3） |
 
 job 之间只传 artifact 名、摘要和版本，避免把 `dist` 再打包一层或重复构建。
 `build-engine` 通过 `--expect-dist-digest` / `--expect-artifact-name` /
@@ -359,3 +359,22 @@ Node/ABI。工作流已用 js-yaml 做结构解析（jobs、needs、outputs 引�
 - `SHA256SUMS.json` 仍由 T001 产出；本脚本只读复核并记入 manifest，不改
   prebuilts。真实 `engine.zip` 生成、Linux CI、T501 与真机运行分别由后续任务
   闭合。
+
+## T501-PROD · 发布清单已换生产签名（2026-12-28）
+
+release `engine-v0.3.0-rc.4`（lynch-liu/DSHA，已公开）上的 `engine-latest.json`
+资产已从 throwaway 签名件替换为**生产签名件**（keyId `dsh-prod-20261228`，
+公钥在 `engine/trusted-keys/dsh-prod-20261228.json`，私钥托管在用户侧）：
+
+- 本地源文件 `repo/out/release/engine-latest.json`（队长用生产密钥重签，壳口径
+  规范化自验通过）。
+- 替换流程：GET release 找到旧资产 id=957499694 → DELETE → curl PUT 上传新件
+  （Content-Type `application/octet-stream`）→ 新资产 id=958515807，size=1012 B。
+- 未认证下载回来与本地文件**逐字节一致**（sha256
+  `3e506966b0a673b65580d1cd358551686814faa1bd46c92ab2fa5ef783f36d91`，与 GitHub
+  上报 digest 一致）。
+- 用生产公钥按壳口径（canonicalWithoutSig：去 sig、键名字典序、紧凑、
+  null/空串剔除、publishedAt epoch 毫秒）验签 **PASS**。
+- zip 与其他资产（sidecar / dist tar.gz）**未动**，只换 manifest。验证脚本：
+  `engine/tools/verify-prod-manifest.mjs`。ledger 记录见
+  [`spike/evidence/T501-PUBLISH/README.md`](../spike/evidence/T501-PUBLISH/README.md)。

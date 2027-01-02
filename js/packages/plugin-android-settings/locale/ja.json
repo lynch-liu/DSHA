@@ -1,0 +1,10 @@
+{
+  "nav": "Android デバイス",
+  "statusTitle": "デバイス状態",
+  "appVersion": "アプリバージョン",
+  "engineVersion": "エンジンバージョン",
+  "buildMode": "ビルドモード",
+  "openNative": "ネイティブ設定を開く",
+  "openNativeHint": "シェルのネイティブ設定ページを開きます（権限、Shizuku、LAN アクセス、ブート自動起動）。",
+  "deepLink": "dshdroid://settings"
+}

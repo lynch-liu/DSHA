@@ -247,6 +247,9 @@ object CapabilityHub {
      * t7 起需要 Context：文件沙箱根（getExternalFilesDir）、Settings/Clipboard/BatteryManager
      * 都挂在 Context 上。传 application 级别即可，bridge 线程自己跑，不落主线程。
      */
+    /** 已注册能力名集合（自动化规则 Steps 白名单校验口径）。 */
+    fun toolNames(): Set<String> = descriptors.map { it.optString("name") }.toSet()
+
     fun start(appFd: FileDescriptor, context: Context) {
         val appContext = context.applicationContext
         Thread({

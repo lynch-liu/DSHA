@@ -100,7 +100,9 @@ const isDynamicElf = (p) => readElfType(p) === 3;
 
 // ---- M4.3 proot rootfs 透明层（只增不改，上方 linker64 层不动） ----
 // rootfs 内的二进制请求（如 /bin/dash、/bin/apt-stub）改写 proot 包装：
-//   linker64 <proot_dynamic> -0 -r <rootfs> -- <guest> <args...>
+//   linker64 <proot_dynamic> -0 -b /system/bin/linker64:/system/bin/linker64 -r <rootfs> <guest> <args...>
+// 注意：termux proot fork 不识别 '--'（cli.c unknown option），且必须绑定
+// /system/bin/linker64 并传入 guest 路径（如 /bin/dash），与 DeviceShell.prootLaunch 口径一致。
 // 插件无感：裸 spawn('/bin/dash') 或 spawn('dash') 被透明层拦截，rootfs 内命中即改写。
 // nativeLibraryDir 直跑路径不变（上方 BILLION_CONTEXT_NODE 块保持）。
 // PROOT_SPIKE_FORCE_INTERP=1 全局设置：proot_spike build 据此走真实解释器 execve 路线
@@ -110,6 +112,9 @@ const rootfsDir = home ? path.join(home, 'rootfs') : null;
 const rootfsBinDir = rootfsDir ? path.join(rootfsDir, 'bin') : null;
 if (rootfsDir && fs.existsSync(rootfsDir)) {
     process.env.PROOT_SPIKE_FORCE_INTERP = '1';
+    if (home) {
+        process.env.PROOT_TMP_DIR = path.join(home, 'tmp');
+    }
 }
 
 /** 检查文件是否存在且可执行。 */
@@ -124,7 +129,7 @@ function isFileExecutable(p) {
 /**
  * 检查请求是否指向 rootfs 内的二进制。
  * 绝对路径（如 /bin/dash）→ 检查 rootfs 下同名；裸名 → 检查 rootfs/bin/<name>。
- * 返回 rootfs 内绝对路径或 null。
+ * 返回 rootfs guest 内绝对路径（如 /bin/dash）或 null。
  */
 function resolveInRootfs(file) {
     if (!rootfsDir || !rootfsBinDir) return null;
@@ -133,13 +138,13 @@ function resolveInRootfs(file) {
     if (file.startsWith('/')) {
         const rel = file.slice(1); // bin/dash
         const candidate = path.join(rootfsDir, rel);
-        if (isFileExecutable(candidate)) return candidate;
+        if (isFileExecutable(candidate)) return file;
         return null;
     }
     // 裸名（如 dash、apt-stub）→ 检查 rootfs/bin/<name>
     if (!/[\\/]/.test(file)) {
         const candidate = path.join(rootfsBinDir, file);
-        if (isFileExecutable(candidate)) return candidate;
+        if (isFileExecutable(candidate)) return '/bin/' + file;
     }
     return null;
 }
@@ -151,19 +156,23 @@ function prootBinPath() {
 
 /**
  * rootfs 包装：file + args → 若目标是 rootfs 内二进制，返回
- * { command: linker64, args: [proot, -0, -r rootfs, --, guest, ...args] }；否则 null。
- * 与 wrapBinaryCommand（DSH_HOME/bin 动态 ELF → linker64）并列，互不干扰。
+ * { command: linker64, args: [proot, -0, -b, /system/bin/linker64:/system/bin/linker64, -r, rootfs, guestPath, ...args] }；
+ * 否则 null。与 wrapBinaryCommand（DSH_HOME/bin 动态 ELF → linker64）并列，互不干扰。
  */
 function wrapRootfsCommand(file, args) {
     if (typeof file !== 'string' || !file) return null;
-    const guest = /[\\/]/.test(file) ? file : resolveInRootfs(file);
-    if (guest === null) return null;
-    // 裸名已在 resolveInRootfs 内解析为 rootfs 内绝对路径；绝对路径直接检查
-    const guestAbs = /[\\/]/.test(file) ? (isFileExecutable(path.join(rootfsDir, file.slice(1))) ? path.join(rootfsDir, file.slice(1)) : null) : guest;
-    if (guestAbs === null) return null;
+    const guestPath = resolveInRootfs(file);
+    if (guestPath === null) return null;
     return {
         command: LINKER64,
-        args: [prootBinPath(), '-0', '-r', rootfsDir, '--', guestAbs, ...(args || [])],
+        args: [
+            prootBinPath(),
+            '-0',
+            '-b', '/system/bin/linker64:/system/bin/linker64',
+            '-r', rootfsDir,
+            guestPath,
+            ...(args || []),
+        ],
     };
 }
 
@@ -173,11 +182,13 @@ function wrapRootfsCommandFromShell(command) {
     const trimmed = command.trim();
     const firstEnd = trimmed.search(/\s/);
     const first = firstEnd === -1 ? trimmed : trimmed.slice(0, firstEnd);
-    const rest = firstEnd === -1 ? '' : trimmed.slice(firstEnd);
+    const rest = firstEnd === -1 ? '' : trimmed.slice(firstEnd).trim();
     const wrapped = wrapRootfsCommand(first, []);
     if (wrapped === null) return null;
-    // 拼成 shell 字符串形态：linker64 proot -0 -r rootfs -- guest rest
-    return [wrapped.command, ...wrapped.args, rest].join(' ');
+    // 拼成 shell 字符串形态：linker64 proot -0 -b /system/bin/linker64:/system/bin/linker64 -r rootfs guest rest
+    const parts = [wrapped.command, ...wrapped.args];
+    if (rest) parts.push(rest);
+    return parts.join(' ');
 }
 
 /** node/libuv 语义：无分隔符的命令沿 PATH 找第一个可执行文件；有分隔符按路径处理。 */

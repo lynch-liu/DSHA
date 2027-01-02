@@ -17,6 +17,8 @@ import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
 import android.view.View
+import android.view.Gravity
+import android.view.ViewGroup
 import android.webkit.ConsoleMessage
 import android.webkit.CookieManager
 import android.webkit.WebResourceRequest
@@ -27,6 +29,7 @@ import android.webkit.WebViewClient
 import android.webkit.WebChromeClient
 import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.AdapterView
@@ -56,15 +59,24 @@ class MainActivity : Activity() {
         private const val LISTEN_TIMEOUT_MS = 45_000L
         private const val MAX_START_ATTEMPTS = 5
         private const val BASE_BACKOFF_MS = 2_000L
+        // M4 原生设置页（t13）：设置页 → 原生「引擎」管理页 / 自检页的跨页深链 extra。
+        const val EXTRA_SHOW_ENGINE_PAGE = "dsh.show_engine_page"
+        const val EXTRA_SHOW_DOCTOR = "dsh.show_doctor"
     }
 
     private lateinit var webView: WebView
     private lateinit var status: TextView
     private lateinit var popupLayer: FrameLayout
+    // M4 品牌开屏（用户 m00386）：黑底 + logo 按原始像素 1:1 居中（不缩放）。
+    // 系统开屏（API 31+）在 Theme.DSHA 里已配纯黑不显示图标；这里叠原生层补 logo。
+    private var splashOverlay: View? = null
+    private var splashShown = false
     private var authPopup: WebView? = null
     private val handler = Handler(Looper.getMainLooper())
 
     private var engineUrl: String? = null
+    // M4 FR-ENTRY（P0）：深链点击时引擎未就绪 → 目标暂存，listen 到达后补跳。
+    private var pendingDeepLink: DeepLink.Target? = null
     private var engineStartArmed = false
     // t73：AMS 拒 FGS start（息屏/锁屏冷启）时置位——本次启动不算「已武装」，
     // 等 Activity 可见再重试；区别于引擎真超时的退避重试路径。
@@ -93,6 +105,7 @@ class MainActivity : Activity() {
         when (action) {
             EngineService.ACTION_LISTEN -> {
                 if (value == null || engineUrl == value) return
+                val listeningUrl = value
                 engineUrl = value
                 listenTimeout?.let { handler.removeCallbacks(it) }
                 listenTimeout = null
@@ -100,7 +113,16 @@ class MainActivity : Activity() {
                 Log.i(TAG, "engine listening: $engineUrl")
                 status.text = "engine ready"
                 status.setTextColor(0xFF138A4A.toInt())
-                loadEngine(engineUrl)
+                dismissSplash()
+                loadEngine(listeningUrl)
+                // M4 FR-ENTRY（P1）：磁贴状态 + 动态快捷方式随引擎状态刷新。
+                DshWidgetProvider.updateStatus(this, strKey("dsh_widget_engine_ready"))
+                Shortcuts.reportDynamic(this, withSession = true)
+                // 深链点击时引擎未就绪 → listen 到达后补跳，不静默丢入口。
+                pendingDeepLink?.let {
+                    loadEngine(DeepLink.webUrl(listeningUrl, it))
+                    pendingDeepLink = null
+                }
             }
             // m2a-keepalive：RestartPolicy 终态（有界重试耗尽）→ 原因可见 + 一键重启
             EngineService.ACTION_DIED -> {
@@ -108,11 +130,26 @@ class MainActivity : Activity() {
                 engineUrl = null
                 EngineService.lastEntryUrl = null
                 Log.w(TAG, "engine died: $reason")
+                dismissSplash() // 引擎失败也要撤开屏层，否则错误 UI 被黑层盖住
                 status.text = "engine exited: $reason"
                 status.setTextColor(0xFFB22222.toInt())
                 status.setOnClickListener { restartEngine() }
                 status.text = "engine exited: $reason — tap to restart"
+                // t71 F1：引擎管理页状态卡即时刷新（死亡不等下一轮询）。
+                engineScreen?.onEngineDied()
+                // M4 FR-ENTRY（P1）：磁贴状态同步引擎死亡。
+                DshWidgetProvider.updateStatus(this, strKey("dsh_widget_engine_stopped"))
             }
+        }
+    }
+
+    /** M4 品牌开屏撤除（幂等）：引擎 ready / 首帧画成 / 引擎死亡三条路径都会走到。 */
+    private fun dismissSplash() {
+        if (!splashShown) return
+        splashShown = false
+        splashOverlay?.let {
+            (it.parent as? ViewGroup)?.removeView(it)
+            splashOverlay = null
         }
     }
 
@@ -123,6 +160,76 @@ class MainActivity : Activity() {
         startService(Intent(this, EngineService::class.java))
     }
 
+    // ---- M4 FR-ENTRY（P0/P1/P2）：入口四件消费点 ----
+
+    /** singleTask 复用实例：新深链/分享 intent 不再走 onCreate，从这里进。 */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleEntryIntent(intent)
+        consumePageExtras(intent)
+    }
+
+    /**
+     * M4 原生设置页（t13）：设置页 → 原生「引擎」管理页 / 自检页的跨页 extra 消费。
+     * extra 是壳内部导航信号（区别于入口深链），onCreate 与 onNewIntent 两个入口都消费，
+     * 保证 singleTask 复用实例时从设置页跳回也能落地。
+     */
+    private fun consumePageExtras(intent: Intent?) {
+        val raw = intent ?: return
+        when {
+            raw.getBooleanExtra(EXTRA_SHOW_ENGINE_PAGE, false) -> showEnginePage()
+            raw.getBooleanExtra(EXTRA_SHOW_DOCTOR, false) -> showDoctor()
+        }
+    }
+
+    /**
+     * 入口 intent 统一消费：[DeepLink] 深链（通知点击/磁贴/快捷方式）与
+     * ACTION_SEND 分享目标（文本分享进 DSHA 会话，正文进程内持有不落盘）。
+     */
+    private fun handleEntryIntent(intent: Intent?) {
+        val raw = intent ?: return
+        when (raw.action) {
+            Intent.ACTION_SEND -> {
+                val text = raw.getStringExtra(Intent.EXTRA_TEXT).orEmpty()
+                if (text.isBlank()) {
+                    Log.w(TAG, "share target: empty EXTRA_TEXT, ignored")
+                    return
+                }
+                SharedText.hold(text)
+                enterDeepLink(DeepLink.Target(DeepLink.Page.SHARE, null, emptyList()))
+            }
+            Intent.ACTION_VIEW -> {
+                val target = DeepLink.parse(raw.data) ?: run {
+                    Log.w(TAG, "deep link: unparseable ${raw.data}, ignored")
+                    return
+                }
+                enterDeepLink(target)
+            }
+        }
+    }
+
+    /**
+     * 深链落地：设置页走原生 [SettingsActivity]（M4 t13 口径——必须在 DSH 环境外达成的
+     * 配置全部收纳进原生页，不经 WebView）；其余页面引擎就绪直接跳 web 目标，
+     * 未就绪暂存，listen 到达后补跳。
+     */
+    private fun enterDeepLink(target: DeepLink.Target) {
+        Log.i(TAG, "deep link: page=${target.page} id=${target.id}")
+        if (target.page == DeepLink.Page.SETTINGS) {
+            startActivity(Intent(this, SettingsActivity::class.java))
+            return
+        }
+        val current = engineUrl
+        if (current != null) {
+            loadEngine(DeepLink.webUrl(current, target))
+        } else {
+            pendingDeepLink = target
+            // 深链点击但引擎没起：顺手把引擎拉起来（入口口径：点了就该到）。
+            if (!engineStartArmed) restartEngine()
+        }
+    }
+
     private fun lastFailureText(): String {
         return runCatching {
             java.io.File(filesDir, "engine-last-failure.txt").readText().trim()
@@ -131,6 +238,56 @@ class MainActivity : Activity() {
 
     // ---- m2a-keepalive ReliabilityDoctor（判据⑤：4 类问题状态 + 可执行入口） ----
     private var doctorView: LinearLayout? = null
+
+    // ---- M3/t6：原生「引擎」管理页（PRD §7.4；网页是引擎的一部分，只有外壳能动引擎目录） ----
+    private var enginePage: LinearLayout? = null
+    private var engineScreen: EngineManagementScreen? = null
+
+    private fun showEnginePage() {
+        if (enginePage == null) {
+            val page = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundColor(DshUi.BG)
+                visibility = View.GONE
+            }
+            // t71：返回按钮换 DSH 口径（Outline Md + chevron_left）。
+            page.addView(DshUi.button(
+                this, strKey("dsh_main_back_web"), DshUi.BtnVariant.OUTLINE, DshUi.BtnSize.MD,
+            ) {
+                page.visibility = View.GONE
+                webView.visibility = View.VISIBLE
+            }.apply {
+                compoundDrawablePadding = DshUi.dp(this@MainActivity, 4)
+                setCompoundDrawablesRelativeWithIntrinsicBounds(
+                    resources.getIdentifier("ic_dsh_chevron_left", "drawable", packageName), 0, 0, 0,
+                )
+            })
+            val content = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                val lp = android.widget.LinearLayout.LayoutParams(
+                    android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                    0,
+                    1f,
+                )
+                layoutParams = lp
+            }
+            page.addView(content)
+            val root = webView.parent as? android.widget.LinearLayout
+            root?.addView(
+                page,
+                android.widget.LinearLayout.LayoutParams(
+                    android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                    0,
+                    1f,
+                ),
+            )
+            // t71：引擎 URL 经闭包注入（engineUrl 私有字段）。
+            engineScreen = EngineManagementScreen(this, content) { engineUrl }.also { it.build() }
+            enginePage = page
+        }
+        webView.visibility = View.GONE
+        enginePage?.visibility = View.VISIBLE
+    }
 
     private fun showDoctor() {
         if (doctorView == null) {
@@ -155,48 +312,103 @@ class MainActivity : Activity() {
     }
 
     private fun buildDoctor(): LinearLayout {
+        // t71：诊断页改 DSH 行样式（卡片 + 状态点 + Outline Sm 按钮，替代灰底默认按钮）。
         val pm = getSystemService(PowerManager::class.java)
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(0xFF111111.toInt())
-            setPadding(16, 16, 16, 16)
+            setBackgroundColor(DshUi.BG)
+            layoutParams = android.widget.LinearLayout.LayoutParams(
+                android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                0,
+                1f,
+            )
         }
-        layout.addView(TextView(this).apply {
-            text = "ReliabilityDoctor（本 ROM 已验：OnePlus PHK110/HD1913 Android 14；其余 ROM 未验）"
-            textSize = 13f
-            setTextColor(0xFFB0B0B0.toInt())
+        layout.addView(DshUi.pageTitle(this, strKey("dsh_doctor_title")).apply {
+            setPadding(DshUi.dp(this@MainActivity, 16), DshUi.dp(this@MainActivity, 12), DshUi.dp(this@MainActivity, 16), DshUi.dp(this@MainActivity, 4))
         })
+        val card = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         // ① 后台限制：前台服务声明 + t73 挂起-可见重试口径
-        layout.addView(doctorRow("① 后台限制", "前台服务已声明 specialUse；息屏冷启走挂起-可见重试（t73）", "打开应用详情") { openAppDetails() })
+        card.addView(doctorRow(strKey("dsh_doctor_row1_title"), strKey("dsh_doctor_row1_state"), strKey("dsh_doctor_open_details"), true) { openAppDetails() })
         // ② 电池优化：可执行入口 = 申请豁免
         val batteryState = if (pm?.isIgnoringBatteryOptimizations(packageName) == true) {
-            "已豁免电池优化"
+            strKey("dsh_doctor_battery_exempt")
         } else {
-            "未豁免（省电模式可能杀引擎）"
+            strKey("dsh_doctor_battery_not_exempt")
         }
-        layout.addView(doctorRow("② 电池优化", batteryState, "申请豁免") {
+        card.addView(doctorRow(strKey("dsh_doctor_row2_title"), batteryState, strKey("dsh_doctor_request_exempt"), pm?.isIgnoringBatteryOptimizations(packageName) == true) {
             startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")))
         })
         // ③ 自启：ColorOS 无公开 API，手动入口 + 其余 ROM 未验登记
-        layout.addView(doctorRow("③ 自启", "ColorOS 无公开 API，需手动开启（设置→应用→自启动）；其余 ROM 未验", "打开应用详情") { openAppDetails() })
+        card.addView(doctorRow(strKey("dsh_doctor_row3_title"), strKey("dsh_doctor_row3_state"), strKey("dsh_doctor_open_details"), false) { openAppDetails() })
         // ④ 权限：运行时授予状态 + 打开权限页
-        layout.addView(doctorRow("④ 权限", doctorPermissionState(), "打开权限页") {
+        val permGranted = doctorPermissionGranted()
+        card.addView(doctorRow(strKey("dsh_doctor_row4_title"), doctorPermissionState(), strKey("dsh_doctor_open_perm_page"), permGranted) {
             startActivity(Intent(this, PermissionActivity::class.java))
         })
         // ⑤ D-11 ② 局域网访问：默认关；开启需选 IP + 风险披露 + 重启引擎生效
         val lanState = if (LanAccess.isEnabled(this)) {
-            "已开启（${LanAccess.getHost(this)}）"
+            strKeyFmt("dsh_doctor_lan_on", LanAccess.getHost(this))
         } else {
-            "未开启（仅本机可访问）"
+            strKey("dsh_doctor_lan_off")
         }
-        layout.addView(doctorRow("⑤ 局域网访问", lanState, "设置") {
+        card.addView(doctorRow(strKey("dsh_doctor_row5_title"), lanState, strKey("dsh_doctor_lan_settings"), LanAccess.isEnabled(this)) {
             showLanSettingsDialog()
         })
-        layout.addView(Button(this).apply {
-            text = "返回"
-            setOnClickListener { hideDoctor() }
-        })
+        layout.addView(DshUi.card(this, card))
+        // 返回行（Outline Md）。
+        layout.addView(DshUi.button(
+            this, strKey("dsh_doctor_back"), DshUi.BtnVariant.OUTLINE, DshUi.BtnSize.MD,
+        ) { hideDoctor() })
         return layout
+    }
+
+    /** t71：诊断行 = 状态点 + 标题（TEXT 14 Bold）+ 状态（TEXT3 12）+ Outline Sm 操作按钮。 */
+    private fun doctorRow(
+        title: String,
+        state: String,
+        actionLabel: String,
+        okState: Boolean,
+        action: () -> Unit,
+    ): LinearLayout {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, DshUi.dp(this@MainActivity, 12), 0, DshUi.dp(this@MainActivity, 12))
+        }
+        row.addView(DshUi.stateDot(this, okState))
+        val textCol = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginStart = DshUi.dp(this@MainActivity, 10)
+            }
+        }
+        textCol.addView(TextView(this).apply {
+            text = title
+            setTextColor(DshUi.TEXT)
+            textSize = 14f
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+        })
+        textCol.addView(TextView(this).apply {
+            text = state
+            setTextColor(DshUi.TEXT3)
+            textSize = 12f
+            setPadding(0, DshUi.dp(this@MainActivity, 2), 0, 0)
+        })
+        row.addView(textCol)
+        row.addView(DshUi.button(this, actionLabel, DshUi.BtnVariant.OUTLINE, DshUi.BtnSize.SM) { action() })
+        return row
+    }
+
+    /** ④ 权限行状态点口径：关键运行时权限全授权 = 绿。 */
+    private fun doctorPermissionGranted(): Boolean {
+        val ids = arrayOf(
+            "android.permission.POST_NOTIFICATIONS",
+            "android.permission.ACCESS_NOTIFICATION_POLICY",
+            "android.permission.WRITE_SETTINGS",
+            "android.permission.ACCESS_FINE_LOCATION",
+            "android.permission.READ_CONTACTS",
+        )
+        return ids.all { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
     }
 
     /**
@@ -205,45 +417,41 @@ class MainActivity : Activity() {
      */
     private fun showLanSettingsDialog() {
         val ips = LanAccess.enumerateLanIps()
-        val view = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(24, 16, 24, 16)
-        }
         val switch = Switch(this).apply {
             isChecked = LanAccess.isEnabled(this@MainActivity)
-            text = "局域网访问（同 Wi-Fi 的设备可访问本机界面）"
+            text = strKey("dsh_lan_switch_label")
         }
-        view.addView(switch)
-        view.addView(TextView(this).apply {
-            text = "风险披露：开启后同一 Wi-Fi 内的任何设备均可尝试访问；" +
-                "请仅在可信网络开启，并妥善保管下面的访问地址（带 token）。"
+        val riskText = TextView(this).apply {
+            text = strKey("dsh_lan_risk")
             textSize = 12f
-            setTextColor(0xFFB0B0B0.toInt())
-        })
+            setTextColor(DshUi.TEXT3)
+        }
         val spinner = Spinner(this)
         spinner.adapter = ArrayAdapter(
             this, android.R.layout.simple_spinner_dropdown_item,
-            if (ips.isEmpty()) listOf("未发现局域网地址") else ips,
+            if (ips.isEmpty()) listOf(strKey("dsh_lan_no_addr")) else ips,
         )
-        if (ips.isNotEmpty() && LanAccess.getHost(this) !in ips) {
-            // 已存 host 不在当前枚举里（Wi-Fi 换网）：保留原值一行备查。
-            view.addView(TextView(this).apply {
-                text = "已存地址 ${LanAccess.getHost(this@MainActivity)} 不在当前网络枚举内"
+        // 已存 host 不在当前枚举里（Wi-Fi 换网）：保留原值一行备查。
+        val savedHostNotice = if (ips.isNotEmpty() && LanAccess.getHost(this) !in ips) {
+            TextView(this).apply {
+                text = strKeyFmt("dsh_lan_saved_host_not_in_list", LanAccess.getHost(this@MainActivity))
                 textSize = 12f
-                setTextColor(0xFF808080.toInt())
-            })
+                setTextColor(DshUi.TEXT3)
+            }
+        } else null
+        val selectLabel = TextView(this).apply {
+            text = strKey("dsh_lan_select_addr")
+            textSize = 13f
+            setTextColor(DshUi.TEXT)
         }
-        view.addView(TextView(this).apply { text = "选择本机局域网地址"; textSize = 13f })
-        view.addView(spinner)
         val urlHint = TextView(this).apply {
             textSize = 12f
-            setTextColor(0xFF808080.toInt())
+            setTextColor(DshUi.TEXT3)
         }
-        view.addView(urlHint)
         fun refreshUrl() {
             val host = if (switch.isChecked && ips.isNotEmpty()) ips[spinner.selectedItemPosition] else ""
             val url = if (host.isNotBlank()) LanAccess.lanUrl(engineUrl, host) else null
-            urlHint.text = url ?: "（未开启或引擎未就绪；开启保存后重启引擎，URL 将在此显示）"
+            urlHint.text = url ?: strKey("dsh_lan_url_hint")
         }
         switch.setOnCheckedChangeListener { _, _ -> refreshUrl() }
         spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
@@ -251,32 +459,27 @@ class MainActivity : Activity() {
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
         refreshUrl()
-        AlertDialog.Builder(this)
-            .setTitle("局域网访问（D-11）")
-            .setView(view)
-            .setPositiveButton("保存并重启引擎") { _, _ ->
-                val host = if (switch.isChecked && ips.isNotEmpty()) ips[spinner.selectedItemPosition] else ""
-                LanAccess.setEnabled(this, switch.isChecked, host)
-                restartEngine()
-            }
-            .setNegativeButton("取消", null)
-            .show()
-    }
-
-    private fun doctorRow(title: String, state: String, actionLabel: String, action: () -> Unit): LinearLayout {
-        return LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(0, 12, 0, 12)
-            addView(TextView(this@MainActivity).apply {
-                text = "$title：$state"
-                textSize = 13f
-                setTextColor(0xFFE0E0E0.toInt())
-            })
-            addView(Button(this@MainActivity).apply {
-                text = actionLabel
-                setOnClickListener { action() }
-            })
-        }
+        // t71：局域网设置弹窗换 DSH 深色对话框（开关 + 风险 + Spinner + URL 提示）。
+        DshUi.darkDialog(
+            this,
+            strKey("dsh_lan_dialog_title"),
+            body = { content ->
+                content.addView(switch)
+                content.addView(riskText)
+                savedHostNotice?.let(content::addView)
+                content.addView(selectLabel)
+                content.addView(spinner)
+                content.addView(urlHint)
+            },
+            buttons = listOf(
+                DshUi.BtnVariant.PRIMARY to (strKey("dsh_lan_save_restart") to {
+                    val host = if (switch.isChecked && ips.isNotEmpty()) ips[spinner.selectedItemPosition] else ""
+                    LanAccess.setEnabled(this, switch.isChecked, host)
+                    restartEngine()
+                }),
+                DshUi.BtnVariant.OUTLINE to (strKey("dsh_lan_cancel") to {}),
+            ),
+        )
     }
 
     private fun doctorPermissionState(): String {
@@ -288,7 +491,7 @@ class MainActivity : Activity() {
             "android.permission.READ_CONTACTS",
         )
         val granted = ids.count { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
-        return "运行时权限 $granted/${ids.size} 已授予（缺项可用「打开权限页」补）"
+        return strKeyFmt("dsh_doctor_perm_state", granted, ids.size)
     }
 
     private fun openAppDetails() {
@@ -324,12 +527,11 @@ class MainActivity : Activity() {
             settings.setSupportMultipleWindows(true)
         }
         root.addView(status)
-        // m2a-keepalive 判据⑤：体检入口（4 类问题状态 + 可执行入口）
-        val doctorButton = Button(this).apply {
-            text = "自检（ReliabilityDoctor）"
-            setOnClickListener { showDoctor() }
-        }
-        root.addView(doctorButton)
+        // 壳 UI 2.0（t2）：主页顶部三按钮（引擎管理 / 自检 / 悬浮球开关）移除——
+        // 引擎管理与自检入口收进设置页（EXTRA_SHOW_ENGINE_PAGE / EXTRA_SHOW_DOCTOR，
+        // 既有深链契约不变），悬浮球开关进设置页「Shizuku·ADB」子页。
+        // m2a-keepalive 判据⑤：体检容器不在 onCreate 预建空占位（t80 根因：非空占位让
+        // showDoctor 的首次构建分支永远不成立）；从设置页跳自检时 showDoctor() 懒构建并挂载。
         // t77 根因（12-24 19:04 真机 dumpsys 实证）：无 LayoutParams 的 addView 让 LinearLayout
         // 默认 WRAP_CONTENT×WRAP_CONTENT，WebView 对 wrap_content 高度测得 0 →
         // `WebView{... 0,86-1440,86}`（h=0），SPA 实际在跑但一个像素不画 = 黑屏。
@@ -356,8 +558,37 @@ class MainActivity : Activity() {
             addView(popupLayer, FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         })
+        // t71：状态行避开状态栏（时间/电量），DSH 页底色。
+        DshUi.applySystemBarInsets(root, 8, 0)
+        root.setBackgroundColor(DshUi.BG)
+        // M4 品牌开屏（用户 m00386）：黑底填满整屏 + logo 等比缩放居中。
+        // 叠加在 popupLayer 之上；引擎 ready / 首帧 / 引擎死亡任一路径撤层（dismissSplash）。
+        splashOverlay = FrameLayout(this).apply {
+            setBackgroundColor(Color.BLACK)
+            addView(ImageView(this@MainActivity).apply {
+                // getIdentifier 而非 R：no-Gradle 管线不产 R 类，名字查 id 等价。
+                val resId = resources.getIdentifier("splash_logo", "drawable", packageName)
+                if (resId != 0) setImageResource(resId)
+                // 如实描述（t7 修正旧注释）：无 scaleType + wrap_content 并不保证 1:1——
+                // qa t5 真机实测 logo 以约 0.703 等比缩放后居中（受 drawable 密度桶与
+                // 可用区域影响），旧注释声称「原始像素 1:1 不缩放」与实测不符。
+                // 是否改为严格 1:1 不缩放留用户拍板，本任务只改注释、不改行为。
+                layoutParams = FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                ).apply { gravity = Gravity.CENTER }
+            })
+        }
+        splashShown = true
+        addContentView(splashOverlay, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         // m2a-keepalive：状态栏点按 = 引擎不在时一键重启
         status.setOnClickListener { if (engineUrl == null) restartEngine() }
+        // M4 FR-ENTRY（P0/P1/P2）：入口四件统一消费点——深链（通知点击/磁贴/快捷方式）
+        // 与分享目标（ACTION_SEND）都在这里落地；singleTask 下新 intent 走 onNewIntent。
+        handleEntryIntent(intent)
+        // M4 原生设置页（t13）：设置页 → 原生「引擎」管理页 / 自检页跨页 extra 同点消费。
+        consumePageExtras(intent)
         // t33：dev/local 构建口径开启 WebView CDP 调试（真机验证 plugin bundle 加载）。
         WebView.setWebContentsDebuggingEnabled(true)
         // t33：WebView 侧 CSP 放行 loopback 多源（壳层可控，dev/local 构建口径）。
@@ -366,13 +597,40 @@ class MainActivity : Activity() {
         // 引擎响应头 csp=null、SPA 静态 index 无 CSP meta——壳层在主文档响应注入
         // permissive CSP meta：script-src/connect-src 放行 loopback 多源。
         webView.webViewClient = object : WebViewClient() {
+            // t17（FR-SET-4）：WebView 内深链导航拦截——android-settings 插件区块的
+            // 「打开原生设置」按钮跳 dshdroid://settings。顶层导航先经本回调：命中
+            // dshdroid:// scheme 即路由到壳落点（设置页=原生 SettingsActivity），
+            // return true 阻止 WebView 自己去加载未知 scheme（否则白屏/报错页）。
+            override fun shouldOverrideUrlLoading(
+                view: WebView?,
+                request: WebResourceRequest,
+            ): Boolean {
+                val uri = request.url
+                if (uri == null || !DeepLink.isDshLink(uri)) return false
+                val target = DeepLink.parse(uri) ?: run {
+                    Log.w(TAG, "web deep link: unparseable ${uri}, ignored")
+                    return true
+                }
+                enterDeepLink(target)
+                return true
+            }
             override fun shouldInterceptRequest(
                 view: WebView?,
                 request: WebResourceRequest,
             ): WebResourceResponse? {
+                // FR-COMPAT-1（M4，t7 修复）：插件资产兼容层必须挂在主帧判断**之前**——
+                // 字体/图片/fetch 等子资源请求不是主帧请求，提前 return super 会让
+                // PluginAssetCompat.intercept 永远收不到子资源，裸根相对资产 URL
+                // （/<pkg>/assets/...、<pkg>/fonts/...）全部 404。兼容层自身按
+                // loopback 主机 + 资产形态 + 扩展名白名单 + 物理文件存在四重判定，
+                // 未命中返回 null 放行，对主帧流量无副作用。
+                PluginAssetCompat.intercept(request, filesDir)?.let { return it }
+                // t83：皮肤插件账号身份桥的请求期兼容重写（见 PluginAssetCompat.interceptBundle）。
+                PluginAssetCompat.interceptBundle(request, filesDir)?.let { return it }
+                // t81：CSP 注入只针对本机引擎主文档；外站（OAuth 授权页等）原样交给
+                // WebView，否则会把只放行 loopback 的 CSP 注入 platform.deepseek.com
+                // 把登录页脚本全拦死——故 CSP 分支仍只走主帧。
                 if (!request.isForMainFrame) return super.shouldInterceptRequest(view, request)
-                // t81：CSP 注入只针对本机引擎页面；外站（OAuth 授权页等）原样交给 WebView，
-                // 否则会把只放行 loopback 的 CSP 注入 platform.deepseek.com 把登录页脚本全拦死。
                 val reqHost = request.url.host ?: ""
                 if (reqHost != "127.0.0.1" && reqHost != "localhost" && reqHost != "::1" && reqHost != "[::1]") {
                     return super.shouldInterceptRequest(view, request)
@@ -446,7 +704,14 @@ class MainActivity : Activity() {
                 // 响应头（应只放 directive 值），双策略解析互相污染。拆开构造：
                 //   cspDirectives = 纯 directive 列表（header 与 meta 共用同一份合法值）
                 //   csp          = 包好的 meta 标签（只进 HTML body）
+                // t82：LAN 模式改经回环中继后本策略重新生效——WebUI 大量图标是 data: SVG，
+                // 默认回退 default-src 会把它们全部拦掉（console "Loading the image 'data:image/svg+xml…' blocked"），
+                // 显式放行 img-src/font-src 的 data:/blob: 内联资源（仅资源加载，不放宽脚本）。
+                // t83：账号头像由上游/皮肤插件以 https 远程图片加载（如 static.deepseek.com/user-avatar/…），
+                // 原 img-src 只放行 loopback，头像被 CSP 拦掉（AccountAvatar status=failed）。仅对图片放宽 https:。
                 val cspDirectives = "default-src 'self' http://127.0.0.1:* http://localhost:* 'unsafe-inline' 'unsafe-eval'; " +
+                    "img-src 'self' data: blob: https: http://127.0.0.1:* http://localhost:*; " +
+                    "font-src 'self' data: http://127.0.0.1:* http://localhost:*; " +
                     "script-src 'self' 'unsafe-inline' 'unsafe-eval' http://127.0.0.1:* http://localhost:*; " +
                     "connect-src 'self' http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:* wss://127.0.0.1:* wss://localhost:*"
                 val csp = "<meta http-equiv=\"Content-Security-Policy\" content=\"$cspDirectives\">";
@@ -470,6 +735,12 @@ class MainActivity : Activity() {
                     },
                     patched.byteInputStream(),
                 )
+            }
+
+            // M4 品牌开屏：首帧真正画出来后撤掉开屏层（引擎 ready 到首帧之间的空档
+            // 由黑底 logo 层兜住，撤层后 WebUI 接管整屏）。
+            override fun onPageFinished(view: WebView?, url: String?) {
+                dismissSplash()
             }
         }
         webView.webChromeClient = object : WebChromeClient() {
@@ -536,6 +807,8 @@ class MainActivity : Activity() {
         super.onResume()
         // FR-SHK（PRD 6.6）：回前台重估通道 + 续装 + ADB 重连。
         ShellAccess.refresh()
+        // FR-COMPAT-1（M4）：回前台重扫插件资产兼容清单——插件新装/更新后自动纳入纠正。
+        PluginAssetCompat.scan(filesDir)
         ShizukuInstaller.resumeAfterSettings()
         LocalAdb.onResume()
         // FR-SHK-2：Shizuku 13.6+/Android 11+ 可无线调试开机自启——未跑时提示一次。

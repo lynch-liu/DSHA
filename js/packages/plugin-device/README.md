@@ -7,9 +7,9 @@ The dsh side of the DSHA capability channel: it opens the socketpair end named b
 - `read` tools run directly; `write` / `sensitive` / `dangerous` return an `ask` decision from the `tools/pre-execute` waterfall. `dangerous` always asks, even under full access (`SECURITY.md`).
 - Without `DSH_BRIDGE_FD` the plugin logs once and registers nothing — a desktop-only profile never pays for the bridge.
 
-## dsh 0.3.0-rc.4 adaptation status
+## dsh 0.4.0-rc.1 adaptation status
 
-Ported from DSH-Android `js/packages/plugin-device` (dsh 0.2.2-rc.5). Verified against the 0.3 contracts in `dsh-src/packages/core/tools`:
+Ported from DSH-Android `js/packages/plugin-device` (dsh 0.2.2-rc.5). Originally verified against the 0.3 contracts; the rc.1 engine tree was re-checked on 2026-12-30 (`tools.register`/`get`, `tools/pre-execute`, `saveImage`, `resolveModelInfo` still present) and the manifest now declares `0.4.0-rc.1`. Table rows below describe the original port:
 
 | Upstream surface | 0.3 status | Port action |
 |---|---|---|

@@ -58,7 +58,7 @@ class PermissionActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        title = "手机权限"
+        title = strKey("dsh_perm_page_title")
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(48, 48, 48, 48)
@@ -92,12 +92,12 @@ class PermissionActivity : Activity() {
         }
         textCol.addView(TextView(this).apply {
             textSize = 16f
-            text = item.title
+            text = item.displayTitle(this@PermissionActivity)
         })
         textCol.addView(TextView(this).apply {
             textSize = 13f
             setTextColor(0xFF9E9E9E.toInt())
-            text = item.purpose
+            text = item.displayPurpose(this@PermissionActivity)
         })
         val dot = TextView(this).apply {
             textSize = 12f
@@ -112,6 +112,8 @@ class PermissionActivity : Activity() {
         val toggle: android.widget.Switch? = if (item.kind == PermissionKind.TOGGLE) {
             android.widget.Switch(this).apply {
                 textSize = 13f
+                // t22 a11y：开关无文字，TalkBack 播报它控制的权限项标题。
+                contentDescription = item.displayTitle(this@PermissionActivity)
                 setOnCheckedChangeListener { _, checked ->
                     BootAccess.setEnabled(this@PermissionActivity, checked)
                     Log.i(TAG, "toggle ${item.id} -> ${if (checked) "on" else "off"}")
@@ -224,6 +226,7 @@ class PermissionActivity : Activity() {
         v.dot.text = if (granted) "Done" else "Idle"
         v.dot.setTextColor(if (granted) 0xFF138A4A.toInt() else 0xFFB0B0B0.toInt())
         v.statusText.text = if (granted) "已授予" else "未授予"
+        v.statusText.text = if (granted) strKey("dsh_perm_status_granted") else strKey("dsh_perm_status_not_granted")
         // FR-PERM-7（D-11）：开关项不渲染按钮文案，直接同步 Switch 状态。
         v.toggle?.let {
             it.isEnabled = true
@@ -231,9 +234,9 @@ class PermissionActivity : Activity() {
             return
         }
         v.button?.text = when {
-            granted -> "已授权"
-            permanentlyDenied.contains(item.id) -> "打开系统设置"
-            else -> "去授权"
+            granted -> strKey("dsh_perm_btn_authorized")
+            permanentlyDenied.contains(item.id) -> strKey("dsh_perm_btn_open_settings")
+            else -> strKey("dsh_perm_btn_authorize")
         }
         v.button?.isEnabled = !granted
     }
@@ -291,7 +294,7 @@ class PermissionActivity : Activity() {
             return
         }
         hintView.visibility = android.view.View.VISIBLE
-        hintView.text = "部分权限属于受限设置，需要手动确认（打开系统设置：${permanentlyDenied.joinToString { it }}）"
+        hintView.text = strKeyFmt("dsh_perm_hint_restricted", permanentlyDenied.joinToString { it })
     }
 
     private fun Int.toRequestCode(item: PermissionItem): Int = REQUEST_RUNTIME + PermissionCatalog.all.indexOf(item)

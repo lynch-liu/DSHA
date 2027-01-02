@@ -1,0 +1,10 @@
+{
+  "nav": "Android 设备",
+  "statusTitle": "设备状态",
+  "appVersion": "应用版本",
+  "engineVersion": "引擎版本",
+  "buildMode": "构建模式",
+  "openNative": "打开原生设置",
+  "openNativeHint": "打开壳的原生设置页（权限、Shizuku、LAN 访问、开机自启）。",
+  "deepLink": "dshdroid://settings"
+}

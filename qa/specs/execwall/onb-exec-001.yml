@@ -1,0 +1,64 @@
+# ONB-EXEC-001 · 穿墙 exec（execwall 组 · M4.1/T-M41-4）
+# 口径来源：docs/M4.1-linker64-plan.md T-M41-4、docs/decisions/D-12-linker64-exec-bypass.md（决策 A 维持 targetSdk 36 + 壳层 exec 穿墙）、
+#   spike/execwall/REPORT.md T2（exec /system/bin/linker64 <私有目录动态二进制> 降级 exit=42，API35 模拟器 + API37 真机双验证全绿）、
+#   spike/execwall/testbin.c（return 42，exit=42 口径来源）。
+# R7：真机 pm clear 需队长向用户确认；模拟器 pm clear 为常规测试操作。
+# R12：真机优先，device 列 real 在前，模拟器结果不得顶替真机判定。
+# R3：截图仅作证据，判定全部走结构化 expect 键。
+# FR 登记：本用例引 FR-EXEC-1（壳层 execViaLinker64 穿墙 exec），矩阵登记由队长完成（R9）。
+id: ONB-EXEC-001
+title: 穿墙 exec：壳层 execViaLinker64 运行私有目录动态二进制，exit code 透传（spike 定案 exit=42 口径）
+layer: L5
+surface: device
+fr:
+  - FR-EXEC-1
+device:
+  - real
+  - emulator
+status: draft
+owner: spec-writer
+timeout: 420
+tags:
+  - execwall
+  - linker64
+  - m4.1
+steps:
+  - id: s1
+    type: action
+    name: pm clear 冷启应用（R7 门控）
+    params:
+      package: com.dsh.shell
+      action: pm_clear_then_launch
+      timeout_ms: 300000
+  - id: s2
+    type: action
+    name: 等待引擎 listening（R1 冷启 85-200s 口径）
+    params:
+      action: wait_for
+      wait_for: engine_listening
+      timeout_ms: 300000
+  - id: s3
+    type: action
+    name: 壳层 execViaLinker64 穿墙运行私有目录动态二进制（决策 A 口径；驱动先 adb push 动态二进制到应用私有目录，再经 /system/bin/linker64 降级 exec，args 透传）
+    params:
+      action: exec_via_linker64
+      binary_path: files/testbin
+      args:
+        - --execwall-probe
+      timeout_ms: 60000
+  - id: s4
+    type: assert
+    name: exit code 正确（spike 定案 exit=42 口径）
+    expect:
+      exit_code: 42
+      args_passthrough: true
+  - id: s5
+    type: assert
+    name: logcat 无 EACCES / Permission denied（穿墙成功证据；驱动按 grep 无匹配语义实现）
+    expect:
+      logcat_no_eacces: true
+      logcat_no_permission_denied: true
+  - id: s6
+    type: shot
+    name: 设备前台截图（证据，非判定）
+    path: qa/shots/onb-exec-001.png

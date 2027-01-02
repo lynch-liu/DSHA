@@ -35,7 +35,10 @@ const DIST_PREFIX_IN_ENGINE = `${ANCHOR_REL}/dist/`
 const SIG_LOCAL = 0x04034b50
 const SIG_CENTRAL = 0x02014b50
 const SIG_EOCD = 0x06054b50
+const SIG_ZIP64_EOCD = 0x06064b50
+const SIG_ZIP64_LOCATOR = 0x07064b50
 const VERSION_NEEDED = 20
+const VERSION_NEEDED_ZIP64 = 45
 const VERSION_MADE_BY = (3 << 8) | 20 // UNIX, 2.0
 const FLAGS_UTF8 = 0x0800
 const FIXED_DOS_TIME = 0x0000
@@ -43,6 +46,7 @@ const FIXED_DOS_DATE = 0x0021 // 1980-01-01
 const EXTERNAL_ATTRS_REGULAR_0644 = (0o100644 << 16) >>> 0
 const U16_MAX = 0xffff
 const U32_MAX = 0xffffffff
+const EMPTY_BUF = Buffer.alloc(0)
 
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256)
@@ -112,16 +116,16 @@ const HELP = `用法（T102-PREP 打包草案；入口 engine/build-engine.sh）
 
 function packZip(entries) {
   if (entries.length === 0) throw err('拒绝打包空载荷')
-  if (entries.length > U16_MAX) throw err(`条目数 ${entries.length} 超过 65535：草案未实现 ZIP64`)
   const locals = []
   const centrals = []
   const perEntry = []
   let offset = 0
+  const zip64Count = entries.length > U16_MAX
+  let zip64Active = zip64Count
   for (const entry of entries) {
     const nameBuf = Buffer.from(entry.path, 'utf8')
     if (nameBuf.length === 0 || nameBuf.length > U16_MAX) throw err(`路径名长度非法：${entry.path}`)
     if (entry.data.length > U32_MAX) throw err(`文件超过 4 GiB（草案未实现 ZIP64）：${entry.path}`)
-    if (offset > U32_MAX) throw err('归档偏移超过 4 GiB：草案未实现 ZIP64')
     const deflated = deflateRawSync(entry.data, {
       level: 9, memLevel: 8, windowBits: 15, strategy: zlibConstants.Z_DEFAULT_STRATEGY,
     })
@@ -132,39 +136,60 @@ function packZip(entries) {
     const csize = body.length
     const usize = entry.data.length
 
+    // ZIP64：单值超 32 位时写 extra 并置 0xFFFFFFFF 占位；条目数超 65535 时整卷启用 ZIP64 EOCD
+    const sizeZip64 = usize > U32_MAX || csize > U32_MAX
+    const offsetZip64 = offset > U32_MAX
+    const versionNeeded = zip64Active || sizeZip64 || offsetZip64 ? VERSION_NEEDED_ZIP64 : VERSION_NEEDED
+
+    let localExtra = null
+    if (sizeZip64) {
+      localExtra = Buffer.alloc(20)
+      localExtra.writeUInt16LE(0x0001, 0)
+      localExtra.writeUInt16LE(16, 2)
+      localExtra.writeBigUInt64LE(BigInt(usize), 4)
+      localExtra.writeBigUInt64LE(BigInt(csize), 12)
+    }
     const local = Buffer.alloc(30)
     local.writeUInt32LE(SIG_LOCAL, 0)
-    local.writeUInt16LE(VERSION_NEEDED, 4)
+    local.writeUInt16LE(versionNeeded, 4)
     local.writeUInt16LE(FLAGS_UTF8, 6)
     local.writeUInt16LE(method, 8)
     local.writeUInt16LE(FIXED_DOS_TIME, 10)
     local.writeUInt16LE(FIXED_DOS_DATE, 12)
     local.writeUInt32LE(crc, 14)
-    local.writeUInt32LE(csize, 18)
-    local.writeUInt32LE(usize, 22)
+    local.writeUInt32LE(sizeZip64 ? 0xFFFFFFFF : csize, 18)
+    local.writeUInt32LE(sizeZip64 ? 0xFFFFFFFF : usize, 22)
     local.writeUInt16LE(nameBuf.length, 26)
-    local.writeUInt16LE(0, 28)
-    const record = Buffer.concat([local, nameBuf, body])
+    local.writeUInt16LE(localExtra ? localExtra.length : 0, 28)
+    const record = Buffer.concat([local, nameBuf, localExtra || EMPTY_BUF, body])
     if (record.length >= U32_MAX) throw err(`单条记录超过 4 GiB：${entry.path}`)
 
-    const central = Buffer.alloc(46)
+    const cExtraLen = (sizeZip64 || offsetZip64) ? 32 : 0
+    const central = Buffer.alloc(46 + cExtraLen)
     central.writeUInt32LE(SIG_CENTRAL, 0)
     central.writeUInt16LE(VERSION_MADE_BY, 4)
-    central.writeUInt16LE(VERSION_NEEDED, 6)
+    central.writeUInt16LE(versionNeeded, 6)
     central.writeUInt16LE(FLAGS_UTF8, 8)
     central.writeUInt16LE(method, 10)
     central.writeUInt16LE(FIXED_DOS_TIME, 12)
     central.writeUInt16LE(FIXED_DOS_DATE, 14)
     central.writeUInt32LE(crc, 16)
-    central.writeUInt32LE(csize, 20)
-    central.writeUInt32LE(usize, 24)
+    central.writeUInt32LE(sizeZip64 ? 0xFFFFFFFF : csize, 20)
+    central.writeUInt32LE(sizeZip64 ? 0xFFFFFFFF : usize, 24)
     central.writeUInt16LE(nameBuf.length, 28)
-    central.writeUInt16LE(0, 30) // extra
+    central.writeUInt16LE(cExtraLen, 30) // extra
     central.writeUInt16LE(0, 32) // comment
     central.writeUInt16LE(0, 34) // disk start
     central.writeUInt16LE(0, 36) // internal attrs
     central.writeUInt32LE(EXTERNAL_ATTRS_REGULAR_0644, 38)
-    central.writeUInt32LE(offset, 42)
+    central.writeUInt32LE(offsetZip64 ? 0xFFFFFFFF : offset, 42)
+    if (cExtraLen) {
+      central.writeUInt16LE(0x0001, 46)
+      central.writeUInt16LE(24, 48)
+      central.writeBigUInt64LE(BigInt(usize), 50)
+      central.writeBigUInt64LE(BigInt(csize), 58)
+      central.writeBigUInt64LE(BigInt(offset), 66)
+    }
     const centralRecord = Buffer.concat([central, nameBuf])
 
     locals.push(record)
@@ -173,30 +198,72 @@ function packZip(entries) {
       path: entry.path, rawBytes: usize, compressedBytes: csize, method, crc,
       recordBytes: record.length, localOffset: offset,
     })
+    if (sizeZip64 || offsetZip64) zip64Active = true
     offset += record.length
   }
   const cdOffset = offset
-  if (cdOffset > U32_MAX) throw err('中央目录偏移超过 4 GiB：草案未实现 ZIP64')
   const cdSize = centrals.reduce((n, b) => n + b.length, 0)
-  if (cdOffset + cdSize + 22 > U32_MAX) throw err('归档超过 4 GiB：草案未实现 ZIP64')
+  const zip64EOCD = zip64Active || cdOffset > U32_MAX || cdSize > U32_MAX
 
   const eocd = Buffer.alloc(22)
   eocd.writeUInt32LE(SIG_EOCD, 0)
   eocd.writeUInt16LE(0, 4) // this disk
   eocd.writeUInt16LE(0, 6) // disk with central directory
-  eocd.writeUInt16LE(entries.length, 8)
-  eocd.writeUInt16LE(entries.length, 10)
-  eocd.writeUInt32LE(cdSize, 12)
-  eocd.writeUInt32LE(cdOffset, 16)
+  eocd.writeUInt16LE(zip64Count ? 0xFFFF : entries.length, 8)
+  eocd.writeUInt16LE(zip64Count ? 0xFFFF : entries.length, 10)
+  eocd.writeUInt32LE(cdSize > U32_MAX ? 0xFFFFFFFF : cdSize, 12)
+  eocd.writeUInt32LE(cdOffset > U32_MAX ? 0xFFFFFFFF : cdOffset, 16)
   eocd.writeUInt16LE(0, 20)
 
+  let zip64Tail = EMPTY_BUF
+  if (zip64EOCD) {
+    const record = Buffer.alloc(56)
+    record.writeUInt32LE(SIG_ZIP64_EOCD, 0)
+    record.writeBigUInt64LE(BigInt(44), 4) // size of ZIP64 EOCD record
+    record.writeUInt16LE(VERSION_MADE_BY, 12)
+    record.writeUInt16LE(VERSION_NEEDED_ZIP64, 14)
+    record.writeUInt32LE(0, 16) // this disk
+    record.writeUInt32LE(0, 18) // disk with central directory
+    record.writeBigUInt64LE(BigInt(entries.length), 24) // entries this disk
+    record.writeBigUInt64LE(BigInt(entries.length), 32) // entries total
+    record.writeBigUInt64LE(BigInt(cdSize), 40) // central directory size
+    record.writeBigUInt64LE(BigInt(cdOffset), 48) // central directory offset
+    const locator = Buffer.alloc(20)
+    locator.writeUInt32LE(SIG_ZIP64_LOCATOR, 0)
+    locator.writeUInt32LE(0, 4) // disk with ZIP64 EOCD
+    locator.writeBigUInt64LE(BigInt(cdOffset + cdSize), 8) // ZIP64 EOCD record offset
+    locator.writeUInt32LE(1, 16) // total disks
+    zip64Tail = Buffer.concat([record, locator])
+  }
+
   return {
-    buffer: Buffer.concat([...locals, ...centrals, eocd]),
+    buffer: Buffer.concat([...locals, ...centrals, zip64Tail, eocd]),
     perEntry,
     localBytes: cdOffset,
     centralBytes: cdSize,
-    eocdBytes: 22,
+    eocdBytes: 22 + zip64Tail.length,
+    zip64: zip64EOCD,
   }
+}
+
+/** 解析 extra 里的 ZIP64 扩展字段（0x0001）；返回 {usize, csize, offset} 覆盖值（仅含出现过的字段）。 */
+function parseZip64Extra(buf, extraStart, extraLen, hasOffset) {
+  const out = {}
+  let p = extraStart
+  const end = extraStart + extraLen
+  while (p + 4 <= end) {
+    const id = buf.readUInt16LE(p)
+    const size = buf.readUInt16LE(p + 2)
+    if (id === 0x0001) {
+      let q = p + 4
+      if (q + 8 <= end) { out.usize = Number(buf.readBigUInt64LE(q)); q += 8 }
+      if (q + 8 <= end) { out.csize = Number(buf.readBigUInt64LE(q)); q += 8 }
+      if (hasOffset && q + 8 <= end) { out.offset = Number(buf.readBigUInt64LE(q)); q += 8 }
+      break
+    }
+    p += 4 + size
+  }
+  return out
 }
 
 function verifyZipBuffer(buf, entries) {
@@ -210,20 +277,39 @@ function verifyZipBuffer(buf, entries) {
   }
   if (eocdAt < 0) throw err('zip 自检：找不到 EOCD')
   if (buf.readUInt16LE(eocdAt + 4) !== 0 || buf.readUInt16LE(eocdAt + 6) !== 0) throw err('zip 自检：不支持分卷')
-  const count = buf.readUInt16LE(eocdAt + 10)
-  if (buf.readUInt16LE(eocdAt + 8) !== count) throw err('zip 自检：条目计数不一致')
-  const cdSize = buf.readUInt32LE(eocdAt + 12)
-  const cdOffset = buf.readUInt32LE(eocdAt + 16)
+  let count = buf.readUInt16LE(eocdAt + 10)
+  const cdSize0 = buf.readUInt32LE(eocdAt + 12)
+  const cdOffset0 = buf.readUInt32LE(eocdAt + 16)
   if (buf.readUInt16LE(eocdAt + 20) !== 0) throw err('zip 自检：不应有归档注释')
-  if (cdOffset + cdSize !== eocdAt) throw err('zip 自检：中央目录边界不符')
+  let zip64 = false
+  let recAt = -1
+  let cdSize = cdSize0
+  let cdOffset = cdOffset0
+  if (count === 0xFFFF || cdSize0 === 0xFFFFFFFF || cdOffset0 === 0xFFFFFFFF) {
+    zip64 = true
+    if (eocdAt < 20 + 56 + 20) throw err('zip 自检：ZIP64 尾部过短')
+    const locAt = eocdAt - 20
+    if (buf.readUInt32LE(locAt) !== SIG_ZIP64_LOCATOR) throw err('zip 自检：找不到 ZIP64 EOCD locator')
+    if (buf.readUInt32LE(locAt + 4) !== 0 || buf.readUInt32LE(locAt + 16) !== 1) throw err('zip 自检：ZIP64 locator 分卷字段非法')
+    recAt = Number(buf.readBigUInt64LE(locAt + 8))
+    if (recAt < 0 || recAt + 56 > locAt) throw err('zip 自检：ZIP64 EOCD record 位置非法')
+    if (buf.readUInt32LE(recAt) !== SIG_ZIP64_EOCD) throw err('zip 自检：ZIP64 EOCD record 签名不符')
+    count = Number(buf.readBigUInt64LE(recAt + 32))
+    cdSize = Number(buf.readBigUInt64LE(recAt + 40))
+    cdOffset = Number(buf.readBigUInt64LE(recAt + 48))
+  } else {
+    if (buf.readUInt16LE(eocdAt + 8) !== count) throw err('zip 自检：条目计数不一致')
+  }
+  if (cdOffset + cdSize !== (zip64 ? recAt : eocdAt)) throw err('zip 自检：中央目录边界不符')
   if (count !== entries.length) throw err(`zip 自检：条目数 ${count} ≠ 期望 ${entries.length}`)
 
+  const cdEnd = zip64 ? recAt : eocdAt
   let pos = cdOffset
   let localCursor = 0
   let prevName = null
   let rawTotal = 0
   for (let i = 0; i < count; i++) {
-    if (pos + 46 > eocdAt || buf.readUInt32LE(pos) !== SIG_CENTRAL) throw err(`zip 自检：第 ${i} 条中央目录缺失`)
+    if (pos + 46 > cdEnd || buf.readUInt32LE(pos) !== SIG_CENTRAL) throw err(`zip 自检：第 ${i} 条中央目录缺失`)
     const madeBy = buf.readUInt16LE(pos + 4)
     const needed = buf.readUInt16LE(pos + 6)
     const flags = buf.readUInt16LE(pos + 8)
@@ -231,47 +317,54 @@ function verifyZipBuffer(buf, entries) {
     const mtime = buf.readUInt16LE(pos + 12)
     const mdate = buf.readUInt16LE(pos + 14)
     const crc = buf.readUInt32LE(pos + 16)
-    const csize = buf.readUInt32LE(pos + 20)
-    const usize = buf.readUInt32LE(pos + 24)
+    let csize = buf.readUInt32LE(pos + 20)
+    let usize = buf.readUInt32LE(pos + 24)
     const nameLen = buf.readUInt16LE(pos + 28)
     const extraLen = buf.readUInt16LE(pos + 30)
     const commentLen = buf.readUInt16LE(pos + 32)
     const diskStart = buf.readUInt16LE(pos + 34)
     const internal = buf.readUInt16LE(pos + 36)
     const external = buf.readUInt32LE(pos + 38)
-    const localOffset = buf.readUInt32LE(pos + 42)
+    let localOffset = buf.readUInt32LE(pos + 42)
     const name = buf.subarray(pos + 46, pos + 46 + nameLen).toString('utf8')
+    const z64c = parseZip64Extra(buf, pos + 46 + nameLen, extraLen, true)
+    if (z64c.usize !== undefined) usize = z64c.usize
+    if (z64c.csize !== undefined) csize = z64c.csize
+    if (z64c.offset !== undefined) localOffset = z64c.offset
     pos += 46 + nameLen + extraLen + commentLen
-    if (madeBy !== VERSION_MADE_BY || needed !== VERSION_NEEDED) throw err(`zip 自检：${name} 版本字段不符`)
+    if (madeBy !== VERSION_MADE_BY || (needed !== VERSION_NEEDED && needed !== VERSION_NEEDED_ZIP64)) throw err(`zip 自检：${name} 版本字段不符`)
     if (flags !== FLAGS_UTF8 || mtime !== FIXED_DOS_TIME || mdate !== FIXED_DOS_DATE) {
       throw err(`zip 自检：${name} flags/时间戳不是固定值`)
     }
     if (method !== 0 && method !== 8) throw err(`zip 自检：${name} 压缩方法 ${method} 非法`)
-    if (extraLen !== 0 || commentLen !== 0 || diskStart !== 0 || internal !== 0) throw err(`zip 自检：${name} 含未固定字段`)
+    if ((extraLen !== 0 && extraLen !== 32) || commentLen !== 0 || diskStart !== 0 || internal !== 0) throw err(`zip 自检：${name} 含未固定字段`)
     if (external !== EXTERNAL_ATTRS_REGULAR_0644) throw err(`zip 自检：${name} 外部属性不是固定 0100644`)
     if (prevName !== null && utf8Compare(prevName, name) >= 0) throw err(`zip 自检：条目顺序不是 UTF-8 严格升序（${prevName} → ${name}）`)
     if (localOffset !== localCursor) throw err(`zip 自检：${name} local header 偏移不连续`)
     prevName = name
 
-    if (localOffset + 30 > cdOffset || buf.readUInt32LE(localOffset) !== SIG_LOCAL) throw err(`zip 自检：${name} local header 缺失`)
+    if (localOffset + 30 > cdEnd || buf.readUInt32LE(localOffset) !== SIG_LOCAL) throw err(`zip 自检：${name} local header 缺失`)
     const lNeeded = buf.readUInt16LE(localOffset + 4)
     const lFlags = buf.readUInt16LE(localOffset + 6)
     const lMethod = buf.readUInt16LE(localOffset + 8)
     const lTime = buf.readUInt16LE(localOffset + 10)
     const lDate = buf.readUInt16LE(localOffset + 12)
     const lCrc = buf.readUInt32LE(localOffset + 14)
-    const lCsize = buf.readUInt32LE(localOffset + 18)
-    const lUsize = buf.readUInt32LE(localOffset + 22)
     const lNameLen = buf.readUInt16LE(localOffset + 26)
     const lExtraLen = buf.readUInt16LE(localOffset + 28)
     const lName = buf.subarray(localOffset + 30, localOffset + 30 + lNameLen).toString('utf8')
+    const z64l = parseZip64Extra(buf, localOffset + 30 + lNameLen, lExtraLen, false)
+    let lCsize = buf.readUInt32LE(localOffset + 18)
+    let lUsize = buf.readUInt32LE(localOffset + 22)
+    if (z64l.usize !== undefined) lUsize = z64l.usize
+    if (z64l.csize !== undefined) lCsize = z64l.csize
     if (lNeeded !== needed || lFlags !== flags || lMethod !== method || lTime !== mtime || lDate !== mdate
-      || lCrc !== crc || lCsize !== csize || lUsize !== usize || lNameLen !== nameLen || lExtraLen !== 0
+      || lCrc !== crc || lCsize !== csize || lUsize !== usize || lNameLen !== nameLen || (lExtraLen !== 0 && lExtraLen !== 20)
       || lName !== name) {
       throw err(`zip 自检：${name} local header 与中央目录不一致`)
     }
-    const dataStart = localOffset + 30 + lNameLen
-    if (dataStart + csize > cdOffset) throw err(`zip 自检：${name} 数据越界`)
+    const dataStart = localOffset + 30 + lNameLen + lExtraLen
+    if (dataStart + csize > cdEnd) throw err(`zip 自检：${name} 数据越界`)
     const body = buf.subarray(dataStart, dataStart + csize)
     let raw
     try {
@@ -291,9 +384,9 @@ function verifyZipBuffer(buf, entries) {
     rawTotal += usize
     localCursor = dataStart + csize
   }
-  if (pos !== eocdAt) throw err('zip 自检：中央目录长度与记录不符')
+  if (pos !== cdEnd) throw err('zip 自检：中央目录长度与记录不符')
   if (localCursor !== cdOffset) throw err('zip 自检：local records 与中央目录之间存在缝隙')
-  return { rawTotal, localBytes: cdOffset, centralBytes: cdSize, entries: count }
+  return { rawTotal, localBytes: cdOffset, centralBytes: cdSize, entries: count, zip64 }
 }
 
 // ---- 输入校验 --------------------------------------------------------------------------------
@@ -645,7 +738,7 @@ function renderSizeMarkdown(r, manifest) {
   L.push('| --- | ---: | --- |')
   L.push(`| local records | ${fmtInt(r.layout.localRecordsBytes)} | 每条 = 30 B local header + 路径名 + 压缩数据 |`)
   L.push(`| central directory | ${fmtInt(r.layout.centralDirectoryBytes)} | 每条 = 46 B 固定头 + 路径名 |`)
-  L.push(`| EOCD | ${fmtInt(r.layout.eocdBytes)} | 固定 22 B |`)
+  L.push(`| EOCD + ZIP64 尾部 | ${fmtInt(r.layout.eocdBytes)} | EOCD 22 B；ZIP64 时另加 record 56 B + locator 20 B |`)
   L.push(`| 合计 engine.zip | ${fmtInt(r.artifact.bytes)} | deflate ${r.layout.deflateEntries} 条 / store ${r.layout.storeEntries} 条 |`)
   L.push('')
   L.push('## 切片')
@@ -900,12 +993,12 @@ function main() {
         sha256: zipSha256,
         entries: entries.length,
         compression: 'deflate-9 (zlib level 9, memLevel 8, windowBits 15); store when deflate is not smaller',
-        zip64: false,
+        zip64: zip.zip64,
         order: 'zipPath UTF-8 bytewise ascending',
         mtime: '1980-01-01T00:00:00Z (DOS date 0x0021, time 0x0000)',
         fileMode: '0100644 (external attrs 0x81A40000)',
         generalPurposeFlags: '0x0800 (UTF-8)',
-        extraFields: 'none',
+        extraFields: zip.zip64 ? 'ZIP64 (0x0001)：条目数 > 65535 时 EOCD 计数走 ZIP64 EOCD record；单值溢出 32 位时走 extra' : 'none',
       },
       reports: {
         checksums: 'engine.sha256',

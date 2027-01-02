@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- t71：Material Symbols outline（restart）——引擎重启。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24"
+    android:tint="#FFADB2B8">
+    <path android:fillColor="#FFADB2B8" android:pathData="M17.65,6.35C16.2,4.9 14.21,4 12,4C7.58,4 4,7.58 4,12C4,16.42 7.58,20 12,20C14.21,20 16.2,19.1 17.65,17.65L15.44,15.44C14.41,16.47 13.05,16.97 11.74,17C9.34,17 7.35,15.01 7.35,12.63C7.35,10.25 9.34,8.26 11.74,8.26C14.14,8.26 16.13,10.25 16.13,12.65C16.13,13.15 16.08,13.64 15.97,14.11L17.65,15.79V6.35Z" />
+</vector>

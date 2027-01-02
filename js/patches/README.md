@@ -87,3 +87,13 @@ PASS  candidate=0.3.0-rc.4 applies=16 drift=0 broken=[] known=[] retired=7 指�
 - 台账不是只比文件名：逐个 `patch --dry-run` 后真实串行应用，16 个全部 `applies`、0 failed hunk、0 offset/fuzz、0 missing package、staging 无错误。
 - 应用后的 staging 中，11 个被修改的构建产物逐文件 `git hash-object --no-filters` 对照移植提交的 blob 全等，且 11 个 `node --check` 通过；即 16 个生成的补丁不仅能过上下文匹配，还精确重建重锚后的产物（含 CRLF 字节）。
 - 边界：这里验证的是 rc4 vendored 构建产物的应用/产物一致性；未构建 Android libnode/APK，未在真机执行 fsync、云端代理或插件归属的端到端行为矩阵，也未改 `expectedFailures`/`guides-seen.json` 来放水。
+
+## 0.4.0-rc.1 新增 · 26-android-session-link-publish.patch（2026-12-30，T83）
+
+以上 rc4 清单为历史记录；rc.1 的启用集以 js/ledger/dsh-ledger.config.json 为准。26 是 DSHA 自有补丁（非上游 hunk）：
+
+- **问题**：Android 应用私有目录的 SELinux 策略拒绝 link(2)（EACCES）。rc.1 会话持久化在 jsonl 的 publishCurrentExclusive / materializePosix 与 sqlite 的归档/路由标记发布仍用硬链接做独占发布，任一轮请求在写入首条会话日志时就以 EACCES: permission denied, link ... -> ...session.v4.jsonl.zstd 失败；后续的 illion-context 因没有任何成功请求而显示“看不到上下文”。这是 0.3 时代同类修复未进入 rc.1 补丁集导致的回归。
+- **改法**：三个文件（dsh-session-persistence-jsonl/lib/index.js、.../lib/worker.cjs、dsh-session-persistence-sqlite/lib/index.js）各自内嵌 linkOrAndroidPublish。先照旧 link()，仅当错误码是 EACCES/EPERM/ENOSYS/ENOTSUP/EOPNOTSUPP 时回退：open(target, "wx", 0o600) 以 O_EXCL 占位（目标已存在仍得 EEXIST，不覆盖已有会话），关闭句柄后 
+ename(source, target) 用已写完的临时文件原子替换占位；rename 失败清理占位后原样抛出。其他 errno、Windows/POSIX 正常路径与返回语义全部保持。
+- **验证**：补丁以 patch.exe -p1 --forward 在 0.4.0-rc.1 原样产物上应用成功（3 文件全匹配）；3 个文件 
+ode --check 通过；离线语义测试 15/15（EACCES 回退发布、已存在目标 EEXIST 不覆盖、非白名单 errno 原样抛出、link 成功路径不变、rename 失败清理占位）。真机见 T83 流水。

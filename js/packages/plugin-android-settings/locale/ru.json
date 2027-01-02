@@ -1,0 +1,10 @@
+{
+  "nav": "Устройство Android",
+  "statusTitle": "Состояние устройства",
+  "appVersion": "Версия приложения",
+  "engineVersion": "Версия движка",
+  "buildMode": "Режим сборки",
+  "openNative": "Открыть системные настройки",
+  "openNativeHint": "Открывает страницу системных настроек оболочки (разрешения, Shizuku, доступ по LAN, автозапуск).",
+  "deepLink": "dshdroid://settings"
+}

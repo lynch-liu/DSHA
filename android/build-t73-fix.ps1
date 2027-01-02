@@ -59,6 +59,14 @@ foreach ($abi in $abis) {
     $src = Join-Path $root 'jni\dshshell.c'
     & $Clang --target=$triple -shared -fPIC -O2 -g0 -I $inc -o (Join-Path $outDir 'libdshshell.so') $src -ldl -llog
     if (-not (Test-Path (Join-Path $outDir 'libdshshell.so'))) { throw "clang failed for $abi (no .so)" }
+    # t43: flock addon（node-addon-system）随壳分发，链接 libnode 拿 napi_* 符号。
+    $FlockSrc = 'C:\LOCAL\DSHA\repo\out\in\engine-tree\node_modules\@deepseek-ai\node-addon-system\src\flock.c'
+    $NodeInc = if ($abi -eq 'x86_64') { 'C:\LOCAL\DSHA\repo\engine\prebuilts\x86_64\include\node' } else { 'C:\LOCAL\DSHA\repo\engine\prebuilts\arm64-v8a\include\node' }
+    $FlockArgs = @( '--target=' + $triple, '-shared', '-fPIC', '-O2', '-g0', "-I$NodeInc",
+        '-o', (Join-Path $outDir 'libdsh_flock.so'), $FlockSrc,
+        '-L', (Join-Path 'C:\LOCAL\DSHA\repo\engine\prebuilts' $abi), '-Wl,-rpath,$ORIGIN', '-lnode' )
+    & $Clang @FlockArgs
+    if (-not (Test-Path (Join-Path $outDir 'libdsh_flock.so'))) { throw "clang failed for flock ($abi) (no .so)" }
     Write-Host "native ok: $abi"
 }
 

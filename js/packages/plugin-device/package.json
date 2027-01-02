@@ -1,7 +1,7 @@
 {
   "name": "@dsh-android/plugin-device",
   "version": "0.1.0",
-  "description": "DSHA capability bridge client: registers the app's device capabilities (DSH_BRIDGE_FD) as dsh tools with risk-based approval. Ported from DSH-Android js/packages/plugin-device to dsh 0.3.0-rc.4.",
+  "description": "DSHA capability bridge client: registers the app's device capabilities (DSH_BRIDGE_FD) as dsh tools with risk-based approval. Ported from DSH-Android js/packages/plugin-device to dsh 0.4.0-rc.1.",
   "type": "module",
   "private": true,
   "license": "MIT",
@@ -14,6 +14,6 @@
   },
   "files": ["index.js", "bridge.js", "capability-manifest.json", "package.json", "README.md"],
   "engines": {
-    "dsh": "0.3.0-rc.4"
+    "dsh": "0.4.0-rc.1"
   }
 }

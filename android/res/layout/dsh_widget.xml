@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M4 FR-ENTRY（P1）：主屏磁贴布局。整块可点（id=dsh_widget_open），状态文案 id=dsh_widget_status。 -->
+<Linear xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dsh_widget_open"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:background="#FF138A4A"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/dsh_widget_status"
+        android:text="@string/dsh_widget_default_status"
+        android:textColor="#FFFFFFFF"
+        android:textSize="12sp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:text="@string/dsh_widget_tap_to_open"
+        android:textColor="#FFDDDDDD"
+        android:textSize="11sp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</Linear>

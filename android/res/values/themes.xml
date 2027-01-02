@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M4 品牌主题（用户 m00386）：开屏画面不缩放图片、背景黑色填满整个屏幕。
+     windowBackground 黑：首帧前无白闪；
+     系统开屏（API 31+）：纯黑背景 + 透明图标（splash_transparent）——系统不会对
+     logo 做缩放铺满；「不缩放」由 MainActivity 的原生叠加层保证（drawable-nodpi
+     按位图固有像素 1:1 绘制）。 -->
+<resources>
+    <color name="dsha_black">#FF000000</color>
+
+    <style name="Theme.DSHA" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/dsha_black</item>
+        <item name="android:windowSplashScreenBackground">@color/dsha_black</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_transparent</item>
+    </style>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M4 FR-ENTRY（P2）：静态桌面快捷方式（Manifest meta-data android.app.shortcuts）。
+     三条全部走 dshdroid:// 深链口径，与动态快捷方式同源。 -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="open"
+        android:shortcutShortLabel="@string/dsh_shortcut_open"
+        android:shortcutLongLabel="@string/dsh_shortcut_open_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.dsh.shell"
+            android:targetClass="com.dsh.shell.MainActivity"
+            android:data="dshdroid://open" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="new-session"
+        android:shortcutShortLabel="@string/dsh_shortcut_new_session"
+        android:shortcutLongLabel="@string/dsh_shortcut_new_session_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.dsh.shell"
+            android:targetClass="com.dsh.shell.MainActivity"
+            android:data="dshdroid://session/new" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="settings"
+        android:shortcutShortLabel="@string/dsh_shortcut_settings"
+        android:shortcutLongLabel="@string/dsh_shortcut_settings_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.dsh.shell"
+            android:targetClass="com.dsh.shell.MainActivity"
+            android:data="dshdroid://settings" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+</shortcuts>

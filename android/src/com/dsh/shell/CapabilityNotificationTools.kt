@@ -164,6 +164,14 @@ class DshNotificationListener : NotificationListenerService() {
         Log.i("CapabilityNotificationTools", "notification listener connected")
     }
 
+    override fun onNotificationPosted(sbn: StatusBarNotification) {
+        super.onNotificationPosted(sbn)
+        // M4 FR-AUTO：通知触发类规则的事件源（通知触发由 TriggerHub 路由）。
+        val title = sbn.notification?.extras?.getCharSequence(android.app.Notification.EXTRA_TITLE)?.toString().orEmpty()
+        val text = sbn.notification?.extras?.getCharSequence(android.app.Notification.EXTRA_TEXT)?.toString().orEmpty()
+        com.dsh.shell.trigger.TriggerHub.notificationPosted(sbn.packageName, title, text)
+    }
+
     override fun onListenerDisconnected() {
         CapabilityNotificationTools.unbind()
         super.onListenerDisconnected()

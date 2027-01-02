@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "keys": [
+    {
+      "keyId": "dsh-prod-20261228",
+      "publicKey": "MCowBQYDK2VwAyEA1DKARzKnlY3ha1CSnlHPErIEXAM66Qeb4TsXHziRC54=",
+      "algo": "ed25519",
+      "createdAt": "2026-12-28T12:59:24.129Z",
+      "note": "生产发布签名密钥（Ed25519）。私钥在仓库外加密保管，见 C:\\LOCAL\\DSHA\\private\\钥匙交接单.md"
+    }
+  ]
+}

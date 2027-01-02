@@ -54,6 +54,9 @@ static void configure_plugin_runtime_env(const char *nativeLibDir, const char *d
     setenv("TEMP", tmpDir, 1);
     setenv("TMP", tmpDir, 1);
     setenv("DSH_ANDROID_NATIVE_LIB_DIR", nativeLibDir, 1);
+    // t43: @deepseek-ai/node-addon-system 的 flock（会话持久化排他锁）在 android
+    // 走 DSH_NATIVE_DIR/libdsh_flock.so（.so 随 APK nativeLibraryDir 分发）。
+    setenv("DSH_NATIVE_DIR", nativeLibDir, 1);
 
     // billion-context spawns its local proxy as a child Node process. The
     // in-process engine's execPath is not a CLI, so point it at the launcher

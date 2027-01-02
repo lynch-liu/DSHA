@@ -1,0 +1,145 @@
+--- a/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js
+@@ -21,6 +21,27 @@
+ import { Worker } from "node:worker_threads";
+ import { currentSessionMessageProjections } from "@deepseek-ai/dsh-session-format-catalog/message-projections";
+ import { Readable, pipeline } from "node:stream";
++// DSH-Android: SELinux denies hard links inside app-private storage (EACCES).
++// Publish exclusively without link(): reserve the target with O_EXCL, then
++// atomically replace the reservation with rename(). An existing target still
++// fails with EEXIST and is never overwritten.
++const __dshAndroidLinkFallbackCodes = new Set(["EACCES", "EPERM", "ENOSYS", "ENOTSUP", "EOPNOTSUPP"]);
++async function linkOrAndroidPublish(fs, source, target) {
++	try {
++		await fs.link(source, target);
++		return;
++	} catch (error) {
++		if (!error || !__dshAndroidLinkFallbackCodes.has(error.code)) throw error;
++	}
++	const reservation = await fs.open(target, "wx", 384);
++	try {
++		await reservation.close();
++		await fs.rename(source, target);
++	} catch (error) {
++		await fs.rm(target, { force: true }).catch(() => {});
++		throw error;
++	}
++}
+ import { validateSessionLog } from "@deepseek-ai/dsh-session-store";
+ /**
+ * The JSONL session handle. Mutations serialize on a per-handle promise
+@@ -1746,6 +1767,7 @@
+ 	stat: (path) => stat(path, { bigint: true }),
+ 	lstat: (path) => lstat(path),
+ 	link,
++	rename: (source, target) => rename(source, target),
+ 	rm: (path) => rm(path, { force: true })
+ };
+ const defaultInternals = {
+@@ -2169,7 +2191,7 @@
+ 		throw error;
+ 	}
+ 	try {
+-		await internals.fs.link(staged, currentPath);
++		await linkOrAndroidPublish(internals.fs, staged, currentPath);
+ 	} catch (error) {
+ 		/* v8 ignore else -- a non-collision filesystem error propagates unchanged. */
+ 		if (isEEXIST(error)) return false;
+@@ -3593,7 +3615,7 @@
+ 		const tmp = await this.writeSyncedTempFile(finalPath, content);
+ 		let linked = false;
+ 		try {
+-			await link(tmp, finalPath);
++			await linkOrAndroidPublish(defaultFileSystem, tmp, finalPath);
+ 			linked = true;
+ 		} finally {
+ 			/* v8 ignore next -- link failure is the TOCTOU/IO race guarded above; not reachable in test */
+
+--- a/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/worker.cjs
++++ b/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/worker.cjs
+@@ -14044,6 +14044,27 @@
+ 		await internals.fs.rm(path);
+ 	} catch (_redundantStageRemoveFailed) {}
+ }
++// DSH-Android: SELinux denies hard links inside app-private storage (EACCES).
++// Publish exclusively without link(): reserve the target with O_EXCL, then
++// atomically replace the reservation with rename(). An existing target still
++// fails with EEXIST and is never overwritten.
++const __dshAndroidLinkFallbackCodes = new Set(["EACCES", "EPERM", "ENOSYS", "ENOTSUP", "EOPNOTSUPP"]);
++async function linkOrAndroidPublish(fs, source, target) {
++	try {
++		await fs.link(source, target);
++		return;
++	} catch (error) {
++		if (!error || !__dshAndroidLinkFallbackCodes.has(error.code)) throw error;
++	}
++	const reservation = await (0, node_fs_promises.open)(target, "wx", 384);
++	try {
++		await reservation.close();
++		await (0, node_fs_promises.rename)(source, target);
++	} catch (error) {
++		await (0, node_fs_promises.rm)(target, { force: true }).catch(() => {});
++		throw error;
++	}
++}
+ async function publishCurrentExclusive(staged, currentPath, internals) {
+ 	if (internals.platform === "win32") try {
+ 		await internals.publishNewWin32(staged, currentPath);
+@@ -14055,7 +14076,7 @@
+ 		throw error;
+ 	}
+ 	try {
+-		await internals.fs.link(staged, currentPath);
++		await linkOrAndroidPublish(internals.fs, staged, currentPath);
+ 	} catch (error) {
+ 		/* v8 ignore else -- a non-collision filesystem error propagates unchanged. */
+ 		if (isEEXIST(error)) return false;
+
+--- a/node_modules/@deepseek-ai/dsh-session-persistence-sqlite/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-session-persistence-sqlite/lib/index.js
+@@ -5,6 +5,27 @@
+ import { basename, dirname, isAbsolute, join, parse, resolve, toNamespacedPath } from "node:path";
+ import pLimit from "p-limit";
+ import { z as z$1 } from "zod";
++// DSH-Android: SELinux denies hard links inside app-private storage (EACCES).
++// Publish exclusively without link(): reserve the target with O_EXCL, then
++// atomically replace the reservation with rename(). An existing target still
++// fails with EEXIST and is never overwritten.
++const __dshAndroidLinkFallbackCodes = new Set(["EACCES", "EPERM", "ENOSYS", "ENOTSUP", "EOPNOTSUPP"]);
++async function linkOrAndroidPublish(source, target) {
++	try {
++		await link(source, target);
++		return;
++	} catch (error) {
++		if (!error || !__dshAndroidLinkFallbackCodes.has(error.code)) throw error;
++	}
++	const reservation = await open(target, "wx", 384);
++	try {
++		await reservation.close();
++		await rename(source, target);
++	} catch (error) {
++		await rm(target, { force: true }).catch(() => {});
++		throw error;
++	}
++}
+ import { HarnessError } from "@deepseek-ai/dsh-llm";
+ import { assertNever } from "@deepseek-ai/dsh-util-values";
+ import { SESSION_FORK_INHERITED_COUNT_MISMATCH, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistence, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionPersistenceRevision, SessionReadOnlyError, assertContiguous, checkForkSource, materializeAppendBatch, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents } from "@deepseek-ai/dsh-session-persistence";
+@@ -1095,7 +1116,7 @@
+ 		/* v8 ignore start -- Windows uses write-through MoveFileExW instead of link and directory fsync. */
+ 		if (process.platform === "win32") await publishNewFileWin32(staging, destination);
+ 		else {
+-			await link(staging, destination);
++			await linkOrAndroidPublish(staging, destination);
+ 			try {
+ 				const parent = await open(directory, "r");
+ 				try {
+@@ -3300,7 +3321,7 @@
+ 			}
+ 			try {
+ 				if (process.platform === "win32") await publishNewFileWin32(temporary, path);
+-				else await link(temporary, path);
++				else await linkOrAndroidPublish(temporary, path);
+ 			} catch (error) {
+ 				if (error !== null && typeof error === "object" && "code" in error && error.code === "EEXIST") this.readMarker(await readFile(path, "utf8"), path, id);
+ 				else throw error;

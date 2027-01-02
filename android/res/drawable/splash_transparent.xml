@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 系统开屏的透明图标层：windowSplashScreenShowOnlyBackground 是 @hide 属性，
+     aapt2 对公开 android.jar 无法解析；改用「透明图标 + 纯黑背景」达到同样效果——
+     系统开屏只显示纯黑，不显示（缩放后的）logo。288dp = 系统开屏图标画布。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288" />

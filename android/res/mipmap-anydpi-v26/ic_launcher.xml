@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M4 品牌素材（用户 m00386）：App 图标 + 开屏画面。
+     开屏口径：不缩放图片、黑色背景填满整个屏幕——
+     · Android 12+ 系统开屏（Theme.DSHA 的 windowSplashScreen*）：只显示纯黑背景，
+       不显示图标（系统会把图标缩放铺满，必须用 ShowOnlyBackground 关掉）；
+     · 首帧前由 MainActivity 叠加原生层：logo 放 drawable-nodpi，ImageView 无 scaleType
+       + wrap_content = 按位图固有像素（2048px）1:1 绘制，不缩放。 -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>

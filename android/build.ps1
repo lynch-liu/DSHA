@@ -1,4 +1,4 @@
-# DSHA shell · no-Gradle 构建管线（dev 冒烟口径）。
+﻿# DSHA shell · no-Gradle 构建管线（dev 冒烟口径）。
 # 链：clang -> kotlinc -> d8 -> aapt2 link -> 手写 zip（lib/<abi>/ + assets/engine/）-> zipalign -> apksigner。
 # D-11：minSdk 34 / targetSdk 36（取代 D-4 的 31）；D-3 A：libnode 内嵌 lib/<abi>/，engine.zip 内嵌 assets/engine/。
 # 用法：powershell -File build.ps1 [-Arm64Only] [-DualAbi] [-Out name.apk]
@@ -11,6 +11,19 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$RepoRoot = Split-Path -Parent $root
+# 外部大体积/未入仓共享输入（prebuilts、payload-staging、proot spike 产物），可用 DSHA_SHARED_ASSETS 覆盖；
+# 所有受版本控制的源码/配置/插件/密钥表一律取自本工作树 $RepoRoot，严禁跨树混用。
+$SharedAssets = if ($env:DSHA_SHARED_ASSETS) { $env:DSHA_SHARED_ASSETS } else { 'C:\LOCAL\DSHA\repo' }
+
+# 版本标识绑定 git commit（避免永远显示 0.1.0-dev / versionCode=1 无法区分批次）
+$GitSha = (git -C $RepoRoot rev-parse --short HEAD 2>$null)
+if (-not $GitSha) { $GitSha = 'nogit' } else { $GitSha = $GitSha.Trim() }
+$GitDirty = if (git -C $RepoRoot status --porcelain -- android/ js/ files/ engine/ 2>$null) { '-dirty' } else { '' }
+$GitCount = (git -C $RepoRoot rev-list --count HEAD 2>$null)
+$VersionCode = if ($GitCount -and [int]$GitCount -ge 2) { [int]$GitCount } else { 2 }
+$VersionName = "0.2.0-$GitSha$GitDirty"
+Write-Host "version: $VersionName (versionCode=$VersionCode) repo=$RepoRoot shared=$SharedAssets"
 
 # ---- 环境 ----
 $JdkHome    = 'C:\Users\ishan\tools\jdk21\jdk-21.0.13.1+2'
@@ -23,9 +36,9 @@ $env:JAVA_HOME = $JdkHome
 $env:PATH = "$JdkHome\bin;$env:PATH"
 
 # ---- 输入产物（T102/T001 已产出，本卡不重编）----
-$EngineArtifacts = 'C:\LOCAL\DSHA\repo\spike\evidence\T102\artifacts'
+$EngineArtifacts = Join-Path $SharedAssets 'spike\evidence\T102\artifacts'
 $EngineZip      = Join-Path $EngineArtifacts 'engine.zip'
-$Prebuilts      = 'C:\LOCAL\DSHA\repo\engine\prebuilts\arm64-v8a'
+$Prebuilts      = Join-Path $SharedAssets 'engine\prebuilts\arm64-v8a'
 $LibnodeStripped = Join-Path $Prebuilts 'libnode.so.stripped'
 $Keystore       = Join-Path $root 'build\debug.keystore'
 $Build          = Join-Path $root 'build'
@@ -60,6 +73,13 @@ foreach ($abi in $abis) {
         -o (Join-Path $outDir 'libdshshell.so') `
         (Join-Path $root 'jni\dshshell.c') -ldl -llog
     if ($LASTEXITCODE -ne 0) { throw "clang failed for $abi" }
+    # t43: 0.4.0-rc.1 的 @deepseek-ai/node-addon-system flock（会话持久化排他锁）在
+    # android 需要 DSH_NATIVE_DIR/libdsh_flock.so——NDK 从 addon 源码编 arm64 产物，
+    # dshshell.c 把 nativeLibraryDir 注入 DSH_NATIVE_DIR。旧壳从未编过它 → 每个
+    # agent turn 都因 ERR_FLOCK_UNSUPPORTED_PLATFORM 直接失败。
+    # 编译放独立 ASCII-only 脚本（本文件内联数组参数在 `powershell -File` 解析下会把
+    # 整串塞进 --target，clang 报 version '26 -shared ...' invalid——实证两次）。
+    & (Join-Path $root 'ci\compile-flock.ps1') -Abi $abi -BuildRoot $Build -SharedAssets $SharedAssets
     # billion-context needs a real executable Node for its proxy child. Ship a
     # tiny launcher in nativeLibraryDir beside libnode.so; $ORIGIN makes its
     # DT_NEEDED libraries resolve from that directory.
@@ -149,9 +169,21 @@ Write-Host 'kotlin ok -> dex (with kotlin-stdlib)'
 $aapt2 = Join-Path $BuildTools 'aapt2.exe'
 $baseApk = Join-Path $Build 'base.apk'
 $resZip = Join-Path $Build 'res.zip'
-& $aapt2 compile -o $resZip (Join-Path $root 'res\xml\network_security_config.xml') (Join-Path $root 'res\xml\accessibility_service_config.xml')
+# M4 品牌素材：values/themes.xml、mipmap 自适应图标、drawable 开屏图随 res 整目录编译
+# （aapt2 compile 不吃目录，逐文件传入）
+$resFiles = Get-ChildItem (Join-Path $root 'res') -Recurse -File | ForEach-Object { $_.FullName }
+& $aapt2 compile -o $resZip $resFiles
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 compile failed' }
-& $aapt2 link -o $baseApk -I $Platform --manifest (Join-Path $root 'AndroidManifest.xml') -R $resZip --min-sdk-version 34 --target-sdk-version 36
+# M4：无 -R（overlay 语义会报「resource does not override an existing resource」），
+# res.zip 作为普通资源输入直接进 link。
+# aapt2 link 在 manifest 已显式声明 android:versionCode / android:versionName 时会忽略 CLI 参数，
+# 因此生成构建期副本覆盖版本号（不污染受版本控制的 AndroidManifest.xml）。
+$BuildManifest = Join-Path $Build 'AndroidManifest.build.xml'
+$ManifestText = [System.IO.File]::ReadAllText((Join-Path $root 'AndroidManifest.xml'), [System.Text.Encoding]::UTF8)
+$ManifestText = [regex]::Replace($ManifestText, 'android:versionCode="[^"]+"', "android:versionCode=`"$VersionCode`"")
+$ManifestText = [regex]::Replace($ManifestText, 'android:versionName="[^"]+"', "android:versionName=`"$VersionName`"")
+[System.IO.File]::WriteAllText($BuildManifest, $ManifestText, [System.Text.UTF8Encoding]::new($false))
+& $aapt2 link -o $baseApk -I $Platform --manifest $BuildManifest $resZip --min-sdk-version 34 --target-sdk-version 36
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 link failed' }
 Write-Host 'aapt2 ok'
 
@@ -162,6 +194,7 @@ foreach ($abi in $abis) {
     Copy-Item (Join-Path $Build "obj\$abi\libdshshell.so") $libDir
     Copy-Item $LibnodeStripped (Join-Path $libDir 'libnode.so')
     Copy-Item (Get-LibcppShared $abi) $libDir
+    Copy-Item (Join-Path $Build "obj\$abi\libdsh_flock.so") (Join-Path $libDir 'libdsh_flock.so')
     $runnerOut = Join-Path $Build "obj\$abi\libbili_node.so"
     if (Test-Path $runnerOut) { Copy-Item $runnerOut $libDir }
 }
@@ -173,6 +206,30 @@ foreach ($n in @('engine-manifest.json', 'engine.sha256', 'engine-size-report.js
     $src = Join-Path $EngineArtifacts $n
     if (Test-Path $src) { Copy-Item $src (Join-Path $assetDir $n) }
 }
+# 受信发布密钥表（公开内容）：聚合为 seedTrustedKeys 读取的固定文件名
+# assets/engine/engine-trusted-keys.json（生产密钥 dsh-prod-20261228 的公钥在此进包；
+# 私钥在仓库外加密保管，见 private/钥匙交接单.md）。
+# 注意：此处在 $RepoRoot 定义之前，直接用字面路径。
+$TrustedKeysDir = Join-Path $RepoRoot 'engine\trusted-keys'
+$SeenKeyIds = @{}
+$AggregatedKeys = New-Object System.Collections.Generic.List[object]
+if (Test-Path $TrustedKeysDir) {
+    Get-ChildItem $TrustedKeysDir -Filter '*.json' | ForEach-Object {
+        $data = Get-Content $_.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+        foreach ($k in @($data.keys)) {
+            if ($k.keyId -and -not $SeenKeyIds.ContainsKey($k.keyId)) {
+                $SeenKeyIds[$k.keyId] = $true
+                $AggregatedKeys.Add($k)
+            }
+        }
+    }
+}
+if ($AggregatedKeys.Count -gt 0) {
+    $trusted = [ordered]@{ schema = 1; keys = $AggregatedKeys }
+    ConvertTo-Json -InputObject $trusted -Depth 5 |
+        Set-Content (Join-Path $assetDir 'engine-trusted-keys.json') -Encoding UTF8
+    Write-Host "trusted keys: aggregated $($AggregatedKeys.Count) key(s) -> assets/engine/engine-trusted-keys.json"
+}
 
 # ---- 4b) 壳装载载荷 = T102 engine.zip + 壳层附加件 ----
 # T102 engine.zip 只收 node_modules/（ENGINE-CONTRACT payload 口径，3260 条已验证）；
@@ -180,13 +237,12 @@ foreach ($n in @('engine-manifest.json', 'engine.sha256', 'engine-size-report.js
 #   bin/dsh.mjs          CLI 入口（委托 node_modules/@deepseek-ai/dsh/lib/bin.js）
 #   files/bundles/dsh-mobile/   profile bundle 层（普通目录复制，无 symlink）
 #   files/dsh-home/            profile 模板（壳迁到 filesDir/dsh-home 即 DSH_HOME）
-$RepoRoot = 'C:\LOCAL\DSHA\repo'
 # -CompletePayload：T102 engine-base.zip 的 node_modules 载荷树实测残缺（3260/16570 条，
 # 见 build/scan-payload-missing.ps1 与 t29 根因链）——壳层出包用 build/payload-staging
 # （t27 tree + r4-runner dist 闭包 + t10 closure 补全，16586 条）替代，保证设备侧可启动。
 # t27 出包缺陷另行报队长；该开关不开时保持 T102 原口径（默认行为不变）。
 if ($CompletePayload) {
-    $PayloadSrc = 'C:\LOCAL\DSHA\repo\android\build\payload-staging'
+    $PayloadSrc = Join-Path $SharedAssets 'android\build\payload-staging'
     if (-not (Test-Path $PayloadSrc)) { throw "missing staging: $PayloadSrc (run build/t29-payload-complete.ps1 first)" }
     Write-Host 'payload: complete staging (t29 -CompletePayload)'
 } else {
@@ -194,7 +250,7 @@ if ($CompletePayload) {
     if (Test-Path $PayloadSrc) { Remove-Item $PayloadSrc -Recurse -Force }
     Expand-Archive -LiteralPath (Join-Path $assetDir 'engine-base.zip') -DestinationPath $PayloadSrc -Force
     New-Item -ItemType Directory -Force -Path (Join-Path $PayloadSrc 'bin') | Out-Null
-    Copy-Item (Join-Path $RepoRoot 'out\t27\inputs\engine-tree\bin\dsh.mjs') (Join-Path $PayloadSrc 'bin\dsh.mjs') -Force
+    Copy-Item (Join-Path $SharedAssets 'out\t27\inputs\engine-tree\bin\dsh.mjs') (Join-Path $PayloadSrc 'bin\dsh.mjs') -Force
 }
 # t35 修复：Copy-Item -Recurse -Force 对已存在的同名文件实测不覆盖（staging 里
 # files/dsh-home 停留在 t33 旧版，profile 补丁层改动静默不出包）。改为先删后拷，
@@ -225,6 +281,19 @@ $ShellPluginDst = Join-Path $PayloadSrc 'node_modules\@dsh-android\android-shell
 if (-not (Test-Path $ShellPluginSrc)) { throw "missing android-shell source: $ShellPluginSrc" }
 if (Test-Path $ShellPluginDst) { Remove-Item $ShellPluginDst -Recurse -Force }
 Copy-Item $ShellPluginSrc $ShellPluginDst -Recurse -Force
+# t17 (FR-SET-4): android-settings plugin into payload — the seed plugin that
+# contributes the "Android device" settings.section entry (browser half via
+# __ModuleLoader__ lazy load; host half publishes device facts through
+# webserver/index-inject). An id-less insert patch mounts it into the profile
+# top-level tree (cordis.patch.yml); disabling the plugin removes the entry.
+$SettingsPluginSrc = Join-Path $RepoRoot 'js\packages\plugin-android-settings'
+$SettingsPluginDst = Join-Path $PayloadSrc 'node_modules\@dsh-android\plugin-android-settings'
+if (-not (Test-Path $SettingsPluginSrc)) { throw "missing plugin-android-settings source: $SettingsPluginSrc" }
+if (Test-Path $SettingsPluginDst) { Remove-Item $SettingsPluginDst -Recurse -Force }
+Copy-Item $SettingsPluginSrc $SettingsPluginDst -Recurse -Force
+# Host-only unit tests must not ship in the payload (they are CI evidence, not runtime).
+$SettingsTestDst = Join-Path $SettingsPluginDst 'test'
+if (Test-Path $SettingsTestDst) { Remove-Item $SettingsTestDst -Recurse -Force }
 # t71：诊断探针注入（spike-only，默认关闭）。开关打开时把 @dsh-android/probe-t71 插件、
 # $DSH_HOME/cordis.patch.yml 观察层、bin/dsh.mjs 入口替身打进载荷，其余与正式包同树；
 # 注入器自带 -Revert，出正式包前还原。见 spike/tools/t71-probe/README.md。
@@ -254,7 +323,19 @@ Get-ChildItem (Join-Path $PayloadSrc 'node_modules\@deepseek-ai') -Recurse -Filt
         $ClientVersionAlready++
     }
 }
-if ($ClientVersionPatched -eq 0 -and $ClientVersionAlready -eq 0) { throw 'client version placeholder patch: no bundle carried {}.DSH_CLIENT_VERSION and none was already inlined' }
+if ($ClientVersionPatched -eq 0 -and $ClientVersionAlready -eq 0) {
+    # 0.4.0-rc.1 上游已把版本在发布时内联进 bundle（`0.4.0-rc.1` 模板字面量，
+    # 无 {}.DSH_CLIENT_VERSION 占位符）——占位符口径不再适用。改为校验版本字面量
+    # 已存在于 bundle 中；两者皆无才视为真失败。
+    $VersionLiteral = $ClientVersion
+    $VersionPresent = 0
+    Get-ChildItem (Join-Path $PayloadSrc 'node_modules\@deepseek-ai') -Recurse -Filter 'client.js' -File | ForEach-Object {
+        if ([System.IO.File]::ReadAllText($_.FullName).Contains($VersionLiteral)) { $script:VersionPresent++ }
+    }
+    if ($VersionPresent -eq 0) { throw 'client version placeholder patch: no bundle carries {}.DSH_CLIENT_VERSION and the version literal is absent too' }
+    $ClientVersionAlready = $VersionPresent
+    Write-Host "client version placeholder: 0.4 bundles ship version already inlined upstream ($VersionPresent bundles carry '$ClientVersion')"
+}
 Write-Host "client version placeholder: inlined $ClientVersion into $ClientVersionPatched bundles ($ClientVersionAlready already inlined)"
 # t82: resolve npm latest on every build and preinstall the nine default plugins
 # into the staged profile itself. The stage starts clean, so no host profile or
@@ -309,6 +390,30 @@ if ($EntryText.Contains($EntryCall)) {
 # child invocations load the same preload and launcher-owned pnpm invocation.
 $SelfEntryPath = Join-Path $PayloadSrc 'bin\dsh'
 Copy-Item $EntryPath $SelfEntryPath -Force
+# ---- 4b-guard) 打包前防回归硬校验（t84 / t85 / t6） ----
+foreach ($rel in @(
+    'node_modules\@deepseek-ai\dsh-session-persistence-jsonl\lib\index.js',
+    'node_modules\@deepseek-ai\dsh-session-persistence-jsonl\lib\worker.cjs',
+    'node_modules\@deepseek-ai\dsh-session-persistence-sqlite\lib\index.js'
+)) {
+    $fp = Join-Path $PayloadSrc $rel
+    if (-not (Test-Path $fp) -or -not (Select-String -Path $fp -Pattern 'linkOrAndroidPublish' -Quiet)) {
+        throw "REGRESSION GUARD (t84): missing linkOrAndroidPublish fallback in $fp"
+    }
+}
+foreach ($pkg in @('android-shell', 'plugin-device', 'plugin-android-settings')) {
+    $pj = Join-Path $PayloadSrc "node_modules\@dsh-android\$pkg\package.json"
+    if (-not (Test-Path $pj)) { throw "REGRESSION GUARD (t85): missing bundled package $pj" }
+    $engDsh = (Get-Content $pj -Raw -Encoding UTF8 | ConvertFrom-Json).engines.dsh
+    if ($engDsh -ne $ClientVersion) {
+        throw "REGRESSION GUARD (t85): @dsh-android/$pkg engines.dsh='$engDsh' != engine '$ClientVersion'"
+    }
+}
+$wsYaml = Join-Path $PayloadSrc 'files\dsh-home\profiles\dsh-mobile\pnpm-workspace.yaml'
+if (-not (Test-Path $wsYaml) -or -not (Select-String -Path $wsYaml -Pattern 'minimumReleaseAge:\s*0' -Quiet)) {
+    throw "REGRESSION GUARD (t6): missing minimumReleaseAge: 0 in $wsYaml"
+}
+Write-Host "payload guards ok: t84 linkOrAndroidPublish x3, t85 engines.dsh=$ClientVersion x3, t6 minimumReleaseAge=0"
 # Compress-Archive 在 Windows 上写反斜杠条目名（bin\dsh.mjs），设备端 ZipInputStream
 # 会按字面文件名落盘 → 全部平铺成反斜杠文件名，node require 全挂。改用 .NET
 # ZipFile，条目名强制正斜杠（与 T102 engine.zip 口径一致，deflate）。
@@ -336,6 +441,86 @@ $ShellSha = (Get-FileHash $ShellZip -Algorithm SHA256).Hash.ToLower()
 $ShellEntries = @(Get-ChildItem $PayloadSrc -Recurse -File).Count
 Write-Host "shell payload: $ShellEntries files, sha256=$ShellSha"
 
+# t85: snapshot of the bundled @dsh-android packages for the profile upgrade path.
+# The installed engine tree is immutable and may predate this APK, so on launch
+# EngineInstaller refreshes the profile's real node_modules/@dsh-android from this
+# small asset instead of from engineDir. Market plugins and user data are untouched.
+$BundledPluginsDir = Join-Path $PayloadSrc 'files\dsh-home\profiles\dsh-mobile\node_modules\@dsh-android'
+$BundledPluginsZip = Join-Path $assetDir 'bundled-android-plugins.zip'
+if (Test-Path $BundledPluginsZip) { Remove-Item $BundledPluginsZip -Force }
+$BpStream = [System.IO.File]::Open($BundledPluginsZip, [System.IO.FileMode]::Create)
+$BpArchive = New-Object System.IO.Compression.ZipArchive($BpStream, [System.IO.Compression.ZipArchiveMode]::Create)
+try {
+    Get-ChildItem $BundledPluginsDir -Directory | ForEach-Object {
+        $pkg = $_
+        Get-ChildItem $pkg.FullName -Recurse -File | ForEach-Object {
+            $rel = $pkg.Name + '/' + $_.FullName.Substring($pkg.FullName.Length + 1).Replace('\', '/')
+            $entry = $BpArchive.CreateEntry($rel, [System.IO.Compression.CompressionLevel]::Optimal)
+            $es = $entry.Open()
+            $fs = [System.IO.File]::OpenRead($_.FullName)
+            $fs.CopyTo($es)
+            $fs.Close()
+            $es.Close()
+        }
+    }
+} finally {
+    $BpArchive.Dispose()
+    $BpStream.Close()
+}
+Write-Host "bundled android plugins asset: $BundledPluginsZip"
+
+# ---- 4d) M4.3 proot 运行时资产：proot 动态形态 + libtalloc.so + 最小 rootfs.zip ----
+# PROVENANCE（沿用 M4.2 spike 口径，repo/spike/proot/build/notes/REPORT.md）：
+#   proot: termux/proot v5.1.107.99 (spike build, FORCE_INTERP argv-patch)
+#     源: repo/spike/proot/build/src/proot-spike/  NDK r30 clang --target=aarch64-linux-android26
+#     sha256=897ab31c6e0339c44a7126315745a067b15c31fd34a7bf6b96b076b2f82cd2e8
+#     299048 bytes, DT_NEEDED=libc.so+libtalloc.so（动态形态；静态 9.4MB 不打包）
+#   talloc: talloc 2.3.1  libtalloc.so  sha256=731d7dfea891ea02c48bb3fe837e95990f0038af59c0e3aacc96bcda9c35feef
+#     44664 bytes
+#   rootfs: minimal bionic-native arm64 rootfs
+#     bin/{dash,sh,apt-stub,argvprinter,hello}  etc/{passwd,group,resolv.conf}
+#     源: repo/spike/proot/build/rootfs-src/
+$ProotAssetDir = Join-Path $assetDir 'proot'
+New-Item -ItemType Directory -Force -Path $ProotAssetDir | Out-Null
+$ProotBinSrc = Join-Path $SharedAssets 'spike\proot\build\bin\arm64-v8a\proot_spike.exe'
+$TallocSrc = Join-Path $SharedAssets 'spike\proot\build\talloc-bin\libtalloc.so'
+$RootfsSrc = Join-Path $SharedAssets 'spike\proot\build\rootfs'
+if (-not (Test-Path $ProotBinSrc)) { throw "missing proot binary: $ProotBinSrc (run build-spike.ps1 first)" }
+if (-not (Test-Path $TallocSrc)) { throw "missing libtalloc.so: $TallocSrc" }
+if (-not (Test-Path $RootfsSrc)) { throw "missing rootfs: $RootfsSrc" }
+$ExpectedProotSha = '897ab31c6e0339c44a7126315745a067b15c31fd34a7bf6b96b076b2f82cd2e8'
+$ExpectedTallocSha = '731d7dfea891ea02c48bb3fe837e95990f0038af59c0e3aacc96bcda9c35feef'
+$ActualProotSha = (Get-FileHash $ProotBinSrc -Algorithm SHA256).Hash.ToLower()
+$ActualTallocSha = (Get-FileHash $TallocSrc -Algorithm SHA256).Hash.ToLower()
+if ($ActualProotSha -ne $ExpectedProotSha) {
+    throw "REGRESSION GUARD (M4.3): proot_dynamic sha256 mismatch! got=$ActualProotSha expected=$ExpectedProotSha (refusing to package bad binary)"
+}
+if ($ActualTallocSha -ne $ExpectedTallocSha) {
+    throw "REGRESSION GUARD (M4.3): libtalloc.so sha256 mismatch! got=$ActualTallocSha expected=$ExpectedTallocSha"
+}
+Copy-Item $ProotBinSrc (Join-Path $ProotAssetDir 'proot_dynamic') -Force
+Copy-Item $TallocSrc (Join-Path $ProotAssetDir 'libtalloc.so') -Force
+# rootfs.zip：正斜杠条目名（设备端 ZipInputStream 口径）
+$RootfsZip = Join-Path $ProotAssetDir 'rootfs.zip'
+if (Test-Path $RootfsZip) { Remove-Item $RootfsZip -Force }
+$RootfsZipStream = [System.IO.File]::Open($RootfsZip, [System.IO.FileMode]::Create)
+$RootfsZipArchive = New-Object System.IO.Compression.ZipArchive($RootfsZipStream, [System.IO.Compression.ZipArchiveMode]::Create)
+try {
+    Get-ChildItem $RootfsSrc -Recurse -File | ForEach-Object {
+        $rel = $_.FullName.Substring($RootfsSrc.Length + 1).Replace('\', '/')
+        $entry = $RootfsZipArchive.CreateEntry($rel, [System.IO.Compression.CompressionLevel]::Optimal)
+        $es = $entry.Open()
+        $fs = [System.IO.File]::OpenRead($_.FullName)
+        $fs.CopyTo($es)
+        $fs.Close()
+        $es.Close()
+    }
+} finally {
+    $RootfsZipArchive.Dispose()
+    $RootfsZipStream.Close()
+}
+Write-Host "proot assets: proot_dynamic ($((Get-Item (Join-Path $ProotAssetDir 'proot_dynamic')).Length) bytes) + libtalloc.so + rootfs.zip ($((Get-Item $RootfsZip).Length) bytes)"
+
 # ---- 4c) FR-SHK-1：内置官方 Shizuku APK 入 assets/shizuku/（构建期 hash 校验见 ShizukuInstaller） ----
 $ShizukuAssetDir = Join-Path $Build 'assets\shizuku'
 New-Item -ItemType Directory -Force -Path $ShizukuAssetDir | Out-Null
@@ -347,7 +532,7 @@ $stageApk = Join-Path $Build 'aligned.apk'
 Copy-Item $baseApk $stageApk -Force
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip = [System.IO.Compression.ZipFile]::Open($stageApk, 'Update')
-$stageFiles = @(Get-Item (Join-Path $dexDir 'classes.dex')) + (Get-ChildItem (Join-Path $Build 'lib') -Recurse -File) + (Get-ChildItem $assetDir -File | Where-Object { $_.Name -ne 'engine-base.zip' }) + @(Get-Item (Join-Path $ShizukuAssetDir 'shizuku.apk'))
+$stageFiles = @(Get-Item (Join-Path $dexDir 'classes.dex')) + (Get-ChildItem (Join-Path $Build 'lib') -Recurse -File) + (Get-ChildItem $assetDir -Recurse -File | Where-Object { $_.FullName -notmatch '\\engine-base\.zip$' }) + @(Get-Item (Join-Path $ShizukuAssetDir 'shizuku.apk'))
 foreach ($f in $stageFiles) {
     if ($f.Name -eq 'classes.dex') { $entry = 'classes.dex' } else {
         $entry = $f.FullName.Substring($Build.Length + 1).Replace('\', '/')

@@ -4,6 +4,12 @@ packages:
 nodeLinker: hoisted
 autoInstallPeers: false
 
+# Opt out of pnpm 11's built-in minimumReleaseAge (1440 min) supply-chain
+# default: freshly published packages (e.g. dshmarket@1.89.3) would otherwise
+# be blocked on install/uninstall on device with
+# ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION.
+minimumReleaseAge: 0
+
 # The profile's node_modules is shipped in the APK or updated on the phone.
 # Resolve optional/native dependencies for the Android arm64 runtime, not the build host.
 supportedArchitectures:

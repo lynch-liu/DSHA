@@ -12,13 +12,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const PLUGINS = [
   'dshmarket',
   'dsh-skin-market',
-  '@nanmicoder/dsh-agent-teams',
   'dsh-claude-style',
   '@device1999/dsh-session-archive-delete',
   'dsh-better-sidebar',
   'billion-context',
-  'dsh-help-me-to-ask',
   'dsh-subagent-models',
+  'dsh-context',
 ]
 const PROFILE_REL = join('files', 'dsh-home', 'profiles', 'dsh-mobile')
 const INSTALL_TIMEOUT_MS = 5 * 60 * 1000

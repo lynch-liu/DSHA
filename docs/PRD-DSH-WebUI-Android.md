@@ -456,6 +456,10 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 | FR-UI-11 | 崩溃后恢复：`onSaveInstanceState` 只存 URL/token-less 引用；恢复时走引擎重启+首 token 再签 | P0 | 进程被杀重建后回到同一视图，不泄漏 token |
 | FR-UI-12 | 首帧加速：Web 前端资源预加载（`WebView` 预热 + 引擎并行）、`NODE_COMPILE_CACHE` 命中、本地 `gzip` level 1 / 1KB 阈值（沿用 dsh 默认） | P1 | P50 冷启动 ≤5s（含首屏渲染） |
 
+**适配最小化口径（用户 m00074，2026-12-28）**：WebUI 侧**不做过度适配**——做太多可能与插件冲突、违背「原生 DSH」体验。FR-UI-* 维持既有出口判据（顶栏/返回/键盘/深色/字体），窄屏 patch 保持最小集；平板/折叠屏沿用既有三档验收。移动端与桌面端的差异不靠改 WebUI 适配来抹平，而是靠壳层能力（FR-COMPAT 的资产兼容、§5 的 CSP/NSC 宿主策略等）在宿主侧纠正。
+
+**品牌素材（用户 m00386，2026-12-28 落地）**：App 图标＝自适应图标（`mipmap-anydpi-v26` 前景层 logo 66% 居中 + 品牌黑背景 + monochrome，legacy jpg 兜底）；开屏画面口径＝**不缩放图片、黑色背景填满整个屏幕**——Android 12+ 系统开屏配纯黑背景 + 透明图标（避免系统缩放图标），首帧前由 `MainActivity` 叠原生层按位图固有像素 1:1 绘制（`drawable-nodpi`），引擎 ready / 首帧 / 引擎死亡三条路径撤层。通知栏小图标与快捷方式图标（FR-ENTRY-2）复用同一图标资源。
+
 ### 6.5 权限配置页（FR-PERM，与 DSH-Android 对齐）
 
 原生页，数据源 = `PermissionCatalog.all`（沿用 14 项语义，新增 `engine`/`notifications_access` 排序）：每项显示标题、用途说明、状态点（已授予=绿色 Done，未授予=Idle），右侧「去授权」/「已授权」，被永久拒绝时变「打开系统设置」并在底部提示「部分权限属于受限设置，需要手动确认」。
@@ -545,6 +549,22 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 | FR-DIAG-4 | 引擎"安全模式启动"（本轮暂停全部三方插件）与崩溃归因（哪个插件的行导致 crash，safe-mode 语义沿用 `PLUGINS-CONTRACT §1.3`） | P0 |
 | FR-DIAG-5 | Web 侧错误可见：WebView `onReceivedConsoleError`/`renderProcessGone` 记录并上报到自检；渲染进程挂掉 → 自动重建 WebView（保留 URL+重签 token） | P0 |
 
+### 6.10 插件资产兼容（FR-COMPAT）——桌面式插件在移动端的自动纠正
+
+**问题**：部分插件按典型**桌面** dsh 安装环境构建，其客户端产物里的资产引用是**裸根相对路径**（`/<package>/assets/xxx.webp`、`<package>/fonts/xxx.woff2`），且 `package.json` `exports` 缺 `"./assets/*"`。而现行 dsh web 的插件资产路由只有 `/plugins/<package>/assets/*`（且经 `exports` 自引用解析）——两类形态都 404，表现为图片/字体/动画加载不出来（首个实例：dsh-claude-style v0.24.0，mascot 动画帧 + @font-face 字体）。
+
+**设计口径（用户 m00234 拍板）**：不能指望上游原作者改正——**补丁打在插件外面**：用户执行插件更新或新装后，壳自动检测这类问题并自动修正；桌面与移动环境的每一处差异都要有防范方案；**通用**——用户再安装任何其他有同类问题的插件，也能在安装后被自动修正。
+
+| ID | 需求 | 优先级 | 验收 |
+|---|---|---|---|
+| FR-COMPAT-1 | **请求期资产别名**（`MainActivity.shouldInterceptRequest` 子资源分支调用 `PluginAssetCompat.intercept`）：loopback 主机 + `/<pkg>/<segment>/<file>` 资产形态（支持 `@scope/name`）+ 扩展名白名单（svg/png/webp/jpg/jpeg/gif/woff2/woff/ttf/otf/css/js）+ 物理文件存在 + canonical 防穿越 → 从 profile/engine 两个 node_modules 根读盘回造响应（正确 MIME + `X-DSH-Compat: plugin-asset-alias` 头），**不依赖插件 `exports`**；其余请求原样放行（合法 `/plugins/...` 由引擎路由服务） | P0 | 桌面式插件的图片/字体/动画在真机实际加载成功；logcat `DSH-COMPAT` 有 serve 记录；合法 `/plugins/...` 资产不受影响 |
+| FR-COMPAT-2 | **安装/更新后自动发现**：`PluginAssetCompat.scan` 扫 profile 与引擎两处 node_modules——`exports` 缺 `"./assets/*"` 的包、`lib/client.js` 含裸根相对资产引用的包都进兼容清单；`onResume` 重扫（插件新装/更新后回前台即纳入纠正），清单供诊断页展示 | P0 | 新装/更新一个同类问题插件后无需任何操作即生效；清单可在自检页查看 |
+| FR-COMPAT-3 | **桌面 vs 移动差异防范表**（实现见 `PluginAssetCompat.kt` 文件头）：G1 裸根相对资产 URL → 请求期别名；G2 CSS `url()` 包相对引用（相对文档解析为根绝对）→ 同上；G3 `exports` 缺 assets 段（`require.resolve` 自引用解析失败）→ 壳直接读盘；G4 WebView 字体策略 → 回造 `font/woff2` 正确 MIME；G5 文档 base 挂载位置差异 → 别名判定只看 pathname；G6 合法 `/plugins/...` 资产 URL → 不接管，原样放行 | P0 | 六项逐条有对应实现与验证记录 |
+
+**非目标**：不修改插件文件本身（上游修复可并存，互不冲突）；不做通用 HTTP 反向代理（仅覆盖资产形态路径白名单）。
+
+**实现状态（2026-12-28）**：已实现（`repo/android/src/com/dsh/shell/PluginAssetCompat.kt` + `MainActivity` 接线），kotlinc 全量编译 EXIT=0；真机验证待派（首验目标＝dsh-claude-style mascot webp 帧 + woff2 字体）。
+
 ---
 
 ## 7. 引擎升级设计（核心新功能，详见开发计划 §4）
@@ -553,7 +573,7 @@ dsh Web 拥有 shell、任意文件读写、全部设备工具，等于一部手
 
 | 组件 | 载体 | OTA | 说明 |
 |---|---|---|---|
-| dsh 本体 + Web 平面 bundle + 前端 dist + 我们的 JS 插件 + 构建期补丁 | `engine.zip`（扁平 npm 树，无符号链接）；**首发内嵌于 APK assets（D-3）**，之后的升级包走 OTA 下载 | ✅（首发随 APK；之后的升级走 OTA） | ≈ 60–90MB 解压后、zip 约 25–35MB 为原估算，真实引擎 JS 包尚无实测值；D-3 只决定首发出厂包内嵌，不改变 M3 OTA 设计 |
+| dsh 本体 + Web 平面 bundle + 前端 dist + 我们的 JS 插件 + 构建期补丁 | `engine.zip`（扁平 npm 树，无符号链接）；**首发内嵌于 APK assets（D-3）**，之后的升级包走 OTA 下载 | ✅（首发随 APK；之后的升级走 OTA） | **t2 实测（Windows 树，2026-12-28）**：engine.zip 177,886,961 B（169.7 MiB），27,170 文件，原始 498.19 MiB，压缩率 0.3405；大头是 `@deepseek-ai/libreoffice-kit-win32-x64`（zip 内 74.6 MB）与 `sherpa-onnx-win-x64`（8.9 MB）。**t14 剪枝实测（2026-12-28）**：按用户拍板在装配脚本加平台剪枝清单（libreoffice-kit-{win32,darwin,linux,wasm}、sherpa-onnx-{win,linux,darwin,macos,wasm}、dsh-cua-{windows,darwin,linux} 及 win32 原生 helper；纯 JS 壳保留），重装配+重打包实测 **engine.zip 135,548,087 B（129.2 MiB）**，42,423 文件，原始 452,745,117 B，压缩率 0.2994，sha256 `7ac55ff7…806b`，较基线 −23.8%；E2E 主机侧演练 24/24 全绿。**CI Linux 口径**（`spike/evidence/T102-CI-LINUX-SIZE/`）：Linux CI 会装同量级的 `libreoffice-kit-linux-x64-glibc`，**全量闭包预计仍 ~165–170 MiB**；移动引擎剪枝后 129.2 MiB，剩余大头为 web 平面 bundle 与保留包 optionalDependencies 里的平台原生件（tmeet/cua-driver/sharp/rolldown/node-pty/esbuild 等，下一轮剪枝候选）。原 25–35MB 估算仍作废；D-3 只决定首发出厂包内嵌，不改变 M3 OTA 设计 |
 | 三方 dsh 插件（含皮肤市场） | profile 目录下 pnpm 安装 | ✅（由 dsh 插件管理器负责，非本流程） | 装在引擎目录**之外**，引擎升级不影响 |
 | Node 运行时 / `librg` / `libdshengine` | APK `nativeLibraryDir` | ❌（随 APK 更新） | Android 14+ 不可从应用目录 `dlopen`；由 APK 更新通道覆盖 |
 | profile 模板 / 能力桥协议 / 控制副通道 | APK `assets` + Kotlin | ❌（随 APK 更新） | 版本矩阵保护：清单声明 `bridgeCompat`、`minShellVersion` |
@@ -593,7 +613,7 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 ### 7.4 UI（原生 Tab「引擎」）
 
 1. **当前状态卡**：dsh 版本 · Node 版本 · 前端 dist 版本 · 协议版本 · 引擎进程状态（就绪/启动中/停止/失败） · 占用空间。
-2. **更新卡**：通道选择（`stable` / `beta`，默认 stable；beta 需二次确认）·「检查更新」+「自动检查（每天一次，默认开）」· 可用更新显示大小与 Markdown 说明 · 进度条（下载字节、校验阶段文案、耗时、可取消）· 「已暂存，等待空闲重启生效」· 「立即重启」。
+2. **更新卡**：通道选择（`stable` / `beta`，默认 stable；beta 需二次确认）·「检查更新」+「自动检查（每次开启引擎时检查一次，默认开）」· 可用更新显示大小与 Markdown 说明 · 进度条（下载字节、校验阶段文案、耗时、可取消）· 「已暂存，等待空闲重启生效」· 「立即重启」。
 3. **高级**：回滚到上一版本 · 清除下载缓存 · 自定义源 URL · 本地导入 engine.zip · 引擎启动参数（沿用 DSH-Android 的兼容模式/JIT 开关与启动参数白名单校验）· 引擎常驻开关。
 4. **风险提示**：升级说明里若含 breaking（对照上游 `docs/upgrade-guide/` 摘要）以 `Danger` 标签显示；三方插件与新版引擎不兼容时列出被拦插件（错误码 `engines.dsh` 范围不匹配）。
 
@@ -605,6 +625,19 @@ Probe → Committed(切换 current 指针) | RolledBack(删除新目录，保留
 | FR-UPG-4 | 会话数据（`DSH_HOME`）、三方插件、工作区文件在升级前后完整可用；升级说明里列出影响 |
 | FR-UPG-5 | 回滚、清缓存、自定源、本地导入四项操作可用且有确认弹窗 |
 | FR-UPG-6 | App 更新（APK）与引擎更新互相独立，UI 分别显示版本与通道，且版本矩阵不兼容时阻断（不是静默降级） |
+
+### 7.5 升级客户端硬规则（借鉴官方桌面版，2026-12-28 回写）
+
+> 依据：官方 dsh 桌面版（Electron）升级实现源码，详见知识库 [`sources/官方桌面版升级机制参考.md`](../../knowledge-base/sources/官方桌面版升级机制参考.md)（发布四步 + 客户端九条政策的浅显版）。以下四条为**不可协商的硬规则**，M3 升级客户端实现与验收必须逐条满足：
+
+| # | 硬规则 | 口径 | 验收对应 |
+|---|---|---|---|
+| 1 | **只升不降** | 清单版本必须 semver **严格大于**本机版本才认；绝不降级（官方 `allowDowngrade=false` + `gt(版本, 本机)` 双保险） | FR-UPG-1 附则：降级清单视为"无更新" |
+| 2 | **下载 + 安装双确认** | 检查到新版本只是提醒；**下载要用户确认一次**（显示目标版本号），**安装（重启生效）再确认一次**；两次确认的版本号必须与当时一致，不一致即作废；绝不自动下载、绝不趁退出偷装 | FR-UPG-1；§7.4 更新卡"已暂存，等待空闲重启生效"即第二道闸 |
+| 3 | **开启即检查** | 引擎每次启动时自动检查一次更新，**不周期轮询**（用户 2026-12-28 拍板：取消每天定时检查；±20% 抖动随轮询取消而移除）；检查失败在「引擎」页给可读原因，手动「检查更新」可重试；**下载/安装失败的重试退避逻辑保留**（逐次翻倍、封顶） | FR-UPG-1；每次开启引擎的自动检查路径 |
+| 4 | **白名单日志** | 升级过程落盘只记**白名单字段**：阶段、目标版本、整数进度、失败操作、固定错误码（认不出记 `UNCLASSIFIED`）；**原始报错文字、URL、请求数据一律不落盘**；JSONL 一行一条，带 schema 版本/序号/时间/本机版本 | FR-UPG-3 失败日志入口；§9 本地统计口径一致 |
+
+其余可借鉴政策（**差分下载**→我们以 zip 整体 SHA-256 校验替代、**失败回滚**→§7.2 探针失败自动回滚已含、**强更策略**→可选增强、**换通道串行化**→通道切换期间禁止开始安装、旧确认作废）在参考文档 §二/§三有对照，实现时按知识库文档执行。
 
 ---
 
@@ -756,6 +789,12 @@ dshdroid://web/session/<id>          WebUI · 指定会话（需控制通道可�
 
 ### 13.4 变更日志
 
+- **v0.17（2026-12-28，品牌素材落地：App 图标 + 开屏画面）**：用户提供 logo（`DSHA-Logo-No-Text-Gold.jpg`，App 图标）与开屏图（`DSHA-Logo-Gold.jpg`），口径「启动画面不缩放图片，背景用黑色来填充整个屏幕」。§6.4 加**品牌素材**段：自适应图标（前景 66% 居中 + 品牌黑背景 + monochrome + legacy 兜底）+ 开屏两层实现（系统开屏纯黑不显示图标、`MainActivity` 原生层按固有像素 1:1 不缩放、三路径撤层）；`build.ps1` res 整树编译 + link 去 `-R`。验证 kotlinc EXIT=0、aapt2 compile+link EXIT=0；看板流水 120。通知栏/快捷方式图标复用同资源（FR-ENTRY-2 派工时接）。
+- **v0.16（2026-12-28，用户拍板：插件资产兼容层进 PRD）**：新增 §6.10 **FR-COMPAT**（FR-COMPAT-1 请求期资产别名 / FR-COMPAT-2 安装更新后自动发现 / FR-COMPAT-3 桌面-移动差异防范表 G1–G6）——设计口径＝补丁打在插件外面、不修插件文件、通用自动纠正（用户 m00234：不能指望上游原作者改正，插件更新/新装后自动检测修正，桌面与移动差异全防范，其他同类插件同样被修正）；§6.4 FR-UI 表后加**适配最小化口径**（m00074：WebUI 不做过度适配，避免与插件冲突、违背原生 DSH 体验）。实现已落地（`PluginAssetCompat.kt` + `MainActivity` 接线，kotlinc 全量编译 EXIT=0），真机验证待派；看板流水 112/113。
+- **v0.17（2026-12-28，t14 平台原生二进制剪枝实测）**：按用户 m00948 拍板在 `engine/tools/assemble-engine-tree.mjs` 加平台剪枝清单（libreoffice-kit-{win32,darwin,linux,wasm}、sherpa-onnx-{win,linux,darwin,macos,wasm}、dsh-cua-{windows,darwin,linux} 及 win32 原生 helper；纯 JS 壳保留），重新装配（42,408 文件，平台剪枝 3 项：libreoffice-kit-win32-x64 189.8MB / sherpa-onnx-win-x64 22.4MB / node-addon-require-builtin-win32-x64-msvc 0.3MB 原始体积）+ `--release` 重打包：**engine.zip 135,548,087 B（129.2 MiB）**，sha256 `7ac55ff75281936fb079639f7f447dec4002e76d72838fd85e8e427e5346806b`，较 t2 基线 169.7 MiB **−23.8%**；主机侧真实包 E2E 24/24 全绿（`repo/android/EngineRealPackageE2E.java`，阶段1 真实包升级提交→阶段2 探针失败回滚→阶段3 staged 双确认→阶段4 受保护基线/GC/回落）。§7.1 实测值回写；台账 `spike/evidence/T102-CI-LINUX-SIZE/ledger-record.md`；未达 25–35MB 估值，剩余大头为 web 平面 bundle 与保留包 optionalDependencies 平台件（下一轮剪枝候选）。未触碰 GitHub Release `engine-v0.3.0-rc.4`。
+- **v0.16（2026-12-28，队长收尾两件小事）**：① CI Linux 引擎树体积口径落档（`spike/evidence/T102-CI-LINUX-SIZE/`）：本机无 Linux 环境、CI build-engine 仍有两处故意硬失败，用 t2 实测数据诚实推得 Linux 树预计 ~165–170 MiB（libreoffice-kit linux 变体同量级，**不会更小**），并给出移动引擎树剪枝排除 libreoffice-kit/sherpa-onnx 平台包可降至 ~95 MiB 的 M4 候选；§7.1 实测值回写。② 诊断页插件兼容清单（FR-COMPAT-1 消费端）接线任务 t13 已派 ui-engineer。仅改 §7.1 与本 changelog。
+- **v0.15（2026-12-28，用户拍板：取消周期轮询，改为开启时检查）**：§7.4 更新卡自动检查口径由「每天一次」改为「每次开启引擎时检查一次，默认开」；§7.5 硬规则 3 由「失败翻倍退避」改为「**开启即检查**」——引擎每次启动自动检查一次更新、不周期轮询、±20% 抖动随轮询取消而移除；检查失败在「引擎」页给可读原因、手动「检查更新」可重试；下载/安装失败的重试退避逻辑保留。代码侧移除周期轮询调度，新增引擎启动时一次性检查入口。仅改 §7 与本 changelog，其余章节不动。
+- **v0.14（2026-12-28，t1 文档回写）**：§7 新增 **7.5 升级客户端硬规则**（只升不降 / 下载+安装双确认 / 失败翻倍退避封顶 1h±20% 抖动 / JSONL 白名单日志四条硬规则，借鉴官方桌面版升级实现）；知识库新增 [`sources/官方桌面版升级机制参考.md`](../../knowledge-base/sources/官方桌面版升级机制参考.md)（发布四步 + 客户端九条政策浅显版）。仅改 §7 与本 changelog，其余章节不动。
 - **v0.13（2026-12-27，用户决定：放弃多厂真机矩阵）**：§12 DoD 真机矩阵条目由「Android 14/15/16 × Pixel/小米/vivo/OPPO/三星至少 8 台」改为**单设备+模拟器口径**——现有真机 d25353bb（OnePlus 7T Pro，LineageOS 24 / Android 17 / API 37）+ x86_64 模拟器（API 31 档）过 P0 用例，多厂 ROM 覆盖降为设备到位后补验，不阻塞本期出口；§11 M2b 进入条件同步去掉「DoD `:676` 真机矩阵台数」一项（16KB page 机型 RD-12 保留为遗留检查项）。决策背景：设备不足，用户 2026-12-27 拍板放弃多厂矩阵（见 [`docs/M2-exit-review.md`](M2-exit-review.md) §5）。**（2026-12-28 补：t1 真机验收四项已回——① LAN 访问 PASS（同 Wi-Fi 可达、无 token 401 门禁生效；遗留：引擎端口随机，建议 LAN 模式固定端口）；② 开机自启开关两态 PASS（UI 开关行待 D-11 WIP 接线）；③ 32 次真实 prompt ~35min soak PASS（峰值 PSS ~501MB、RSS ~618MB 无漂移）；④ RD-12 如实：设备仅 4KB 页、无 16KB 机型可测，构建侧原生库 PT_LOAD 全 0x4000）——FR-UI-9/FR-PERM-7 验收列已标真机已验，详见 [`docs/M2-exit-review.md`](M2-exit-review.md) §5。）**
 - **v0.12（2026-12-27，t80–t88 真机交付快照，lead）**：新增 §0.1 已实现口径与九个默认插件的 t88 版本表，更新文档状态；§6.2 加实现校正。交付范围：官方账号登录链路、九个最新兼容插件的构建期预装与运行时保留、去原生标题栏及应用名 DSHA、billion-context 代理启动、dsh-market 真机市场内安装/加载/卸载。提交 `db7a94c`、`d3cc6b5`、`2c04eed`、`812b84b` 均已推送；t88 全量 APK 的实测与残余边界见 §0.1。本版只记录 t80–t88 交付，不改写既有决策状态。
 - **v0.11（2026-12-27，D-11 用户拍板口径）**：① **最低支持 Android 14 / minSdk 34**（取代 D-4/D-10① 的安卓12/31；构建脚本 `build.ps1`/`build-t73-fix.ps1` 已改 34，AndroidManifest 注释同步）；② **局域网访问提升为正式功能**（FR-UI-9 重写：默认关 + 风险披露 + 自选 IP + 固定 token，token 强制，release 包可用）；③ **开机自启开关**（FR-PERM-7 + 权限表 #15：默认关、`BOOT_COMPLETED` receiver、厂商 ROM 系统引导）；④ §2.2 非目标、AD-9、§4.6（决策表加 D-11 行、D-4/D-4追认标被取代）、P-1/P-3/P-4/P-5/P-8、FR-ENG-1、FR-CAP-4（门控保留为防御性代码）、FR-UI-10、权限表 files 行、FR-AUTO-1、§7.3 清单 minSdk、§8 兼容、R-1、Q-6、M0/M2a/M2b、§12 DoD 真机矩阵全部同步。历史证据文件（`spike/evidence/*` 等）不改写；决策登记见 [`docs/decisions/D-11-min-sdk34-and-lan-access.md`](decisions/D-11-min-sdk34-and-lan-access.md)。

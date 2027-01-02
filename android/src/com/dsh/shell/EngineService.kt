@@ -62,6 +62,8 @@ class EngineService : Service() {
         // 不影响首次冷启；同进程内 Activity 重建/重开时服务已在跑，原 ACTION_LISTEN
         // 广播发出时进程里还没有 Activity 的 receiver —— 由 onStartCommand 重发补链。
         @Volatile var lastEntryUrl: String? = null
+        // M4 FR-AUTO：进程级引擎端口（TriggerReceiver 冷启动兜底初始化取此值）。
+        @Volatile var currentEnginePort: Int = 0
         // t80：API 37 真机实证，同进程动态 RECEIVER_NOT_EXPORTED receiver 收不到
         // 隐式 action 自广播（dumpsys：enq 后 terminalCount=0、dispatchClockTime=1970
         // 永不派发），t79「重发广播补链」无效。改为进程内直接回调（壳 Activity 与
@@ -134,6 +136,14 @@ class EngineService : Service() {
         // 到达时也会回调，覆盖 onCreate 时 binder 尚未送达的冷启动路径。
         ShellAccess.observe(shizukuAuthObserver)
         LocalAdb.install(applicationContext)
+        // M4 FR-AUTO：自动化引擎初始化（规则库 + 重排闹钟/围栏）+ 充电广播注册。
+        com.dsh.shell.trigger.TriggerHub.init(
+            applicationContext,
+            com.dsh.shell.trigger.RuleStore(applicationContext),
+            { currentEnginePort },
+        )
+        com.dsh.shell.trigger.TriggerHub.sync()
+        com.dsh.shell.trigger.TriggerReceiver.registerPowerReceiver(applicationContext)
         // t29：后台态经 startService 回退启动时，startForeground 也可能被拒——
         // 吞掉，服务照跑；Activity 恢复前台后可再触发前台化（冒烟口径保命优先）。
         try {
@@ -189,6 +199,8 @@ class EngineService : Service() {
             try {
                 // t80：重启期间旧 entryUrl 失效，先清缓存，避免 UI 拿到过期地址。
                 lastEntryUrl = null
+                // 登录修复：重启即拆旧回环中继，等新引擎 listen 后按新端口重建。
+                LanLoopbackRelay.stop()
                 val engineDir = EngineInstaller.ensure(this) ?: run {
                     engineStartFailed("engine ensure FAILED", attempt)
                     return@Thread
@@ -233,12 +245,31 @@ class EngineService : Service() {
                 ControlChannel.setTeeLogFile(
                     java.io.File(filesDir, "dsh-home/engine-stdout.log"),
                 )
-                ControlChannel.start(ctrlRead) { port, protocol, entryUrl ->
+                ControlChannel.start(applicationContext, ctrlRead) { port, protocol, entryUrl ->
                     Log.i(TAG, "engine listening $protocol://127.0.0.1:$port entryUrl=$entryUrl")
-                    lastEntryUrl = entryUrl
+                    // 登录修复（LAN 模式）：引擎只绑 LAN IP，App 内 WebView 若直接用该 origin，
+                    // 上游账号登录的 OAuth 回环回调会因非回环 origin 失败（Could not sign in），
+                    // 壳的 CSP 注入/插件资源兼容层也只对回环主帧生效。在 127.0.0.1:<port> 起
+                    // 纯 TCP 中继后把入口 URL 改写为回环形态下发给 UI；PC 仍直连引擎 LAN 监听。
+                    // 绑定失败（端口被占）则保留 LAN 入口，App 其余功能可用，只记日志。
+                    val webEntry = if (lanEnabled) {
+                        val target = runCatching { java.net.URI(entryUrl).host }.getOrNull() ?: lanHost
+                        if (LanLoopbackRelay.start(target, port)) {
+                            LanLoopbackRelay.loopbackEntryUrl(entryUrl, port)
+                        } else {
+                            Log.w(TAG, "lan loopback relay unavailable; keep LAN entry $entryUrl")
+                            entryUrl
+                        }
+                    } else {
+                        entryUrl
+                    }
+                    lastEntryUrl = webEntry
                     // T73-FIX：listen 成功即武装 watchdog + 保活闹钟（进程级保活从
                     // 此刻起算；重启路径走同一回调，重排即可）。
                     enginePort = port
+                    currentEnginePort = port
+                    // M4 FR-AUTO：引擎 listen 成功即初始化自动化引擎（重排闹钟/围栏）。
+                    com.dsh.shell.trigger.TriggerHub.onEngineListening(port)
                     startWatchdog()
                     scheduleKeepaliveAlarm()
                     releaseWakeLock()
@@ -246,7 +277,27 @@ class EngineService : Service() {
                     // onResume 读到旧失败文件会跳过 maybeStartService，UI 卡死。
                     runCatching { File(filesDir, LAST_FAILURE_FILE).delete() }
                         .onFailure { Log.e(TAG, "clear last failure FAILED: ${it.message}") }
-                    notifyUi(ACTION_LISTEN, entryUrl)
+                    notifyUi(ACTION_LISTEN, webEntry)
+                    // t8：开启即检查——引擎每次启动自动检查一次更新（不周期轮询，
+                    // PRD §7.5 硬规则 3）。后台线程只查清单，绝不下载；重启后再次
+                    // 检查是预期行为。开关关闭时 autoCheckOnEngineStart 直接跳过。
+                    Thread({
+                        runCatching {
+                            val settings = EngineUiSettings.ofFile(filesDir)
+                            val url = EngineChannels.manifestUrl(
+                                EngineChannel.of(settings.channel), settings.customSource,
+                            )
+                            val shellCode = runCatching {
+                                packageManager.getPackageInfo(packageName, 0).versionCode.toInt()
+                            }.getOrDefault(0)
+                            val result = EngineUpdater.autoCheckOnEngineStart(
+                                filesDir, url, EngineKeys.load(filesDir),
+                                Build.SUPPORTED_ABIS.toList(), Build.VERSION.SDK_INT,
+                                shellCode, EngineUpdater.currentEngineVersion(filesDir),
+                            )
+                            Log.i(TAG, "auto check on engine start -> ${result::class.simpleName}")
+                        }.onFailure { Log.e(TAG, "auto check on engine start FAILED: ${it.message}") }
+                    }, "engine-update-check").apply { isDaemon = true; start() }
                 }
             } catch (e: Exception) {
                 engineStartFailed("engine thread FAILED: ${e.javaClass.name}: ${e.message}", attempt)
@@ -271,6 +322,7 @@ class EngineService : Service() {
         notifyUi(ACTION_DIED, reason)
         cancelKeepaliveAlarm()
         releaseWakeLock()
+        LanLoopbackRelay.stop()
         stopSelf()
     }
 
@@ -312,23 +364,38 @@ class EngineService : Service() {
         pendingWatchdog = watchdogExecutor.schedule(task, WATCHDOG_INTERVAL_MS, java.util.concurrent.TimeUnit.MILLISECONDS)
     }
 
-    /** HTTP GET / 探活（2s 超时；拿到 HTTP 状态行才算活；异常即判死并记原因）。 */
+    /**
+     * HTTP GET / 探活（2s 超时；拿到 HTTP 状态行才算活；异常即判死并记原因）。
+     * t24：探活 host 与 TriggerHub.engineOrigin 同口径——从 lastEntryUrl 解析
+     * host（IPv6 加方括号）；LAN 模式引擎只绑局域网 IP，硬编码 127.0.0.1 会
+     * ConnectException 误杀重启（触发端口清零 → Agent 规则恒 engine_offline）。
+     * 解析失败回落 127.0.0.1（回环模式行为不变）。
+     */
     private fun probeEngine(port: Int): Boolean {
+        val host = probeEngineHost()
         return runCatching {
-            val conn = java.net.URL("http://127.0.0.1:$port/").openConnection() as java.net.HttpURLConnection
-            conn.apply {
-                connectTimeout = WATCHDOG_PROBE_TIMEOUT_MS.toInt()
-                readTimeout = WATCHDOG_PROBE_TIMEOUT_MS.toInt()
-                requestMethod = "GET"
-                useCaches = false
-                setRequestProperty("Connection", "close")
+            // t25：改 TCP Socket 探活——HttpURLConnection 受 network_security_config
+            // 明文域限制（LAN 模式探 192.168.x.x 抛 Cleartext not permitted → 误杀）。
+            // Socket 建连不受明文策略约束，且「端口可连」即证明引擎进程活着（与 401 等价口径）。
+            val socket = java.net.Socket()
+            socket.apply {
+                connect(java.net.InetSocketAddress(host, port), WATCHDOG_PROBE_TIMEOUT_MS.toInt())
+                soTimeout = WATCHDOG_PROBE_TIMEOUT_MS.toInt()
             }
-            val code = conn.responseCode
-            Log.i(TAG, "watchdog probe :$port -> HTTP $code")
-            code in 100..599  // 任何 HTTP 状态行（含 401 未授权）都算引擎活着
-        }.onFailure { Log.w(TAG, "watchdog probe :$port FAILED: " + it.javaClass.name + ": " + it.message) }
+            socket.close()
+            Log.i(TAG, "watchdog probe $host:$port -> TCP connect OK")
+            true
+        }.onFailure { Log.w(TAG, "watchdog probe $host:$port FAILED: " + it.javaClass.name + ": " + it.message) }
          .getOrDefault(false)
     }
+
+    /** watchdog 探活 host（t24）：lastEntryUrl 的 host（IPv6 加方括号），回落 127.0.0.1。 */
+    private fun probeEngineHost(): String = runCatching {
+        val entryUrl = lastEntryUrl ?: return "127.0.0.1"
+        val u = java.net.URL(entryUrl)
+        val host = u.host?.takeIf { it.isNotEmpty() } ?: "127.0.0.1"
+        if (':' in host) "[$host]" else host  // IPv6 字面量须带方括号
+    }.getOrNull() ?: "127.0.0.1"
 
     /**
      * 引擎死亡恢复（进程级）：引擎与壳同进程（libnode in-process），同一进程内
@@ -349,6 +416,10 @@ class EngineService : Service() {
         watchdogEpoch++  // 使所有旧代际任务失效
         engineStarted = false
         enginePort = 0
+        currentEnginePort = 0
+        // M4 FR-AUTO：引擎死亡，自动化 Agent 动作后续落 engine_offline。
+        com.dsh.shell.trigger.TriggerHub.onEngineStopped()
+        LanLoopbackRelay.stop()
         cancelKeepaliveAlarm()
         scheduleKeepaliveAlarm(KEEPALIVE_RESTART_DELAY_MS)
         acquireWakeLock()
@@ -405,6 +476,7 @@ class EngineService : Service() {
         watchdogRunnable?.let { handler.removeCallbacks(it) }
         watchdogRunnable = null
         runCatching { watchdogExecutor.shutdownNow() }
+        LanLoopbackRelay.stop()
         cancelKeepaliveAlarm()
         releaseWakeLock()
     }

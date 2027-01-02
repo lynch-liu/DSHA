@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- t71：Material Symbols outline（power_setting）——引擎停止。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24"
+    android:tint="#FFADB2B8">
+    <path android:fillColor="#FFADB2B8" android:pathData="M11,2H13V13H11V2M7,4H9V11H7V4M16.99,11.01L19,13L16.99,15.01L14.98,13L16.99,11.01M8,16H16V18H8V16Z" />
+</vector>

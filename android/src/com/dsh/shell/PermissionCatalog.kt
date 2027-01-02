@@ -1,6 +1,7 @@
 package com.dsh.shell
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -33,6 +34,11 @@ import android.provider.Settings
  * D-11 新增第 15 项 boot_autostart（FR-PERM-7/FR-AUTO-1）：开机自启开关——
  * 用户设置项（ToggleSwitch），不是系统权限；默认关闭，权限页显式开启。
  */
+
+/** t18：title/purpose 存资源键名（object 无 Context 不可用 strKey），展示时按名解析。 */
+fun PermissionItem.displayTitle(ctx: Context): String = ctx.strKey(title)
+fun PermissionItem.displayPurpose(ctx: Context): String = ctx.strKey(purpose)
+
 enum class PermissionKind { RUNTIME, SETTINGS, ALWAYS_GRANTED, TOGGLE }
 
 data class PermissionItem(
@@ -51,8 +57,8 @@ object PermissionCatalog {
     val all: List<PermissionItem> = listOf(
         PermissionItem(
             id = "notifications",
-            title = "通知",
-            purpose = "引擎就绪/安装/升级通知通道（前台服务常驻通知）",
+            title = "dsh_perm_title_notifications",
+            purpose = "dsh_perm_purpose_notifications",
             kind = PermissionKind.RUNTIME,
             // P-3：API 31–32 安装后通知默认开启，不弹运行时框；API 33+ 才弹。
             // 字面量而非 Manifest.permission.POST_NOTIFICATIONS：后者在 API 31
@@ -62,8 +68,8 @@ object PermissionCatalog {
         ),
         PermissionItem(
             id = "battery",
-            title = "电池优化豁免",
-            purpose = "避免系统杀引擎进程（保活引导，M2 承接）",
+            title = "dsh_perm_title_battery",
+            purpose = "dsh_perm_purpose_battery",
             kind = PermissionKind.SETTINGS,
             settingsAction = Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
             settingsData = Uri.parse("package:com.dsh.shell"),
@@ -71,30 +77,37 @@ object PermissionCatalog {
         ),
         PermissionItem(
             id = "files",
-            title = "所有文件访问",
-            purpose = "引擎载荷目录读写（assets engine.zip 解包）",
+            title = "dsh_perm_title_files",
+            purpose = "dsh_perm_purpose_files",
             kind = PermissionKind.SETTINGS,
             settingsAction = Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
             settingsData = Uri.parse("package:com.dsh.shell"),
+            // t4：回读口径 Environment.isExternalStorageManager()（授权返回后
+            // statusOf 按此重算，列表随 onResume/onActivityResult 刷新）。
+            checkable = true,
         ),
         PermissionItem(
             id = "accessibility",
-            title = "无障碍",
-            purpose = "受限设置：自动化与键注入增强（M2 Shizuku 增强项前置）",
+            title = "dsh_perm_title_accessibility",
+            purpose = "dsh_perm_purpose_accessibility",
             kind = PermissionKind.SETTINGS,
             settingsAction = Settings.ACTION_ACCESSIBILITY_SETTINGS,
+            // t4：回读口径 enabled_accessibility_services 含本应用无障碍服务组件。
+            checkable = true,
         ),
         PermissionItem(
             id = "notif_access",
-            title = "通知使用权",
-            purpose = "受限设置：读取其他应用通知内容（通知镜像/自动化触发）",
+            title = "dsh_perm_title_notif_access",
+            purpose = "dsh_perm_purpose_notif_access",
             kind = PermissionKind.SETTINGS,
             settingsAction = Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS,
+            // t4：回读口径 enabled_notification_listeners 含本应用监听组件。
+            checkable = true,
         ),
         PermissionItem(
             id = "exact_alarm",
-            title = "精确闹钟",
-            purpose = "自动化定时触发（FR-AUTO-1，API 31+ 特殊访问授权）",
+            title = "dsh_perm_title_exact_alarm",
+            purpose = "dsh_perm_purpose_exact_alarm",
             kind = PermissionKind.SETTINGS,
             settingsAction = Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
             settingsData = Uri.parse("package:com.dsh.shell"),
@@ -102,16 +115,16 @@ object PermissionCatalog {
         ),
         PermissionItem(
             id = "dnd",
-            title = "勿扰访问",
-            purpose = "自动化条件读取免打扰状态",
+            title = "dsh_perm_title_dnd",
+            purpose = "dsh_perm_purpose_dnd",
             kind = PermissionKind.RUNTIME,
             runtimePermissions = arrayOf(Manifest.permission.ACCESS_NOTIFICATION_POLICY),
             checkable = true,
         ),
         PermissionItem(
             id = "write_settings",
-            title = "修改系统设置",
-            purpose = "写入系统设置项（自动化开关）",
+            title = "dsh_perm_title_write_settings",
+            purpose = "dsh_perm_purpose_write_settings",
             kind = PermissionKind.RUNTIME,
             runtimePermissions = arrayOf(Manifest.permission.WRITE_SETTINGS),
             settingsAction = Settings.ACTION_MANAGE_WRITE_SETTINGS,
@@ -119,24 +132,24 @@ object PermissionCatalog {
         ),
         PermissionItem(
             id = "location",
-            title = "位置信息",
-            purpose = "自动化地理围栏条件（使用时允许）",
+            title = "dsh_perm_title_location",
+            purpose = "dsh_perm_purpose_location",
             kind = PermissionKind.RUNTIME,
             runtimePermissions = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION),
             checkable = true,
         ),
         PermissionItem(
             id = "bg_location",
-            title = "后台位置",
-            purpose = "自动化地理围栏条件（所有时间允许；须先授予位置）",
+            title = "dsh_perm_title_bg_location",
+            purpose = "dsh_perm_purpose_bg_location",
             kind = PermissionKind.RUNTIME,
             runtimePermissions = arrayOf(Manifest.permission.ACCESS_BACKGROUND_LOCATION),
             checkable = true,
         ),
         PermissionItem(
             id = "bluetooth",
-            title = "蓝牙",
-            purpose = "蓝牙触发条件（扫描/连接，API 31+ 运行时）",
+            title = "dsh_perm_title_bluetooth",
+            purpose = "dsh_perm_purpose_bluetooth",
             kind = PermissionKind.RUNTIME,
             runtimePermissions = arrayOf(
                 Manifest.permission.BLUETOOTH_SCAN,
@@ -146,24 +159,26 @@ object PermissionCatalog {
         ),
         PermissionItem(
             id = "comms",
-            title = "通讯录",
-            purpose = "自动化条件读取联系人（DSH-Android comms 口径）",
+            title = "dsh_perm_title_comms",
+            purpose = "dsh_perm_purpose_comms",
             kind = PermissionKind.RUNTIME,
             runtimePermissions = arrayOf(Manifest.permission.READ_CONTACTS),
             checkable = true,
         ),
         PermissionItem(
             id = "termux",
-            title = "Termux 集成",
-            purpose = "Termux:API 桥接（M2 承接；dev 构建无强制项）",
+            title = "dsh_perm_title_termux",
+            purpose = "dsh_perm_purpose_termux",
             kind = PermissionKind.SETTINGS,
             settingsAction = Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-            settingsData = Uri.parse("package:com.dsh.shell"),
+            // t4（用户真机验收）：Termux 授权要开的是 Termux 自己的应用详情页
+            //（package:com.termux），此前误开本应用详情页，授权面板不对。
+            settingsData = Uri.parse("package:com.termux"),
         ),
         PermissionItem(
             id = "overlay",
-            title = "悬浮窗",
-            purpose = "悬浮控制入口（受限设置）",
+            title = "dsh_perm_title_overlay",
+            purpose = "dsh_perm_purpose_overlay",
             kind = PermissionKind.SETTINGS,
             settingsAction = Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
             settingsData = Uri.parse("package:com.dsh.shell"),
@@ -173,8 +188,8 @@ object PermissionCatalog {
         // 默认关闭；权限页以 Switch 渲染，状态直读 BootAccess。
         PermissionItem(
             id = "boot_autostart",
-            title = "开机自启",
-            purpose = "开机后自动启动引擎（前台服务常驻）；默认关闭，开启后重启手机即自动拉起",
+            title = "dsh_perm_title_boot_autostart",
+            purpose = "dsh_perm_purpose_boot_autostart",
             kind = PermissionKind.TOGGLE,
             checkable = true,
         ),
