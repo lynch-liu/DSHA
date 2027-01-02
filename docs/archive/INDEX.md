@@ -7,6 +7,7 @@
 | 归档文件 | 原位置 | 说明 | 替代文档 |
 | --- | --- | --- | --- |
 | [`PRD-DSH-WebUI-Android.md`](PRD-DSH-WebUI-Android.md) | `docs/` | 旧版 PRD（v0.12–v0.17） | [`../PRD.md`](../PRD.md) |
+| [`PRD-v2-dsh-2027-01-01.md`](PRD-v2-dsh-2027-01-01.md) | `docs/PRD.md` | DSH 修订版 PRD 留档（v2.0–v2.7，含完整流水与旧哈希） | [`../PRD.md`](../PRD.md)（v3.0） |
 | [`KANBAN.md`](KANBAN.md) | `docs/` | 开发旧看板 | [`../STATUS.md`](../STATUS.md) |
 | [`PROGRESS-2027-01-01.md`](PROGRESS-2027-01-01.md) | `docs/` | 2027-01-01 进展留档 | [`../STATUS.md`](../STATUS.md) |
 | [`M1-readiness.md`](M1-readiness.md) | `docs/` | M1 就绪度简报 | [`../STATUS.md`](../STATUS.md) |
