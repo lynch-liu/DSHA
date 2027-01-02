@@ -38,13 +38,35 @@ $env:PATH = "$JdkHome\bin;$env:PATH"
 # ---- 输入产物（T102/T001 已产出，本卡不重编）----
 $EngineArtifacts = Join-Path $SharedAssets 'spike\evidence\T102\artifacts'
 $EngineZip      = Join-Path $EngineArtifacts 'engine.zip'
-$Prebuilts      = Join-Path $SharedAssets 'engine\prebuilts\arm64-v8a'
-$LibnodeStripped = Join-Path $Prebuilts 'libnode.so.stripped'
 $Keystore       = Join-Path $root 'build\debug.keystore'
 $Build          = Join-Path $root 'build'
 $ApkOut         = Join-Path $Build $Out
 
-foreach ($p in @($EngineZip, $LibnodeStripped, $Platform)) {
+function Get-PrebuiltsDir([string]$abi) {
+    $d = Join-Path $SharedAssets "engine\prebuilts\$abi"
+    if (-not (Test-Path $d)) { throw "missing prebuilts dir for ${abi}: $d" }
+    return $d
+}
+
+function Assert-ElfMachine([string]$filePath, [string]$abi) {
+    $fs = [System.IO.File]::OpenRead($filePath)
+    try {
+        $hdr = New-Object byte[] 20
+        if ($fs.Read($hdr, 0, 20) -lt 20) { throw "ELF header too short: $filePath" }
+        if ($hdr[0] -ne 0x7F -or $hdr[1] -ne 0x45 -or $hdr[2] -ne 0x4C -or $hdr[3] -ne 0x46) {
+            throw "not an ELF file: $filePath"
+        }
+        $machine = [BitConverter]::ToUInt16($hdr, 18)
+        $expected = if ($abi -eq 'x86_64') { 0x003E } elseif ($abi -eq 'arm64-v8a') { 0x00B7 } else { throw "unsupported abi: $abi" }
+        if ($machine -ne $expected) {
+            throw ("ELF e_machine mismatch for {0} ({1}): got 0x{2:X4}, expected 0x{3:X4}" -f $filePath, $abi, $machine, $expected)
+        }
+    } finally {
+        $fs.Dispose()
+    }
+}
+
+foreach ($p in @($EngineZip, $Platform)) {
     if (-not (Test-Path $p)) { throw "missing input: $p" }
 }
 
@@ -87,8 +109,9 @@ foreach ($abi in $abis) {
         # Pass libc++_shared.so by path: adding its directory to -L also exposes
         # the adjacent static libc.a, which the linker would otherwise pull
         # into the PIE and crash before libnode initializes.
+        $abiPrebuilts = Get-PrebuiltsDir $abi
         $runnerArgs = @("--target=$triple", '-O2', '-fno-emulated-tls', '-o', (Join-Path $outDir 'libbili_node.so'),
-            (Join-Path $root 'jni\node_runner.c'), '-L', $Prebuilts,
+            (Join-Path $root 'jni\node_runner.c'), '-L', $abiPrebuilts,
             '-Wl,-rpath,$ORIGIN', '-Wl,--enable-new-dtags', '-lnode', (Get-LibcppShared $abi), '-ldl', '-llog')
         & $Clang @runnerArgs
         if ($LASTEXITCODE -ne 0) { throw "node runner link failed for $abi" }
@@ -188,15 +211,21 @@ if ($LASTEXITCODE -ne 0) { throw 'aapt2 link failed' }
 Write-Host 'aapt2 ok'
 
 # ---- 4) 装配：dex + lib/<abi>/ + assets/engine/（并入 aapt2 基包的 manifest/res）----
+$LibRoot = Join-Path $Build 'lib'
+if (Test-Path $LibRoot) { Remove-Item $LibRoot -Recurse -Force }
 foreach ($abi in $abis) {
     $libDir = Join-Path $Build "lib\$abi"
     New-Item -ItemType Directory -Force -Path $libDir | Out-Null
-    Copy-Item (Join-Path $Build "obj\$abi\libdshshell.so") $libDir
-    Copy-Item $LibnodeStripped (Join-Path $libDir 'libnode.so')
-    Copy-Item (Get-LibcppShared $abi) $libDir
-    Copy-Item (Join-Path $Build "obj\$abi\libdsh_flock.so") (Join-Path $libDir 'libdsh_flock.so')
+    $abiPrebuilts = Get-PrebuiltsDir $abi
+    $abiLibnode = Join-Path $abiPrebuilts 'libnode.so.stripped'
+    if (-not (Test-Path $abiLibnode)) { throw "missing libnode.so.stripped for ${abi}: $abiLibnode" }
+    Copy-Item (Join-Path $Build "obj\$abi\libdshshell.so") $libDir -Force
+    Copy-Item $abiLibnode (Join-Path $libDir 'libnode.so') -Force
+    Assert-ElfMachine (Join-Path $libDir 'libnode.so') $abi
+    Copy-Item (Get-LibcppShared $abi) $libDir -Force
+    Copy-Item (Join-Path $Build "obj\$abi\libdsh_flock.so") (Join-Path $libDir 'libdsh_flock.so') -Force
     $runnerOut = Join-Path $Build "obj\$abi\libbili_node.so"
-    if (Test-Path $runnerOut) { Copy-Item $runnerOut $libDir }
+    if (Test-Path $runnerOut) { Copy-Item $runnerOut $libDir -Force }
 }
 $assetDir = Join-Path $Build 'assets\engine'
 New-Item -ItemType Directory -Force -Path $assetDir | Out-Null
@@ -344,9 +373,16 @@ Write-Host "client version placeholder: inlined $ClientVersion into $ClientVersi
 $PreinstallScript = Join-Path $RepoRoot 'android\ci\preinstall-plugins.mjs'
 $PreinstallWork = Join-Path $Build 't82-pnpm'
 $PreinstallReport = Join-Path $Build 'preinstalled-plugins.json'
-$PnpmCjs = 'C:\LOCAL\DSHA\dsh-src\node_modules\pnpm\bin\pnpm.cjs'
+$PnpmCandidates = @(
+    $env:DSHA_PNPM_CJS,
+    'C:\LOCAL\DSHA\env\dsh-src\node_modules\pnpm\bin\pnpm.cjs',
+    (Get-ChildItem 'C:\LOCAL\DSHA\env\dsh-src\node_modules\.pnpm\pnpm@*\node_modules\pnpm\bin\pnpm.cjs' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName),
+    (Join-Path $PayloadSrc 'node_modules\pnpm\bin\pnpm.cjs')
+) | Where-Object { $_ -and (Test-Path $_) }
+$PnpmCjs = $PnpmCandidates | Select-Object -First 1
 $NodeExe = (Get-Command node -ErrorAction Stop).Source
-if (-not (Test-Path $PnpmCjs)) { throw "missing pnpm entrypoint: $PnpmCjs" }
+if (-not $PnpmCjs) { throw "missing pnpm entrypoint (checked DSHA_PNPM_CJS, env\dsh-src, and payload-staging)" }
+Write-Host "pnpm entrypoint: $PnpmCjs"
 & $NodeExe $PreinstallScript `
     --profile (Join-Path $PayloadSrc 'files\dsh-home\profiles\dsh-mobile') `
     --app-boot (Join-Path $PayloadSrc 'node_modules\@deepseek-ai\dsh-app-boot\lib\index.js') `
@@ -359,8 +395,10 @@ if ($LASTEXITCODE -ne 0) { throw "t82 preinstall failed (exit $LASTEXITCODE); se
 $PnpmPackage = Split-Path -Parent (Split-Path -Parent $PnpmCjs)
 $RuntimePnpmDst = Join-Path $PayloadSrc 'node_modules\pnpm'
 if (-not (Test-Path (Join-Path $PnpmPackage 'bin\pnpm.mjs'))) { throw "missing pnpm runtime: $PnpmPackage" }
-if (Test-Path $RuntimePnpmDst) { Remove-Item $RuntimePnpmDst -Recurse -Force }
-Copy-Item $PnpmPackage $RuntimePnpmDst -Recurse -Force
+if ([System.IO.Path]::GetFullPath($PnpmPackage).TrimEnd('\').ToLower() -ne [System.IO.Path]::GetFullPath($RuntimePnpmDst).TrimEnd('\').ToLower()) {
+    if (Test-Path $RuntimePnpmDst) { Remove-Item $RuntimePnpmDst -Recurse -Force }
+    Copy-Item $PnpmPackage $RuntimePnpmDst -Recurse -Force
+}
 if (-not (Test-Path (Join-Path $RuntimePnpmDst 'bin\pnpm.mjs'))) { throw "pnpm runtime staging failed: $RuntimePnpmDst" }
 # Android engine preload: pins plugin temp paths to the app-private directory
 # and publishes the executable Node launcher to plugin host code.
