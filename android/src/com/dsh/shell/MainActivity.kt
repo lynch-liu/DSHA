@@ -114,8 +114,8 @@ class MainActivity : Activity() {
                 listenTimeout = null
                 startAttempts = 0
                 Log.i(TAG, "engine listening: $engineUrl")
-                status.text = "engine ready"
-                status.setTextColor(0xFF138A4A.toInt())
+                status.text = ""
+                status.visibility = View.GONE
                 dismissSplash()
                 loadEngine(listeningUrl)
                 cleanOrphanWebOrigins(listeningUrl)
@@ -135,8 +135,8 @@ class MainActivity : Activity() {
                 EngineService.lastEntryUrl = null
                 Log.w(TAG, "engine died: $reason")
                 dismissSplash() // 引擎失败也要撤开屏层，否则错误 UI 被黑层盖住
-                status.text = "engine exited: $reason"
-                status.setTextColor(0xFFB22222.toInt())
+                status.visibility = View.VISIBLE
+                status.setTextColor(DshUi.ERR)
                 status.setOnClickListener { restartEngine() }
                 status.text = "engine exited: $reason — tap to restart"
                 // t71 F1：引擎管理页状态卡即时刷新（死亡不等下一轮询）。
@@ -160,6 +160,9 @@ class MainActivity : Activity() {
     /** m2a-keepalive UI 一键重启：stop+start 重走 maybeStartService 的完整武装路径。 */
     private fun restartEngine() {
         Log.i(TAG, "ui restart requested")
+        status.text = "starting engine…"
+        status.setTextColor(DshUi.TEXT3)
+        status.visibility = View.VISIBLE
         runCatching { stopService(Intent(this, EngineService::class.java)) }
         startService(Intent(this, EngineService::class.java))
     }
@@ -540,10 +543,13 @@ class MainActivity : Activity() {
             setBackgroundColor(Color.BLACK)
         }
         status = TextView(this).apply {
-            textSize = 14f
-            setTextColor(0xFFB0B0B0.toInt())
-            setPadding(16, 16, 16, 16)
-            text = "starting engine…"
+            textSize = 13f
+            gravity = Gravity.CENTER_VERTICAL
+            setBackgroundColor(DshUi.SURFACE)
+            setTextColor(DshUi.TEXT3)
+            setPadding(DshUi.dp(this@MainActivity, 16), DshUi.dp(this@MainActivity, 10), DshUi.dp(this@MainActivity, 16), DshUi.dp(this@MainActivity, 10))
+            text = ""
+            visibility = View.GONE
         }
         webView = WebView(this).apply {
             settings.allowFileAccess = true
@@ -592,8 +598,8 @@ class MainActivity : Activity() {
             addView(popupLayer, FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         })
-        // t71：状态行避开状态栏（时间/电量），DSH 页底色。
-        DshUi.applySystemBarInsets(root, 8, 0)
+        // 状态栏避开系统栏，正常态不占顶栏高度（status 默认 GONE，仅异常/重试时显示）。
+        DshUi.applySystemBarInsets(root, 0, 0)
         root.setBackgroundColor(DshUi.BG)
         // M4 品牌开屏（用户 m00386）：黑底填满整屏 + logo 等比缩放居中。
         // 叠加在 popupLayer 之上；引擎 ready / 首帧 / 引擎死亡任一路径撤层（dismissSplash）。
@@ -890,7 +896,8 @@ class MainActivity : Activity() {
             val failure = lastFailureText()
             if (failure != "unknown (no failure record)") {
                 status.text = "engine exited: $failure — tap to restart"
-                status.setTextColor(0xFFB22222.toInt())
+                status.setTextColor(DshUi.ERR)
+                status.visibility = View.VISIBLE
                 return
             }
         }
@@ -977,13 +984,15 @@ class MainActivity : Activity() {
                 if (startAttempts >= MAX_START_ATTEMPTS) {
                     Log.e(TAG, "engine never listened after $MAX_START_ATTEMPTS attempts")
                     status.text = "DSH engine unavailable — tap screen to retry"
-                    status.setTextColor(0xFFC62828.toInt())
+                    status.setTextColor(DshUi.ERR)
+                    status.visibility = View.VISIBLE
                     engineStartArmed = false // 允许用户点按后重新武装
                     return
                 }
                 val delay = minOf(BASE_BACKOFF_MS * (1L shl (startAttempts - 1)), 30_000L)
                 status.text = "engine not responding — retry in ${delay / 1000}s (attempt $startAttempts/$MAX_START_ATTEMPTS)"
-                status.setTextColor(0xFFB26A00.toInt())
+                status.setTextColor(DshUi.WARN)
+                status.visibility = View.VISIBLE
                 Log.w(TAG, "no entryUrl in ${LISTEN_TIMEOUT_MS}ms; retry $startAttempts/$MAX_START_ATTEMPTS in ${delay}ms")
                 handler.postDelayed({ startEngineService() }, delay)
             }
@@ -995,6 +1004,8 @@ class MainActivity : Activity() {
     private fun loadEngine(url: String?) {
         if (url == null) {
             status.text = "engine produced no entryUrl"
+            status.setTextColor(DshUi.ERR)
+            status.visibility = View.VISIBLE
             return
         }
         webView.loadUrl(url)

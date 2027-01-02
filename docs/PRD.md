@@ -1,11 +1,11 @@
-# DSHA 产品需求文档（PRD）v3.1
+# DSHA 产品需求文档（PRD）v3.2
 
-> **唯一活需求文档**。本版在 v3.0（基于 `8a3e6ce` 核实代码）基础上，正式纳入用户确立的三项核心产品支柱：**三层全域文件系统控制**、**App 经验记忆自动闭环**、**原生扩展页与 Web 注入区视觉规范/对齐改造**。
+> **唯一活需求文档**。本版在 v3.1 基础上同步 UI 精简整改（分支 `feat/ui-streamline`）：隐藏正常态顶部 `"engine ready"` 横幅、原生设置中心由 7 页精简为 **4 大对齐分组**、修复弹窗未 `.show()` 与双层卡片框线缺陷，并美化 Web UI 设置注入卡片。
 > 完整历史版本留档：[`archive/PRD-v2-dsh-2027-01-01.md`](archive/PRD-v2-dsh-2027-01-01.md)（v2.0–v2.7 原稿）、[`archive/PRD-DSH-WebUI-Android.md`](archive/PRD-DSH-WebUI-Android.md)（v0.12–v0.17）。
 
 | 项 | 内容 |
 | --- | --- |
-| 文档版本 | **v3.1** |
+| 文档版本 | **v3.2** |
 | 更新日期 | 2027-01-02 |
 | 适用范围 | `com.dsh.shell`（应用名 `DSHA`）/ `minSdk 34`（Android 14+）/ `targetSdk 36` / `versionCode 1` / `versionName 0.1.0-dev` |
 | 引擎基线 | `@deepseek-ai/dsh` **`0.4.0-rc.1`**（内嵌 Node `>=24.22.3` bionic `libnode.so`；profile 技术标识保留 `dsh-mobile`） |
@@ -78,7 +78,7 @@
 | **能力桥与设备工具** | `CapabilityHub.kt` + `DeviceShell.kt` | 经 `DSH_BRIDGE_FD` socketpair 暴露 **18 个设备工具**；`DeviceShell` 统一封装 Shizuku/LocalAdb、`execViaLinker64()`、`prootLaunch()` 与后台屏操作 |
 | **配置与兼容层** | `ProfilePatchMerge.kt` / `PluginAssetCompat.kt` | 升级保留用户 `cordis.patch.yml`；请求期为缺失 `./assets/*` 导出或裸根引用的插件提供只读资源别名 |
 | **LAN 与回环中继** | `LanAccess.kt` / `LanLoopbackRelay.kt` / `LoopbackPort.kt` | LAN 开关默认关 + token 强制；代理 `127.0.0.1` 解决 LAN 模式下 OAuth 回调 origin 限制 |
-| **原生设置中心** | `SettingsActivity.kt` | **7 个分组入口**：权限 / 手机能力 / Shizuku·ADB（含 LAN）/ 引擎 / 自动化 / 诊断 / App 经验记忆 |
+| **原生设置中心** | `SettingsActivity.kt` | **4 个精简分组入口**：权限与控制（Shizuku·ADB + 能力五开关 + 权限清单与自启）/ 引擎与连接（引擎管理 + LAN + 悬浮球 + 诊断）/ 自动化 / App 经验记忆 |
 | **自动化与经验记忆** | `TriggerHub` / `AutomationActivity.kt` / `AppNotesStore.kt` | 规则触发、冷却与日限静默防打扰；三层 App 经验记忆（内置指南 + 动态笔记信封格式） |
 | **引擎升级器** | `EngineUpdater.kt` / `EngineManagementScreen.kt` | 检出、断点下载、64 KB 流式 SHA-256 与 Ed25519 验签、暂存、探针激活与回滚 |
 
@@ -94,9 +94,9 @@
 | --- | --- | --- | --- |
 | `FR-ONB-1` | 首启校验并解压 APK 内嵌 `engine.zip` 至 `files/engine-<sha16>/`，不联网下载引擎 | ✅ 已交付 | 出厂 assets 只读保留可兜底 |
 | `FR-ONB-2` | 内嵌 Node 运行时与 `dsh` 引擎，壳更新可安全刷新内置资产 | ✅ 已交付 | 双 ABI 槽位受 [`STATUS.md`](STATUS.md) 中 `build.ps1` 混包缺陷影响，待阶段二修复 |
-| `FR-UI-1` | 全屏 WebView 承载官方 dsh Web，独立 Activity 承载原生管理页 | ✅ 已交付 | — |
+| `FR-UI-1` | 全屏 WebView 承载官方 dsh Web，独立 Activity 承载原生管理页；**正常运行时隐藏顶部 `"engine ready"` 状态条**（`View.GONE`，仅启动重试或异常退出时展示可点击横幅） | ✅ 已交付 | `feat/ui-streamline` 已隐藏常规状态条 |
 | `FR-UI-2` | 原生权限页（15 项 `PermissionCatalog`），支持状态重算与一键体检 | ✅ 已交付 | 含开机自启开关（默认关） |
-| `FR-UI-3` | 原生设置中心 **7 个分组入口**：权限、手机能力（五组开关）、Shizuku·ADB（含 LAN）、引擎、自动化、诊断、App 经验记忆 | ✅ 已交付 | 见 [`SettingsActivity.kt`](../android/src/com/dsh/shell/SettingsActivity.kt) |
+| `FR-UI-3` | 原生设置中心精简为 **4 大分组入口**：①权限与控制（Shizuku·ADB + 五组能力开关 + 15 项权限与自启）、②引擎与连接（引擎管理 + LAN 访问 + 悬浮球 + 诊断自检/失败日志）、③自动化、④App 经验记忆 | ✅ 已交付 | 见 [`SettingsActivity.kt`](../android/src/com/dsh/shell/SettingsActivity.kt) |
 | `FR-UI-4` | 在 dsh Web 设置页注入只读「Android 设备」区块与跳转按钮 | ✅ 已交付 | 由 `@dsh-android/plugin-android-settings` 提供 |
 | `FR-UI-5` | 壳层 `en / zh / ru` 三语资源全量对齐（383 键 × 3），俄语零中文残留 | ✅ 已交付 | Web 设置区块另含 `ja` |
 | `FR-UI-6` | 俄语（`ru-RU`）冷启动设置页无崩溃 | 🟡 部分交付 | 已补 Application 级兜底注入；无 root 切系统语言真机终验待补 |
@@ -105,7 +105,7 @@
 | `FR-UI-9` | 局域网访问（D-11）：默认关、风险披露、自选 IP、强制 token、固定端口 `8787`、白名单 IP 与 NSC/CSP 同步 | 🟡 部分交付 | 开关、回环中继与 watchdog 同源修复已落盘；LAN 模式下完整 TLS/严格 NSC 策略仍待强化 |
 | `FR-UI-10` | 诊断入口（`ReliabilityDoctor` 一键体检 + 上次引擎失败原因弹窗） | ✅ 已交付 | — |
 | `FR-UI-11` | **App 经验记忆自动闭环（对齐 DSH-Android）**：① 存储与管理页（`AppNotesStore` `{nextId, notes}` 信封格式、单条合并保存、回环接口）；② **自动注入**：进入某 App 前自动向 Agent 提供对应笔记与 `APP.md` 指南；③ **自动沉淀**：任务完成后自动记录有效路径与踩坑陷阱 | 🟡 部分交付 | 存储与原生管理页已交付；**自动注入与任务后自动反思沉淀待补齐** |
-| `FR-UI-12` | **原生扩展页与 Web 注入区视觉规范与对齐改造**：覆盖 `SettingsActivity`、`PermissionActivity`、`EngineManagementScreen`、`AutomationActivity`、`AppNotes` 页及 `@dsh-android/plugin-android-settings` 注入区块；统一 `8dp`/`16dp` 间距网格、外边距与手势栏安全区（insets），确保同行图标/文字/按钮/开关**严格垂直居中对齐**、字号与卡片边框统一，并通过真机截图逐页复核 | 📋 规划中 | 高优先级；短期先做现有视图对齐修复，阶段三迁移 Gradle 后统一用 **Jetpack Compose + Material 3** 重构 |
+| `FR-UI-12` | **原生扩展页与 Web 注入区视觉规范与对齐改造**：覆盖 `SettingsActivity`、`UiKit`、`PermissionActivity`、`EngineManagementScreen`、`AutomationActivity`、`AppNotes` 页及 `@dsh-android/plugin-android-settings` 注入区块；统一 `8dp`/`16dp` 间距网格、外边距与手势栏安全区（insets），确保同行图标/文字/按钮/开关**严格垂直居中对齐**、字号与卡片边框统一，并通过真机截图逐页复核 | 🟡 部分交付 | 第一批已完成（`feat/ui-streamline`：去除双层卡片、修复 3 处未 `.show()` 弹窗与 2 处漏 `addView` 按钮、统一开关/圆点/按钮对齐、美化 Web 设置卡片）；阶段三迁移 Gradle 后用 **Jetpack Compose + Material 3** 彻底重构 |
 
 ### 5.2 引擎与插件生态（`FR-ENG` / `FR-COMPAT`）
 
@@ -246,6 +246,7 @@
 
 | 版本 | 日期 | 摘要 |
 | --- | --- | --- |
+| **v3.2** | 2027-01-02 | 同步 `feat/ui-streamline` 界面精简整改：`FR-UI-1` 隐藏正常态顶部 `"engine ready"` 横幅；`FR-UI-3` 将原生设置中心由 7 页精简整合为 **4 大分组**（权限与控制 / 引擎与连接 / 自动化 / App 经验记忆）；`FR-UI-12` 第一批对齐、弹窗修复与 Web 注入卡片美化落地 |
 | **v3.1** | 2027-01-02 | 纳入用户明确的产品愿景与体验痛点：新增 **`G9` / `FR-FS-1..4`（三层全域文件系统控制 + 安全锁）**；将 **`FR-UI-11`（App 经验记忆）** 升级为包含「进入自动注入 + 结束自动沉淀」的完整闭环；新增 **`FR-UI-12`（原生扩展页与 Web 注入区视觉规范与对齐改造）** 与开放决策 **`O-8`** |
 | **v3.0** | 2027-01-02 | 基于 `8a3e6ce` 真实代码重写精简为唯一活文档：统一为 **8 个预装 npm 插件 + 4 个内置插件**、**18 个设备工具**、**7 个原生设置入口**、**9 条深链路由**；正式纳入 M4.1–M4.3（`linker64`/`proot`）、`FR-CAP-8`（`screen_type`）、`FR-DATA-1/2`（数据外置/迁移）、`FR-ENG-8`（插件锁版）；清理已关闭旧项（U-4/U-7/U-9）、重复 `v2.7` 记录与 `t25`/`t26` 流水冗余；旧稿完整留档至 [`archive/PRD-v2-dsh-2027-01-01.md`](archive/PRD-v2-dsh-2027-01-01.md) |
 | v2.0–v2.7 | 2026-12-29 – 2027-01-01 | DSH 期间按实现态持续追加的版本（已归档于 [`archive/PRD-v2-dsh-2027-01-01.md`](archive/PRD-v2-dsh-2027-01-01.md)） |

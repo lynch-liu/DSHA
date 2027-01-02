@@ -90,15 +90,25 @@ internal object DshUi {
         )
     }
 
-    /** 卡片：#2C2C2E、R16、0.5dp #1FFFFFFF 描边（§1.1 卡片）。 */
+    /** 卡片：#2C2C2E、R16、0.5dp #1FFFFFFF 描边（统一左右 16dp、上下 12dp 内边距）。 */
     fun card(ctx: Context, child: View, padDp: Int = 16): LinearLayout = LinearLayout(ctx).apply {
         orientation = LinearLayout.VERTICAL
         setBackground(rounded(ctx, SURFACE, 16, BORDER_MID))
-        setPadding(dp(ctx, padDp), dp(ctx, padDp / 2), dp(ctx, padDp), dp(ctx, padDp / 2))
+        setPadding(dp(ctx, padDp), dp(ctx, 12), dp(ctx, padDp), dp(ctx, 12))
         addView(child)
         layoutParams = MarginLayoutParams(ctx).apply {
             leftMargin = dp(ctx, 16); rightMargin = dp(ctx, 16)
-            topMargin = dp(ctx, 8); bottomMargin = dp(ctx, 8)
+            topMargin = dp(ctx, 6); bottomMargin = dp(ctx, 6)
+        }
+    }
+
+    /** 卡片内发丝线分隔符。 */
+    fun divider(ctx: Context): View = View(ctx).apply {
+        setBackgroundColor(BORDER)
+        layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, px(ctx, 0.5f).coerceAtLeast(1),
+        ).apply {
+            topMargin = dp(ctx, 4); bottomMargin = dp(ctx, 4)
         }
     }
 
@@ -129,15 +139,16 @@ internal object DshUi {
             }
         }
 
-    /** 分节标题：14sp/22 TEXT3。 */
-    fun sectionTitle(ctx: Context, text: String): TextView = TextView(ctx).apply {
+    /** 分节标题：13sp 辅助色；inCard=true 时左右边距归零与卡片正文齐平。 */
+    fun sectionTitle(ctx: Context, text: String, inCard: Boolean = false): TextView = TextView(ctx).apply {
         this.text = text
         setTextColor(TEXT3)
-        textSize = 14f
+        textSize = 13f
         setLineSpacing(0f, 1.3f)
-        setPadding(0, dp(ctx, 10), 0, dp(ctx, 6))
+        setPadding(0, dp(ctx, 12), 0, dp(ctx, 4))
         layoutParams = MarginLayoutParams(ctx).apply {
-            leftMargin = dp(ctx, 16); rightMargin = dp(ctx, 16)
+            val h = if (inCard) 0 else dp(ctx, 16)
+            leftMargin = h; rightMargin = h
         }
     }
 
@@ -163,7 +174,7 @@ internal object DshUi {
     /** 辅助文案：12sp/18 TEXT3。 */
     fun caption(ctx: Context, text: String, color: Int = TEXT3): TextView = bodyText(ctx, text, color, 12f)
 
-    /** 按钮行：次=Outline Md、主=Primary Md，右对齐，间距 8dp（§1.6）。 */
+    /** 按钮行：次=Outline Md、主=Primary Md，右对齐，按钮间 8dp（末按钮贴齐右缘）。 */
     fun buttonRow(
         ctx: Context,
         secondary: ((View) -> Unit)? = null,
@@ -172,27 +183,32 @@ internal object DshUi {
         primaryLabel: String? = null,
         danger: ((View) -> Unit)? = null,
         dangerLabel: String? = null,
+        inCard: Boolean = false,
     ): LinearLayout = LinearLayout(ctx).apply {
         orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.END
-        setPadding(dp(ctx, 16), dp(ctx, 12), dp(ctx, 16), dp(ctx, 16))
+        gravity = Gravity.END or Gravity.CENTER_VERTICAL
+        setPadding(0, dp(ctx, 12), 0, if (inCard) dp(ctx, 4) else dp(ctx, 12))
+        var added = 0
+        fun addStyled(label: String, variant: BtnVariant, cb: (View) -> Unit) {
+            val btn = button(ctx, label, variant, BtnSize.MD, cb)
+            if (added > 0) {
+                (btn.layoutParams as LinearLayout.LayoutParams).marginStart = dp(ctx, 8)
+            }
+            addView(btn)
+            added++
+        }
         if (secondary != null && secondaryLabel != null) {
-            addView(button(ctx, secondaryLabel, BtnVariant.OUTLINE, BtnSize.MD) {
-                secondary(it)
-            })
+            addStyled(secondaryLabel, BtnVariant.OUTLINE, secondary)
         }
         if (primary != null && primaryLabel != null) {
-            addView(button(ctx, primaryLabel, BtnVariant.PRIMARY, BtnSize.MD) {
-                primary(it)
-            })
+            addStyled(primaryLabel, BtnVariant.PRIMARY, primary)
         }
         if (danger != null && dangerLabel != null) {
-            addView(button(ctx, dangerLabel, BtnVariant.DANGER, BtnSize.MD) {
-                danger(it)
-            })
+            addStyled(dangerLabel, BtnVariant.DANGER, danger)
         }
         layoutParams = MarginLayoutParams(ctx).apply {
-            leftMargin = dp(ctx, 16); rightMargin = dp(ctx, 16)
+            val h = if (inCard) 0 else dp(ctx, 16)
+            leftMargin = h; rightMargin = h
         }
     }
 
@@ -200,6 +216,7 @@ internal object DshUi {
      * 按钮五变体三尺寸（§1.6）。
      * Primary=白底 #F9FAFB+黑字 #0F1115；Outline=透明+0.5dp #29FFFFFF 描边；
      * Ghost=透明无描边；Danger=#F25A5A 白字；Info=#7AAAFF 白字。
+     * 默认 WRAP_CONTENT，避免在竖向容器或单按钮行内出现宽 0 或偏位。
      */
     fun button(
         ctx: Context,
@@ -211,15 +228,17 @@ internal object DshUi {
         return TextView(ctx).apply {
             this.text = label
             textSize = when (size) { BtnSize.SM -> 12f; BtnSize.LG -> 14f; else -> 14f }
+            setSingleLine(true)
             setTextColor(when (variant) {
                 BtnVariant.PRIMARY -> BTN_TEXT
                 BtnVariant.OUTLINE, BtnVariant.GHOST -> TEXT
                 BtnVariant.DANGER, BtnVariant.INFO -> 0xFFFFFFFF.toInt()
             })
             gravity = Gravity.CENTER
+            minHeight = dp(ctx, when (size) { BtnSize.SM -> 36; BtnSize.LG -> 48; else -> 42 })
             val radius = when (size) { BtnSize.SM -> 8; BtnSize.LG -> 16; else -> 12 }
-            val padH = when (size) { BtnSize.SM -> 10; BtnSize.LG -> 24; else -> 16 }
-            val padV = when (size) { BtnSize.SM -> 6; BtnSize.LG -> 12; else -> 10 }
+            val padH = when (size) { BtnSize.SM -> 12; BtnSize.LG -> 24; else -> 16 }
+            val padV = when (size) { BtnSize.SM -> 6; BtnSize.LG -> 12; else -> 9 }
             setPadding(dp(ctx, padH), dp(ctx, padV), dp(ctx, padH), dp(ctx, padV))
             background = when (variant) {
                 BtnVariant.PRIMARY -> rounded(ctx, 0xFFF9FAFB.toInt(), radius)
@@ -228,34 +247,45 @@ internal object DshUi {
                 BtnVariant.DANGER -> rounded(ctx, ERR, radius)
                 BtnVariant.INFO -> rounded(ctx, INFO, radius)
             }
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
-                if (size != BtnSize.SM && size != BtnSize.LG) marginEnd = dp(ctx, 8)
-                if (size == BtnSize.SM) marginEnd = dp(ctx, 8)
-            }
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+            )
             setOnClickListener { onClick(this) }
             contentDescription = label
         }
     }
 
-    /** 带图标前缀的行容器（设置首页七组行 / 子页行）。 */
+    /** 带图标前缀的行容器：inCard=false 为独立卡片行，inCard=true 为卡片内齐平无边框行。 */
     fun iconRow(
         ctx: Context,
         iconRes: String,
         title: String,
         onClick: () -> Unit,
+        subtitle: String? = null,
+        inCard: Boolean = false,
+        showChevron: Boolean = true,
         trailing: (LinearLayout) -> Unit = {},
     ): LinearLayout {
         val row = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = rounded(ctx, SURFACE, 16, BORDER_MID)
-            setPadding(dp(ctx, 14), dp(ctx, 14), dp(ctx, 14), dp(ctx, 14))
             isClickable = true
             isFocusable = true
             setOnClickListener { onClick() }
-            layoutParams = MarginLayoutParams(ctx).apply {
-                leftMargin = dp(ctx, 16); rightMargin = dp(ctx, 16)
-                topMargin = dp(ctx, 6); bottomMargin = dp(ctx, 6)
+            if (inCard) {
+                minimumHeight = dp(ctx, 48)
+                setPadding(0, dp(ctx, 12), 0, dp(ctx, 12))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT,
+                )
+            } else {
+                minimumHeight = dp(ctx, 56)
+                background = rounded(ctx, SURFACE, 16, BORDER_MID)
+                setPadding(dp(ctx, 16), dp(ctx, 14), dp(ctx, 16), dp(ctx, 14))
+                layoutParams = MarginLayoutParams(ctx).apply {
+                    leftMargin = dp(ctx, 16); rightMargin = dp(ctx, 16)
+                    topMargin = dp(ctx, 6); bottomMargin = dp(ctx, 6)
+                }
             }
         }
         val s = dp(ctx, 20)
@@ -266,17 +296,40 @@ internal object DshUi {
             layoutParams = LinearLayout.LayoutParams(s, s)
         }
         row.addView(icon)
-        val titleView = bodyText(ctx, title, TEXT, 16f).apply {
+        val textCol = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
                 marginStart = dp(ctx, 12)
+                marginEnd = dp(ctx, 12)
             }
         }
-        row.addView(titleView)
+        textCol.addView(bodyText(ctx, title, TEXT, if (inCard) 15f else 16f))
+        if (!subtitle.isNullOrBlank()) {
+            textCol.addView(caption(ctx, subtitle, TEXT3).apply {
+                setPadding(0, dp(ctx, 2), 0, 0)
+                maxLines = 2
+                ellipsize = android.text.TextUtils.TruncateAt.END
+            })
+        }
+        row.addView(textCol)
         trailing(row)
+        if (showChevron) {
+            val chevId = ctx.resources.getIdentifier("ic_dsh_chevron_right", "drawable", ctx.packageName)
+            if (chevId != 0) {
+                row.addView(android.widget.ImageView(ctx).apply {
+                    setImageResource(chevId)
+                    setImageTintList(android.content.res.ColorStateList.valueOf(TEXT4))
+                    val cs = dp(ctx, 18)
+                    layoutParams = LinearLayout.LayoutParams(cs, cs).apply {
+                        marginStart = dp(ctx, 4)
+                    }
+                })
+            }
+        }
         return row
     }
 
-    /** 深色自绘弹窗（R28、#2C2C2E、0.5dp #33FFFFFF 描边、24dp 内边距）。 */
+    /** 深色自绘弹窗（R28、#2C2C2E、0.5dp #33FFFFFF 描边、24dp 内边距；透明窗口无方框残影）。 */
     fun darkDialog(
         ctx: Context,
         title: String,
@@ -289,8 +342,12 @@ internal object DshUi {
         holder[0] = dialog
         dialog.setContentView(dialogContent(ctx, title, body, buttons) { holder[0] })
         dialog.window?.apply {
-            decorView.setBackgroundColor(OVERLAY)
-            setDimAmount(0.5f)
+            setBackgroundDrawableResource(android.R.color.transparent)
+            setDimAmount(0.55f)
+            setLayout(
+                (ctx.resources.displayMetrics.widthPixels * 0.90f).toInt(),
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+            )
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 setDecorFitsSystemWindows(false)
             }
@@ -323,18 +380,20 @@ internal object DshUi {
         if (buttons.isNotEmpty()) {
             val row = LinearLayout(ctx).apply {
                 orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.END
+                gravity = Gravity.END or Gravity.CENTER_VERTICAL
                 setPadding(0, dp(ctx, 16), 0, 0)
             }
-            buttons.forEach { entry ->
+            buttons.forEachIndexed { idx, entry ->
                 val (variant, buttonDef) = entry
                 val (label, onClick) = buttonDef
-                row.addView(
-                    button(ctx, label, variant, BtnSize.MD) { _ ->
-                        onClick()
-                        dialogOf()?.dismiss()
-                    },
-                )
+                val btn = button(ctx, label, variant, BtnSize.MD) { _ ->
+                    onClick()
+                    dialogOf()?.dismiss()
+                }
+                if (idx > 0) {
+                    (btn.layoutParams as LinearLayout.LayoutParams).marginStart = dp(ctx, 8)
+                }
+                row.addView(btn)
             }
             root.addView(row)
         }
@@ -440,11 +499,10 @@ internal class DshSwitch(context: Context) : View(context) {
         track.draw(canvas)
         val thumbD = DshUi.dp(context, 24).toFloat()
         val pad = DshUi.dp(context, 4).toFloat()
-        thumbPaint.color = if (checked) 0xFFFFFFFF.toInt() else DshUi.SWITCH_OFF_THUMB
-        canvas.drawCircle(thumbX + thumbD / 2, h / 2, thumbD / 2, thumbPaint)
-        // 滑块目标位
         val target = if (checked) width - thumbD - pad else pad
         if (thumbX == 0f) thumbX = target
+        thumbPaint.color = if (checked) 0xFFFFFFFF.toInt() else DshUi.SWITCH_OFF_THUMB
+        canvas.drawCircle(thumbX + thumbD / 2, h / 2, thumbD / 2, thumbPaint)
     }
 
     private fun resetThumbPos() {
@@ -477,12 +535,12 @@ internal class StateDotView(context: Context) : View(context) {
     }
 
     init {
-        val d = DshUi.dp(context, 12)
-        layoutParams = ViewGroup.LayoutParams(d, d)
+        val d = DshUi.dp(context, 8)
+        layoutParams = LinearLayout.LayoutParams(d, d)
     }
 
     override fun onDraw(canvas: Canvas) {
         paint.color = color
-        canvas.drawCircle(width / 2f, height / 2f, (width / 2f) - 1f, paint)
+        canvas.drawCircle(width / 2f, height / 2f, width / 2f, paint)
     }
 }

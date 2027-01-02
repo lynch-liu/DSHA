@@ -76,18 +76,25 @@ window.__ModuleLoader__.load({
       var name = 'android-settings'
       var inject = ['slots', 'locale']
 
-      /** Minimal inline styles (no theme-token dependency; dark-friendly values). */
+      /** Clean card styles aligned with DSH's dark UI palette & spacing grid. */
       var SECTION_STYLES = {
-        section: { display: 'flex', flexDirection: 'column', gap: '8px', padding: '4px 0 16px' },
-        title: { fontWeight: 600, fontSize: '14px', color: '#E6EAF2' },
-        row: { display: 'flex', justifyContent: 'space-between', fontSize: '13px' },
-        k: { color: '#9AA4B2' },
-        v: { color: '#E6EAF2' },
-        button: {
-          marginTop: '4px', padding: '8px 12px', fontSize: '13px',
-          background: '#2E79C9', color: '#FFFFFF', border: 'none', borderRadius: '6px'
+        section: {
+          display: 'flex', flexDirection: 'column', gap: '10px',
+          padding: '14px 16px', borderRadius: '12px',
+          background: 'rgba(255, 255, 255, 0.03)',
+          border: '1px solid rgba(255, 255, 255, 0.12)'
         },
-        hint: { fontSize: '12px', color: '#9AA4B2' }
+        title: { fontWeight: 600, fontSize: '14px', lineHeight: '20px', color: '#F9FAFB', marginBottom: '2px' },
+        row: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: '24px', fontSize: '13px', gap: '12px' },
+        k: { color: '#ADB2B8' },
+        v: { color: '#F9FAFB', fontWeight: 500, fontVariantNumeric: 'tabular-nums' },
+        button: {
+          alignSelf: 'flex-start', marginTop: '4px', padding: '8px 14px',
+          fontSize: '13px', fontWeight: 600, lineHeight: '18px',
+          background: '#7AAAFF', color: '#0F1115', border: 'none',
+          borderRadius: '8px', cursor: 'pointer'
+        },
+        hint: { fontSize: '12px', lineHeight: '18px', color: '#81858C' }
       }
 
       /** Facts the host half injects per rendered page (index-inject global row). */
