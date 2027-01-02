@@ -11,7 +11,7 @@
   - 新增跨 Agent 统一总入口 [`AGENTS.md`](AGENTS.md)，整合工作要求红线、文档地图、工具位置、Git 规范与 Hindsight 记忆联动规则。
   - 将 `docs/` 重组为活文档（`PRD.md`、`ARCHITECTURE.md`、`SECURITY.md`、`STATUS.md`、`ROADMAP.md`、`ENGINEERING-STANDARD.md`、`QA-STANDARD.md`）、`decisions/`（含索引 `README.md`）、`runbooks/` 与 `archive/`（含索引 `INDEX.md`）。
   - 冻结 `qa/specs/` YAML 测试新增，确立 Android 行业标准测试金字塔迁移路线（JUnit + Espresso / UI Automator + CI 编译/包体门禁）。
-  - 在 `C:\LOCAL\DSHA-v2\` 中将原根目录 170 项过程文件分类归档至 `archive/` 并建立索引表，将敏感凭据隔离至仓库外 `private/`。
+  - 将原根目录 170 项过程文件分类归档至 `archive/` 并建立索引表，将敏感凭据隔离至仓库外 `private/`；整理完成后已正式切换为 `C:\LOCAL\DSHA\`，旧工作区冻结归档于 `C:\LOCAL\DSHA-Archived\`。
 
 ### Added（近期 M4.1–M4.3 已合入 `main`）
 - **M4.3 `proot` 运行时集成**：在 `DeviceShell.kt` 与 `android-env.cjs` 中集成 `FORCE_INTERP` 路线及 `LD_LIBRARY_PATH` / 旧版升级自愈逻辑（`8a3e6ce`、`e0048ba`、`9b900ee`）。

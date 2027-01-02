@@ -1,6 +1,6 @@
 # DSHA 工程与发布标准（ENGINEERING-STANDARD.md）
 
-> 适用范围：所有人类开发者与 AI Agent 在 `C:\LOCAL\DSHA-v2\repo\` 内的日常开发、分支管理、版本发布与依赖管理。
+> 适用范围：所有人类开发者与 AI Agent 在 `C:\LOCAL\DSHA\repo\` 内的日常开发、分支管理、版本发布与依赖管理。
 > 目标：让个人/多 Agent 协作的项目达到**可复现、可回滚、可审计**的正规 Android 工程标准，同时避免过度官僚化。
 
 ---

@@ -1,6 +1,6 @@
 # DSHA 当前状态（STATUS.md）
 
-> 最后核实：2027-01-01（`C:\LOCAL\DSHA-v2\`，整理分支 `chore/workspace-reorg`）
+> 最后核实：2027-01-02（`C:\LOCAL\DSHA\`，整理分支 `chore/workspace-reorg`；旧工作区归档于 `C:\LOCAL\DSHA-Archived\`）
 > 本文件只记录**当前真实状态、已知缺陷与未验证边界**，控制在 1 页以内；历史流水已归档至 [`docs/archive/`](archive/INDEX.md) 与外层 `../archive/boards/`。
 
 ## 1. 当前基线
@@ -25,6 +25,7 @@
 4. **预装插件未锁版本**：`android/ci/preinstall-plugins.mjs` 每次构建动态解析 npm `latest`，导致构建不可复现且增加供应链风险。
 5. **仓库内存在 3 个历史追踪的 `.credentials.yaml` 文件**：`files/dsh-home/profiles/dsh-mobile/.credentials.yaml`（35 B）与 `spike/tools/t76/verify/scratch-{A,C}/home/.credentials.yaml`（各 309 B），需核查确认仅为空模板/测试占位，后续清理或加 `.gitignore`。
 6. **APK 体积偏大**：当前 `shell.apk` 约 560 MB+（双 ABI `libnode.so` + 未压缩全量 `engine.zip`），需按 ABI 分包并评估瘦身方案。
+7. **`android/build.ps1` 硬编码路径待更新**：工作区整理后 `dsh-src` 已迁至 `C:\LOCAL\DSHA\env\dsh-src\`，需在阶段二同步更新 `build.ps1` 中的 `C:\LOCAL\DSHA\dsh-src\...` 路径引用。
 
 ## 3. 未验证边界（如实登记）
 

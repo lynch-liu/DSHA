@@ -28,7 +28,7 @@
 
 1. **严禁触碰用户目录与 `.dsh`**：未经用户逐次明确授权，不得对 `C:\Users\ishan`（尤其是 `C:\Users\ishan\.dsh`）执行写入、删除、移动、重命名、改 ACL/权限或任何清理脚本（禁止 `robocopy /MIR`、`Remove-Item` 用户目录等）。只读核对仅限明确目的。
 2. **密钥与凭据严禁入仓**：签名私钥与恢复凭据仅存放于仓库外 `../private/`（Ed25519 生产密钥 `keyId=dsh-prod-20261228`）。禁止打印、日志输出或提交任何密钥/token/Cookie。
-3. **路径白名单**：一切临时文件与脚本写入必须落在工作区 `C:\LOCAL\DSHA-v2\` 内，不得写入用户目录或系统临时目录。
+3. **路径白名单**：一切临时文件与脚本写入必须落在工作区 `C:\LOCAL\DSHA\` 内，不得写入用户目录或系统临时目录。
 4. **真机高危操作先确认**：执行 `pm clear`、卸载覆盖、刷机或修改系统设置前，必须先向用户说明影响并获得确认。
 5. **如实报告，严禁造假**：未实测的能力不得宣称已完成；测试失败不得篡改断言凑绿灯；发现缺陷如实记录到 [`docs/STATUS.md`](docs/STATUS.md)。
 
@@ -67,12 +67,12 @@
 | `qa/` | 旧 YAML 测试体系（**已冻结**：不再新增 YAML，见 [`docs/QA-STANDARD.md`](docs/QA-STANDARD.md)） |
 | `spike/` | 历史技术预研代码与实测报告（非生产代码） |
 
-### 4.3 仓库外目录（`C:\LOCAL\DSHA-v2\`）
+### 4.3 仓库外目录（`C:\LOCAL\DSHA\`）
 
 - `../private/`：生产签名私钥与隔离凭据（严禁入 Git）。
 - `../env/`：`dsh-src`、`ref`、`tools`、`emu-home`、`.build*`、`.pnpm-store`、`artwork`、`knowledge-base`、`.agent-teams`。
 - `../archive/INDEX.md`：从原根目录归档的 170 项历史脚本、日志、临时目录与旧看板。
-- **原目录只读备份**：`C:\LOCAL\DSHA\` 保持冻结，请勿再向其中写入。
+- **旧工作区只读备份**：`C:\LOCAL\DSHA-Archived\` 保持冻结，请勿再向其中写入。
 
 ---
 

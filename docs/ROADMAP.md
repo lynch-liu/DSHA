@@ -8,7 +8,7 @@
 ## 一、工程基础升级（四阶段）
 
 ### 阶段一：工作区与文档重组（已完成 · `chore/workspace-reorg`）
-- [x] 全量安全复制至 `C:\LOCAL\DSHA-v2\`，冻结原目录只读备份
+- [x] 全量安全复制并整理后切换至 `C:\LOCAL\DSHA\`，旧工作区冻结归档至 `C:\LOCAL\DSHA-Archived\`
 - [x] 隔离敏感凭据至仓库外 `../private/`，归档 170 项根目录过程文件并建 `../archive/INDEX.md`
 - [x] 建立统一入口 [`AGENTS.md`](../AGENTS.md) 与分层 `docs/`（活文档 / ADR / runbooks / archive）
 - [x] 编写 [`ENGINEERING-STANDARD.md`](ENGINEERING-STANDARD.md) 与 [`QA-STANDARD.md`](QA-STANDARD.md)，冻结旧 YAML 用例新增
