@@ -357,7 +357,7 @@
     <string name="dsh_settings_apps_notes_desc">Record per-app notes so agents move with fewer detours</string>
     <string name="dsh_settings_apps_refresh">Refresh apps</string>
     <string name="dsh_settings_apps_refresh_desc">Re-read installed apps and notes</string>
-    <string name="dsh_settings_apps_notes_empty">No launchable apps found</string>
+    <string name="dsh_settings_apps_notes_empty">No app notes yet. Apps appear here automatically once recorded.</string>
     <string name="dsh_settings_apps_note_hint">Record this app\'s quirks: launch method, known issues, cautions…</string>
     <string name="dsh_settings_apps_note_save">Save</string>
     <string name="dsh_settings_apps_note_saved">Note saved</string>
@@ -407,4 +407,11 @@
     <string name="dsh_em_stopping">Stopping engine…</string>
     <string name="dsh_em_import_confirm_short">Install this engine version?</string>
     <string name="dsh_em_args_confirm_short">Apply these engine arguments?</string>
+    <string name="dsh_config_viewer_save">Save</string>
+    <string name="dsh_config_viewer_saved">Saved</string>
+    <string name="dsh_config_viewer_copy_path">Copy path</string>
+    <string name="dsh_config_viewer_copied">Path copied</string>
+    <string name="dsh_config_viewer_share">Share</string>
+    <string name="dsh_config_viewer_invalid">Cannot open this config file</string>
+    <string name="dsh_config_viewer_too_large">Config file exceeds 2 MB limit</string>
 </resources>

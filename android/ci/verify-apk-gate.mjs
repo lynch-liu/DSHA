@@ -46,10 +46,26 @@ try {
     $byName = @{}
     foreach ($e in $zip.Entries) { $byName[$e.FullName] = $e }
 
-    # 1) Native libs (t43 libdsh_flock.so!)
+    # 1) Native libs (t43 libdsh_flock.so + ELF e_machine check across ALL lib/*/*.so)
     foreach ($lib in @('libdshshell.so','libnode.so','libc++_shared.so','libdsh_flock.so','libbili_node.so')) {
         $k = "lib/arm64-v8a/$lib"
         Add-Check "LIB-$lib" ($byName.ContainsKey($k) -and $byName[$k].Length -gt 0) $(if ($byName.ContainsKey($k)) { "$($byName[$k].Length)B" } else { 'missing' })
+    }
+    $soEntries = @($zip.Entries | Where-Object { $_.FullName -like 'lib/*/*.so' })
+    foreach ($se in $soEntries) {
+        $parts = $se.FullName.Split('/')
+        if ($parts.Length -lt 3) { continue }
+        $abi = $parts[1]
+        $expected = if ($abi -eq 'arm64-v8a') { 0x00B7 } elseif ($abi -eq 'x86_64') { 0x003E } else { $null }
+        if ($null -eq $expected) { continue }
+        $s = $se.Open()
+        try {
+            $hdr = New-Object byte[] 20
+            $n = $s.Read($hdr, 0, 20)
+            $isElf = $n -ge 20 -and $hdr[0] -eq 0x7F -and $hdr[1] -eq 0x45 -and $hdr[2] -eq 0x4C -and $hdr[3] -eq 0x46
+            $machine = if ($isElf) { [BitConverter]::ToUInt16($hdr, 18) } else { -1 }
+            Add-Check "ELF-$($se.FullName)" ($isElf -and $machine -eq $expected) ("e_machine=0x{0:X4} expected=0x{1:X4}" -f $machine, $expected)
+        } finally { $s.Dispose() }
     }
 
     # 2) classes.dex 关键类与接线标记
@@ -63,6 +79,7 @@ try {
             'Lcom/dsh/shell/ProfilePatchMerge;',
             'Lcom/dsh/shell/DeepLink;',
             'Lcom/dsh/shell/SettingsActivity;',
+            'Lcom/dsh/shell/ConfigViewerActivity;',
             'Lcom/dsh/shell/FloatingBallService;',
             'Lcom/dsh/shell/DshWidgetProvider;',
             'Lcom/dsh/shell/Shortcuts;',
@@ -144,6 +161,11 @@ try {
                 $envTxt = if ($envE) { Read-EntryText $envE } else { '' }
                 Add-Check 'M43-ANDROID-ENV' ($envTxt.Contains('PROOT_SPIKE_FORCE_INTERP')) 'bin/android-env.cjs'
                 Add-Check 'ENV-LINK-FALLBACK' ($envTxt.Contains('LINK_FALLBACK_CODES') -and $envTxt.Contains('fallbackLinkAsync')) 'bin/android-env.cjs fs.link fallback'
+                Add-Check 'ENV-OPEN-FILE' ($envTxt.Contains('__dshaOpenNativePath')) 'bin/android-env.cjs open_file hook'
+
+                $ncE = $eb['node_modules/@deepseek-ai/dsh-native-command/lib/index.js']
+                $ncTxt = if ($ncE) { Read-EntryText $ncE } else { '' }
+                Add-Check 'NATIVE-CMD-OPEN-FILE' ($ncTxt.Contains('__dshaOpenNativePath')) 'dsh-native-command Android opener hook'
 
                 $hasClaude = $eb.Keys | Where-Object { $_ -like 'files/dsh-home/profiles/dsh-mobile/node_modules/dsh-claude-style/*' } | Select-Object -First 1
                 Add-Check 'PROFILE-CLAUDE-STYLE' ([bool]$hasClaude) 'dsh-claude-style preinstalled'

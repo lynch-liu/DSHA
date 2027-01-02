@@ -353,7 +353,7 @@
     <string name="dsh_settings_apps_notes_desc">Записывайте замечания по приложениям, чтобы агенты действовали без лишних шагов</string>
     <string name="dsh_settings_apps_refresh">Обновить приложения</string>
     <string name="dsh_settings_apps_refresh_desc">Перечитать установленные приложения и заметки</string>
-    <string name="dsh_settings_apps_notes_empty">Запускаемых приложений не найдено</string>
+    <string name="dsh_settings_apps_notes_empty">Заметок пока нет. Приложения появятся здесь автоматически после записи опыта.</string>
     <string name="dsh_settings_apps_note_hint">Запишите особенности приложения: способ запуска, известные проблемы, предостережения…</string>
     <string name="dsh_settings_apps_note_save">Сохранить</string>
     <string name="dsh_settings_apps_note_saved">Заметка сохранена</string>
@@ -403,4 +403,11 @@
     <string name="dsh_em_stopping">Остановка движка…</string>
     <string name="dsh_em_import_confirm_short">Установить эту версию движка?</string>
     <string name="dsh_em_args_confirm_short">Применить эти параметры движка?</string>
+    <string name="dsh_config_viewer_save">Сохранить</string>
+    <string name="dsh_config_viewer_saved">Сохранено</string>
+    <string name="dsh_config_viewer_copy_path">Копировать путь</string>
+    <string name="dsh_config_viewer_copied">Путь скопирован</string>
+    <string name="dsh_config_viewer_share">Поделиться</string>
+    <string name="dsh_config_viewer_invalid">Не удалось открыть файл конфигурации</string>
+    <string name="dsh_config_viewer_too_large">Файл конфигурации превышает лимит 2 МБ</string>
 </resources>

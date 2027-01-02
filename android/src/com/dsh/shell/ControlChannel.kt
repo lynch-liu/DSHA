@@ -59,6 +59,10 @@ object ControlChannel {
     @Volatile
     private var appNotesPort = 0
 
+    /** 宿主 Context（用于响应 android/host/open_file 拉起内置配置查看器）。 */
+    @Volatile
+    private var hostContext: Context? = null
+
     /** 与引擎入口 URL 同源的 token；null = 引擎尚未 listen（端点 503）。 */
     @Volatile
     private var appNotesToken: String? = null
@@ -68,7 +72,10 @@ object ControlChannel {
         appNotesToken?.let { "http://127.0.0.1:$appNotesPort$APP_NOTES_PATH?token=$it" }
 
     fun start(appNotesContext: Context? = null, fd: FileDescriptor, onListen: (port: Int, protocol: String, entryUrl: String) -> Unit) {
-        if (appNotesContext != null) startAppNotesServer(appNotesContext)
+        if (appNotesContext != null) {
+            hostContext = appNotesContext.applicationContext
+            startAppNotesServer(appNotesContext)
+        }
         Thread({
             try {
                 BufferedReader(InputStreamReader(FileInputStream(fd), Charsets.UTF_8)).use { reader ->
@@ -111,6 +118,22 @@ object ControlChannel {
                     Log.i(TAG, "android/host/listen port=$port protocol=$protocol entryUrl=$entryUrl")
                     captureAppNotesToken(entryUrl)
                     if (port > 0 && entryUrl.isNotEmpty()) onListen(port, protocol, entryUrl)
+                }
+                "android/host/open_file" -> {
+                    val filePath = msg.optJSONObject("params")?.optString("path", "")?.trim().orEmpty()
+                    val ctx = hostContext
+                    if (filePath.isNotEmpty() && ctx != null) {
+                        runCatching {
+                            val intent = android.content.Intent(ctx, ConfigViewerActivity::class.java)
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                                .putExtra(ConfigViewerActivity.EXTRA_FILE_PATH, filePath)
+                            ctx.startActivity(intent)
+                        }.onFailure { e ->
+                            Log.e(TAG, "open_file failed for $filePath: ${e.message}")
+                        }
+                    } else {
+                        Log.w(TAG, "open_file ignored: path='$filePath' ctx=${ctx != null}")
+                    }
                 }
                 else -> Log.i(TAG, "control notification: $method")
             }

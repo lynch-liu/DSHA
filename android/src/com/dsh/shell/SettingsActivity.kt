@@ -51,17 +51,30 @@ class SettingsActivity : Activity() {
         super.onCreate(savedInstanceState)
         // AppContext 兜底注入，避免深链/adb 冷启动直达本页时崩溃。
         if (AppContext.get() == null) AppContext.set(applicationContext)
+        val outer = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(DshUi.BG)
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT,
+            )
+        }
         val scroll = ScrollView(this).apply {
             setBackgroundColor(DshUi.BG)
             isFillViewport = true
-            clipToPadding = false
+            clipToPadding = true
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f,
+            )
         }
-        val root = DshUi.page(this)
+        val root = DshUi.page(this).apply {
+            setPadding(0, 0, 0, DshUi.dp(this@SettingsActivity, 12))
+        }
         scroll.addView(root)
-        setContentView(scroll)
+        outer.addView(scroll)
+        setContentView(outer)
         contentRoot = root
-        DshUi.applySystemBarInsets(scroll, topPadExtraDp = 8, bottomPadExtraDp = 24)
-        scroll.requestApplyInsets()
+        DshUi.applySystemBarInsets(outer, topPadExtraDp = 4, bottomPadExtraDp = 16)
+        outer.requestApplyInsets()
         showIndex(root)
         onBackInvokedDispatcher.registerOnBackInvokedCallback(
             android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
@@ -231,13 +244,6 @@ class SettingsActivity : Activity() {
                 permCard.addView(DshUi.divider(this@SettingsActivity))
                 permissionRow(permCard, item)
             }
-            permCard.addView(DshUi.divider(this@SettingsActivity))
-            permCard.addView(DshUi.buttonRow(
-                this@SettingsActivity,
-                secondary = { startActivity(Intent(this@SettingsActivity, PermissionActivity::class.java)) },
-                secondaryLabel = strKey("dsh_settings_full_perm_page"),
-                inCard = true,
-            ))
             addView(DshUi.card(this@SettingsActivity, permCard))
         }
         refreshShizuku()
@@ -454,29 +460,38 @@ class SettingsActivity : Activity() {
             card.addView(list)
             addView(DshUi.card(this@SettingsActivity, card))
             worker.execute {
-                val apps = runCatching { listLaunchableApps() }.getOrDefault(emptyList())
-                val texts = apps.associate { app ->
-                    app.packageName to runCatching {
-                        AppNotesStore.getNote(this@SettingsActivity, app.packageName)
-                    }.getOrNull()
-                }
+                val grouped = runCatching {
+                    AppNotesStore.listNotes(this@SettingsActivity)
+                        .filter { it.pkg.isNotBlank() }
+                        .groupBy { it.pkg }
+                        .map { (pkg, notes) ->
+                            val latest = notes.maxByOrNull { it.updatedAtMs ?: 0L }
+                            val label = runCatching {
+                                packageManager.getApplicationLabel(
+                                    packageManager.getApplicationInfo(pkg, 0),
+                                ).toString()
+                            }.getOrDefault(pkg)
+                            Triple(AppInfo(pkg, label), latest?.text.orEmpty(), latest?.updatedAtMs ?: 0L)
+                        }
+                        .sortedByDescending { it.third }
+                }.getOrDefault(emptyList())
                 postUi {
-                    if (apps.isEmpty()) {
+                    if (grouped.isEmpty()) {
                         list.addView(DshUi.divider(this@SettingsActivity))
                         list.addView(DshUi.caption(this@SettingsActivity, strKey("dsh_settings_apps_notes_empty")).apply {
                             setPadding(0, DshUi.dp(this@SettingsActivity, 10), 0, DshUi.dp(this@SettingsActivity, 6))
                         })
                     }
-                    apps.forEach { app ->
+                    grouped.forEach { (app, noteText, _) ->
                         list.addView(DshUi.divider(this@SettingsActivity))
-                        list.addView(appNoteRow(app, texts[app.packageName].orEmpty()))
+                        list.addView(appNoteRow(root, app, noteText))
                     }
                 }
             }
         }
     }
 
-    private fun appNoteRow(app: AppInfo, currentNote: String): LinearLayout {
+    private fun appNoteRow(root: LinearLayout, app: AppInfo, currentNote: String): LinearLayout {
         val ctx = this
         val holder = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
@@ -527,7 +542,7 @@ class SettingsActivity : Activity() {
                         when (val r = AppNotesStore.putNoteForPkg(this@SettingsActivity, app.packageName, text)) {
                             is AppNotesStore.PutOutcome.Saved -> {
                                 toast(strKey("dsh_settings_apps_note_saved"))
-                                noteView.text = text.ifBlank { strKey("dsh_settings_apps_note_never") }
+                                showAppNotesPage(root)
                             }
                             is AppNotesStore.PutOutcome.Duplicate -> toast(
                                 strKeyFmt("dsh_settings_apps_note_duplicate", r.note.text),
@@ -589,7 +604,18 @@ class SettingsActivity : Activity() {
                 val intent = Intent(item.settingsAction).apply {
                     item.settingsData?.let { data = it }
                 }
-                startActivityForResult(intent, REQ_SETTINGS)
+                runCatching {
+                    startActivityForResult(intent, REQ_SETTINGS)
+                }.onFailure {
+                    runCatching {
+                        startActivityForResult(
+                            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")),
+                            REQ_SETTINGS,
+                        )
+                    }.onFailure { e ->
+                        toast(e.message ?: item.displayTitle(this))
+                    }
+                }
             }
             PermissionKind.ALWAYS_GRANTED, PermissionKind.TOGGLE -> Unit
         }
@@ -664,13 +690,14 @@ class SettingsActivity : Activity() {
                             Environment.isExternalStorageManager()
                         ) "granted" else "idle"
                     }
+                    "write_settings" -> if (Settings.System.canWrite(this)) "granted" else "idle"
                     "accessibility" -> {
                         val svc = Settings.Secure.getString(contentResolver, "enabled_accessibility_services")
-                        if (svc?.contains(COMPONENT_ACCESSIBILITY) == true) "granted" else "idle"
+                        if (PermissionMatch.isComponentEnabled(svc, packageName, COMPONENT_ACCESSIBILITY_CLASS)) "granted" else "idle"
                     }
                     "notif_access" -> {
                         val nl = Settings.Secure.getString(contentResolver, "enabled_notification_listeners")
-                        if (nl?.contains(COMPONENT_NOTIF_LISTENER) == true) "granted" else "idle"
+                        if (PermissionMatch.isComponentEnabled(nl, packageName, COMPONENT_NOTIF_LISTENER_CLASS)) "granted" else "idle"
                     }
                     else -> "idle"
                 }
@@ -718,8 +745,11 @@ class SettingsActivity : Activity() {
             val st = ShellAccess.state()
             val ready = st.ready
             postUi {
-                tvShizuku?.text = ShellAccess.describe(st)
-                tvShizukuHint?.text = st.hint
+                val desc = ShellAccess.describe(st)
+                tvShizuku?.text = desc
+                val showHint = st.hint.isNotBlank() && !desc.contains(st.hint)
+                tvShizukuHint?.text = if (showHint) st.hint else ""
+                tvShizukuHint?.visibility = if (showHint) View.VISIBLE else View.GONE
                 (shizukuDot as? StateDotView)?.setColor(if (ready) DshUi.OK else DshUi.MUTED)
             }
         }
@@ -798,5 +828,7 @@ class SettingsActivity : Activity() {
         const val REQ_SETTINGS = 0x4E52
         const val COMPONENT_ACCESSIBILITY = "com.dsh.shell/.DshAccessibilityService"
         const val COMPONENT_NOTIF_LISTENER = "com.dsh.shell/.DshNotificationListener"
+        const val COMPONENT_ACCESSIBILITY_CLASS = "com.dsh.shell.DshAccessibilityService"
+        const val COMPONENT_NOTIF_LISTENER_CLASS = "com.dsh.shell.DshNotificationListener"
     }
 }

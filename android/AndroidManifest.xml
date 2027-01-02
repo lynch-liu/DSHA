@@ -199,6 +199,13 @@
             android:theme="@style/Theme.DSHA"
             android:configChanges="orientation|screenSize|keyboardHidden" />
 
+        <activity
+            android:name=".ConfigViewerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.DSHA"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
         <!-- M4 FR-AUTO：触发事件总入口（闹钟 TIME / 围栏 GEOFENCE；充电 POWER 动态注册）。
              exported=false：仅由本应用 PendingIntent/动态注册触发。 -->
         <receiver

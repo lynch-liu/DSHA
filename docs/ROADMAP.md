@@ -51,10 +51,10 @@
    - 典型场景：打车/外卖等第三方 App 的「打开 → 输入 → 选择 → 确认（支付留人工）」闭环。
    - 备注：Flutter 等自绘控件无障碍树可能稀疏，需真机实测与兜底。
 
-5. **用户数据外置与防卸载丢失（高优先级）**
-   - 现状：配置、插件设置与会话均在应用私有沙箱内，卸载重装会丢失（历史 `M4.4` 亦记录 ColorOS 硬链接问题与 `Documents/DSHA` 思路）。
-   - 候选方案：私有目录作高速运行时缓存 + 壳层在启停时与共享存储 `Documents/DSHA` 或 SAF 用户自选目录做幂等 `tar + sha256` 导入/导出（避免直接将 10k+ `node_modules` 挂到慢速 SAF/FUSE 上）。
-   - 与跨平台迁移插件共享同一套归档格式。
+5. **用户数据外置与防卸载丢失（高优先级 · 已拍板 `D-13`）**
+   - 现状：配置、插件设置与会话均在应用私有沙箱内，卸载重装会丢失。
+   - **已锁定方案（[`D-13`](decisions/D-13-external-home-documents-dsha.md)）**：将外置 `HOME` 锁定为 `/sdcard/Documents/DSHA/`，采用动静分离——`.dsh/` 与插件通过 `$HOME` 创建的同级点目录（如 `.dsh-wallpaper-engine/`）落于 `Documents/DSHA/`（授 `MANAGE_EXTERNAL_STORAGE` 后启用，未授权时平滑回退沙盒），`engine-*`、`node_modules`、`tmp`、`bin`、`rootfs` 继续留在内部私有沙盒保证速度与链接兼容。
+   - 与跨平台迁移插件共享同一套目录/归档结构。
 
 6. **跨平台迁移插件（Windows / macOS → DSHA）**
    - 桌面端从 `~/.dsh` 导出 `tar` 包（含 `skills`、`plugins`、`settings`、`plugin settings`）→ 手机端一键导入复原。

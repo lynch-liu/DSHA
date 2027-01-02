@@ -38,6 +38,7 @@ const requiredKotlin = [
   'android/src/com/dsh/shell/ProfilePatchMerge.kt',
   'android/src/com/dsh/shell/DeepLink.kt',
   'android/src/com/dsh/shell/SettingsActivity.kt',
+  'android/src/com/dsh/shell/ConfigViewerActivity.kt',
   'android/src/com/dsh/shell/PermissionActivity.kt',
   'android/src/com/dsh/shell/FloatingBallService.kt',
   'android/src/com/dsh/shell/DshWidgetProvider.kt',
@@ -233,7 +234,31 @@ check(
   'cordis.patch.yml 挂载 android-shell 与 plugin-android-settings',
   cordisPatch.includes('@dsh-android/android-shell') && cordisPatch.includes('@dsh-android/plugin-android-settings'),
 )
+check(
+  'PERM-CATALOG-WRITE-AND-NO-TERMUX',
+  'PermissionCatalog 已移除 Termux 占位且 write_settings 为可检查的 SETTINGS 项',
+  (() => {
+    const pc = readText('android/src/com/dsh/shell/PermissionCatalog.kt') ?? ''
+    const wsBlock = pc.slice(pc.indexOf('id = "write_settings"'), pc.indexOf('id = "location"'))
+    return !pc.includes('id = "termux"') &&
+      wsBlock.includes('PermissionKind.SETTINGS') &&
+      wsBlock.includes('checkable = true') &&
+      !wsBlock.includes('runtimePermissions')
+  })(),
+)
+const controlKt = readText('android/src/com/dsh/shell/ControlChannel.kt') ?? ''
+check(
+  'CTRL-OPEN-FILE-VIEWER',
+  'ControlChannel 处理 android/host/open_file 并拉起内置 ConfigViewerActivity',
+  controlKt.includes('"android/host/open_file"') && controlKt.includes('ConfigViewerActivity::class.java'),
+)
+check(
+  'ENV-OPEN-NATIVE-PATH',
+  'android-env.cjs 定义 globalThis.__dshaOpenNativePath',
+  androidEnv.includes('globalThis.__dshaOpenNativePath') && androidEnv.includes('android/host/open_file'),
+)
 check('PATCH-T84', 'js/patches/26-android-session-link-publish.patch 在位（t84）', exists('js/patches/26-android-session-link-publish.patch'))
+check('PATCH-OPEN-FILE', 'js/patches/27-android-native-path-opener.patch 在位', exists('js/patches/27-android-native-path-opener.patch'))
 
 // 8) build.ps1 防回归守卫检查（禁 D-QA-31 式 WARN 绕行）
 const buildPs1 = readText('android/build.ps1') ?? ''
@@ -250,8 +275,8 @@ check(
 )
 check(
   'BUILD-T84-T85-GUARDS',
-  'build.ps1 包含打包前 t84/t85/t6 硬校验',
-  buildPs1.includes('REGRESSION GUARD (t84)') && buildPs1.includes('REGRESSION GUARD (t85)') && buildPs1.includes('REGRESSION GUARD (t6)'),
+  'build.ps1 包含打包前 t84/t85/t6/open-file 硬校验',
+  buildPs1.includes('REGRESSION GUARD (t84)') && buildPs1.includes('REGRESSION GUARD (t85)') && buildPs1.includes('REGRESSION GUARD (t6)') && buildPs1.includes('REGRESSION GUARD (open-file)'),
 )
 
 console.log(`verify-source-gate: ${checks.length - failures.length}/${checks.length} PASS`)

@@ -1,0 +1,21 @@
+--- a/node_modules/@deepseek-ai/dsh-native-command/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-native-command/lib/index.js
+@@ -230,6 +230,10 @@
+ 		await run("xdg-open", [path], signal, "hidden");
+ 		return;
+ 	}
++	if (platform === "android" && typeof globalThis.__dshaOpenNativePath === "function") {
++		await globalThis.__dshaOpenNativePath(path, intent);
++		return;
++	}
+ 	throw new Error(`native path opener is unsupported on ${platform}`);
+ }
+ /**
+@@ -246,6 +250,7 @@
+ function canOpenNativePath(internals = {}) {
+ 	const platform = internals.platform ?? process.platform;
+ 	if (platform === "darwin" || platform === "win32") return true;
++	if (platform === "android" && typeof globalThis.__dshaOpenNativePath === "function") return true;
+ 	if (platform !== "linux") return false;
+ 	const env = internals.env ?? process.env;
+ 	return isWsl(internals) || present(env.DISPLAY) || present(env.WAYLAND_DISPLAY);

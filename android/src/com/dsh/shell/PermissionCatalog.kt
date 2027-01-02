@@ -125,10 +125,10 @@ object PermissionCatalog {
             id = "write_settings",
             title = "dsh_perm_title_write_settings",
             purpose = "dsh_perm_purpose_write_settings",
-            kind = PermissionKind.RUNTIME,
-            runtimePermissions = arrayOf(Manifest.permission.WRITE_SETTINGS),
+            kind = PermissionKind.SETTINGS,
             settingsAction = Settings.ACTION_MANAGE_WRITE_SETTINGS,
             settingsData = Uri.parse("package:com.dsh.shell"),
+            checkable = true,
         ),
         PermissionItem(
             id = "location",
@@ -166,16 +166,6 @@ object PermissionCatalog {
             checkable = true,
         ),
         PermissionItem(
-            id = "termux",
-            title = "dsh_perm_title_termux",
-            purpose = "dsh_perm_purpose_termux",
-            kind = PermissionKind.SETTINGS,
-            settingsAction = Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-            // t4（用户真机验收）：Termux 授权要开的是 Termux 自己的应用详情页
-            //（package:com.termux），此前误开本应用详情页，授权面板不对。
-            settingsData = Uri.parse("package:com.termux"),
-        ),
-        PermissionItem(
             id = "overlay",
             title = "dsh_perm_title_overlay",
             purpose = "dsh_perm_purpose_overlay",
@@ -196,4 +186,20 @@ object PermissionCatalog {
     )
 
     fun byId(id: String): PermissionItem? = all.firstOrNull { it.id == id }
+}
+
+/** Pure JVM-testable helper for Android flattened component matching (short & canonical forms). */
+object PermissionMatch {
+    fun isComponentEnabled(enabledList: String?, pkg: String, fullClassName: String): Boolean {
+        if (enabledList.isNullOrBlank()) return false
+        val shortClass = if (fullClassName.startsWith("$pkg.")) {
+            fullClassName.removePrefix(pkg)
+        } else fullClassName
+        val canonical = "$pkg/$fullClassName"
+        val compact = "$pkg/$shortClass"
+        return enabledList.split(':').any { raw ->
+            val entry = raw.trim()
+            entry == canonical || entry == compact
+        }
+    }
 }

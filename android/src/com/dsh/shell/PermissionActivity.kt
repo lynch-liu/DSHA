@@ -221,6 +221,20 @@ class PermissionActivity : Activity() {
                         } else "granted"
                     }
                     "overlay" -> if (Settings.canDrawOverlays(this)) "granted" else "idle"
+                    "files" -> {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+                            android.os.Environment.isExternalStorageManager()
+                        ) "granted" else "idle"
+                    }
+                    "write_settings" -> if (Settings.System.canWrite(this)) "granted" else "idle"
+                    "accessibility" -> {
+                        val svc = Settings.Secure.getString(contentResolver, "enabled_accessibility_services")
+                        if (PermissionMatch.isComponentEnabled(svc, packageName, "com.dsh.shell.DshAccessibilityService")) "granted" else "idle"
+                    }
+                    "notif_access" -> {
+                        val nl = Settings.Secure.getString(contentResolver, "enabled_notification_listeners")
+                        if (PermissionMatch.isComponentEnabled(nl, packageName, "com.dsh.shell.DshNotificationListener")) "granted" else "idle"
+                    }
                     else -> "idle"
                 }
             }

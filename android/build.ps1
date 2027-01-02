@@ -428,7 +428,26 @@ if ($EntryText.Contains($EntryCall)) {
 # child invocations load the same preload and launcher-owned pnpm invocation.
 $SelfEntryPath = Join-Path $PayloadSrc 'bin\dsh'
 Copy-Item $EntryPath $SelfEntryPath -Force
-# ---- 4b-guard) 打包前防回归硬校验（t84 / t85 / t6） ----
+# Android native path opener hook (27-android-native-path-opener.patch):
+# Routes Web UI "open config document" requests to ControlChannel -> ConfigViewerActivity.
+$NativeCmdJs = Join-Path $PayloadSrc 'node_modules\@deepseek-ai\dsh-native-command\lib\index.js'
+if (Test-Path $NativeCmdJs) {
+    $NcText = [System.IO.File]::ReadAllText($NativeCmdJs)
+    if (-not $NcText.Contains('__dshaOpenNativePath')) {
+        $OpenNeedle = 'throw new Error(`native path opener is unsupported on ${platform}`);'
+        $CanOpenNeedle = 'if (platform !== "linux") return false;'
+        if (-not $NcText.Contains($OpenNeedle) -or -not $NcText.Contains($CanOpenNeedle)) {
+            throw "dsh-native-command patch needles not found in $NativeCmdJs"
+        }
+        $NcText = $NcText.Replace($OpenNeedle, "if (platform === `"android`" && typeof globalThis.__dshaOpenNativePath === `"function`") { await globalThis.__dshaOpenNativePath(path, intent); return; }`n`t$OpenNeedle")
+        $NcText = $NcText.Replace($CanOpenNeedle, "if (platform === `"android`" && typeof globalThis.__dshaOpenNativePath === `"function`") return true;`n`t$CanOpenNeedle")
+        [System.IO.File]::WriteAllText($NativeCmdJs, $NcText, [System.Text.UTF8Encoding]::new($false))
+    }
+}
+# ---- 4b-guard) 打包前防回归硬校验（t84 / t85 / t6 / open-file） ----
+if (-not (Test-Path $NativeCmdJs) -or -not (Select-String -Path $NativeCmdJs -Pattern '__dshaOpenNativePath' -Quiet)) {
+    throw "REGRESSION GUARD (open-file): missing __dshaOpenNativePath hook in $NativeCmdJs"
+}
 foreach ($rel in @(
     'node_modules\@deepseek-ai\dsh-session-persistence-jsonl\lib\index.js',
     'node_modules\@deepseek-ai\dsh-session-persistence-jsonl\lib\worker.cjs',

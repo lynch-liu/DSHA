@@ -1,4 +1,4 @@
-# run-host-tests.ps1 — 编译并运行全部纯 JVM Kotlin 主机侧单测
+﻿# run-host-tests.ps1 — 编译并运行全部纯 JVM Kotlin 主机侧单测
 # 用法：powershell -NoProfile -ExecutionPolicy Bypass -File android/ci/run-host-tests.ps1
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
@@ -48,7 +48,8 @@ $suites = @(
     @{ name = 'AudioMuterCheck'; main = 'com.dsh.shell.AudioMuterCheck' },
     @{ name = 'DisplayCheck'; main = 'com.dsh.shell.DisplayCheck' },
     @{ name = 'FrshCheck'; main = 'com.dsh.shell.FrshCheck' },
-    @{ name = 'M4FrAutoTest'; main = 'com.dsh.shell.trigger.M4FrAutoTest' }
+    @{ name = 'M4FrAutoTest'; main = 'com.dsh.shell.trigger.M4FrAutoTest' },
+    @{ name = 'PermissionMatchTest'; main = 'com.dsh.shell.PermissionMatchTest' }
 )
 
 Push-Location $repoRoot

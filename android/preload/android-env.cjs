@@ -79,7 +79,17 @@ if (homeBin !== null && fs.existsSync(homeBin)) {
 
 const LINKER64 = '/system/bin/linker64';
 
-/** 读取 ELF e_type：2 = ET_EXEC（静态），3 = ET_DYN（动态/PIE）；非 ELF/读失败返回 null。 */
+/** 预期 ELF e_machine（按当前宿主架构；未知架构返回 null 以跳过）。 */
+function expectedElfMachine() {
+    if (process.arch === 'arm64') return 0x00b7; // EM_AARCH64
+    if (process.arch === 'x64') return 0x003e;   // EM_X86_64
+    return null;
+}
+
+/**
+ * 读取 ELF e_type：2 = ET_EXEC（静态），3 = ET_DYN（动态/PIE）；
+ * 校验 magic、EI_CLASS=2（64 位）及 e_machine 匹配当前宿主架构。非 ELF/不匹配返回 null。
+ */
 function readElfType(filePath) {
     try {
         const buf = Buffer.alloc(24);
@@ -87,6 +97,9 @@ function readElfType(filePath) {
         try {
             if (fs.readSync(fd, buf, 0, 24, 0) < 20) return null;
             if (buf.readUInt32BE(0) !== 0x7f454c46) return null; // \x7fELF
+            if (buf[4] !== 2) return null; // EI_CLASS: must be ELFCLASS64
+            const expected = expectedElfMachine();
+            if (expected !== null && buf.readUInt16LE(18) !== expected) return null;
             return buf.readUInt16LE(16); // e_type
         } finally {
             fs.closeSync(fd);
@@ -198,19 +211,78 @@ function wrapRootfsCommand(file, args) {
     };
 }
 
-/** exec 系（shell 字符串命令）rootfs 包装：取首个 token，若指向 rootfs 内二进制则改写 proot 包装。 */
+/**
+ * 解析 shell 命令前缀：跳过前导 KEY=VAL 环境变量赋值（原样保留进 envPrefix），
+ * 提取支持单/双引号包裹的首个可执行 token，并原样保留其余命令（含空格/管道/重定向）。
+ */
+function splitLeadingShellCommand(command) {
+    if (typeof command !== 'string') return null;
+    const posixEscape = path.sep !== '\\';
+    let i = 0;
+    const len = command.length;
+    const envTokens = [];
+    while (i < len) {
+        while (i < len && /\s/.test(command[i])) i++;
+        if (i >= len) return null;
+        let tokStart = i;
+        let quote = null;
+        let raw = '';
+        let unquoted = '';
+        while (i < len) {
+            const ch = command[i];
+            if (quote !== null) {
+                raw += ch;
+                if (posixEscape && ch === '\\' && quote === '"' && i + 1 < len) {
+                    i++;
+                    raw += command[i];
+                    unquoted += command[i];
+                } else if (ch === quote) {
+                    quote = null;
+                } else {
+                    unquoted += ch;
+                }
+                i++;
+            } else if (ch === '"' || ch === "'") {
+                quote = ch;
+                raw += ch;
+                i++;
+            } else if (posixEscape && ch === '\\' && i + 1 < len) {
+                raw += ch + command[i + 1];
+                unquoted += command[i + 1];
+                i += 2;
+            } else if (/\s/.test(ch)) {
+                break;
+            } else {
+                raw += ch;
+                unquoted += ch;
+                i++;
+            }
+        }
+        if (/^[A-Za-z_][A-Za-z0-9_]*=/.test(raw) && !raw.startsWith('"') && !raw.startsWith("'")) {
+            envTokens.push(raw);
+            continue;
+        }
+        return {
+            envPrefix: envTokens.length > 0 ? envTokens.join(' ') + ' ' : '',
+            token: unquoted,
+            rawToken: command.slice(tokStart, i),
+            rest: command.slice(i),
+        };
+    }
+    return null;
+}
+
+/** exec 系（shell 字符串命令）rootfs 包装：跳过 env 前缀并支持引号路径。 */
 function wrapRootfsCommandFromShell(command) {
-    if (typeof command !== 'string' || !command.trim()) return null;
-    const trimmed = command.trim();
-    const firstEnd = trimmed.search(/\s/);
-    const first = firstEnd === -1 ? trimmed : trimmed.slice(0, firstEnd);
-    const rest = firstEnd === -1 ? '' : trimmed.slice(firstEnd).trim();
-    const wrapped = wrapRootfsCommand(first, []);
+    const partsInfo = splitLeadingShellCommand(command);
+    if (partsInfo === null || !partsInfo.token) return null;
+    const wrapped = wrapRootfsCommand(partsInfo.token, []);
     if (wrapped === null) return null;
-    // 拼成 shell 字符串形态：linker64 proot -0 -b /system/bin/linker64:/system/bin/linker64 -r rootfs guest rest
-    const parts = [wrapped.command, ...wrapped.args];
-    if (rest) parts.push(rest);
-    return parts.join(' ');
+    const quoteIfNeeded = (s) => (/\s/.test(s)
+        ? `"${path.sep === '\\' ? s.replace(/(["$`])/g, '\\$1') : s.replace(/(["\\$`])/g, '\\$1')}"`
+        : s);
+    const rebuilt = [wrapped.command, ...wrapped.args].map(quoteIfNeeded).join(' ');
+    return `${partsInfo.envPrefix}${rebuilt}${partsInfo.rest}`;
 }
 
 /** node/libuv 语义：无分隔符的命令沿 PATH 找第一个可执行文件；有分隔符按路径处理。 */
@@ -229,8 +301,23 @@ function resolveOnPath(command) {
     return null;
 }
 
-/** 目标是否位于 DSH_HOME/bin（本层只管这一处，其余路径/nativeLibraryDir 不动）。 */
-const isUnderHomeBin = (p) => homeBin !== null && p.startsWith(homeBin + path.sep);
+/** 目标是否位于 DSH_HOME/bin（resolve + realpath 规范化，防 ../ 越界与逃逸软链）。 */
+function isUnderHomeBin(p) {
+    if (homeBin === null || typeof p !== 'string' || !p) return false;
+    const resolvedBin = path.resolve(homeBin);
+    const binPrefix = resolvedBin.endsWith(path.sep) ? resolvedBin : resolvedBin + path.sep;
+    const resolvedTarget = path.resolve(p);
+    if (!resolvedTarget.startsWith(binPrefix)) return false;
+    try {
+        const realBin = fs.realpathSync(resolvedBin);
+        const realPrefix = realBin.endsWith(path.sep) ? realBin : realBin + path.sep;
+        const realTarget = fs.realpathSync(resolvedTarget);
+        return realTarget.startsWith(realPrefix);
+    } catch (_) {
+        // 文件尚不存在或无法解析 realpath 时按严格 resolve 边界返回（未存在文件后续 isDynamicElf 亦为 false）
+        return true;
+    }
+}
 
 /**
  * PATH 透明层核心：file（命令，可为路径或裸名）+ args → 若目标是 DSH_HOME/bin
@@ -245,31 +332,46 @@ function wrapBinaryCommand(file, args) {
     return { command: LINKER64, args: [target, ...(args || [])] };
 }
 
-/** exec 系（shell 字符串命令）包装：取首个 token 判定，命中则改写为 `linker64 <target> <rest>`。 */
+/** exec 系（shell 字符串命令）包装：跳过 env 前缀并支持引号路径，命中则保留前缀与其余管道/参数。 */
 function wrapShellCommand(command) {
-    if (typeof command !== 'string' || !command.trim()) return null;
-    const trimmed = command.trim();
-    const firstEnd = trimmed.search(/\s/);
-    const first = firstEnd === -1 ? trimmed : trimmed.slice(0, firstEnd);
-    const rest = firstEnd === -1 ? '' : trimmed.slice(firstEnd);
-    const target = /[\\/]/.test(first) ? first : resolveOnPath(first);
+    const partsInfo = splitLeadingShellCommand(command);
+    if (partsInfo === null || !partsInfo.token) return null;
+    const target = /[\\/]/.test(partsInfo.token) ? partsInfo.token : resolveOnPath(partsInfo.token);
     if (target === null || !isUnderHomeBin(target) || !isDynamicElf(target)) return null;
-    return `${LINKER64} ${target}${rest}`;
+    const quoteIfNeeded = (s) => (/\s/.test(s)
+        ? `"${path.sep === '\\' ? s.replace(/(["$`])/g, '\\$1') : s.replace(/(["\\$`])/g, '\\$1')}"`
+        : s);
+    return `${partsInfo.envPrefix}${LINKER64} ${quoteIfNeeded(target)}${partsInfo.rest}`;
 }
 
-/** 归一化 spawn/execFile 系调用形态：spawn(file[, args][, options]) / spawn(options)。 */
+/** 归一化 spawn/execFile 系调用形态：支持 (file[, args][, options][, cb]) / (options[, cb])。 */
 function normalizeSpawnCall(a) {
-    let file = a[0], args = a[1], options = a[2];
+    let file = a[0], args = a[1], options = a[2], callback = a[3];
     if (file !== null && typeof file === 'object') {
         options = file;
         args = file.args || [];
         file = file.file;
+        callback = typeof a[1] === 'function' ? a[1] : undefined;
+    } else {
+        if (typeof args === 'function') {
+            callback = args;
+            args = [];
+            options = undefined;
+        } else if (typeof options === 'function') {
+            callback = options;
+            options = undefined;
+        }
+        if (args !== null && typeof args === 'object' && !Array.isArray(args)) {
+            options = args;
+            args = [];
+        }
     }
-    if (args !== null && typeof args === 'object' && !Array.isArray(args)) {
-        options = args;
-        args = [];
-    }
-    return { file: file || '', args: Array.isArray(args) ? args : [], options: options || undefined };
+    return {
+        file: file || '',
+        args: Array.isArray(args) ? args : [],
+        options: options || undefined,
+        callback: typeof callback === 'function' ? callback : undefined,
+    };
 }
 
 // monkey-patch child_process：插件裸 spawn/exec 与 node child_process.spawn
@@ -284,6 +386,20 @@ try {
         if (rootfsWrapped !== null) return orig(rootfsWrapped.command, rootfsWrapped.args, withProotEnv(norm.options));
         const wrapped = wrapBinaryCommand(norm.file, norm.args);
         if (wrapped !== null) return orig(wrapped.command, wrapped.args, norm.options);
+        return orig(...a);
+    };
+    const patchedExecFile = (orig) => function (...a) {
+        const norm = normalizeSpawnCall(a);
+        const invoke = (cmd, args, opts) => {
+            if (norm.callback !== undefined) {
+                return opts !== undefined ? orig(cmd, args, opts, norm.callback) : orig(cmd, args, norm.callback);
+            }
+            return opts !== undefined ? orig(cmd, args, opts) : orig(cmd, args);
+        };
+        const rootfsWrapped = wrapRootfsCommand(norm.file, norm.args);
+        if (rootfsWrapped !== null) return invoke(rootfsWrapped.command, rootfsWrapped.args, withProotEnv(norm.options));
+        const wrapped = wrapBinaryCommand(norm.file, norm.args);
+        if (wrapped !== null) return invoke(wrapped.command, wrapped.args, norm.options);
         return orig(...a);
     };
     const patchedStringCmd = (orig) => function (command, ...rest) {
@@ -301,7 +417,7 @@ try {
     };
     childProcess.spawn = patchedSpawn(childProcess.spawn);
     childProcess.spawnSync = patchedSpawn(childProcess.spawnSync);
-    childProcess.execFile = patchedSpawn(childProcess.execFile);
+    childProcess.execFile = patchedExecFile(childProcess.execFile);
     childProcess.execFileSync = patchedSpawn(childProcess.execFileSync);
     childProcess.exec = patchedStringCmd(childProcess.exec);
     childProcess.execSync = patchedStringCmd(childProcess.execSync);
@@ -407,3 +523,21 @@ try {
 } catch (_) {
     // hardlink 兜底注册失败不得影响预加载主流程
 }
+
+// ---- Android 原生文件打开通道（响应 Web 设置页「打开配置文件」等请求） ----
+// 控制副通道写入 android/host/open_file JSON 行，由 Kotlin ControlChannel 拉起内置 ConfigViewerActivity。
+globalThis.__dshaOpenNativePath = async function dshaOpenNativePath(filePath, intent = 'default') {
+    if (typeof filePath !== 'string' || !filePath.trim()) {
+        throw new Error('openNativePath: empty file path');
+    }
+    const resolved = path.resolve(filePath);
+    if (!fs.existsSync(resolved)) {
+        const err = new Error(`ENOENT: no such file or directory, open '${resolved}'`);
+        err.code = 'ENOENT';
+        throw err;
+    }
+    process.stdout.write(JSON.stringify({
+        method: 'android/host/open_file',
+        params: { path: resolved, intent: String(intent || 'default') },
+    }) + '\n');
+};

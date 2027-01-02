@@ -96,7 +96,7 @@
 | `FR-ONB-2` | 内嵌 Node 运行时与 `dsh` 引擎，壳更新可安全刷新内置资产 | ✅ 已交付 | 双 ABI 槽位受 [`STATUS.md`](STATUS.md) 中 `build.ps1` 混包缺陷影响，待阶段二修复 |
 | `FR-UI-1` | 全屏 WebView 承载官方 dsh Web，独立 Activity 承载原生管理页；**正常运行时隐藏顶部 `"engine ready"` 状态条**（`View.GONE`，仅启动重试或异常退出时展示可点击横幅） | ✅ 已交付 | `feat/ui-streamline` 已隐藏常规状态条 |
 | `FR-UI-2` | 原生权限页（15 项 `PermissionCatalog`），支持状态重算与一键体检 | ✅ 已交付 | 含开机自启开关（默认关） |
-| `FR-UI-3` | 原生设置中心精简为 **4 大分组入口**：①权限与控制（Shizuku·ADB + 五组能力开关 + 15 项权限与自启）、②引擎与连接（引擎管理 + LAN 访问 + 悬浮球 + 诊断自检/失败日志）、③自动化、④App 经验记忆 | ✅ 已交付 | 见 [`SettingsActivity.kt`](../android/src/com/dsh/shell/SettingsActivity.kt) |
+| `FR-UI-3` | 原生设置中心精简为 **4 大分组入口**：①权限与控制（Shizuku·ADB + 五组能力开关 + 精简权限清单与自启；已移除无用的 Termux 占位与旧「完整权限页」按钮）、②引擎与连接（引擎管理 + LAN 访问 + 悬浮球 + 诊断自检/失败日志）、③自动化、④App 经验记忆（仅展示已有记录的 App）；另提供内置 `ConfigViewerActivity` 支持 Web 设置页「打开配置文件」 | ✅ 已交付 | 见 [`SettingsActivity.kt`](../android/src/com/dsh/shell/SettingsActivity.kt) 与 [`ConfigViewerActivity.kt`](../android/src/com/dsh/shell/ConfigViewerActivity.kt) |
 | `FR-UI-4` | 在 dsh Web 设置页注入只读「Android 设备」区块与跳转按钮 | ✅ 已交付 | 由 `@dsh-android/plugin-android-settings` 提供 |
 | `FR-UI-5` | 壳层 `en / zh / ru` 三语资源全量对齐（383 键 × 3），俄语零中文残留 | ✅ 已交付 | Web 设置区块另含 `ja` |
 | `FR-UI-6` | 俄语（`ru-RU`）冷启动设置页无崩溃 | 🟡 部分交付 | 已补 Application 级兜底注入；无 root 切系统语言真机终验待补 |
@@ -104,7 +104,7 @@
 | `FR-UI-8` | 品牌图标（自适应图标）与开屏叠层（约 `0.703×` 等比缩放黑底居中） | ✅ 已交付 | 用户 2026-12-29 拍板保持现状 |
 | `FR-UI-9` | 局域网访问（D-11）：默认关、风险披露、自选 IP、强制 token、固定端口 `8787`、白名单 IP 与 NSC/CSP 同步 | 🟡 部分交付 | 开关、回环中继与 watchdog 同源修复已落盘；LAN 模式下完整 TLS/严格 NSC 策略仍待强化 |
 | `FR-UI-10` | 诊断入口（`ReliabilityDoctor` 一键体检 + 上次引擎失败原因弹窗） | ✅ 已交付 | — |
-| `FR-UI-11` | **App 经验记忆自动闭环（对齐 DSH-Android）**：① 存储与管理页（`AppNotesStore` `{nextId, notes}` 信封格式、单条合并保存、回环接口）；② **自动注入**：进入某 App 前自动向 Agent 提供对应笔记与 `APP.md` 指南；③ **自动沉淀**：任务完成后自动记录有效路径与踩坑陷阱 | 🟡 部分交付 | 存储与原生管理页已交付；**自动注入与任务后自动反思沉淀待补齐** |
+| `FR-UI-11` | **App 经验记忆自动闭环（对齐 DSH-Android）**：① 存储与管理页（`AppNotesStore` `{nextId, notes}` 信封格式、单条合并保存、回环接口；**管理页仅动态展示已有记录的 App，不平铺系统全部应用**）；② **自动注入**：进入某 App 前自动向 Agent 提供对应笔记与 `APP.md` 指南；③ **自动沉淀**：任务完成后自动记录有效路径与踩坑陷阱 | 🟡 部分交付 | 存储与仅展示已记录应用的管理页已交付；**自动注入与任务后自动反思沉淀待补齐** |
 | `FR-UI-12` | **原生扩展页与 Web 注入区视觉规范与对齐改造**：覆盖 `SettingsActivity`、`UiKit`、`PermissionActivity`、`EngineManagementScreen`、`AutomationActivity`、`AppNotes` 页及 `@dsh-android/plugin-android-settings` 注入区块；统一 `8dp`/`16dp` 间距网格、外边距与手势栏安全区（insets），确保同行图标/文字/按钮/开关**严格垂直居中对齐**、字号与卡片边框统一，并通过真机截图逐页复核 | 🟡 部分交付 | 第一批已完成（`feat/ui-streamline`：去除双层卡片、修复 3 处未 `.show()` 弹窗与 2 处漏 `addView` 按钮、统一开关/圆点/按钮对齐、美化 Web 设置卡片）；阶段三迁移 Gradle 后用 **Jetpack Compose + Material 3** 彻底重构 |
 
 ### 5.2 引擎与插件生态（`FR-ENG` / `FR-COMPAT`）
@@ -191,7 +191,7 @@
 | `FR-DIAG-4` | 一键导出诊断包 zip（脱敏剔除凭据，发送前可预览） | ❌ 未交付 | 后续规划 |
 | `FR-DIAG-5` | 安全模式启动与坏插件崩溃自动归因 | ❌ 未交付 | 后续规划 |
 | `FR-DIAG-6` | WebView 渲染进程挂掉 3s 内自动重建并恢复会话 URL | ❌ 未交付 | 后续规划 |
-| `FR-DATA-1` | **用户数据外置与防卸载丢失（M4.4）**：私有目录作高速运行缓存，壳层在启停时与共享存储 `Documents/DSHA`（或 SAF 自选目录）做幂等 `tar + sha256` 同步 | 📋 规划中 | 解决卸载重装丢数据与 ColorOS 存储异常，见 [`ROADMAP.md`](ROADMAP.md) |
+| `FR-DATA-1` | **用户数据外置与防卸载丢失（M4.4 / `D-13`）**：**已锁定 `Documents/DSHA/` 作为外置 `HOME`**（动静分离）：`.dsh/` 配置/会话/Skills 与插件通过 `$HOME` 创建的同级点目录（如 `.dsh-wallpaper-engine/`）落于 `Documents/DSHA/`（授 `MANAGE_EXTERNAL_STORAGE` 后启用，未授权时回退沙盒）；高频小文件（`engine-*`/`node_modules`/`tmp`/`bin`/`rootfs`）留在内部私有沙盒 | 📋 规划中 | 决策见 [`D-13`](decisions/D-13-external-home-documents-dsha.md) |
 | `FR-DATA-2` | **跨平台迁移插件（Windows/macOS → DSHA）**：导出 `~/.dsh` 的 `tar` 包并在手机端复原 `skills`/`plugins`/`settings` | 📋 规划中 | 与 `FR-DATA-1` 共享同一套归档格式 |
 
 ---
@@ -234,7 +234,7 @@
 | **O-1** | **APK 分包与引擎精简终稿** | 当前 `shell.apk` 约 `560–609 MB`，发布前需决定：是否按 `arm64-v8a` / `x86_64` 分包（约可减半）以及 `0.4.x` 引擎是否常态执行 Android 平台载荷裁剪 |
 | **O-2** | **冷启首屏约 `8.0s`** | 壳本身仅 `~1.07s`，引擎 Node 冷启占 `7.3s`。需决定是否接受该耗时或投入预热/常驻优化 |
 | **O-3** | **`proot` 真实边界** | 尚未在 `untrusted_app` UID 下验证 `ptrace`，也未验证完整 Debian rootfs。需先补测 `app_uid` `ptrace`，再决定重型 rootfs 是否做成「可选下载扩展包」 |
-| **O-4** | **数据外置架构（`FR-DATA-1`）** | 需结合 ColorOS 存储拒绝根因，拍板采用「`Documents/DSHA` 导入导出」还是「引擎原生支持外部路径 / SAF / 云同步」 |
+| **O-4** | **数据外置架构（`FR-DATA-1`）** | ✅ **已由 [`D-13`](decisions/D-13-external-home-documents-dsha.md) 关闭**：锁定 `Documents/DSHA/` 作为外置 `HOME`，动静分离（用户数据与插件同级点目录外置，运行时与 `node_modules` 留内部沙盒） |
 | **O-5** | **正式发版安全项与插件隔离** | 发布包须关闭 `android:debuggable="true"` 并递增 `versionCode`；无逐插件沙箱与安全模式（`FR-DIAG-5`）需决定是否在 v1.0 前补齐 |
 | **O-6** | **多 OEM ROM 与 16 KB 页兼容性** | 当前仅 OnePlus 7T Pro（LineageOS 24 / 4 KB 页）与模拟器实测；ColorOS/HyperOS/OneUI 后台保活及 `linker64` 策略风险仍未验证 |
 | **O-7** | **仓库历史遗留 `.credentials.yaml`** | 3 个小体积 tracked 文件（35 B / 309 B × 2）待核查确认是否为测试占位并清理 |

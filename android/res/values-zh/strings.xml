@@ -345,7 +345,7 @@
     <string name="dsh_settings_apps_notes_desc">记录每个 App 的操作经验，Agent 调用时少走弯路</string>
     <string name="dsh_settings_apps_refresh">刷新应用</string>
     <string name="dsh_settings_apps_refresh_desc">重新读取已安装应用与记忆</string>
-    <string name="dsh_settings_apps_notes_empty">未发现可启动的应用</string>
+    <string name="dsh_settings_apps_notes_empty">暂无已记录的 App。产生操作经验后会自动出现在这里。</string>
     <string name="dsh_settings_apps_note_hint">记录这个 App 的操作经验：启动方式、已知问题、注意事项…</string>
     <string name="dsh_settings_apps_note_save">保存</string>
     <string name="dsh_settings_apps_note_saved">记忆已保存</string>
@@ -395,4 +395,11 @@
     <string name="dsh_em_stopping">正在停止引擎…</string>
     <string name="dsh_em_import_confirm_short">安装该引擎版本？</string>
     <string name="dsh_em_args_confirm_short">应用这些引擎参数？</string>
+    <string name="dsh_config_viewer_save">保存</string>
+    <string name="dsh_config_viewer_saved">已保存</string>
+    <string name="dsh_config_viewer_copy_path">复制路径</string>
+    <string name="dsh_config_viewer_copied">已复制路径</string>
+    <string name="dsh_config_viewer_share">分享</string>
+    <string name="dsh_config_viewer_invalid">无法打开该配置文件</string>
+    <string name="dsh_config_viewer_too_large">配置文件超过 2 MB 上限</string>
 </resources>
