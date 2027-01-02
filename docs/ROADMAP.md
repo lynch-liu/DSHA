@@ -23,33 +23,45 @@
 - [ ] 在 `.github/workflows/ci.yml` 补齐 **Kotlin 编译 + `android/test/` JVM 单测 + APK 资产/ELF/签名校验**
 - [ ] 补充 `app_uid` 下 `proot` `ptrace` 真实验证
 
-### 阶段三：构建与测试彻底标准化
+### 阶段三：构建、测试与界面底座标准化
 - [ ] 将 `android/build.ps1` 平滑迁移为标准 **Gradle（Kotlin DSL）** 工程（支持 Android Studio 直接打开、消除本机硬编码路径、原生支持 ABI Split / App Bundle）
 - [ ] 将 `android/test/` 下 15 个 JVM 检查文件正式接入 **JUnit 5/4**
 - [ ] 使用 **Espresso / UI Automator** 编写 8–10 条核心端到端冒烟旅程，逐步替代冻结的 `qa/specs/` YAML
+- [ ] 原生设置/扩展页与 Web 注入区视觉统一重构（`FR-UI-12`）：统一 `8dp`/`16dp` 间距网格与同行对齐，迁移 Gradle 后采用 **Jetpack Compose + Material 3**
 - [ ] 配置 Git Tag 触发的自动化 GitHub Releases 发版流水线（自动递增版本校验、生成 `CHANGELOG` 摘要与 SHA-256）
 
 ---
 
-## 二、核心产品功能规划（源自 `后续开发方向.md`）
+## 二、核心产品功能规划（已与 PRD v3.1 对齐）
 
-1. **通用文本输入与节点动作层（`screen_type` / 高优先级）**
+1. **三层全域文件系统控制（`FR-FS-1..4` / 高优先级）**
+   - 第一层：基于 `MANAGE_EXTERNAL_STORAGE` 解除 `file_read`/`file_write` 仅限私有沙箱的限制，自由操作手机常规目录（`/sdcard`），并配齐工作区外删除/覆盖二次确认安全锁。
+   - 第二层：通过 Shizuku `ShellFiles` 通道操作跨应用可访问目录（如 `Android/data/...`），修改前自动留备份。
+   - 第三层：设立 `Documents/DSHA-Shared/` 等跨平台共享目录对接 Windows/macOS（Syncthing / SMB / LAN），支持分享/选择器快速投喂文件。
+
+2. **App 经验记忆自动闭环（`FR-UI-11` / 高优先级）**
+   - 在现有 `AppNotesStore` 存储与管理页基础上，补齐「进入 App 前自动注入对应笔记与 `APP.md` 指南」和「任务结束后自动沉淀成功路径与踩坑陷阱」的闭环。
+
+3. **原生扩展页与 Web 注入区视觉对齐整改（`FR-UI-12` / 高优先级）**
+   - 短期修复现有设置页/权限页/Web 注入区块的文字边距、行高与按钮/开关垂直居中对齐问题；长期随 Gradle 迁移用 Compose + Material 3 重做，真机截图逐页验收。
+
+4. **通用文本输入与节点动作层（`FR-CAP-8` / `screen_type` / 高优先级）**
    - 现状：`CapabilityScreenTools.kt` 仅有 `screen_read` 与 `screen_tap`，`adb_shell input text` 仅支持 ASCII，中文地址/输入直接失败。
    - 目标：基于无障碍 `ACTION_SET_TEXT` 新增 `screen_type`（支持任意语言、无需 root），并扩展为通用节点动作层（滚动/滑动、长按、Back/Home/Recents）。
    - 典型场景：打车/外卖等第三方 App 的「打开 → 输入 → 选择 → 确认（支付留人工）」闭环。
    - 备注：Flutter 等自绘控件无障碍树可能稀疏，需真机实测与兜底。
 
-2. **用户数据外置与防卸载丢失（高优先级）**
+5. **用户数据外置与防卸载丢失（高优先级）**
    - 现状：配置、插件设置与会话均在应用私有沙箱内，卸载重装会丢失（历史 `M4.4` 亦记录 ColorOS 硬链接问题与 `Documents/DSHA` 思路）。
    - 候选方案：私有目录作高速运行时缓存 + 壳层在启停时与共享存储 `Documents/DSHA` 或 SAF 用户自选目录做幂等 `tar + sha256` 导入/导出（避免直接将 10k+ `node_modules` 挂到慢速 SAF/FUSE 上）。
    - 与跨平台迁移插件共享同一套归档格式。
 
-3. **跨平台迁移插件（Windows / macOS → DSHA）**
+6. **跨平台迁移插件（Windows / macOS → DSHA）**
    - 桌面端从 `~/.dsh` 导出 `tar` 包（含 `skills`、`plugins`、`settings`、`plugin settings`）→ 手机端一键导入复原。
 
-4. **社区插件兼容性矩阵与 DSHA 专属插件市场**
+7. **社区插件兼容性矩阵与 DSHA 专属插件市场**
    - 先对高频社区插件（Top 20–30）做系统兼容性实测，按真实失败类别修复（如 `git`、`rg`、`curl`、`python`、`sharp`/`node-pty`）。
    - 在已内置的 `dshmarket` 基础上，调研并建设面向 Android 环境的专属插件发布与管理通道。
 
-5. **Root 用户免手动授权（可选增强）**
+8. **Root 用户免手动授权（可选增强）**
    - 检测到 Root 后自动完成无障碍（`enabled_accessibility_services`）、通知监听（`cmd notification allow_listener`）与运行时权限（`pm grant`）授权；Shizuku 配对流程仍按安全边界处理。
