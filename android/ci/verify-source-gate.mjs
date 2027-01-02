@@ -152,7 +152,16 @@ check(
 check(
   'UPGRADE-FACTORY-BASELINE',
   'EngineInstaller.decideEnsure 识别覆盖安装旧出厂基线升级（BUG-UPGRADE-1）',
-  installer.includes('recordedBaselineSha16') && installer.includes('current == recordedBaselineSha16'),
+  installer.includes('recordedBaselineSha16') &&
+    installer.includes('current == recordedBaselineSha16') &&
+    installer.includes('isOtaEngine(') &&
+    installer.includes('OTA_MARKER'),
+)
+const prootKt = readText('android/src/com/dsh/shell/ProotRuntime.kt') ?? ''
+check(
+  'PROOT-SELF-HEAL-BINARY',
+  'ProotRuntime.ensureProotBinaries 按字节差异原子自愈旧损坏二进制',
+  prootKt.includes('needsBinaryUpdate('),
 )
 
 const devShell = readText('android/src/com/dsh/shell/DeviceShell.kt') ?? ''

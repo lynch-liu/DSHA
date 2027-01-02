@@ -96,7 +96,8 @@ object ProotRuntime {
     }
 
     /**
-     * 首次解压 proot 二进制 + libtalloc.so（幂等）：文件存在即跳过。
+     * 提取/自愈 proot 二进制 + libtalloc.so（幂等）：内容一致则零拷贝跳过，
+     * 覆盖升级遇到旧版损坏二进制（如 297800 B 坏件）时原子替换为 APK 内好件。
      * APK assets/engine/proot/proot_dynamic + assets/engine/proot/libtalloc.so → files/dsh-home/bin/
      */
     fun ensureProotBinaries(context: Context, filesDir: File) {
@@ -104,22 +105,33 @@ object ProotRuntime {
         binDir.mkdirs()
         for ((asset, name) in listOf(PROOT_BIN_ASSET to PROOT_BIN_NAME, TALLOC_ASSET to TALLOC_LIB_NAME)) {
             val target = File(binDir, name)
-            if (target.isFile) continue
             runCatching {
-                context.assets.open(asset).use { input ->
-                    FileOutputStream(target).use { fos ->
-                        val buf = ByteArray(64 * 1024)
-                        while (true) {
-                            val n = input.read(buf)
-                            if (n < 0) break
-                            fos.write(buf, 0, n)
-                        }
-                    }
+                val assetBytes = context.assets.open(asset).use { it.readBytes() }
+                if (!needsBinaryUpdate(target, assetBytes)) return@runCatching
+                val tmp = File(binDir, "$name.tmp")
+                FileOutputStream(tmp).use { it.write(assetBytes) }
+                tmp.setExecutable(true, false)
+                val replaced = runCatching {
+                    java.nio.file.Files.move(
+                        tmp.toPath(),
+                        target.toPath(),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING,
+                    )
+                }.isSuccess
+                if (!replaced) {
+                    target.delete()
+                    if (!tmp.renameTo(target)) tmp.delete()
                 }
                 target.setExecutable(true, false)
-                Log.i(TAG, "proot binary extracted: $name -> ${target.absolutePath}")
+                Log.i(TAG, "proot binary synced: $name (${assetBytes.size} B) -> ${target.absolutePath}")
             }.onFailure { Log.e(TAG, "proot binary extraction FAILED: $name: ${it.message}") }
         }
+    }
+
+    /** 纯函数判定（主机单测复用）：缺失、长度不同或字节不一致时返回 true。 */
+    fun needsBinaryUpdate(target: File, expectedBytes: ByteArray): Boolean {
+        if (!target.isFile || target.length() != expectedBytes.size.toLong()) return true
+        return !target.readBytes().contentEquals(expectedBytes)
     }
 
     /** 一次性确保 proot 运行时就绪（rootfs + 二进制）。EngineService 启动时调用。 */

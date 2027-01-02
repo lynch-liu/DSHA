@@ -244,6 +244,7 @@ object EngineUpdater {
         }
 
         // 提交：current 指针切到新 sha16（symlink 失败仅告警，与首装口径一致）
+        EngineInstaller.markOtaEngine(filesDir, info.sha16)
         EngineInstaller.writeCurrent(filesDir, info.sha16)
         transition(EngineState.Probe, EngineState.Committed, onState)
         Log.i(TAG, "upgrade committed: ${m.engine.version} (engine-${info.sha16})")
@@ -290,6 +291,7 @@ object EngineUpdater {
             rollback(filesDir, info.sha16, oldCurrent, m.engine.version, engineVersion, onState)
             return UpgradeResult.RolledBack(EngineUpdateJournal.ERR_PROBE, "探针失败：${probeResult.reason}")
         }
+        EngineInstaller.markOtaEngine(filesDir, info.sha16)
         EngineInstaller.writeCurrent(filesDir, info.sha16)
         transition(EngineState.Probe, EngineState.Committed, onState)
         EngineUpdateJournal.append(filesDir, m.engine.version, EngineUpdateJournal.STAGE_INSTALL,

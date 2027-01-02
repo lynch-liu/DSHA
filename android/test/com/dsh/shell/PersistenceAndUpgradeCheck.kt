@@ -166,6 +166,59 @@ object PersistenceAndUpgradeCheck {
                 recordedBaselineSha16 = "oldapk1111111111",
             ) == EngineInstaller.EnsureDecision.FALLBACK_BASELINE)
 
+        // 历史旧版覆盖安装（无 engine-baseline-sha16 且非 OTA）→ 必须升级到新 APK 载荷
+        check("decideEnsure legacy pre-baseline install upgrades on APK update",
+            EngineInstaller.decideEnsure(
+                current = "legacy1111111111",
+                assetSha16 = "newapk2222222222",
+                currentDirOk = true,
+                baselineDirOk = false,
+                recordedBaselineSha16 = null,
+                currentIsOta = false,
+            ) == EngineInstaller.EnsureDecision.REINSTALL_FROM_ASSETS)
+
+        // 历史旧版无 baseline 文件但已标记为 OTA → 绝不降级
+        check("decideEnsure legacy OTA engine preserved even without baseline file",
+            EngineInstaller.decideEnsure(
+                current = "ota8888888888888",
+                assetSha16 = "newapk2222222222",
+                currentDirOk = true,
+                baselineDirOk = false,
+                recordedBaselineSha16 = null,
+                currentIsOta = true,
+            ) == EngineInstaller.EnsureDecision.KEEP_CURRENT)
+
+        // markOtaEngine / isOtaEngine + journal 判定 + ProotRuntime.needsBinaryUpdate 实测
+        val otaTmp = File(System.getProperty("java.io.tmpdir"), "dsh-ota-check-${System.nanoTime()}").apply { mkdirs() }
+        try {
+            val legacySha = "af1b80505b7b463a"
+            File(otaTmp, "engine-$legacySha").mkdirs()
+            check("isOtaEngine false for legacy factory tree (no baseline, no marker, no journal)",
+                !EngineInstaller.isOtaEngine(otaTmp, legacySha))
+            EngineInstaller.markOtaEngine(otaTmp, legacySha)
+            check("isOtaEngine true after markOtaEngine",
+                EngineInstaller.isOtaEngine(otaTmp, legacySha))
+
+            val journalDir = File(otaTmp, "journal-case").apply { mkdirs() }
+            val jSha = "1234567890abcdef"
+            File(journalDir, "engine-$jSha").mkdirs()
+            File(journalDir, "engine-update-journal.jsonl").writeText(
+                """{"seq":1,"stage":"install","op":"commit","targetVersion":"0.4.1"}""" + "\n",
+            )
+            check("isOtaEngine true when legacy OTA commit journal exists",
+                EngineInstaller.isOtaEngine(journalDir, jSha))
+
+            val prootFile = File(otaTmp, "proot_dynamic")
+            val goodBytes = byteArrayOf(1, 2, 3, 4, 5)
+            check("ProotRuntime needs update when missing", ProotRuntime.needsBinaryUpdate(prootFile, goodBytes))
+            prootFile.writeBytes(byteArrayOf(1, 2, 3))
+            check("ProotRuntime needs update on stale bad binary", ProotRuntime.needsBinaryUpdate(prootFile, goodBytes))
+            prootFile.writeBytes(goodBytes)
+            check("ProotRuntime no-op when binary matches", !ProotRuntime.needsBinaryUpdate(prootFile, goodBytes))
+        } finally {
+            otaTmp.deleteRecursively()
+        }
+
         // 5-arg 同 APK 普通重启：保留
         check("decideEnsure 5-arg same APK reboot keeps current",
             EngineInstaller.decideEnsure(

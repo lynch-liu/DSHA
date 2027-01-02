@@ -32,6 +32,8 @@ object EngineInstaller {
     /** t5：APK 内嵌 assets 载荷的 sha16 落盘标记（受保护基线）。GC 永不清它，
      *  current 读失败时回落它，避免每次都重解 170MB 载荷。 */
     const val BASELINE_SHA16_FILE = "engine-baseline-sha16"
+    /** OTA 引擎树内标记文件：区分「用户经 EngineUpdater 升级的 OTA 引擎」与「旧版 APK 出厂基线」。 */
+    const val OTA_MARKER = ".ota-installed"
 
     /** t74：home 模板增量同步清单（DSH_HOME 根；壳层所有，dotfile 引擎不读）。 */
     private const val HOME_SYNC_MANIFEST = ".home-sync"
@@ -80,11 +82,18 @@ object EngineInstaller {
         val currentDirOk = engineDir != null && engineDir.isDirectory && File(engineDir!!, ".installed").isFile
         val baselineDirOk = baselineTree(filesDir, assetSha16) != null
         val recordedBaseline = baselineSha16(filesDir)
-        when (decideEnsure(current, assetSha16, currentDirOk, baselineDirOk, recordedBaseline)) {
+        val currentIsOta = current != null && (
+            (recordedBaseline != null && current != recordedBaseline) ||
+                isOtaEngine(filesDir, current)
+        )
+        when (decideEnsure(current, assetSha16, currentDirOk, baselineDirOk, recordedBaseline, currentIsOta)) {
             EnsureDecision.KEEP_CURRENT -> {
                 if (current != assetSha16) {
                     // t5：用户经「引擎更新」(OTA) 装的引擎不被 App 更新静默降级。
-                    Log.i(TAG, "payload changed: current=$current (OTA, baseline=$recordedBaseline) asset=$assetSha16 -> keep OTA engine")
+                    Log.i(TAG, "payload changed: current=$current (OTA=$currentIsOta, baseline=$recordedBaseline) asset=$assetSha16 -> keep OTA engine")
+                } else if (recordedBaseline == null && !currentIsOta) {
+                    // 旧版 APK 首次切入本逻辑且载荷已同 sha：补记出厂基线，供后续覆盖升级识别。
+                    runCatching { File(filesDir, BASELINE_SHA16_FILE).writeText(assetSha16) }
                 }
                 repointSymlink(filesDir, engineDir!!)
                 seedProfilePatch(filesDir, engineDir!!)
@@ -116,23 +125,73 @@ object EngineInstaller {
      * - BUG-UPGRADE-1：current 就是旧 APK 的出厂基线、而新 APK 载荷不同 → 换上新基线
      *   （旧口径一律 KEEP_CURRENT，覆盖安装新 APK 后仍跑旧引擎，新补丁永不生效——一加实测
      *   shell-final 安装后仍运行 engine-af1b80505b7b463a 触发 link EACCES）。用户数据在 dsh-home，不受影响。
+     * - 历史旧版无 engine-baseline-sha16 且无 OTA 标记/提交记录（recordedBaselineSha16 == null && !currentIsOta）
+     *   → 同样识别为旧出厂基线并平滑升级到新 APK 载荷。
      * - current 缺失/失效 → 有基线树回落基线，否则从 assets 重装。
-     * recordedBaselineSha16 缺省（老调用方/无登记）时沿用保守口径：有效 current 一律保留。
+     * 4-arg 兼容签名（EngineRealPackageE2E 契约）沿用保守口径（currentIsOta = true）。
      */
-    @JvmOverloads
     fun decideEnsure(
         current: String?,
         assetSha16: String?,
         currentDirOk: Boolean,
         baselineDirOk: Boolean,
-        recordedBaselineSha16: String? = null,
+    ): EnsureDecision = decideEnsure(current, assetSha16, currentDirOk, baselineDirOk, null, true)
+
+    fun decideEnsure(
+        current: String?,
+        assetSha16: String?,
+        currentDirOk: Boolean,
+        baselineDirOk: Boolean,
+        recordedBaselineSha16: String?,
+    ): EnsureDecision = decideEnsure(
+        current,
+        assetSha16,
+        currentDirOk,
+        baselineDirOk,
+        recordedBaselineSha16,
+        currentIsOta = recordedBaselineSha16 != null && current != null && current != recordedBaselineSha16,
+    )
+
+    fun decideEnsure(
+        current: String?,
+        assetSha16: String?,
+        currentDirOk: Boolean,
+        baselineDirOk: Boolean,
+        recordedBaselineSha16: String?,
+        currentIsOta: Boolean,
     ): EnsureDecision = when {
         current != null && currentDirOk && assetSha16 != null && current != assetSha16 &&
-            recordedBaselineSha16 != null && current == recordedBaselineSha16 ->
+            !currentIsOta && (recordedBaselineSha16 == null || current == recordedBaselineSha16) ->
             if (baselineDirOk) EnsureDecision.FALLBACK_BASELINE else EnsureDecision.REINSTALL_FROM_ASSETS
         current != null && currentDirOk -> EnsureDecision.KEEP_CURRENT
         baselineDirOk -> EnsureDecision.FALLBACK_BASELINE
         else -> EnsureDecision.REINSTALL_FROM_ASSETS
+    }
+
+    /** OTA 提交成功后打标记，即使设备缺失 baseline 文件也能可靠识别 OTA 引擎不被降级。 */
+    fun markOtaEngine(filesDir: File, sha16: String) {
+        val dir = File(filesDir, "engine-$sha16")
+        if (dir.isDirectory) {
+            runCatching { File(dir, OTA_MARKER).writeText("$sha16 ${System.currentTimeMillis()}\n") }
+        }
+    }
+
+    /** 判断指定 sha16 是否为 OTA 升级引擎（.ota-installed 标记，或无基线登记时的 OTA 提交日志）。 */
+    fun isOtaEngine(filesDir: File, sha16: String?): Boolean {
+        if (sha16.isNullOrBlank()) return false
+        if (File(filesDir, "engine-$sha16/$OTA_MARKER").isFile) return true
+        val baseline = baselineSha16(filesDir)
+        if (baseline != null) return sha16 != baseline
+        val journal = File(filesDir, "engine-update-journal.jsonl")
+        if (!journal.isFile) return false
+        return runCatching {
+            journal.readLines().any { line ->
+                val t = line.trim()
+                if (t.isEmpty()) return@any false
+                val obj = JSONObject(t)
+                obj.optString("stage") == "install" && obj.optString("op") == "commit"
+            }
+        }.getOrDefault(false)
     }
 
     /**
@@ -231,12 +290,12 @@ object EngineInstaller {
                 return null
             }
             writeCurrent(filesDir, sha16)
+            // t5：先登记新受保护基线再 GC，防止旧基线被永久锁死占盘
+            File(filesDir, BASELINE_SHA16_FILE).writeText(sha16)
             repointSymlink(filesDir, finalDir)
             seedProfilePatch(filesDir, finalDir)
             refreshBundledAndroidPlugins(context, filesDir)
             gcKeep(filesDir, sha16)
-            // t5：登记受保护基线（assets 载荷 sha16），GC 与回落都认它
-            File(filesDir, BASELINE_SHA16_FILE).writeText(sha16)
             Log.i(TAG, "installed files/engine/$sha16")
         }
         Log.i(TAG, "install wall=${t} ms")
