@@ -1,4 +1,4 @@
-﻿# run-host-tests.ps1 — 编译并运行全部纯 JVM Kotlin 主机侧单测
+# run-host-tests.ps1 — 编译并运行全部纯 JVM Kotlin 主机侧单测
 # 用法：powershell -NoProfile -ExecutionPolicy Bypass -File android/ci/run-host-tests.ps1
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
@@ -18,7 +18,9 @@ if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 
 $aidlCls = "$build\aidl-classes"
-$cp = "$JsonJar;$Platform;$ShizukuJar;$KotlinStdlib;$aidlCls"
+$cpParts = @($JsonJar, $Platform, $ShizukuJar, $KotlinStdlib)
+if (Test-Path $aidlCls) { $cpParts += $aidlCls }
+$cp = $cpParts -join ';'
 
 $srcFiles = (Get-ChildItem "$root\src" -Recurse -Filter '*.kt' | ForEach-Object { $_.FullName })
 $testFiles = (Get-ChildItem "$root\test" -Recurse -Filter '*.kt' | ForEach-Object { $_.FullName })
@@ -31,7 +33,9 @@ Write-Host "host-tests: compiling $($srcFiles.Count) src + $($testFiles.Count) t
 cmd /c "`"$Kotlinc`" -jvm-target 17 -cp `"$cp`" -d `"$out`" `"@$argsFile`""
 if ($LASTEXITCODE -ne 0) { throw "kotlinc failed ($LASTEXITCODE)" }
 
-$runCp = "$out;$JsonJar;$KotlinStdlib;$Platform;$ShizukuJar;$aidlCls"
+$runCpParts = @($out, $JsonJar, $KotlinStdlib, $Platform, $ShizukuJar)
+if (Test-Path $aidlCls) { $runCpParts += $aidlCls }
+$runCp = $runCpParts -join ';'
 $suites = @(
     @{ name = 'AppNotesStoreTest'; main = 'com.dsh.shell.AppNotesStoreTest' },
     @{ name = 'CapabilityGateTest'; main = 'com.dsh.shell.CapabilityGateTest' },
@@ -39,6 +43,7 @@ $suites = @(
     @{ name = 'EngineUpdateCheck'; main = 'com.dsh.shell.EngineUpdateCheck' },
     @{ name = 'CallRegistryTest'; main = 'com.dsh.shell.CallRegistryTest' },
     @{ name = 'HomeSyncCheck'; main = 'com.dsh.shell.HomeSyncCheck' },
+    @{ name = 'PersistenceAndUpgradeCheck'; main = 'com.dsh.shell.PersistenceAndUpgradeCheck' },
     @{ name = 'BackgroundScreenTest'; main = 'com.dsh.shell.BackgroundScreenTest' },
     @{ name = 'AudioMuterCheck'; main = 'com.dsh.shell.AudioMuterCheck' },
     @{ name = 'DisplayCheck'; main = 'com.dsh.shell.DisplayCheck' },

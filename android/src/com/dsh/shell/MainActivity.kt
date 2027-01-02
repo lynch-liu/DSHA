@@ -59,6 +59,7 @@ class MainActivity : Activity() {
         private const val LISTEN_TIMEOUT_MS = 45_000L
         private const val MAX_START_ATTEMPTS = 5
         private const val BASE_BACKOFF_MS = 2_000L
+        private const val REQUEST_FILE_CHOOSER = 1001
         // M4 原生设置页（t13）：设置页 → 原生「引擎」管理页 / 自检页的跨页深链 extra。
         const val EXTRA_SHOW_ENGINE_PAGE = "dsh.show_engine_page"
         const val EXTRA_SHOW_DOCTOR = "dsh.show_doctor"
@@ -72,6 +73,8 @@ class MainActivity : Activity() {
     private var splashOverlay: View? = null
     private var splashShown = false
     private var authPopup: WebView? = null
+    private var fileChooserCallback: android.webkit.ValueCallback<Array<Uri>>? = null
+    private var originsCleaned = false
     private val handler = Handler(Looper.getMainLooper())
 
     private var engineUrl: String? = null
@@ -115,6 +118,7 @@ class MainActivity : Activity() {
                 status.setTextColor(0xFF138A4A.toInt())
                 dismissSplash()
                 loadEngine(listeningUrl)
+                cleanOrphanWebOrigins(listeningUrl)
                 // M4 FR-ENTRY（P1）：磁贴状态 + 动态快捷方式随引擎状态刷新。
                 DshWidgetProvider.updateStatus(this, strKey("dsh_widget_engine_ready"))
                 Shortcuts.reportDynamic(this, withSession = true)
@@ -216,9 +220,35 @@ class MainActivity : Activity() {
      */
     private fun enterDeepLink(target: DeepLink.Target) {
         Log.i(TAG, "deep link: page=${target.page} id=${target.id}")
-        if (target.page == DeepLink.Page.SETTINGS) {
-            startActivity(Intent(this, SettingsActivity::class.java))
-            return
+        when (target.page) {
+            DeepLink.Page.SETTINGS -> {
+                startActivity(Intent(this, SettingsActivity::class.java))
+                return
+            }
+            DeepLink.Page.PERMISSIONS -> {
+                val permIntent = Intent(this, PermissionActivity::class.java)
+                target.id?.takeIf { it.isNotBlank() }?.let { permIntent.putExtra("item", it) }
+                startActivity(permIntent)
+                return
+            }
+            DeepLink.Page.AUTOMATION -> {
+                startActivity(Intent(this, AutomationActivity::class.java))
+                return
+            }
+            DeepLink.Page.ENGINE -> {
+                showEnginePage()
+                return
+            }
+            DeepLink.Page.DIAGNOSTICS -> {
+                showDoctor()
+                return
+            }
+            else -> {
+                // 回到 Web 界面落点时收起原生子页（引擎页/诊断页），避免盖住会话。
+                enginePage?.visibility = View.GONE
+                doctorView?.visibility = View.GONE
+                webView.visibility = View.VISIBLE
+            }
         }
         val current = engineUrl
         if (current != null) {
@@ -285,6 +315,8 @@ class MainActivity : Activity() {
             engineScreen = EngineManagementScreen(this, content) { engineUrl }.also { it.build() }
             enginePage = page
         }
+        dismissSplash()
+        doctorView?.visibility = View.GONE
         webView.visibility = View.GONE
         enginePage?.visibility = View.VISIBLE
     }
@@ -302,6 +334,8 @@ class MainActivity : Activity() {
                 ),
             )
         }
+        dismissSplash()
+        enginePage?.visibility = View.GONE
         doctorView?.visibility = View.VISIBLE
         webView.visibility = View.GONE
     }
@@ -749,6 +783,32 @@ class MainActivity : Activity() {
                 return true
             }
 
+            // UX-FILE-1：<input type=file>（聊天附件/图片、技能/插件 ZIP 导入）。WebView 未实现
+            // onShowFileChooser 时点击静默无反应；按页面 accept/multiple 拉起系统文件选择器。
+            override fun onShowFileChooser(
+                view: WebView?,
+                callback: android.webkit.ValueCallback<Array<Uri>>?,
+                params: FileChooserParams?,
+            ): Boolean {
+                fileChooserCallback?.onReceiveValue(null)
+                fileChooserCallback = callback
+                val intent = runCatching { params?.createIntent() }.getOrNull()
+                    ?: Intent(Intent.ACTION_GET_CONTENT).apply { type = "*/*" }
+                intent.addCategory(Intent.CATEGORY_OPENABLE)
+                if (params?.mode == FileChooserParams.MODE_OPEN_MULTIPLE) {
+                    intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                }
+                return try {
+                    @Suppress("DEPRECATION")
+                    startActivityForResult(Intent.createChooser(intent, null), REQUEST_FILE_CHOOSER)
+                    true
+                } catch (e: Exception) {
+                    Log.w(TAG, "file chooser unavailable: ${e.message}")
+                    fileChooserCallback = null
+                    false
+                }
+            }
+
             // t81（真机 19:28 用户实测「点登录没反应」）：dsh-client-ui-settings-account 的
             // BrowserLogin.begin() 先 window.open('about:blank','_blank') 再 popup.location.replace
             // (authorizeUrl)。Android WebView 未实现 onCreateWindow 时 window.open 返回 null，
@@ -801,6 +861,11 @@ class MainActivity : Activity() {
         registerReceiver(listenReceiver, IntentFilter(EngineService.ACTION_LISTEN), Context.RECEIVER_NOT_EXPORTED)
         // t80：主通道——进程内直连监听（API 37 上隐式自广播对 NOT_EXPORTED 不派发）。
         EngineService.addUiObserver(serviceUiObserver)
+        // UX-BACK-1：targetSdk 36 在 Android 16+ 默认启用预测性返回，onBackPressed 不再被调用
+        // （登录弹窗/引擎页/诊断页按返回直接退出）。改走 OnBackInvokedDispatcher。
+        onBackInvokedDispatcher.registerOnBackInvokedCallback(
+            android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+        ) { handleBack() }
     }
 
     override fun onResume() {
@@ -935,6 +1000,46 @@ class MainActivity : Activity() {
         webView.loadUrl(url)
     }
 
+    /**
+     * BUG-PERSIST-2 善后：旧版每次重启换端口，遗留大量孤儿回环 origin 的 IndexedDB/存储。
+     * 仅当本次就是固定端口（或 LAN 8787）时清理其他回环 origin；端口被占回退临时端口
+     * 的那次启动绝不清理（否则会删掉固定端口下的真实数据）。每进程一次。
+     */
+    private fun cleanOrphanWebOrigins(url: String) {
+        if (originsCleaned) return
+        val port = runCatching { Uri.parse(url).port }.getOrDefault(-1)
+        val stable = runCatching {
+            java.io.File(filesDir, LoopbackPort.FILE_NAME).readText().trim().toInt()
+        }.getOrDefault(-1)
+        if (port <= 0 || (port != stable && port != LoopbackPort.LAN_PORT)) return
+        originsCleaned = true
+        runCatching {
+            val storage = android.webkit.WebStorage.getInstance()
+            storage.getOrigins { map ->
+                val origins = (map as? Map<*, *>)?.keys?.mapNotNull { it as? String }.orEmpty()
+                val orphans = LoopbackPort.orphanOrigins(origins, port)
+                orphans.forEach { storage.deleteOrigin(it) }
+                if (orphans.isNotEmpty()) Log.i(TAG, "cleaned ${orphans.size} orphan loopback origins")
+            }
+        }.onFailure { Log.w(TAG, "orphan origin cleanup failed: ${it.message}") }
+    }
+
+    @Deprecated("Deprecated in Java")
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == REQUEST_FILE_CHOOSER) {
+            val cb = fileChooserCallback
+            fileChooserCallback = null
+            val uris = if (resultCode == Activity.RESULT_OK) {
+                data?.clipData?.let { clip -> Array(clip.itemCount) { clip.getItemAt(it).uri } }
+                    ?: WebChromeClient.FileChooserParams.parseResult(resultCode, data)
+            } else null
+            cb?.onReceiveValue(uris)
+            return
+        }
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
     /** t81：移除登录弹窗（JS window.close()/父页 popup.close() 或用户按返回键时）。 */
     private fun closeAuthPopup(popup: WebView? = authPopup) {
         if (popup == null) return
@@ -955,17 +1060,42 @@ class MainActivity : Activity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (authPopup != null) {
-            Log.i(TAG, "back pressed: closing auth popup")
-            closeAuthPopup()
-            return
+        handleBack()
+    }
+
+    /**
+     * 返回键口径（桌面版心智）：登录弹窗 → 诊断页 → 引擎页 → WebUI 同源历史后退 →
+     * 退到后台（moveTaskToBack，保留 WebView 状态与对话进度，回来不重载）。
+     */
+    private fun handleBack() {
+        when {
+            authPopup != null -> {
+                Log.i(TAG, "back: closing auth popup")
+                closeAuthPopup()
+            }
+            doctorView?.visibility == View.VISIBLE -> hideDoctor()
+            enginePage?.visibility == View.VISIBLE -> {
+                enginePage?.visibility = View.GONE
+                webView.visibility = View.VISIBLE
+            }
+            webView.visibility == View.VISIBLE && canGoBackSameOrigin() -> webView.goBack()
+            else -> moveTaskToBack(true)
         }
-        @Suppress("DEPRECATION")
-        super.onBackPressed()
+    }
+
+    private fun canGoBackSameOrigin(): Boolean {
+        if (!webView.canGoBack()) return false
+        val list = webView.copyBackForwardList()
+        val prev = list.getItemAtIndex(list.currentIndex - 1)?.url ?: return false
+        val cur = engineUrl ?: return false
+        val origin = { u: String -> Regex("^https?://[^/]+").find(u)?.value }
+        return origin(prev) != null && origin(prev) == origin(cur)
     }
 
     override fun onDestroy() {
         closeAuthPopup()
+        fileChooserCallback?.onReceiveValue(null)
+        fileChooserCallback = null
         super.onDestroy()
         unregisterReceiver(listenReceiver)
         EngineService.removeUiObserver(serviceUiObserver)

@@ -34,8 +34,11 @@ const requiredKotlin = [
   'android/src/com/dsh/shell/EngineManagementScreen.kt',
   'android/src/com/dsh/shell/PluginAssetCompat.kt',
   'android/src/com/dsh/shell/LanLoopbackRelay.kt',
+  'android/src/com/dsh/shell/LoopbackPort.kt',
+  'android/src/com/dsh/shell/ProfilePatchMerge.kt',
   'android/src/com/dsh/shell/DeepLink.kt',
   'android/src/com/dsh/shell/SettingsActivity.kt',
+  'android/src/com/dsh/shell/PermissionActivity.kt',
   'android/src/com/dsh/shell/FloatingBallService.kt',
   'android/src/com/dsh/shell/DshWidgetProvider.kt',
   'android/src/com/dsh/shell/Shortcuts.kt',
@@ -89,6 +92,28 @@ check(
   'MainActivity 接入 DeepLink.parse 与 SettingsActivity（t11/t13）',
   mainKt.includes('DeepLink.parse(') && mainKt.includes('SettingsActivity::class.java'),
 )
+const deepLinkKt = readText('android/src/com/dsh/shell/DeepLink.kt') ?? ''
+check(
+  'DEEPLINK-DQA17-NATIVE-HOSTS',
+  'DeepLink 支持 permissions/engine/diagnostics/automation 原生落点（D-QA-17）',
+  deepLinkKt.includes('"permissions"') &&
+    deepLinkKt.includes('"engine"') &&
+    deepLinkKt.includes('"diagnostics"') &&
+    deepLinkKt.includes('"automation"') &&
+    mainKt.includes('DeepLink.Page.PERMISSIONS') &&
+    mainKt.includes('PermissionActivity::class.java'),
+)
+check(
+  'UX-BACK-AND-FILE-CHOOSER',
+  'MainActivity 支持预测性返回拦截（OnBackInvokedDispatcher）与文件选择器（onShowFileChooser）',
+  mainKt.includes('registerOnBackInvokedCallback') && mainKt.includes('override fun onShowFileChooser('),
+)
+const permKt = readText('android/src/com/dsh/shell/PermissionActivity.kt') ?? ''
+check(
+  'UX-PERM-SCROLLABLE',
+  'PermissionActivity 具备 ScrollView、系统栏 inset 与冷启动 AppContext 兜底',
+  permKt.includes('ScrollView') && permKt.includes('applySystemBarInsets') && permKt.includes('AppContext.set('),
+)
 
 // 4) PluginAssetCompat.kt 核心能力（t4 .br 兜底 + t83 账号流）
 const compatKt = readText('android/src/com/dsh/shell/PluginAssetCompat.kt') ?? ''
@@ -107,9 +132,28 @@ check(
 const engineSvc = readText('android/src/com/dsh/shell/EngineService.kt') ?? ''
 check('SVC-T82-RELAY', 'EngineService 接入 LanLoopbackRelay（t82 登录回环中继）', engineSvc.includes('LanLoopbackRelay'))
 check('SVC-T10-TRIGGER', 'EngineService 初始化 TriggerHub（t10）', engineSvc.includes('TriggerHub.init'))
+check(
+  'PERSIST-STABLE-LOOPBACK-PORT',
+  'EngineService 使用单机固定回环端口（BUG-PERSIST-2，防重启换端口丢 localStorage/IndexedDB）',
+  engineSvc.includes('LoopbackPort.forEngine(filesDir)') &&
+    engineSvc.includes('LoopbackPort.stablePort(filesDir)') &&
+    !engineSvc.includes('if (lanEnabled) 8787 else 0'),
+)
 
 const installer = readText('android/src/com/dsh/shell/EngineInstaller.kt') ?? ''
 check('INST-T85-REFRESH', 'EngineInstaller 包含 refreshBundledAndroidPlugins（t85）', installer.includes('refreshBundledAndroidPlugins'))
+check(
+  'PERSIST-PATCH-NON-DESTRUCTIVE',
+  'EngineInstaller 禁止整份覆盖用户 cordis.patch.yml，改为 ProfilePatchMerge 无损合并（BUG-PERSIST-1）',
+  installer.includes('ProfilePatchMerge.merge(') &&
+    installer.includes('rel == PROFILE_PATCH_REL') &&
+    !installer.includes('src.copyTo(dst, overwrite = true)'),
+)
+check(
+  'UPGRADE-FACTORY-BASELINE',
+  'EngineInstaller.decideEnsure 识别覆盖安装旧出厂基线升级（BUG-UPGRADE-1）',
+  installer.includes('recordedBaselineSha16') && installer.includes('current == recordedBaselineSha16'),
+)
 
 const devShell = readText('android/src/com/dsh/shell/DeviceShell.kt') ?? ''
 check('SHELL-M41-LINKER64', 'DeviceShell 包含 execViaLinker64（M4.1）', devShell.includes('fun execViaLinker64('))
@@ -120,6 +164,13 @@ check('NATIVE-T43-FLOCK', 'dshshell.c 设置 DSH_NATIVE_DIR（t43 libdsh_flock.s
 
 const androidEnv = readText('android/preload/android-env.cjs') ?? ''
 check('ENV-M43-PROOT', 'android-env.cjs 包含 PROOT_SPIKE_FORCE_INTERP 透明层（M4.3）', androidEnv.includes('PROOT_SPIKE_FORCE_INTERP'))
+check(
+  'ENV-LINK-EACCES-FALLBACK',
+  'android-env.cjs 包含进程级 fs.link/linkSync/promises.link SELinux EACCES 兜底并同步 ESM 导出',
+  androidEnv.includes('LINK_FALLBACK_CODES') &&
+    androidEnv.includes('fallbackLinkAsync') &&
+    androidEnv.includes('syncBuiltinESMExports'),
+)
 check(
   'ENV-M43-PROOT-FLAGS',
   'android-env.cjs proot 参数必须绑定 linker64、设置 PROOT_TMP_DIR 且禁止传递 termux proot 不认识的 --',

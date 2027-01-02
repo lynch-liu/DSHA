@@ -228,8 +228,10 @@ class EngineService : Service() {
                     ctrlPipe[1].fd,
                     host = lanHost,
                     trustedHost = if (lanEnabled) lanHost else null,
-                    // t1 验收遗留：设备侧按端口过滤，LAN 开启时固定 8787（PC 侧防火墙规则已存在）
-                    enginePort = if (lanEnabled) 8787 else 0,
+                    // t1 验收遗留：设备侧按端口过滤，LAN 开启时固定 8787（PC 侧防火墙规则已存在）。
+                    // BUG-PERSIST-2：回环模式用单机固定端口（首启随机一次并落盘），WebView
+                    // origin 不再随重启漂移 → localStorage/IndexedDB 前端状态跨重启保留。
+                    enginePort = if (lanEnabled) LoopbackPort.LAN_PORT else LoopbackPort.forEngine(filesDir),
                 )
                 bridgeRefs += bridgePair
                 ctrlPipeRefs += ctrlPipe
@@ -254,7 +256,10 @@ class EngineService : Service() {
                     // 绑定失败（端口被占）则保留 LAN 入口，App 其余功能可用，只记日志。
                     val webEntry = if (lanEnabled) {
                         val target = runCatching { java.net.URI(entryUrl).host }.getOrNull() ?: lanHost
-                        if (LanLoopbackRelay.start(target, port)) {
+                        val stableRelayPort = LoopbackPort.stablePort(filesDir)
+                        if (LanLoopbackRelay.start(target, port, stableRelayPort)) {
+                            LanLoopbackRelay.loopbackEntryUrl(entryUrl, stableRelayPort)
+                        } else if (LanLoopbackRelay.start(target, port, port)) {
                             LanLoopbackRelay.loopbackEntryUrl(entryUrl, port)
                         } else {
                             Log.w(TAG, "lan loopback relay unavailable; keep LAN entry $entryUrl")

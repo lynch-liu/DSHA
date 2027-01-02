@@ -39,6 +39,7 @@ class AutomationActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (AppContext.get() == null) AppContext.set(applicationContext)
         // t32-f1：UI 列表必须直读 DB——引擎未起时 TriggerHub 也得有 store，
         // 否则 rulesWithMeta() 恒空（DB 有行也不显示）。
         com.dsh.shell.trigger.TriggerHub.initIfNeeded(this)
@@ -77,6 +78,8 @@ class AutomationActivity : Activity() {
             ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f,
         ))
         setContentView(root)
+        DshUi.applySystemBarInsets(root, topPadExtraDp = 12, bottomPadExtraDp = 16)
+        root.requestApplyInsets()
         render()
     }
 

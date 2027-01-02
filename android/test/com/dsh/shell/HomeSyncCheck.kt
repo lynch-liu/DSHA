@@ -29,7 +29,7 @@ object HomeSyncCheck {
     /** 构造 payload 模板树（files/dsh-home 口径：壳层附加件随载荷分发）。 */
     private fun makePayload(engineDir: File, patchVersion: String) {
         val src = File(engineDir, "files/dsh-home")
-        writeFile(File(src, "profiles/dsh-mobile/cordis.patch.yml"), "patch: $patchVersion\n")
+        writeFile(File(src, "profiles/dsh-mobile/cordis.patch.yml"), patchFixture(patchVersion))
         writeFile(File(src, "profiles/dsh-mobile/package.json"), "{\"name\":\"dsh-mobile\"}\n")
         writeFile(File(src, "profiles/dsh-mobile/cordis.yml"), "profile: template\n")
         writeFile(File(src, "profiles/dsh-mobile/.credentials.yaml"), "DEEPSEEK_API_KEY=sk-fake-template\n")
@@ -37,6 +37,23 @@ object HomeSyncCheck {
         writeFile(File(src, "README.md"), "# dsh home template\n")
         writeFile(File(src, "logs/engine.log"), "engine log\n")
         writeFile(File(src, "engine-stdout.log"), "stdout\n")
+    }
+
+    /** DSH 0.4 合法顶层数组 patch 样本：v1 含基础条目，v2/v-next 模拟新 APK 新增壳层条目。 */
+    private fun patchFixture(version: String): String = buildString {
+        append("- insert:\n")
+        append("  - id: android-device\n")
+        append("    name: '@dsh-android/plugin-device'\n")
+        append("- id: agent-default-model\n")
+        append("  name: '@deepseek-ai/dsh-agent-default-model'\n")
+        append("  config:\n")
+        append("    provider: deepseek-official\n")
+        append("    model: deepseek-flash\n")
+        if (version != "v1") {
+            append("- insert:\n")
+            append("  - id: shell-extra-$version\n")
+            append("    name: '@dsh-android/extra-$version'\n")
+        }
     }
 
     private fun readIfExists(file: File): String? =
@@ -52,7 +69,7 @@ object HomeSyncCheck {
         removedFromPayloadNotDeleted()
         copyFailureNoManifest()
         homeDirFirstRunMigration()
-        seedProfilePatchOverwrites()
+        seedProfilePatchPreservesUserSettingsAndMergesMissing()
         bundledFreshInstallKeepsRuntimeUpdates()
         legacyProfileMigratesToBundledDefaults()
         interruptedBundledSeedPreservesRealModules()
@@ -67,7 +84,7 @@ object HomeSyncCheck {
         makePayload(engineDir, "v1")
         EngineInstaller.syncHomeTemplate(filesDir, engineDir)
         val home = File(filesDir, "dsh-home")
-        check("fresh: patch copied", readIfExists(File(home, "profiles/dsh-mobile/cordis.patch.yml")) == "patch: v1\n")
+        check("fresh: patch copied", readIfExists(File(home, "profiles/dsh-mobile/cordis.patch.yml")) == patchFixture("v1"))
         check("fresh: package.json copied", readIfExists(File(home, "profiles/dsh-mobile/package.json")) == "{\"name\":\"dsh-mobile\"}\n")
         check("fresh: cordis.yml NOT seeded (skip basename)", readIfExists(File(home, "profiles/dsh-mobile/cordis.yml")) == null)
         check("fresh: .credentials.yaml NOT seeded (dotfile skip)", readIfExists(File(home, "profiles/dsh-mobile/.credentials.yaml")) == null)
@@ -92,13 +109,13 @@ object HomeSyncCheck {
         val before = patch.lastModified()
         Thread.sleep(1200)
         EngineInstaller.syncHomeTemplate(filesDir, engineDir)
-        check("idempotent: patch unchanged", patch.readText() == "patch: v1\n")
+        check("idempotent: patch unchanged", patch.readText() == patchFixture("v1"))
         check("idempotent: zero copy (mtime untouched)", patch.lastModified() == before, "mtime moved")
     }
 
     /**
-     * t74 核心验收：已装机设备（home 已迁移、清单已落）再吃 APK 内新 patch。
-     * 模拟：首装 v1 -> 载荷更新（新 APK engine 树 patch=v2）-> 再同步。
+     * t74 + BUG-PERSIST-1 核心验收：已装机设备再吃 APK 内新 patch——
+     * 只追加新壳层条目（v2 的 shell-extra-v2），用户已写入的深色模式/主题/模型原样保留。
      * （README.md 供 copyFailureNoManifest 隔离失败路径用）
      */
     private fun installedDeviceGetsNewPatch() {
@@ -107,14 +124,19 @@ object HomeSyncCheck {
         makePayload(engineDir, "v1")
         EngineInstaller.syncHomeTemplate(filesDir, engineDir)
         val home = File(filesDir, "dsh-home")
-        check("installed: v1 landed first", readIfExists(File(home, "profiles/dsh-mobile/cordis.patch.yml")) == "patch: v1\n")
+        val patchFile = File(home, "profiles/dsh-mobile/cordis.patch.yml")
+        check("installed: v1 landed first", readIfExists(patchFile) == patchFixture("v1"))
+        // 模拟用户在 DSH 0.4 WebUI 里切换深色模式 + deepseek 主题
+        patchFile.appendText("- id: ui-theme\n  name: '@deepseek-ai/dsh-client-ui-theme'\n  config:\n    mode: dark\n")
         // 载荷更新：新 APK 的 engine 树 patch=v2（同 sha16 目录名仅示意）
         makePayload(engineDir, "v2")
         writeFile(File(engineDir, "files/dsh-home/profiles/dsh-mobile/package.json"), "{\"name\":\"dsh-mobile\",\"updated\":true}\n")
         EngineInstaller.syncHomeTemplate(filesDir, engineDir)
-        check("installed: NEW patch v2 landed (t74 acceptance)",
-            readIfExists(File(home, "profiles/dsh-mobile/cordis.patch.yml")) == "patch: v2\n",
-            readIfExists(File(home, "profiles/dsh-mobile/cordis.patch.yml")).toString())
+        val merged = readIfExists(patchFile) ?: ""
+        check("installed: NEW patch v2 entry appended (t74 acceptance)",
+            merged.contains("@dsh-android/extra-v2"), merged)
+        check("installed: user dark mode survives APK patch upgrade (BUG-PERSIST-1)",
+            merged.contains("mode: dark"), merged)
         check("installed: changed package.json updated", readIfExists(File(home, "profiles/dsh-mobile/package.json")) == "{\"name\":\"dsh-mobile\",\"updated\":true}\n")
     }
 
@@ -189,30 +211,50 @@ object HomeSyncCheck {
         val home = EngineInstaller.homeDir(filesDir)
         check("homeDir: returns dsh-home", home.name == "dsh-home")
         check("homeDir: migrated flag written", File(home, ".home-migrated").isFile)
-        check("homeDir: first run full copy (patch v1)", readIfExists(File(home, "profiles/dsh-mobile/cordis.patch.yml")) == "patch: v1\n")
+        val patchFile = File(home, "profiles/dsh-mobile/cordis.patch.yml")
+        check("homeDir: first run full copy (patch v1)", readIfExists(patchFile) == patchFixture("v1"))
         check("homeDir: first run manifest written", File(home, ".home-sync").isFile)
-        // 迁移后 boot：载荷更新（新 APK engine 树 = files/engine 内容更新）-> 增量同步口径
-        writeFile(File(filesDir, "engine/files/dsh-home/profiles/dsh-mobile/cordis.patch.yml"), "patch: v2\n")
+        patchFile.appendText("- id: ui-skin-claude-style\n  name: dsh-claude-style\n  config:\n    brand: deepseek\n")
+        // 迁移后 boot：载荷更新（新 APK engine 树 = files/engine 内容更新）-> 增量无损合并口径
+        writeFile(File(filesDir, "engine/files/dsh-home/profiles/dsh-mobile/cordis.patch.yml"), patchFixture("v2"))
         EngineInstaller.homeDir(filesDir)
-        check("homeDir: post-migration boot syncs NEW patch v2 (t74 acceptance)",
-            readIfExists(File(home, "profiles/dsh-mobile/cordis.patch.yml")) == "patch: v2\n")
+        val after = readIfExists(patchFile) ?: ""
+        check("homeDir: post-migration boot appends NEW patch v2 entry (t74 acceptance)",
+            after.contains("@dsh-android/extra-v2"), after)
+        check("homeDir: post-migration boot preserves user deepseek theme (BUG-PERSIST-1)",
+            after.contains("brand: deepseek"), after)
         check("homeDir: migrated flag still present", File(home, ".home-migrated").isFile)
     }
 
-    /** seedProfilePatch：profile patch 层独立幂等重播种（ensure/install 每装后调用）。 */
-    private fun seedProfilePatchOverwrites() {
+    /** seedProfilePatch：无损合并——保用户设置，补新增壳层条目，不毁未知结构（BUG-PERSIST-1）。 */
+    private fun seedProfilePatchPreservesUserSettingsAndMergesMissing() {
         val filesDir = tempDir()
         val engineDir = File(filesDir, "engine-test09")
         makePayload(engineDir, "v1")
-        writeFile(File(filesDir, "dsh-home/profiles/dsh-mobile/cordis.patch.yml"), "stale-user-patch\n")
+        val dst = File(filesDir, "dsh-home/profiles/dsh-mobile/cordis.patch.yml")
+        val userCustom = """
+            - id: agent-default-model
+              name: '@deepseek-ai/dsh-agent-default-model'
+              config:
+                provider: my-provider
+                model: my-model
+            - id: ui-theme
+              name: '@deepseek-ai/dsh-client-ui-theme'
+              config:
+                mode: dark
+        """.trimIndent() + "\n"
+        writeFile(dst, userCustom)
         EngineInstaller.seedProfilePatch(filesDir, engineDir)
-        check("seed: patch seeded from payload (overwrite)",
-            readIfExists(File(filesDir, "dsh-home/profiles/dsh-mobile/cordis.patch.yml")) == "patch: v1\n")
-        // 载荷更新后重播种
+        val afterV1 = readIfExists(dst) ?: ""
+        check("seed: missing shell android-device added", afterV1.contains("@dsh-android/plugin-device"), afterV1)
+        check("seed: user custom model NOT overwritten", afterV1.contains("my-model") && !afterV1.contains("deepseek-flash"), afterV1)
+        check("seed: user dark mode NOT overwritten", afterV1.contains("mode: dark"), afterV1)
+        // 载荷更新后重播种：只追加 v2 新条目
         makePayload(engineDir, "v2")
         EngineInstaller.seedProfilePatch(filesDir, engineDir)
-        check("seed: re-seeded with v2 after payload update",
-            readIfExists(File(filesDir, "dsh-home/profiles/dsh-mobile/cordis.patch.yml")) == "patch: v2\n")
+        val afterV2 = readIfExists(dst) ?: ""
+        check("seed: v2 new entry appended", afterV2.contains("@dsh-android/extra-v2"), afterV2)
+        check("seed: user settings still intact after v2", afterV2.contains("my-model") && afterV2.contains("mode: dark"), afterV2)
     }
 
     /** t82: payload with a real plugin tree bundled into the profile. */
@@ -283,10 +325,10 @@ object HomeSyncCheck {
         check("bundled runtime: installed plugin code survives",
             JSONObject(File(modules, "dshmarket/package.json").readText()).getString("version") == "1.99.0")
         // A later APK's new shell-owned patch still syncs.
-        writeFile(File(canonicalEngine, "files/dsh-home/profiles/dsh-mobile/cordis.patch.yml"), "patch: v-next\n")
+        writeFile(File(canonicalEngine, "files/dsh-home/profiles/dsh-mobile/cordis.patch.yml"), patchFixture("v-next"))
         EngineInstaller.syncHomeTemplate(filesDir, canonicalEngine)
         check("bundled runtime: new payload patch still syncs",
-            readIfExists(File(profile, "cordis.patch.yml")) == "patch: v-next\n")
+            (readIfExists(File(profile, "cordis.patch.yml")) ?: "").contains("@dsh-android/extra-v-next"))
     }
 
     /** t82 旧装升级：仅替换旧 node_modules 链接，保留用户 manifest 字段/依赖/bundles，缺省只补一次。 */

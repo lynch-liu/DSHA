@@ -11,6 +11,10 @@ import android.net.Uri
  *   dshdroid://session/<id>   打开会话页（id = 会话标识；「new」= 新会话）
  *   dshdroid://page/<name>    打开页面（name = 页面名，如 notifications/settings）
  *   dshdroid://settings       打开设置页
+ *   dshdroid://permissions    打开原生权限页（D-QA-17 / FR-PERM-4）
+ *   dshdroid://engine         打开原生引擎管理页（FR-ENTRY-1）
+ *   dshdroid://diagnostics    打开原生自检页（FR-ENTRY-1，别名 doctor）
+ *   dshdroid://automation     打开原生自动化规则页
  *   dshdroid://share          分享目标落点（正文在 Intent extra [EXTRA_TEXT]）
  *   dshdroid://open           唤出主界面（悬浮球/磁贴/快捷方式通用落点）
  *
@@ -27,7 +31,7 @@ object DeepLink {
     const val EXTRA_TEXT = "dshSharedText"
     const val EXTRA_DEEP_LINK = "dshDeepLink"
 
-    enum class Page { SESSION, PAGE, SETTINGS, SHARE, OPEN }
+    enum class Page { SESSION, PAGE, SETTINGS, PERMISSIONS, ENGINE, DIAGNOSTICS, AUTOMATION, SHARE, OPEN }
 
     data class Target(
         val page: Page,
@@ -44,6 +48,10 @@ object DeepLink {
                     rest.forEach { append('/').append(it) }
                 }
                 Page.SETTINGS -> "settings"
+                Page.PERMISSIONS -> "permissions"
+                Page.ENGINE -> "engine"
+                Page.DIAGNOSTICS -> "diagnostics"
+                Page.AUTOMATION -> "automation"
                 Page.SHARE -> "share"
                 Page.OPEN -> "open"
             }
@@ -53,6 +61,10 @@ object DeepLink {
                 Page.SESSION -> if (id.isNullOrEmpty()) "session" else "session/$id"
                 Page.PAGE -> "page/${(id ?: "") + rest.joinToString("/")}"
                 Page.SETTINGS -> "settings"
+                Page.PERMISSIONS -> "permissions"
+                Page.ENGINE -> "engine"
+                Page.DIAGNOSTICS -> "diagnostics"
+                Page.AUTOMATION -> "automation"
                 Page.SHARE -> "share"
                 Page.OPEN -> "open"
             }
@@ -69,6 +81,10 @@ object DeepLink {
             "session" -> Target(Page.SESSION, segments.firstOrNull(), segments.drop(1))
             "page" -> Target(Page.PAGE, segments.firstOrNull(), segments.drop(1))
             "settings" -> Target(Page.SETTINGS, null, emptyList())
+            "permissions" -> Target(Page.PERMISSIONS, segments.firstOrNull() ?: link.getQueryParameter("item"), segments.drop(1))
+            "engine" -> Target(Page.ENGINE, null, emptyList())
+            "diagnostics", "doctor" -> Target(Page.DIAGNOSTICS, null, emptyList())
+            "automation" -> Target(Page.AUTOMATION, null, emptyList())
             "share" -> Target(Page.SHARE, null, emptyList())
             "open" -> Target(Page.OPEN, null, emptyList())
             else -> null // 未知 host：解析失败按无深链处理（不猜）

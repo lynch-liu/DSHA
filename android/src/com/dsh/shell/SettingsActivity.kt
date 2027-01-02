@@ -72,6 +72,17 @@ class SettingsActivity : Activity() {
         DshUi.applySystemBarInsets(scroll, topPadExtraDp = 12, bottomPadExtraDp = 16)
         scroll.requestApplyInsets()
         showIndex(root)
+        // UX-BACK-1：设置子页内系统返回回到设置首页，首页再返回退出设置页。
+        onBackInvokedDispatcher.registerOnBackInvokedCallback(
+            android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+        ) {
+            val r = contentRoot
+            if (currentPage != null && currentPage != "index" && r != null) {
+                showIndex(r)
+            } else {
+                finish()
+            }
+        }
     }
 
     override fun onResume() {

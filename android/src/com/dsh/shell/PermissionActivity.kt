@@ -58,6 +58,7 @@ class PermissionActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (AppContext.get() == null) AppContext.set(applicationContext)
         title = strKey("dsh_perm_page_title")
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -73,7 +74,13 @@ class PermissionActivity : Activity() {
             visibility = android.view.View.GONE
         }
         root.addView(hintView)
-        setContentView(root)
+        val scroll = android.widget.ScrollView(this).apply {
+            clipToPadding = false
+            addView(root)
+        }
+        setContentView(scroll)
+        DshUi.applySystemBarInsets(scroll, topPadExtraDp = 12, bottomPadExtraDp = 16)
+        scroll.requestApplyInsets()
         Log.i(TAG, "page loaded: ${PermissionCatalog.all.size} items")
         intent.getStringExtra(EXTRA_ITEM)?.let { requestedId = it }
     }

@@ -39,9 +39,9 @@ jobs:
         shell: cmd
         run: node android/ci/verify-source-gate.mjs
 
-      - name: 主机侧自测（android-env rootfs + plugin-android-settings + capability 取消/快照）
+      - name: 主机侧自测（android-env rootfs/link + plugin-android-settings + capability 取消/快照）
         shell: cmd
-        run: node android/tests/android-env-rootfs-test.cjs && node js/packages/plugin-android-settings/test/host-check.mjs && node --test js/test/capability-cancel.test.mjs js/test/capability-list.snapshot.test.mjs
+        run: node android/tests/android-env-rootfs-test.cjs && node android/tests/android-env-link-test.cjs && node js/packages/plugin-android-settings/test/host-check.mjs && node --test js/test/capability-cancel.test.mjs js/test/capability-list.snapshot.test.mjs
 
       - name: 矩阵审计 + 全量用例 schema 校验（孤儿/失效/断链门禁，R9）
         shell: cmd

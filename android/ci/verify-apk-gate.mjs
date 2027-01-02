@@ -59,6 +59,8 @@ try {
         foreach ($cls in @(
             'Lcom/dsh/shell/PluginAssetCompat;',
             'Lcom/dsh/shell/LanLoopbackRelay;',
+            'Lcom/dsh/shell/LoopbackPort;',
+            'Lcom/dsh/shell/ProfilePatchMerge;',
             'Lcom/dsh/shell/DeepLink;',
             'Lcom/dsh/shell/SettingsActivity;',
             'Lcom/dsh/shell/FloatingBallService;',
@@ -139,7 +141,9 @@ try {
                 Add-Check 'T17-CORDIS-SETTINGS' ($cpE -and (Read-EntryText $cpE).Contains('@dsh-android/plugin-android-settings')) 'cordis.patch.yml'
 
                 $envE = $eb['bin/android-env.cjs']
-                Add-Check 'M43-ANDROID-ENV' ($envE -and (Read-EntryText $envE).Contains('PROOT_SPIKE_FORCE_INTERP')) 'bin/android-env.cjs'
+                $envTxt = if ($envE) { Read-EntryText $envE } else { '' }
+                Add-Check 'M43-ANDROID-ENV' ($envTxt.Contains('PROOT_SPIKE_FORCE_INTERP')) 'bin/android-env.cjs'
+                Add-Check 'ENV-LINK-FALLBACK' ($envTxt.Contains('LINK_FALLBACK_CODES') -and $envTxt.Contains('fallbackLinkAsync')) 'bin/android-env.cjs fs.link fallback'
 
                 $hasClaude = $eb.Keys | Where-Object { $_ -like 'files/dsh-home/profiles/dsh-mobile/node_modules/dsh-claude-style/*' } | Select-Object -First 1
                 Add-Check 'PROFILE-CLAUDE-STYLE' ([bool]$hasClaude) 'dsh-claude-style preinstalled'

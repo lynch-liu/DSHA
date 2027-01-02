@@ -35,6 +35,7 @@ object LanLoopbackRelay {
     @Volatile private var server: ServerSocket? = null
     @Volatile private var targetHost: String = ""
     @Volatile private var targetPort: Int = 0
+    @Volatile private var boundListenPort: Int = 0
     @Volatile private var running: Boolean = false
     private var pool: ExecutorService? = null
     private val sockets: MutableSet<Socket> = ConcurrentHashMap.newKeySet()
@@ -44,32 +45,35 @@ object LanLoopbackRelay {
     fun isRunning(): Boolean = running
 
     /**
-     * 在 127.0.0.1:[port] 起监听并转发到 host:port。同目标重复调用为幂等；换目标先停旧。
-     * 绑定失败（端口被占等）返回 false，调用方应回退到引擎原 LAN 入口。
+     * 在 127.0.0.1:[listenPort]（默认等于 [port]）起监听并转发到 host:port。同目标重复调用为幂等；
+     * 换目标先停旧。绑定失败（端口被占等）返回 false，调用方应回退到其他端口或原 LAN 入口。
      */
+    @JvmOverloads
     @Synchronized
-    fun start(host: String, port: Int): Boolean {
+    fun start(host: String, port: Int, listenPort: Int = port): Boolean {
         if (running) {
-            if (targetHost == host && targetPort == port) return true
+            if (targetHost == host && targetPort == port && boundListenPort == listenPort) return true
             stop()
         }
-        if (port <= 0 || host.isBlank()) return false
+        if (port <= 0 || listenPort <= 0 || host.isBlank()) return false
         return try {
             val ss = ServerSocket()
             ss.reuseAddress = true
-            ss.bind(InetSocketAddress(InetAddress.getByName(LOOPBACK), port), 64)
+            ss.bind(InetSocketAddress(InetAddress.getByName(LOOPBACK), listenPort), 64)
             targetHost = host
             targetPort = port
+            boundListenPort = listenPort
             server = ss
             pool = Executors.newCachedThreadPool { r -> Thread(r, "lan-relay").apply { isDaemon = true } }
             running = true
             Thread({ acceptLoop(ss) }, "lan-relay-accept").apply { isDaemon = true }.start()
-            Log.i(TAG, "loopback relay up: $LOOPBACK:$port -> $host:$port")
+            Log.i(TAG, "loopback relay up: $LOOPBACK:$listenPort -> $host:$port")
             true
         } catch (e: Exception) {
             Log.w(TAG, "loopback relay start FAILED: ${e.javaClass.name}: ${e.message}")
             runCatching { server?.close() }
             server = null
+            boundListenPort = 0
             running = false
             false
         }
@@ -82,6 +86,7 @@ object LanLoopbackRelay {
         running = false
         runCatching { server?.close() }
         server = null
+        boundListenPort = 0
         for (s in sockets) runCatching { s.close() }
         sockets.clear()
         pool?.shutdownNow()

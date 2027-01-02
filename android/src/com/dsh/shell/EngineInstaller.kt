@@ -51,6 +51,12 @@ object EngineInstaller {
      */
     private val HOME_SYNC_SKIP_BASENAMES = setOf("cordis.yml", "engine-stdout.log")
     private val HOME_SYNC_SKIP_DIRS = setOf("sessions", "logs", "cache", "history")
+    /**
+     * BUG-PERSIST-1：DSH 0.4 的全部用户设置（深浅色/主题/语言/模型/插件开关）由 ConfigEditor
+     * 写入 profiles/dsh-mobile/cordis.patch.yml——它是用户文件，绝不能按模板哈希整份回灌
+     * （旧口径每次启动把设置打回出厂）。壳层必需条目由 [seedProfilePatch] 无损补齐。
+     */
+    private const val PROFILE_PATCH_REL = "$PROFILE_REL/cordis.patch.yml"
     private val HOME_SYNC_RUNTIME_OWNED_FILES = setOf("$PROFILE_REL/package.json", "$PROFILE_REL/pnpm-lock.yaml")
     private val HOME_SYNC_RUNTIME_OWNED_PREFIXES = listOf("$PROFILE_REL/node_modules/")
 
@@ -73,12 +79,12 @@ object EngineInstaller {
         val engineDir = current?.let { File(filesDir, "engine-$it") }
         val currentDirOk = engineDir != null && engineDir.isDirectory && File(engineDir!!, ".installed").isFile
         val baselineDirOk = baselineTree(filesDir, assetSha16) != null
-        when (decideEnsure(current, assetSha16, currentDirOk, baselineDirOk)) {
+        val recordedBaseline = baselineSha16(filesDir)
+        when (decideEnsure(current, assetSha16, currentDirOk, baselineDirOk, recordedBaseline)) {
             EnsureDecision.KEEP_CURRENT -> {
                 if (current != assetSha16) {
-                    // t5：App 更新与引擎更新独立——payload 变化不静默重装/降级
-                    // 已装引擎；引擎版本只由「引擎更新」通道改变。
-                    Log.i(TAG, "payload changed: current=$current asset=$assetSha16 -> keep installed engine (app/engine independent)")
+                    // t5：用户经「引擎更新」(OTA) 装的引擎不被 App 更新静默降级。
+                    Log.i(TAG, "payload changed: current=$current (OTA, baseline=$recordedBaseline) asset=$assetSha16 -> keep OTA engine")
                 }
                 repointSymlink(filesDir, engineDir!!)
                 seedProfilePatch(filesDir, engineDir!!)
@@ -87,15 +93,16 @@ object EngineInstaller {
             }
             EnsureDecision.FALLBACK_BASELINE -> {
                 val baseline = baselineTree(filesDir, assetSha16)!!
-                Log.i(TAG, "current=${current ?: "none"} -> fall back to baseline $assetSha16")
+                Log.i(TAG, "current=${current ?: "none"} (baseline=$recordedBaseline) -> baseline $assetSha16")
                 repointSymlink(filesDir, baseline)
                 seedProfilePatch(filesDir, baseline)
                 refreshBundledAndroidPlugins(context, filesDir)
                 writeCurrent(filesDir, assetSha16)
+                File(filesDir, BASELINE_SHA16_FILE).writeText(assetSha16)
                 return File(filesDir, "engine").canonicalFile
             }
             EnsureDecision.REINSTALL_FROM_ASSETS -> {
-                Log.i(TAG, "current=$current incomplete and no baseline tree -> reinstall")
+                Log.i(TAG, "current=$current (ok=$currentDirOk, baseline=$recordedBaseline) -> install asset $assetSha16")
                 return install(context, filesDir, assetSha16)
             }
         }
@@ -104,8 +111,25 @@ object EngineInstaller {
     /** t5：ensure 决策（纯函数，可测）。 */
     enum class EnsureDecision { KEEP_CURRENT, FALLBACK_BASELINE, REINSTALL_FROM_ASSETS }
 
-    /** current 有效→保留（payload 变化也不重装，App/引擎独立）；current 缺失/失效→有基线树回落基线（全新安装也走这里），否则从 assets 重装。 */
-    fun decideEnsure(current: String?, assetSha16: String?, currentDirOk: Boolean, baselineDirOk: Boolean): EnsureDecision = when {
+    /**
+     * - current 有效且是 OTA 引擎（≠ 登记的出厂基线）→ 保留（App 更新不降级 OTA 引擎）。
+     * - BUG-UPGRADE-1：current 就是旧 APK 的出厂基线、而新 APK 载荷不同 → 换上新基线
+     *   （旧口径一律 KEEP_CURRENT，覆盖安装新 APK 后仍跑旧引擎，新补丁永不生效——一加实测
+     *   shell-final 安装后仍运行 engine-af1b80505b7b463a 触发 link EACCES）。用户数据在 dsh-home，不受影响。
+     * - current 缺失/失效 → 有基线树回落基线，否则从 assets 重装。
+     * recordedBaselineSha16 缺省（老调用方/无登记）时沿用保守口径：有效 current 一律保留。
+     */
+    @JvmOverloads
+    fun decideEnsure(
+        current: String?,
+        assetSha16: String?,
+        currentDirOk: Boolean,
+        baselineDirOk: Boolean,
+        recordedBaselineSha16: String? = null,
+    ): EnsureDecision = when {
+        current != null && currentDirOk && assetSha16 != null && current != assetSha16 &&
+            recordedBaselineSha16 != null && current == recordedBaselineSha16 ->
+            if (baselineDirOk) EnsureDecision.FALLBACK_BASELINE else EnsureDecision.REINSTALL_FROM_ASSETS
         current != null && currentDirOk -> EnsureDecision.KEEP_CURRENT
         baselineDirOk -> EnsureDecision.FALLBACK_BASELINE
         else -> EnsureDecision.REINSTALL_FROM_ASSETS
@@ -346,12 +370,13 @@ object EngineInstaller {
     }
 
     /**
-     * t33：DSH_HOME 的 profile patch 层必须随载荷走。homeDir() 只在首启迁移一次
-     * （.home-migrated 标记），之后载荷更新不会回灌——实测：payload 的
-     * cordis.patch.yml 更新为 android-device insert 后设备 DSH_HOME 仍是旧 []，
-     * 能力桥从未挂进 profile（"1 entry did not activate" 的真因之一）。
-     * 每次安装后把小文件 patch 幂等重播种到 DSH_HOME（壳层拥有该层，用户数据
-     * 不在此目录；profiles/dsh-mobile/cordis.yml 等仍由 homeDir 首启迁移管理）。
+     * t33：壳层必需的 profile patch 条目（android-device/android-shell/exec-host…）必须
+     * 随载荷到达已装机设备（否则能力桥从未挂进 profile）。
+     *
+     * BUG-PERSIST-1 修正：DSH 0.4 下 cordis.patch.yml 同时是**用户设置文件**，旧实现
+     * `copyTo(overwrite=true)` 每次启动清空用户的主题/深色模式/模型/插件开关。现改为
+     * [ProfilePatchMerge] 无损合并：首装原样落盘；已存在则只追加模板中缺失且从未补过的
+     * 顶层条目，用户条目一字不改，用户删掉的已补条目不回灌。
      */
     fun seedProfilePatch(filesDir: File, engineDir: File) {
         runCatching {
@@ -360,10 +385,7 @@ object EngineInstaller {
                 Log.i(TAG, "payload has no profile patch; nothing to seed")
                 return
             }
-            val dst = File(File(filesDir, "dsh-home"), "profiles/dsh-mobile/cordis.patch.yml")
-            dst.parentFile?.mkdirs()
-            src.copyTo(dst, overwrite = true)
-            Log.i(TAG, "profile patch seeded -> ${dst.absolutePath}")
+            mergeProfilePatch(File(filesDir, "dsh-home"), src)
             // t33 实测：patch 挂上的条目按 '@dsh-android/plugin-device' 裸包名导入，
             // 解析锚在配置目录（DSH_HOME/profiles/dsh-mobile，resolveScope 找
             // package.json 后以 import.meta.resolve 解析）——该目录没有 node_modules
@@ -377,6 +399,29 @@ object EngineInstaller {
                 seedNodeModulesLink(filesDir, engineDir)
             }
         }.onFailure { Log.e(TAG, "seed profile patch FAILED: ${it.message}") }
+    }
+
+    /** BUG-PERSIST-1：模板 patch → 用户 patch 无损合并（见 [ProfilePatchMerge]）。 */
+    fun mergeProfilePatch(home: File, template: File) {
+        val dst = File(home, PROFILE_PATCH_REL)
+        val manifest = File(home, ProfilePatchMerge.SEEDED_MANIFEST)
+        val seeded = manifest.takeIf { it.isFile }?.readLines()?.map { it.trim() }?.filter { it.isNotEmpty() }?.toSet()
+            ?: emptySet()
+        val userText = dst.takeIf { it.isFile }?.readText()
+        val result = ProfilePatchMerge.merge(userText, template.readText(), seeded)
+        if (!result.ok) {
+            Log.e(TAG, "profile patch: unrecognized structure; left untouched (user=${userText != null})")
+            return
+        }
+        result.text?.let { text ->
+            dst.parentFile?.mkdirs()
+            val tmp = File(dst.parentFile, "${dst.name}.dsha-tmp")
+            tmp.writeText(text)
+            java.nio.file.Files.move(tmp.toPath(), dst.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        }
+        val nextSeeded = (seeded + result.templateKeys).sorted()
+        if (nextSeeded.toSet() != seeded) manifest.writeText(nextSeeded.joinToString("\n", postfix = "\n"))
+        Log.i(TAG, "profile patch merged: appended=${result.appended} user=${userText != null}")
     }
 
     private fun hasBundledProfileDependencies(engineDir: File): Boolean {
@@ -653,7 +698,8 @@ object EngineInstaller {
         for ((rel, digest) in payload) {
             val base = rel.substringAfterLast('/')
             if (HOME_SYNC_SKIP_DIRS.any { rel == it || rel.startsWith("$it/") } ||
-                base.startsWith('.') || base in HOME_SYNC_SKIP_BASENAMES || isRuntimeOwnedProfilePath(src, rel)
+                base.startsWith('.') || base in HOME_SYNC_SKIP_BASENAMES || rel == PROFILE_PATCH_REL ||
+                isRuntimeOwnedProfilePath(src, rel)
             ) continue
             val dst = File(home, rel)
             // 比对以目标哈希为准（清单仅作审计记录）：内容一致即零拷贝，
@@ -674,6 +720,11 @@ object EngineInstaller {
         if (failed) {
             Log.e(TAG, "home sync incomplete; manifest not written, retry next boot")
             return
+        }
+        // 用户 patch 不整份回灌；只无损补齐壳层新增条目（老设备升级也吃到新 insert）。
+        File(src, PROFILE_PATCH_REL).takeIf { it.isFile }?.let { tpl ->
+            runCatching { mergeProfilePatch(home, tpl) }
+                .onFailure { Log.e(TAG, "profile patch merge FAILED: ${it.message}") }
         }
         writeSyncManifest(home, payload)
         Log.i(TAG, "home sync: ${payload.size} files, changed=$changed")

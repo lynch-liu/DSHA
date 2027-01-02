@@ -281,3 +281,102 @@ try {
 } catch (_) {
     // 透明层失败不得影响预加载主流程（nativeLibraryDir 出口不受牵连）
 }
+
+// ---- BUG-UPGRADE-1 / SELinux hardlink 兜底（全进程纵深防御） ----
+// Android SELinux untrusted_app 策略禁止在 app_data_file 内执行 link(2)（返回 EACCES，
+// Find N3 ColorOS 17 / 一加实测打断会话持久化）。t84 已修 dsh-session-persistence，
+// 此处在 preload 侧为所有核心包及第三方插件提供语义忠实的 fs.link/linkSync/promises.link
+// 兜底：保留源文件不动，目标已存在时仍按 O_EXCL 返回 EEXIST，再用 sibling tmp + rename
+// 原子提交完整内容；仅在原 link() 报 EACCES/EPERM/ENOSYS/ENOTSUP/EOPNOTSUPP 时介入。
+try {
+    const LINK_FALLBACK_CODES = new Set(['EACCES', 'EPERM', 'ENOSYS', 'ENOTSUP', 'EOPNOTSUPP']);
+    let linkSeq = 0;
+    const toPathStr = (p) => (p instanceof URL ? require('node:url').fileURLToPath(p) : String(p));
+    const siblingTmp = (dst) =>
+        path.join(path.dirname(dst), `.dsha-link-${process.pid}-${++linkSeq}.tmp`);
+
+    const origLinkSync = fs.linkSync.bind(fs);
+    const origLink = fs.link.bind(fs);
+    const origPromisesLink = fs.promises.link.bind(fs.promises);
+
+    function fallbackLinkSync(existingPath, newPath, origErr) {
+        const src = toPathStr(existingPath);
+        const dst = toPathStr(newPath);
+        let st;
+        try { st = fs.lstatSync(src); } catch (_) { throw origErr; }
+        if (st.isDirectory()) throw origErr;
+        if (st.isSymbolicLink()) {
+            fs.symlinkSync(fs.readlinkSync(src), dst);
+            return;
+        }
+        const tmp = siblingTmp(dst);
+        let reserved = false;
+        try {
+            fs.copyFileSync(src, tmp);
+            const fd = fs.openSync(dst, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL, st.mode & 0o777);
+            reserved = true;
+            fs.closeSync(fd);
+            fs.renameSync(tmp, dst);
+        } catch (err) {
+            try { fs.unlinkSync(tmp); } catch (_) {}
+            if (reserved) { try { fs.unlinkSync(dst); } catch (_) {} }
+            throw err;
+        }
+    }
+
+    async function fallbackLinkAsync(existingPath, newPath, origErr) {
+        const src = toPathStr(existingPath);
+        const dst = toPathStr(newPath);
+        let st;
+        try { st = await fs.promises.lstat(src); } catch (_) { throw origErr; }
+        if (st.isDirectory()) throw origErr;
+        if (st.isSymbolicLink()) {
+            await fs.promises.symlink(await fs.promises.readlink(src), dst);
+            return;
+        }
+        const tmp = siblingTmp(dst);
+        let reserved = false;
+        try {
+            await fs.promises.copyFile(src, tmp);
+            const handle = await fs.promises.open(dst, 'wx', st.mode & 0o777);
+            reserved = true;
+            await handle.close();
+            await fs.promises.rename(tmp, dst);
+        } catch (err) {
+            await fs.promises.rm(tmp, { force: true }).catch(() => {});
+            if (reserved) await fs.promises.rm(dst, { force: true }).catch(() => {});
+            throw err;
+        }
+    }
+
+    fs.linkSync = function linkSync(existingPath, newPath) {
+        try {
+            return origLinkSync(existingPath, newPath);
+        } catch (err) {
+            if (!err || !LINK_FALLBACK_CODES.has(err.code)) throw err;
+            return fallbackLinkSync(existingPath, newPath, err);
+        }
+    };
+
+    fs.promises.link = async function link(existingPath, newPath) {
+        try {
+            return await origPromisesLink(existingPath, newPath);
+        } catch (err) {
+            if (!err || !LINK_FALLBACK_CODES.has(err.code)) throw err;
+            return await fallbackLinkAsync(existingPath, newPath, err);
+        }
+    };
+
+    fs.link = function link(existingPath, newPath, callback) {
+        origLink(existingPath, newPath, (err) => {
+            if (!err || !LINK_FALLBACK_CODES.has(err.code)) return callback(err);
+            fallbackLinkAsync(existingPath, newPath, err).then(() => callback(null), (e) => callback(e));
+        });
+    };
+
+    try {
+        require('node:module').syncBuiltinESMExports();
+    } catch (_) {}
+} catch (_) {
+    // hardlink 兜底注册失败不得影响预加载主流程
+}
