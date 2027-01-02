@@ -120,6 +120,16 @@ object DeviceShell {
             envMap["PROOT_TMP_DIR"] = tmpDir.absolutePath
             // FORCE_INTERP：proot_spike build 据此走真实解释器 execve 路线
             envMap["PROOT_SPIKE_FORCE_INTERP"] = "1"
+            // 动态 proot_dynamic 依赖同目录 libtalloc.so（DT_NEEDED），必须把 prootBinDir
+            // 前置进 LD_LIBRARY_PATH，否则 Android linker64 报 library "libtalloc.so" not found。
+            val prootBinDir = java.io.File(prootBinPath).parentFile?.absolutePath
+            if (!prootBinDir.isNullOrEmpty()) {
+                val curLd = envMap["LD_LIBRARY_PATH"].orEmpty()
+                val parts = curLd.split(':').filter { it.isNotEmpty() }
+                if (prootBinDir !in parts) {
+                    envMap["LD_LIBRARY_PATH"] = if (parts.isEmpty()) prootBinDir else "$prootBinDir:$curLd"
+                }
+            }
             val proc = pb.start()
             // 捕获 stdout/stderr 避免管道无人读取导致子进程写满缓冲区阻塞
             val stdout = proc.inputStream.bufferedReader().use { it.readText() }

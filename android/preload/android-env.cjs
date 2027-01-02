@@ -110,6 +110,28 @@ const isDynamicElf = (p) => readElfType(p) === 3;
 
 const rootfsDir = home ? path.join(home, 'rootfs') : null;
 const rootfsBinDir = rootfsDir ? path.join(rootfsDir, 'bin') : null;
+
+/** 把 dir 前置进 LD_LIBRARY_PATH（不覆盖已有段、幂等去重），供 proot_dynamic 解析同目录 libtalloc.so。 */
+function prependLdLibraryPath(cur, dir) {
+    if (!dir) return cur || '';
+    const parts = (cur || '').split(':').filter(Boolean);
+    if (parts.includes(dir)) return cur;
+    return parts.length > 0 ? `${dir}:${cur}` : dir;
+}
+
+/** 为被 rootfs/proot 包装的子进程补齐 LD_LIBRARY_PATH / PROOT_* 环境变量（含显式 options.env 场景）。 */
+function withProotEnv(options) {
+    if (!options || !options.env) return options;
+    const env = { ...options.env };
+    if (homeBin) env.LD_LIBRARY_PATH = prependLdLibraryPath(env.LD_LIBRARY_PATH, homeBin);
+    if (!env.PROOT_SPIKE_FORCE_INTERP) env.PROOT_SPIKE_FORCE_INTERP = '1';
+    if (home && !env.PROOT_TMP_DIR) env.PROOT_TMP_DIR = path.join(home, 'tmp');
+    return { ...options, env };
+}
+
+if (homeBin) {
+    process.env.LD_LIBRARY_PATH = prependLdLibraryPath(process.env.LD_LIBRARY_PATH, homeBin);
+}
 if (rootfsDir && fs.existsSync(rootfsDir)) {
     process.env.PROOT_SPIKE_FORCE_INTERP = '1';
     if (home) {
@@ -259,7 +281,7 @@ try {
         const norm = normalizeSpawnCall(a);
         // M4.3：rootfs 内二进制优先改写 proot 包装（nativeLibraryDir/DSH_HOME/bin 不变）
         const rootfsWrapped = wrapRootfsCommand(norm.file, norm.args);
-        if (rootfsWrapped !== null) return orig(rootfsWrapped.command, rootfsWrapped.args, norm.options);
+        if (rootfsWrapped !== null) return orig(rootfsWrapped.command, rootfsWrapped.args, withProotEnv(norm.options));
         const wrapped = wrapBinaryCommand(norm.file, norm.args);
         if (wrapped !== null) return orig(wrapped.command, wrapped.args, norm.options);
         return orig(...a);
@@ -267,7 +289,12 @@ try {
     const patchedStringCmd = (orig) => function (command, ...rest) {
         // M4.3：rootfs 内二进制优先改写 proot 包装
         const rootfsWrapped = wrapRootfsCommandFromShell(command);
-        if (rootfsWrapped !== null) return orig(rootfsWrapped, ...rest);
+        if (rootfsWrapped !== null) {
+            if (rest.length > 0 && rest[0] && typeof rest[0] === 'object' && rest[0].env) {
+                rest = [withProotEnv(rest[0]), ...rest.slice(1)];
+            }
+            return orig(rootfsWrapped, ...rest);
+        }
         const wrapped = wrapShellCommand(command);
         if (wrapped !== null) return orig(wrapped, ...rest);
         return orig(command, ...rest);

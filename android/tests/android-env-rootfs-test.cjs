@@ -66,9 +66,9 @@ module.exports = { wrapRootfsCommand, wrapRootfsCommandFromShell, resolveInRootf
 try {
     const mod = { exports: {} };
     const ctx = { module: mod, exports: mod.exports, require: sandbox.require, process: sandbox.process, path, fs, console, LINKER64: '/system/bin/linker64', home: tmpHome, homeBin: path.join(tmpHome, 'bin') };
-    vm.runInNewContext(wrappedCode + '\nmodule.exports = { wrapRootfsCommand, wrapRootfsCommandFromShell };', ctx, { filename: 'sandbox' });
+    vm.runInNewContext(wrappedCode + '\nmodule.exports = { wrapRootfsCommand, wrapRootfsCommandFromShell, prependLdLibraryPath, withProotEnv };', ctx, { filename: 'sandbox' });
 
-    const { wrapRootfsCommand, wrapRootfsCommandFromShell } = ctx.module.exports;
+    const { wrapRootfsCommand, wrapRootfsCommandFromShell, prependLdLibraryPath, withProotEnv } = ctx.module.exports;
 
     // 测试 1: 裸名 spawn('dash') → rootfs 包装（必须与真机实测 DeviceShell.prootLaunch 口径完全一致：
     // 绑定 linker64、传 guest 路径、禁用 termux proot 不认识的 '--'）
@@ -116,6 +116,24 @@ try {
     const srcHasForceInterp = ENV_SRC.includes("PROOT_SPIKE_FORCE_INTERP");
     const srcHasTmpDir = ENV_SRC.includes("PROOT_TMP_DIR");
     ok(srcHasForceInterp && srcHasTmpDir, 'android-env.cjs 注入 PROOT_SPIKE_FORCE_INTERP=1 与 PROOT_TMP_DIR');
+
+    // 测试 8: LD_LIBRARY_PATH 自动前置 homeBin（供 proot_dynamic 解析 libtalloc.so）
+    ok(
+        sandbox.process.env.LD_LIBRARY_PATH === path.join(tmpHome, 'bin'),
+        'process.env.LD_LIBRARY_PATH 包含 homeBin（libtalloc.so 所在目录）',
+    );
+    ok(
+        prependLdLibraryPath('/a:/b', '/c') === '/c:/a:/b' && prependLdLibraryPath('/c:/a', '/c') === '/c:/a',
+        'prependLdLibraryPath 前置且幂等去重',
+    );
+    const mergedOpts = withProotEnv({ cwd: '/', env: { FOO: '1', LD_LIBRARY_PATH: '/vendor/lib64' } });
+    ok(
+        mergedOpts.env.FOO === '1' &&
+            mergedOpts.env.PROOT_SPIKE_FORCE_INTERP === '1' &&
+            mergedOpts.env.PROOT_TMP_DIR === path.join(tmpHome, 'tmp') &&
+            mergedOpts.env.LD_LIBRARY_PATH === `${path.join(tmpHome, 'bin')}:/vendor/lib64`,
+        'withProotEnv 在显式 options.env 时补齐 LD_LIBRARY_PATH 与 PROOT_* 且不丢原字段',
+    );
 
     // 清理
     fs.rmSync(tmpHome, { recursive: true, force: true });

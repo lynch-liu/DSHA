@@ -168,6 +168,7 @@ async function cdpEval(pid, expr, { timeoutMs = 20000, awaitPromise = true } = {
 async function launchAppAndWait() {
   sh('input keyevent KEYCODE_WAKEUP', { allowFail: true })
   sh('wm dismiss-keyguard', { allowFail: true })
+  sh('cmd statusbar collapse', { allowFail: true })
   adb(['logcat', '-c'], { allowFail: true })
   sh(`am start -n ${PKG}/.MainActivity`)
   return await waitForEngineListen(180000)
@@ -213,12 +214,17 @@ async function main() {
   }
 
   // 4) t85 + t43 + t84: Verify engine-stdout.log has zero @dsh-android incompatibility and zero link EACCES
-  const stdoutLog = runAs('tail -n 300 files/dsh-home/engine-stdout.log', { allowFail: true }).stdout
+  // Inspect only the CURRENT boot segment (after the last "ARGV [" line) so historical pre-upgrade boots don't pollute.
+  const rawStdoutLog = runAs('tail -n 300 files/dsh-home/engine-stdout.log', { allowFail: true }).stdout
+  const lastArgvIdx = rawStdoutLog.lastIndexOf('ARGV [')
+  const stdoutLog = lastArgvIdx >= 0 ? rawStdoutLog.slice(lastArgvIdx) : rawStdoutLog
   const hasPluginIncompat = /disabling profile plugin.*@dsh-android|@dsh-android\/[^\s]+.*incompatible/i.test(stdoutLog)
   const hasDeviceTools = /\[android-device\] device tools:\s*\d+\s*registered/.test(stdoutLog)
   const hasLinkEacces = /EACCES:.*link\s+'/i.test(stdoutLog)
   record('T85-PLUGINS-COMPAT', !hasPluginIncompat && hasDeviceTools, `incompat=${hasPluginIncompat} deviceTools=${hasDeviceTools}`)
   record('T84-NO-LINK-EACCES', !hasLinkEacces, hasLinkEacces ? 'FOUND EACCES link error in engine-stdout.log!' : '0 link EACCES errors')
+  const prootSize = Number(runAs('stat -c %s files/dsh-home/bin/proot_dynamic', { allowFail: true }).stdout)
+  record('PROOT-BINARY-SYNCED', prootSize === 299048, `proot_dynamic size=${prootSize} (expect 299048)`)
 
   // 5) BUG-PERSIST-2: Stable loopback port persisted & active
   const persistedPort = Number(runAs('cat files/engine-loopback-port', { allowFail: true }).stdout)
@@ -230,12 +236,14 @@ async function main() {
 
   // 6) WebView CDP checks: non-zero height, CSP img-src https:, claude-style .br asset 200, localStorage probe
   const probeToken = 'dsha-probe-' + randomBytes(6).toString('hex')
-  // Find an actual claude-style asset on device (prefer .br mascot asset if present)
+  // Find an actual claude-style asset on device (dsh-claude-style stores them under lib/assets/*.webp.br)
   const claudeAssetRel = runAs(
-    "sh -c 'cd files/dsh-home/profiles/dsh-mobile/node_modules/dsh-claude-style && (ls assets/*.webp.br assets/*.png.br assets/*.svg.br assets/*.webp assets/*.png 2>/dev/null | head -n 1)'",
+    "sh -c 'cd files/dsh-home/profiles/dsh-mobile/node_modules/dsh-claude-style && (ls lib/assets/*.webp.br lib/assets/*.png.br assets/*.webp.br lib/assets/*.webp lib/assets/*.png 2>/dev/null | head -n 1)'",
     { allowFail: true },
   ).stdout
-  const assetUrlPath = claudeAssetRel ? `/dsh-claude-style/${claudeAssetRel.replace(/\.br$/, '')}` : ''
+  const assetUrlPath = claudeAssetRel
+    ? `/dsh-claude-style/${claudeAssetRel.replace(/^lib\//, '').replace(/\.br$/, '')}`
+    : ''
 
   const cdp1 = await cdpEval(
     boot1.pid,
@@ -275,27 +283,70 @@ async function main() {
 
   // 7) On-device SELinux fs.promises.link fallback probe via real libbili_node.so + android-env.cjs
   const nativeLibDir = sh(`pm path ${PKG}`).stdout.replace(/^package:/, '').replace(/\/base\.apk$/, '/lib/arm64')
+  const linkProbeJs = [
+    "require(process.env.DSH_HOME + '/../engine/bin/android-env.cjs');",
+    "const fs = require('node:fs'), p = require('node:path');",
+    '(async () => {',
+    "  const a = p.join(process.env.DSH_HOME, 'tmp', 'link-probe.src');",
+    "  const b = p.join(process.env.DSH_HOME, 'tmp', 'link-probe.dst');",
+    '  fs.rmSync(a, { force: true }); fs.rmSync(b, { force: true });',
+    "  fs.writeFileSync(a, 'selinux-ok');",
+    '  await fs.promises.link(a, b);',
+    '  let eexist = false;',
+    "  try { await fs.promises.link(a, b); } catch (e) { eexist = e.code === 'EEXIST'; }",
+    "  const got = fs.readFileSync(b, 'utf8');",
+    '  fs.rmSync(a, { force: true }); fs.rmSync(b, { force: true });',
+    '  console.log(JSON.stringify({ got, eexist }));',
+    '})();',
+  ].join('\n')
+  const linkProbeB64 = Buffer.from(linkProbeJs, 'utf8').toString('base64')
   const linkProbeOut = runAs(
-    `sh -c 'DSH_HOME=/data/user/0/${PKG}/files/dsh-home ${nativeLibDir}/libbili_node.so -e "require(\"/data/user/0/${PKG}/files/engine/bin/android-env.cjs\");(async()=>{const fs=require(\"node:fs\");const p=require(\"node:path\");const dir=p.join(process.env.DSH_HOME,\"tmp\");const a=p.join(dir,\"link-probe.src\");const b=p.join(dir,\"link-probe.dst\");fs.rmSync(a,{force:true});fs.rmSync(b,{force:true});fs.writeFileSync(a,\"selinux-ok\");await fs.promises.link(a,b);let eexist=false;try{await fs.promises.link(a,b);}catch(e){eexist=e.code===\"EEXIST\";}const got=fs.readFileSync(b,\"utf8\");fs.rmSync(a,{force:true});fs.rmSync(b,{force:true});console.log(JSON.stringify({got,eexist}));})()"'`,
+    `sh -c 'echo "${linkProbeB64}" | base64 -d > files/dsh-home/tmp/link-probe.cjs && LD_LIBRARY_PATH=${nativeLibDir} DSH_HOME=/data/user/0/${PKG}/files/dsh-home ${nativeLibDir}/libbili_node.so files/dsh-home/tmp/link-probe.cjs; rc=$?; rm -f files/dsh-home/tmp/link-probe.cjs; exit $rc'`,
     { allowFail: true },
   )
   const linkProbeOk = linkProbeOut.code === 0 && linkProbeOut.stdout.includes('"got":"selinux-ok"') && linkProbeOut.stdout.includes('"eexist":true')
   record('ANDROID-SELINUX-LINK-SHIM', linkProbeOk, linkProbeOut.stdout || linkProbeOut.stderr)
 
+  // 7b) M4.3 On-device transparent proot spawn('dash') via real libbili_node.so + android-env.cjs
+  //     Verifies android-env.cjs automatically injects LD_LIBRARY_PATH for libtalloc.so + FORCE_INTERP + exit code passthrough.
+  const prootProbeJs = [
+    "require(process.env.DSH_HOME + '/../engine/bin/android-env.cjs');",
+    "const cp = require('node:child_process');",
+    "const r = cp.spawnSync('dash', ['-c', 'echo PROOT_TRANSPARENT_OK; exit 42'], { encoding: 'utf8' });",
+    "console.log(JSON.stringify({ status: r.status, stdout: (r.stdout || '').trim(), stderr: (r.stderr || '').slice(0, 200) }));",
+  ].join('\n')
+  const prootProbeB64 = Buffer.from(prootProbeJs, 'utf8').toString('base64')
+  const prootProbeOut = runAs(
+    `sh -c 'echo "${prootProbeB64}" | base64 -d > files/dsh-home/tmp/proot-probe.cjs && LD_LIBRARY_PATH=${nativeLibDir} DSH_HOME=/data/user/0/${PKG}/files/dsh-home ${nativeLibDir}/libbili_node.so files/dsh-home/tmp/proot-probe.cjs; rc=$?; rm -f files/dsh-home/tmp/proot-probe.cjs; exit $rc'`,
+    { allowFail: true },
+  )
+  const prootProbeOk =
+    prootProbeOut.code === 0 &&
+    prootProbeOut.stdout.includes('"status":42') &&
+    prootProbeOut.stdout.includes('PROOT_TRANSPARENT_OK')
+  record('PROOT-TRANSPARENT-SPAWN-DASH', prootProbeOk, prootProbeOut.stdout || prootProbeOut.stderr)
+
   // 8) BUG-PERSIST-1 + BUG-PERSIST-2: Write user dark mode + deepseek theme to cordis.patch.yml, force-stop & restart!
   const patchRel = 'files/dsh-home/profiles/dsh-mobile/cordis.patch.yml'
-  const origPatch = runAs(`cat ${patchRel}`).stdout
+  // Read raw bytes via base64 so Windows adb shell PTY CRLF translation never corrupts YAML into \r\r\n!
+  const origPatchB64Raw = runAs(`base64 ${patchRel}`).stdout.replace(/\s+/g, '')
+  const origPatchBuf = Buffer.from(origPatchB64Raw, 'base64')
+  const origPatch = origPatchBuf.toString('utf8').replace(/\r\n/g, '\n').replace(/\r/g, '')
   const strippedPatch = origPatch
     .replace(/\n?- id: ui-theme[\s\S]*?(?=\n- |\n*$)/g, '')
     .replace(/\n?- id: ui-skin-claude-style[\s\S]*?(?=\n- |\n*$)/g, '')
     .trimEnd()
-  const probePatch = strippedPatch + `\n- id: ui-theme\n  name: '@deepseek-ai/dsh-client-ui-theme'\n  config:\n    mode: dark\n- id: ui-skin-claude-style\n  name: dsh-claude-style\n  config:\n    brand: deepseek\n    sodium: on\n`
-  // Safely write probePatch via base64 to avoid shell escaping issues
+  const probePatch = strippedPatch + `\n- id: ui-theme\n  name: '@deepseek-ai/dsh-client-ui-theme'\n  config:\n    preference: dark\n- id: ui-skin-claude-style\n  name: dsh-claude-style\n  config:\n    brand: deepseek\n    sodium: on\n`
+  // Safely write probePatch & restore origPatch via base64 (lossless, pure LF)
   const b64Probe = Buffer.from(probePatch, 'utf8').toString('base64')
-  const b64Orig = Buffer.from(origPatch + '\n', 'utf8').toString('base64')
+  const b64Orig = origPatchBuf.toString('base64')
   runAs(`sh -c 'echo "${b64Probe}" | base64 -d > ${patchRel}'`)
 
   try {
+    // Background the Activity briefly so WebView flushes in-memory localStorage to LevelDB
+    // (matches real user swiping home before killing from Recents, instead of instant SIGKILL mid-write).
+    sh('input keyevent KEYCODE_HOME', { allowFail: true })
+    await sleep(3000)
     sh(`am force-stop ${PKG}`)
     await sleep(2000)
     const boot2 = await launchAppAndWait()
@@ -306,20 +357,36 @@ async function main() {
 
     const afterPatch = runAs(`cat ${patchRel}`).stdout
     const patchSurvived =
-      afterPatch.includes('mode: dark') &&
+      afterPatch.includes('preference: dark') &&
       afterPatch.includes('brand: deepseek') &&
       afterPatch.includes('@dsh-android/plugin-device')
-    record('PERSIST-CORDIS-PATCH-ACROSS-RESTART', patchSurvived, `dark=${afterPatch.includes('mode: dark')} deepseek=${afterPatch.includes('brand: deepseek')}`)
+    record('PERSIST-CORDIS-PATCH-ACROSS-RESTART', patchSurvived, `dark=${afterPatch.includes('preference: dark')} deepseek=${afterPatch.includes('brand: deepseek')}`)
 
     const cdp2 = await cdpEval(
       boot2.pid,
       `(() => {
         const v = localStorage.getItem('dsha_e2e_persist_probe');
         localStorage.removeItem('dsha_e2e_persist_probe');
-        return { origin: location.origin, probe: v };
+        return {
+          origin: location.origin,
+          probe: v,
+          themeClass: document.documentElement.className,
+          dsThemeSource: document.documentElement.dataset?.dsThemeSource || '',
+          claudeStyle: document.documentElement.dataset?.dshClaudeStyle || '',
+          claudePalette: document.documentElement.dataset?.dshClaudePalette || '',
+        };
       })()`,
     )
-    record('PERSIST-LOCALSTORAGE-ACROSS-RESTART', cdp2.value.probe === probeToken, `origin=${cdp2.value.origin} got=${cdp2.value.probe} expect=${probeToken}`)
+    record(
+      'PERSIST-LOCALSTORAGE-ACROSS-RESTART',
+      cdp2.value.probe === probeToken,
+      `origin=${cdp2.value.origin} got=${cdp2.value.probe} expect=${probeToken} theme=${cdp2.value.dsThemeSource}/${cdp2.value.themeClass}`,
+    )
+    record(
+      'PERSIST-DARK-THEME-APPLIED-IN-DOM',
+      cdp2.value.dsThemeSource === 'dark' || /\bdark\b/.test(cdp2.value.themeClass),
+      `dsThemeSource=${cdp2.value.dsThemeSource} class=${cdp2.value.themeClass} claudePalette=${cdp2.value.claudePalette} claudeStyle=${cdp2.value.claudeStyle}`,
+    )
 
     // Check IndexedDB orphan cleanup (should only have active origin, no stale random ports)
     const idbDirs = runAs('ls app_webview/Default/IndexedDB', { allowFail: true }).stdout
@@ -333,6 +400,7 @@ async function main() {
   }
 
   // 9) D-QA-17 Native Deep Links routing
+  sh('cmd statusbar collapse', { allowFail: true })
   const deepLinkTests = [
     { id: 'DEEPLINK-PERMISSIONS', uri: 'dshdroid://permissions', expectAct: 'PermissionActivity' },
     { id: 'DEEPLINK-SETTINGS', uri: 'dshdroid://settings', expectAct: 'SettingsActivity' },

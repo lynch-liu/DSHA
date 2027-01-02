@@ -167,6 +167,11 @@ check(
 const devShell = readText('android/src/com/dsh/shell/DeviceShell.kt') ?? ''
 check('SHELL-M41-LINKER64', 'DeviceShell 包含 execViaLinker64（M4.1）', devShell.includes('fun execViaLinker64('))
 check('SHELL-M43-PROOT', 'DeviceShell 包含 prootLaunch（M4.3）', devShell.includes('fun prootLaunch('))
+check(
+  'SHELL-M43-PROOT-LDPATH',
+  'DeviceShell.prootLaunch 前置 prootBinDir 到 LD_LIBRARY_PATH（解析 libtalloc.so）',
+  devShell.includes('envMap["LD_LIBRARY_PATH"]'),
+)
 
 const dshshellC = readText('android/jni/dshshell.c') ?? ''
 check('NATIVE-T43-FLOCK', 'dshshell.c 设置 DSH_NATIVE_DIR（t43 libdsh_flock.so）', dshshellC.includes('setenv("DSH_NATIVE_DIR"'))
@@ -186,6 +191,11 @@ check(
   androidEnv.includes("'/system/bin/linker64:/system/bin/linker64'") &&
     androidEnv.includes('PROOT_TMP_DIR') &&
     !/args:\s*\[[^\]]*'--'/.test(androidEnv),
+)
+check(
+  'ENV-M43-PROOT-LDPATH',
+  'android-env.cjs 前置 homeBin 到 LD_LIBRARY_PATH 供 proot_dynamic 解析 libtalloc.so',
+  androidEnv.includes('prependLdLibraryPath') && androidEnv.includes('withProotEnv'),
 )
 
 // 6) 自带 @dsh-android 插件 engines.dsh 必须一致（t85）
