@@ -14,11 +14,11 @@
 ## 2. 项目速览（当前已核实状态）
 
 - **目标**：把 **DeepSeek Harness（dsh）** 桌面版完整移植到 Android，提供原生 Web UI、社区插件生态与 Shizuku + 无障碍手机控制能力。
-- **远程仓库**：`https://github.com/lynch-liu/DSHA.git`（GitHub 公开仓，主分支 `main`；当前工作区整理分支 `chore/workspace-reorg`）。
-- **包名与版本**：`com.dsh.shell` / 应用名 `DSHA` / `versionName: 0.1.0-dev`；`minSdk 34`（Android 14+）/ `targetSdk 36`。
+- **远程仓库**：`https://github.com/lynch-liu/DSHA.git`（GitHub 公开仓，主分支 `main`，最新发布 **`v0.2.0`**）。
+- **包名与版本**：`com.dsh.shell` / 应用名 `DSHA` / `AndroidManifest.xml` 源码 `0.1.0-dev`（构建期由 `build.ps1` 自动注入 `0.2.0-<sha>` 与递增 `versionCode`）；`minSdk 34`（Android 14+）/ `targetSdk 36`。
 - **引擎基线**：`@deepseek-ai/dsh` **`0.4.0-rc.1`**，内嵌自建 bionic `libnode.so`（Node `>=24.22.3`）；profile 技术标识保留 `dsh-mobile`。
 - **当前运行架构**：`:engine` 前台服务（[`EngineService.kt`](android/src/com/dsh/shell/EngineService.kt)）同进程通过 `android/jni/dshshell.c`（`libdshshell.so`）`dlopen` `libnode.so` 运行引擎；`android/jni/node_runner.c` 编译为 `libbili_node.so` 供插件子进程与 `pnpm` 启动；UI 为全屏 `WebView` 宿主（[`MainActivity.kt`](android/src/com/dsh/shell/MainActivity.kt)），能力桥经 `DSH_BRIDGE_FD` socketpair JSON-RPC 2.0 通信。
-- **里程碑进展**：M0–M4.3 已完成（含 M4.1 `linker64` 穿墙与 M4.3 `proot` 集成），当前处于 **工程整理与规范升级阶段（阶段一）**。
+- **里程碑进展**：M0–M4.3 及工程整理阶段一、阶段二核心缺陷修复已完成，**`v0.2.0` 已合并 `main` 并发布**（下一步：中文输入 `screen_type`、三层文件系统安全锁、`Documents/DSHA/` 外置 `HOME` 与经验记忆闭环）。
 
 ---
 

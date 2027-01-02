@@ -1,15 +1,15 @@
 # DSHA 当前状态（STATUS.md）
 
-> 最后核实：2027-01-02（`C:\LOCAL\DSHA\`，分支 `feat/ui-streamline`；旧工作区归档于 `C:\LOCAL\DSHA-Archived\`）
+> 最后核实：2027-01-02（`C:\LOCAL\DSHA\`，已合入主分支 **`main`** 并发布 **`v0.2.0`**；旧工作区归档于 `C:\LOCAL\DSHA-Archived\`）
 > 本文件只记录**当前真实状态、已知缺陷与未验证边界**，控制在 1 页以内；历史流水已归档至 [`docs/archive/`](archive/INDEX.md) 与外层 `../archive/boards/`。
 
 ## 1. 当前基线
 
 | 项 | 值 |
 | --- | --- |
-| 仓库 / 分支 | `https://github.com/lynch-liu/DSHA.git`（`main` 基线 `8a3e6ce`，当前分支 `feat/ui-streamline`） |
+| 仓库 / 分支 | `https://github.com/lynch-liu/DSHA.git`（主分支 `main`，发布标签 **`v0.2.0`**；`feat/ui-streamline` 已快进合入 `main`） |
 | 引擎基线 | `@deepseek-ai/dsh` **`0.4.0-rc.1`**（内嵌 Node `>=24.22.3` bionic `libnode.so`） |
-| 壳包名 / SDK | `com.dsh.shell` / `minSdk 34`（Android 14+）/ `targetSdk 36`；`build.ps1` 按 Git 提交自动注入版本号（最新验证包 `shell-ui-v2.apk`：`0.2.0-d81a83f-dirty`、`versionCode=294`、干净单 ABI `arm64-v8a` **`488.5 MB`**） |
+| 壳包名 / SDK | `com.dsh.shell` / `minSdk 34`（Android 14+）/ `targetSdk 36`；`build.ps1` 按 Git 提交自动注入版本号（最新正式发布 **`DSHA-v0.2.0.apk`**：代码基线 `d81a83f`、`versionCode=294`、干净单 ABI `arm64-v8a` **`488.5 MB`**） |
 | 签名状态 | 已统一回项目正式调试钥匙 `android/build/debug.keystore`（SHA-256 `68010003...`） |
 | 决策记录 | 最新拍板 **[`D-13`](decisions/D-13-external-home-documents-dsha.md)**：锁定外置 `HOME` 为 `Documents/DSHA/`（动静分离，关闭 `O-4`） |
 | 主测试设备 | OnePlus 7T Pro（`d25353bb`，LineageOS 24 / API 37，专职测试机）；OPPO Find N3（ColorOS）登记为后续 OEM 验证机（见 [`QA-STANDARD.md`](QA-STANDARD.md) v2.0） |
