@@ -1,6 +1,8 @@
 # DSHA 产品需求文档（PRD）v2.0
 
-> 本版为**按实现态重做的完整 PRD**。取代 `docs/PRD-DSH-WebUI-Android.md`（v0.12–v0.17 系列）。旧版不删除、不修改，仅作历史追溯；两文冲突时以本文为准，本文与代码/实测证据冲突时以代码与证据为准并回改本文。
+> **活文档说明（2027-01-01）**：本文件已由 `PRD-DSH-WebUI-Android-v2.md` 重命名为唯一活需求文档 `docs/PRD.md`；旧版 `PRD-DSH-WebUI-Android.md` 已归档至 [`archive/`](archive/INDEX.md)。下一阶段将与 QA 体系同步修正更新，当前缺陷与边界以 [`STATUS.md`](STATUS.md) 为准。
+
+> 本版为**按实现态重做的完整 PRD**。取代 `docs/archive/PRD-DSH-WebUI-Android.md`（v0.12–v0.17 系列）。旧版不删除、不修改，仅作历史追溯；两文冲突时以本文为准，本文与代码/实测证据冲突时以代码与证据为准并回改本文。
 
 | 项 | 内容 |
 |---|---|

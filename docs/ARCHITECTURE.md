@@ -1,5 +1,10 @@
 # ARCHITECTURE · 进程图与模块职责
 
+> **当前实现快照（2027-01-01，M4.3 完成后核实）** — 本节优先于下方 M0/t88 历史正文：
+> - **宿主与引擎**：`:engine` 前台服务（[`EngineService.kt`](../android/src/com/dsh/shell/EngineService.kt)）同进程通过 `android/jni/dshshell.c`（`libdshshell.so`）`dlopen` `libnode.so`（Node `>=24.22.3` bionic）运行 `@deepseek-ai/dsh` **`0.4.0-rc.1`**（profile 技术标识 `dsh-mobile`）；`android/jni/node_runner.c` 编译为 `libbili_node.so` 供插件子进程与 bundled `pnpm` 启动。注：`spike/` 下的 `engine-bridge.c` / `libnode-runner-bridge.so` 仅属预研实验载体，非生产代码。
+> - **UI 与平台能力**：全屏 `WebView` 宿主（`MainActivity.kt`）、`PluginAssetCompat.kt`（插件资产兼容层）、`LanLoopbackRelay.kt`（LAN 登录回环中继）、`CapabilityHub.kt` + `DeviceShell.kt`（Shizuku / LocalAdb + M4.1 `execViaLinker64` + M4.3 `prootLaunch`）、`CapabilityScreenTools.kt`（`screen_read` / `screen_tap`）、`BackgroundScreen.kt`（Android 14+ 后台虚拟屏）、`TriggerHub`（自动化）、`AppNotesStore.kt`（App 经验记忆）、`EngineUpdater.kt`（Ed25519 签名纯 JS OTA）。
+> - **已知差异与边界**：见 [`STATUS.md`](STATUS.md)（`build.ps1` `x86_64/libnode.so` 混包缺陷、`android-env.cjs` `execFile` 丢回调、`app_uid` 下 `proot` `ptrace` 待补测等）。下方 §1–§7 为历史演进记录。
+
 | 项 | 内容 |
 |---|---|
 | 状态 | v1.1 · 保留 M0 设计基线，追加 **t80–t88 已运行架构快照（2026-12-27）**，见 §7 |

@@ -1,54 +1,32 @@
-# DSHA
+# DSHA（DeepSeek Harness Android）
 
-把 dsh（DeepSeek Harness）跑在安卓手机上：本地引擎（`dsh --profile DSHA`）+ 官方 Web UI 承载在 WebView + 能力层按模块移植自 DSH-Android + 引擎热更新。（项目名与 App 名统一为 DSHA，见 D-8；`DSHA` 此处为引擎 profile 名，技术标识符不改名。）
+把 [DeepSeek Harness（dsh）](https://github.com/lynch-liu/DSHA) 跑在 Android 手机上的开源/社区原生应用：内嵌 Node 24（bionic `libnode.so`）+ `dsh` 本地引擎（`0.4.0-rc.1`）+ 官方 Web UI（全屏 WebView 宿主）+ Shizuku / 无障碍手机控制能力 + JS 引擎独立签名热更新。
 
-- PRD：`docs/PRD-DSH-WebUI-Android.md`（v0.10）
-- 开发计划：知识库 `../knowledge-base/plan.html`（M0→M5，≈142 人日）
-- 壳层原型：`docs/proto-DSHA-壳层原型.html`（单文件，可直接浏览器打开）
-- 知识库总入口：`../knowledge-base/index.html`
+> **Agent 与开发者唯一总入口**：[`AGENTS.md`](AGENTS.md)
 
 ## 当前状态
 
-**M0 Spike 阶段** —— 地基未验证。按 `spike/README.md` 的顺序开工：
+- **里程碑**：M0–M4.3 已完成；当前正在进行 **工作区规范化整理与工程升级**（见 [`docs/STATUS.md`](docs/STATUS.md) 与 [`docs/ROADMAP.md`](docs/ROADMAP.md)）。
+- **平台要求**：`minSdk 34`（Android 14+）/ `targetSdk 36`；主测试机 OnePlus 7T Pro（LineageOS 24 / API 37）+ 模拟器 API 35。
+- **许可证**：Apache-2.0（移植自 DSH-Android 的模块保留归属，见 `NOTICE`）。
 
+## 文档导航
+
+- **总指南**：[`AGENTS.md`](AGENTS.md)
+- **需求与架构**：[`docs/PRD.md`](docs/PRD.md) ｜ [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) ｜ [`docs/SECURITY.md`](docs/SECURITY.md)
+- **进度与规划**：[`docs/STATUS.md`](docs/STATUS.md) ｜ [`docs/ROADMAP.md`](docs/ROADMAP.md) ｜ [`CHANGELOG.md`](CHANGELOG.md)
+- **工程与测试标准**：[`docs/ENGINEERING-STANDARD.md`](docs/ENGINEERING-STANDARD.md) ｜ [`docs/QA-STANDARD.md`](docs/QA-STANDARD.md)
+- **决策库（ADR）**：[`docs/decisions/README.md`](docs/decisions/README.md)
+- **操作手册**：[`docs/runbooks/`](docs/runbooks/)（构建环境、真机调试、引擎发版、GitHub 发版、CI Runner、备份恢复）
+- **历史归档**：[`docs/archive/INDEX.md`](docs/archive/INDEX.md)
+
+## 快速目录
+
+```text
+android/    Kotlin 壳层、JNI 原生入口、预加载脚本、构建脚本与 JVM 检查
+engine/     libnode 产物线、引擎打包工具与受信签名公钥
+js/         内置 JS 插件（@dsh-android/*）与上游补丁池（js/patches/）
+docs/       分层活文档、ADR 决策库、操作手册与历史归档
+qa/         旧 YAML 测试体系（已冻结，逐步迁至 JUnit + Espresso/UI Automator）
+spike/      历史技术预研代码与实测报告
 ```
-S-1 前端×WebView  ┐
-S-2 bionic 起引擎 ├ 并行（S-2 依赖 T001）
-T001 libnode 产物线 ┘ 关键路径第一块硬骨
-```
-
-任务看板（多 agent 认领制）：`../任务看板.md`
-
-## 目录
-
-```
-tools/          升级台账门禁（dsh-upgrade-ledger.mjs，零依赖 Node）
-js/ledger/      台账数据（补丁/引脚/指南判定）——无台账不得进 stable
-.github/        engine-ledger.yml：每发一个 dsh rc 跑一次门禁
-docs/           PRD、原型、台账工具文档与报告样例
-spike/          M0 Spike 执行手册（S-1..S-6 + T001）
-android/        Kotlin 壳（M1 起：WebView 宿主 + CapabilityHub + TriggerHub + EngineManager）
-engine/         引擎侧：libnode 产物线（T001）、升级目录结构（PRD §4.1）
-test/           契约测试（真引擎 + 假模型 + 假桥）
-```
-
-## 硬约束（来自台账 0.3.0-rc.4 实测）
-
-- dsh 0.3 要求 Node ≥24.22.3 → libnode 必须自建产物线（T001）
-- 补丁池 25 条：13 可用 · 1 小漂移 · 4 待重锚（04/05/13/19）· 5 弃用
-- 上游指南 83 条已判 23、60 条待判定 → **CI FAIL 是设计如此**；填完前 stable 引擎通道不得发布，beta 可 `--allow-known` 演练
-
-## 台账用法
-
-```bash
-node tools/dsh-upgrade-ledger.mjs --candidate 0.3.0-rc.4 --base 0.2.2-rc.5 --write-report
-node tools/dsh-upgrade-ledger.mjs --candidate <ver> --scaffold js/ledger/guides-scaffold.json
-```
-
-## 台账运行前置
-
-补丁池（`js/patches/` 25 个 .patch）移植自 DSH-Android，属 M1 引擎侧工作；入仓前台账以退出码 2 fail-closed（清单与判定见 `js/patches/README.md`）。
-
-## 许可
-
-Apache-2.0（移植自 DSH-Android 保留归属；NOTICE 与 Upstream-Commit 尾注见各模块）。

@@ -1,4 +1,7 @@
-# repo/qa — DSHA 测试体系
+# repo/qa — DSHA 测试体系（已冻结过渡）
+
+> **冻结说明（2027-01-01）**：本目录下的 YAML 声明式测试体系**已冻结，不再新增 `.yml` 用例或扩展自定义驱动断言键**。
+> 新的 Android 行业标准测试金字塔（L0 编译/Lint → L1 JUnit/Node 单测 → L2 APK 校验 → L3 Espresso/UI Automator → L4 8–10 条核心真机旅程）及分批退役方案，请见 [`../docs/QA-STANDARD.md`](../docs/QA-STANDARD.md)。
 
 声明式用例 + 通用执行引擎 + 分层金字塔：L0 静态（CI ubuntu）→ L1 引擎行为（主机 Node）→ L2 桥契约（主机 JVM）→ L3 壳仪器（模拟器 API35）→ L4 UI E2E（CDP + uiautomator，每步截图）→ L5 真机专项（OnePlus 7T Pro）。
 
